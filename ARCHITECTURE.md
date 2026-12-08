@@ -1,27 +1,86 @@
-# Architecture
+# Bharat Unfolded - Architecture
 
-Independent stages, each a script + a workflow, chained by files in episodes/NN-name/.
-Every stage runs alone (workflow_dispatch) and reads only the episode folder.
+## Project identification
+- Name: Bharat Unfolded (series on the "Funda Mentality" YouTube Shorts channel)
+- Repo: doofasad/bharat-unfolded (private)
+- Purpose: Hindi Shorts about India's big engineering projects. New episode = drop script + metadata + scene spec, run stages 1-4, review, run stage 5.
+- Stack: Python 3.12 (Pillow, numpy), ffmpeg, Node 22 + HyperFrames 0.10.23 (headless Chrome), GitHub Actions.
 
+## Project structure
 ```
-research -> episodes/NN/{script.json, meta.json}        (by hand, with sources)
-1-validate  tools/validate.py          gate: 450-750 chars, 2 sources/fact, photo licences, music credit
-2-photos    tools/fetch_photos.py      Commons download + licence re-check -> episodes/NN/photos/
-3-voice     tools/voice.py             Sarvam Shubh, one request per line, 0.92x atempo -> audio/segN.wav + durs.json
-            gate: approved=YES. never regenerates existing audio unless force=YES
-4-render    tools/render/engine.py     base layer: ken burns + subtitles (42px yellow, soft box, white keywords) + credit
-            tools/render/overlays.py   HTML/GSAP overlays per scenes.json -> WebM (hyperframes CLI)
-            tools/render/build.py      concat + overlay + voice/music mix + 3s silent end card -> final.mp4 (artifact)
-5-post      tools/post.py              sends to the Shorts Poster (series=bharat posts public at once)
-            gate: post=yes per episode
+episodes/NN-name/
+  script.json    Hindi lines (~600 chars total). Approved by the owner before voice.
+  meta.json      title, facts (2 sources each), photos (author/licence/source/Commons page),
+                 music credit, subtitle keywords
+  scenes.json    one entry per line (+ silent end card): photo, ken-burns, dim, credit, overlay spec
+  photos/        licensed stills (committed by stage 2)
+  audio/         segN.wav voice lines, 0.92x pace (committed by stage 3)
+  durs.json      seconds per line (from stage 3)
+  final.mp4      rendered video (artifact of stage 4; committed copy used by stage 5)
+assets/
+  fonts/         NotoSans-Bold.ttf, NotoSansDevanagari-Bold.ttf (OFL)
+  music.mp3      background track ("Documentary" by AtlasAudio, Pixabay Content License)
+templates/       format_A..E JSON - scene patterns (map route, diagram, number cards, timeline, stills)
+tools/
+  validate.py          stage 1 gate
+  fetch_photos.py      stage 2
+  voice.py             stage 3
+  render/engine.py     stage 4a base layer
+  render/overlays.py   stage 4b HTML/GSAP overlays
+  render/build.py      stage 4c assembly
+  make_description.py  YouTube description (sources + credits)
+  post.py              stage 5
+.github/workflows/1-validate.yml .. 5-post.yml - one workflow per stage
 ```
 
-Contracts (per episode folder):
-- script.json: list of Hindi lines (~600 chars total). Approved by the owner before 3-voice.
-- meta.json: title, facts (2 sources each), photos (author/licence/source/Commons page), music, keywords.
-- scenes.json: one entry per line (+ end card): photo, ken-burns, dim, credit, overlay spec.
-- photos/: licensed stills. audio/: segN.wav. durs.json: seconds per line. final.mp4: the video.
+## System diagram
+```
+owner                    GitHub Actions (this repo)                     external
+  |                                                                            |
+  |-- script+meta+scenes --> [1-validate] --ok--> [2-photos] --> Commons (licence re-check)
+  |                              |                     |
+  |-- approved=YES ------------> [3-voice] -----------> Sarvam TTS (speaker Shubh)
+  |                              |                     |
+  |                            [4-render] <------------ Google Fonts CDN (gsap.js at runtime)
+  |                              |
+  |-- review artifact (final.mp4)                      |
+  |-- post=yes ----------------> [5-post] ------------> Apps Script "Shorts Poster"
+                                                             |--> Drive Queue --> YouTube (public)
+```
 
-Overlay types (formats): bars/counters (C), pills/title/stamp (E), route (A), diagram (B). D (timeline) pending.
-Secrets (owner adds in repo Settings): SARVAM_API_KEY, SHORTS_DRIVE_URL, SHORTS_DRIVE_TOKEN.
-New episode = new folder with the three JSONs, run 1..4, review the artifact, run 5 with post=yes.
+## Core components
+- 1-validate: script 450-750 chars; every fact needs 2 distinct sources; every photo needs author/licence/source; music credit. Blocks on failure.
+- 2-photos: downloads Commons files listed in meta.json, re-verifies licence against allow-list (CC0, CC BY, CC BY-SA, Public domain, GODL-India), retries on HTTP 429.
+- 3-voice: Sarvam bulbul:v3, speaker Shubh, hi-IN, one request per line, pace 0.92x applied with ffmpeg atempo (no regeneration for pace). Never regenerates existing audio unless force=YES. Gate: approved=YES (owner's script approval).
+- 4-render: engine.py draws the base layer (ken burns moves, 42 px yellow subtitles on a feathered black box at y=1262, white keywords, per-scene photo credit, 3 s silent end card). overlays.py turns overlay specs (bars, counters, pills, title, stamp, route, diagram) into HTML/GSAP pages rendered to transparent WebM by the HyperFrames CLI. build.py concatenates, places overlays at scene starts, mixes voice + music (0.14 volume), outputs 1080x1920 mp4.
+- 5-post: posts final.mp4 + title + description to the Apps Script poster with series=bharat, which uploads to YouTube public at once. Gate: post=yes typed per episode.
+
+## Data stores
+- The git repo itself: episodes/* hold every input and intermediate (photos, audio, durations). No database.
+- GitHub Actions artifacts: final.mp4 from 4-render for owner review.
+
+## External integrations
+- Sarvam TTS API (api.sarvam.ai/text-to-speech) - voice.
+- Wikimedia Commons API - photo download + licence metadata.
+- Google Apps Script "Shorts Poster" web app - receives the mp4, stores it in a Drive Queue folder, posts to YouTube as public for series=bharat. Title/description ASCII-only (Hindi garbles in URL parameters).
+- jsDelivr CDN - gsap.min.js loaded by overlay pages at render time.
+
+## Deployment
+- Nothing to deploy. Everything runs as GitHub Actions on ubuntu-latest. ffmpeg is apt-installed per run; Python deps pip-installed per run; HyperFrames via npx.
+
+## Security
+- Repo secrets (added by the owner): SARVAM_API_KEY, SHORTS_DRIVE_URL, SHORTS_DRIVE_TOKEN. Used only as env vars, never printed.
+- Approval gates: 3-voice requires approved=YES; 5-post requires post=yes. Voice audio is never regenerated silently (force=YES required).
+- The poster web app has its own token; the bharat series posts public immediately on upload, so post=yes is the only gate.
+
+## Dev/testing
+- Tested: validate passes 01-chenab and 02-pamban on Actions; 2-photos ran green on Actions; engine.py base layer rendered all 10 Chenab scenes on a runner; overlays.py + hyperframes verified locally (transparent WebM output, visually checked); subtitle/credit frame visually checked.
+- Not yet tested end to end: overlays step and assembly on a runner (a 4-render run is in progress); 3-voice (needs script approval + first TTS call); 5-post (needs an approved video).
+
+## Future
+- Format D (timeline) overlay type. Format A real map data (OSM). Hindi titles via a base64 paste in the poster. Optional Drive review step before posting.
+
+## Glossary
+- Scene: one script line plus its visuals; the last scene is the silent end card.
+- Overlay: transparent animation layer (WebM) placed over the base photo layer.
+- Gate: a workflow input that must be typed exactly (YES / yes) so nothing generates voice or posts without the owner.
