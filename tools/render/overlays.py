@@ -109,7 +109,7 @@ tl.fromTo("#nt",{opacity:0},{opacity:1,duration:.4},0.2);'''
 <g id="span"><rect x="420" y="1000" width="240" height="40" fill="#d98f00"/>{truss(420,930,240,70,"#ffaa00",4)}</g>
 <g id="meas" opacity="0"><line x1="830" y1="740" x2="830" y2="1030" stroke="#ffaa00" stroke-width="5" stroke-dasharray="12 8"/><path d="M830,740 L820,760 L840,760 Z M830,1030 L820,1010 L840,1010 Z" fill="#ffaa00"/><text x="860" y="900" fill="#ffaa00" font-size="52" font-family="LatB">17 M</text></g>
 <g id="ship" opacity="0"><path d="M0,1052 L110,1052 L92,1078 L18,1078 Z" fill="#e8eef4"/><rect x="42" y="1032" width="34" height="20" fill="#e8eef4"/></g></svg>'''
-            pills_='<div id="p1" class="pill navy" style="top:620px;font-size:54px">72.5 M का हिस्सा ऊपर उठता है</div>'
+            pills_='<div id="p1" class="pill navy" style="top:380px;font-size:54px">72.5 M का हिस्सा ऊपर उठता है</div>'
             js='''tl.fromTo("#p1",{opacity:0,y:40},{opacity:1,y:0,duration:.4},0.3);
 tl.to("#span",{y:-290,duration:3.0,ease:"power2.inOut"},1.0);
 tl.to("#meas",{opacity:1,duration:.4},4.2);

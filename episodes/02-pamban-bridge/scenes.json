@@ -30,18 +30,18 @@
       "tx": 0.3,
       "ty": 0.5
     },
-    "dim": 40,
-    "sepia": 0.55,
+    "dim": 28,
+    "sepia": 0.45,
     "credit": "फ़ोटो: Ashwin Kumar (CC BY-SA 2.0)",
     "overlay": {
       "type": "diagram",
       "items": [
         {
           "kind": "rect",
-          "x": 700,
-          "y": 150,
-          "w": 360,
-          "h": 950,
+          "x": 555,
+          "y": 595,
+          "w": 250,
+          "h": 470,
           "border": "4px solid #ffe100",
           "t": 2.2
         },
@@ -63,8 +63,8 @@
         },
         {
           "kind": "label",
-          "x": 180,
-          "y": 1160,
+          "x": 560,
+          "y": 1140,
           "size": 40,
           "text": "घूमकर खुलने वाला हिस्सा",
           "t": 2.6
@@ -133,7 +133,6 @@
     }
   },
   {
-    "photo": "pib_both_bridges_towers.jpg",
     "kb": {
       "z0": 1.05,
       "z1": 1.2,
@@ -143,13 +142,12 @@
       "ty": 0.5
     },
     "dim": 70,
-    "credit": "फ़ोटो: PIB, भारत सरकार",
     "overlay": {
       "type": "lift"
     }
   },
   {
-    "photo": "pib_ship_oldbridge.jpg",
+    "photo": "pib_both_bridges_train.jpg",
     "kb": {
       "z0": 1.05,
       "z1": 1.18,

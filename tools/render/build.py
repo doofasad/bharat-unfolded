@@ -15,7 +15,7 @@ subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",lst,"-
 starts = [0.0]
 for x in D[:-1]: starts.append(starts[-1] + x)
 cmd = ["ffmpeg","-y","-v","error","-i",os.path.join(B,"base_all.mp4")]
-for i in sorted(ov): cmd += ["-i", os.path.join(B, f"ov{i}.mov")]
+for i in sorted(ov): cmd += ["-itsoffset", f"{starts[i]:.3f}", "-i", os.path.join(B, f"ov{i}.mov")]  # align each overlay's t=0 to its scene start; without this the overlay EOF-repeats its last frame (frozen)
 fc = []
 last = "[0:v]"
 for j, i in enumerate(sorted(ov)):

@@ -51,6 +51,9 @@ owner                    GitHub Actions (this repo)                     external
                                                              |--> Drive Queue --> YouTube (public)
 ```
 
+## Media sourcing rules (owner directive, Dec 2026)
+Priority 1 = official VIDEO footage (PIB / Indian Railways / zonal railway sites, e.g. Southern Railway, RVNL), licence-checked per clip, no PM/ministers/political footage. Priority 2 = photos (same licence rules). Credit on screen + description per item; credit alone is not permission. No news-site scraping, no YouTube downloads, no outside contact. PIB material is free to reproduce with acknowledgment (copyright policy on file in episodes/*/photos_licences.json).
+
 ## Core components
 - 1-validate: script 450-750 chars; every fact needs 2 distinct sources; every photo needs author/licence/source; music credit. Blocks on failure.
 - 2-photos: downloads Commons files listed in meta.json, re-verifies licence against allow-list (CC0, CC BY, CC BY-SA, Public domain, GODL-India), retries on HTTP 429. Writes photos_licences.json per episode: original file URL, Commons page, creator, licence name/version, attribution text, download timestamp, SHA-256 per photo.

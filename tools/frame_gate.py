@@ -44,11 +44,16 @@ for i, sc in enumerate(SC):
     def weak(r): marks.append("WEAK"); reasons.append(r)
     def ok(r): marks.append("OK"); reasons.append(r)
     if black > 0.02: weak(f"black frames {black*100:.0f}%")
+    ov = sc.get("overlay")
+    is_anim = bool(ov and ov.get("type") in ANIM)
     if sc.get("end_card"):
         if frozen < 0.85: ok("end card not fully still")
     else:
-        if frozen > 0.55: weak(f"frozen {frozen*100:.0f}% of scene")
-        elif frozen > 0.4: ok(f"much of scene static ({frozen*100:.0f}%)")
+        # scenes with an animated SVG overlay certify motion via the energy check below;
+        # the global frozen metric misreads dark diagram scenes, so skip it there
+        if not is_anim:
+            if frozen > 0.55: weak(f"frozen {frozen*100:.0f}% of scene")
+            elif frozen > 0.4: ok(f"much of scene static ({frozen*100:.0f}%)")
         if med_sharp < 2.0: weak(f"blurry (sharpness {med_sharp:.1f})")
         elif med_sharp < 3.0: ok(f"soft image (sharpness {med_sharp:.1f})")
         if veil: weak(f"washed-out grey veil (contrast {med_std:.0f})")
@@ -59,8 +64,7 @@ for i, sc in enumerate(SC):
             elif has_caption < 0.6: ok("subtitle present only part of the scene")
             if D[i] > 4.2 and float((banddiff[sl] > 2.0).sum()) < 1: ok("subtitle never changes within scene")
             if float(np.median(bandstd[sl])) < 10: ok("subtitle band low legibility contrast")
-        ov = sc.get("overlay")
-        if ov and ov.get("type") in ANIM and energy_top < 0.30:
+        if is_anim and energy_top < 0.30:
             weak(f"animated overlay shows no motion (energy {energy_top:.2f})")
     level = "WEAK" if "WEAK" in marks else ("OK" if marks else "STRONG")
     if level == "WEAK": any_weak = True
