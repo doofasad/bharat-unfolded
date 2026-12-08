@@ -15,12 +15,12 @@ subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",lst,"-
 starts = [0.0]
 for x in D[:-1]: starts.append(starts[-1] + x)
 cmd = ["ffmpeg","-y","-v","error","-i",os.path.join(B,"base_all.mp4")]
-for i in sorted(ov): cmd += ["-i", os.path.join(B, f"ov{i}.webm")]
+for i in sorted(ov): cmd += ["-i", os.path.join(B, f"ov{i}.mov")]
 fc = []
 last = "[0:v]"
 for j, i in enumerate(sorted(ov)):
     st = starts[i]; en = starts[i] + D[i]
-    fc.append(f"[{j+1}:v]format=rgba,colorchannelmixer=aa=1[ov{j}]")
+    fc.append(f"[{j+1}:v]format=rgba[ov{j}]")
     out = f"[v{j}]"
     fc.append(f"{last}[ov{j}]overlay=0:0:enable='between(t,{st:.3f},{en:.3f})'{out}")
     last = out

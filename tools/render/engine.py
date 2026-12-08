@@ -4,7 +4,7 @@ Out: episodes/NN/build/baseI.mp4
 Run: python3 tools/render/engine.py episodes/NN I   (one scene per invocation)"""
 import json, os, subprocess, sys, math
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
 d = sys.argv[1]; I = int(sys.argv[2])
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -103,7 +103,11 @@ for fr in range(n):
         t1="BHARAT UNFOLDED"; w=dd.textlength(t1,font=f); dd.text(((W-w)/2,800),t1,font=f,fill=(255,170,0,255))
         f=F(72); t2="Follow for more"; w=dd.textlength(t2,font=f); dd.text(((W-w)/2,980),t2,font=f,fill=(255,255,255,255))
     else:
-        im=dim(kb(im0,p,k["z0"],k["z1"],k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA"),sc.get("dim",40))
+        im=kb(im0,p,k["z0"],k["z1"],k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA")
+        if sc.get("sepia"):
+            g=ImageOps.colorize(im.convert("L"),"#241a10","#f2e3c2").convert("RGBA")
+            im=Image.blend(im,g,sc["sepia"])
+        im=dim(im,sc.get("dim",40))
     im=caption(im,I,t); im=credit(im,sc.get("credit",""))
     a=1.0
     if I==0: a=min(1,t/0.2)
