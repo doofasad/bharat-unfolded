@@ -165,4 +165,6 @@ window.__timelines={{"main":tl}};tl.seek(0);</script></body></html>''')
     shutil.move(os.path.join(sd, "out.mov"), os.path.join(d, "build", f"ov{i}.mov"))
     made.append(i)
     print("overlay", i, "ok")
-json.dump(made, open(os.path.join(d, "build", "overlays.json"), "w"))
+oj = os.path.join(d, "build", "overlays.json")
+prev = json.load(open(oj)) if os.path.exists(oj) else []
+json.dump(sorted(set(prev) | set(made)), open(oj, "w"))

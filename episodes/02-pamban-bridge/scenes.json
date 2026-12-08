@@ -1,241 +1,241 @@
 [
- {
-  "photo": "pib_both_bridges_train.jpg",
-  "kb": {
-   "z0": 1.0,
-   "z1": 1.4,
-   "fx": 0.5,
-   "fy": 0.5,
-   "tx": 0.5,
-   "ty": 0.5
-  },
-  "dim": 70,
-  "credit": "फ़ोटो: PIB, भारत सरकार",
-  "overlay": {
-   "type": "title",
-   "main": "एक ही समुद्र",
-   "size": 88,
-   "sub": "engineering की दो पीढ़ियाँ",
-   "sub_size": 58,
-   "sub_t": 0.9
-  }
- },
- {
-  "photo": "old_bridge_panorama.jpg",
-  "kb": {
-   "z0": 1.0,
-   "z1": 1.06,
-   "fx": 0.3,
-   "fy": 0.5,
-   "tx": 0.3,
-   "ty": 0.5
-  },
-  "dim": 50,
-  "sepia": 0.55,
-  "credit": "फ़ोटो: Ashwin Kumar (CC BY-SA 2.0)",
-  "overlay": {
-   "type": "diagram",
-   "items": [
-    {
-     "kind": "rect",
-     "x": 700,
-     "y": 150,
-     "w": 360,
-     "h": 950,
-     "border": "4px solid #ffe100",
-     "t": 2.2
+  {
+    "photo": "pib_both_bridges_train.jpg",
+    "kb": {
+      "z0": 1.0,
+      "z1": 1.4,
+      "fx": 0.5,
+      "fy": 0.5,
+      "tx": 0.5,
+      "ty": 0.5
     },
-    {
-     "kind": "label",
-     "x": 200,
-     "y": 150,
-     "size": 80,
-     "text": "पुराना पंबन पुल",
-     "t": 0.2
-    },
-    {
-     "kind": "label",
-     "x": 230,
-     "y": 270,
-     "size": 56,
-     "text": "24 फ़रवरी 1914",
-     "t": 0.9
-    },
-    {
-     "kind": "label",
-     "x": 180,
-     "y": 1160,
-     "size": 40,
-     "text": "घूमकर खुलने वाला हिस्सा",
-     "t": 2.6
+    "dim": 70,
+    "credit": "फ़ोटो: PIB, भारत सरकार",
+    "overlay": {
+      "type": "title",
+      "main": "एक ही समुद्र",
+      "size": 88,
+      "sub": "engineering की दो पीढ़ियाँ",
+      "sub_size": 58,
+      "sub_t": 0.9
     }
-   ]
-  }
- },
- {
-  "photo": "old_bridge_remains.jpg",
-  "kb": {
-   "z0": 1.0,
-   "z1": 1.12,
-   "fx": 0.5,
-   "fy": 0.5,
-   "tx": 0.5,
-   "ty": 0.5
   },
-  "dim": 60,
-  "sepia": 0.45,
-  "credit": "फ़ोटो: Historical Trains (CC0)",
-  "overlay": {
-   "type": "scherzer"
-  }
- },
- {
-  "photo": "pib_both_bridges_towers.jpg",
-  "kb": {
-   "z0": 1.25,
-   "z1": 1.05,
-   "fx": 0.5,
-   "fy": 0.5,
-   "tx": 0.5,
-   "ty": 0.5
-  },
-  "dim": 60,
-  "credit": "फ़ोटो: PIB, भारत सरकार",
-  "overlay": {
-   "type": "diagram",
-   "items": [
-    {
-     "kind": "rect",
-     "x": 190,
-     "y": 950,
-     "w": 700,
-     "h": 8,
-     "bg": "#ffaa00",
-     "t": 0.6
+  {
+    "photo": "old_bridge_panorama.jpg",
+    "kb": {
+      "z0": 1.0,
+      "z1": 1.1,
+      "fx": 0.3,
+      "fy": 0.5,
+      "tx": 0.3,
+      "ty": 0.5
     },
-    {
-     "kind": "label",
-     "x": 270,
-     "y": 830,
-     "size": 60,
-     "text": "2.08 KM — कुल लंबाई",
-     "t": 1.2
-    },
-    {
-     "kind": "label",
-     "x": 350,
-     "y": 150,
-     "size": 64,
-     "text": "नया पंबन ब्रिज",
-     "t": 0.2
+    "dim": 40,
+    "sepia": 0.55,
+    "credit": "फ़ोटो: Ashwin Kumar (CC BY-SA 2.0)",
+    "overlay": {
+      "type": "diagram",
+      "items": [
+        {
+          "kind": "rect",
+          "x": 700,
+          "y": 150,
+          "w": 360,
+          "h": 950,
+          "border": "4px solid #ffe100",
+          "t": 2.2
+        },
+        {
+          "kind": "label",
+          "x": 200,
+          "y": 150,
+          "size": 80,
+          "text": "पुराना पंबन पुल",
+          "t": 0.2
+        },
+        {
+          "kind": "label",
+          "x": 230,
+          "y": 270,
+          "size": 56,
+          "text": "24 फ़रवरी 1914",
+          "t": 0.9
+        },
+        {
+          "kind": "label",
+          "x": 180,
+          "y": 1160,
+          "size": 40,
+          "text": "घूमकर खुलने वाला हिस्सा",
+          "t": 2.6
+        }
+      ]
     }
-   ]
-  }
- },
- {
-  "photo": "pib_both_bridges_towers.jpg",
-  "kb": {
-   "z0": 1.05,
-   "z1": 1.2,
-   "fx": 0.5,
-   "fy": 0.5,
-   "tx": 0.5,
-   "ty": 0.5
   },
-  "dim": 70,
-  "credit": "फ़ोटो: PIB, भारत सरकार",
-  "overlay": {
-   "type": "lift"
-  }
- },
- {
-  "photo": "pib_ship_oldbridge.jpg",
-  "kb": {
-   "z0": 1.05,
-   "z1": 1.18,
-   "fx": 0.45,
-   "fy": 0.5,
-   "tx": 0.55,
-   "ty": 0.5
+  {
+    "photo": "old_bridge_remains.jpg",
+    "kb": {
+      "z0": 1.0,
+      "z1": 1.12,
+      "fx": 0.5,
+      "fy": 0.5,
+      "tx": 0.5,
+      "ty": 0.5
+    },
+    "dim": 50,
+    "sepia": 0.45,
+    "credit": "फ़ोटो: Historical Trains (CC0)",
+    "overlay": {
+      "type": "scherzer"
+    }
   },
-  "dim": 70,
-  "credit": "फ़ोटो: PIB, भारत सरकार",
-  "overlay": {
-   "type": "sensor"
-  }
- },
- {
-  "photo": "pib_both_bridges_train.jpg",
-  "kb": {
-   "z0": 1.0,
-   "z1": 1.14,
-   "fx": 0.5,
-   "fy": 0.45,
-   "tx": 0.5,
-   "ty": 0.45
+  {
+    "photo": "pib_both_bridges_towers.jpg",
+    "kb": {
+      "z0": 1.25,
+      "z1": 1.05,
+      "fx": 0.5,
+      "fy": 0.5,
+      "tx": 0.5,
+      "ty": 0.5
+    },
+    "dim": 60,
+    "credit": "फ़ोटो: PIB, भारत सरकार",
+    "overlay": {
+      "type": "diagram",
+      "items": [
+        {
+          "kind": "rect",
+          "x": 190,
+          "y": 950,
+          "w": 700,
+          "h": 8,
+          "bg": "#ffaa00",
+          "t": 0.6
+        },
+        {
+          "kind": "label",
+          "x": 270,
+          "y": 830,
+          "size": 60,
+          "text": "2.08 KM — कुल लंबाई",
+          "t": 1.2
+        },
+        {
+          "kind": "label",
+          "x": 350,
+          "y": 150,
+          "size": 64,
+          "text": "नया पंबन ब्रिज",
+          "t": 0.2
+        }
+      ]
+    }
   },
-  "dim": 70,
-  "credit": "फ़ोटो: PIB, भारत सरकार",
-  "overlay": {
-   "type": "title",
-   "main": "भारत का पहला वर्टिकल लिफ़्ट समुद्री रेल पुल",
-   "size": 54,
-   "sub": "उद्घाटन · 6 अप्रैल 2025",
-   "sub_size": 56,
-   "sub_t": 1.2
-  }
- },
- {
-  "photo": "old_bridge_remains.jpg",
-  "kb": {
-   "z0": 1.12,
-   "z1": 1.0,
-   "fx": 0.5,
-   "fy": 0.5,
-   "tx": 0.5,
-   "ty": 0.5
+  {
+    "photo": "pib_both_bridges_towers.jpg",
+    "kb": {
+      "z0": 1.05,
+      "z1": 1.2,
+      "fx": 0.5,
+      "fy": 0.5,
+      "tx": 0.5,
+      "ty": 0.5
+    },
+    "dim": 70,
+    "credit": "फ़ोटो: PIB, भारत सरकार",
+    "overlay": {
+      "type": "lift"
+    }
   },
-  "dim": 55,
-  "sepia": 0.45,
-  "credit": "फ़ोटो: Historical Trains (CC0)",
-  "overlay": {
-   "type": "stamp",
-   "text": "बंद",
-   "size": 110,
-   "y": 300
-  }
- },
- {
-  "photo": "pib_both_bridges_towers.jpg",
-  "kb": {
-   "z0": 1.15,
-   "z1": 1.0,
-   "fx": 0.5,
-   "fy": 0.45,
-   "tx": 0.5,
-   "ty": 0.45
+  {
+    "photo": "pib_ship_oldbridge.jpg",
+    "kb": {
+      "z0": 1.05,
+      "z1": 1.18,
+      "fx": 0.45,
+      "fy": 0.5,
+      "tx": 0.55,
+      "ty": 0.5
+    },
+    "dim": 70,
+    "credit": "फ़ोटो: PIB, भारत सरकार",
+    "overlay": {
+      "type": "sensor"
+    }
   },
-  "dim": 80,
-  "credit": "फ़ोटो: PIB, भारत सरकार",
-  "overlay": {
-   "type": "title",
-   "main": "TWO GENERATIONS.",
-   "size": 72,
-   "sub": "ONE SEA.",
-   "sub_size": 64,
-   "sub_t": 1.0
-  }
- },
- {
-  "photo": "pib_both_bridges_train.jpg",
-  "kb": {
-   "z0": 1.0,
-   "z1": 1.1,
-   "fx": 0.5,
-   "fy": 0.45,
-   "tx": 0.5,
-   "ty": 0.45
+  {
+    "photo": "pib_both_bridges_train.jpg",
+    "kb": {
+      "z0": 1.0,
+      "z1": 1.14,
+      "fx": 0.5,
+      "fy": 0.45,
+      "tx": 0.5,
+      "ty": 0.45
+    },
+    "dim": 70,
+    "credit": "फ़ोटो: PIB, भारत सरकार",
+    "overlay": {
+      "type": "title",
+      "main": "भारत का पहला वर्टिकल लिफ़्ट समुद्री रेल पुल",
+      "size": 54,
+      "sub": "उद्घाटन · 6 अप्रैल 2025",
+      "sub_size": 56,
+      "sub_t": 1.2
+    }
   },
-  "end_card": true
- }
+  {
+    "photo": "old_bridge_remains.jpg",
+    "kb": {
+      "z0": 1.12,
+      "z1": 1.0,
+      "fx": 0.5,
+      "fy": 0.5,
+      "tx": 0.5,
+      "ty": 0.5
+    },
+    "dim": 45,
+    "sepia": 0.45,
+    "credit": "फ़ोटो: Historical Trains (CC0)",
+    "overlay": {
+      "type": "stamp",
+      "text": "बंद",
+      "size": 110,
+      "y": 300
+    }
+  },
+  {
+    "photo": "pib_both_bridges_towers.jpg",
+    "kb": {
+      "z0": 1.15,
+      "z1": 1.0,
+      "fx": 0.5,
+      "fy": 0.45,
+      "tx": 0.5,
+      "ty": 0.45
+    },
+    "dim": 80,
+    "credit": "फ़ोटो: PIB, भारत सरकार",
+    "overlay": {
+      "type": "title",
+      "main": "TWO GENERATIONS.",
+      "size": 72,
+      "sub": "ONE SEA.",
+      "sub_size": 64,
+      "sub_t": 1.0
+    }
+  },
+  {
+    "photo": "pib_both_bridges_train.jpg",
+    "kb": {
+      "z0": 1.0,
+      "z1": 1.1,
+      "fx": 0.5,
+      "fy": 0.45,
+      "tx": 0.5,
+      "ty": 0.45
+    },
+    "end_card": true
+  }
 ]

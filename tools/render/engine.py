@@ -4,7 +4,7 @@ Out: episodes/NN/build/baseI.mp4
 Run: python3 tools/render/engine.py episodes/NN I   (one scene per invocation)"""
 import json, os, subprocess, sys, math, re
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageFilter, ImageOps
 
 d = sys.argv[1]; I = int(sys.argv[2])
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -76,14 +76,27 @@ def caption(img,I,t):
         if t<acc+L+0.0001: cur=c; break
         acc+=L
     f=F(42); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
-    ws=[tmp.textlength(x,font=f) for x in cur]; sw=tmp.textlength(" ",font=f); tw=sum(ws)+sw*(len(cur)-1)
-    bw=min(tw+56,W-60); x0=(W-bw)/2; y=1262; bh=72
+    def lay(words):
+        ws=[tmp.textlength(x,font=f) for x in words]; sw=tmp.textlength(" ",font=f)
+        return ws, sw, sum(ws)+sw*(len(words)-1)
+    ws,sw,tw=lay(cur)
+    lines=[cur]
+    if tw>W-160 and len(cur)>1:
+        best=None
+        for k in range(1,len(cur)):
+            t1=lay(cur[:k])[2]; t2=lay(cur[k:])[2]
+            if t1<=W-160 and t2<=W-160 and (best is None or abs(t1-t2)<best[0]): best=(abs(t1-t2),k)
+        if best: lines=[cur[:best[1]],cur[best[1]:]]
+    lws=[lay(l)[2] for l in lines]
+    bw=min(max(lws)+56,W-60); x0=(W-bw)/2; y=1262; bh=72 if len(lines)==1 else 132
     box=Image.new("RGBA",(W,H),(0,0,0,0)); ImageDraw.Draw(box).rounded_rectangle((x0,y,x0+bw,y+bh),24,fill=(0,0,0,128))
     box=box.filter(ImageFilter.GaussianBlur(5))
-    ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov); x=(W-tw)/2
-    for wd,w in zip(cur,ws):
-        key=any(k in wd for k in KEY)
-        dd.text((x,y+11),wd,font=f,fill=((255,255,255,255) if key else YEL)); x+=w+sw
+    ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov)
+    for li,l in enumerate(lines):
+        ws,sw,_=lay(l); x=(W-lws[li])/2
+        for wd,w in zip(l,ws):
+            key=any(k in wd for k in KEY)
+            dd.text((x,y+11+li*56),wd,font=f,fill=((255,255,255,255) if key else YEL)); x+=w+sw
     return Image.alpha_composite(Image.alpha_composite(img.convert("RGBA"),box),ov)
 def credit(img,text):
     if not text: return img
@@ -113,6 +126,9 @@ for fr in range(n):
         if sc.get("sepia"):
             g=ImageOps.colorize(im.convert("L"),"#241a10","#f2e3c2").convert("RGBA")
             im=Image.blend(im,g,sc["sepia"])
+            im=ImageEnhance.Contrast(im).enhance(2.0)
+        else:
+            im=ImageEnhance.Contrast(im).enhance(1.2)
         im=dim(im,sc.get("dim",40))
     im=caption(im,I,t); im=credit(im,sc.get("credit",""))
     a=1.0
