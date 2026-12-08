@@ -59,6 +59,7 @@ Priority 1 = official VIDEO footage (PIB / Indian Railways / zonal railway sites
 - 2-photos: downloads Commons files listed in meta.json, re-verifies licence against allow-list (CC0, CC BY, CC BY-SA, Public domain, GODL-India), retries on HTTP 429. Writes photos_licences.json per episode: original file URL, Commons page, creator, licence name/version, attribution text, download timestamp, SHA-256 per photo.
 - 3-voice: Sarvam bulbul:v3, speaker Shubh, hi-IN, one request per line, pace 0.92x applied with ffmpeg atempo (no regeneration for pace). Writes voice_manifest.json: narration text, Sarvam settings, duration and SHA-256 per segment. If a line's text changes, the segment is flagged stale and the run refuses until the owner re-approves (approved=YES + force=YES regenerates only stale segments). Gate: approved=YES (owner's script approval).
 - 4-render: engine.py draws the base layer (ken burns moves, 42 px yellow subtitles on a feathered black box at y=1262, white keywords, per-scene photo credit, 3 s silent end card). overlays.py turns overlay specs (bars, counters, pills, title, stamp, route, diagram) into HTML/GSAP pages rendered to transparent WebM by the HyperFrames CLI. build.py concatenates, places overlays at scene starts, mixes voice + music (0.14 volume), outputs 1080x1920 mp4.
+- 4c motion check (tools/motion_check.py, runs inside 4-render after overlays, before assembly): every animated overlay (scherzer/lift/sensor) must show real frame-to-frame motion, and per-scene `overlay.asserts` in scenes.json forbid implausible movement (e.g. no bridge-leaf colour below the waterline y at any sampled timestamp).
 - 4d quality gate (tools/quality_gate.py and tools/frame_gate.py (per-scene STRONG/OK/WEAK frame analysis: blur, grey veil, black/frozen frames, static holds, subtitle presence/legibility/progression, overlay motion energy; WEAK blocks), runs inside 4-render after assembly): 1080x1920; audio/video durations match; total == voice + exactly 3s end card; no missing photos/audio; no black frames (scene midpoints sampled); subtitle and credit boxes inside safe margins (renderer constants).
 - 5-post: posts final.mp4 + title + description to the Apps Script poster with series=bharat, which uploads to YouTube public at once. Gate: post=yes typed per episode.
 
@@ -86,6 +87,9 @@ Priority 1 = official VIDEO footage (PIB / Indian Railways / zonal railway sites
 
 ## Future
 - Format D (timeline) overlay type. Format A real map data (OSM). Hindi titles via a base64 paste in the poster. Optional Drive review step before posting.
+
+## Defect registry
+- CHECKLIST.md records every defect caught so far (Pamban v1-v7), its root cause, and the automated gate or manual review that now guards it. Extend it with every new defect and, where possible, add an automated check in the same change.
 
 ## Glossary
 - Scene: one script line plus its visuals; the last scene is the silent end card.

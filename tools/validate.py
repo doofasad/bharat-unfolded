@@ -19,6 +19,13 @@ for p in meta["photos"]:
     for k in ("author", "licence", "source"):
         if not p.get(k): bad.append(f"photo {p.get('file')} missing {k}")
 if not meta.get("music", {}).get("author"): bad.append("music credit missing")
+# design rule (defect registry #10): the lift diagram must sit on a plain dark backdrop, never on a photo
+scj = os.path.join(d, "scenes.json")
+if os.path.exists(scj):
+    for i, sc in enumerate(json.load(open(scj, encoding="utf-8"))):
+        ov = sc.get("overlay") or {}
+        if ov.get("type") == "lift" and sc.get("photo"):
+            bad.append(f"scene {i}: lift diagram must sit on a plain dark backdrop (remove photo)")
 for b in bad: print("FAIL:", b)
 print("OK" if not bad else "BLOCKED")
 sys.exit(1 if bad else 0)

@@ -66,7 +66,9 @@ def chunks(text):
     while len(parts)>3:
         i=min(range(len(parts)-1), key=lambda j: len(parts[j])+len(parts[j+1]))
         parts[i:i+2]=[parts[i]+" "+parts[i+1]]
-    return [p.split(" ") for p in parts]
+    out=[p.split(" ") for p in parts]
+    assert all(isinstance(c,list) for c in out), "caption chunks must be word lists, not strings - drawing chars singly breaks raqm Devanagari shaping (dotted circles)"
+    return out
 YEL=(255,225,0,255)
 def caption(img,I,t):
     if not S[I]: return img

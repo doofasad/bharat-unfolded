@@ -90,12 +90,12 @@ tl.to(v{k},{{v:{c["target"]},duration:1.5,ease:"power2.out",onUpdate(){{document
         if ty=="scherzer":
             svg=f'''<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">{water}
 <rect x="70" y="1000" width="370" height="40" fill="#7f93a8"/>{truss(70,930,370,70,"#9fb4c8")}
-<circle cx="810" cy="1030" r="12" fill="#222"/>
+<path d="M756,1042 A68 68 0 0 1 864,1042" fill="none" stroke="#7f93a8" stroke-width="6"/><circle cx="810" cy="1030" r="12" fill="#222"/>
 <g id="leaf"><rect x="440" y="1000" width="370" height="40" fill="#d98f00"/>{truss(440,930,370,70,"#ffaa00")}</g>
 <g id="gap" opacity="0"><text x="470" y="1130" fill="#fff" font-size="42" font-family="DevaBold">जहाज़ के लिए रास्ता खुलता था</text></g></svg>'''
-            pills_='<div id="p1" class="pill navy" style="top:640px;font-size:52px">16 लोग · हाथ से लीवर घुमाते थे</div>'
+            pills_='<div id="p1" class="pill navy" style="top:480px;font-size:52px">16 लोग · हाथ से लीवर घुमाते थे</div>'
             js='''tl.fromTo("#p1",{opacity:0,y:40},{opacity:1,y:0,duration:.4},0.3);
-tl.to("#leaf",{rotation:-68,svgOrigin:"810 1030",duration:2.6,ease:"power2.inOut"},1.2);
+tl.to("#leaf",{rotation:68,svgOrigin:"810 1030",duration:2.6,ease:"power2.inOut"},1.2);
 tl.to("#gap",{opacity:1,duration:.4},3.9);
 tl.fromTo("#nt",{opacity:0},{opacity:1,duration:.4},0.2);'''
             return svg+pills_+note, js

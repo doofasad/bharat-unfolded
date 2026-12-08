@@ -22,6 +22,8 @@ jobs:
           for i in $(seq 0 $((N-1))); do python3 tools/render/engine.py "episodes/${{ inputs.episode }}" $i; done
       - name: Overlays (HTML/GSAP -> MOV alpha)
         run: python3 tools/render/overlays.py "episodes/${{ inputs.episode }}"
+      - name: Motion check (overlay movement + plausibility asserts)
+        run: python3 tools/motion_check.py "episodes/${{ inputs.episode }}"
       - name: Assemble final.mp4
         run: python3 tools/render/build.py "episodes/${{ inputs.episode }}"
       - name: Quality gate

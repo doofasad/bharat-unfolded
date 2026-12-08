@@ -86,7 +86,8 @@
     "sepia": 0.45,
     "credit": "फ़ोटो: Historical Trains (CC0)",
     "overlay": {
-      "type": "scherzer"
+      "type": "scherzer",
+      "asserts": [{"color": "#ffaa00", "not_below": 1040}]
     }
   },
   {
@@ -143,7 +144,8 @@
     },
     "dim": 70,
     "overlay": {
-      "type": "lift"
+      "type": "lift",
+      "asserts": [{"color": "#ffaa00", "not_below": 1042}]
     }
   },
   {
