@@ -45,16 +45,16 @@
    ]
   },
   {
-   "claim": "India's first vertical-lift sea bridge",
+   "claim": "India's first vertical-lift sea bridge, inaugurated 6 April 2025",
    "unit": "record",
    "sources": [
     {
-     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2209846&lang=2&reg=3",
-     "publisher": "PIB"
+     "url": "https://nsearchives.nseindia.com/annual_reports/AR_27588_RVNL_2024_2025_U_22082025200603.pdf",
+     "publisher": "RVNL Annual Report 2024-25"
     },
     {
-     "url": "https://www.business-standard.com/india-news/pamban-bridge-inauguration-rameswaram-india-first-vertical-lift-sea-bridge-125040600240_1.html",
-     "publisher": "Business Standard"
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-lays-foundation-stone-inaugurates-development-works-worth-over-%e2%82%b98300-crore-in-rameswaram-tamil-nadu/",
+     "publisher": "PMO"
     }
    ]
   },
@@ -87,7 +87,21 @@
    ]
   },
   {
-   "claim": "Trains stopped on old bridge in December 2022, then permanently stopped",
+   "claim": "Trains suspended 23 December 2022 after sensor red alert",
+   "unit": "date",
+   "sources": [
+    {
+     "url": "https://timesofindia.indiatimes.com/city/chennai/trains-cancelled-partially-after-pamban-rail-bridge-sensors-send-red-alert/articleshow/96458247.cms",
+     "publisher": "Times of India"
+    },
+    {
+     "url": "https://www.thehindu.com/news/cities/Madurai/technical-snag-on-pamban-sea-bridge/article66298727.ece",
+     "publisher": "The Hindu"
+    }
+   ]
+  },
+  {
+   "claim": "Rail traffic on the old bridge permanently stopped (Southern Railway, Feb 2023)",
    "unit": "date",
    "sources": [
     {
@@ -95,8 +109,8 @@
      "publisher": "The Hindu"
     },
     {
-     "url": "https://www.newindianexpress.com/states/tamil-nadu/2022/Dec/30/train-services-on-pamban-bridge-suspended-till-january-10-2533289.html",
-     "publisher": "Indian Express"
+     "url": "https://english.mathrubhumi.com/news/india/railway-department-stops-traffic-on-pamban-bridge-to-be-converted-to-historical-monument-50543609",
+     "publisher": "Mathrubhumi"
     }
    ]
   }
@@ -148,10 +162,13 @@
   "हाथ",
   "कंप्यूटर",
   "2022",
+  "2025",
+  "अप्रैल",
   "बंद",
   "रामेश्वरम",
   "नया",
   "पुराना",
-  "जहाज़"
+  "जहाज़",
+  "सेंसर"
  ]
 }
