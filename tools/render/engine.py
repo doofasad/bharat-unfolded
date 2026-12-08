@@ -66,7 +66,7 @@ def chunks(text):
     while len(parts)>3:
         i=min(range(len(parts)-1), key=lambda j: len(parts[j])+len(parts[j+1]))
         parts[i:i+2]=[parts[i]+" "+parts[i+1]]
-    return parts
+    return [p.split(" ") for p in parts]
 YEL=(255,225,0,255)
 def caption(img,I,t):
     if not S[I]: return img
