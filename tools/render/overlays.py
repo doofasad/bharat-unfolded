@@ -89,13 +89,17 @@ tl.to(v{k},{{v:{c["target"]},duration:1.5,ease:"power2.out",onUpdate(){{document
         note='<div class="pill white" style="top:1760px;font-size:30px;opacity:0" id="nt">(समझाने के लिए चित्रण)</div>'
         if ty=="scherzer":
             svg=f'''<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">{water}
-<rect x="70" y="1000" width="370" height="40" fill="#7f93a8"/>{truss(70,930,370,70,"#9fb4c8")}
-<path d="M756,1042 A68 68 0 0 1 864,1042" fill="none" stroke="#7f93a8" stroke-width="6"/><circle cx="810" cy="1030" r="12" fill="#222"/>
-<g id="leaf"><rect x="440" y="1000" width="370" height="40" fill="#d98f00"/>{truss(440,930,370,70,"#ffaa00")}</g>
-<g id="gap" opacity="0"><text x="470" y="1130" fill="#fff" font-size="42" font-family="DevaBold">जहाज़ के लिए रास्ता खुलता था</text></g></svg>'''
+<rect x="40" y="1000" width="260" height="40" fill="#7f93a8"/>{truss(40,930,260,70,"#9fb4c8",4)}
+<rect x="780" y="1000" width="260" height="40" fill="#7f93a8"/>{truss(780,930,260,70,"#9fb4c8",4)}
+<path d="M252,1042 A60 60 0 0 1 348,1042" fill="none" stroke="#7f93a8" stroke-width="6"/><circle cx="300" cy="1030" r="12" fill="#222"/>
+<path d="M732,1042 A60 60 0 0 1 828,1042" fill="none" stroke="#7f93a8" stroke-width="6"/><circle cx="780" cy="1030" r="12" fill="#222"/>
+<g id="leafL"><rect x="300" y="1000" width="240" height="40" fill="#d98f00"/>{truss(300,930,240,70,"#ffaa00",4)}</g>
+<g id="leafR"><rect x="540" y="1000" width="240" height="40" fill="#d98f00"/>{truss(540,930,240,70,"#ffaa00",4)}</g>
+<g id="gap" opacity="0"><text x="540" y="1130" text-anchor="middle" fill="#fff" font-size="42" font-family="DevaBold">जहाज़ के लिए रास्ता खुलता था</text></g></svg>'''
             pills_='<div id="p1" class="pill navy" style="top:480px;font-size:52px">16 लोग · हाथ से लीवर घुमाते थे</div>'
             js='''tl.fromTo("#p1",{opacity:0,y:40},{opacity:1,y:0,duration:.4},0.3);
-tl.to("#leaf",{rotation:68,svgOrigin:"810 1030",duration:2.6,ease:"power2.inOut"},1.2);
+tl.to("#leafL",{rotation:-68,svgOrigin:"300 1030",duration:2.6,ease:"power2.inOut"},1.2);
+tl.to("#leafR",{rotation:68,svgOrigin:"780 1030",duration:2.6,ease:"power2.inOut"},1.2);
 tl.to("#gap",{opacity:1,duration:.4},3.9);
 tl.fromTo("#nt",{opacity:0},{opacity:1,duration:.4},0.2);'''
             return svg+pills_+note, js

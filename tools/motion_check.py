@@ -7,6 +7,8 @@ For every scene with an animated overlay (scherzer / lift / sensor):
       {"color": "#ffaa00", "not_below": 1040}  -> no pixel near `color` may
       appear below that y in any sampled frame. Catches physically implausible
       motion such as a bridge leaf dipping under its own waterline.
+      {"mirror_motion": true}  -> the left and right halves of the overlay must
+      EACH show frame-to-frame motion: both movable halves animate, mirrored.
 
 Run: python3 tools/motion_check.py episodes/NN   (exit 1 blocks the render)
 """
@@ -46,6 +48,13 @@ for i, sc in enumerate(SC):
     if max(diffs) < 0.5:
         bad.append(f"S{i}: animated overlay shows no motion across samples (max diff {max(diffs):.2f})")
     for a in ov.get("asserts", []):
+        if a.get("mirror_motion"):
+            half = frames[0].shape[1] // 2
+            for side, slc in (("left", slice(0, half)), ("right", slice(half, None))):
+                dd = [float(np.abs(frames[k + 1][:, slc, :] - frames[k][:, slc, :]).mean()) for k in range(len(frames) - 1)]
+                if max(dd) < 0.5:
+                    bad.append(f"S{i}: {side} half of overlay shows no motion - both movable halves must animate, mirrored (max diff {max(dd):.2f})")
+            continue
         rgb = tuple(int(a["color"][j:j + 2], 16) for j in (1, 3, 5))
         for t, fr in zip(ts, frames):
             dist = np.abs(fr[:, :, :3] - np.array(rgb)).max(axis=2)

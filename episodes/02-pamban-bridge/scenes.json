@@ -87,7 +87,7 @@
     "credit": "फ़ोटो: Historical Trains (CC0)",
     "overlay": {
       "type": "scherzer",
-      "asserts": [{"color": "#ffaa00", "not_below": 1040}]
+      "asserts": [{"color": "#ffaa00", "not_below": 1040}, {"mirror_motion": true}]
     }
   },
   {
