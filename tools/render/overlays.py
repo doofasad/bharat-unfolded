@@ -92,7 +92,7 @@ for i, sc in enumerate(S):
 {body}
 </div><script>const tl=gsap.timeline({{paused:true}});{js}
 window.__timelines={{"main":tl}};tl.seek(0);</script></body></html>''')
-    r = subprocess.run(["npx", "--yes", "hyperframes@0.10.23", "render", "index.html", "-o", "out.webm"], cwd=sd, capture_output=True, text=True)
+    r = subprocess.run(["npx", "--yes", "hyperframes@0.10.23", "render", ".", "-o", "out.webm", "--format", "webm", "-f", "30"], cwd=sd, capture_output=True, text=True)
     if r.returncode != 0: print(r.stdout[-500:], r.stderr[-500:]); raise SystemExit(f"hyperframes failed on scene {i}")
     shutil.move(os.path.join(sd, "out.webm"), os.path.join(d, "build", f"ov{i}.webm"))
     made.append(i)
