@@ -27,9 +27,7 @@ for j, i in enumerate(sorted(ov)):
 cmd += ["-filter_complex", ";".join(fc), "-map", last, "-c:v","libx264","-preset","veryfast","-crf","14","-pix_fmt","yuv420p", os.path.join(B,"comp.mp4")] if fc else ["-c","copy", os.path.join(B,"comp.mp4")]
 subprocess.run(cmd, check=True)
 voice = os.path.join(B, "voice.wav")
-parts = [os.path.join(d, "audio", f"seg{i}.wav") for i in range(len(D) - 1)]
-sil = os.path.join(B, "sil.wav")
-subprocess.run(["ffmpeg","-y","-v","error","-f","lavfi","-i","anullsrc=r=24000:cl=mono","-t","3","-q:a","9","-acodec","libmp3lame",sil.replace(".wav",".mp3")], check=True)
+parts = [os.path.abspath(os.path.join(d, "audio", f"seg{i}.wav")) for i in range(len(D) - 1)]
 vl = os.path.join(B, "vlist.txt"); open(vl, "w").write("".join(f"file '{p}'\n" for p in parts))
 subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",vl,"-c","copy",voice.replace(".wav","_raw.wav")], check=True)
 subprocess.run(["ffmpeg","-y","-v","error","-i",voice.replace(".wav","_raw.wav"),"-af","apad","-t",str(sum(D)),voice], check=True)
