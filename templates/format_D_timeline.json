@@ -1,0 +1,9 @@
+{"format": "D", "name": "Timeline", "use": "projects that took years", "scenes": [
+ {"line": "hook", "visual": "finished still", "overlay": "title_pill"},
+ {"line": "setup", "visual": "timeline axis draws", "overlay": "timeline"},
+ {"line": "fact1", "visual": "year marker 1 with still", "overlay": "year_marker"},
+ {"line": "fact2", "visual": "year marker 2 with still", "overlay": "year_marker"},
+ {"line": "fact3", "visual": "year marker 3 with still", "overlay": "year_marker"},
+ {"line": "twist", "visual": "total years counter", "overlay": "counter"},
+ {"line": "question", "visual": "finished still", "overlay": "none"}
+]}

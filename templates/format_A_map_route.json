@@ -1,0 +1,9 @@
+{"format": "A", "name": "Map route animation", "use": "routes, rail links, how far", "scenes": [
+ {"line": "hook", "visual": "map outline (no Kashmir borders, route line only) draws start to end", "overlay": "route_line", "stops": ["start", "mid", "end"]},
+ {"line": "setup", "visual": "route continues, labels pop in", "overlay": "labels"},
+ {"line": "fact1", "visual": "zoom to stop 1 with counter", "overlay": "counter"},
+ {"line": "fact2", "visual": "zoom to stop 2", "overlay": "counter"},
+ {"line": "fact3", "visual": "route totals card", "overlay": "record_card"},
+ {"line": "twist", "visual": "highlight surprise segment", "overlay": "pills"},
+ {"line": "question", "visual": "photo with slow zoom", "overlay": "none"}
+], "notes": "Maps are drawn from our own data or OpenStreetMap-licensed (ODbL, credit required). No disputed borders."}

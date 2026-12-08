@@ -1,0 +1,115 @@
+"""Stage 3a: base layer. Ken Burns photo moves + subtitles + credit, one mp4 per scene.
+In:  episodes/NN/scenes.json, script.json, durs.json, photos/, ../../assets/fonts
+Out: episodes/NN/build/baseI.mp4
+Run: python3 tools/render/engine.py episodes/NN I   (one scene per invocation)"""
+import json, os, subprocess, sys, math
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+d = sys.argv[1]; I = int(sys.argv[2])
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+FD = os.path.join(ROOT, "assets", "fonts")
+_LAT = os.path.join(FD, "NotoSans-Bold.ttf"); _DEV = os.path.join(FD, "NotoSansDevanagari-Bold.ttf")
+_c = {}
+def _lf(n):
+    if n not in _c: _c[n] = ImageFont.truetype(_LAT, n)
+    return _c[n]
+def _runs(text):
+    out=[];cur="";cd=None
+    for ch in text:
+        dv=("\u0900"<=ch<="\u097f") or ch in "\u200c\u200d"
+        if ch in " ,.:-()0123456789": cur+=ch; continue
+        if cd is None or dv==cd: cur+=ch; cd=dv
+        else: out.append((cur,cd)); cur=ch; cd=dv
+    out.append((cur, cd if cd is not None else True)); return out
+class _D:
+    def __init__(s, im): s.d=_Orig(im)
+    def textlength(s, text, font=None):
+        return sum(s.d.textlength(t, font=(font if dv else _lf(font.size))) for t,dv in _runs(text))
+    def text(s, xy, text, font=None, fill=None, **k):
+        x,y=xy
+        for t,dv in _runs(text):
+            f=font if dv else _lf(font.size)
+            s.d.text((x,y),t,font=f,fill=fill); x+=s.d.textlength(t,font=f)
+    def __getattr__(s,n): return getattr(s.d,n)
+_Orig=ImageDraw.Draw
+ImageDraw.Draw=lambda im,*a,**k:_D(im)
+
+W,H,FPS=1080,1920,30
+S=json.load(open(os.path.join(d,"script.json"),encoding="utf-8"))+[None]
+D=json.load(open(os.path.join(d,"durs.json")))+[3.0]
+SC=json.load(open(os.path.join(d,"scenes.json"),encoding="utf-8"))
+KEY=json.load(open(os.path.join(d,"meta.json"),encoding="utf-8")).get("keywords",[])
+F=lambda n:ImageFont.truetype(_DEV,n)
+def ease(x): x=min(max(x,0),1); return 1-(1-x)**3
+def kb(im,t,z0,z1,fx,fy,tx,ty):
+    iw,ih=im.size; base=min(iw/W,ih/H); cw,ch=W*base,H*base
+    z=z0+(z1-z0)*t; cw/=z; ch/=z
+    cx=(fx+(tx-fx)*t)*iw; cy=(fy+(ty-fy)*t)*ih
+    x0=min(max(cx-cw/2,0),iw-cw); y0=min(max(cy-ch/2,0),ih-ch)
+    return im.crop((int(x0),int(y0),int(x0+cw),int(y0+ch))).resize((W,H),Image.BILINEAR)
+def dim(im,a): return Image.alpha_composite(im,Image.new("RGBA",(W,H),(0,0,0,a)))
+def wrap(dd,text,font,maxw):
+    ls=[];cur=""
+    for w in text.split(" "):
+        t=(cur+" "+w).strip()
+        if dd.textlength(t,font=font)<=maxw: cur=t
+        else: ls.append(cur); cur=w
+    ls.append(cur); return ls
+def chunks(text):
+    w=text.split(" "); n=max(1,math.ceil(len(w)/4)); base=len(w)//n; ex=len(w)%n; out=[]; i=0
+    for k in range(n):
+        m=base+(1 if k<ex else 0); out.append(w[i:i+m]); i+=m
+    return out
+YEL=(255,225,0,255)
+def caption(img,I,t):
+    if not S[I]: return img
+    ch=chunks(S[I]); sp=D[I]-0.3; tot=sum(len("".join(c)) for c in ch); acc=0.0; cur=ch[-1]
+    for c in ch:
+        L=len("".join(c))/tot*sp
+        if t<acc+L+0.0001: cur=c; break
+        acc+=L
+    f=F(42); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
+    ws=[tmp.textlength(x,font=f) for x in cur]; sw=tmp.textlength(" ",font=f); tw=sum(ws)+sw*(len(cur)-1)
+    bw=min(tw+56,W-60); x0=(W-bw)/2; y=1262; bh=72
+    box=Image.new("RGBA",(W,H),(0,0,0,0)); ImageDraw.Draw(box).rounded_rectangle((x0,y,x0+bw,y+bh),24,fill=(0,0,0,128))
+    box=box.filter(ImageFilter.GaussianBlur(5))
+    ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov); x=(W-tw)/2
+    for wd,w in zip(cur,ws):
+        key=any(k in wd for k in KEY)
+        dd.text((x,y+11),wd,font=f,fill=((255,255,255,255) if key else YEL)); x+=w+sw
+    return Image.alpha_composite(Image.alpha_composite(img.convert("RGBA"),box),ov)
+def credit(img,text):
+    if not text: return img
+    ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov); f=F(28)
+    w=dd.textlength(text,font=f); dd.rounded_rectangle((30,1830,50+w+20,1885),14,fill=(0,0,0,140))
+    dd.text((50,1840),text,font=f,fill=(230,230,230,255))
+    return Image.alpha_composite(img,ov)
+
+sc=SC[I]; dur=D[I]
+ph=sc.get("photo")
+im0=Image.open(os.path.join(d,"photos",ph)).convert("RGB") if ph else Image.new("RGB",(W,H),(16,20,28))
+if max(im0.size) > 2600:
+    r = 2600 / max(im0.size); im0 = im0.resize((int(im0.size[0]*r), int(im0.size[1]*r)), Image.LANCZOS)
+k=sc.get("kb",{"z0":1.0,"z1":1.12,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.5})
+os.makedirs(os.path.join(d,"build"),exist_ok=True)
+enc=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","veryfast","-crf","14","-pix_fmt","yuv420p",os.path.join(d,"build",f"base{I}.mp4")],stdin=subprocess.PIPE)
+n=int(round(dur*FPS))
+for fr in range(n):
+    t=fr/FPS; p=fr/max(n-1,1)
+    if sc.get("end_card"):
+        im=kb(im0,p,1.0,1.1,k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA").filter(ImageFilter.GaussianBlur(6))
+        im=dim(im,150); dd=ImageDraw.Draw(im); f=F(88)
+        t1="BHARAT UNFOLDED"; w=dd.textlength(t1,font=f); dd.text(((W-w)/2,800),t1,font=f,fill=(255,170,0,255))
+        f=F(72); t2="Follow for more"; w=dd.textlength(t2,font=f); dd.text(((W-w)/2,980),t2,font=f,fill=(255,255,255,255))
+    else:
+        im=dim(kb(im0,p,k["z0"],k["z1"],k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA"),sc.get("dim",40))
+    im=caption(im,I,t); im=credit(im,sc.get("credit",""))
+    a=1.0
+    if I==0: a=min(1,t/0.2)
+    if I==len(SC)-1: a=min(1,max(0,(dur-t)/0.5))
+    arr=np.asarray(im.convert("RGB"))
+    if a<1: arr=(arr*a).astype(np.uint8)
+    enc.stdin.write(arr.tobytes())
+enc.stdin.close(); enc.wait()
+print("base",I,"ok",dur)

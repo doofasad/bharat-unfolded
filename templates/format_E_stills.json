@@ -1,0 +1,9 @@
+{"format": "E", "name": "Licensed stills with slow zoom", "use": "default, when good free photos exist", "scenes": [
+ {"line": "hook", "visual": "best still, slow push", "overlay": "none"},
+ {"line": "setup", "visual": "location still", "overlay": "location_callout"},
+ {"line": "fact1", "visual": "still", "overlay": "counter"},
+ {"line": "fact2", "visual": "still", "overlay": "pills"},
+ {"line": "fact3", "visual": "still", "overlay": "title_pill"},
+ {"line": "twist", "visual": "still", "overlay": "route_line"},
+ {"line": "question", "visual": "final still", "overlay": "none"}
+], "rules": "Every photo needs author, licence and source in credits. Credit alone is not permission. No news-site images, no downloaded YouTube clips."}

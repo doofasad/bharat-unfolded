@@ -1,0 +1,115 @@
+{
+ "title": "Pamban Bridge: India's 100-Year Sea Bridge Gets a New Life | Bharat Unfolded #Shorts",
+ "format": "E+B",
+ "facts": [
+  {
+   "claim": "Old Pamban bridge opened 24 February 1914, India's first sea bridge",
+   "unit": "date",
+   "sources": [
+    "https://www.thehindu.com/news/national/tamil-nadu/all-you-need-to-know-about-pamban-rail-bridge/article69407297.ece",
+    "https://indianexpress.com/article/explained/new-pamban-bridge-1964-cyclone-9920845/"
+   ]
+  },
+  {
+   "claim": "New Pamban Bridge is 2.08 km long",
+   "unit": "km",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2118700&lang=1&reg=3",
+    "https://www.hindustantimes.com/india-news/pm-modi-inaugurates-indias-first-vertical-lift-sea-bridge-in-rameswaram-new-pamban-bridge-101743925424717.html"
+   ]
+  },
+  {
+   "claim": "72.5 m vertical lift span that rises 17 m",
+   "unit": "m",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2118700&lang=1&reg=3",
+    "https://www.hindustantimes.com/india-news/pm-modi-inaugurates-indias-first-vertical-lift-sea-bridge-in-rameswaram-new-pamban-bridge-101743925424717.html"
+   ]
+  },
+  {
+   "claim": "India's first vertical-lift sea bridge",
+   "unit": "record",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2209846&lang=2&reg=3",
+    "https://www.business-standard.com/india-news/pamban-bridge-inauguration-rameswaram-india-first-vertical-lift-sea-bridge-125040600240_1.html"
+   ]
+  },
+  {
+   "claim": "Old bridge span was opened manually with levers",
+   "unit": "manual",
+   "sources": [
+    "https://indianexpress.com/visual-stories/new-pamban-bridge/index.html",
+    "https://www.thehindu.com/news/national/tamil-nadu/teething-problem-in-vertical-lift-span-of-new-pamban-rail-bridge-leaves-railway-officials-scrambling/article69420050.ece"
+   ]
+  },
+  {
+   "claim": "New bridge lift span is electromechanical and computer controlled",
+   "unit": "auto",
+   "sources": [
+    "https://www.thehindu.com/news/national/tamil-nadu/teething-problem-in-vertical-lift-span-of-new-pamban-rail-bridge-leaves-railway-officials-scrambling/article69420050.ece",
+    "https://indianexpress.com/visual-stories/new-pamban-bridge/index.html"
+   ]
+  },
+  {
+   "claim": "Trains stopped on old bridge in December 2022, then permanently stopped",
+   "unit": "date",
+   "sources": [
+    "https://www.thehindu.com/news/national/tamil-nadu/rail-traffic-on-old-pamban-bridge-permanently-stopped/article66467820.ece",
+    "https://www.newindianexpress.com/states/tamil-nadu/2022/Dec/30/train-services-on-pamban-bridge-suspended-till-january-10-2533289.html"
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "new_bridge_view_2025.jpg",
+   "author": "Vijaya nanthini",
+   "licence": "CC0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_Railways_New_Pamban_Bridge_View.jpg"
+  },
+  {
+   "file": "new_bridge_2024.jpg",
+   "author": "Vijaya nanthini",
+   "licence": "CC0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:New_Pamban_Bridge_Rameswaram_2024.jpg"
+  },
+  {
+   "file": "old_bridge_remains.jpg",
+   "author": "Historical Trains",
+   "licence": "CC0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Old_Pamban_bridge_remains.jpg"
+  },
+  {
+   "file": "old_bridge_panorama.jpg",
+   "author": "Ashwin Kumar",
+   "licence": "CC BY-SA 2.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Pamban_Rail_Bridge_(11875904863).jpg"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "keywords": [
+  "पंबन",
+  "1914",
+  "2.08",
+  "72.5",
+  "17",
+  "पहला",
+  "वर्टिकल",
+  "लिफ़्ट",
+  "हाथ",
+  "कंप्यूटर",
+  "2022",
+  "बंद",
+  "रामेश्वरम",
+  "नया",
+  "पुराना",
+  "जहाज़"
+ ]
+}

@@ -1,0 +1,28 @@
+name: 3-voice
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "Episode folder", default: "01-chenab"}
+      approved: {description: "Type YES: script approved by owner", default: "no"}
+      force: {description: "Type YES to regenerate existing audio (owner only)", default: "no"}
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Approval gate
+        run: test "${{ inputs.approved }}" = "YES"
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: TTS (one request per line, keeps existing audio)
+        env: {SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}}
+        run: |
+          FORCE=""; test "${{ inputs.force }}" = "YES" && FORCE="--force"
+          python3 tools/voice.py "episodes/${{ inputs.episode }}" $FORCE
+      - name: Commit audio
+        run: |
+          git config user.email "actions@github.com"; git config user.name "pipeline"
+          git add "episodes/${{ inputs.episode }}/audio" "episodes/${{ inputs.episode }}/durs.json"
+          git commit -m "voice for ${{ inputs.episode }}" || echo "nothing new"
+          git push

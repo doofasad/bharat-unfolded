@@ -1,0 +1,19 @@
+"""Stage 5: send the approved video to the Shorts Poster (posts public at once for series=bharat).
+In:  episodes/NN/final.mp4, meta.json (title), description from tools/make_description.py
+Gate: run only with explicit post=yes on the workflow (owner approval per episode).
+Needs secrets SHORTS_DRIVE_URL / SHORTS_DRIVE_TOKEN (owner adds them to this repo)."""
+import base64, json, os, subprocess, sys, urllib.parse, urllib.request
+d = sys.argv[1]
+if os.environ.get("CONFIRM_POST") != "yes": print("FAIL: post gate not confirmed (CONFIRM_POST=yes)"); sys.exit(1)
+meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
+num = os.path.basename(d.rstrip("/")).split("-")[0]
+desc = subprocess.check_output([sys.executable, os.path.join(os.path.dirname(__file__), "make_description.py"), d]).decode()
+title = meta["title"][:95]
+name = f"bharat__{num}__" + "".join(c for c in title.split("|")[0].strip() if c.isascii() and (c.isalnum() or c == " ")).strip()[:40] + ".mp4"
+q = urllib.parse.urlencode({"token": os.environ["SHORTS_DRIVE_TOKEN"], "name": name, "test": "0", "series": "bharat", "title": title, "desc": desc})
+body = base64.b64encode(open(os.path.join(d, "final.mp4"), "rb").read())
+req = urllib.request.Request(os.environ["SHORTS_DRIVE_URL"] + "?" + q, data=body, headers={"Content-Type": "text/plain"})
+r = urllib.request.urlopen(req, timeout=600).read().decode()
+print(name); print(r[:300])
+ok = '"ok":true' in r.replace(" ", "") or '"duplicate":true' in r.replace(" ", "")
+sys.exit(0 if ok else 1)

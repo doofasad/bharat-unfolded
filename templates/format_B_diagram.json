@@ -1,0 +1,9 @@
+{"format": "B", "name": "Animated diagram", "use": "how it works, structure, cross sections", "scenes": [
+ {"line": "hook", "visual": "finished object silhouette", "overlay": "title_pill"},
+ {"line": "setup", "visual": "diagram builds layer by layer", "overlay": "labels"},
+ {"line": "fact1", "visual": "dimension arrow with counter", "overlay": "counter"},
+ {"line": "fact2", "visual": "part highlighted", "overlay": "pills"},
+ {"line": "fact3", "visual": "comparison bars", "overlay": "bars"},
+ {"line": "twist", "visual": "cut-away", "overlay": "record_card"},
+ {"line": "question", "visual": "diagram fades to photo", "overlay": "none"}
+], "notes": "Diagrams are our own drawings, no copied figures."}

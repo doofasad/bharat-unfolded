@@ -1,0 +1,25 @@
+[
+ {"photo":"new_bridge_view_2025.jpg","kb":{"z0":1.0,"z1":1.18,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.45},"dim":60,"credit":"फ़ोटो: Vijaya nanthini (CC0)"},
+ {"photo":"old_bridge_panorama.jpg","kb":{"z0":1.0,"z1":1.1,"fx":0.2,"fy":0.5,"tx":0.8,"ty":0.5},"dim":80,"credit":"फ़ोटो: Ashwin Kumar (CC BY-SA 2.0)",
+  "overlay":{"type":"title","main":"पुराना पंबन पुल","sub":"24 फ़रवरी 1914"}},
+ {"photo":"new_bridge_2024.jpg","kb":{"z0":1.0,"z1":1.15,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.5},"dim":60,"credit":"फ़ोटो: Vijaya nanthini (CC0)",
+  "overlay":{"type":"counters","items":[{"y":320,"t":0.8,"target":2.08,"unit":" km","label":" कुल लंबाई"}]}},
+ {"photo":"new_bridge_view_2025.jpg","kb":{"z0":1.1,"z1":1.25,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.5},"dim":100,"credit":"फ़ोटो: Vijaya nanthini (CC0)",
+  "overlay":{"type":"diagram","items":[
+   {"kind":"rect","x":190,"y":900,"w":320,"h":26,"bg":"#96aabe","t":0.2},
+   {"kind":"rect","x":570,"y":900,"w":320,"h":26,"bg":"#96aabe","t":0.2},
+   {"kind":"rect","x":510,"y":900,"w":60,"h":26,"bg":"#ffaa00","t":0.6},
+   {"kind":"arrow","x":540,"y":500,"w":6,"h":380,"t":1.2,"draw":1.4},
+   {"kind":"label","x":300,"y":420,"size":52,"text":"72.5 m का लिफ़्ट स्पैन, 17 m ऊपर","t":2.4},
+   {"kind":"label","x":330,"y":1000,"size":40,"text":"जहाज़ नीचे से गुज़रते हैं","t":3.2}]}},
+ {"photo":"new_bridge_2024.jpg","kb":{"z0":1.15,"z1":1.05,"fx":0.5,"fy":0.45,"tx":0.5,"ty":0.5},"dim":70,"credit":"फ़ोटो: Vijaya nanthini (CC0)",
+  "overlay":{"type":"title","main":"भारत का पहला वर्टिकल लिफ़्ट समुद्री रेल पुल","size":56}},
+ {"photo":"old_bridge_remains.jpg","kb":{"z0":1.0,"z1":1.12,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.5},"dim":80,"credit":"फ़ोटो: Historical Trains (CC0)",
+  "overlay":{"type":"pills","t0":0.5,"step":1.6,"items":[
+   {"text":"पुराना पुल: लीवर से, हाथ से","y":330,"style":"white","size":58},
+   {"text":"नया पुल: बिजली + कंप्यूटर","y":500,"style":"amber","size":58}]}},
+ {"photo":"new_bridge_view_2025.jpg","kb":{"z0":1.0,"z1":1.15,"fx":0.4,"fy":0.5,"tx":0.6,"ty":0.5},"dim":60,"credit":"फ़ोटो: Vijaya nanthini (CC0)"},
+ {"photo":"old_bridge_remains.jpg","kb":{"z0":1.1,"z1":1.0,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.5},"dim":90,"credit":"फ़ोटो: Historical Trains (CC0)",
+  "overlay":{"type":"stamp","text":"बंद","size":110,"y":300}},
+ {"photo":"new_bridge_view_2025.jpg","kb":{"z0":1.0,"z1":1.1,"fx":0.5,"fy":0.45,"tx":0.5,"ty":0.45},"end_card":true}
+]

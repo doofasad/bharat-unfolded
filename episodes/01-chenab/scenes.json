@@ -1,0 +1,23 @@
+[
+ {"photo":"ir1.jpg","kb":{"z0":1.0,"z1":1.2,"fx":0.38,"fy":0.5,"tx":0.5,"ty":0.5},"dim":30,"credit":"फ़ोटो: Indian Railways (indianrailways.gov.in)"},
+ {"photo":"konkan.jpg","kb":{"z0":1.0,"z1":1.18,"fx":0.5,"fy":0.45,"tx":0.5,"ty":0.45},"dim":110,"credit":"फ़ोटो: Konkan Railway (GODL-India)",
+  "overlay":{"type":"bars","v1":359,"v2":330,"h1":540,"h2":497,"unit":" m","label1":"चिनाब ब्रिज","label2":"Eiffel Tower","pill":"लगभग 30 मीटर ऊँचा"}},
+ {"photo":"aer17.jpg","kb":{"z0":1.05,"z1":1.25,"fx":0.35,"fy":0.5,"tx":0.6,"ty":0.5},"dim":0,"credit":"फ़ोटो: Ojhayogesh (CC BY-SA 4.0)",
+  "overlay":{"type":"title","main":"चिनाब ब्रिज","sub":"रियासी, जम्मू-कश्मीर"}},
+ {"photo":"a17b.jpg","kb":{"z0":1.0,"z1":1.15,"fx":0.27,"fy":0.5,"tx":0.37,"ty":0.5},"dim":70,"credit":"फ़ोटो: Ojhayogesh (CC BY-SA 4.0)",
+  "overlay":{"type":"counters","items":[
+   {"y":300,"t":1.2,"target":359,"unit":" m","label":" ऊँचाई (नदी के तल से)"},
+   {"y":500,"t":4.8,"target":1315,"unit":" m","label":" कुल लंबाई"}]}},
+ {"photo":"bak13.jpg","kb":{"z0":1.0,"z1":1.2,"fx":0.5,"fy":0.4,"tx":0.5,"ty":0.45},"dim":30,"credit":"फ़ोटो: B. P. Padha (CC BY-SA 2.0)",
+  "overlay":{"type":"stamp","text":"चुनौती"}},
+ {"photo":"pano16.jpg","kb":{"z0":1.0,"z1":1.12,"fx":0.14,"fy":0.55,"tx":0.86,"ty":0.55},"dim":50,"credit":"फ़ोटो: Ojhayogesh (CC BY-SA 4.0)",
+  "overlay":{"type":"pills","t0":0.55,"step":1.5,"items":[
+   {"text":"गहरी घाटी","y":300},{"text":"हिमालय का पहाड़ी इलाका","y":460},{"text":"तेज़ हवाएँ","y":620},{"text":"भूकंप का ख़तरा","y":780}]}},
+ {"photo":"c16.jpg","kb":{"z0":1.15,"z1":1.0,"fx":0.4,"fy":0.4,"tx":0.45,"ty":0.5},"dim":40,"credit":"फ़ोटो: Ojhayogesh (CC BY-SA 4.0)",
+  "overlay":{"type":"route","stops":["","",""],"title":"निर्माण के दौरान (2016)"}},
+ {"photo":"konkan.jpg","kb":{"z0":1.6,"z1":1.15,"fx":0.5,"fy":0.4,"tx":0.5,"ty":0.4},"dim":70,"credit":"फ़ोटो: Konkan Railway (GODL-India)",
+  "overlay":{"type":"title","main":"दुनिया का सबसे ऊँचा रेलवे arch bridge","size":54}},
+ {"photo":"ir2.jpg","kb":{"z0":1.0,"z1":1.2,"fx":0.47,"fy":0.55,"tx":0.5,"ty":0.55},"dim":20,"credit":"फ़ोटो: Indian Railways (indianrailways.gov.in)",
+  "overlay":{"type":"route","stops":["कटरा","चिनाब ब्रिज","श्रीनगर"],"title":"कश्मीर घाटी, देश के रेल नेटवर्क से जुड़ी"}},
+ {"photo":"konkan.jpg","kb":{"z0":1.0,"z1":1.1,"fx":0.5,"fy":0.45,"tx":0.5,"ty":0.45},"end_card":true}
+]

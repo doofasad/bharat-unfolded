@@ -1,0 +1,8 @@
+{"format": "C", "name": "Number and record cards", "use": "records, comparisons", "scenes": [
+ {"line": "hook", "visual": "licensed still, slow zoom", "overlay": "bars"},
+ {"line": "fact1", "visual": "big counter card", "overlay": "counter"},
+ {"line": "fact2", "visual": "comparison bars with scale label", "overlay": "bars"},
+ {"line": "fact3", "visual": "record card with source tag", "overlay": "record_card"},
+ {"line": "twist", "visual": "still with pills", "overlay": "pills"},
+ {"line": "question", "visual": "still, end", "overlay": "none"}
+]}
