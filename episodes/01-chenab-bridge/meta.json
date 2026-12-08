@@ -6,24 +6,42 @@
    "claim": "359 m above the river bed",
    "unit": "m",
    "sources": [
-    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2134513&lang=1&reg=3",
-    "https://newindiasamachar.pib.gov.in/WriteReadData/flipbook/2025/Feb/1st/English/files/basic-html/page29.html"
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2134513&lang=1&reg=3",
+     "publisher": "PIB"
+    },
+    {
+     "url": "https://indianexpress.com/article/india/chenab-railway-bridge-all-you-need-to-know-10051700/",
+     "publisher": "Indian Express"
+    }
    ]
   },
   {
    "claim": "1,315 m long steel arch bridge",
    "unit": "m",
    "sources": [
-    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2134513&lang=1&reg=3",
-    "https://newindiasamachar.pib.gov.in/WriteReadData/flipbook/2025/Feb/1st/English/files/basic-html/page29.html"
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2134513&lang=1&reg=3",
+     "publisher": "PIB"
+    },
+    {
+     "url": "https://indianexpress.com/article/india/chenab-railway-bridge-all-you-need-to-know-10051700/",
+     "publisher": "Indian Express"
+    }
    ]
   },
   {
    "claim": "Eiffel Tower 330 m",
    "unit": "m",
    "sources": [
-    "https://www.toureiffel.paris/en/news/events/eiffel-tower-grows-330-meters-tall",
-    "https://www.reuters.com/world/europe/eiffel-tower-grows-six-metres-after-new-antenna-attached-2022-03-15/"
+    {
+     "url": "https://www.toureiffel.paris/en/news/events/eiffel-tower-grows-330-meters-tall",
+     "publisher": "Eiffel Tower (official)"
+    },
+    {
+     "url": "https://www.reuters.com/world/europe/eiffel-tower-grows-six-metres-after-new-antenna-attached-2022-03-15/",
+     "publisher": "Reuters"
+    }
    ]
   }
  ],

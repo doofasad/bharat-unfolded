@@ -3,12 +3,13 @@ In:  episodes/NN/script.json (approved by the owner before this runs)
 Out: episodes/NN/audio/segN.wav (0.92x) and durs.json (seconds per line)
 Guard: never regenerates an existing segN.wav unless FORCE=1 is passed explicitly.
 Needs SARVAM_API_KEY in the environment (repo secret, added by the owner)."""
-import json, os, subprocess, sys, urllib.request
+import hashlib, json, os, subprocess, sys, urllib.request
 d = sys.argv[1]; force = len(sys.argv) > 2 and sys.argv[2] == "--force"
 key = os.environ.get("SARVAM_API_KEY")
 if not key: print("FAIL: SARVAM_API_KEY not set"); sys.exit(1)
 lines = json.load(open(os.path.join(d, "script.json"), encoding="utf-8"))
 out = os.path.join(d, "audio"); os.makedirs(out, exist_ok=True)
+SETTINGS = {"model": "bulbul:v3", "speaker": "shubh", "language": "hi-IN", "pace": 0.92, "pace_method": "ffmpeg atempo"}
 def tts(text, dest):
     body = json.dumps({"text": text, "target_language_code": "hi-IN", "speaker": "shubh",
         "model": "bulbul:v3", "output_audio_codec": "wav"}).encode()
@@ -19,14 +20,24 @@ def tts(text, dest):
     open(dest, "wb").write(base64.b64decode(r["audios"][0]))
 def dur(p):
     return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]))
-durs = []
+mp = os.path.join(d, "voice_manifest.json")
+man = json.load(open(mp)) if os.path.exists(mp) else {"settings": SETTINGS, "segments": []}
+man["settings"] = SETTINGS
+stale = [i for i, seg in enumerate(man.get("segments", [])) if i < len(lines) and seg.get("text") != lines[i]]
+if stale and not force:
+    print("FAIL: text changed for segments", stale, "- script approval and force=YES needed to regenerate"); sys.exit(1)
+durs = []; segs = man.get("segments", [])
+while len(segs) < len(lines): segs.append({})
 for i, line in enumerate(lines):
     raw = os.path.join(out, f"raw{i}.wav"); seg = os.path.join(out, f"seg{i}.wav")
-    if os.path.exists(seg) and not force:
+    if os.path.exists(seg) and i not in stale and not force:
         print("keep", seg); durs.append(dur(seg)); continue
-    if not os.path.exists(raw) or force:
+    if not os.path.exists(raw) or force or i in stale:
         print("tts line", i, len(line), "chars"); tts(line, raw)
     subprocess.run(["ffmpeg","-y","-v","error","-i",raw,"-filter:a","atempo=0.92",seg], check=True)
-    durs.append(dur(seg))
+    dd = dur(seg); durs.append(dd)
+    segs[i] = {"text": line, "duration": round(dd, 3), "sha256": hashlib.sha256(open(seg, "rb").read()).hexdigest()}
+man["segments"] = segs
+json.dump(man, open(mp, "w"), ensure_ascii=False, indent=1)
 json.dump(durs, open(os.path.join(d, "durs.json"), "w"))
 print("durs", [round(x,2) for x in durs])

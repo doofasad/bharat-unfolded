@@ -2,7 +2,7 @@ name: 1-validate
 on:
   workflow_dispatch:
     inputs:
-      episode: {description: "Episode folder, e.g. 01-chenab", default: "01-chenab"}
+      episode: {description: "Episode folder, e.g. 01-chenab-bridge", default: "01-chenab-bridge"}
 jobs:
   validate:
     runs-on: ubuntu-latest

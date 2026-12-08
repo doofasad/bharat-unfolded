@@ -2,7 +2,7 @@ name: 3-voice
 on:
   workflow_dispatch:
     inputs:
-      episode: {description: "Episode folder", default: "01-chenab"}
+      episode: {description: "Episode folder", default: "01-chenab-bridge"}
       approved: {description: "Type YES: script approved by owner", default: "no"}
       force: {description: "Type YES to regenerate existing audio (owner only)", default: "no"}
 jobs:

@@ -11,7 +11,10 @@ print("script lines:", len(script), "characters:", n)
 if not 450 <= n <= 750: bad.append(f"script length {n} outside 450-750")
 for f in meta["facts"]:
     need = 2
-    if len(set(f["sources"])) < need: bad.append(f"fact needs {need} sources, has {len(set(f['sources']))}: {f['claim']}")
+    urls = [s["url"] if isinstance(s, dict) else s for s in f["sources"]]
+    pubs = {s.get("publisher","?") for s in f["sources"] if isinstance(s, dict)}
+    if len(set(urls)) < need: bad.append(f"fact needs {need} sources, has {len(set(urls))}: {f['claim']}")
+    if isinstance(f["sources"][0], dict) and len(pubs) < need: bad.append(f"fact sources must be 2 distinct publishers, has {pubs}: {f['claim']}")
 for p in meta["photos"]:
     for k in ("author", "licence", "source"):
         if not p.get(k): bad.append(f"photo {p.get('file')} missing {k}")

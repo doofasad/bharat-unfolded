@@ -2,7 +2,7 @@ name: 5-post
 on:
   workflow_dispatch:
     inputs:
-      episode: {description: "Episode folder", default: "01-chenab"}
+      episode: {description: "Episode folder", default: "01-chenab-bridge"}
       post: {description: "Type yes: owner approves posting THIS episode", default: "no"}
 jobs:
   post:

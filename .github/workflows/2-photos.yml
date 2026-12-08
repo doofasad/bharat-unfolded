@@ -2,7 +2,7 @@ name: 2-photos
 on:
   workflow_dispatch:
     inputs:
-      episode: {description: "Episode folder", default: "01-chenab"}
+      episode: {description: "Episode folder", default: "01-chenab-bridge"}
 jobs:
   photos:
     runs-on: ubuntu-latest
