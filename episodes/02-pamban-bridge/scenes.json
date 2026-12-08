@@ -1,6 +1,6 @@
 [
  {
-  "photo": "new_bridge_view_2025.jpg",
+  "photo": "pib_both_bridges_train.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.4,
@@ -10,7 +10,7 @@
    "ty": 0.5
   },
   "dim": 70,
-  "credit": "फ़ोटो: Vijaya nanthini (CC0)",
+  "credit": "फ़ोटो: PIB, भारत सरकार",
   "overlay": {
    "type": "title",
    "main": "एक ही समुद्र",
@@ -24,13 +24,13 @@
   "photo": "old_bridge_panorama.jpg",
   "kb": {
    "z0": 1.0,
-   "z1": 1.15,
+   "z1": 1.06,
    "fx": 0.3,
    "fy": 0.5,
-   "tx": 0.55,
+   "tx": 0.3,
    "ty": 0.5
   },
-  "dim": 70,
+  "dim": 50,
   "sepia": 0.55,
   "credit": "फ़ोटो: Ashwin Kumar (CC BY-SA 2.0)",
   "overlay": {
@@ -38,16 +38,16 @@
    "items": [
     {
      "kind": "rect",
-     "x": 400,
-     "y": 840,
-     "w": 280,
-     "h": 130,
-     "bg": "rgba(255,225,0,0.35)",
-     "t": 2.0
+     "x": 700,
+     "y": 150,
+     "w": 360,
+     "h": 950,
+     "border": "4px solid #ffe100",
+     "t": 2.2
     },
     {
      "kind": "label",
-     "x": 300,
+     "x": 200,
      "y": 150,
      "size": 80,
      "text": "पुराना पंबन पुल",
@@ -55,7 +55,7 @@
     },
     {
      "kind": "label",
-     "x": 330,
+     "x": 230,
      "y": 270,
      "size": 56,
      "text": "24 फ़रवरी 1914",
@@ -63,11 +63,11 @@
     },
     {
      "kind": "label",
-     "x": 290,
-     "y": 1000,
-     "size": 36,
+     "x": 180,
+     "y": 1160,
+     "size": 40,
      "text": "घूमकर खुलने वाला हिस्सा",
-     "t": 2.4
+     "t": 2.6
     }
    ]
   }
@@ -82,77 +82,15 @@
    "tx": 0.5,
    "ty": 0.5
   },
-  "dim": 120,
+  "dim": 60,
   "sepia": 0.45,
   "credit": "फ़ोटो: Historical Trains (CC0)",
   "overlay": {
-   "type": "diagram",
-   "items": [
-    {
-     "kind": "rect",
-     "x": 150,
-     "y": 900,
-     "w": 340,
-     "h": 26,
-     "bg": "#96aabe",
-     "t": 0.2
-    },
-    {
-     "kind": "rect",
-     "x": 590,
-     "y": 900,
-     "w": 340,
-     "h": 26,
-     "bg": "#96aabe",
-     "t": 0.2
-    },
-    {
-     "kind": "rect",
-     "x": 490,
-     "y": 900,
-     "w": 100,
-     "h": 26,
-     "bg": "#ffaa00",
-     "t": 0.6
-    },
-    {
-     "kind": "arrow",
-     "x": 537,
-     "y": 560,
-     "w": 6,
-     "h": 330,
-     "t": 1.1,
-     "draw": 1.3
-    },
-    {
-     "kind": "label",
-     "x": 250,
-     "y": 400,
-     "size": 52,
-     "text": "बीच का हिस्सा घूमकर ऊपर खुलता था",
-     "t": 2.2
-    },
-    {
-     "kind": "label",
-     "x": 280,
-     "y": 1080,
-     "size": 48,
-     "text": "16 लोग · हाथ से लीवर",
-     "t": 2.8
-    },
-    {
-     "kind": "label",
-     "x": 300,
-     "y": 1760,
-     "size": 30,
-     "text": "(समझाने के लिए चित्रण)",
-     "t": 0.3
-    }
-   ]
+   "type": "scherzer"
   }
  },
  {
-  "photo": "new_bridge_2024.jpg",
+  "photo": "pib_both_bridges_towers.jpg",
   "kb": {
    "z0": 1.25,
    "z1": 1.05,
@@ -162,7 +100,7 @@
    "ty": 0.5
   },
   "dim": 60,
-  "credit": "फ़ोटो: Vijaya nanthini (CC0)",
+  "credit": "फ़ोटो: PIB, भारत सरकार",
   "overlay": {
    "type": "diagram",
    "items": [
@@ -195,7 +133,7 @@
   }
  },
  {
-  "photo": "new_bridge_view_2025.jpg",
+  "photo": "pib_both_bridges_towers.jpg",
   "kb": {
    "z0": 1.05,
    "z1": 1.2,
@@ -204,76 +142,14 @@
    "tx": 0.5,
    "ty": 0.5
   },
-  "dim": 110,
-  "credit": "फ़ोटो: Vijaya nanthini (CC0)",
+  "dim": 70,
+  "credit": "फ़ोटो: PIB, भारत सरकार",
   "overlay": {
-   "type": "diagram",
-   "items": [
-    {
-     "kind": "rect",
-     "x": 150,
-     "y": 900,
-     "w": 340,
-     "h": 26,
-     "bg": "#96aabe",
-     "t": 0.2
-    },
-    {
-     "kind": "rect",
-     "x": 590,
-     "y": 900,
-     "w": 340,
-     "h": 26,
-     "bg": "#96aabe",
-     "t": 0.2
-    },
-    {
-     "kind": "rect",
-     "x": 490,
-     "y": 900,
-     "w": 100,
-     "h": 26,
-     "bg": "#ffaa00",
-     "t": 0.6
-    },
-    {
-     "kind": "arrow",
-     "x": 537,
-     "y": 520,
-     "w": 6,
-     "h": 370,
-     "t": 1.2,
-     "draw": 1.5
-    },
-    {
-     "kind": "label",
-     "x": 230,
-     "y": 360,
-     "size": 56,
-     "text": "72.5 M — उठने वाला हिस्सा",
-     "t": 2.2
-    },
-    {
-     "kind": "label",
-     "x": 290,
-     "y": 460,
-     "size": 56,
-     "text": "17 M — ऊँचाई",
-     "t": 2.9
-    },
-    {
-     "kind": "label",
-     "x": 300,
-     "y": 1760,
-     "size": 30,
-     "text": "(समझाने के लिए चित्रण)",
-     "t": 0.3
-    }
-   ]
+   "type": "lift"
   }
  },
  {
-  "photo": "new_bridge_2024.jpg",
+  "photo": "pib_ship_oldbridge.jpg",
   "kb": {
    "z0": 1.05,
    "z1": 1.18,
@@ -282,83 +158,14 @@
    "tx": 0.55,
    "ty": 0.5
   },
-  "dim": 100,
-  "credit": "फ़ोटो: Vijaya nanthini (CC0)",
+  "dim": 70,
+  "credit": "फ़ोटो: PIB, भारत सरकार",
   "overlay": {
-   "type": "diagram",
-   "items": [
-    {
-     "kind": "label",
-     "x": 330,
-     "y": 300,
-     "size": 52,
-     "text": "हवा का सेंसर",
-     "t": 0.3
-    },
-    {
-     "kind": "arrow",
-     "x": 537,
-     "y": 390,
-     "w": 6,
-     "h": 120,
-     "t": 0.8,
-     "draw": 0.5
-    },
-    {
-     "kind": "label",
-     "x": 310,
-     "y": 540,
-     "size": 52,
-     "text": "कंट्रोल सिस्टम",
-     "t": 1.2
-    },
-    {
-     "kind": "arrow",
-     "x": 537,
-     "y": 630,
-     "w": 6,
-     "h": 120,
-     "t": 1.7,
-     "draw": 0.5
-    },
-    {
-     "kind": "rect",
-     "x": 330,
-     "y": 790,
-     "w": 420,
-     "h": 110,
-     "bg": "rgba(180,30,30,0.95)",
-     "t": 2.2
-    },
-    {
-     "kind": "label",
-     "x": 390,
-     "y": 815,
-     "size": 56,
-     "text": "लाल सिग्नल",
-     "t": 2.5
-    },
-    {
-     "kind": "label",
-     "x": 240,
-     "y": 1020,
-     "size": 52,
-     "text": "58 km/h से तेज़ हवा, ट्रेन रुकती है",
-     "t": 3.1
-    },
-    {
-     "kind": "label",
-     "x": 300,
-     "y": 1760,
-     "size": 30,
-     "text": "(समझाने के लिए चित्रण)",
-     "t": 0.3
-    }
-   ]
+   "type": "sensor"
   }
  },
  {
-  "photo": "new_bridge_view_2025.jpg",
+  "photo": "pib_both_bridges_train.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.14,
@@ -368,7 +175,7 @@
    "ty": 0.45
   },
   "dim": 70,
-  "credit": "फ़ोटो: Vijaya nanthini (CC0)",
+  "credit": "फ़ोटो: PIB, भारत सरकार",
   "overlay": {
    "type": "title",
    "main": "भारत का पहला वर्टिकल लिफ़्ट समुद्री रेल पुल",
@@ -388,8 +195,8 @@
    "tx": 0.5,
    "ty": 0.5
   },
-  "dim": 90,
-  "sepia": 0.5,
+  "dim": 55,
+  "sepia": 0.45,
   "credit": "फ़ोटो: Historical Trains (CC0)",
   "overlay": {
    "type": "stamp",
@@ -399,7 +206,7 @@
   }
  },
  {
-  "photo": "new_bridge_view_2025.jpg",
+  "photo": "pib_both_bridges_towers.jpg",
   "kb": {
    "z0": 1.15,
    "z1": 1.0,
@@ -409,7 +216,7 @@
    "ty": 0.45
   },
   "dim": 80,
-  "credit": "फ़ोटो: Vijaya nanthini (CC0)",
+  "credit": "फ़ोटो: PIB, भारत सरकार",
   "overlay": {
    "type": "title",
    "main": "TWO GENERATIONS.",
@@ -420,7 +227,7 @@
   }
  },
  {
-  "photo": "new_bridge_view_2025.jpg",
+  "photo": "pib_both_bridges_train.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.1,

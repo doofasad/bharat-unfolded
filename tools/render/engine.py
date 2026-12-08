@@ -2,7 +2,7 @@
 In:  episodes/NN/scenes.json, script.json, durs.json, photos/, ../../assets/fonts
 Out: episodes/NN/build/baseI.mp4
 Run: python3 tools/render/engine.py episodes/NN I   (one scene per invocation)"""
-import json, os, subprocess, sys, math
+import json, os, subprocess, sys, math, re
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
@@ -57,10 +57,16 @@ def wrap(dd,text,font,maxw):
         else: ls.append(cur); cur=w
     ls.append(cur); return ls
 def chunks(text):
-    w=text.split(" "); n=max(1,math.ceil(len(w)/4)); base=len(w)//n; ex=len(w)%n; out=[]; i=0
-    for k in range(n):
-        m=base+(1 if k<ex else 0); out.append(w[i:i+m]); i+=m
-    return out
+    parts=[p.strip() for p in re.split(r"(?<=[,;!])", text) if p.strip()]
+    if len(parts)<2:
+        w=text.split(" ")
+        if len(w)>6:
+            mid=len(w)//2; parts=[" ".join(w[:mid])," ".join(w[mid:])]
+        else: parts=[text]
+    while len(parts)>3:
+        i=min(range(len(parts)-1), key=lambda j: len(parts[j])+len(parts[j+1]))
+        parts[i:i+2]=[parts[i]+" "+parts[i+1]]
+    return parts
 YEL=(255,225,0,255)
 def caption(img,I,t):
     if not S[I]: return img

@@ -38,5 +38,44 @@
   "attribution": "Ashwin Kumar from Bangalore, India (CC BY-SA 2.0), Wikimedia Commons",
   "downloaded_at": "2026-12-08T14:23:31Z",
   "sha256": "0a7246bfb8f274e227c345a5bc641d9717468613991c17139f7be9b8cea32130"
+ },
+ {
+  "file": "pib_both_bridges_towers.jpg",
+  "file_url": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2025/Apr/H20250406181503.JPG",
+  "source_page": "https://pib.gov.in/ShowAlbum.aspx?albumid=192620",
+  "photo_id": "181503",
+  "creator": "Press Information Bureau, Government of India (PMO photo unit, New Pamban Bridge inauguration album, 6 Apr 2025)",
+  "licence": "PIB copyright policy: material on pib.gov.in may be reproduced free of charge, no prior approval, must be accurate, not derogatory/misleading, source prominently acknowledged",
+  "licence_url": "https://www.pib.gov.in/content/3450_2_CopyrightPolicy.aspx",
+  "attribution": "फ़ोटो: PIB, भारत सरकार",
+  "downloaded_at": "2026-12-08T15:27:43.034348+00:00",
+  "sha256": "a3472858b4bd70e2e2ad27c0ae8a4c80b55e20ea035902e51445ac9796e5a9c0",
+  "note": "New bridge lift towers with old bridge truss, no people. Chosen frame has no political persons; ceremony shots from the same album deliberately excluded."
+ },
+ {
+  "file": "pib_ship_oldbridge.jpg",
+  "file_url": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2025/Apr/H20250406181506.JPG",
+  "source_page": "https://pib.gov.in/ShowAlbum.aspx?albumid=192620",
+  "photo_id": "181506",
+  "creator": "Press Information Bureau, Government of India (PMO photo unit, New Pamban Bridge inauguration album, 6 Apr 2025)",
+  "licence": "PIB copyright policy: material on pib.gov.in may be reproduced free of charge, no prior approval, must be accurate, not derogatory/misleading, source prominently acknowledged",
+  "licence_url": "https://www.pib.gov.in/content/3450_2_CopyrightPolicy.aspx",
+  "attribution": "फ़ोटो: PIB, भारत सरकार",
+  "downloaded_at": "2026-12-08T15:27:43.034348+00:00",
+  "sha256": "a97e4d633860036166f1fda88aac8550e1b81bd7c4e48cdac584dd206feeda56",
+  "note": "Aerial of ship passing the old bridge span. Chosen frame has no political persons; ceremony shots from the same album deliberately excluded."
+ },
+ {
+  "file": "pib_both_bridges_train.jpg",
+  "file_url": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2025/Apr/H20250406181507.JPG",
+  "source_page": "https://pib.gov.in/ShowAlbum.aspx?albumid=192620",
+  "photo_id": "181507",
+  "creator": "Press Information Bureau, Government of India (PMO photo unit, New Pamban Bridge inauguration album, 6 Apr 2025)",
+  "licence": "PIB copyright policy: material on pib.gov.in may be reproduced free of charge, no prior approval, must be accurate, not derogatory/misleading, source prominently acknowledged",
+  "licence_url": "https://www.pib.gov.in/content/3450_2_CopyrightPolicy.aspx",
+  "attribution": "फ़ोटो: PIB, भारत सरकार",
+  "downloaded_at": "2026-12-08T15:27:43.034348+00:00",
+  "sha256": "8b45673e3fbf97f6caabfaea0175a32db0b13e6bf34883989e5bc83494756101",
+  "note": "Both bridges with a train on the new bridge, no people. Chosen frame has no political persons; ceremony shots from the same album deliberately excluded."
  }
 ]

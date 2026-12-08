@@ -1,0 +1,32 @@
+<!doctype html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920"><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><style>@font-face{font-family:'DevaBold';src:url('NotoSansDevanagari-Bold.ttf')}@font-face{font-family:'LatB';src:url('NotoSans-Bold.ttf')}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+body{font-family:'LatB','DevaBold',sans-serif;font-weight:700}
+.pill{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;white-space:nowrap;border-radius:34px;padding:18px 40px;opacity:0}
+.amber{background:rgba(255,170,0,.95);color:#141414}.navy{background:rgba(10,40,80,.92);color:#fff}.red{background:rgba(180,30,30,.95);color:#fff}.white{background:rgba(255,255,255,.93);color:#141414}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5.826" data-width="1080" data-height="1920" style="position:relative;width:1080px;height:1920px">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">
+<g id="wind" stroke="#cfe8ff" stroke-width="6" fill="none" opacity="0.9">
+<path d="M60,380 q120,-30 240,0 t240,0 t240,0 t240,0" stroke-dasharray="50 34"/>
+<path d="M20,470 q120,-30 240,0 t240,0 t240,0 t240,0" stroke-dasharray="50 34"/>
+<path d="M90,290 q120,-30 240,0 t240,0 t240,0 t240,0" stroke-dasharray="50 34"/></g>
+<rect x="292" y="560" width="10" height="150" fill="#9fb4c8"/>
+<g id="cups"><line x1="297" y1="545" x2="255" y2="505" stroke="#9fb4c8" stroke-width="6"/><line x1="297" y1="545" x2="339" y2="505" stroke="#9fb4c8" stroke-width="6"/><line x1="297" y1="545" x2="297" y2="490" stroke="#9fb4c8" stroke-width="6"/><circle cx="252" cy="502" r="15" fill="#ffaa00"/><circle cx="342" cy="502" r="15" fill="#ffaa00"/><circle cx="297" cy="486" r="15" fill="#ffaa00"/></g>
+<text x="380" y="520" fill="#fff" font-size="44" font-family="DevaBold">हवा का सेंसर</text>
+<path id="a1" d="M320,760 L460,860" stroke="#ffaa00" stroke-width="6" stroke-dasharray="200" stroke-dashoffset="200"/>
+<rect id="ctl" x="400" y="860" width="330" height="100" rx="16" fill="rgba(10,40,80,.92)" opacity="0"/><text id="ctlt" x="435" y="922" fill="#fff" font-size="44" font-family="DevaBold" opacity="0">कंट्रोल सिस्टम</text>
+<path id="a2" d="M560,960 L560,1060" stroke="#ffaa00" stroke-width="6" stroke-dasharray="200" stroke-dashoffset="200"/>
+<circle id="sig" cx="560" cy="1120" r="36" fill="#b41e1e" opacity="0"/>
+<circle id="glow" cx="560" cy="1120" r="52" fill="none" stroke="#ff5050" stroke-width="6" opacity="0"/>
+<text id="sigt" x="640" y="1135" fill="#fff" font-size="44" font-family="DevaBold" opacity="0">लाल सिग्नल, ट्रेन रुकी</text></svg><div id="p1" class="pill amber" style="top:150px;font-size:64px">58 km/h से तेज़ हवा</div><div class="pill white" style="top:1760px;font-size:30px;opacity:0" id="nt">(समझाने के लिए चित्रण)</div>
+</div><script>const tl=gsap.timeline({paused:true});tl.fromTo("#p1",{opacity:0,y:30},{opacity:1,y:0,duration:.4},0.2);
+tl.to("#wind path",{strokeDashoffset:-168,duration:1.5,repeat:-1,ease:"none"},0);
+tl.to("#cups",{rotation:360,svgOrigin:"297 545",duration:1.3,repeat:-1,ease:"none"},0);
+tl.to("#a1",{strokeDashoffset:0,duration:.6},0.9);
+tl.to("#ctl,#ctlt",{opacity:1,duration:.4},1.4);
+tl.to("#a2",{strokeDashoffset:0,duration:.6},1.9);
+tl.to("#sig",{opacity:1,duration:.3},2.4);
+tl.to("#glow",{opacity:1,duration:.4},2.5);
+tl.to("#glow",{opacity:0.15,duration:.5,repeat:-1,yoyo:true},2.9);
+tl.to("#sigt",{opacity:1,duration:.4},2.7);
+tl.fromTo("#nt",{opacity:0},{opacity:1,duration:.4},0.2);
+window.__timelines={"main":tl};tl.seek(0);</script></body></html>

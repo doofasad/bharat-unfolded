@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "historyId": "65ecc522-4e87-4994-acb5-c997e5eaa948",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "NotoSans-Bold.ttf": {
+      "hash": "e83493c945848ecd4a9ad0f6d19164541a0d3e23a9c952304a00a46e00272ac5",
+      "content": "/home/sandbox/.cache/hyperframes/history/65ecc522-4e87-4994-acb5-c997e5eaa948/blobs/e8/e83493c945848ecd4a9ad0f6d19164541a0d3e23a9c952304a00a46e00272ac5"
+    },
+    "NotoSansDevanagari-Bold.ttf": {
+      "hash": "77ad688cfe1dc55185bf4edb4db3c614202c65dd23a1463ad0e23fc52bcc9a5c",
+      "content": "/home/sandbox/.cache/hyperframes/history/65ecc522-4e87-4994-acb5-c997e5eaa948/blobs/77/77ad688cfe1dc55185bf4edb4db3c614202c65dd23a1463ad0e23fc52bcc9a5c"
+    },
+    "index.html": {
+      "hash": "bc7473c1e8d6a1c53150610d381fc7fcac1a86f10875e099b8d317cd83bad2e7",
+      "content": "/home/sandbox/.cache/hyperframes/history/65ecc522-4e87-4994-acb5-c997e5eaa948/blobs/bc/bc7473c1e8d6a1c53150610d381fc7fcac1a86f10875e099b8d317cd83bad2e7"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "b09345df-6c76-4494-9729-91d17d1bbf9b",
+      "completedAt": 1796744113769,
+      "output": "/tmp/bu/episodes/02-pamban-bridge/build/ov1/out.mov",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

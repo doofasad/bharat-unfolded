@@ -3,7 +3,7 @@ rendered to WebM by the hyperframes CLI (npm i hyperframes, needs Chrome).
 Overlay types: bars, counters, pills, title, stamp, route, join, reveal, diagram.
 Run: python3 tools/render/overlays.py episodes/NN   (writes build/ovI/ + ovI.webm)"""
 import json, os, shutil, subprocess, sys
-d = sys.argv[1]
+d = sys.argv[1]; only = set(int(x) for x in sys.argv[2:])
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FD = os.path.join(ROOT, "assets", "fonts")
 S = json.load(open(os.path.join(d, "scenes.json"), encoding="utf-8"))
@@ -70,18 +70,86 @@ tl.to(v{k},{{v:{c["target"]},duration:1.5,ease:"power2.out",onUpdate(){{document
     if ty == "diagram":
         parts = []
         for k, it in enumerate(o["items"]):
-            if it["kind"] == "rect": parts.append(f'<div id="d{k}" style="position:absolute;left:{it["x"]}px;top:{it["y"]}px;width:{it["w"]}px;height:{it["h"]}px;background:{it.get("bg","#96aabe")};border-radius:8px;opacity:0"></div>')
+            if it["kind"] == "rect":
+                bd=f'border:{it["border"]};background:transparent' if it.get("border") else f'background:{it.get("bg","#96aabe")}'
+                parts.append(f'<div id="d{k}" style="position:absolute;left:{it["x"]}px;top:{it["y"]}px;width:{it["w"]}px;height:{it["h"]}px;{bd};border-radius:8px;opacity:0"></div>')
             elif it["kind"] == "label": parts.append(f'<div id="d{k}" style="position:absolute;left:{it["x"]}px;top:{it["y"]}px;color:#fff;font-size:{it.get("size",44)}px;opacity:0;white-space:nowrap">{it["text"]}</div>')
             elif it["kind"] == "arrow": parts.append(f'<div id="d{k}" style="position:absolute;left:{it["x"]}px;top:{it["y"]}px;width:6px;height:0;background:#ffaa00;opacity:0"></div>')
         body = "".join(parts)
         js = "".join(f'tl.to("#d{k}",{{opacity:1,duration:.4}},{it.get("t",0.3)});' + (f'tl.to("#d{k}",{{height:{it["h"]},duration:{it.get("draw",1.2)},ease:"power2.out"}},{it.get("t",0.3)});' if it["kind"] == "arrow" else "") for k, it in enumerate(o["items"]))
         return body, js
+    if ty in ("scherzer","lift","sensor"):
+        def truss(x,y,w,h,c,nd=6):
+            d=f"M{x},{y} L{x+w},{y} L{x+w},{y+h} L{x},{y+h} Z "
+            st=w/nd
+            for i in range(nd):
+                x0=x+i*st; d+=f"M{x0},{y+h} L{x0+st/2},{y} "
+            return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="6" stroke-linejoin="round"/>'
+        water='<rect x="0" y="1040" width="1080" height="150" fill="#1b6f8f" opacity="0.8"/><path d="M0,1060 Q60,1050 120,1060 T240,1060 T360,1060 T480,1060 T600,1060 T720,1060 T840,1060 T960,1060 T1080,1060" fill="none" stroke="#7fd4e8" stroke-width="4" opacity="0.6"/>'
+        note='<div class="pill white" style="top:1760px;font-size:30px;opacity:0" id="nt">(समझाने के लिए चित्रण)</div>'
+        if ty=="scherzer":
+            svg=f'''<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">{water}
+<rect x="70" y="1000" width="370" height="40" fill="#7f93a8"/>{truss(70,930,370,70,"#9fb4c8")}
+<circle cx="810" cy="1030" r="12" fill="#222"/>
+<g id="leaf"><rect x="440" y="1000" width="370" height="40" fill="#d98f00"/>{truss(440,930,370,70,"#ffaa00")}</g>
+<g id="gap" opacity="0"><text x="470" y="1130" fill="#fff" font-size="42" font-family="DevaBold">जहाज़ के लिए रास्ता खुलता था</text></g></svg>'''
+            pills_='<div id="p1" class="pill navy" style="top:640px;font-size:52px">16 लोग · हाथ से लीवर घुमाते थे</div>'
+            js='''tl.fromTo("#p1",{opacity:0,y:40},{opacity:1,y:0,duration:.4},0.3);
+tl.to("#leaf",{rotation:-68,svgOrigin:"810 1030",duration:2.6,ease:"power2.inOut"},1.2);
+tl.to("#gap",{opacity:1,duration:.4},3.9);
+tl.fromTo("#nt",{opacity:0},{opacity:1,duration:.4},0.2);'''
+            return svg+pills_+note, js
+        if ty=="lift":
+            svg=f'''<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">{water}
+<rect x="330" y="560" width="90" height="480" fill="#aeb9c6"/><path d="M330,560 L420,1040 M420,560 L330,1040 M330,800 L420,800" stroke="#7f93a8" stroke-width="6"/>
+<rect x="660" y="560" width="90" height="480" fill="#aeb9c6"/><path d="M660,560 L750,1040 M750,560 L660,1040 M660,800 L750,800" stroke="#7f93a8" stroke-width="6"/>
+<rect x="330" y="520" width="420" height="40" fill="#8fa1b5"/>
+<rect x="60" y="1000" width="270" height="40" fill="#7f93a8"/>{truss(60,930,270,70,"#9fb4c8",4)}
+<rect x="750" y="1000" width="270" height="40" fill="#7f93a8"/>{truss(750,930,270,70,"#9fb4c8",4)}
+<g id="span"><rect x="420" y="1000" width="240" height="40" fill="#d98f00"/>{truss(420,930,240,70,"#ffaa00",4)}</g>
+<g id="meas" opacity="0"><line x1="830" y1="740" x2="830" y2="1030" stroke="#ffaa00" stroke-width="5" stroke-dasharray="12 8"/><path d="M830,740 L820,760 L840,760 Z M830,1030 L820,1010 L840,1010 Z" fill="#ffaa00"/><text x="860" y="900" fill="#ffaa00" font-size="52" font-family="LatB">17 M</text></g>
+<g id="ship" opacity="0"><path d="M0,1052 L110,1052 L92,1078 L18,1078 Z" fill="#e8eef4"/><rect x="42" y="1032" width="34" height="20" fill="#e8eef4"/></g></svg>'''
+            pills_='<div id="p1" class="pill navy" style="top:620px;font-size:54px">72.5 M का हिस्सा ऊपर उठता है</div>'
+            js='''tl.fromTo("#p1",{opacity:0,y:40},{opacity:1,y:0,duration:.4},0.3);
+tl.to("#span",{y:-290,duration:3.0,ease:"power2.inOut"},1.0);
+tl.to("#meas",{opacity:1,duration:.4},4.2);
+tl.fromTo("#ship",{opacity:0,x:-260},{opacity:1,x:1250,duration:2.0,ease:"none"},4.4);
+tl.fromTo("#nt",{opacity:0},{opacity:1,duration:.4},0.2);'''
+            return svg+pills_+note, js
+        if ty=="sensor":
+            svg='''<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">
+<g id="wind" stroke="#cfe8ff" stroke-width="6" fill="none" opacity="0.9">
+<path d="M60,380 q120,-30 240,0 t240,0 t240,0 t240,0" stroke-dasharray="50 34"/>
+<path d="M20,470 q120,-30 240,0 t240,0 t240,0 t240,0" stroke-dasharray="50 34"/>
+<path d="M90,290 q120,-30 240,0 t240,0 t240,0 t240,0" stroke-dasharray="50 34"/></g>
+<rect x="292" y="560" width="10" height="150" fill="#9fb4c8"/>
+<g id="cups"><line x1="297" y1="545" x2="255" y2="505" stroke="#9fb4c8" stroke-width="6"/><line x1="297" y1="545" x2="339" y2="505" stroke="#9fb4c8" stroke-width="6"/><line x1="297" y1="545" x2="297" y2="490" stroke="#9fb4c8" stroke-width="6"/><circle cx="252" cy="502" r="15" fill="#ffaa00"/><circle cx="342" cy="502" r="15" fill="#ffaa00"/><circle cx="297" cy="486" r="15" fill="#ffaa00"/></g>
+<text x="380" y="520" fill="#fff" font-size="44" font-family="DevaBold">हवा का सेंसर</text>
+<path id="a1" d="M320,760 L460,860" stroke="#ffaa00" stroke-width="6" stroke-dasharray="200" stroke-dashoffset="200"/>
+<rect id="ctl" x="400" y="860" width="330" height="100" rx="16" fill="rgba(10,40,80,.92)" opacity="0"/><text id="ctlt" x="435" y="922" fill="#fff" font-size="44" font-family="DevaBold" opacity="0">कंट्रोल सिस्टम</text>
+<path id="a2" d="M560,960 L560,1060" stroke="#ffaa00" stroke-width="6" stroke-dasharray="200" stroke-dashoffset="200"/>
+<circle id="sig" cx="560" cy="1120" r="36" fill="#b41e1e" opacity="0"/>
+<circle id="glow" cx="560" cy="1120" r="52" fill="none" stroke="#ff5050" stroke-width="6" opacity="0"/>
+<text id="sigt" x="640" y="1135" fill="#fff" font-size="44" font-family="DevaBold" opacity="0">लाल सिग्नल, ट्रेन रुकी</text></svg>'''
+            pills_='<div id="p1" class="pill amber" style="top:150px;font-size:64px">58 km/h से तेज़ हवा</div>'
+            js='''tl.fromTo("#p1",{opacity:0,y:30},{opacity:1,y:0,duration:.4},0.2);
+tl.to("#wind path",{strokeDashoffset:-168,duration:1.5,repeat:-1,ease:"none"},0);
+tl.to("#cups",{rotation:360,svgOrigin:"297 545",duration:1.3,repeat:-1,ease:"none"},0);
+tl.to("#a1",{strokeDashoffset:0,duration:.6},0.9);
+tl.to("#ctl,#ctlt",{opacity:1,duration:.4},1.4);
+tl.to("#a2",{strokeDashoffset:0,duration:.6},1.9);
+tl.to("#sig",{opacity:1,duration:.3},2.4);
+tl.to("#glow",{opacity:1,duration:.4},2.5);
+tl.to("#glow",{opacity:0.15,duration:.5,repeat:-1,yoyo:true},2.9);
+tl.to("#sigt",{opacity:1,duration:.4},2.7);
+tl.fromTo("#nt",{opacity:0},{opacity:1,duration:.4},0.2);'''
+            return svg+pills_+note, js
     raise SystemExit("unknown overlay type " + ty)
 os.makedirs(os.path.join(d, "build"), exist_ok=True)
 made = []
 for i, sc in enumerate(S):
     o = sc.get("overlay")
-    if not o: continue
+    if not o or (only and i not in only): continue
     body, js = build(o)
     sd = os.path.join(d, "build", f"ov{i}")
     if os.path.exists(sd): shutil.rmtree(sd)

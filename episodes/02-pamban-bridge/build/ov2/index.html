@@ -1,0 +1,16 @@
+<!doctype html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920"><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><style>@font-face{font-family:'DevaBold';src:url('NotoSansDevanagari-Bold.ttf')}@font-face{font-family:'LatB';src:url('NotoSans-Bold.ttf')}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+body{font-family:'LatB','DevaBold',sans-serif;font-weight:700}
+.pill{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;white-space:nowrap;border-radius:34px;padding:18px 40px;opacity:0}
+.amber{background:rgba(255,170,0,.95);color:#141414}.navy{background:rgba(10,40,80,.92);color:#fff}.red{background:rgba(180,30,30,.95);color:#fff}.white{background:rgba(255,255,255,.93);color:#141414}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5.075" data-width="1080" data-height="1920" style="position:relative;width:1080px;height:1920px">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"><rect x="0" y="1040" width="1080" height="150" fill="#1b6f8f" opacity="0.8"/><path d="M0,1060 Q60,1050 120,1060 T240,1060 T360,1060 T480,1060 T600,1060 T720,1060 T840,1060 T960,1060 T1080,1060" fill="none" stroke="#7fd4e8" stroke-width="4" opacity="0.6"/>
+<rect x="70" y="1000" width="370" height="40" fill="#7f93a8"/><path d="M70,930 L440,930 L440,1000 L70,1000 Z M70.0,1000 L100.83333333333333,930 M131.66666666666666,1000 L162.5,930 M193.33333333333331,1000 L224.16666666666666,930 M255.0,1000 L285.8333333333333,930 M316.66666666666663,1000 L347.49999999999994,930 M378.3333333333333,1000 L409.16666666666663,930 " fill="none" stroke="#9fb4c8" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="810" cy="1030" r="12" fill="#222"/>
+<g id="leaf"><rect x="440" y="1000" width="370" height="40" fill="#d98f00"/><path d="M440,930 L810,930 L810,1000 L440,1000 Z M440.0,1000 L470.8333333333333,930 M501.6666666666667,1000 L532.5,930 M563.3333333333334,1000 L594.1666666666667,930 M625.0,1000 L655.8333333333334,930 M686.6666666666666,1000 L717.5,930 M748.3333333333333,1000 L779.1666666666666,930 " fill="none" stroke="#ffaa00" stroke-width="6" stroke-linejoin="round"/></g>
+<g id="gap" opacity="0"><text x="470" y="1130" fill="#fff" font-size="42" font-family="DevaBold">जहाज़ के लिए रास्ता खुलता था</text></g></svg><div id="p1" class="pill navy" style="top:640px;font-size:52px">16 लोग · हाथ से लीवर घुमाते थे</div><div class="pill white" style="top:1760px;font-size:30px;opacity:0" id="nt">(समझाने के लिए चित्रण)</div>
+</div><script>const tl=gsap.timeline({paused:true});tl.fromTo("#p1",{opacity:0,y:40},{opacity:1,y:0,duration:.4},0.3);
+tl.to("#leaf",{rotation:-68,svgOrigin:"810 1030",duration:2.6,ease:"power2.inOut"},1.2);
+tl.to("#gap",{opacity:1,duration:.4},3.9);
+tl.fromTo("#nt",{opacity:0},{opacity:1,duration:.4},0.2);
+window.__timelines={"main":tl};tl.seek(0);</script></body></html>
