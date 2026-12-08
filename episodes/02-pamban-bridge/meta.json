@@ -59,16 +59,16 @@
    ]
   },
   {
-   "claim": "Old bridge span was opened manually with levers",
+   "claim": "Old span opened manually by 16 workers cranking levers",
    "unit": "manual",
    "sources": [
     {
-     "url": "https://indianexpress.com/visual-stories/new-pamban-bridge/index.html",
-     "publisher": "Indian Express"
-    },
-    {
      "url": "https://www.thehindu.com/news/national/tamil-nadu/teething-problem-in-vertical-lift-span-of-new-pamban-rail-bridge-leaves-railway-officials-scrambling/article69420050.ece",
      "publisher": "The Hindu"
+    },
+    {
+     "url": "https://indianexpress.com/visual-stories/new-pamban-bridge/index.html",
+     "publisher": "Indian Express"
     }
    ]
   },
@@ -113,6 +113,20 @@
      "publisher": "Mathrubhumi"
     }
    ]
+  },
+  {
+   "claim": "Anemometer triggers automatic red signal halting trains if wind crosses 58 kmph",
+   "unit": "kmph",
+   "sources": [
+    {
+     "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/apr/doc202547535901.pdf",
+     "publisher": "PIB"
+    },
+    {
+     "url": "https://www.jagranjosh.com/general-knowledge/india-first-vertical-lift-sea-bridge-1820008726-1",
+     "publisher": "Jagran Josh"
+    }
+   ]
   }
  ],
  "photos": [
@@ -153,22 +167,23 @@
  "keywords": [
   "पंबन",
   "1914",
+  "16",
+  "लीवर",
   "2.08",
   "72.5",
   "17",
-  "पहला",
-  "वर्टिकल",
-  "लिफ़्ट",
-  "हाथ",
-  "कंप्यूटर",
+  "58",
+  "सेंसर",
   "2022",
   "2025",
   "अप्रैल",
+  "पहला",
+  "वर्टिकल",
+  "लिफ़्ट",
   "बंद",
-  "रामेश्वरम",
-  "नया",
-  "पुराना",
-  "जहाज़",
-  "सेंसर"
+  "दो",
+  "पीढ़ियाँ",
+  "समुद्र",
+  "engineering"
  ]
 }

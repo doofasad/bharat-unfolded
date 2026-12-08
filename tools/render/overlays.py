@@ -41,7 +41,7 @@ tl.fromTo("#p",{{opacity:0,y:40,scale:.8}},{{opacity:1,y:0,scale:1,duration:.5,e
         body = "".join(f'<div id="c{k}" class="pill navy" style="top:{c["y"]}px;font-size:{c.get("size",74)}px">0{c.get("unit","")}  {c["label"]}</div>' for k, c in enumerate(o["items"]))
         js = "".join(f'''const v{k}={{v:0}};
 tl.fromTo("#c{k}",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.4}},{c["t"]});
-tl.to(v{k},{{v:{c["target"]},duration:1.5,ease:"power2.out",onUpdate(){{document.getElementById("c{k}").textContent=Math.round(v{k}.v).toLocaleString("en-US")+"{c.get("unit","")}  {c["label"]}"}}}},{c["t"]});''' for k, c in enumerate(o["items"]))
+tl.to(v{k},{{v:{c["target"]},duration:1.5,ease:"power2.out",onUpdate(){{document.getElementById("c{k}").textContent=v{k}.v.toFixed({c.get("decimals",0)})+"{c.get("unit","")}  {c["label"]}"}}}},{c["t"]});''' for k, c in enumerate(o["items"]))
         return body, js
     if ty == "pills": return pills(o["items"], o.get("t0", 0.4), o.get("step", 1.4))
     if ty == "title":
