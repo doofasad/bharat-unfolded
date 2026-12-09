@@ -86,31 +86,31 @@
  "photos": [
   {
    "file": "atal_setu_trans_harbour_link_mumbai.jpg",
-   "commons_page": "https://commons.wikimedia.org/wiki/File:Atal_Setu_-_Trans_Harbour_Link_Mumbai.jpg",
    "author": "Amitbalani",
    "licence": "CC0",
-   "source": "Wikimedia Commons"
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Atal_Setu_-_Trans_Harbour_Link_Mumbai.jpg"
   },
   {
    "file": "trans_harbour_link_mumbai.jpg",
-   "commons_page": "https://commons.wikimedia.org/wiki/File:Trans_Harbour_Link,_Mumbai.jpg",
    "author": "Amitbalani",
    "licence": "CC0",
-   "source": "Wikimedia Commons"
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Trans_Harbour_Link,_Mumbai.jpg"
   },
   {
    "file": "mumbai_skyline_from_atal_setu.jpg",
-   "commons_page": "https://commons.wikimedia.org/wiki/File:Mumbai_Sky-line_from_Atal_Setu.jpg",
    "author": "KalkiRaj",
    "licence": "CC BY-SA 4.0",
-   "source": "Wikimedia Commons"
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Mumbai_Sky-line_from_Atal_Setu.jpg"
   },
   {
    "file": "mthl_work_from_sewri_fort.jpg",
-   "commons_page": "https://commons.wikimedia.org/wiki/File:MTHL_work_from_Sewri_Fort.jpg",
    "author": "Pradeep717",
    "licence": "CC BY-SA 4.0",
-   "source": "Wikimedia Commons"
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:MTHL_work_from_Sewri_Fort.jpg"
   }
  ],
  "music": {
