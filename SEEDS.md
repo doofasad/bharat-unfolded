@@ -11,7 +11,7 @@ the CSV sheet in the repo (content/seeds/). Everything in a row is checked by th
 an episode can post: two different publishers per fact, the figure must appear on both pages, and
 the photo must carry an allowed licence.
 
-Seed count: 18 with complete research, 11 with titles only.
+Seed count: 22 with complete research, 8 with titles only.
 
 ---
 
@@ -526,18 +526,105 @@ Photos (Wikimedia Commons):
 - Highly close view of statue of Unity.jpg by Coolshaurya (CC0) - https://commons.wikimedia.org/wiki/File:Highly_close_view_of_statue_of_Unity.jpg
 - Inside of Statue of Unity (2).jpg by Coolshaurya (CC0) - https://commons.wikimedia.org/wiki/File:Inside_of_Statue_of_Unity_%282%29.jpg
 
+## INS Vikrant: The Carrier India Built | Bharat Unfolded #Shorts
+
+- slug: `30-ins-vikrant`
+- pillar: defence
+- Hindi title: आईएनएस विक्रांत (स्वदेशी विमानवाहक)
+- angle: A floating airbase built in an Indian shipyard
+
+Facts:
+- It is 262.5 m long and 61.6 m wide
+  - PIB: https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48
+  - USNI Proceedings: https://www.usni.org/magazines/proceedings/2022/november/indias-indigenous-aircraft-carrier
+- It displaces approximately 43,000 tonnes
+  - PIB: https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48
+  - Indian Express: https://indianexpress.com/article/explained/ins-vikrant-indigenous-aircraft-carrier-features-weapons-equipment-8112603/
+- Its indigenous content is 76 per cent
+  - PIB: https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48
+  - BBC: https://www.bbc.co.uk/news/world-asia-india-62749345
+
+Photos (Wikimedia Commons):
+- INS VIkrant (R11) underway in the Arabian Sea with 4 Mig-29K Fighter Jets.jpg by Government of India (GODL-India) - https://commons.wikimedia.org/wiki/File:INS_VIkrant_%28R11%29_underway_in_the_Arabian_Sea_with_4_Mig-29K_Fighter_Jets.jpg
+- INS Vikrant under construction at Cochin Shipyard.png by Cochin Shipyard (GODL-India) - https://commons.wikimedia.org/wiki/File:INS_Vikrant_under_construction_at_Cochin_Shipyard.png
+- INS Vikrant (R11) and INS Vikramaditya (R33) with the carrier battle group.jpg by Indian Navy (GODL-India) - https://commons.wikimedia.org/wiki/File:INS_Vikrant_%28R11%29_and_INS_Vikramaditya_%28R33%29_with_the_carrier_battle_group.jpg
+
+## Bhupen Hazarika Setu: Six Hours to One | Bharat Unfolded #Shorts
+
+- slug: `06-dhola-sadiya-bridge`
+- pillar: bridge
+- Hindi title: भूपेन हजारिका सेतु (लोहित नदी)
+- angle: It turned a six-hour detour into a one-hour drive
+
+Facts:
+- The 9.15 km Dhola-Sadiya bridge over the Lohit was inaugurated on 26 May 2017
+  - PMO: https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-indias-longest-bridge-in-assam-addresses-public-meeting-at-dhola/
+  - The Hindu: https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece
+- It reduces travel time from six hours to one hour and saves 165 km
+  - PIB: https://pib.gov.in/PressReleasePage.aspx?PRID=1490735
+  - The Hindu: https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece
+- Total project length including approach roads is 28.50 km
+  - PIB: https://pib.gov.in/PressReleasePage.aspx?PRID=1490735
+  - The Hindu: https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece
+
+Photos (Wikimedia Commons):
+- Dhola Sadia Bridge or Dr Bhupen Hazarika Setu.png by Dhrubazaanphotography (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Dhola_Sadia_Bridge_or_Dr_Bhupen_Hazarika_Setu.png
+- A VIEW OF MAIN BRIDGE.JPG by DHOLA SADIYA RIVER BRIDGE (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:A_VIEW_OF_MAIN_BRIDGE.JPG
+- An Aerial view of the Dhola-Sadiya bridge across River Brahmaputra, inaugurated  by Prime Minister's Office (GODL-India) - https://commons.wikimedia.org/wiki/File:An_Aerial_view_of_the_Dhola-Sadiya_bridge_across_River_Brahmaputra%2C_inaugurated_by_the_Prime_Minister%2C_Shri_Narendra_Modi%2C_in_Assam_on_May_26%2C_2017.jpg
+
+## Bogibeel Bridge: Train Below, Road Above | Bharat Unfolded #Shorts
+
+- slug: `05-bogibeel-bridge`
+- pillar: bridge
+- Hindi title: बोगीबील पुल (ब्रह्मपुत्र नदी)
+- angle: A bridge that carries trains on one deck and cars on the other
+
+Facts:
+- Bogibeel Bridge is 4.94 km over the Brahmaputra between Dibrugarh and Dhemaji, inaugurated on 25 December 2018
+  - PIB: https://www.pib.gov.in/PressReleasePage.aspx?PRID=1557286
+  - The Hindu: https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece
+- Its cost was Rs 5,920 crore
+  - The Hindu: https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece
+  - Indian Express: https://indianexpress.com/article/explained/bogibeel-bridge-longest-how-a-5-km-rail-bridge-brings-upper-assam-170-km-closer-to-delhi-5509311/
+- It has two broad-gauge tracks on the lower deck and a three-lane road on the upper deck
+  - The Hindu: https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece
+  - International Railway Journal: https://www.railjournal.com/infrastructure/india-opens-bogibeel-road-rail-bridge/
+
+Photos (Wikimedia Commons):
+- Bogibeel Bridge.jpg by Vikramjit Kakati (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Bogibeel_Bridge.jpg
+- The river Brahmaputra as seen from the Bogibeel bridge.jpg by অনামিকা(চুমু) বড়া (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:The_river_Brahmaputra_as_seen_from_the_Bogibeel_bridge.jpg
+- BOGIBEEL.jpg by Trideep Dutta Photography (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:BOGIBEEL.jpg
+
+## Brihadeeswara Temple: 80 Tonnes on Top | Bharat Unfolded #Shorts
+
+- slug: `37-brihadeeswara-temple`
+- pillar: project
+- Hindi title: बृहदीश्वर मंदिर (तंजावुर)
+- angle: A granite tower capped by a single stone of about 80 tonnes
+
+Facts:
+- The Brihadisvara temple at Thanjavur was built by Raja Raja Chola I between 1003 and 1010
+  - Archaeological Survey of India: https://asi.nic.in/pages/WorldHeritageCholaTemples
+  - UNESCO World Heritage Centre: https://whc.unesco.org/en/list/250/
+- Its octagonal sikhara rests on a single granite block weighing 80 tons
+  - UNESCO World Heritage Centre: https://whc.unesco.org/en/list/250/video
+  - Archaeological Survey of India: https://asi.nic.in/pages/WorldHeritageCholaTemples
+- It was inscribed on the UNESCO World Heritage List in 1987
+  - Archaeological Survey of India: https://asi.nic.in/pages/WorldHeritageCholaTemples
+  - UNESCO World Heritage Centre: https://whc.unesco.org/en/list/250/
+- Its pyramidal vimana has 13 storeys
+  - UNESCO World Heritage Centre: https://whc.unesco.org/en/list/250/video
+  - Archaeological Survey of India: https://asi.nic.in/pages/WorldHeritageCholaTemples
+
+Photos (Wikimedia Commons):
+- Brihadisvara Temple, Thanjavur, Tamil Nadu, India.jpg by Matthew T Rader (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple%2C_Thanjavur%2C_Tamil_Nadu%2C_India.jpg
+- Brihadeeswara Temple - Thanjavur.jpg by Jayadev Sai Challa (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Brihadeeswara_Temple_-_Thanjavur.jpg
+- Brihadeeswarar Temple 3482.jpg by Vengolis (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Brihadeeswarar_Temple_3482.jpg
+
 ## Titles waiting for research
 
 - Bogibeel Bridge: India's Longest Rail-Road Bridge | Bharat Unfolded #Shorts - A bridge built to carry trains over one of the widest rivers on earth
 - Bhupen Hazarika Setu: The Bridge Over the Lohit | Bharat Unfolded #Shorts - It cut a day-long journey across the Brahmaputra down to an hour
-- Vadhavan Port: The Next Giant on the West Coast | Bharat Unfolded #Shorts - A port planned to handle cargo the current ports cannot
-- Sardar Sarovar Dam: Watering a State Through Canals | Bharat Unfolded #Shorts - One dam feeding a canal network longer than most highways
-- Kaleshwaram: Pushing a River Uphill | Bharat Unfolded #Shorts - The water does not flow there, so it is pumped up instead
-- Kolkata Metro: India's First, and Now Under a River | Bharat Unfolded #Shorts - India's first metro, and the first in the country to run under a river
-- Konkan Railway: 741 km Along the Sea | Bharat Unfolded #Shorts - A railway cut through the Western Ghats and along the sea
-- Eastern Freight Corridor: A Railway Only for Cargo | Bharat Unfolded #Shorts - A railway with no passengers, built to carry what the country makes
-- Sela Tunnel: Built at 13,000 Feet | Bharat Unfolded #Shorts - A tunnel so high that the weather decides the work
-- Zojila Tunnel: The Road That Never Closes | Bharat Unfolded #Shorts - A pass that shuts every winter, and the tunnel being built under it
 - INS Vikrant: The Carrier India Built | Bharat Unfolded #Shorts - A floating airbase built in an Indian shipyard
 
 ## Narration style rules (the same ones the pipeline enforces)
