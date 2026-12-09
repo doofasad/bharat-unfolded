@@ -1,0 +1,61 @@
+{
+ "settings": {
+  "model": "bulbul:v3",
+  "speaker": "shubh",
+  "language": "hi-IN",
+  "pace": 0.92,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "यह tunnel सर्दियों में बंद रहने वाले रास्ते को हमेशा के लिए खोल देता है।",
+   "duration": 3.684,
+   "sha256": "0063a19b55d0dcd066b926602e41328f4c680f611612c7d4bb8ae990a49634aa"
+  },
+  {
+   "text": "यह अटल टनल है जो Rohtang Pass के नीचे बनी है।",
+   "duration": 2.761,
+   "sha256": "91472da9af607e4c2a8718fc91e082b500e444183881580525d88483553dbbc9"
+  },
+  {
+   "text": "इसे साल 2020 में खोला गया था।",
+   "duration": 1.907,
+   "sha256": "031b52c27232a3f0b7c10a16c2c70c217b73bb1c3dd0c23faca0fc0521fe7220"
+  },
+  {
+   "text": "इसकी कुल length 9.02 km है।",
+   "duration": 3.505,
+   "sha256": "4b2fc1aecec0bf1faaee709e29e468efbb8b513d9da147a0949f8cd55a65154f"
+  },
+  {
+   "text": "Manali से North Portal 25 km दूर है।",
+   "duration": 2.771,
+   "sha256": "d15fad4317e818f2d26802feb9211e4874cd4ff8654c7585754f0307db1974e4"
+  },
+  {
+   "text": "शुरू में इसकी cost 500 crore रुपये थी।",
+   "duration": 2.665,
+   "sha256": "c1d2ab21e2db8569d08fe4a2f26b261c340ef2f6df8d2a40c8429e2548fb2bd8"
+  },
+  {
+   "text": "बाद में यह estimate बढ़कर 900 crore हो गया।",
+   "duration": 2.292,
+   "sha256": "01b16dda9a9e67ce2d9495a36e0f019a51386bb2dd08f8b2fe36cefffd05f79a"
+  },
+  {
+   "text": "अब सफर 71 km का होकर बस 2 घंटे लेता है।",
+   "duration": 3.314,
+   "sha256": "6585bf88e8abd6e90c3a087150b60eec9691a074f0cbef65bd0b3d54ec48af83"
+  },
+  {
+   "text": "यह engineering पहाड़ों को पार करने का एक नया तरीका है।",
+   "duration": 2.933,
+   "sha256": "4fe70449f81220bb4e12496f537a27e4a81077bbefe66f90932bf03acbcc741b"
+  },
+  {
+   "text": "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।",
+   "duration": 4.89,
+   "sha256": "00dcd32a91f30d1c3622e568fc8ddedaf708e289595cb4982f2dff9ac52af4f9"
+  }
+ ]
+}
