@@ -46,7 +46,6 @@ SYSTEM = (
     "English words inside a Hindi sentence, and technical terms in the form a Hindi narrator would say. "
     "Rules: never invent a number, date, name or claim that is not in the facts. Each line under 120 characters. "
     "Aim for 55 to 75 characters per line so the whole script lands between 500 and 700 characters; short lines are rejected. "
-    "If the facts are rich you may write up to 12 lines: keep the same order, one verified fact per line. "
     "Do not repeat the same sentence shape."
 )
 
@@ -91,6 +90,13 @@ def ask_model(seed, feedback=None):
         "Write the 9 lines now as a JSON array of strings."
         % (seed.get("title_main", ""), seed.get("angle", ""), facts)
     )
+    ref = os.path.join(ROOT, "content", "reference", "kept_lines", (seed.get("slug") or "") + ".json")
+    if seed.get("slug") and os.path.exists(ref):
+        lines_ref = load(ref, [])
+        if lines_ref:
+            user += ("\n\nLines from earlier drafts of this same episode that already passed the fact "
+                     "check. You may reuse or rephrase them, and they are the best way to reach the length:"
+                     "\n- " + "\n- ".join(lines_ref))
     if feedback:
         user += (
             "\n\nThe previous draft failed these checks: %s\nRewrite all nine lines and fix every point. "
@@ -199,8 +205,8 @@ def parse_lines(text):
 
 def check_lines(seed, lines):
     bad = []
-    if not 9 <= len(lines) <= 12:
-        bad.append("needs 9 to 12 lines (with the closer as the last line), got %d" % len(lines))
+    if not 9 <= len(lines) <= 10:
+        bad.append("needs 9 lines (10 if the closer sits on its own line), got %d" % len(lines))
     if lines and lines[-1] != CLOSER:
         if CLOSER in lines:
             lines.remove(CLOSER)
@@ -301,32 +307,22 @@ def main():
     lines = None
     bad = []
     feedback = None
-    for attempt in range(1, 5):
+    for attempt in range(1, 4):
         lines = ask_model(seed, feedback)
         bad = check_lines(seed, lines)
         if not bad:
             break
-        total = sum(len(x) for x in lines)
-        print("draft %d rejected (%d characters): %s" % (attempt, total, "; ".join(bad)))
-        if any("characters, the gate" in b for b in bad):
-            # the writer counts Devanagari characters badly, so give it the shortfall as a number
-            feedback = ("Your draft was %d characters and the gate needs at least 450. Add at least %d more "
-                        "characters. Write 11 lines instead of 9: keep the hook under 60 characters, then give "
-                        "every verified fact its own line, and where a fact is short add one more line "
-                        "explaining that same fact in other words. Each line 50 to 75 characters. "
-                        "Line 1 must be 60 characters or fewer. Use only the figures in the facts, written as "
-                        "digits, and add no new number, date or name." % (total, max(30, 480 - total)))
-        else:
-            feedback = "; ".join(bad) + (
-                ". Write 9 to 11 lines. Line 1 must be 60 characters or fewer. The whole script must be "
-                "500 to 700 characters, so make each fact line 50 to 75 characters long by describing the same "
-                "fact in more words. Use only the figures listed in the facts, written as digits, and add no new "
-                "number, date or name."
-            )
+        print("draft %d rejected: %s" % (attempt, "; ".join(bad)))
+        feedback = "; ".join(bad) + (
+            ". Write exactly nine lines. Line 1 must be 60 characters or fewer. The whole script must be "
+            "500 to 700 characters, so make the other lines 45 to 80 characters long by describing the same "
+            "fact in more words. Use only the figures listed in the facts, written as digits, and add no new "
+            "number, date or name."
+        )
     if bad:
         for b in bad:
             print("FAIL:", b)
-        print("Nothing written after 4 drafts. Fix the seed or re-run.")
+        print("Nothing written after 3 drafts. Fix the seed or re-run.")
         return 1
 
     write_json(os.path.join(folder, "script.json"), lines)
