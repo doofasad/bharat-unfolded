@@ -101,6 +101,7 @@ jobs:
             fi
           fi
           echo "episode=$EP" >> "$GITHUB_OUTPUT"
+          echo "slug=$(basename "$EP")" >> "$GITHUB_OUTPUT"
           echo "Episode: $EP" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check the episode files are there
@@ -173,6 +174,7 @@ jobs:
         run: |
           echo frame > "$RUNNER_TEMP/gate"
           python3 tools/frame_gate.py "${{ steps.pick.outputs.episode }}"
+          rm -f "$RUNNER_TEMP/gate"
 
       - name: Post to YouTube (public at once for this series)
         id: post
@@ -214,7 +216,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && steps.pick.outputs.episode != ''
         with:
-          name: "final-${{ steps.pick.outputs.episode }}"
+          name: "final-${{ steps.pick.outputs.slug }}"
           path: "${{ steps.pick.outputs.episode }}/final.mp4"
 
       - name: Report a failure
