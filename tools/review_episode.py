@@ -3,26 +3,30 @@
 
 Two kinds of check, and a score.
 
-Hard flags (accuracy and copyright, always fail, never scored away):
+Hard flags (accuracy and copyright: they hold the episode whatever the style score):
   structure         9 or 10 lines, the series closer last, hook 60 characters or less,
                     whole script 450 to 750 characters
   unsupported_number  a figure in a line that is not in the verified facts
   vague_magnitude    सौ/हज़ार/लाख/करोड़/अरब said in words with no figure behind it
-
-Soft flags (wording and style, they cost points):
   model:drift        the line changes a fact's meaning: a different verb, tense, actor or
                      date (a tunnel inaugurated on a date is not "completed" that year),
                      a number on the wrong thing
-  model:unsupported  a claim no fact backs: a superlative, a name, a date, an added benefit
+  model:unsupported  a claim no fact backs: a superlative, a name, a date, an added benefit,
+                     or a premise the seed never gave (a route "closed every winter" with no
+                     fact saying so)
+
+Soft flags (wording and style only: these are what the score is made of):
   model:language     a line a Hindi narrator would not say
   mixed_language     an English grammatical phrase inside a Hindi sentence
                      ("north of Manali"); single English nouns (sensor, engineering,
                      vertical lift) are fine
   photo_repeat       the same photo used twice within three scenes
 
-Score: 100 minus the deductions below, floored at 0. Pass at 80 or more with no hard flag.
-  drift -12 each (max 36)   unsupported -10 each (max 30)   language -5 each (max 15)
-  mixed_language -5 each (max 10)   photo_repeat -5 each (max 10)
+Score: 100 minus the style deductions below, floored at 0. Pass at 80 or more, and only with
+no hard flag: an unsupported claim or a changed meaning holds the episode whatever it scores.
+A script that says a tunnel was "completed" on the date it was inaugurated, or that carries a
+premise the seed never gave, is held.
+  language -5 each (max 15)   mixed_language -5 each (max 10)   photo_repeat -5 each (max 10)
 
 Writes episodes/<slug>/review.json with the score and every attempt in its history, and
 appends one line per review to content/review_log.jsonl so the scores are on the record.
@@ -55,10 +59,8 @@ FUNCTION_WORDS = {
     "is", "was", "were", "are", "which", "that", "as", "into", "under", "above", "between",
 }
 MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "करोड़", "अरब")
-HARD = ("structure", "unsupported_number", "vague_magnitude")
+HARD = ("structure", "unsupported_number", "vague_magnitude", "model:drift", "model:unsupported")
 WEIGHT = {
-    "model:drift": (12, 36),
-    "model:unsupported": (10, 30),
     "model:language": (5, 15),
     "mixed_language": (5, 10),
     "photo_repeat": (5, 10),
@@ -322,11 +324,12 @@ def main():
         "flags": flags,
         "history": history,
     })
-    with open(LOG, "a", encoding="utf-8") as f:
-        f.write(json.dumps({"at": now, "episode": slug, "attempt": len(history), "score": score,
-                            "verdict": verdict, "hard": [f["kind"] for f in hard],
-                            "soft": deductions, "model": model.get("model")},
-                           ensure_ascii=False) + "\n")
+    entry = json.dumps({"at": now, "episode": slug, "attempt": len(history), "score": score,
+                        "verdict": verdict, "hard": [f["kind"] for f in hard],
+                        "soft": deductions, "model": model.get("model")}, ensure_ascii=False)
+    if os.environ.get("REVIEW_NO_LOG") != "1":   # the selftest runs must not touch the real log
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write(entry + "\n")
 
     for f in flags:
         print("  %s line %s [%s] %s" % ("HARD" if f["kind"] in HARD else "soft",
