@@ -1,0 +1,20 @@
+{
+ "settings": {
+  "model": "bulbul:v3",
+  "speaker": "shubh",
+  "language": "hi-IN",
+  "pace": 0.92,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {}
+ ]
+}
