@@ -31,6 +31,7 @@ env:
 jobs:
   daily:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,7 +39,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: "22"}
       - name: Install ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        run: |
+          set -euo pipefail
+          export DEBIAN_FRONTEND=noninteractive
+          timeout 240 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update -qq || (echo "apt update timed out, retrying once"; sleep 15; timeout 240 sudo apt-get -o Acquire::Retries=3 update -qq)
+          timeout 300 sudo apt-get install -y -qq ffmpeg || (echo "install timed out, retrying once"; sleep 15; timeout 300 sudo apt-get install -y -qq ffmpeg)
+          ffmpeg -version | head -1
       - run: pip install pillow numpy openpyxl
 
       - name: Compile the seed sheet into topic seeds
