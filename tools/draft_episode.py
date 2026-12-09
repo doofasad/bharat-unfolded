@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Draft one episode from a topic seed in content/topics/NN-slug.json.
+
+The seed carries what has to stay verified: the facts (two sources from two
+publishers each), the licensed Wikimedia photos, the music credit and the title.
+This script asks Sarvam-105B for the nine Hindi narration lines, then refuses any
+line that carries a figure the seed did not already verify, and writes
+script.json, meta.json and scenes.json into episodes/<slug>/.
+
+Usage: python3 tools/draft_episode.py content/topics/03-atal-tunnel.json
+Env:   SARVAM_API_KEY              Sarvam key (the same one the voice stage uses)
+       FAKE_LINES=/tmp/lines.json  skip the model and use these lines (local tests)
+"""
+import json
+import os
+import re
+import sys
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CLOSER = "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।"
+MUSIC = {"title": "Documentary", "author": "AtlasAudio", "licence": "Pixabay Content License"}
+KB = [
+    {"z0": 1.00, "z1": 1.18, "fx": 0.50, "fy": 0.50, "tx": 0.50, "ty": 0.50},
+    {"z0": 1.18, "z1": 1.02, "fx": 0.40, "fy": 0.50, "tx": 0.62, "ty": 0.50},
+    {"z0": 1.02, "z1": 1.16, "fx": 0.62, "fy": 0.48, "tx": 0.38, "ty": 0.52},
+    {"z0": 1.14, "z1": 1.02, "fx": 0.50, "fy": 0.42, "tx": 0.50, "ty": 0.56},
+]
+MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "करोड़", "अरब")
+NUM = re.compile(r"\d+(?:[.,]\d+)?")
+SYSTEM = (
+    "You write narration for 'Bharat Unfolded', a Hindi YouTube Short about India's big engineering projects. "
+    "The voice is a calm documentary narrator: short sentences, simple Hindi, common English engineering words in "
+    "Latin script (for example 'vertical lift', 'sensor', 'engineering'). "
+    "Reply with a JSON array of 9 strings and nothing else. No markdown, no numbering, no emojis, no hashtags.\n"
+    "Line 1 is the hook: one surprising sentence, under 60 characters, no numbers unless a fact gives one.\n"
+    "Lines 2 and 3 set the scene: what it is, where it is, when it opened.\n"
+    "Lines 4 to 7 give one verified fact per line, using only the numbers in the facts below.\n"
+    "Line 8 is the twist or why it matters.\n"
+    "Line 9 must be exactly: " + CLOSER + "\n"
+    "Rules: never invent a number, date, name or claim that is not in the facts. Each line under 120 characters. "
+    "The whole script between 500 and 700 characters. Do not repeat the same sentence shape."
+)
+
+
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def norm(text):
+    return re.sub(r"[,\s]", "", str(text))
+
+
+def allowed_numbers(seed):
+    allowed = set()
+    for fact in seed["facts"]:
+        for value in (fact.get("value"), fact.get("claim")):
+            if value is None:
+                continue
+            for m in NUM.findall(str(value)):
+                allowed.add(norm(m))
+    for m in NUM.findall(seed.get("title", "") + " " + seed.get("title_main", "")):
+        allowed.add(norm(m))
+    for extra in seed.get("allowed_numbers", []):
+        allowed.add(norm(extra))
+    return allowed
+
+
+def ask_model(seed):
+    fake = os.environ.get("FAKE_LINES")
+    if fake:
+        return load(fake)
+    key = os.environ.get("SARVAM_API_KEY")
+    if not key:
+        raise SystemExit("FAIL: SARVAM_API_KEY not set (and FAKE_LINES not given)")
+    facts = "\n".join(
+        "- %s%s" % (f["claim"], (" = " + str(f["value"]) + " " + f.get("unit", "")).rstrip())
+        for f in seed["facts"]
+    )
+    user = (
+        "Topic: %s\nAngle: %s\n\nVerified facts (the only numbers you may use):\n%s\n\n"
+        "Write the 9 lines now as a JSON array of strings."
+        % (seed.get("title_main", ""), seed.get("angle", ""), facts)
+    )
+    body = json.dumps({
+        "model": seed.get("model", "sarvam-105b"),
+        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
+        "temperature": 0.5,
+        "max_tokens": 1200,
+    }).encode()
+    req = urllib.request.Request(
+        "https://api.sarvam.ai/v2/chat/completions",
+        data=body,
+        headers={"api-subscription-key": key, "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=180) as r:
+        payload = json.load(r)
+    text = payload["choices"][0]["message"]["content"]
+    return parse_lines(text)
+
+
+def parse_lines(text):
+    text = text.strip()
+    text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
+    try:
+        lines = json.loads(text)
+    except json.JSONDecodeError:
+        m = re.search(r"\[.*\]", text, re.S)
+        if not m:
+            raise SystemExit("FAIL: model reply is not a JSON array:\n" + text[:500])
+        lines = json.loads(m.group(0))
+    if not isinstance(lines, list):
+        raise SystemExit("FAIL: model reply is not a list")
+    return [str(x).strip() for x in lines if str(x).strip()]
+
+
+def check_lines(seed, lines):
+    bad = []
+    if len(lines) < 8 or len(lines) > 10:
+        bad.append("needs 8 to 10 lines, got %d" % len(lines))
+    if lines and lines[-1] != CLOSER:
+        if CLOSER in lines:
+            lines.remove(CLOSER)
+        lines.append(CLOSER)
+    allowed = allowed_numbers(seed)
+    for i, line in enumerate(lines):
+        for m in NUM.findall(line):
+            if norm(m) not in allowed:
+                bad.append("line %d has an unverified number %s: %s" % (i + 1, m, line))
+        if any(w in line for w in MAGNITUDE) and not NUM.search(line):
+            bad.append("line %d claims a magnitude in words, not backed by a fact: %s" % (i + 1, line))
+        if len(line) > 130:
+            bad.append("line %d is %d characters, too long for one subtitle" % (i + 1, len(line)))
+    total = sum(len(x) for x in lines)
+    if not 450 <= total <= 750:
+        bad.append("script is %d characters, the gate needs 450 to 750" % total)
+    return bad
+
+
+def credit(photo):
+    return "फ़ोटो: %s (%s)" % (photo["author"], photo["licence"])
+
+
+def numeric_facts(seed):
+    out = []
+    for fact in seed["facts"]:
+        value = fact.get("value")
+        if value is None:
+            continue
+        digits = norm(value)
+        if not re.match(r"^\d+(\.\d+)?$", digits):
+            continue
+        out.append({
+            "target": float(digits),
+            "decimals": 1 if "." in digits else 0,
+            "unit": fact.get("unit", ""),
+            "label": fact.get("short", ""),
+        })
+    return out
+
+
+def build_scenes(seed, lines):
+    photos = seed["photos"]
+    overlays = seed.get("overlays") or {}
+    nums = numeric_facts(seed)
+    scenes = []
+    for i in range(len(lines)):
+        photo = photos[i % len(photos)]
+        scene = {"photo": photo["file"], "kb": KB[i % len(KB)], "dim": seed.get("dim", 45), "credit": credit(photo)}
+        overlay = overlays.get(str(i))
+        if overlay is None and i == 0:
+            overlay = {"type": "title", "main": seed["title_main"], "sub": seed.get("title_sub", "")}
+        if overlay is None and i == 1 and nums:
+            items = []
+            for k, fact in enumerate(nums[:2]):
+                items.append({"y": 320 + 260 * k, "t": round(0.8 + 1.6 * k, 1), "target": fact["target"],
+                              "decimals": fact["decimals"], "unit": fact["unit"],
+                              "label": (" " + fact["label"]).rstrip()})
+            overlay = {"type": "counters", "items": items}
+        if overlay is None and i == len(lines) - 2 and seed.get("stamp"):
+            overlay = {"type": "stamp", "text": seed["stamp"]}
+        if overlay:
+            scene["overlay"] = overlay
+        scenes.append(scene)
+    scenes.append({"photo": photos[0]["file"],
+                   "kb": {"z0": 1.0, "z1": 1.08, "fx": 0.5, "fy": 0.45, "tx": 0.5, "ty": 0.45},
+                   "end_card": True})
+    return scenes
+
+
+def write_json(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__)
+        return 2
+    seed_path = sys.argv[1]
+    seed = load(seed_path)
+    slug = seed["slug"]
+    folder = os.path.join(ROOT, "episodes", slug)
+    if os.path.exists(os.path.join(folder, "script.json")) and "--force" not in sys.argv:
+        print("FAIL: %s already has a script.json (use --force to overwrite)" % folder)
+        return 1
+
+    lines = ask_model(seed)
+    bad = check_lines(seed, lines)
+    if bad:
+        for b in bad:
+            print("FAIL:", b)
+        print("Nothing written. Fix the seed or re-run.")
+        return 1
+
+    write_json(os.path.join(folder, "script.json"), lines)
+    write_json(os.path.join(folder, "meta.json"), {
+        "title": seed["title"],
+        "format": seed.get("format", "E"),
+        "facts": seed["facts"],
+        "photos": seed["photos"],
+        "music": seed.get("music") or MUSIC,
+    })
+    write_json(os.path.join(folder, "scenes.json"), build_scenes(seed, lines))
+    seed["used"] = True
+    write_json(seed_path, seed)
+
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import queue as q  # local module
+    data = q.load(q.QUEUE, {"episodes": []})
+    if q.find(data, "episodes/" + slug) is None:
+        data["episodes"].append({"dir": "episodes/" + slug, "title": seed["title"], "status": "ready"})
+        q.save(q.QUEUE, data)
+
+    print("drafted episodes/%s (%d lines, %d characters)" % (slug, len(lines), sum(len(x) for x in lines)))
+    for line in lines:
+        print("  " + line)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
