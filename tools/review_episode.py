@@ -17,6 +17,7 @@ Hard flags (accuracy and copyright: they hold the episode whatever the style sco
 
 Soft flags (wording and style only: these are what the score is made of):
   model:language     a line a Hindi narrator would not say
+  model:pronunciation a name, compound word or English word the voice will garble
   mixed_language     an English grammatical phrase inside a Hindi sentence
                      ("north of Manali"); single English nouns (sensor, engineering,
                      vertical lift) are fine
@@ -26,7 +27,8 @@ Score: 100 minus the style deductions below, floored at 0. Pass at 80 or more, a
 no hard flag: an unsupported claim or a changed meaning holds the episode whatever it scores.
 A script that says a tunnel was "completed" on the date it was inaugurated, or that carries a
 premise the seed never gave, is held.
-  language -5 each (max 15)   mixed_language -5 each (max 10)   photo_repeat -5 each (max 10)
+  language -5 each (max 15)   pronunciation -5 each (max 10)
+  mixed_language -5 each (max 10)   photo_repeat -5 each (max 10)
 
 Writes episodes/<slug>/review.json with the score and every attempt in its history, and
 appends one line per review to content/review_log.jsonl so the scores are on the record.
@@ -62,6 +64,8 @@ MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "कर�
 HARD = ("structure", "unsupported_number", "vague_magnitude", "model:drift", "model:unsupported")
 WEIGHT = {
     "model:language": (5, 15),
+    "model:pronunciation": (5, 10),
+    "pronunciation": (5, 10),
     "mixed_language": (5, 10),
     "photo_repeat": (5, 10),
 }
@@ -79,6 +83,10 @@ SYSTEM = (
     "  language    the line mixes English grammar into a Hindi sentence in a way a Hindi narrator "
     "would not say it. Single English nouns this series uses (sensor, engineering, vertical lift) "
     "are fine.\n"
+    "  pronunciation the line will be read aloud by a Hindi text-to-speech voice: flag a name, an "
+    "unusual transliteration, a long compound word, or an English word sitting inside a Hindi "
+    "sentence that the voice is likely to garble. Plain Hindi words and the series' usual English "
+    "nouns are fine.\n"
     "Only flag a line when you can point at the fact it contradicts or the claim nothing backs. "
     "Do not flag a line for being plain or short. An evaluation, or a consequence that a fact plainly "
     "implies (a route that now takes two hours instead of five makes the journey easier), is ok. "
@@ -153,6 +161,11 @@ def code_checks(lines, facts, scenes, titles):
                 flag(i, "unsupported_number", "figure %s is not in the facts: %s" % (m, line))
         if any(w in line for w in MAGNITUDE) and not NUM.search(line):
             flag(i, "vague_magnitude", "a magnitude in words with no figure behind it: %s" % line)
+        for word in line.split():
+            bare = word.strip("।,.;:!?\"'()")
+            if len(bare) > 18:
+                flag(i, "pronunciation", "a %d-character word is hard for the voice: %s" % (len(bare), bare))
+                break
         for run in LATIN_RUN.findall(line):
             words = run.split()
             if len(words) >= 2 and any(w.lower() in FUNCTION_WORDS for w in words):
