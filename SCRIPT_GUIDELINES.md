@@ -1,9 +1,10 @@
 # Bharat Unfolded - what a script must have
 
-Every rule on this page is enforced by code, not by taste: `tools/draft_episode.py` refuses a
-bad draft before it writes anything, and `tools/validate.py` (gate 1) refuses the episode again
-before the voice stage. If this page and the code ever disagree, the code wins and this page
-gets fixed. Character counts are characters as written, Devanagari included.
+Most rules on this page are enforced by code: `tools/draft_episode.py` refuses a bad draft
+before it writes anything, and `tools/validate.py` (gate 1) refuses the episode again before the
+voice stage. Each section says which parts are code and which are instructions to the writer that
+no gate checks yet. If this page and the code ever disagree, the code wins and this page gets
+fixed. Character counts are characters as written, Devanagari included.
 
 ## 1. Shape: nine lines, always in this order
 
@@ -36,7 +37,7 @@ The closer, exactly:
 |---|---|---|
 | whole script, all lines added together | 450 to 750 characters | `validate.py` and `draft_episode.check_lines` |
 | the same total, asked of the writer | 500 to 700 characters | drafting prompt |
-| line 1, the hook | 60 characters or fewer | drafting prompt |
+| line 1, the hook | 60 characters or fewer | `check_lines` |
 | any single line | 130 characters or fewer | `check_lines` |
 | the same single line, asked of the writer | under 120 characters | drafting prompt |
 
@@ -47,8 +48,9 @@ subtitle at the size the renderer uses.
 ## 3. The hook
 
 - One sentence. The surprising part comes first, the explanation second.
-- 60 characters or fewer. This is the rule the four AI documents broke worst: Gemini's hooks ran
-  128 to 187 characters, which is a paragraph, not a hook.
+- 60 characters or fewer, and the gate rejects a longer hook. This is the rule the four AI
+  documents broke worst: Gemini's hooks ran 128 to 187 characters, which is a paragraph, not a hook.
+- The gate also rejects a hook that opens with a question ("क्या आप जानते हैं") or a greeting.
 - A number is allowed only when a verified fact supplies it.
 - No question openings ("क्या आप जानते हैं"), no "इस वीडियो में", no "आज हम जानेंगे", no greeting.
 - Name the thing or name the comparison. "बादलों के ऊपर रेलवे पुल" works at 24 characters;
