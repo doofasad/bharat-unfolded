@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -83,31 +84,47 @@ def ask_model(seed):
         "Write the 9 lines now as a JSON array of strings."
         % (seed.get("title_main", ""), seed.get("angle", ""), facts)
     )
-    body = json.dumps({
-        "model": seed.get("model", "sarvam-105b"),
-        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
-        "temperature": 0.5,
-        "reasoning_effort": "low",
-        "max_tokens": 4000,
-    }).encode()
-    req = urllib.request.Request(
-        "https://api.sarvam.ai/v2/chat/completions",
-        data=body,
-        headers={"api-subscription-key": key, "Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req, timeout=180) as r:
-        payload = json.load(r)
-    try:
-        msg = payload["choices"][0]["message"]
-    except (KeyError, IndexError, TypeError):
-        raise SystemExit("FAIL: the model reply has no choices[0].message. Raw reply: %s" % json.dumps(payload)[:1500])
-    text = msg.get("content")
-    if not text:
-        raise SystemExit("FAIL: the model returned no content (finish_reason=%s, reasoning tokens=%s). Raw reply: %s" % (
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
+    # sarvam-105b is a reasoning model: its thinking trace counts against max_tokens and can
+    # eat the whole budget, leaving content=null with finish_reason=length. Try the seed's
+    # model with thinking switched off first, then a non-reasoning model, and report every
+    # attempt so a failure says which knob was wrong.
+    attempts = [
+        {"model": seed.get("model", "sarvam-105b"), "reasoning_effort": "none", "max_tokens": 4000},
+        {"model": "gemma4", "reasoning_effort": None, "max_tokens": 4000},
+    ]
+    problems = []
+    for attempt in attempts:
+        body = {"messages": messages, "temperature": 0.5, "max_tokens": attempt["max_tokens"],
+                "model": attempt["model"]}
+        if attempt["reasoning_effort"]:
+            body["reasoning_effort"] = attempt["reasoning_effort"]
+        req = urllib.request.Request(
+            "https://api.sarvam.ai/v2/chat/completions",
+            data=json.dumps(body).encode(),
+            headers={"api-subscription-key": key, "Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=240) as r:
+                payload = json.load(r)
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:400]
+            problems.append("%s (%s): HTTP %s %s" % (attempt["model"], attempt["reasoning_effort"], e.code, detail))
+            continue
+        try:
+            msg = payload["choices"][0]["message"]
+        except (KeyError, IndexError, TypeError):
+            problems.append("%s: no choices[0].message: %s" % (attempt["model"], json.dumps(payload)[:400]))
+            continue
+        text = msg.get("content")
+        if text:
+            print("writer: %s (reasoning_effort=%s)" % (attempt["model"], attempt["reasoning_effort"]))
+            return parse_lines(text)
+        problems.append("%s (%s): empty content, finish_reason=%s, reasoning tokens=%s" % (
+            attempt["model"], attempt["reasoning_effort"],
             payload["choices"][0].get("finish_reason"),
-            (payload.get("usage") or {}).get("completion_tokens_details", {}).get("reasoning_tokens"),
-            json.dumps(payload)[:1200]))
-    return parse_lines(text)
+            (payload.get("usage") or {}).get("completion_tokens_details", {}).get("reasoning_tokens")))
+    raise SystemExit("FAIL: no writer produced a script. " + " | ".join(problems))
 
 
 def parse_lines(text):
