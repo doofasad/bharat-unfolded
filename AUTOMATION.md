@@ -31,17 +31,25 @@ still there for hands-on episodes; they keep their own approval gates.
 Before any photo, voice or render work, `tools/review_episode.py` reads the script the way an
 editor would and scores it out of 100. It passes at 80 or more.
 
-Hard flags fail the script whatever the score. They are the accuracy and copyright checks: a
-figure that is not in the verified facts, a magnitude said in words with no figure behind it,
-and the structure rules (nine lines, the series closer last, hook 60 characters or less, 450 to
-750 characters).
+Hard flags hold the episode whatever it scores, because they are accuracy and copyright rather
+than style:
 
-Soft flags are what the score is made of:
+- a figure that is not in the verified facts;
+- a magnitude said in words with no figure behind it;
+- the structure rules: nine lines, the series closer last, hook 60 characters or less, 450 to 750
+  characters;
+- `model:drift`: the line changes a fact's meaning. A tunnel inaugurated on a date is not
+  "completed" that year, a date moved to another event, a number attached to the wrong thing;
+- `model:unsupported`: a claim no fact backs. A superlative, a name, a date, an added benefit, or a
+  premise the seed never gave, such as a route "closed every winter" when no fact says so.
+
+The 80 threshold applies to wording and style only. A style score can never buy an unsupported
+claim back.
+
+The score is made of the style flags alone:
 
 | flag | means | costs |
 |---|---|---|
-| `model:drift` | the line changes a fact's meaning (a tunnel inaugurated on a date is not "completed" that year) | -12 each, 36 max |
-| `model:unsupported` | a claim no fact backs: a superlative, a name, a date, an added benefit | -10 each, 30 max |
 | `model:language` | a line a Hindi narrator would not say | -5 each, 15 max |
 | `mixed_language` | English grammar inside a Hindi line ("north of Manali") | -5 each, 10 max |
 | `photo_repeat` | the same photo twice within three scenes | -5 each, 10 max |
@@ -57,6 +65,12 @@ all, the step retries once and then fails without posting, leaving the episode q
 
 Every verdict is on the record: `episodes/<slug>/review.json` holds the score, the flags and
 every attempt, and `content/review_log.jsonl` gets one line per review.
+
+`tools/reviewer_selftest.py` proves the gate on known-bad text, and the dispatch-only workflow
+`9-reviewer-selftest` runs it: a script that says the tunnel was completed in the year it was
+inaugurated, and one that carries the winter premise, must both be held, and a clean script built
+only from the facts must pass. Run it after any change to the reviewer, its prompt or the
+hard-flag list.
 
 ## What a failure leaves behind
 
