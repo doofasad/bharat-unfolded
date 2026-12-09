@@ -63,19 +63,29 @@ def main():
     }
 
     lines, bad = None, []
-    for attempt in (1, 2, 3):
+    for attempt in (1, 2, 3, 4):
         lines = de.ask_model(seed, feedback)
         bad = de.check_lines(seed, lines)
         if not bad:
             break
-        print("rewrite %d still fails the code checks: %s" % (attempt, "; ".join(bad)))
-        feedback = notes + ". Also: " + "; ".join(bad) + (
-            ". Write exactly nine lines, the hook under 60 characters, the whole script between 450 and "
-            "750 characters, every figure exactly as the facts give it.")
+        total = sum(len(x) for x in lines)
+        print("rewrite %d still fails the code checks (%d characters): %s" % (attempt, total, "; ".join(bad)))
+        if any("characters" in b for b in bad):
+            # the model counts Devanagari characters badly, so hand it the arithmetic instead of the rule
+            feedback = notes + (". Your rewrite was %d characters and the script must be at least 450. Add at "
+                                "least %d more characters: give each verified fact its own line of 50 to 80 "
+                                "characters and use any fact the script still leaves out. Do not add anything "
+                                "the facts do not give. Line 1 stays a statement under 60 characters, not a "
+                                "question, and every figure stays exactly as the facts give it."
+                                % (total, max(30, 480 - total)))
+        else:
+            feedback = notes + ". Also: " + "; ".join(bad) + (
+                ". Write exactly nine lines, the hook under 60 characters, the whole script between 450 and "
+                "750 characters, every figure exactly as the facts give it.")
     if bad:
         for b in bad:
             print("FAIL:", b)
-        print("The writer could not produce a clean script in 2 rewrites.")
+        print("The writer could not produce a clean script in 3 rewrites.")
         return 1
 
     de.write_json(os.path.join(folder, "script.json"), lines)
