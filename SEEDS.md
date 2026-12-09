@@ -1,7 +1,7 @@
 # Bharat Unfolded: episode seeds
 
 Seeds for the daily Bharat Unfolded Shorts (channel: Funda Mentality). Each seed is the research
-behind one episode: a title, an angle, four or five facts with two independent sources each, and
+behind one episode: a title, an angle, three to five facts with two independent sources each, and
 licensed Wikimedia Commons photographs. The Hindi script is written from these facts by the
 pipeline, and no figure can enter a script unless it is in the seed.
 
@@ -11,7 +11,7 @@ the CSV sheet in the repo (content/seeds/). Everything in a row is checked by th
 an episode can post: two different publishers per fact, the figure must appear on both pages, and
 the photo must carry an allowed licence.
 
-Seed count: 22 with complete research, 8 with titles only.
+Seed count: 34 with complete research, 9 with titles only.
 
 ---
 
@@ -74,7 +74,53 @@ Don Gaunt
 NearEMPTiness (CC BY-SA 2.5) - https://commons.wikimedia.org/wiki/File:Assumed_Route_of_the_Adra_Port_Line_%28superimposed_onto_OpenTopoMap%29.jpg
 - Atal Setu - Trans Harbour Link Mumbai.jpg by Amitbalani (CC0) - https://commons.wikimedia.org/wiki/File:Atal_Setu_-_Trans_Harbour_Link_Mumbai.jpg
 
-## 3. Anji Khad Bridge: India's First Cable-Stayed Rail Bridge | Bharat Unfolded #Shorts
+## 3. Bogibeel Bridge: Train Below, Road Above | Bharat Unfolded #Shorts
+
+- slug: `05-bogibeel-bridge`
+- pillar: bridge
+- Hindi title: बोगीबील पुल (ब्रह्मपुत्र नदी)
+- angle: A bridge that carries trains on one deck and cars on the other
+
+Facts:
+- Bogibeel Bridge is 4.94 km over the Brahmaputra between Dibrugarh and Dhemaji, inaugurated on 25 December 2018
+  - PIB: https://www.pib.gov.in/PressReleasePage.aspx?PRID=1557286
+  - The Hindu: https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece
+- Its cost was Rs 5,920 crore
+  - The Hindu: https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece
+  - Indian Express: https://indianexpress.com/article/explained/bogibeel-bridge-longest-how-a-5-km-rail-bridge-brings-upper-assam-170-km-closer-to-delhi-5509311/
+- It has two broad-gauge tracks on the lower deck and a three-lane road on the upper deck
+  - The Hindu: https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece
+  - International Railway Journal: https://www.railjournal.com/infrastructure/india-opens-bogibeel-road-rail-bridge/
+
+Photos (Wikimedia Commons):
+- Bogibeel Bridge.jpg by Vikramjit Kakati (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Bogibeel_Bridge.jpg
+- The river Brahmaputra as seen from the Bogibeel bridge.jpg by অনামিকা(চুমু) বড়া (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:The_river_Brahmaputra_as_seen_from_the_Bogibeel_bridge.jpg
+- BOGIBEEL.jpg by Trideep Dutta Photography (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:BOGIBEEL.jpg
+
+## 4. Bhupen Hazarika Setu: Six Hours to One | Bharat Unfolded #Shorts
+
+- slug: `06-dhola-sadiya-bridge`
+- pillar: bridge
+- Hindi title: भूपेन हजारिका सेतु (लोहित नदी)
+- angle: It turned a six-hour detour into a one-hour drive
+
+Facts:
+- The 9.15 km Dhola-Sadiya bridge over the Lohit was inaugurated on 26 May 2017
+  - PMO: https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-indias-longest-bridge-in-assam-addresses-public-meeting-at-dhola/
+  - The Hindu: https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece
+- It reduces travel time from six hours to one hour and saves 165 km
+  - PIB: https://pib.gov.in/PressReleasePage.aspx?PRID=1490735
+  - The Hindu: https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece
+- Total project length including approach roads is 28.50 km
+  - PIB: https://pib.gov.in/PressReleasePage.aspx?PRID=1490735
+  - The Hindu: https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece
+
+Photos (Wikimedia Commons):
+- Dhola Sadia Bridge or Dr Bhupen Hazarika Setu.png by Dhrubazaanphotography (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Dhola_Sadia_Bridge_or_Dr_Bhupen_Hazarika_Setu.png
+- A VIEW OF MAIN BRIDGE.JPG by DHOLA SADIYA RIVER BRIDGE (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:A_VIEW_OF_MAIN_BRIDGE.JPG
+- An Aerial view of the Dhola-Sadiya bridge across River Brahmaputra, inaugurated  by Prime Minister's Office (GODL-India) - https://commons.wikimedia.org/wiki/File:An_Aerial_view_of_the_Dhola-Sadiya_bridge_across_River_Brahmaputra%2C_inaugurated_by_the_Prime_Minister%2C_Shri_Narendra_Modi%2C_in_Assam_on_May_26%2C_2017.jpg
+
+## 5. Anji Khad Bridge: India's First Cable-Stayed Rail Bridge | Bharat Unfolded #Shorts
 
 - slug: `07-anji-khad-bridge`
 - pillar: bridge
@@ -97,7 +143,7 @@ Photos (Wikimedia Commons):
 - ANJI KHAD Rail BRIDGE.jpg by Gopalindians (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:ANJI_KHAD_Rail_BRIDGE.jpg
 - Prime Minister of Bharat, Shri Narendra Damodardas Modi looks on at Anji Khad Br by Prime Minister's Office (GODL-India) - https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat%2C_Shri_Narendra_Damodardas_Modi_looks_on_at_Anji_Khad_Bridge.jpg
 
-## 4. Signature Bridge: Delhi's Tilted Pylon | Bharat Unfolded #Shorts
+## 6. Signature Bridge: Delhi's Tilted Pylon | Bharat Unfolded #Shorts
 
 - slug: `08-signature-bridge`
 - pillar: bridge
@@ -121,7 +167,7 @@ Photos (Wikimedia Commons):
 - Delhi-Signature Bridge-02-Rampe-2016-gje.jpg by Gerd Eichmann (CC BY 4.0) - https://commons.wikimedia.org/wiki/File:Delhi-Signature_Bridge-02-Rampe-2016-gje.jpg
 - Delhi-Signature Bridge-04-Rampe-Kiosk-2016-gje.jpg by Gerd Eichmann (CC BY 4.0) - https://commons.wikimedia.org/wiki/File:Delhi-Signature_Bridge-04-Rampe-Kiosk-2016-gje.jpg
 
-## 5. Vizhinjam Port: India's Deepest Container Port | Bharat Unfolded #Shorts
+## 7. Vizhinjam Port: India's Deepest Container Port | Bharat Unfolded #Shorts
 
 - slug: `09-vizhinjam-port`
 - pillar: port
@@ -151,7 +197,7 @@ Photos (Wikimedia Commons):
 - MSC IRINA TRIVANDRUM PORT HD.jpg by Giridharseeman (CC0) - https://commons.wikimedia.org/wiki/File:MSC_IRINA_TRIVANDRUM_PORT_HD.jpg
 - MSC IRINA Trivandrum Port.jpg by Giridharseeman (CC0) - https://commons.wikimedia.org/wiki/File:MSC_IRINA_Trivandrum_Port.jpg
 
-## 6. Mundra Port: India's Largest Private Port | Bharat Unfolded #Shorts
+## 8. Mundra Port: India's Largest Private Port | Bharat Unfolded #Shorts
 
 - slug: `11-mundra-port`
 - pillar: port
@@ -181,7 +227,7 @@ Photos (Wikimedia Commons):
 - Gujarat, Mundra Port Aerial View 1999 to 2011, India.jpg by NASA (Public domain) - https://commons.wikimedia.org/wiki/File:Gujarat%2C_Mundra_Port_Aerial_View_1999_to_2011%2C_India.jpg
 - Mundra port.jpg by Vijay8808 (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Mundra_port.jpg
 
-## 7. Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts
+## 9. Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts
 
 - slug: `12-tehri-dam`
 - pillar: dam
@@ -211,7 +257,7 @@ Photos (Wikimedia Commons):
 - Lake created By Tehri Dam on river Bagirathie.jpg by Goldi.negi (CC BY-SA 3.0) - https://commons.wikimedia.org/wiki/File:Lake_created_By_Tehri_Dam_on_river_Bagirathie.jpg
 - Power House of Tehri Dam.jpg by Haccom (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Power_House_of_Tehri_Dam.jpg
 
-## 8. Bhakra Dam: The Concrete Giant of the Sutlej | Bharat Unfolded #Shorts
+## 10. Bhakra Dam: The Concrete Giant of the Sutlej | Bharat Unfolded #Shorts
 
 - slug: `14-bhakra-nangal`
 - pillar: dam
@@ -241,7 +287,7 @@ Photos (Wikimedia Commons):
 - Bhakhra.jpg by Hslovely (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Bhakhra.jpg
 - Bhakhra Nangal project visit of Jawaharlal Nehru, 1953.jpg by Unknown authorUnknown author (Public domain) - https://commons.wikimedia.org/wiki/File:Bhakhra_Nangal_project_visit_of_Jawaharlal_Nehru%2C_1953.jpg
 
-## 9. Polavaram: The Dam That Will Bend a River | Bharat Unfolded #Shorts
+## 11. Polavaram: The Dam That Will Bend a River | Bharat Unfolded #Shorts
 
 - slug: `15-polavaram`
 - pillar: dam
@@ -269,7 +315,7 @@ Photos (Wikimedia Commons):
 - Abandoned house near Polavaram project.jpg by Saiphani02 (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Abandoned_house_near_Polavaram_project.jpg
 - Aqueduct on Polavaram canal near Eluru (May 2019) 1.jpg by IM3847 (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Aqueduct_on_Polavaram_canal_near_Eluru_%28May_2019%29_1.jpg
 
-## 10. Delhi Metro: The Network That Changed a City | Bharat Unfolded #Shorts
+## 12. Delhi Metro: The Network That Changed a City | Bharat Unfolded #Shorts
 
 - slug: `18-delhi-metro`
 - pillar: metro
@@ -298,7 +344,7 @@ Photos (Wikimedia Commons):
 - A Hyundai-Rotem train on the Magenta Line of the Botanical Garden metro station  by Kool Nerd 123 (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:A_Hyundai-Rotem_train_on_the_Magenta_Line_of_the_Botanical_Garden_metro_station_of_Delhi_Metro.jpg
 - A Rooftop Solar System of Delhi Metro at the Welcome Metro Station of Delhi Metr by Kool Nerd 123 (CC BY 4.0) - https://commons.wikimedia.org/wiki/File:A_Rooftop_Solar_System_of_Delhi_Metro_at_the_Welcome_Metro_Station_of_Delhi_Metro.jpg
 
-## 11. Bullet Train: India's First High-Speed Rail Line | Bharat Unfolded #Shorts
+## 13. Bullet Train: India's First High-Speed Rail Line | Bharat Unfolded #Shorts
 
 - slug: `22-mumbai-ahmedabad-hsr`
 - pillar: railway
@@ -328,7 +374,7 @@ Photos (Wikimedia Commons):
 - Map high-speed line Mumbai–Ahmedabad.png by Pechristener (CC BY-SA 2.0) - https://commons.wikimedia.org/wiki/File:Map_high-speed_line_Mumbai%E2%80%93Ahmedabad.png
 - The Prime Minister, Shri Narendra Modi addressing at Ground Breaking ceremony of by Prime Minister's Office (GODL-India) - https://commons.wikimedia.org/wiki/File:The_Prime_Minister%2C_Shri_Narendra_Modi_addressing_at_Ground_Breaking_ceremony_of_Mumbai-Ahmedabad_High_Speed_Rail_Project%2C_at_Ahmedabad%2C_Gujarat_on_September_14%2C_2017.jpg
 
-## 12. Western Freight Corridor: Double-Stacked Containers | Bharat Unfolded #Shorts
+## 14. Western Freight Corridor: Double-Stacked Containers | Bharat Unfolded #Shorts
 
 - slug: `24-western-dfc`
 - pillar: railway
@@ -358,7 +404,7 @@ Photos (Wikimedia Commons):
 - The Prime Minister, Dr. Manmohan Singh addressing the gathering at the foundatio by Prime Minister's Office (GODL-India) - https://commons.wikimedia.org/wiki/File:The_Prime_Minister%2C_Dr._Manmohan_Singh_addressing_the_gathering_at_the_foundation_stone_laying_ceremony_of_Western_Dedicated_Freight_Corridor%2C_in_Mumbai_on_October_05%2C_2006.jpg
 - The Prime Minister, Dr. Manmohan Singh switching the button to lay the foundatio by Prime Minister's Office (GODL-India) - https://commons.wikimedia.org/wiki/File:The_Prime_Minister%2C_Dr._Manmohan_Singh_switching_the_button_to_lay_the_foundation_stone_of_Western_Dedicated_Freight_Corridor%2C_in_Mumbai%2C_Maharashtra_on_October_05%2C_2006.jpg
 
-## 13. Mumbai Coastal Road: A Highway Reclaimed from the Sea | Bharat Unfolded #Shorts
+## 15. Mumbai Coastal Road: A Highway Reclaimed from the Sea | Bharat Unfolded #Shorts
 
 - slug: `27-mumbai-coastal-road`
 - pillar: tunnel
@@ -388,7 +434,7 @@ Photos (Wikimedia Commons):
 - Coastal Road, Mumbai, November 2025.jpg by Qiw007 (CC BY 4.0) - https://commons.wikimedia.org/wiki/File:Coastal_Road%2C_Mumbai%2C_November_2025.jpg
 - Coastal Road, Mumbai, November 2025 (cropped).jpg by Qiw007 (CC BY 4.0) - https://commons.wikimedia.org/wiki/File:Coastal_Road%2C_Mumbai%2C_November_2025_%28cropped%29.jpg
 
-## 14. Chandrayaan-3: The Landing at the Moon's South Pole | Bharat Unfolded #Shorts
+## 16. Chandrayaan-3: The Landing at the Moon's South Pole | Bharat Unfolded #Shorts
 
 - slug: `28-chandrayaan-3`
 - pillar: space
@@ -412,7 +458,7 @@ Photos (Wikimedia Commons):
 - Chandrayaan-3 logo.jpg by Indian Space Research Organisation (GODL-India) - https://commons.wikimedia.org/wiki/File:Chandrayaan-3_logo.jpg
 - Chandrayaan-3 logo.png by Indian Space Research Organisation (GODL-India) - https://commons.wikimedia.org/wiki/File:Chandrayaan-3_logo.png
 
-## 15. Aditya-L1: India's Sun Watch | Bharat Unfolded #Shorts
+## 17. Aditya-L1: India's Sun Watch | Bharat Unfolded #Shorts
 
 - slug: `29-aditya-l1`
 - pillar: space
@@ -439,7 +485,30 @@ Photos (Wikimedia Commons):
 - Aditya-L1 logo.png by Indian Space Research Organisation (GODL-India) - https://commons.wikimedia.org/wiki/File:Aditya-L1_logo.png
 - Aditya-L1 spacecraft.jpg by Indian Space Research Organisation (GODL-India) - https://commons.wikimedia.org/wiki/File:Aditya-L1_spacecraft.jpg
 
-## 16. Noida International Airport: The Airport Rising at Jewar | Bharat Unfolded #Shorts
+## 18. INS Vikrant: The Carrier India Built | Bharat Unfolded #Shorts
+
+- slug: `30-ins-vikrant`
+- pillar: defence
+- Hindi title: आईएनएस विक्रांत (स्वदेशी विमानवाहक)
+- angle: A floating airbase built in an Indian shipyard
+
+Facts:
+- It is 262.5 m long and 61.6 m wide
+  - PIB: https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48
+  - USNI Proceedings: https://www.usni.org/magazines/proceedings/2022/november/indias-indigenous-aircraft-carrier
+- It displaces approximately 43,000 tonnes
+  - PIB: https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48
+  - Indian Express: https://indianexpress.com/article/explained/ins-vikrant-indigenous-aircraft-carrier-features-weapons-equipment-8112603/
+- Its indigenous content is 76 per cent
+  - PIB: https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48
+  - BBC: https://www.bbc.co.uk/news/world-asia-india-62749345
+
+Photos (Wikimedia Commons):
+- INS VIkrant (R11) underway in the Arabian Sea with 4 Mig-29K Fighter Jets.jpg by Government of India (GODL-India) - https://commons.wikimedia.org/wiki/File:INS_VIkrant_%28R11%29_underway_in_the_Arabian_Sea_with_4_Mig-29K_Fighter_Jets.jpg
+- INS Vikrant under construction at Cochin Shipyard.png by Cochin Shipyard (GODL-India) - https://commons.wikimedia.org/wiki/File:INS_Vikrant_under_construction_at_Cochin_Shipyard.png
+- INS Vikrant (R11) and INS Vikramaditya (R33) with the carrier battle group.jpg by Indian Navy (GODL-India) - https://commons.wikimedia.org/wiki/File:INS_Vikrant_%28R11%29_and_INS_Vikramaditya_%28R33%29_with_the_carrier_battle_group.jpg
+
+## 19. Noida International Airport: The Airport Rising at Jewar | Bharat Unfolded #Shorts
 
 - slug: `31-noida-airport`
 - pillar: project
@@ -466,7 +535,7 @@ Photos (Wikimedia Commons):
 - NoidaAirportLogo.jpg by Noida International Airport Limited (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:NoidaAirportLogo.jpg
 - Prime Minister of Bharat, Shri Narendra Damodardas Modi at the inauguration cere by Prime Minister's Office (GODL-India) - https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat%2C_Shri_Narendra_Damodardas_Modi_at_the_inauguration_ceremony_of_the_Noida_International_Airport%2C_Jewar.jpg
 
-## 17. Navi Mumbai Airport: Mumbai's Second Airport | Bharat Unfolded #Shorts
+## 20. Navi Mumbai Airport: Mumbai's Second Airport | Bharat Unfolded #Shorts
 
 - slug: `32-navi-mumbai-airport`
 - pillar: project
@@ -496,7 +565,7 @@ Photos (Wikimedia Commons):
 - Ibrahim aga Vekilov.jpg by Sébah &amp; Joaillier (Public domain) - https://commons.wikimedia.org/wiki/File:Ibrahim_aga_Vekilov.jpg
 - Kamothe-NMIA area.jpg by Dusttimistti (CC BY-SA 3.0) - https://commons.wikimedia.org/wiki/File:Kamothe-NMIA_area.jpg
 
-## 18. Statue of Unity: The World's Tallest Statue | Bharat Unfolded #Shorts
+## 21. Statue of Unity: The World's Tallest Statue | Bharat Unfolded #Shorts
 
 - slug: `33-statue-of-unity`
 - pillar: project
@@ -526,76 +595,7 @@ Photos (Wikimedia Commons):
 - Highly close view of statue of Unity.jpg by Coolshaurya (CC0) - https://commons.wikimedia.org/wiki/File:Highly_close_view_of_statue_of_Unity.jpg
 - Inside of Statue of Unity (2).jpg by Coolshaurya (CC0) - https://commons.wikimedia.org/wiki/File:Inside_of_Statue_of_Unity_%282%29.jpg
 
-## INS Vikrant: The Carrier India Built | Bharat Unfolded #Shorts
-
-- slug: `30-ins-vikrant`
-- pillar: defence
-- Hindi title: आईएनएस विक्रांत (स्वदेशी विमानवाहक)
-- angle: A floating airbase built in an Indian shipyard
-
-Facts:
-- It is 262.5 m long and 61.6 m wide
-  - PIB: https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48
-  - USNI Proceedings: https://www.usni.org/magazines/proceedings/2022/november/indias-indigenous-aircraft-carrier
-- It displaces approximately 43,000 tonnes
-  - PIB: https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48
-  - Indian Express: https://indianexpress.com/article/explained/ins-vikrant-indigenous-aircraft-carrier-features-weapons-equipment-8112603/
-- Its indigenous content is 76 per cent
-  - PIB: https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48
-  - BBC: https://www.bbc.co.uk/news/world-asia-india-62749345
-
-Photos (Wikimedia Commons):
-- INS VIkrant (R11) underway in the Arabian Sea with 4 Mig-29K Fighter Jets.jpg by Government of India (GODL-India) - https://commons.wikimedia.org/wiki/File:INS_VIkrant_%28R11%29_underway_in_the_Arabian_Sea_with_4_Mig-29K_Fighter_Jets.jpg
-- INS Vikrant under construction at Cochin Shipyard.png by Cochin Shipyard (GODL-India) - https://commons.wikimedia.org/wiki/File:INS_Vikrant_under_construction_at_Cochin_Shipyard.png
-- INS Vikrant (R11) and INS Vikramaditya (R33) with the carrier battle group.jpg by Indian Navy (GODL-India) - https://commons.wikimedia.org/wiki/File:INS_Vikrant_%28R11%29_and_INS_Vikramaditya_%28R33%29_with_the_carrier_battle_group.jpg
-
-## Bhupen Hazarika Setu: Six Hours to One | Bharat Unfolded #Shorts
-
-- slug: `06-dhola-sadiya-bridge`
-- pillar: bridge
-- Hindi title: भूपेन हजारिका सेतु (लोहित नदी)
-- angle: It turned a six-hour detour into a one-hour drive
-
-Facts:
-- The 9.15 km Dhola-Sadiya bridge over the Lohit was inaugurated on 26 May 2017
-  - PMO: https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-indias-longest-bridge-in-assam-addresses-public-meeting-at-dhola/
-  - The Hindu: https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece
-- It reduces travel time from six hours to one hour and saves 165 km
-  - PIB: https://pib.gov.in/PressReleasePage.aspx?PRID=1490735
-  - The Hindu: https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece
-- Total project length including approach roads is 28.50 km
-  - PIB: https://pib.gov.in/PressReleasePage.aspx?PRID=1490735
-  - The Hindu: https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece
-
-Photos (Wikimedia Commons):
-- Dhola Sadia Bridge or Dr Bhupen Hazarika Setu.png by Dhrubazaanphotography (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Dhola_Sadia_Bridge_or_Dr_Bhupen_Hazarika_Setu.png
-- A VIEW OF MAIN BRIDGE.JPG by DHOLA SADIYA RIVER BRIDGE (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:A_VIEW_OF_MAIN_BRIDGE.JPG
-- An Aerial view of the Dhola-Sadiya bridge across River Brahmaputra, inaugurated  by Prime Minister's Office (GODL-India) - https://commons.wikimedia.org/wiki/File:An_Aerial_view_of_the_Dhola-Sadiya_bridge_across_River_Brahmaputra%2C_inaugurated_by_the_Prime_Minister%2C_Shri_Narendra_Modi%2C_in_Assam_on_May_26%2C_2017.jpg
-
-## Bogibeel Bridge: Train Below, Road Above | Bharat Unfolded #Shorts
-
-- slug: `05-bogibeel-bridge`
-- pillar: bridge
-- Hindi title: बोगीबील पुल (ब्रह्मपुत्र नदी)
-- angle: A bridge that carries trains on one deck and cars on the other
-
-Facts:
-- Bogibeel Bridge is 4.94 km over the Brahmaputra between Dibrugarh and Dhemaji, inaugurated on 25 December 2018
-  - PIB: https://www.pib.gov.in/PressReleasePage.aspx?PRID=1557286
-  - The Hindu: https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece
-- Its cost was Rs 5,920 crore
-  - The Hindu: https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece
-  - Indian Express: https://indianexpress.com/article/explained/bogibeel-bridge-longest-how-a-5-km-rail-bridge-brings-upper-assam-170-km-closer-to-delhi-5509311/
-- It has two broad-gauge tracks on the lower deck and a three-lane road on the upper deck
-  - The Hindu: https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece
-  - International Railway Journal: https://www.railjournal.com/infrastructure/india-opens-bogibeel-road-rail-bridge/
-
-Photos (Wikimedia Commons):
-- Bogibeel Bridge.jpg by Vikramjit Kakati (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Bogibeel_Bridge.jpg
-- The river Brahmaputra as seen from the Bogibeel bridge.jpg by অনামিকা(চুমু) বড়া (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:The_river_Brahmaputra_as_seen_from_the_Bogibeel_bridge.jpg
-- BOGIBEEL.jpg by Trideep Dutta Photography (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:BOGIBEEL.jpg
-
-## Brihadeeswara Temple: 80 Tonnes on Top | Bharat Unfolded #Shorts
+## 22. Brihadeeswara Temple: 80 Tonnes on Top | Bharat Unfolded #Shorts
 
 - slug: `37-brihadeeswara-temple`
 - pillar: project
@@ -621,11 +621,298 @@ Photos (Wikimedia Commons):
 - Brihadeeswara Temple - Thanjavur.jpg by Jayadev Sai Challa (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Brihadeeswara_Temple_-_Thanjavur.jpg
 - Brihadeeswarar Temple 3482.jpg by Vengolis (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Brihadeeswarar_Temple_3482.jpg
 
+## 23. Pir Panjal Railway Tunnel: 11 km Under a Mountain | Bharat Unfolded #Shorts
+
+- slug: `38-pir-panjal-tunnel`
+- pillar: tunnel
+- Hindi title: पीर पंजाल सुरंग (बनिहाल से काज़ीगुंड)
+- angle: India's longest railway tunnel was bored straight under a Himalayan pass
+
+Facts:
+- The Pir Panjal railway tunnel between Banihal and Qazigund is 11.215 km long
+  - The Tunnelling Journal: https://tunnellingjournal.com/6070/
+  - Wikipedia: https://en.wikipedia.org/wiki/Banihal%E2%80%93Qazigund_Railway_Tunnel
+- The tunnel runs at an average elevation of 1,760 m, about 440 m below the old Jawahar road tunnel
+  - Wikipedia: https://en.wikipedia.org/wiki/Banihal%E2%80%93Qazigund_Railway_Tunnel
+  - The Tunnelling Journal: https://tunnellingjournal.com/6070/
+- It was commissioned on 26 June 2013
+  - Wikipedia: https://en.wikipedia.org/wiki/Banihal%E2%80%93Qazigund_Railway_Tunnel
+  - BBC News: https://www.bbc.co.uk/news/world-asia-india-23061219
+- The tunnel bore is 8.4 m wide and 7.39 m high
+  - Wikipedia: https://en.wikipedia.org/wiki/Banihal%E2%80%93Qazigund_Railway_Tunnel
+  - The Tunnelling Journal: https://tunnellingjournal.com/6070/
+
+Photos (Wikimedia Commons):
+- Pir Panjal Rail Tunnel (Medium).jpg by Pragsl (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Pir_Panjal_Rail_Tunnel_%28Medium%29.jpg
+- Pir panjal railway tunnel.jpg by Owais khursheed (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Pir_panjal_railway_tunnel.jpg
+- Pir panjal tunnel.jpg by Owais khursheed (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Pir_panjal_tunnel.jpg
+
+## 24. Bandra-Worli Sea Link: Mumbai's Bridge Over Open Sea | Bharat Unfolded #Shorts
+
+- slug: `39-bandra-worli-sea-link`
+- pillar: bridge
+- Hindi title: बांद्रा-वर्ली सी लिंक (मुंबई का समुद्री पुल)
+- angle: India's first cable-stayed bridge built out in open sea
+
+Facts:
+- The Bandra-Worli Sea Link is 5.6 km long and carries eight lanes
+  - Wikipedia: https://en.wikipedia.org/wiki/Bandra%E2%80%93Worli_Sea_Link
+  - Bridge Design & Engineering: https://www.bridgeweb.com/Indias-Bandra-Worli-link-opens/1749
+- The first four of its eight lanes opened on 30 June 2009
+  - Wikipedia: https://en.wikipedia.org/wiki/Bandra%E2%80%93Worli_Sea_Link
+  - NDTV: https://www.ndtv.com/india-news/how-the-mumbai-sea-link-was-built-397025
+- Its largest pylon towers are 128 m high
+  - Wikipedia: https://en.wikipedia.org/wiki/Bandra%E2%80%93Worli_Sea_Link
+  - Engineers Ireland: https://www.engineersireland.ie/Resources/Engineers-TV/unique-engineering-behind-the-bandra-worli-sea-link-bridge
+
+Photos (Wikimedia Commons):
+- Bandra Worli Sea Link Mumbai.jpg by Lakun.patra (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Bandra_Worli_Sea_Link_Mumbai.jpg
+- Bandra Worli Sealink.jpg by Swaminathan from Gurgaon, India (CC BY 2.0) - https://commons.wikimedia.org/wiki/File:Bandra_Worli_Sealink.jpg
+
+## 25. Kailasa Temple: A Temple Carved from One Rock | Bharat Unfolded #Shorts
+
+- slug: `40-kailasa-temple-ellora`
+- pillar: project
+- Hindi title: कैलास मंदिर (एक चट्टान से बना)
+- angle: Carvers started at the top of a basalt hill and cut downward into a temple
+
+Facts:
+- The top of the Kailasa temple stands 32.6 m above the courtyard cut around it
+  - Wikipedia: https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora
+  - Art in Context: https://artincontext.org/kailasa-temple-at-ellora/
+- Its courtyard measures 82 m by 46 m
+  - Wikipedia: https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora
+  - Art in Context: https://artincontext.org/kailasa-temple-at-ellora/
+- It is Cave 16, the largest of the 34 cave temples at Ellora
+  - Wikipedia: https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora
+  - UNESCO World Heritage Centre: https://whc.unesco.org/en/list/243/
+
+Photos (Wikimedia Commons):
+- Ellora Cave 16 Kailasa Temple.jpg by Shishirdasika (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Ellora_Cave_16_Kailasa_Temple.jpg
+- Ellora Caves, India, Kailasa Temple.jpg by Vyacheslav Argenberg (CC BY 4.0) - https://commons.wikimedia.org/wiki/File:Ellora_Caves%2C_India%2C_Kailasa_Temple.jpg
+- Kailasa Ellora.jpg by Shishirdasika (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Kailasa_Ellora.jpg
+
+## 26. Iron Pillar of Delhi: 1,600 Years Without Rust | Bharat Unfolded #Shorts
+
+- slug: `41-iron-pillar-delhi`
+- pillar: project
+- Hindi title: दिल्ली का लौह स्तंभ (जंग न लगने का रहस्य)
+- angle: Iron standing in the open for sixteen centuries and still barely rusting
+
+Facts:
+- The iron pillar in the Qutb complex is 7.2 m tall and weighs about six tonnes
+  - CNN: https://www.cnn.com/travel/new-delhi-iron-pillar-india-intl-hnk
+  - NDTV: https://www.ndtv.com/feature/why-qutub-minars-1600-year-old-iron-pillar-has-not-rusted-scientists-reveal-8463241
+- It has stood in the open for about 1,600 years
+  - CNN: https://www.cnn.com/travel/new-delhi-iron-pillar-india-intl-hnk
+  - NDTV: https://www.ndtv.com/feature/why-qutub-minars-1600-year-old-iron-pillar-has-not-rusted-scientists-reveal-8463241
+- Its iron is unusually high in phosphorus, which forms a protective layer against rust
+  - CNN: https://www.cnn.com/travel/new-delhi-iron-pillar-india-intl-hnk
+  - Wikipedia: https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi
+
+Photos (Wikimedia Commons):
+- Iron pillar of Delhi.jpg by Chinnu24 (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Iron_pillar_of_Delhi.jpg
+- Iron Pillar Delhi.jpg by Abhinavjha 1985 (CC BY-SA 3.0) - https://commons.wikimedia.org/wiki/File:Iron_Pillar_Delhi.jpg
+
+## 27. Chand Baori: 3,500 Steps Down | Bharat Unfolded #Shorts
+
+- slug: `42-chand-baori`
+- pillar: project
+- Hindi title: चंद बावड़ी (अभानेरी की सीढ़ियां)
+- angle: A stepwell of 3,500 steps stacked thirteen floors deep into the ground
+
+Facts:
+- Chand Baori in Abhaneri has about 3,500 steps
+  - Wikipedia: https://en.wikipedia.org/wiki/Chand_Baori
+  - NDTV: https://www.ndtv.com/travel/complete-guide-to-visiting-chand-baori-the-oldest-stepwell-in-india-10463002
+- The steps run down 13 storeys to the water
+  - Wikipedia: https://en.wikipedia.org/wiki/Chand_Baori
+  - NDTV: https://www.ndtv.com/travel/complete-guide-to-visiting-chand-baori-the-oldest-stepwell-in-india-10463002
+- It goes about 30 m into the ground, one of the deepest stepwells in India
+  - Wikipedia: https://en.wikipedia.org/wiki/Chand_Baori
+  - NDTV: https://www.ndtv.com/travel/complete-guide-to-visiting-chand-baori-the-oldest-stepwell-in-india-10463002
+- It is dated to the 8th-9th century and named after the local ruler Raja Chanda
+  - Wikipedia: https://en.wikipedia.org/wiki/Chand_Baori
+  - NDTV: https://www.ndtv.com/travel/complete-guide-to-visiting-chand-baori-the-oldest-stepwell-in-india-10463002
+
+Photos (Wikimedia Commons):
+- Chand Baori perspective panorama (July 2022).jpg by Chainwit. (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Chand_Baori_perspective_panorama_%28July_2022%29.jpg
+- Abaneri-Chand Baori PN-20131018.jpg by Daniel VILLAFRUELA (CC BY-SA 3.0) - https://commons.wikimedia.org/wiki/File:Abaneri-Chand_Baori_PN-20131018.jpg
+- Chand baori stepwell.jpg by SaiGoutham17 (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Chand_baori_stepwell.jpg
+
+## 28. PSLV-C37: 104 Satellites on One Rocket | Bharat Unfolded #Shorts
+
+- slug: `43-pslv-c37-104-satellites`
+- pillar: space
+- Hindi title: पीएसएलवी-सी37 (एक रॉकेट, 104 उपग्रह)
+- angle: One rocket, 104 satellites, all released in a single sequence
+
+Facts:
+- On 15 February 2017 PSLV-C37 launched 104 satellites in a single flight
+  - ISRO: https://www.isro.gov.in/SuccessfullyLaunches104.html
+  - The Hindu: https://www.thehindu.com/news/national/ISRO-launches-104-satellites-in-one-go-creates-history/article17305373.ece
+- The main satellite, Cartosat-2 series, weighed 714 kg
+  - The Hindu: https://www.thehindu.com/news/national/ISRO-launches-104-satellites-in-one-go-creates-history/article17305373.ece
+  - Indian Express: https://indianexpress.com/article/india/isro-successfully-launches-104-satellites-breaks-russias-record-4525879/
+- The total weight of all 104 satellites on board was 1,378 kg
+  - ISRO: https://www.isro.gov.in/SuccessfullyLaunches104.html
+  - The Hindu: https://www.thehindu.com/news/national/ISRO-launches-104-satellites-in-one-go-creates-history/article17305373.ece
+- 96 of the co-passenger satellites were from the United States
+  - ISRO: https://www.isro.gov.in/SuccessfullyLaunches104.html
+  - Indian Express: https://indianexpress.com/article/india/isro-successfully-launches-104-satellites-breaks-russias-record-4525879/
+
+Photos (Wikimedia Commons):
+- Fullyintegratedpslv-c37seenwithmobileservicetower.jpg by Indian Space Research Organisation (ISRO) (GODL-India) - https://commons.wikimedia.org/wiki/File:Fullyintegratedpslv-c37seenwithmobileservicetower.jpg
+- Polar Satellite Launch Vehicle.png by Asirbachan (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Polar_Satellite_Launch_Vehicle.png
+
+## 29. Lonar Crater: A Meteor Lake in Basalt | Bharat Unfolded #Shorts
+
+- slug: `44-lonar-crater-lake`
+- pillar: water
+- Hindi title: लोनार क्रेटर (उल्का से बनी झील)
+- angle: A meteorite hit the Deccan basalt and left a round salt lake behind
+
+Facts:
+- The Lonar crater in Maharashtra is about 1.8 km across
+  - Wikipedia: https://en.wikipedia.org/wiki/Lonar_Lake
+  - Incredible India: https://www.incredibleindia.gov.in/en/maharashtra/nagpur/lonar-crater-lake
+- It is about 150 m deep
+  - Wikipedia: https://en.wikipedia.org/wiki/Lonar_Lake
+  - NASA Earth Observatory: https://science.nasa.gov/earth/earth-observatory/lonar-crater-india-8654/
+- It was designated a Ramsar wetland in 2020
+  - Wikipedia: https://en.wikipedia.org/wiki/Lonar_Lake
+  - IUGS Geoheritage: https://iugs-geoheritage.org/geoheritage_sites/lonar-lake-impact-crater/
+
+Photos (Wikimedia Commons):
+- Lonar Crater seen from above.jpg by Dhruva Punde (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Lonar_Crater_seen_from_above.jpg
+- Temple Complex at Lonar Crater 3.jpg by Dhruva Punde (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Temple_Complex_at_Lonar_Crater_3.jpg
+
+## 30. Living Root Bridges: Bridges That Grow | Bharat Unfolded #Shorts
+
+- slug: `45-living-root-bridges`
+- pillar: bridge
+- Hindi title: जीवित जड़ों के पुल (मेघालय)
+- angle: Bridges grown from rubber tree roots that get stronger with age
+
+Facts:
+- A living root bridge takes about 20 years to become strong enough to use
+  - Cherrapunjee Holiday Resort: https://cherrapunjee.com/living-root-bridges/
+  - Smithsonian Magazine: https://www.smithsonianmag.com/science-nature/amazing-living-root-bridges-in-india-17077189/
+- Such a bridge can keep working for about 500 years
+  - Meghalaya Biodiversity Board: https://megbiodiversity.nic.in/living-root-bridges
+  - Wikipedia: https://en.wikipedia.org/wiki/Umshiang_Double-Decker_Root_Bridge
+- The bridges are often 50 to 100 feet long
+  - Meghalaya Biodiversity Board: https://megbiodiversity.nic.in/living-root-bridges
+  - Cherrapunjee Holiday Resort: https://cherrapunjee.com/living-root-bridges/
+
+Photos (Wikimedia Commons):
+- Double decker living root bridge 02.jpg by Chiranjeeb Baul (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Double_decker_living_root_bridge_02.jpg
+- A double decker living bridge in Meghalaya, December 2011.jpg by Vinayak Hegde (CC BY 2.0) - https://commons.wikimedia.org/wiki/File:A_double_decker_living_bridge_in_Meghalaya%2C_December_2011.jpg
+- Back view of Double decker bridges at Nongriat.jpg by Harsh25thakkar (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Back_view_of_Double_decker_bridges_at_Nongriat.jpg
+
+## 31. Dholavira: A Harappan City Built Around Water | Bharat Unfolded #Shorts
+
+- slug: `46-dholavira-reservoirs`
+- pillar: water
+- Hindi title: धोलावीरा (हड़प्पा का जल शहर)
+- angle: A Harappan city in the Rann of Kutch that stored every drop of rain
+
+Facts:
+- Dholavira became a UNESCO World Heritage Site in 2021
+  - Wikipedia: https://en.wikipedia.org/wiki/Dholavira
+  - UNESCO World Heritage Centre: https://whc.unesco.org/en/list/1645/
+- The city flourished for nearly 1,500 years
+  - UNESCO World Heritage Centre: https://whc.unesco.org/en/list/1645/
+  - PIB: https://www.pib.gov.in/pressreleaseiframepage.aspx?lang=2&prid=1739513&reg=48
+- It was India's 40th World Heritage Site
+  - PIB: https://www.pib.gov.in/pressreleaseiframepage.aspx?lang=2&prid=1739513&reg=48
+  - NDTV: https://www.ndtv.com/india-news/harappan-city-dholavira-gets-world-heritage-tag-what-you-need-to-know-2496379
+
+Photos (Wikimedia Commons):
+- System of reservoirs and canals found at Dholavira.jpg by Bhajish Bharathan (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:System_of_reservoirs_and_canals_found_at_Dholavira.jpg
+- DHOLAVIRA SITE (24).jpg by Lalit Gajjer (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:DHOLAVIRA_SITE_%2824%29.jpg
+- Dholavira East Gate.jpg by Nizil Shah (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Dholavira_East_Gate.jpg
+
+## 32. Kolkata Underwater Metro: A Train Beneath the Hooghly | Bharat Unfolded #Shorts
+
+- slug: `48-kolkata-underwater-metro`
+- pillar: metro
+- Hindi title: कोलकाता अंडरवाटर मेट्रो (हुगली के नीचे)
+- angle: India's first metro tunnel that runs under a river
+
+Facts:
+- The underwater stretch of the East-West Metro beneath the Hooghly is about 520 m long
+  - PIB: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2014821&lang=2&reg=3
+  - Indian Express: https://indianexpress.com/article/what-is/what-is-howrah-maidan-esplanade-metro-section-kolkata-pm-modi-9196998/
+- Passenger services on the Howrah Maidan-Esplanade section began on 15 March 2024
+  - PIB: https://www.pib.gov.in/PressReleasePage.aspx?PRID=1993595&lang=2&reg=48
+  - Indian Express: https://indianexpress.com/article/cities/kolkata/india-first-underwater-metro-ride-opens-for-public-9216650/
+- Howrah Metro station lies about 30 m below ground
+  - Indian Express: https://indianexpress.com/article/what-is/what-is-howrah-maidan-esplanade-metro-section-kolkata-pm-modi-9196998/
+  - PIB: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2014821&lang=2&reg=3
+
+Photos (Wikimedia Commons):
+- East West underwater metro tunnel as seen in Narendra Modi's video.jpg by Narendra Modi (CC BY 3.0) - https://commons.wikimedia.org/wiki/File:East_West_underwater_metro_tunnel_as_seen_in_Narendra_Modi%27s_video.jpg
+- East West Metro Kolkata.jpg by Tarunsamanta (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:East_West_Metro_Kolkata.jpg
+- East West Metro Kolkata15.jpg by Tarunsamanta (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:East_West_Metro_Kolkata15.jpg
+
+## 33. Rani-ki-Vav: A Stepwell Built Like an Inverted Temple | Bharat Unfolded #Shorts
+
+- slug: `49-rani-ki-vav`
+- pillar: project
+- Hindi title: रानी की वाव (पाटन की सीढ़ियां)
+- angle: A stepwell that goes seven levels down, carved like a temple
+
+Facts:
+- Rani-ki-Vav in Patan, Gujarat has seven levels of stairs
+  - UNESCO World Heritage Centre: https://whc.unesco.org/en/list/922/
+  - CyArk: https://www.cyark.org/projects/rani-ki-vav/in-depth
+- It carries more than 500 principal sculptures and over 1,000 minor ones
+  - UNESCO World Heritage Centre: https://whc.unesco.org/en/list/922/
+  - CyArk: https://www.cyark.org/projects/rani-ki-vav/in-depth
+- It was built in the 11th century as a memorial
+  - UNESCO World Heritage Centre: https://whc.unesco.org/en/list/922/
+  - Patan District: https://patan.nic.in/tourist-place/rani-ki-vav-patan/
+
+Photos (Wikimedia Commons):
+- Rani Ki Vav Patan WLM22-02891.jpg by Schwiki (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Rani_Ki_Vav_Patan_WLM22-02891.jpg
+- Rani Ki Vav patan WLM22-02879.jpg by Schwiki (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Rani_Ki_Vav_patan_WLM22-02879.jpg
+- Rani ki Vav (Queen's stepwell), Patan, Gujarat.jpg by Taru23 (CC BY-SA 4.0) - https://commons.wikimedia.org/wiki/File:Rani_ki_Vav_%28Queen%27s_stepwell%29%2C_Patan%2C_Gujarat.jpg
+
+## 34. Mangalyaan: Six Months That Became Eight Years | Bharat Unfolded #Shorts
+
+- slug: `50-mangalyaan`
+- pillar: space
+- Hindi title: मंगलयान (मंगल की कक्षा में)
+- angle: A Mars mission planned for six months that kept going for years
+
+Facts:
+- The Mars Orbiter Mission was launched on 5 November 2013 from Sriharikota
+  - ISRO: https://www.isro.gov.in/ISRO%5FEN/MarsOrbiterMissionSpacecraft.html
+  - NASA: https://science.nasa.gov/mission/mom/
+- It carried five scientific instruments
+  - ISRO: https://www.isro.gov.in/ISRO%5FEN/MarsOrbiterMissionSpacecraft.html
+  - NASA: https://science.nasa.gov/mission/mom/
+- Planned for about six months, it worked in Mars orbit for years
+  - ISRO: https://www.isro.gov.in/ISRO%5FEN/MarsOrbiterMissionSpacecraft.html
+  - NASA: https://science.nasa.gov/mission/mom/
+
+Photos (Wikimedia Commons):
+- Atmospheric optical depth (AOD) in the Valles Marineris on Mars by Indian Mars O by Kevin Gill from Nashua, NH, United States (CC BY-SA 2.0) - https://commons.wikimedia.org/wiki/File:Atmospheric_optical_depth_%28AOD%29_in_the_Valles_Marineris_on_Mars_by_Indian_Mars_Orbiter_Mission_%28MOM%29_data.jpg
+- India as seen by Mars Colour Camera (MCC) during the Mars Orbiter Mission (MOM)  by Indian Space Research Organisation (GODL-India) - https://commons.wikimedia.org/wiki/File:India_as_seen_by_Mars_Colour_Camera_%28MCC%29_during_the_Mars_Orbiter_Mission_%28MOM%29_journey_towards_Mars.png
+- Loading of Mars Orbiter Mission spacecraft into the Large Space Simulation Chamb by Indian Space Research Organisation (GODL-India) - https://commons.wikimedia.org/wiki/File:Loading_of_Mars_Orbiter_Mission_spacecraft_into_the_Large_Space_Simulation_Chamber_for_Thermo_Vacuum_test.jpg
+
 ## Titles waiting for research
 
-- Bogibeel Bridge: India's Longest Rail-Road Bridge | Bharat Unfolded #Shorts - A bridge built to carry trains over one of the widest rivers on earth
-- Bhupen Hazarika Setu: The Bridge Over the Lohit | Bharat Unfolded #Shorts - It cut a day-long journey across the Brahmaputra down to an hour
-- INS Vikrant: The Carrier India Built | Bharat Unfolded #Shorts - A floating airbase built in an Indian shipyard
+- Vadhavan Port: The Next Giant on the West Coast | Bharat Unfolded #Shorts - A port planned to handle cargo the current ports cannot (slug `10-vadhavan-port`)
+- Sardar Sarovar Dam: Watering a State Through Canals | Bharat Unfolded #Shorts - One dam feeding a canal network longer than most highways (slug `13-sardar-sarovar-dam`)
+- Kaleshwaram: Pushing a River Uphill | Bharat Unfolded #Shorts - The water does not flow there, so it is pumped up instead (slug `16-kaleshwaram`)
+- Kolkata Metro: India's First, and Now Under a River | Bharat Unfolded #Shorts - India's first metro, and the first in the country to run under a river (slug `17-kolkata-metro`)
+- Konkan Railway: 741 km Along the Sea | Bharat Unfolded #Shorts - A railway cut through the Western Ghats and along the sea (slug `21-konkan-railway`)
+- Eastern Freight Corridor: A Railway Only for Cargo | Bharat Unfolded #Shorts - A railway with no passengers, built to carry what the country makes (slug `23-eastern-dfc`)
+- Sela Tunnel: Built at 13,000 Feet | Bharat Unfolded #Shorts - A tunnel so high that the weather decides the work (slug `25-sela-tunnel`)
+- Zojila Tunnel: The Road That Never Closes | Bharat Unfolded #Shorts - A pass that shuts every winter, and the tunnel being built under it (slug `26-zojila-tunnel`)
+- PFBR Kalpakkam: India's Fast Breeder Step | Bharat Unfolded #Shorts - A reactor at Kalpakkam that breeds fuel and opens the thorium route (slug `47-pfbr-thorium`)
 
 ## Narration style rules (the same ones the pipeline enforces)
 
