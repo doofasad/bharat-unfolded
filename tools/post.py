@@ -5,6 +5,16 @@ Needs secrets SHORTS_DRIVE_URL / SHORTS_DRIVE_TOKEN (owner adds them to this rep
 import base64, json, os, subprocess, sys, urllib.parse, urllib.request
 d = sys.argv[1]
 if os.environ.get("CONFIRM_POST") != "yes": print("FAIL: post gate not confirmed (CONFIRM_POST=yes)"); sys.exit(1)
+# never publish an episode that the queue already records as posted
+_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_qpath = os.path.join(_root, "content", "queue.json")
+if os.path.exists(_qpath):
+    with open(_qpath, encoding="utf-8") as _f:
+        _q = json.load(_f)
+    for _e in _q.get("episodes", []):
+        if _e.get("dir", "").rstrip("/") == d.rstrip("/") and _e.get("status") == "posted":
+            print("FAIL: %s is already posted (%s); refusing to publish it again" % (d, _e.get("video_url", "")))
+            sys.exit(1)
 meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
 num = os.path.basename(d.rstrip("/")).split("-")[0]
 desc = subprocess.check_output([sys.executable, os.path.join(os.path.dirname(__file__), "make_description.py"), d]).decode()
