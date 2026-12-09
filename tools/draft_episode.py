@@ -40,7 +40,8 @@ SYSTEM = (
     "Line 8 is the twist or why it matters.\n"
     "Line 9 must be exactly: " + CLOSER + "\n"
     "Rules: never invent a number, date, name or claim that is not in the facts. Each line under 120 characters. "
-    "The whole script between 500 and 700 characters. Do not repeat the same sentence shape."
+    "Aim for 55 to 75 characters per line so the whole script lands between 500 and 700 characters; short lines are rejected. "
+    "Do not repeat the same sentence shape."
 )
 
 
@@ -68,7 +69,7 @@ def allowed_numbers(seed):
     return allowed
 
 
-def ask_model(seed):
+def ask_model(seed, feedback=None):
     fake = os.environ.get("FAKE_LINES")
     if fake:
         return load(fake)
@@ -84,6 +85,11 @@ def ask_model(seed):
         "Write the 9 lines now as a JSON array of strings."
         % (seed.get("title_main", ""), seed.get("angle", ""), facts)
     )
+    if feedback:
+        user += (
+            "\n\nThe previous draft failed these checks: %s\nRewrite all nine lines and fix every point. "
+            "Do not add a number, date or name that is not in the facts above." % feedback
+        )
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
     # sarvam-105b is a reasoning model: its thinking trace counts against max_tokens and can
     # eat the whole budget, leaving content=null with finish_reason=length. Try the seed's
@@ -278,12 +284,23 @@ def main():
         print("FAIL: %s already has a script.json (use --force to overwrite)" % folder)
         return 1
 
-    lines = ask_model(seed)
-    bad = check_lines(seed, lines)
+    lines = None
+    bad = []
+    feedback = None
+    for attempt in range(1, 4):
+        lines = ask_model(seed, feedback)
+        bad = check_lines(seed, lines)
+        if not bad:
+            break
+        print("draft %d rejected: %s" % (attempt, "; ".join(bad)))
+        feedback = "; ".join(bad) + (
+            ". The whole script must be 500 to 700 characters: expand each fact line with the "
+            "context already in the facts, keep every line under 120 characters, and add no new figure."
+        )
     if bad:
         for b in bad:
             print("FAIL:", b)
-        print("Nothing written. Fix the seed or re-run.")
+        print("Nothing written after 3 drafts. Fix the seed or re-run.")
         return 1
 
     write_json(os.path.join(folder, "script.json"), lines)
