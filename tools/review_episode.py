@@ -78,7 +78,9 @@ SYSTEM = (
     "would not say it. Single English nouns this series uses (sensor, engineering, vertical lift) "
     "are fine.\n"
     "Only flag a line when you can point at the fact it contradicts or the claim nothing backs. "
-    "Do not flag a line for being plain or short.\n"
+    "Do not flag a line for being plain or short. An evaluation, or a consequence that a fact plainly "
+    "implies (a route that now takes two hours instead of five makes the journey easier), is ok. "
+    "The closing call-to-action line is series boilerplate and is not sent to you.\n"
     "Reply with JSON and nothing else, no markdown:\n"
     '{"lines":[{"n":1,"verdict":"ok","why":"short reason"}],"summary":"one sentence"}'
 )
@@ -203,7 +205,9 @@ def ask(key, facts, lines, title):
         if src:
             line += "  [" + src + "]"
         facts_text.append(line.rstrip())
-    numbered = "\n".join("%d. %s" % (i, l) for i, l in enumerate(lines, 1))
+    # the fixed series closer is boilerplate, not a claim about the topic: never review it
+    numbered = "\n".join("%d. %s" % (i, l) for i, l in enumerate(lines, 1)
+                         if not (i == len(lines) and l.strip() == de.CLOSER))
     user = ("Episode: %s\n\nVerified facts:\n%s\n\nNarration lines:\n%s\n\nReview every line now."
             % (title, "\n".join(facts_text), numbered))
     attempts = [
