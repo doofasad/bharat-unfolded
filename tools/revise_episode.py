@@ -36,6 +36,16 @@ def main():
         print("nothing to fix: the reviewer left no flags")
         return 0
 
+    # The owner's rule: a voice is never regenerated. If the audio already exists, this script is
+    # being changed after voicing, which would spend credits again. Refuse and let the run park.
+    manifest = os.path.join(folder, "voice_manifest.json")
+    audio = os.path.join(folder, "audio")
+    if os.path.exists(manifest) and os.path.isdir(audio) and any(
+            f.endswith(".wav") for f in os.listdir(audio)):
+        print("REFUSING: %s already has voice audio. Rewriting the script would spend voice credits "
+              "again, and a voice is never regenerated. Park the episode and fix the seed instead." % folder)
+        return 1
+
     notes = "; ".join("line %s: %s (%s)" % (f.get("line") or "-", f.get("why", ""), f.get("kind", ""))
                       for f in flags)
     feedback = (notes + ". Rewrite all nine lines and fix every one of these points. Keep every figure "
