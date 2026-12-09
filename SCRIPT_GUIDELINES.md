@@ -19,8 +19,10 @@ gets fixed. Character counts are characters as written, Devanagari included.
 | 8 | twist | why it matters, or what it cost |
 | 9 | closer | fixed sentence, see below |
 
-The gate accepts 8 to 10 lines. If the closer is missing it is appended, so line 9 is never
-written by hand. One script = one idea. A second idea belongs in the next episode.
+The gate accepts nine lines, or ten when the writer puts the closer on its own line. If the closer
+is missing it is appended, so line 9 is never written by hand. Line 1 must not open with a
+question or a greeting: the gate rejects that. One script = one idea. A second idea belongs in
+the next episode.
 
 The closer, exactly:
 
