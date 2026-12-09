@@ -31,7 +31,9 @@
   {
    "dir": "episodes/05-bogibeel-bridge",
    "title": "Bogibeel Bridge: Train Below, Road Above | Bharat Unfolded #Shorts",
-   "status": "ready"
+   "status": "failed",
+   "note": "gate review failed",
+   "failed_at": "2026-12-10T02:54:00+05:30"
   }
  ]
 }
