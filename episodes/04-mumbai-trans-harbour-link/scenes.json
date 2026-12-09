@@ -1,0 +1,161 @@
+[
+ {
+  "photo": "35027_port_line_8270672260.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Hugh Llewelyn (CC BY-SA 2.0)",
+  "overlay": {
+   "type": "title",
+   "main": "अटल सेतु",
+   "sub": "मुंबई की खाड़ी"
+  }
+ },
+ {
+  "photo": "35027_port_line_on_bluebell_railway.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Les Chatfield from Brighton, England (CC BY 2.0)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 27.0,
+     "decimals": 0,
+     "unit": "meters",
+     "label": ""
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 25.0,
+     "decimals": 0,
+     "unit": "crore",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "photo": "assumed_route_of_the_adra_port_line_supe.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: OpenStreetMap- und OpenTopoMap-Mitwirkende\nDon Gaunt\nNearEMPTiness (CC BY-SA 2.5)"
+ },
+ {
+  "photo": "atal_setu_trans_harbour_link_mumbai.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Amitbalani (CC0)"
+ },
+ {
+  "photo": "35027_port_line_8270672260.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Hugh Llewelyn (CC BY-SA 2.0)"
+ },
+ {
+  "photo": "35027_port_line_on_bluebell_railway.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Les Chatfield from Brighton, England (CC BY 2.0)"
+ },
+ {
+  "photo": "assumed_route_of_the_adra_port_line_supe.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: OpenStreetMap- und OpenTopoMap-Mitwirkende\nDon Gaunt\nNearEMPTiness (CC BY-SA 2.5)"
+ },
+ {
+  "photo": "atal_setu_trans_harbour_link_mumbai.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Amitbalani (CC0)",
+  "overlay": {
+   "type": "stamp",
+   "text": "समुद्र"
+  }
+ },
+ {
+  "photo": "35027_port_line_8270672260.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Hugh Llewelyn (CC BY-SA 2.0)"
+ },
+ {
+  "photo": "35027_port_line_8270672260.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]

@@ -1,0 +1,78 @@
+{
+ "episode": "04-mumbai-trans-harbour-link",
+ "verdict": "fail",
+ "score": 100,
+ "pass_score": 80,
+ "attempt": 1,
+ "reviewed_at": "2026-12-10T02:51:21+05:30",
+ "script_sha": "cda9637cab34c51c",
+ "model": {
+  "model": "gemma4",
+  "summary": "Lines 1, 2, and 3 are unsupported by the provided facts, and line 5 incorrectly identifies a study fee as the total project cost."
+ },
+ "deductions": {},
+ "flags": [
+  {
+   "line": 1,
+   "kind": "model:unsupported",
+   "why": "No fact states the bridge floats in the air"
+  },
+  {
+   "line": 2,
+   "kind": "model:unsupported",
+   "why": "No fact mentions the bridge connects Mumbai to the mainland"
+  },
+  {
+   "line": 3,
+   "kind": "model:unsupported",
+   "why": "No fact mentions the bridge was recently opened to passengers"
+  },
+  {
+   "line": 5,
+   "kind": "model:drift",
+   "why": "25 crore was a fee for studies, not the total project cost"
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 100,
+   "verdict": "fail",
+   "deductions": {},
+   "hard": [
+    "model:unsupported",
+    "model:unsupported",
+    "model:unsupported",
+    "model:drift"
+   ],
+   "model": {
+    "model": "gemma4",
+    "summary": "Lines 1, 2, and 3 are unsupported by the provided facts, and line 5 incorrectly identifies a study fee as the total project cost."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "No fact states the bridge floats in the air"
+    },
+    {
+     "line": 2,
+     "kind": "model:unsupported",
+     "why": "No fact mentions the bridge connects Mumbai to the mainland"
+    },
+    {
+     "line": 3,
+     "kind": "model:unsupported",
+     "why": "No fact mentions the bridge was recently opened to passengers"
+    },
+    {
+     "line": 5,
+     "kind": "model:drift",
+     "why": "25 crore was a fee for studies, not the total project cost"
+    }
+   ],
+   "script_sha": "cda9637cab34c51c",
+   "at": "2026-12-10T02:51:21+05:30"
+  }
+ ]
+}
