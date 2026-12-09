@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-09T21:39:09Z",
+ "checked_at": "2026-12-09T21:42:15Z",
  "facts": [
   {
    "claim": "Atal Setu, the Mumbai Trans Harbour Link, is India's longest sea bridge: 21.8 km long, with 16.5 km of it over the sea, linking Mumbai with Navi Mumbai.",
@@ -26,7 +26,7 @@
     {
      "url": "https://en.wikipedia.org/wiki/Mumbai_Trans_Harbour_Link",
      "outcome": "corroborated",
-     "detail": "found: 12 january 2024, january 2024"
+     "detail": "found: january 2024, 12 january 2024"
     },
     {
      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1995650",
@@ -43,7 +43,7 @@
     {
      "url": "https://www.indiatoday.in/india/story/mumbai-trans-harbour-link-atal-setu-bridge-inaugurated-mumbai-navi-mumbai-commute-in-20-minutes-2487874-2024-01-12",
      "outcome": "corroborated",
-     "detail": "found: 20, 20 minutes"
+     "detail": "found: 20 minutes, 20"
     },
     {
      "url": "https://www.ndtv.com/india-news/pm-inaugurates-mumbai-trans-harbour-link-indias-longest-sea-bridge-4848937",

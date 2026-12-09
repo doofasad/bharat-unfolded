@@ -6,3 +6,4 @@
 {"at": "2026-12-10T03:04:07+05:30", "episode": "04-mumbai-trans-harbour-link", "attempt": 1, "score": 100, "verdict": "fail", "hard": ["model:unsupported", "model:unsupported"], "soft": {}, "model": "sarvam-105b"}
 {"at": "2026-12-10T03:07:31+05:30", "episode": "04-mumbai-trans-harbour-link", "attempt": 2, "score": 100, "verdict": "fail", "hard": ["model:drift"], "soft": {}, "model": "sarvam-105b"}
 {"at": "2026-12-10T03:09:06+05:30", "episode": "04-mumbai-trans-harbour-link", "attempt": 3, "score": 100, "verdict": "pass", "hard": [], "soft": {}, "model": "sarvam-105b"}
+{"at": "2026-12-10T03:12:12+05:30", "episode": "04-mumbai-trans-harbour-link", "attempt": 4, "score": 100, "verdict": "pass", "hard": [], "soft": {}, "model": "sarvam-105b"}

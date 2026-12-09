@@ -1,0 +1,61 @@
+{
+ "settings": {
+  "model": "bulbul:v3",
+  "speaker": "shubh",
+  "language": "hi-IN",
+  "pace": 0.92,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "यह भारत का सबसे लंबा समुद्री पुल है।",
+   "duration": 2.107,
+   "sha256": "14795c728a701747aaa09f72b6fca6d59f0b6dbd3ef5c15b05d24060c0ce3d35"
+  },
+  {
+   "text": "अटल सेतु को मुंबई ट्रांस हार्बर लिंक भी कहते हैं।",
+   "duration": 2.941,
+   "sha256": "6e4cef47a199c6baedaf79260be811a38f8a1dc8f0b4da043092ffb7d84e7cbf"
+  },
+  {
+   "text": "यह पुल मुंबई को नवी मुंबई से सीधे जोड़ता है।",
+   "duration": 2.941,
+   "sha256": "c365a1495d936ba323504dbf1ce97320515360478dee43edd6d9e14e6747a7be"
+  },
+  {
+   "text": "इस बड़े engineering प्रोजेक्ट का काम अप्रैल 2018 में शुरू हुआ।",
+   "duration": 4.619,
+   "sha256": "c2f2afc677470f0133446b060eaa1a9bd5de7f35b320379e33533197da3e33cc"
+  },
+  {
+   "text": "इस पुल की कुल लंबाई 21.8 km है।",
+   "duration": 3.608,
+   "sha256": "9baf4a21911850657fd1865c1869840cfa447fd49efcb96aa464126a279b0d51"
+  },
+  {
+   "text": "इसमें से 16.5 km हिस्सा खुले समुद्र के ऊपर है।",
+   "duration": 4.613,
+   "sha256": "89ace1c62bc785dec2e3a3f6cadb291fd6540a73298dba244ab950c76a73ec7d"
+  },
+  {
+   "text": "यह पुल 27 metres चौड़ा है और इसमें छह lanes हैं।",
+   "duration": 3.603,
+   "sha256": "4dbc19162113d2476b49e7f9ae5e2b8f92a2db758024ef98b687e4788515a653"
+  },
+  {
+   "text": "इस प्रोजेक्ट को जापान की संस्था JICA का funding मिला।",
+   "duration": 3.593,
+   "sha256": "f242be601bb8a05c37aea0f2d35f619ae9d8953565550d4d3258e6a3cda817d6"
+  },
+  {
+   "text": "अब मुंबई और नवी मुंबई का सफर 20 minutes में सिमट गया है।",
+   "duration": 3.488,
+   "sha256": "2c5c5e352f853891197c0846a6b2a79e0d572259574c21c88cdf519023a9e777"
+  },
+  {
+   "text": "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।",
+   "duration": 5.168,
+   "sha256": "5167c6071ef3172bbe1736a8f799c846c6b291247961f637128a64f89292ceca"
+  }
+ ]
+}
