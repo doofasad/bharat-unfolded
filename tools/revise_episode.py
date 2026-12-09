@@ -48,9 +48,11 @@ def main():
 
     notes = "; ".join("line %s: %s (%s)" % (f.get("line") or "-", f.get("why", ""), f.get("kind", ""))
                       for f in flags)
-    feedback = (notes + ". Rewrite all nine lines and fix every one of these points. Keep every figure "
-                "and date exactly as the facts give it, and keep the whole script between 450 and 750 "
-                "characters with the hook under 60.")
+    feedback = (notes + ". Rewrite all nine lines and fix every one of these points. Line 1 must not be a "
+                "question and must not open with क्या: make it a statement under 60 characters. Keep every "
+                "figure and date exactly as the facts give it. The whole script must be 450 to 750 "
+                "characters, so make each fact line 45 to 80 characters long; a script under 450 is "
+                "rejected.")
     seed = {
         "title": meta.get("title", ""),
         "title_main": meta.get("title", ""),
@@ -61,7 +63,7 @@ def main():
     }
 
     lines, bad = None, []
-    for attempt in (1, 2):
+    for attempt in (1, 2, 3):
         lines = de.ask_model(seed, feedback)
         bad = de.check_lines(seed, lines)
         if not bad:
