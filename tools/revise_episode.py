@@ -48,6 +48,15 @@ def main():
 
     notes = "; ".join("line %s: %s (%s)" % (f.get("line") or "-", f.get("why", ""), f.get("kind", ""))
                       for f in flags)
+    # The reviewer flags a line or two; rewriting the whole script from scratch loses the length the
+    # draft already earned. Hand the writer the current script and keep every unflagged line as it is.
+    current = de.load(os.path.join(folder, "script.json")) if os.path.exists(
+        os.path.join(folder, "script.json")) else []
+    if current:
+        notes += (". Current script, one line per number:\n"
+                  + "\n".join("%d. %s" % (i + 1, x) for i, x in enumerate(current))
+                  + "\nKeep every line the reviewer did not flag exactly as it is, word for word, and change "
+                    "only the flagged lines.")
     feedback = (notes + ". Rewrite all nine lines and fix every one of these points. Line 1 must not be a "
                 "question and must not open with क्या: make it a statement under 60 characters. Keep every "
                 "figure and date exactly as the facts give it. The whole script must be 450 to 750 "
@@ -63,29 +72,19 @@ def main():
     }
 
     lines, bad = None, []
-    for attempt in (1, 2, 3, 4):
+    for attempt in (1, 2, 3):
         lines = de.ask_model(seed, feedback)
         bad = de.check_lines(seed, lines)
         if not bad:
             break
-        total = sum(len(x) for x in lines)
-        print("rewrite %d still fails the code checks (%d characters): %s" % (attempt, total, "; ".join(bad)))
-        if any("characters" in b for b in bad):
-            # the model counts Devanagari characters badly, so hand it the arithmetic instead of the rule
-            feedback = notes + (". Your rewrite was %d characters and the script must be at least 450. Add at "
-                                "least %d more characters: give each verified fact its own line of 50 to 80 "
-                                "characters and use any fact the script still leaves out. Do not add anything "
-                                "the facts do not give. Line 1 stays a statement under 60 characters, not a "
-                                "question, and every figure stays exactly as the facts give it."
-                                % (total, max(30, 480 - total)))
-        else:
-            feedback = notes + ". Also: " + "; ".join(bad) + (
-                ". Write exactly nine lines, the hook under 60 characters, the whole script between 450 and "
-                "750 characters, every figure exactly as the facts give it.")
+        print("rewrite %d still fails the code checks: %s" % (attempt, "; ".join(bad)))
+        feedback = notes + ". Also: " + "; ".join(bad) + (
+            ". Write exactly nine lines, the hook under 60 characters, the whole script between 450 and "
+            "750 characters, every figure exactly as the facts give it.")
     if bad:
         for b in bad:
             print("FAIL:", b)
-        print("The writer could not produce a clean script in 3 rewrites.")
+        print("The writer could not produce a clean script in 2 rewrites.")
         return 1
 
     de.write_json(os.path.join(folder, "script.json"), lines)
