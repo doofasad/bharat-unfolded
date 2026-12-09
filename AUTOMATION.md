@@ -51,6 +51,7 @@ The score is made of the style flags alone:
 | flag | means | costs |
 |---|---|---|
 | `model:language` | a line a Hindi narrator would not say | -5 each, 15 max |
+| `model:pronunciation`, `pronunciation` | a name, a long compound word or an English word inside a Hindi line that the voice will garble | -5 each, 10 max |
 | `mixed_language` | English grammar inside a Hindi line ("north of Manali") | -5 each, 10 max |
 | `photo_repeat` | the same photo twice within three scenes | -5 each, 10 max |
 
@@ -71,6 +72,20 @@ every attempt, and `content/review_log.jsonl` gets one line per review.
 inaugurated, and one that carries the winter premise, must both be held, and a clean script built
 only from the facts must pass. Run it after any change to the reviewer, its prompt or the
 hard-flag list.
+
+## Voice is never regenerated
+
+The voice is the one part of an episode that costs money per call, so it is made once and reused:
+
+- `tools/voice.py` writes `episodes/<slug>/audio/segN.wav` and `voice_manifest.json`, which records
+  each line's text and the checksum of the audio. Both are committed to the repo.
+- A rerun, a retry after a failure, or a manual dispatch keeps every existing segment and only
+  calls Sarvam for a line that has no audio yet. The run log prints `keep` for each reused segment.
+- If the script text no longer matches the manifest, the step fails instead of quietly re-buying the
+  voice. `tools/revise_episode.py` refuses outright once audio exists, so a rewrite can never spend
+  voice credits twice.
+- The reviewer gate runs before the voice step, so a redraft is paid for in chat tokens only, never
+  in voice credits.
 
 ## What a failure leaves behind
 
