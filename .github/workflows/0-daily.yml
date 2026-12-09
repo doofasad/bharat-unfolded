@@ -138,8 +138,10 @@ jobs:
           EP="${{ steps.pick.outputs.episode }}"
           attempt=1
           while true; do
-            python3 tools/review_episode.py "$EP"
-            rc=$?
+            # GitHub runs this block under bash -e, so the reviewer's exit 1 has to be caught
+            # here or the loop dies instead of rewriting.
+            rc=0
+            python3 tools/review_episode.py "$EP" || rc=$?
             if [ "$rc" -eq 0 ]; then
               echo "Reviewer passed the script on attempt $attempt." >> "$GITHUB_STEP_SUMMARY"
               break
