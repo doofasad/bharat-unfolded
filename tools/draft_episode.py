@@ -199,6 +199,8 @@ def check_lines(seed, lines):
         if CLOSER in lines:
             lines.remove(CLOSER)
         lines.append(CLOSER)
+    if lines and len(lines[0].strip()) > 60:
+        bad.append("line 1 is %d characters, the hook limit is 60: %s" % (len(lines[0].strip()), lines[0].strip()))
     if lines:
         first = lines[0].strip()
         if first.startswith("\u0915\u094d\u092f\u093e") or any(w in first for w in (
@@ -300,9 +302,10 @@ def main():
             break
         print("draft %d rejected: %s" % (attempt, "; ".join(bad)))
         feedback = "; ".join(bad) + (
-            ". Write exactly nine lines. The whole script must be 500 to 700 characters, so make every "
-            "line 45 to 80 characters long by describing the same fact in more words. Use only the figures "
-            "listed in the facts, written as digits, and add no new number, date or name."
+            ". Write exactly nine lines. Line 1 must be 60 characters or fewer. The whole script must be "
+            "500 to 700 characters, so make the other lines 45 to 80 characters long by describing the same "
+            "fact in more words. Use only the figures listed in the facts, written as digits, and add no new "
+            "number, date or name."
         )
     if bad:
         for b in bad:
