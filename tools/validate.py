@@ -22,7 +22,10 @@ if not meta.get("music", {}).get("author"): bad.append("music credit missing")
 # design rule (defect registry #10): the lift diagram must sit on a plain dark backdrop, never on a photo
 scj = os.path.join(d, "scenes.json")
 if os.path.exists(scj):
-    for i, sc in enumerate(json.load(open(scj, encoding="utf-8"))):
+    scs = json.load(open(scj, encoding="utf-8"))
+    if len(scs) != len(script) + 1:
+        bad.append(f"scenes.json has {len(scs)} entries, needs {len(script) + 1} (one per line plus the end card)")
+    for i, sc in enumerate(scs):
         ov = sc.get("overlay") or {}
         if ov.get("type") == "lift" and sc.get("photo"):
             bad.append(f"scene {i}: lift diagram must sit on a plain dark backdrop (remove photo)")
