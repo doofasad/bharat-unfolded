@@ -84,6 +84,10 @@ A script can only say what its seed proves. Before drafting:
 - Devanagari Hindi, calm documentary narrator, short sentences, one thought per line.
 - Common English engineering words stay in Latin script: vertical lift, sensor, cable-stayed,
   engineering, tunnel boring machine.
+- Speakable words only. The voice is a Hindi text-to-speech engine and every line is read aloud:
+  plain Hindi words, no long compound words (nothing over 18 characters), no unusual
+  transliterations of names, and no English phrase sitting inside a Hindi sentence. A word the voice
+  garbles costs the episode its clarity, so it counts against the reviewer score.
 - No markdown, no numbering, no emojis, no hashtags, no em dash, no "नमस्कार दोस्तों".
 - Do not repeat the same sentence shape twice in a row. Four fact lines that all start with
   "यह पुल" read as a list, not a story.
@@ -166,6 +170,7 @@ The 80 threshold covers wording and style only. The score is made of these:
 | what it found | costs |
 |---|---|
 | a line a Hindi narrator would not say | -5, up to 15 |
+| a name, compound word or English word the voice will garble | -5, up to 10 |
 | English grammar inside a Hindi line ("north of Manali") | -5, up to 10 |
 | the same photo used twice within three scenes | -5, up to 10 |
 
