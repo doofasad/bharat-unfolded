@@ -177,3 +177,10 @@ The 80 threshold covers wording and style only. The score is made of these:
 Under 80 the writer gets the reviewer's notes and rewrites, twice at most. Still short, the
 episode is parked instead of posted. The score for every episode sits in
 `episodes/<slug>/review.json` and in `content/review_log.jsonl`.
+
+## 13. Reference lines from the AI documents
+
+`content/reference/kept_lines/<slug>.json` carries lines from the owner's AI documents that already passed
+the fact check for that episode. Reuse or rephrase them; never add a claim of your own to one. If a line
+needs a fact that is not in the seed, it does not belong in the script, and the seed is where it has to be
+added first (`content/reference/ai-drafts.md` says which lines were dropped and why).
