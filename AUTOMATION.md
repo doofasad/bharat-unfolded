@@ -6,11 +6,14 @@ still there for hands-on episodes; they keep their own approval gates.
 
 ## What one run does
 
+0. Compiles `content/seeds/*.csv` into `content/topics/*.json` (`tools/seed_from_sheet.py`).
 1. Picks the next episode marked `ready` in `content/queue.json`.
 2. If nothing is ready, drafts the next unused seed from `content/topics/` (Sarvam-105B writes
    the nine Hindi lines, but only from the seed's verified facts).
 3. If neither exists, the run ends without doing anything and says so in the job summary.
-4. Runs, in order: fact and credit gate, photo download with licence check, Sarvam voice,
+4. Runs, in order: fact and credit gate, live source check (`tools/verify_sources.py` fetches
+   both source URLs of every fact and looks for the figure or the quoted sentence), photo
+   download with licence check, Sarvam voice,
    base render, overlays, motion gate, assembly, quality gate, frame gate.
 5. Posts to the Funda Mentality channel through the Apps Script poster (public at once for
    series `bharat`) and writes the `youtu.be` link into `content/queue.json`.
@@ -25,7 +28,7 @@ still there for hands-on episodes; they keep their own approval gates.
 
 ## What a failure leaves behind
 
-- Content gates (validate, photos, motion, quality, frame): the episode is marked `failed` in
+- Content gates (validate, sources, photos, motion, quality, frame): the episode is marked `failed` in
   the queue with the gate name, stays in the repo for a fix, and an issue titled
   "Bharat Unfolded run failed" is opened. The next day moves on to the next episode.
 - Infrastructure steps (voice, render, overlays, assembly, post): the episode stays `ready`
@@ -48,6 +51,14 @@ of days of runway left. One episode per day means seven a week, so the seeds hav
 - Or leave `content/queue.json` without a `ready` episode and `content/topics/` without an
   unused seed; the run then does nothing.
 - To change the cadence, edit the `cron:` line (times are UTC: 11:30 UTC is 17:00 IST).
+
+## The seed sheet
+
+`content/seeds/` holds three CSVs (episodes, facts, photos) that anyone can fill: the owner,
+ChatGPT, Claude, Gemini or this agent. `SEED_TEMPLATE.md` is the prompt to hand another AI so
+its rows come back in the right shape. `content/seeds/README.md` explains the columns.
+A row only becomes an episode when it is `ready` and passes the sheet checks and the live
+source check, so who filled it does not change what gets published.
 
 ## Adding work by hand
 
