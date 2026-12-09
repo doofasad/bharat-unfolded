@@ -1,0 +1,141 @@
+# Bharat Unfolded - what a script must have
+
+Every rule on this page is enforced by code, not by taste: `tools/draft_episode.py` refuses a
+bad draft before it writes anything, and `tools/validate.py` (gate 1) refuses the episode again
+before the voice stage. If this page and the code ever disagree, the code wins and this page
+gets fixed. Character counts are characters as written, Devanagari included.
+
+## 1. Shape: nine lines, always in this order
+
+| line | job | rule |
+|---|---|---|
+| 1 | hook | one surprising sentence, 60 characters or fewer |
+| 2 | what it is | plain statement of the thing |
+| 3 | where and when | place and opening year |
+| 4 | fact | one verified figure |
+| 5 | fact | one verified figure |
+| 6 | fact | one verified figure |
+| 7 | fact | one verified figure |
+| 8 | twist | why it matters, or what it cost |
+| 9 | closer | fixed sentence, see below |
+
+The gate accepts 8 to 10 lines. If the closer is missing it is appended, so line 9 is never
+written by hand. One script = one idea. A second idea belongs in the next episode.
+
+The closer, exactly:
+
+```
+कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।
+```
+
+## 2. Character limits
+
+| what | limit | where it is enforced |
+|---|---|---|
+| whole script, all lines added together | 450 to 750 characters | `validate.py` and `draft_episode.check_lines` |
+| the same total, asked of the writer | 500 to 700 characters | drafting prompt |
+| line 1, the hook | 60 characters or fewer | drafting prompt |
+| any single line | 130 characters or fewer | `check_lines` |
+| the same single line, asked of the writer | under 120 characters | drafting prompt |
+
+Below 450 the Short reads thin and the voice track leaves dead air before the end card. Above
+750 the narration runs past the 45 to 60 second slot. A line over 130 characters cannot fit one
+subtitle at the size the renderer uses.
+
+## 3. The hook
+
+- One sentence. The surprising part comes first, the explanation second.
+- 60 characters or fewer. This is the rule the four AI documents broke worst: Gemini's hooks ran
+  128 to 187 characters, which is a paragraph, not a hook.
+- A number is allowed only when a verified fact supplies it.
+- No question openings ("क्या आप जानते हैं"), no "इस वीडियो में", no "आज हम जानेंगे", no greeting.
+- Name the thing or name the comparison. "बादलों के ऊपर रेलवे पुल" works at 24 characters;
+  the same idea with "एफिल टॉवर से पैंतीस मीटर ऊँचा" attached needs 90 and has to be shortened
+  or moved to line 8.
+
+## 4. Numbers: digits, never words
+
+- Write figures as digits: `21.8`, `1,340`, `92`, `2020`. Not `पैंतीस`, not `सौ`, not `लाख`.
+- The gate fails any line that carries सौ, हज़ार, हजार, लाख, करोड़ or अरब without a digit in
+  the same line, and no automated check can verify a number written as a Hindi word. Gemini's
+  set used 89 number words and 105 digits, and the words are the half nothing could check.
+- Every digit in the script must already appear in the seed: in a fact's `value` or `claim`, in
+  the title, or in `allowed_numbers`. Commas and spaces are ignored when matching, so `2.08` and
+  `2,08` are the same figure but `2.1` is not `2.08`.
+- Do not convert units, do not round differently from the source, do not add a figure "about"
+  a fact. If the seed does not carry it, the line does not say it.
+
+## 5. Facts behind the lines
+
+A script can only say what its seed proves. Before drafting:
+
+- Every fact has two sources from two different publishers. Two pages on the same site count once.
+- Each source URL actually contains the figure or the quoted sentence when fetched live
+  (`tools/verify_sources.py`). A URL that loads but does not carry the number fails.
+- No blog posts, no forums, no aggregators, no news-site scraping. Official and PIB first.
+- A fact that fails is dropped from the seed. It is never softened into "about" or "nearly".
+
+## 6. Language and voice
+
+- Devanagari Hindi, calm documentary narrator, short sentences, one thought per line.
+- Common English engineering words stay in Latin script: vertical lift, sensor, cable-stayed,
+  engineering, tunnel boring machine.
+- No markdown, no numbering, no emojis, no hashtags, no em dash, no "नमस्कार दोस्तों".
+- Do not repeat the same sentence shape twice in a row. Four fact lines that all start with
+  "यह पुल" read as a list, not a story.
+
+## 7. Credits and design rules that travel with the script
+
+- Every photo carries author, licence and Commons page. Allowed licences only: CC0, CC BY,
+  CC BY-SA, public domain, GODL-India. Anything else is rejected.
+- The photo credit is printed on screen as `फ़ोटो: <author> (<licence>)` and repeated in the
+  description.
+- Music credit is required (currently "Documentary" by AtlasAudio, Pixabay Content License).
+- A lift or diagram overlay sits on a plain dark backdrop, never on a photograph.
+- No AI-generated footage is ever presented as real. No YouTube downloads, no news-site video.
+
+## 8. How a script is produced
+
+- The writer is Sarvam-105B, temperature 0.5, asked for a JSON array of nine strings and nothing
+  else. The seed's facts are the only numbers it is given.
+- `FAKE_LINES=/tmp/lines.json` skips the model for local tests.
+- A drafted episode is written to `episodes/<slug>/{script.json,meta.json,scenes.json}` and added
+  to `content/queue.json` as `ready`. Gate 1 runs on it before any voice is generated.
+
+## 9. Checklist before a script is committed
+
+1. Nine lines, closer last and exact.
+2. Total between 450 and 750 characters.
+3. Hook 60 characters or fewer, no question, no greeting.
+4. Every line 130 characters or fewer.
+5. Every figure in digits, and every digit traceable to a seed fact.
+6. No claim, name or date that the seed does not carry.
+7. No repeated sentence shape.
+8. Photos with author, licence and Commons page; music credit present.
+
+## 10. Pending, not adopted: four hook candidates
+
+The scorecard turned up four hooks from the AI documents that were better than anything in our
+own set. All four belong to topics we already have, so adopting one means rewriting that
+episode's line 1. The owner has not said yes, so nothing here is in the pipeline yet. Each one
+also breaks the 60 character hook limit as written and would need shortening or moving to line 8.
+
+| topic, seed | from | the line | why it is good |
+|---|---|---|---|
+| Chenab bridge, `01-chenab-bridge` (published) | Gemini | बादलों के ऊपर एक रेलवे पुल, एफिल टॉवर से पैंतीस मीटर ऊँचा | the comparison does the work in one image |
+| Atal Setu, `04-mumbai-trans-harbour-link` | Wabi | 21.8 km bridge cuts 90 minutes to 20 | cleanest numeric hook in any set, under 40 characters |
+| Bogibeel bridge, `05-bogibeel-bridge` | ChatGPT | नदी के ऊपर सड़क, नीचे रेल | five words, visual, no number needed |
+| Atal Tunnel, `03-atal-tunnel` | Grok | a 9 km tunnel that kept a pass open all year | before and after in one sentence |
+
+## 11. What the scorecard measured
+
+| source | script length, characters | hooks, characters | numbers written as words |
+|---|---|---|---|
+| Wabi | 299 to 390, under the floor | short | few |
+| Grok | 264 to 492, under the floor | tightest | few |
+| ChatGPT | 7 of 10 inside 450 to 750 | mixed | few |
+| Gemini | 9 of 10 over 750 | 128 to 187 | 89 |
+
+The limits in section 2 are not arbitrary: they are where the four documents lost points.
+Short scripts leave the Short empty, long ones run past the slot, and spelled-out numbers put a
+figure in the narration that no gate can check against a source.
