@@ -73,6 +73,17 @@ jobs:
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
         run: |
           set -euo pipefail
+          # Hold switch: while content/HOLD exists nothing is built or posted. One file in the
+          # repo is the whole mechanism, so a day can be stopped from a phone or by an agent.
+          if [ -f content/HOLD ]; then
+            echo "Held: content/HOLD is in the repo, so nothing was built or posted today."
+            {
+              echo "**Held.** content/HOLD is in the repo, so nothing was built or posted today."
+              sed -n 1,10p content/HOLD
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "episode=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           EP="${{ inputs.episode }}"
           if [ -n "$EP" ] && [ "${EP#*/}" = "$EP" ]; then EP="episodes/$EP"; fi
           if [ -z "$EP" ]; then
@@ -116,6 +127,44 @@ jobs:
         run: |
           echo validate > "$RUNNER_TEMP/gate"
           python3 tools/validate.py "${{ steps.pick.outputs.episode }}"
+
+      - name: Gate 1b - reviewer (score out of 100, pass at 80)
+        if: steps.pick.outputs.episode != ''
+        env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+        run: |
+          set -uo pipefail
+          echo review > "$RUNNER_TEMP/gate"
+          EP="${{ steps.pick.outputs.episode }}"
+          attempt=1
+          while true; do
+            python3 tools/review_episode.py "$EP"
+            rc=$?
+            if [ "$rc" -eq 0 ]; then
+              echo "Reviewer passed the script on attempt $attempt." >> "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+            if [ "$rc" -eq 2 ]; then
+              echo review_unavailable > "$RUNNER_TEMP/gate"
+              if [ "$attempt" -lt 2 ]; then
+                echo "Reviewer could not run (attempt $attempt). Retrying in 30s."
+                attempt=$((attempt+1)); sleep 30; continue
+              fi
+              echo "Reviewer could not run at all. Nothing posted; the episode stays queued for the next run." >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            if [ "$attempt" -ge 3 ]; then
+              echo "Reviewer scored the script under 80 after two rewrites. Episode parked, nothing rendered or posted." >> "$GITHUB_STEP_SUMMARY"
+              echo review > "$RUNNER_TEMP/gate"
+              exit 1
+            fi
+            echo "Reviewer scored it under 80 (attempt $attempt). Rewriting with its notes."
+            if ! python3 tools/revise_episode.py "$EP"; then
+              echo "The writer could not produce a clean rewrite. Episode parked, nothing rendered or posted." >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            attempt=$((attempt+1))
+          done
 
       - name: Gate 2 - sources checked live
         if: steps.pick.outputs.episode != ''
@@ -230,7 +279,7 @@ jobs:
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           echo "Failed at: $GATE ($EP)" >> "$GITHUB_STEP_SUMMARY"
           case "$GATE" in
-            validate|sources|photos|motion|quality|frame)
+            validate|review|sources|photos|motion|quality|frame)
               python3 tools/queue.py mark-failed "$EP" "gate $GATE failed"
               git config user.email "actions@github.com"; git config user.name "pipeline"
               git add -A content episodes
@@ -243,7 +292,7 @@ jobs:
               ;;
           esac
           OPEN=$(gh issue list --state open --search 'in:title "Bharat Unfolded run failed"' --json number --jq 'length')
-          BODY=$(printf 'Episode: %s\nFailed at: %s\nLogs: %s\n\nContent gates (validate, sources, photos, motion, quality, frame) park the episode as failed in content/queue.json. Infrastructure steps (voice, render, overlays, build, post) leave it queued so the next run retries.' "$EP" "$GATE" "$RUN")
+          BODY=$(printf 'Episode: %s\nFailed at: %s\nLogs: %s\n\nContent gates (validate, review, sources, photos, motion, quality, frame) park the episode as failed in content/queue.json. Infrastructure steps (voice, render, overlays, build, post) leave it queued so the next run retries.' "$EP" "$GATE" "$RUN")
           if [ "$OPEN" = "0" ]; then
             gh issue create --title "Bharat Unfolded run failed" --body "$BODY"
           else
