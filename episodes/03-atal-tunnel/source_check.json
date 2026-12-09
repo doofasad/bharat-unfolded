@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-09T21:00:01Z",
+ "checked_at": "2026-12-09T21:14:55Z",
  "facts": [
   {
    "claim": "The new route via the tunnel brings down the total distance travelled to 71 km (44.1 mi) which can be covered in about 2 hours, a reduction of around 3 to 4...",
@@ -30,8 +30,8 @@
     },
     {
      "url": "https://indianexpress.com/article/india/pm-narendra-modi-rohtang-atal-tunnel-inauguration-6679476/",
-     "outcome": "corroborated",
-     "detail": "found: 500"
+     "outcome": "blocked",
+     "detail": "HTTP 403"
     }
    ]
   },
@@ -81,8 +81,8 @@
     },
     {
      "url": "https://indianexpress.com/article/india/pm-narendra-modi-rohtang-atal-tunnel-inauguration-6679476/",
-     "outcome": "corroborated",
-     "detail": "quote found"
+     "outcome": "blocked",
+     "detail": "HTTP 403"
     }
    ]
   },
@@ -98,8 +98,8 @@
     },
     {
      "url": "https://indianexpress.com/article/india/pm-narendra-modi-rohtang-atal-tunnel-inauguration-6679476/",
-     "outcome": "corroborated",
-     "detail": "found: 2020"
+     "outcome": "blocked",
+     "detail": "HTTP 403"
     }
    ]
   }

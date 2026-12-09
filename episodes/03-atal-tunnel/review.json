@@ -1,40 +1,29 @@
 {
  "episode": "03-atal-tunnel",
- "verdict": "fail",
- "score": 63,
+ "verdict": "pass",
+ "score": 85,
  "pass_score": 80,
- "attempt": 1,
- "reviewed_at": "2026-12-10T02:43:12+05:30",
- "script_sha": "088171eac511b4d2",
+ "attempt": 3,
+ "reviewed_at": "2026-12-10T02:44:48+05:30",
+ "script_sha": "3726dcd1f76a1af8",
  "model": {
   "model": "sarvam-105b",
-  "summary": "Lines 3 and 9 contain claims not supported by the provided facts, and line 3 incorrectly states the construction was completed in 2020 rather than inaugurated."
+  "summary": "Nine lines were reviewed, with line 9 flagged as unsupported because the facts do not explicitly mention the travel becoming safe, only easier due to reduced distance and time."
  },
  "deductions": {
   "mixed_language": 5,
-  "model:drift": 12,
-  "model:unsupported": 20
+  "model:unsupported": 10
  },
  "flags": [
   {
    "line": 5,
    "kind": "mixed_language",
-   "why": "English grammar inside the Hindi line (km north of Manali): यह टनल 25 km north of Manali के South Portal से शुरू हुई।"
-  },
-  {
-   "line": 3,
-   "kind": "model:drift",
-   "why": "The fact states the tunnel was inaugurated on 3 October 2020, not that construction was completed in 2020."
-  },
-  {
-   "line": 8,
-   "kind": "model:unsupported",
-   "why": "The facts mention the tunnel was inaugurated in 2020 but do not explicitly state it keeps the route open in winter or makes life easier."
+   "why": "English grammar inside the Hindi line (km north of Manali): ड्रिलिंग 25 km north of Manali के South Portal से शुरू हुई।"
   },
   {
    "line": 9,
    "kind": "model:unsupported",
-   "why": "The facts do not mention when the next story will be or to follow 'Funda Mentality'."
+   "why": "The facts mention the route distance and time reduction, but do not explicitly state that the tunnel makes travel 'safe' (सुरक्षित)."
   }
  ],
  "history": [
@@ -76,6 +65,73 @@
    ],
    "script_sha": "088171eac511b4d2",
    "at": "2026-12-10T02:43:12+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 63,
+   "verdict": "fail",
+   "deductions": {
+    "mixed_language": 5,
+    "model:unsupported": 20,
+    "model:drift": 12
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 1 and 8 introduce unsupported claims about winter closures and life ease, while line 3 incorrectly states construction was completed in 2020 instead of inaugurated."
+   },
+   "flags": [
+    {
+     "line": 5,
+     "kind": "mixed_language",
+     "why": "English grammar inside the Hindi line (km north of Manali): यह टनल 25 km north of Manali के South Portal से शुरू हुई।"
+    },
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention that the route was closed for months every winter; it only mentions the new route reduces distance and time."
+    },
+    {
+     "line": 3,
+     "kind": "model:drift",
+     "why": "The fact states the tunnel was inaugurated in 2020, not that construction was completed in 2020."
+    },
+    {
+     "line": 8,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention that the tunnel keeps the route open in winters or explicitly state it makes people's lives easier."
+    }
+   ],
+   "script_sha": "088171eac511b4d2",
+   "at": "2026-12-10T02:44:44+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 85,
+   "verdict": "pass",
+   "deductions": {
+    "mixed_language": 5,
+    "model:unsupported": 10
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Nine lines were reviewed, with line 9 flagged as unsupported because the facts do not explicitly mention the travel becoming safe, only easier due to reduced distance and time."
+   },
+   "flags": [
+    {
+     "line": 5,
+     "kind": "mixed_language",
+     "why": "English grammar inside the Hindi line (km north of Manali): ड्रिलिंग 25 km north of Manali के South Portal से शुरू हुई।"
+    },
+    {
+     "line": 9,
+     "kind": "model:unsupported",
+     "why": "The facts mention the route distance and time reduction, but do not explicitly state that the tunnel makes travel 'safe' (सुरक्षित)."
+    }
+   ],
+   "script_sha": "3726dcd1f76a1af8",
+   "at": "2026-12-10T02:44:48+05:30"
   }
  ]
 }

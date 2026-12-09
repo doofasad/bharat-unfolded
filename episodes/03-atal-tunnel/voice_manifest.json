@@ -7,14 +7,55 @@
   "pace_method": "ffmpeg atempo"
  },
  "segments": [
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-  {}
+  {
+   "text": "यह टनल सफर को पूरी तरह बदल देती है।",
+   "duration": 2.385,
+   "sha256": "8cba51d85f61e2cbca440646e1f7d9915201c72772a24dad20d0f05281966cf3"
+  },
+  {
+   "text": "यह अटल टनल एक बड़ा engineering चमत्कार है।",
+   "duration": 2.851,
+   "sha256": "1d9fce5bc4b9516c16bdd42c7c83b37d549d58e3a8b19738f4537722c73c76f7"
+  },
+  {
+   "text": "यह हिमाचल प्रदेश में स्थित है और इसे 2020 में खोला गया।",
+   "duration": 4.526,
+   "sha256": "4dedda8c310f0852b07f8d1b247612de7dd0e34effe7ac0cb351a1ad11057e07"
+  },
+  {
+   "text": "इसकी कुल लंबाई 9.02 km है।",
+   "duration": 2.943,
+   "sha256": "a078cd744b29cb39be13b5fe9d3d08c1147f0fc4d5c09fc686547fcf4ca932de"
+  },
+  {
+   "text": "ड्रिलिंग 25 km north of Manali के South Portal से शुरू हुई।",
+   "duration": 3.877,
+   "sha256": "e18b4295a765f7e7328210c2eb07060d9d2a1bfd0d77174d5d7d885933574cca"
+  },
+  {
+   "text": "शुरुआती अनुमान 500 crore रुपये का था।",
+   "duration": 2.766,
+   "sha256": "a7fcf3c81d1dad2291ec9234bcb4a443d9a742d7b09fdc05d91c0e47be585979"
+  },
+  {
+   "text": "बाद में यह अनुमान 900 crore रुपये तक बढ़ गया।",
+   "duration": 2.563,
+   "sha256": "d17a2903d2ee5ed0624aade49a8e890878779bde78d1385733140ff644c779fb"
+  },
+  {
+   "text": "अब कुल दूरी 71 km रह गई है।",
+   "duration": 2.187,
+   "sha256": "4ed738753db3a54ab48452695293b126235032b3d253eaa833b2b8987e27c2fc"
+  },
+  {
+   "text": "यह पहाड़ी रास्तों पर सफर को सुरक्षित और आसान बनाती है।",
+   "duration": 3.127,
+   "sha256": "87db69df63dab8f11c9e47bc851e148e8fd1dc81fae972b07605c8ca7ed0c952"
+  },
+  {
+   "text": "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।",
+   "duration": 5.075,
+   "sha256": "22ffef342c85385aac6d0e500e6c022f24936fc6629fe5c36f6f880de520b70e"
+  }
  ]
 }
