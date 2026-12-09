@@ -1,97 +1,131 @@
 # Bharat Unfolded - Architecture
 
-## Project identification
-- Name: Bharat Unfolded (series on the "Funda Mentality" YouTube Shorts channel)
-- Repo: doofasad/bharat-unfolded (private)
-- Purpose: Hindi Shorts about India's big engineering projects. New episode = drop script + metadata + scene spec, run stages 1-4, review, run stage 5.
-- Stack: Python 3.12 (Pillow, numpy), ffmpeg, Node 22 + HyperFrames 0.10.23 (headless Chrome), GitHub Actions.
+## What this is
+- A Hindi YouTube Shorts series on India's big engineering projects, published to the owner's own
+  "Funda Mentality" channel, made and posted by one scheduled GitHub Actions job in this repo.
+- Repo: `doofasad/bharat-unfolded` (private). Owner: the channel owner. Nothing leaves GitHub,
+  Google and the two API keys below.
+- Stack: Python 3.12 (Pillow, numpy), ffmpeg, Node 22 + HyperFrames 0.10.23 (headless Chrome for
+  overlays), GitHub Actions. APIs: Sarvam (writer and voice), Wikimedia Commons (photos).
 
-## Project structure
+## The engine in one picture
 ```
-episodes/NN-name/
-  script.json    Hindi lines (~600 chars total). Approved by the owner before voice.
-  meta.json      title, facts (2 sources each, source = url + publisher; validate requires
-                 2 distinct publishers per fact), photos (author/licence/source/Commons page),
-                 music credit, subtitle keywords
-  photos_licences.json   per-photo licence record (stage 2 output)
-  voice_manifest.json    per-segment text/settings/duration/checksum (stage 3 output)
-  scenes.json    one entry per line (+ silent end card): photo, ken-burns, dim, credit, overlay spec
-  photos/        licensed stills (committed by stage 2)
-  audio/         segN.wav voice lines, 0.92x pace (committed by stage 3)
-  durs.json      seconds per line (from stage 3)
-  final.mp4      rendered video (artifact of stage 4; committed copy used by stage 5)
-assets/
-  fonts/         NotoSans-Bold.ttf, NotoSansDevanagari-Bold.ttf (OFL)
-  music.mp3      background track ("Documentary" by AtlasAudio, Pixabay Content License)
-templates/       format_A..E JSON - scene patterns (map route, diagram, number cards, timeline, stills)
-tools/
-  validate.py          stage 1 gate
-  fetch_photos.py      stage 2
-  voice.py             stage 3
-  render/engine.py     stage 4a base layer
-  render/overlays.py   stage 4b HTML/GSAP overlays
-  render/build.py      stage 4c assembly
-  make_description.py  YouTube description (sources + credits)
-  post.py              stage 5
-.github/workflows/1-validate.yml .. 5-post.yml - one workflow per stage
-```
-
-## System diagram
-```
-owner                    GitHub Actions (this repo)                     external
-  |                                                                            |
-  |-- script+meta+scenes --> [1-validate] --ok--> [2-photos] --> Commons (licence re-check)
-  |                              |                     |
-  |-- approved=YES ------------> [3-voice] -----------> Sarvam TTS (speaker Shubh)
-  |                              |                     |
-  |                            [4-render] <------------ Google Fonts CDN (gsap.js at runtime)
-  |                              |
-  |-- review artifact (final.mp4)                      |
-  |-- post=yes ----------------> [5-post] ------------> Apps Script "Shorts Poster"
-                                                             |--> Drive Queue --> YouTube (public)
+content/seeds/seeds.xlsx          the seed sheet: one row per topic, fillable by the owner,
+content/seeds/*.csv               ChatGPT, Claude, Gemini or the pipeline itself
+        |  tools/seed_from_sheet.py  (compile)
+        v
+content/topics/NN-slug.json       one verified seed: facts (2 sources each), photos, title
+        |  tools/draft_episode.py    (writer: Sarvam, 9 lines, up to 3 drafts)
+        v
+episodes/NN-slug/script.json + meta.json + scenes.json
+        |
+        v
+0-daily (cron 30 11 * * * = 17:00 IST, one run a day)
+        |
+        |  content/HOLD present?  -> stop, nothing built, nothing posted
+        |  pick: next ready episode in content/queue.json, else draft the next unused seed
+        |
+        |  gate 1   validate        facts, sources, photo credits, 450-750 characters
+        |  gate 1b  reviewer        score out of 100, pass at 80; under 80 rewrite twice, then park
+        |  gate 2   live sources    every source URL fetched, the figure found on the page
+        |  photos                    Wikimedia Commons, licence allow-list, credit on screen
+        |  voice -> render -> overlays   Sarvam Shubh 0.92x, Ken Burns stills, GSAP overlays
+        |  gate 3   motion          every scene moves
+        |  assemble final.mp4
+        |  gate 4   quality         1080x1920, a/v match, duration, no black frames
+        |  gate 5   frame level     subtitles and credits legible and inside the frame
+        |
+        v
+post public at once -> record the URL in content/queue.json -> commit back -> artifact
+        |
+        any gate fails -> the episode is parked as failed, an issue opens, nothing is posted
 ```
 
-## Media sourcing rules (owner directive, Dec 2026)
-Priority 1 = official VIDEO footage (PIB / Indian Railways / zonal railway sites, e.g. Southern Railway, RVNL), licence-checked per clip, no PM/ministers/political footage. Priority 2 = photos (same licence rules). Credit on screen + description per item; credit alone is not permission. No news-site scraping, no YouTube downloads, no outside contact. PIB material is free to reproduce with acknowledgment (copyright policy on file in episodes/*/photos_licences.json).
+## The steps, in the order the job runs them
 
-## Core components
-- 1-validate: script 450-750 chars; every fact needs 2 distinct sources; every photo needs author/licence/source; music credit. Blocks on failure.
-- 2-photos: downloads Commons files listed in meta.json, re-verifies licence against allow-list (CC0, CC BY, CC BY-SA, Public domain, GODL-India), retries on HTTP 429. Writes photos_licences.json per episode: original file URL, Commons page, creator, licence name/version, attribution text, download timestamp, SHA-256 per photo.
-- 3-voice: Sarvam bulbul:v3, speaker Shubh, hi-IN, one request per line, pace 0.92x applied with ffmpeg atempo (no regeneration for pace). Writes voice_manifest.json: narration text, Sarvam settings, duration and SHA-256 per segment. If a line's text changes, the segment is flagged stale and the run refuses until the owner re-approves (approved=YES + force=YES regenerates only stale segments). Gate: approved=YES (owner's script approval).
-- 4-render: engine.py draws the base layer (ken burns moves, 42 px yellow subtitles on a feathered black box at y=1262, white keywords, per-scene photo credit, 3 s silent end card). overlays.py turns overlay specs (bars, counters, pills, title, stamp, route, diagram) into HTML/GSAP pages rendered to transparent WebM by the HyperFrames CLI. build.py concatenates, places overlays at scene starts, mixes voice + music (0.14 volume), outputs 1080x1920 mp4.
-- 4c motion check (tools/motion_check.py, runs inside 4-render after overlays, before assembly): every animated overlay (scherzer/lift/sensor) must show real frame-to-frame motion, and per-scene `overlay.asserts` in scenes.json forbid implausible movement (e.g. no bridge-leaf colour below the waterline y at any sampled timestamp).
-- 4d quality gate (tools/quality_gate.py and tools/frame_gate.py (per-scene STRONG/OK/WEAK frame analysis: blur, grey veil, black/frozen frames, static holds, subtitle presence/legibility/progression, overlay motion energy; WEAK blocks), runs inside 4-render after assembly): 1080x1920; audio/video durations match; total == voice + exactly 3s end card; no missing photos/audio; no black frames (scene midpoints sampled); subtitle and credit boxes inside safe margins (renderer constants).
-- 5-post: posts final.mp4 + title + description to the Apps Script poster with series=bharat, which uploads to YouTube public at once. Gate: post=yes typed per episode.
+| # | step | what it does | where |
+|---|---|---|---|
+| 0 | hold switch | if `content/HOLD` exists the run stops here: nothing built, nothing posted | `0-daily.yml` |
+| 1 | compile the seed sheet | `seeds.xlsx` + the CSVs become one JSON seed per topic | `tools/seed_from_sheet.py` |
+| 2 | pick | next `ready` episode in the queue; if none, draft the next unused seed (exit 4 = nothing left, a green no-op) | `tools/queue.py` |
+| 3 | gate 1 | script length, 9 lines, hook, two sources from two publishers per fact, photo credit fields, music credit | `tools/validate.py` |
+| 4 | gate 1b reviewer | score out of 100 against the facts; under 80 the writer rewrites with the reviewer's notes, twice; still under 80 parks the episode | `tools/review_episode.py`, `tools/revise_episode.py` |
+| 5 | gate 2 | every source URL fetched live and the figure found in the page text | `tools/verify_sources.py` |
+| 6 | photos | Wikimedia Commons, licence allow-list, author and licence recorded and drawn on screen | `tools/fetch_photos.py` |
+| 7 | voice | one Sarvam request per line, speaker Shubh, 0.92x, manifest with a checksum per line | `tools/voice.py` |
+| 8 | render | base scenes (Ken Burns on stills) then GSAP overlays per scene | `tools/render/engine.py`, `tools/render/overlays.py` |
+| 9 | gate 3 | motion energy per scene, overlay motion re-verified before compositing | `tools/motion_check.py` |
+| 10 | assemble | scenes + overlays + voice + music + a silent 3 s end card | `tools/render/build.py` |
+| 11 | gate 4 | 1080x1920, audio and video match, total = voice + 3 s, no black frame | `tools/quality_gate.py` |
+| 12 | gate 5 | subtitle and credit legibility, safe margins, per-scene stills inspected | `tools/frame_gate.py` |
+| 13 | post | public at once for this series, then the description with sources and credits | `tools/post.py`, `tools/make_description.py` |
+| 14 | record | `posted` plus the URL in the queue, the day stamped in `content/state.json` | `tools/queue.py` |
+| 15 | commit back | the episode folder, the queue and the review log are committed to the repo | `0-daily.yml` |
+| 16 | failure | content gates park the episode as `failed`; infrastructure steps leave it `ready` and the next run retries; an issue opens either way | `0-daily.yml` |
 
-## Data stores
-- The git repo itself: episodes/* hold every input and intermediate (photos, audio, durations). No database.
-- GitHub Actions artifacts: final.mp4 from 4-render for owner review.
+## The reviewer, and why the score is computed in code
+`tools/review_episode.py` runs before any paid work. One Sarvam call compares the numbered lines
+with the verified facts and returns a verdict per line. The score is then computed in code from
+those verdicts, so the same script always gets the same number:
 
-## External integrations
-- Sarvam TTS API (api.sarvam.ai/text-to-speech) - voice.
-- Wikimedia Commons API - photo download + licence metadata.
-- Google Apps Script "Shorts Poster" web app - receives the mp4, stores it in a Drive Queue folder, posts to YouTube as public for series=bharat. Title/description ASCII-only (Hindi garbles in URL parameters).
-- jsDelivr CDN - gsap.min.js loaded by overlay pages at render time.
+| flag | means | costs |
+|---|---|---|
+| `model:drift` | the line changes a fact's meaning (inaugurated vs completed, a date moved to another event, a number on the wrong thing) | -12 each, 36 max |
+| `model:unsupported` | a claim no fact backs: a superlative, a name, a date, an added benefit | -10 each, 30 max |
+| `model:language` | a line a Hindi narrator would not say | -5 each, 15 max |
+| `mixed_language` | English grammar inside a Hindi line ("north of Manali") | -5 each, 10 max |
+| `photo_repeat` | the same photo twice within three scenes | -5 each, 10 max |
 
-## Deployment
-- Nothing to deploy. Everything runs as GitHub Actions on ubuntu-latest. ffmpeg is apt-installed per run; Python deps pip-installed per run; HyperFrames via npx.
+Hard flags are never scored away, because they are accuracy and copyright rather than style: a
+figure that is not in the facts, a magnitude in words with no figure, and the shape rules. Any of
+them fails the script whatever the score.
 
-## Security
-- Repo secrets (added by the owner): SARVAM_API_KEY, SHORTS_DRIVE_URL, SHORTS_DRIVE_TOKEN. Used only as env vars, never printed.
-- Approval gates: 3-voice requires approved=YES; 5-post requires post=yes. Voice audio is never regenerated silently (force=YES required).
-- The poster web app has its own token; the bharat series posts public immediately on upload, so post=yes is the only gate.
+Verdicts are on the record twice: `episodes/<slug>/review.json` (score, flags, every attempt) and
+one line per review in `content/review_log.jsonl`.
 
-## Dev/testing
-- Tested: validate passes 01-chenab-bridge and 02-pamban on Actions; 2-photos ran green on Actions; engine.py base layer rendered all 10 Chenab scenes on a runner; overlays.py + hyperframes verified locally (transparent WebM output, visually checked); subtitle/credit frame visually checked.
-- Not yet tested end to end: overlays step and assembly on a runner (a 4-render run is in progress); 3-voice (needs script approval + first TTS call); 5-post (needs an approved video).
+## The seed sheet
+`content/seeds/seeds.xlsx` is the sheet the owner or another AI fills in: topic, angle, facts with
+two sources each, photo candidates, title. `content/seeds/*.csv` are the same rows in git so a
+diff shows what changed. `tools/seed_from_sheet.py` compiles them into `content/topics/NN-slug.json`,
+which is what the writer reads. `SEED_TEMPLATE.md` is the paste-into-any-AI template, `SEEDS.md`
+the researched set, `SCRIPT_GUIDELINES.md` what a script must have.
 
-## Future
-- Format D (timeline) overlay type. Format A real map data (OSM). Hindi titles via a base64 paste in the poster. Optional Drive review step before posting.
+## Repo layout
+```
+.github/workflows/
+  0-daily.yml        the engine: pick, gate 1, reviewer, gate 2, photos, voice, render, gates 3-5, post
+  1-validate.yml .. 5-post.yml   the manual stage path, for an episode built by hand
+content/
+  seeds/seeds.xlsx, seeds/{episodes,facts,photos}.csv   the seed sheet
+  seeds/README.md    how to fill the sheet
+  topics/NN-slug.json   compiled seeds, `used` once drafted
+  queue.json         ready / posted / failed, with the video URL
+  state.json         last post date and link
+  review_log.jsonl   one line per reviewer verdict
+  HOLD               optional: while this file exists nothing is built or posted
+episodes/NN-slug/
+  script.json  meta.json  scenes.json      the three files the engine reads
+  photos/  photos_licences.json            licensed stills and their record
+  audio/  voice_manifest.json  durs.json   voice output and timings
+  review.json                              the reviewer's score and flags
+  final.mp4                                gitignored; uploaded as the run artifact
+assets/            fonts (OFL), music.mp3 ("Documentary" by AtlasAudio, Pixabay Content License)
+templates/         format_A..E scene patterns
+tools/             every step above, one file per step
+ARCHITECTURE.md  AUTOMATION.md  SCRIPT_GUIDELINES.md  SEED_TEMPLATE.md  SEEDS.md  CHECKLIST.md  README.md
+```
 
-## Defect registry
-- CHECKLIST.md records every defect caught so far (Pamban v1-v7), its root cause, and the automated gate or manual review that now guards it. Extend it with every new defect and, where possible, add an automated check in the same change.
+## Video: where it stands
+Episodes are stills today: licensed Commons photos with a Ken Burns move per scene, which is why
+gate 3 exists. Moving footage needs clips with reuse terms that allow it; Indian Railways site,
+YouTube and social media terms are contradictory or all-rights-reserved, so nothing is pulled from
+them. The clip plan (a curated, individually licensed list, PIB and ministry media first) is
+written up in Notion and waits on the owner's choice. The pipeline is photos-only until then.
 
-## Glossary
-- Scene: one script line plus its visuals; the last scene is the silent end card.
-- Overlay: transparent animation layer (WebM) placed over the base photo layer.
-- Gate: a workflow input that must be typed exactly (YES / yes) so nothing generates voice or posts without the owner.
+## Cadence, cost, and stopping it
+- One run a day at 17:00 IST, `timeout-minutes: 45`, no other schedule.
+- Cost per episode is one writer call plus 9 voice calls plus one reviewer call, all on the free
+  Sarvam tier; Actions minutes are the only real spend. Notion page "Cost per episode" holds the
+  numbers.
+- To stop a day, add `content/HOLD`. To stop it entirely, disable `0-daily` in the Actions tab.
+  Both are one action and reversible; see AUTOMATION.md.
