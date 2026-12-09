@@ -8,8 +8,10 @@ the owner's own accounts. Free tools only.
 1. `0-daily` picks the next `ready` episode in `content/queue.json`, or drafts one from the next
    unused seed in `content/topics/`.
 2. Gate 1 checks the facts, the sources, the photo credits and the script length.
-3. The reviewer reads the script against the facts, scores it out of 100, and the pipeline only
-   continues at 80 or more. Under 80 the writer rewrites twice; still short, the episode is parked.
+3. The reviewer reads the script against the facts. An unsupported claim or a changed meaning
+   holds the episode outright; wording and style are scored out of 100 and the pipeline only
+   continues at 80 or more. Either way the writer rewrites twice, and still short the episode is
+   parked.
 4. Gate 2 fetches every source live and finds the figure on the page.
 5. Photos come from Wikimedia Commons under an allow-list of licences, with the credit on screen.
 6. Voice (Sarvam Shubh, 0.92x), then render: Ken Burns stills with GSAP overlays, a silent 3 s end
