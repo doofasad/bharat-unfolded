@@ -52,7 +52,7 @@ post public at once -> record the URL in content/queue.json -> commit back -> ar
 | 4 | gate 1b reviewer | unsupported claims and changed meanings hold the episode; wording and style are scored out of 100 and pass at 80. Either way the writer rewrites with the reviewer's notes, twice at most; still short, the episode is parked | `tools/review_episode.py`, `tools/revise_episode.py` |
 | 5 | gate 2 | every source URL fetched live and the figure found in the page text | `tools/verify_sources.py` |
 | 6 | photos | Wikimedia Commons, licence allow-list, author and licence recorded and drawn on screen | `tools/fetch_photos.py` |
-| 7 | voice | one Sarvam request per line, speaker Shubh, 0.92x, manifest with a checksum per line | `tools/voice.py` |
+| 7 | voice | one Sarvam request per line, speaker Shubh, 0.92x, manifest with a checksum per line. Made once and cached in the repo: a rerun reuses every existing segment and never re-buys a line | `tools/voice.py` |
 | 8 | render | base scenes (Ken Burns on stills) then GSAP overlays per scene | `tools/render/engine.py`, `tools/render/overlays.py` |
 | 9 | gate 3 | motion energy per scene, overlay motion re-verified before compositing | `tools/motion_check.py` |
 | 10 | assemble | scenes + overlays + voice + music + a silent 3 s end card | `tools/render/build.py` |
@@ -81,6 +81,7 @@ The 80 threshold covers wording and style only. Style flags are what the score i
 | flag | means | costs |
 |---|---|---|
 | `model:language` | a line a Hindi narrator would not say | -5 each, 15 max |
+| `model:pronunciation`, `pronunciation` | a name, a long compound word or an English word inside a Hindi line that the voice will garble | -5 each, 10 max |
 | `mixed_language` | English grammar inside a Hindi line ("north of Manali") | -5 each, 10 max |
 | `photo_repeat` | the same photo twice within three scenes | -5 each, 10 max |
 
