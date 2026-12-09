@@ -193,12 +193,18 @@ def parse_lines(text):
 
 def check_lines(seed, lines):
     bad = []
-    if len(lines) < 8 or len(lines) > 10:
-        bad.append("needs 8 to 10 lines, got %d" % len(lines))
+    if len(lines) != 9:
+        bad.append("needs exactly 9 lines, got %d" % len(lines))
     if lines and lines[-1] != CLOSER:
         if CLOSER in lines:
             lines.remove(CLOSER)
         lines.append(CLOSER)
+    if lines:
+        first = lines[0].strip()
+        if first.startswith("\u0915\u094d\u092f\u093e") or any(w in first for w in (
+                "\u0907\u0938 \u0935\u0940\u0921\u093f\u092f\u094b \u092e\u0947\u0902",
+                "\u0906\u091c \u0939\u092e", "\u0928\u092e\u0938\u094d\u0915\u093e\u0930")):
+            bad.append("line 1 must not open with a question or a greeting: %s" % first)
     allowed = allowed_numbers(seed)
     for i, line in enumerate(lines):
         for m in NUM.findall(line):
