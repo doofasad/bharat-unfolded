@@ -1,0 +1,137 @@
+{
+ "slug": "03-atal-tunnel",
+ "title": "Atal Tunnel: The Highway That Cuts Through a Himalayan Pass | Bharat Unfolded #Shorts",
+ "title_main": "अटल टनल",
+ "title_sub": "रोहतांग के नीचे",
+ "angle": "A 9 km tunnel under a pass that used to close for months every winter",
+ "stamp": "चुनौती",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The new route via the tunnel brings down the total distance travelled to 71 km (44.1 mi) which can be covered in about 2 hours, a reduction of around 3 to 4...",
+   "value": "71",
+   "unit": "km",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Atal_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": "The new route via the tunnel brings down the total distance travelled to 71 km (44.1 mi) which can be covered in about 2 hours, a reduction of around 3 to 4 hours when compared to the earlier route."
+    },
+    {
+     "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/mar/doc202232428801.pdf",
+     "publisher": "PIB",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "In 2000, the project was estimated to cost ₹500 crore and be completed in seven years.",
+   "value": "500",
+   "unit": "crore",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Atal_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": "In 2000, the project was estimated to cost ₹500 crore and be completed in seven years."
+    },
+    {
+     "url": "https://indianexpress.com/article/india/pm-narendra-modi-rohtang-atal-tunnel-inauguration-6679476/",
+     "publisher": "Indian Express",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "By December 2004, the cost estimate had grown to ₹900 crore.",
+   "value": "900",
+   "unit": "crore",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Atal_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": "By December 2004, the cost estimate had grown to ₹900 crore."
+    },
+    {
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-dedicates-to-the-nation-the-atal-tunnel/",
+     "publisher": "PMO",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The drilling of the Rohtang Tunnel through the Himalayan ranges began on 28 June 2010 at the South Portal, 25 km (16 mi) north of Manali.",
+   "value": "25",
+   "unit": "km",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Atal_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": "The drilling of the Rohtang Tunnel through the Himalayan ranges began on 28 June 2010 at the South Portal, 25 km (16 mi) north of Manali."
+    },
+    {
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-dedicates-to-the-nation-the-atal-tunnel/",
+     "publisher": "PMO",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "== Timeline == Total length of tunnel is 9.02 km.",
+   "value": "9.02",
+   "unit": "km",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Atal_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": "== Timeline ==\nTotal length of tunnel is 9.02 km."
+    },
+    {
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-dedicates-to-the-nation-the-atal-tunnel/",
+     "publisher": "PMO",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "atal_tunnel.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Atal_Tunnel.jpg",
+   "author": "9161Ankur",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "atal_tunnel_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Atal_Tunnel_01.jpg",
+   "author": "Jagseer S Sidhu",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "atal_tunnel_01_cropped.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Atal_Tunnel_01_%28cropped%29.jpg",
+   "author": "Jagseer S Sidhu",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "atal_tunnel_02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Atal_Tunnel_02.jpg",
+   "author": "Jagseer S Sidhu",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}

@@ -1,0 +1,94 @@
+{
+ "slug": "06-dhola-sadiya-bridge",
+ "title": "Bhupen Hazarika Setu: Six Hours to One | Bharat Unfolded #Shorts",
+ "title_main": "भूपेन हजारिका सेतु",
+ "title_sub": "लोहित नदी",
+ "angle": "It turned a six-hour detour into a one-hour drive",
+ "stamp": "असम",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The 9.15 km Dhola-Sadiya bridge over the Lohit was inaugurated on 26 May 2017",
+   "value": "9.15",
+   "unit": "km",
+   "short": "लंबाई",
+   "sources": [
+    {
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-indias-longest-bridge-in-assam-addresses-public-meeting-at-dhola/",
+     "publisher": "PMO",
+     "quote": ""
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It reduces travel time from six hours to one hour and saves 165 km",
+   "value": "165",
+   "unit": "km",
+   "short": "बचत",
+   "sources": [
+    {
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1490735",
+     "publisher": "PIB",
+     "quote": ""
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Total project length including approach roads is 28.50 km",
+   "value": "28.50",
+   "unit": "km",
+   "short": "कुल लंबाई",
+   "sources": [
+    {
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1490735",
+     "publisher": "PIB",
+     "quote": ""
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "dhola_sadia_bridge_or_dr_bhupen_hazarika.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Dhola_Sadia_Bridge_or_Dr_Bhupen_Hazarika_Setu.png",
+   "author": "Dhrubazaanphotography",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "a_view_of_main_bridge.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_VIEW_OF_MAIN_BRIDGE.JPG",
+   "author": "DHOLA SADIYA RIVER BRIDGE",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "an_aerial_view_of_the_dhola_sadiya_bridg.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:An_Aerial_view_of_the_Dhola-Sadiya_bridge_across_River_Brahmaputra%2C_inaugurated_by_the_Prime_Minister%2C_Shri_Narendra_Modi%2C_in_Assam_on_May_26%2C_2017.jpg",
+   "author": "Prime Minister's Office",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}

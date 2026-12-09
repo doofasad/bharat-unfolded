@@ -1,0 +1,101 @@
+{
+ "slug": "28-chandrayaan-3",
+ "title": "Chandrayaan-3: The Landing at the Moon's South Pole | Bharat Unfolded #Shorts",
+ "title_main": "चंद्रयान 3",
+ "title_sub": "चंद्रमा का दक्षिणी ध्रुव",
+ "angle": "The first soft landing anywhere near the lunar south pole",
+ "stamp": "चांद",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "Hop experiment Vikram fired its engines for a brief 'hop' on the lunar surface on 3 September, ascending 40 cm (16 in) off the lunar surface and translating 50...",
+   "value": "40",
+   "unit": "cm",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
+     "publisher": "Wikipedia",
+     "quote": "Hop experiment\nVikram fired its engines for a brief 'hop' on the lunar surface on 3 September, ascending 40 cm (16 in) off the lunar surface and translating 50 cm laterally across the surface."
+    },
+    {
+     "url": "https://www.isro.gov.in/media%5Fisro/pdf/Missions/LVM3/LVM3M4%5FChandrayaan3%5Fbrochure.pdf",
+     "publisher": "isro.gov.in",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The first lunar bound apogee raising manoeuvre was executed on 9 October 2023 raising the apogee from 150 km to 5112 km and orbital period from 2.1 hours to 7.2...",
+   "value": "150",
+   "unit": "km",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
+     "publisher": "Wikipedia",
+     "quote": "The first lunar bound apogee raising manoeuvre was executed on 9 October 2023 raising the apogee from 150 km to 5112 km and orbital period from 2.1 hours to 7.2 hours."
+    },
+    {
+     "url": "https://www.isro.gov.in/media%5Fisro/pdf/Missions/LVM3/LVM3M4%5FChandrayaan3%5Fbrochure.pdf",
+     "publisher": "isro.gov.in",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Initial assessments reported relatively low plasma densities above the lunar surface varying from 5 to 30 million electrons/m3.",
+   "value": "30",
+   "unit": "million",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
+     "publisher": "Wikipedia",
+     "quote": "Initial assessments reported relatively low plasma densities above the lunar surface varying from 5 to 30 million electrons/m3."
+    },
+    {
+     "url": "https://www.isro.gov.in/media%5Fisro/pdf/Missions/LVM3/LVM3M4%5FChandrayaan3%5Fbrochure.pdf",
+     "publisher": "isro.gov.in",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "chandrayaan_3_lvm3_m4_lifting_off_from_s.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chandrayaan-3%2C_LVM3_M4_lifting_off_from_SDSC_SHAR.jpg",
+   "author": "Indian Space Research Organisation",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "chandrayaan_3_pragyan_rover.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Chandrayaan-3_Pragyan_rover.png",
+   "author": "Indian Space Research Organisation",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "chandrayaan_3_logo.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chandrayaan-3_logo.jpg",
+   "author": "Indian Space Research Organisation",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "chandrayaan_3_logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Chandrayaan-3_logo.png",
+   "author": "Indian Space Research Organisation",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}

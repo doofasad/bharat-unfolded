@@ -1,0 +1,94 @@
+{
+ "slug": "05-bogibeel-bridge",
+ "title": "Bogibeel Bridge: Train Below, Road Above | Bharat Unfolded #Shorts",
+ "title_main": "बोगीबील पुल",
+ "title_sub": "ब्रह्मपुत्र नदी",
+ "angle": "A bridge that carries trains on one deck and cars on the other",
+ "stamp": "नदी",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "Bogibeel Bridge is 4.94 km over the Brahmaputra between Dibrugarh and Dhemaji, inaugurated on 25 December 2018",
+   "value": "4.94",
+   "unit": "km",
+   "short": "लंबाई",
+   "sources": [
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1557286",
+     "publisher": "PIB",
+     "quote": ""
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Its cost was Rs 5,920 crore",
+   "value": "5,920",
+   "unit": "crore",
+   "short": "लागत",
+   "sources": [
+    {
+     "url": "https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    },
+    {
+     "url": "https://indianexpress.com/article/explained/bogibeel-bridge-longest-how-a-5-km-rail-bridge-brings-upper-assam-170-km-closer-to-delhi-5509311/",
+     "publisher": "Indian Express",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It has two broad-gauge tracks on the lower deck and a three-lane road on the upper deck",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    },
+    {
+     "url": "https://www.railjournal.com/infrastructure/india-opens-bogibeel-road-rail-bridge/",
+     "publisher": "International Railway Journal",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "bogibeel_bridge.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bogibeel_Bridge.jpg",
+   "author": "Vikramjit Kakati",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "the_river_brahmaputra_as_seen_from_the_b.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_river_Brahmaputra_as_seen_from_the_Bogibeel_bridge.jpg",
+   "author": "অনামিকা(চুমু) বড়া",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "bogibeel.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BOGIBEEL.jpg",
+   "author": "Trideep Dutta Photography",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}

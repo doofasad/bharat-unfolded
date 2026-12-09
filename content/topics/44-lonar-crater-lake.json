@@ -1,0 +1,87 @@
+{
+ "slug": "44-lonar-crater-lake",
+ "title": "Lonar Crater: A Meteor Lake in Basalt | Bharat Unfolded #Shorts",
+ "title_main": "लोनार क्रेटर",
+ "title_sub": "उल्का से बनी झील",
+ "angle": "A meteorite hit the Deccan basalt and left a round salt lake behind",
+ "stamp": "विज्ञान",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The Lonar crater in Maharashtra is about 1.8 km across",
+   "value": "1.8",
+   "unit": "km",
+   "short": "व्यास",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lonar_Lake",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.incredibleindia.gov.in/en/maharashtra/nagpur/lonar-crater-lake",
+     "publisher": "Incredible India",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It is about 150 m deep",
+   "value": "150",
+   "unit": "m",
+   "short": "गहराई",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lonar_Lake",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://science.nasa.gov/earth/earth-observatory/lonar-crater-india-8654/",
+     "publisher": "NASA Earth Observatory",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It was designated a Ramsar wetland in 2020",
+   "value": "2020",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lonar_Lake",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://iugs-geoheritage.org/geoheritage_sites/lonar-lake-impact-crater/",
+     "publisher": "IUGS Geoheritage",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "lonar_crater_seen_from_above.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lonar_Crater_seen_from_above.jpg",
+   "author": "Dhruva Punde",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "temple_complex_at_lonar_crater_3.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Temple_Complex_at_Lonar_Crater_3.jpg",
+   "author": "Dhruva Punde",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}

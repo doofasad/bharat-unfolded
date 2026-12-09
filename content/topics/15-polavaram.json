@@ -1,0 +1,123 @@
+{
+ "slug": "15-polavaram",
+ "title": "Polavaram: The Dam That Will Bend a River | Bharat Unfolded #Shorts",
+ "title_main": "पोलावरम परियोजना",
+ "title_sub": "गोदावरी नदी",
+ "angle": "A dam built to move water between river basins",
+ "stamp": "गोदावरी",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The project, when it was conceived in 1946–47, was estimated to cost Rs 129 crore.",
+   "value": "129",
+   "unit": "crore",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Polavaram_Project",
+     "publisher": "Wikipedia",
+     "quote": "The project, when it was conceived in 1946–47, was estimated to cost Rs 129 crore."
+    },
+    {
+     "url": "https://www.jalshakti-dowr.gov.in/static/uploads/2024/05/POLAVARAM-IRRIGATION-PROJECT-ANDHRA-PRADESH.pdf",
+     "publisher": "jalshakti-dowr.gov.in",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Two cofferdams are planned, one up to 41 metres (135 ft) MSL, to facilitate a faster pace of work on the dam to complete the first phase of the project by June 2018.",
+   "value": "41",
+   "unit": "metres",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Polavaram_Project",
+     "publisher": "Wikipedia",
+     "quote": "Two cofferdams are planned, one up to 41 metres (135 ft) MSL, to facilitate a faster pace of work on the dam to complete the first phase of the project by June 2018."
+    },
+    {
+     "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/polavaram-project-cost-to-go-up-steeply-due-to-time-lagcm-says-it-would-take-four-years-to-complete-the-project-901048",
+     "publisher": "deccanchronicle.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Due to the depth (more than 30 m) of the bedrock at this dam site, the dam project was not found economical to take up.",
+   "value": "30",
+   "unit": "m",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Polavaram_Project",
+     "publisher": "Wikipedia",
+     "quote": "Due to the depth (more than 30 m) of the bedrock at this dam site, the dam project was not found economical to take up."
+    },
+    {
+     "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/polavaram-project-cost-to-go-up-steeply-due-to-time-lagcm-says-it-would-take-four-years-to-complete-the-project-901048",
+     "publisher": "deccanchronicle.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The width of river is about 300 m (0.30 km) in the rocky gorge stretch.",
+   "value": "300",
+   "unit": "m",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Polavaram_Project",
+     "publisher": "Wikipedia",
+     "quote": "The width of river is about 300 m (0.30 km) in the rocky gorge stretch."
+    },
+    {
+     "url": "https://www.jalshakti-dowr.gov.in/static/uploads/2024/05/POLAVARAM-IRRIGATION-PROJECT-ANDHRA-PRADESH.pdf",
+     "publisher": "jalshakti-dowr.gov.in",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It will submerge nearly 300Sq KM of land at FRL 260m MSL.Palnadu Sagar spillway with Francis Turbine will take and release water into Nagarjuna Sagar right canal...",
+   "value": "260",
+   "unit": "m",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Polavaram_Project",
+     "publisher": "Wikipedia",
+     "quote": "It will submerge nearly 300Sq KM of land at FRL 260m MSL.Palnadu Sagar spillway with Francis Turbine will take and release water into Nagarjuna Sagar right canal along with Hydroelectricity power gene"
+    },
+    {
+     "url": "https://www.jalshakti-dowr.gov.in/static/uploads/2024/05/POLAVARAM-IRRIGATION-PROJECT-ANDHRA-PRADESH.pdf",
+     "publisher": "jalshakti-dowr.gov.in",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "abandoned_house_near_polavaram_project.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Abandoned_house_near_Polavaram_project.jpg",
+   "author": "Saiphani02",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "aqueduct_on_polavaram_canal_near_eluru_m.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aqueduct_on_Polavaram_canal_near_Eluru_%28May_2019%29_1.jpg",
+   "author": "IM3847",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}

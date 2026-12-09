@@ -1,0 +1,94 @@
+{
+ "slug": "49-rani-ki-vav",
+ "title": "Rani-ki-Vav: A Stepwell Built Like an Inverted Temple | Bharat Unfolded #Shorts",
+ "title_main": "रानी की वाव",
+ "title_sub": "पाटन की सीढ़ियां",
+ "angle": "A stepwell that goes seven levels down, carved like a temple",
+ "stamp": "इतिहास",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "Rani-ki-Vav in Patan, Gujarat has seven levels of stairs",
+   "value": "seven",
+   "unit": "",
+   "short": "स्तर",
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/en/list/922/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": ""
+    },
+    {
+     "url": "https://www.cyark.org/projects/rani-ki-vav/in-depth",
+     "publisher": "CyArk",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It carries more than 500 principal sculptures and over 1,000 minor ones",
+   "value": "500",
+   "unit": "",
+   "short": "मूर्तियां",
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/en/list/922/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": ""
+    },
+    {
+     "url": "https://www.cyark.org/projects/rani-ki-vav/in-depth",
+     "publisher": "CyArk",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It was built in the 11th century as a memorial",
+   "value": "11th",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/en/list/922/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": ""
+    },
+    {
+     "url": "https://patan.nic.in/tourist-place/rani-ki-vav-patan/",
+     "publisher": "Patan District",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "rani_ki_vav_patan_wlm22_02891.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rani_Ki_Vav_Patan_WLM22-02891.jpg",
+   "author": "Schwiki",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "rani_ki_vav_patan_wlm22_02879.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rani_Ki_Vav_patan_WLM22-02879.jpg",
+   "author": "Schwiki",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "rani_ki_vav_queen_s_stepwell_patan_gujar.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rani_ki_Vav_%28Queen%27s_stepwell%29%2C_Patan%2C_Gujarat.jpg",
+   "author": "Taru23",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}

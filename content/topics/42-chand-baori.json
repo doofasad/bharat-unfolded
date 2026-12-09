@@ -1,0 +1,112 @@
+{
+ "slug": "42-chand-baori",
+ "title": "Chand Baori: 3,500 Steps Down | Bharat Unfolded #Shorts",
+ "title_main": "चंद बावड़ी",
+ "title_sub": "अभानेरी की सीढ़ियां",
+ "angle": "A stepwell of 3,500 steps stacked thirteen floors deep into the ground",
+ "stamp": "ज्यामिति",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "Chand Baori in Abhaneri has about 3,500 steps",
+   "value": "3,500",
+   "unit": "steps",
+   "short": "सीढ़ियां",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chand_Baori",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.ndtv.com/travel/complete-guide-to-visiting-chand-baori-the-oldest-stepwell-in-india-10463002",
+     "publisher": "NDTV",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The steps run down 13 storeys to the water",
+   "value": "13",
+   "unit": "storeys",
+   "short": "मंजिलें",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chand_Baori",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.ndtv.com/travel/complete-guide-to-visiting-chand-baori-the-oldest-stepwell-in-india-10463002",
+     "publisher": "NDTV",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It goes about 30 m into the ground, one of the deepest stepwells in India",
+   "value": "30",
+   "unit": "m",
+   "short": "गहराई",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chand_Baori",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.ndtv.com/travel/complete-guide-to-visiting-chand-baori-the-oldest-stepwell-in-india-10463002",
+     "publisher": "NDTV",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It is dated to the 8th-9th century and named after the local ruler Raja Chanda",
+   "value": "8th",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chand_Baori",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.ndtv.com/travel/complete-guide-to-visiting-chand-baori-the-oldest-stepwell-in-india-10463002",
+     "publisher": "NDTV",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "chand_baori_perspective_panorama_july_20.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chand_Baori_perspective_panorama_%28July_2022%29.jpg",
+   "author": "Chainwit.",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "abaneri_chand_baori_pn_20131018.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Abaneri-Chand_Baori_PN-20131018.jpg",
+   "author": "Daniel VILLAFRUELA",
+   "licence": "CC BY-SA 3.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "chand_baori_stepwell.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chand_baori_stepwell.jpg",
+   "author": "SaiGoutham17",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}

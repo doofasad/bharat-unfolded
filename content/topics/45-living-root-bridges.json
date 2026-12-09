@@ -1,0 +1,94 @@
+{
+ "slug": "45-living-root-bridges",
+ "title": "Living Root Bridges: Bridges That Grow | Bharat Unfolded #Shorts",
+ "title_main": "जीवित जड़ों के पुल",
+ "title_sub": "मेघालय",
+ "angle": "Bridges grown from rubber tree roots that get stronger with age",
+ "stamp": "प्रकृति",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "A living root bridge takes about 20 years to become strong enough to use",
+   "value": "20",
+   "unit": "years",
+   "short": "साल",
+   "sources": [
+    {
+     "url": "https://cherrapunjee.com/living-root-bridges/",
+     "publisher": "Cherrapunjee Holiday Resort",
+     "quote": ""
+    },
+    {
+     "url": "https://www.smithsonianmag.com/science-nature/amazing-living-root-bridges-in-india-17077189/",
+     "publisher": "Smithsonian Magazine",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Such a bridge can keep working for about 500 years",
+   "value": "500",
+   "unit": "years",
+   "short": "उम्र",
+   "sources": [
+    {
+     "url": "https://megbiodiversity.nic.in/living-root-bridges",
+     "publisher": "Meghalaya Biodiversity Board",
+     "quote": ""
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Umshiang_Double-Decker_Root_Bridge",
+     "publisher": "Wikipedia",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The bridges are often 50 to 100 feet long",
+   "value": "100",
+   "unit": "feet",
+   "short": "लंबाई",
+   "sources": [
+    {
+     "url": "https://megbiodiversity.nic.in/living-root-bridges",
+     "publisher": "Meghalaya Biodiversity Board",
+     "quote": ""
+    },
+    {
+     "url": "https://cherrapunjee.com/living-root-bridges/",
+     "publisher": "Cherrapunjee Holiday Resort",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "double_decker_living_root_bridge_02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Double_decker_living_root_bridge_02.jpg",
+   "author": "Chiranjeeb Baul",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "a_double_decker_living_bridge_in_meghala.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_double_decker_living_bridge_in_Meghalaya%2C_December_2011.jpg",
+   "author": "Vinayak Hegde",
+   "licence": "CC BY 2.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "back_view_of_double_decker_bridges_at_no.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Back_view_of_Double_decker_bridges_at_Nongriat.jpg",
+   "author": "Harsh25thakkar",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}

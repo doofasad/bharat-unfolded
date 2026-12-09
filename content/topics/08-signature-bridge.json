@@ -1,0 +1,101 @@
+{
+ "slug": "08-signature-bridge",
+ "title": "Signature Bridge: Delhi's Tilted Pylon | Bharat Unfolded #Shorts",
+ "title_main": "सिग्नेचर ब्रिज",
+ "title_sub": "यमुना नदी",
+ "angle": "A bridge built to be looked at, not just driven over",
+ "stamp": "डिज़ाइन",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The bridge is 675 meters long and 35.2 meters wide.",
+   "value": "675",
+   "unit": "meters",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Signature_Bridge",
+     "publisher": "Wikipedia",
+     "quote": "The bridge is 675 meters long and 35.2 meters wide."
+    },
+    {
+     "url": "https://www.sbp.de/en/project/yamuna-bridge-at-wazirabad/",
+     "publisher": "sbp.de",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Tourists can be transported to the top of the main pillar, which is 154 m high, from where distant views of North Delhi can be seen.",
+   "value": "154",
+   "unit": "m",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Signature_Bridge",
+     "publisher": "Wikipedia",
+     "quote": "Tourists can be transported to the top of the main pillar, which is 154 m high, from where distant views of North Delhi can be seen."
+    },
+    {
+     "url": "https://e-mosty.cz/wp-content/uploads/e-mosty-March2021.pdf",
+     "publisher": "e-mosty.cz",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "100 m west extension) Side spans: 36 m Structural steel pylon: 5800 tonne Structural steel deck: 7400 tonne Open foundation: 6 nos.",
+   "value": "100",
+   "unit": "m",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Signature_Bridge",
+     "publisher": "Wikipedia",
+     "quote": "100 m west extension)\nSide spans: 36 m\nStructural steel pylon: 5800 tonne\nStructural steel deck: 7400 tonne\nOpen foundation: 6 nos."
+    },
+    {
+     "url": "https://www.sbp.de/en/project/yamuna-bridge-at-wazirabad/",
+     "publisher": "sbp.de",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "aerial_view_of_signature_bridge_road_and.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Signature_bridge%2C_road%2C_and_railway_track_in_Viziangaram.png",
+   "author": "Narendra Modi",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "aerial_view_of_signature_bridge_and_rail.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Signature_bridge_and_railway_track_in_Viziangaram.png",
+   "author": "Narendra Modi",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "delhi_signature_bridge_02_rampe_2016_gje.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Delhi-Signature_Bridge-02-Rampe-2016-gje.jpg",
+   "author": "Gerd Eichmann",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "delhi_signature_bridge_04_rampe_kiosk_20.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Delhi-Signature_Bridge-04-Rampe-Kiosk-2016-gje.jpg",
+   "author": "Gerd Eichmann",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}

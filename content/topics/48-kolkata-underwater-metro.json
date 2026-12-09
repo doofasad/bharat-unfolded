@@ -1,0 +1,94 @@
+{
+ "slug": "48-kolkata-underwater-metro",
+ "title": "Kolkata Underwater Metro: A Train Beneath the Hooghly | Bharat Unfolded #Shorts",
+ "title_main": "कोलकाता अंडरवाटर मेट्रो",
+ "title_sub": "हुगली के नीचे",
+ "angle": "India's first metro tunnel that runs under a river",
+ "stamp": "नदी",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The underwater stretch of the East-West Metro beneath the Hooghly is about 520 m long",
+   "value": "520",
+   "unit": "m",
+   "short": "पानी के नीचे",
+   "sources": [
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2014821&lang=2&reg=3",
+     "publisher": "PIB",
+     "quote": ""
+    },
+    {
+     "url": "https://indianexpress.com/article/what-is/what-is-howrah-maidan-esplanade-metro-section-kolkata-pm-modi-9196998/",
+     "publisher": "Indian Express",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Passenger services on the Howrah Maidan-Esplanade section began on 15 March 2024",
+   "value": "2024",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1993595&lang=2&reg=48",
+     "publisher": "PIB",
+     "quote": ""
+    },
+    {
+     "url": "https://indianexpress.com/article/cities/kolkata/india-first-underwater-metro-ride-opens-for-public-9216650/",
+     "publisher": "Indian Express",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Howrah Metro station lies about 30 m below ground",
+   "value": "30",
+   "unit": "m",
+   "short": "गहराई",
+   "sources": [
+    {
+     "url": "https://indianexpress.com/article/what-is/what-is-howrah-maidan-esplanade-metro-section-kolkata-pm-modi-9196998/",
+     "publisher": "Indian Express",
+     "quote": ""
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2014821&lang=2&reg=3",
+     "publisher": "PIB",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "east_west_underwater_metro_tunnel_as_see.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:East_West_underwater_metro_tunnel_as_seen_in_Narendra_Modi%27s_video.jpg",
+   "author": "Narendra Modi",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "east_west_metro_kolkata.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:East_West_Metro_Kolkata.jpg",
+   "author": "Tarunsamanta",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "east_west_metro_kolkata15.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:East_West_Metro_Kolkata15.jpg",
+   "author": "Tarunsamanta",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}

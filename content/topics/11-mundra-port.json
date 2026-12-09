@@ -1,0 +1,137 @@
+{
+ "slug": "11-mundra-port",
+ "title": "Mundra Port: India's Largest Private Port | Bharat Unfolded #Shorts",
+ "title_main": "मुंद्रा बंदरगाह",
+ "title_sub": "कच्छ की खाड़ी",
+ "angle": "From a marshy coast to the busiest private port in the country",
+ "stamp": "व्यापार",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The port currently handles over 155 MT, the highest in India, which constitutes nearly 11 per cent of India’s total annual maritime cargo.",
+   "value": "155",
+   "unit": "MT",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mundra_Port",
+     "publisher": "Wikipedia",
+     "quote": "The port currently handles over 155 MT, the highest in India, which constitutes nearly 11 per cent of India’s total annual maritime cargo."
+    },
+    {
+     "url": "https://www.adaniports.com/-/media/Project/Ports/Investor/Investor-Downloads/Annual-Report/FY24.pdf",
+     "publisher": "adaniports.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "== Port == The multi-purpose terminals contain nine berths of a total 1.8 thousand meters long with alongside depths ranging from 9 to 16.5 meters.",
+   "value": "16.5",
+   "unit": "meters",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mundra_Port",
+     "publisher": "Wikipedia",
+     "quote": "== Port ==\nThe multi-purpose terminals contain nine berths of a total 1.8 thousand meters long with alongside depths ranging from 9 to 16.5 meters."
+    },
+    {
+     "url": "https://connect.adani.com/annual_report/2025/apsez/ports.html",
+     "publisher": "connect.adani.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Berth 1 is 275 meters long with alongside depth of 15.5 meters and can accommodate vessels to 75 thousand DWT.",
+   "value": "275",
+   "unit": "meters",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mundra_Port",
+     "publisher": "Wikipedia",
+     "quote": "Berth 1 is 275 meters long with alongside depth of 15.5 meters and can accommodate vessels to 75 thousand DWT."
+    },
+    {
+     "url": "https://www.adaniports.com/-/media/Project/Ports/Investor/Investor-Downloads/Annual-Report/FY24.pdf",
+     "publisher": "adaniports.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Berth 2 is 180 meters long with alongside depth of 13 meters and can accommodate vessels to 30 thousand DWT.",
+   "value": "180",
+   "unit": "meters",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mundra_Port",
+     "publisher": "Wikipedia",
+     "quote": "Berth 2 is 180 meters long with alongside depth of 13 meters and can accommodate vessels to 30 thousand DWT."
+    },
+    {
+     "url": "https://www.adaniports.com/-/media/project/ports/investor/investor-downloads/operational-highlights/media-release-and-investor-presentation-2.pdf",
+     "publisher": "adaniports.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Accommodating vessels to 60 thousand DWT, Berths 3 and 4 are each 225 meters long; Berth 3 has alongside depth of 14 meters, and Berth 4 has alongside depth of...",
+   "value": "225",
+   "unit": "meters",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mundra_Port",
+     "publisher": "Wikipedia",
+     "quote": "Accommodating vessels to 60 thousand DWT, Berths 3 and 4 are each 225 meters long; Berth 3 has alongside depth of 14 meters, and Berth 4 has alongside depth of 12 meters."
+    },
+    {
+     "url": "https://www.adaniports.com/-/media/project/ports/investor/investor-downloads/operational-highlights/media-release-and-investor-presentation-2.pdf",
+     "publisher": "adaniports.com",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "adani_mundra_port_kutch_gujarat.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Adani_Mundra_Port_Kutch_Gujarat.jpg",
+   "author": "Emperor Genius (talk)",
+   "licence": "CC BY-SA 3.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "adani_ports_logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Adani_Ports_Logo.png",
+   "author": "Adani Ports and SEZ",
+   "licence": "Public domain",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "gujarat_mundra_port_aerial_view_1999_to.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Gujarat%2C_Mundra_Port_Aerial_View_1999_to_2011%2C_India.jpg",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "mundra_port.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mundra_port.jpg",
+   "author": "Vijay8808",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}

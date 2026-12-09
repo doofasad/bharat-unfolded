@@ -1,0 +1,105 @@
+{
+ "slug": "43-pslv-c37-104-satellites",
+ "title": "PSLV-C37: 104 Satellites on One Rocket | Bharat Unfolded #Shorts",
+ "title_main": "पीएसएलवी-सी37",
+ "title_sub": "एक रॉकेट, 104 उपग्रह",
+ "angle": "One rocket, 104 satellites, all released in a single sequence",
+ "stamp": "अंतरिक्ष",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "On 15 February 2017 PSLV-C37 launched 104 satellites in a single flight",
+   "value": "104",
+   "unit": "",
+   "short": "उपग्रह",
+   "sources": [
+    {
+     "url": "https://www.isro.gov.in/SuccessfullyLaunches104.html",
+     "publisher": "ISRO",
+     "quote": ""
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/ISRO-launches-104-satellites-in-one-go-creates-history/article17305373.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The main satellite, Cartosat-2 series, weighed 714 kg",
+   "value": "714",
+   "unit": "kg",
+   "short": "मुख्य उपग्रह",
+   "sources": [
+    {
+     "url": "https://www.thehindu.com/news/national/ISRO-launches-104-satellites-in-one-go-creates-history/article17305373.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    },
+    {
+     "url": "https://indianexpress.com/article/india/isro-successfully-launches-104-satellites-breaks-russias-record-4525879/",
+     "publisher": "Indian Express",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The total weight of all 104 satellites on board was 1,378 kg",
+   "value": "1,378",
+   "unit": "kg",
+   "short": "कुल वजन",
+   "sources": [
+    {
+     "url": "https://www.isro.gov.in/SuccessfullyLaunches104.html",
+     "publisher": "ISRO",
+     "quote": ""
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/ISRO-launches-104-satellites-in-one-go-creates-history/article17305373.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "96 of the co-passenger satellites were from the United States",
+   "value": "96",
+   "unit": "",
+   "short": "अमेरिकी",
+   "sources": [
+    {
+     "url": "https://www.isro.gov.in/SuccessfullyLaunches104.html",
+     "publisher": "ISRO",
+     "quote": ""
+    },
+    {
+     "url": "https://indianexpress.com/article/india/isro-successfully-launches-104-satellites-breaks-russias-record-4525879/",
+     "publisher": "Indian Express",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "fullyintegratedpslv_c37seenwithmobileser.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fullyintegratedpslv-c37seenwithmobileservicetower.jpg",
+   "author": "Indian Space Research Organisation (ISRO)",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "polar_satellite_launch_vehicle.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Polar_Satellite_Launch_Vehicle.png",
+   "author": "Asirbachan",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}
