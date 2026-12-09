@@ -1,0 +1,81 @@
+{
+ "episode": "03-atal-tunnel",
+ "verdict": "fail",
+ "score": 63,
+ "pass_score": 80,
+ "attempt": 1,
+ "reviewed_at": "2026-12-10T02:43:12+05:30",
+ "script_sha": "088171eac511b4d2",
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Lines 3 and 9 contain claims not supported by the provided facts, and line 3 incorrectly states the construction was completed in 2020 rather than inaugurated."
+ },
+ "deductions": {
+  "mixed_language": 5,
+  "model:drift": 12,
+  "model:unsupported": 20
+ },
+ "flags": [
+  {
+   "line": 5,
+   "kind": "mixed_language",
+   "why": "English grammar inside the Hindi line (km north of Manali): यह टनल 25 km north of Manali के South Portal से शुरू हुई।"
+  },
+  {
+   "line": 3,
+   "kind": "model:drift",
+   "why": "The fact states the tunnel was inaugurated on 3 October 2020, not that construction was completed in 2020."
+  },
+  {
+   "line": 8,
+   "kind": "model:unsupported",
+   "why": "The facts mention the tunnel was inaugurated in 2020 but do not explicitly state it keeps the route open in winter or makes life easier."
+  },
+  {
+   "line": 9,
+   "kind": "model:unsupported",
+   "why": "The facts do not mention when the next story will be or to follow 'Funda Mentality'."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 63,
+   "verdict": "fail",
+   "deductions": {
+    "mixed_language": 5,
+    "model:drift": 12,
+    "model:unsupported": 20
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 3 and 9 contain claims not supported by the provided facts, and line 3 incorrectly states the construction was completed in 2020 rather than inaugurated."
+   },
+   "flags": [
+    {
+     "line": 5,
+     "kind": "mixed_language",
+     "why": "English grammar inside the Hindi line (km north of Manali): यह टनल 25 km north of Manali के South Portal से शुरू हुई।"
+    },
+    {
+     "line": 3,
+     "kind": "model:drift",
+     "why": "The fact states the tunnel was inaugurated on 3 October 2020, not that construction was completed in 2020."
+    },
+    {
+     "line": 8,
+     "kind": "model:unsupported",
+     "why": "The facts mention the tunnel was inaugurated in 2020 but do not explicitly state it keeps the route open in winter or makes life easier."
+    },
+    {
+     "line": 9,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention when the next story will be or to follow 'Funda Mentality'."
+    }
+   ],
+   "script_sha": "088171eac511b4d2",
+   "at": "2026-12-10T02:43:12+05:30"
+  }
+ ]
+}

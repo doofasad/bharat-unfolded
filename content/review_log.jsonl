@@ -1,0 +1,1 @@
+{"at": "2026-12-10T02:43:12+05:30", "episode": "03-atal-tunnel", "attempt": 1, "score": 63, "verdict": "fail", "hard": [], "soft": {"mixed_language": 5, "model:drift": 12, "model:unsupported": 20}, "model": "sarvam-105b"}
