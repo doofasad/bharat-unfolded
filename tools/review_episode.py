@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""Second-pass reviewer: reads an episode the way an editor would, before anything renders.
+
+Two kinds of check, and a score.
+
+Hard flags (accuracy and copyright, always fail, never scored away):
+  structure         9 or 10 lines, the series closer last, hook 60 characters or less,
+                    whole script 450 to 750 characters
+  unsupported_number  a figure in a line that is not in the verified facts
+  vague_magnitude    सौ/हज़ार/लाख/करोड़/अरब said in words with no figure behind it
+
+Soft flags (wording and style, they cost points):
+  model:drift        the line changes a fact's meaning: a different verb, tense, actor or
+                     date (a tunnel inaugurated on a date is not "completed" that year),
+                     a number on the wrong thing
+  model:unsupported  a claim no fact backs: a superlative, a name, a date, an added benefit
+  model:language     a line a Hindi narrator would not say
+  mixed_language     an English grammatical phrase inside a Hindi sentence
+                     ("north of Manali"); single English nouns (sensor, engineering,
+                     vertical lift) are fine
+  photo_repeat       the same photo used twice within three scenes
+
+Score: 100 minus the deductions below, floored at 0. Pass at 80 or more with no hard flag.
+  drift -12 each (max 36)   unsupported -10 each (max 30)   language -5 each (max 15)
+  mixed_language -5 each (max 10)   photo_repeat -5 each (max 10)
+
+Writes episodes/<slug>/review.json with the score and every attempt in its history, and
+appends one line per review to content/review_log.jsonl so the scores are on the record.
+
+Usage: python3 tools/review_episode.py episodes/03-atal-tunnel
+Env:   SARVAM_API_KEY      the model pass (without it the run stops with exit 2)
+       REVIEW_OFFLINE=1   code checks only, for local work
+Exit:  0 pass (score 80 or more, no hard flag), 1 fail, 2 the reviewer itself could not run
+"""
+import datetime
+import hashlib
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import draft_episode as de  # the closer and the writer's own limits, kept in one place
+
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+LOG = os.path.join(ROOT, "content", "review_log.jsonl")
+PASS_SCORE = 80
+NUM = re.compile(r"\d+(?:[.,]\d+)?")
+LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z'\u2019\-]*(?:\s+[A-Za-z][A-Za-z'\u2019\-]*)*")
+FUNCTION_WORDS = {
+    "of", "the", "and", "in", "from", "to", "at", "near", "with", "by", "on", "for",
+    "is", "was", "were", "are", "which", "that", "as", "into", "under", "above", "between",
+}
+MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "करोड़", "अरब")
+HARD = ("structure", "unsupported_number", "vague_magnitude")
+WEIGHT = {
+    "model:drift": (12, 36),
+    "model:unsupported": (10, 30),
+    "model:language": (5, 15),
+    "mixed_language": (5, 10),
+    "photo_repeat": (5, 10),
+}
+SYSTEM = (
+    "You are the fact-checking editor for 'Bharat Unfolded', a Hindi YouTube Short about India's "
+    "big engineering projects. You get the verified facts and the narration lines. Judge every line "
+    "against the facts only.\n"
+    "Verdicts:\n"
+    "  ok          the line says what a fact says, or adds nothing that could be wrong.\n"
+    "  drift       the line changes a fact's meaning: a different verb or tense (a tunnel inaugurated "
+    "on a date is not 'completed' that year), a different actor or place, a cause or effect the fact "
+    "does not claim, a number attached to the wrong thing, a date moved to another event.\n"
+    "  unsupported the line claims something no fact backs: a superlative (first, longest, biggest, "
+    "only), a name, a date, a place, a number written in words, an added benefit.\n"
+    "  language    the line mixes English grammar into a Hindi sentence in a way a Hindi narrator "
+    "would not say it. Single English nouns this series uses (sensor, engineering, vertical lift) "
+    "are fine.\n"
+    "Only flag a line when you can point at the fact it contradicts or the claim nothing backs. "
+    "Do not flag a line for being plain or short.\n"
+    "Reply with JSON and nothing else, no markdown:\n"
+    '{"lines":[{"n":1,"verdict":"ok","why":"short reason"}],"summary":"one sentence"}'
+)
+
+
+def load(path, fallback=None):
+    if not os.path.exists(path):
+        return fallback
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def write(path, obj):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def norm(text):
+    return re.sub(r"[,\s]", "", str(text))
+
+
+def allowed_numbers(facts, titles=()):
+    allowed = set()
+    for fact in facts:
+        for value in (fact.get("value"), fact.get("claim")):
+            if value is None:
+                continue
+            for m in NUM.findall(str(value)):
+                allowed.add(norm(m))
+    for title in titles:
+        for m in NUM.findall(title or ""):
+            allowed.add(norm(m))
+    return allowed
+
+
+def sources_of(fact):
+    out = []
+    for s in fact.get("sources") or []:
+        if isinstance(s, dict):
+            out.append(s.get("publisher") or s.get("url") or "")
+        else:
+            out.append(str(s))
+    return ", ".join(x for x in out if x)
+
+
+def code_checks(lines, facts, scenes, titles):
+    flags = []
+
+    def flag(line, kind, why):
+        flags.append({"line": line, "kind": kind, "why": why})
+
+    if not 9 <= len(lines) <= 10:
+        flag(0, "structure", "needs 9 lines (10 if the closer sits alone), got %d" % len(lines))
+    if lines and lines[-1].strip() != de.CLOSER:
+        flag(len(lines), "structure", "the last line is not the series closer")
+    if lines and len(lines[0].strip()) > 60:
+        flag(1, "structure", "hook is %d characters, the limit is 60: %s"
+             % (len(lines[0].strip()), lines[0].strip()))
+    total = sum(len(x) for x in lines)
+    if not 450 <= total <= 750:
+        flag(0, "structure", "script is %d characters, the gate needs 450 to 750" % total)
+    allowed = allowed_numbers(facts, titles)
+    for i, line in enumerate(lines, 1):
+        for m in NUM.findall(line):
+            if norm(m) not in allowed:
+                flag(i, "unsupported_number", "figure %s is not in the facts: %s" % (m, line))
+        if any(w in line for w in MAGNITUDE) and not NUM.search(line):
+            flag(i, "vague_magnitude", "a magnitude in words with no figure behind it: %s" % line)
+        for run in LATIN_RUN.findall(line):
+            words = run.split()
+            if len(words) >= 2 and any(w.lower() in FUNCTION_WORDS for w in words):
+                flag(i, "mixed_language", "English grammar inside the Hindi line (%s): %s" % (run, line))
+                break
+    photos = [s.get("photo") for s in scenes if not s.get("end_card")]
+    for i in range(len(photos)):
+        for back in (1, 2):
+            if i - back >= 0 and photos[i] and photos[i] == photos[i - back]:
+                flag(i + 1, "photo_repeat", "scene %d uses %s again, %d scenes after scene %d"
+                     % (i + 1, photos[i], back, i - back + 1))
+                break
+    return flags
+
+
+def score_of(flags):
+    """100 minus the deductions, floored at 0, plus a per-kind breakdown for the log."""
+    used, parts = {}, []
+    for f in flags:
+        kind = f["kind"]
+        if kind in HARD or kind not in WEIGHT:
+            continue
+        each, cap = WEIGHT[kind]
+        used[kind] = used.get(kind, 0) + each
+        parts.append(kind)
+    deduction = sum(min(v, WEIGHT[k][1]) for k, v in used.items())
+    return max(0, 100 - deduction), {k: min(v, WEIGHT[k][1]) for k, v in used.items()}
+
+
+def parse_reply(text):
+    body = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
+    i, j = body.find("{"), body.rfind("}")
+    if i == -1 or j <= i:
+        return None
+    try:
+        obj = json.loads(body[i:j + 1])
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(obj, dict) or not isinstance(obj.get("lines"), list):
+        return None
+    return obj
+
+
+def ask(key, facts, lines, title):
+    facts_text = []
+    for fact in facts:
+        value = fact.get("value")
+        line = "- " + fact["claim"]
+        if value is not None:
+            line += " = %s %s" % (value, fact.get("unit", ""))
+        src = sources_of(fact)
+        if src:
+            line += "  [" + src + "]"
+        facts_text.append(line.rstrip())
+    numbered = "\n".join("%d. %s" % (i, l) for i, l in enumerate(lines, 1))
+    user = ("Episode: %s\n\nVerified facts:\n%s\n\nNarration lines:\n%s\n\nReview every line now."
+            % (title, "\n".join(facts_text), numbered))
+    attempts = [
+        {"model": "sarvam-105b", "reasoning_effort": "none", "max_tokens": 3000},
+        {"model": "gemma4", "reasoning_effort": None, "max_tokens": 3000},
+    ]
+    problems = []
+    for attempt in attempts:
+        body = {"model": attempt["model"], "temperature": 0.1, "max_tokens": attempt["max_tokens"],
+                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}
+        if attempt["reasoning_effort"]:
+            body["reasoning_effort"] = attempt["reasoning_effort"]
+        req = urllib.request.Request(
+            "https://api.sarvam.ai/v2/chat/completions",
+            data=json.dumps(body).encode(),
+            headers={"api-subscription-key": key, "Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=240) as r:
+                payload = json.load(r)
+        except urllib.error.HTTPError as e:
+            problems.append("%s: HTTP %s %s" % (attempt["model"], e.code,
+                                                e.read().decode("utf-8", "replace")[:300]))
+            continue
+        except Exception as e:
+            problems.append("%s: %s" % (attempt["model"], e))
+            continue
+        try:
+            text = payload["choices"][0]["message"].get("content")
+        except (KeyError, IndexError, TypeError):
+            problems.append("%s: no choices[0].message: %s" % (attempt["model"], json.dumps(payload)[:300]))
+            continue
+        if text:
+            obj = parse_reply(text)
+            if obj:
+                print("reviewer: %s" % attempt["model"])
+                return attempt["model"], obj
+            problems.append("%s: reply was not the JSON asked for: %s" % (attempt["model"], text[:300]))
+        else:
+            problems.append("%s: empty content, finish_reason=%s"
+                            % (attempt["model"], payload["choices"][0].get("finish_reason")))
+    raise RuntimeError("; ".join(problems))
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__)
+        return 2
+    folder = sys.argv[1].rstrip("/")
+    slug = os.path.basename(folder)
+    script = load(os.path.join(folder, "script.json"))
+    if script is None:
+        print("REVIEWER UNAVAILABLE: no script.json in %s" % folder)
+        return 2
+    meta = load(os.path.join(folder, "meta.json"), {}) or {}
+    scenes = load(os.path.join(folder, "scenes.json"), []) or []
+    facts = meta.get("facts") or []
+    lines = [str(x).strip() for x in script]
+
+    print("reviewing %s: %d lines, %d characters" % (slug, len(lines), sum(len(x) for x in lines)))
+    flags = code_checks(lines, facts, scenes, (meta.get("title", ""),))
+    print("code checks: %d flag(s)" % len(flags))
+
+    model = {"model": None, "summary": "code checks only"}
+    if os.environ.get("REVIEW_OFFLINE") != "1":
+        key = os.environ.get("SARVAM_API_KEY")
+        if not key:
+            print("REVIEWER UNAVAILABLE: SARVAM_API_KEY is not set")
+            return 2
+        try:
+            used, obj = ask(key, facts, lines, meta.get("title", ""))
+        except RuntimeError as e:
+            print("REVIEWER UNAVAILABLE: %s" % e)
+            return 2
+        model = {"model": used, "summary": str(obj.get("summary", ""))[:400]}
+        for item in obj.get("lines") or []:
+            if not isinstance(item, dict):
+                continue
+            verdict = str(item.get("verdict", "")).strip().lower()
+            if verdict in ("", "ok"):
+                continue
+            n = str(item.get("n", item.get("line", ""))).strip()
+            flags.append({"line": int(n) if n.isdigit() else 0,
+                          "kind": "model:" + verdict,
+                          "why": str(item.get("why", ""))[:300]})
+    else:
+        print("REVIEW_OFFLINE=1: the model pass was skipped")
+
+    score, deductions = score_of(flags)
+    hard = [f for f in flags if f["kind"] in HARD]
+    passed = score >= PASS_SCORE and not hard
+    verdict = "pass" if passed else "fail"
+    sha = hashlib.sha256("\n".join(lines).encode()).hexdigest()[:16]
+    now = datetime.datetime.now(IST).isoformat(timespec="seconds")
+
+    path = os.path.join(folder, "review.json")
+    prev = load(path, {}) or {}
+    history = [h for h in (prev.get("history") or []) if isinstance(h, dict)][-5:]
+    history.append({"attempt": len(history) + 1, "score": score, "verdict": verdict,
+                    "deductions": deductions, "hard": [f["kind"] for f in hard],
+                    "model": model, "flags": flags, "script_sha": sha, "at": now})
+    write(path, {
+        "episode": slug,
+        "verdict": verdict,
+        "score": score,
+        "pass_score": PASS_SCORE,
+        "attempt": len(history),
+        "reviewed_at": now,
+        "script_sha": sha,
+        "model": model,
+        "deductions": deductions,
+        "flags": flags,
+        "history": history,
+    })
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"at": now, "episode": slug, "attempt": len(history), "score": score,
+                            "verdict": verdict, "hard": [f["kind"] for f in hard],
+                            "soft": deductions, "model": model.get("model")},
+                           ensure_ascii=False) + "\n")
+
+    for f in flags:
+        print("  %s line %s [%s] %s" % ("HARD" if f["kind"] in HARD else "soft",
+                                        f["line"] or "-", f["kind"], f["why"]))
+    print("REVIEWER: %s, %d/100 (attempt %d, %d hard, %d soft)%s"
+          % (verdict.upper(), score, len(history), len(hard), len(flags) - len(hard),
+             " - a hard flag fails the script whatever the score" if hard else ""))
+    if deductions:
+        print("  deductions: %s" % json.dumps(deductions))
+    if model.get("summary"):
+        print("  model note: %s" % model["summary"])
+
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write("\n**Reviewer attempt %d: %s, %d/100** (pass at %d)\n"
+                    % (len(history), verdict.upper(), score, PASS_SCORE))
+            if model.get("model"):
+                f.write("model: %s. %s\n" % (model["model"], model.get("summary", "")))
+            for fl in flags:
+                f.write("- %s line %s, %s: %s\n" % ("HARD" if fl["kind"] in HARD else "soft",
+                                                    fl["line"] or "-", fl["kind"], fl["why"]))
+    return 0 if passed else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
