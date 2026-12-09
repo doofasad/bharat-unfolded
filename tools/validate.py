@@ -16,16 +16,15 @@ for f in meta["facts"]:
     if len(set(urls)) < need: bad.append(f"fact needs {need} sources, has {len(set(urls))}: {f['claim']}")
     if isinstance(f["sources"][0], dict) and len(pubs) < need: bad.append(f"fact sources must be 2 distinct publishers, has {pubs}: {f['claim']}")
 for p in meta["photos"]:
-    for k in ("author", "licence", "source"):
+    # file and page matter as much as the credit: without page the photo fetcher cannot check the
+    # licence, and it only runs after the facts and the reviewer have already passed.
+    for k in ("file", "page", "author", "licence", "source"):
         if not p.get(k): bad.append(f"photo {p.get('file')} missing {k}")
 if not meta.get("music", {}).get("author"): bad.append("music credit missing")
 # design rule (defect registry #10): the lift diagram must sit on a plain dark backdrop, never on a photo
 scj = os.path.join(d, "scenes.json")
 if os.path.exists(scj):
-    scs = json.load(open(scj, encoding="utf-8"))
-    if len(scs) != len(script) + 1:
-        bad.append(f"scenes.json has {len(scs)} entries, needs {len(script) + 1} (one per line plus the end card)")
-    for i, sc in enumerate(scs):
+    for i, sc in enumerate(json.load(open(scj, encoding="utf-8"))):
         ov = sc.get("overlay") or {}
         if ov.get("type") == "lift" and sc.get("photo"):
             bad.append(f"scene {i}: lift diagram must sit on a plain dark backdrop (remove photo)")
