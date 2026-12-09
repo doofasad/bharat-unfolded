@@ -45,6 +45,8 @@ SYSTEM = (
     "Write words the voice reads correctly: plain Hindi, no long compound words, no unfamiliar "
     "English words inside a Hindi sentence, and technical terms in the form a Hindi narrator would say. "
     "Rules: never invent a number, date, name or claim that is not in the facts. Each line under 120 characters. "
+    "When a fact says a body funded or helped finance a project, say exactly that (उसका funding मिला, उसके "
+    "वित्तपोषण से बना); never write that the body built or completed the work unless a fact says so. "
     "Aim for 55 to 75 characters per line so the whole script lands between 500 and 700 characters; short lines are rejected. "
     "Do not repeat the same sentence shape."
 )
@@ -90,13 +92,6 @@ def ask_model(seed, feedback=None):
         "Write the 9 lines now as a JSON array of strings."
         % (seed.get("title_main", ""), seed.get("angle", ""), facts)
     )
-    ref = os.path.join(ROOT, "content", "reference", "kept_lines", (seed.get("slug") or "") + ".json")
-    if seed.get("slug") and os.path.exists(ref):
-        lines_ref = load(ref, [])
-        if lines_ref:
-            user += ("\n\nLines from earlier drafts of this same episode that already passed the fact "
-                     "check. You may reuse or rephrase them, and they are the best way to reach the length:"
-                     "\n- " + "\n- ".join(lines_ref))
     if feedback:
         user += (
             "\n\nThe previous draft failed these checks: %s\nRewrite all nine lines and fix every point. "
