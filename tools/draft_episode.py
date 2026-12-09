@@ -128,18 +128,36 @@ def ask_model(seed):
 
 
 def parse_lines(text):
-    text = text.strip()
-    text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
-    try:
-        lines = json.loads(text)
-    except json.JSONDecodeError:
-        m = re.search(r"\[.*\]", text, re.S)
-        if not m:
-            raise SystemExit("FAIL: model reply is not a JSON array:\n" + text[:500])
-        lines = json.loads(m.group(0))
-    if not isinstance(lines, list):
-        raise SystemExit("FAIL: model reply is not a list")
-    return [str(x).strip() for x in lines if str(x).strip()]
+    """Accept a JSON array, a fenced or explained JSON array, or a plain numbered list."""
+    raw = text.strip()
+    body = re.sub(r"^```(?:json)?|```$", "", raw, flags=re.M).strip()
+    for candidate in (body, raw):
+        try:
+            lines = json.loads(candidate)
+            if isinstance(lines, list):
+                return [str(x).strip() for x in lines if str(x).strip()]
+        except json.JSONDecodeError:
+            pass
+        i, j = candidate.find("["), candidate.rfind("]")
+        if i != -1 and j > i:
+            try:
+                lines = json.loads(candidate[i:j + 1])
+                if isinstance(lines, list):
+                    return [str(x).strip() for x in lines if str(x).strip()]
+            except json.JSONDecodeError:
+                pass
+    out = []
+    for line in body.splitlines():
+        s = line.strip().strip(",")
+        s = re.sub(r"^(?:\d+[.)]|[-*\u2022])\s*", "", s)
+        s = s.strip().strip('"').strip("'").strip()
+        if len(s) < 5 or s.endswith(":") or s.startswith("["):
+            continue
+        out.append(s)
+    if len(out) >= 8:
+        print("writer: reply was not JSON, read it as a plain list of %d lines" % len(out))
+        return out
+    raise SystemExit("FAIL: model reply is not a script. Raw reply:\n" + raw[:1200])
 
 
 def check_lines(seed, lines):
