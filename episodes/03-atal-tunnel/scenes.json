@@ -1,0 +1,174 @@
+[
+ {
+  "photo": "atal_tunnel.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: 9161Ankur (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "title",
+   "main": "अटल टनल",
+   "sub": "रोहतांग के नीचे"
+  }
+ },
+ {
+  "photo": "atal_tunnel_01.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Jagseer S Sidhu (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 71.0,
+     "decimals": 0,
+     "unit": "km",
+     "label": ""
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 500.0,
+     "decimals": 0,
+     "unit": "crore",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "photo": "atal_tunnel_01_cropped.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Jagseer S Sidhu (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "atal_tunnel_02.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Jagseer S Sidhu (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "atal_tunnel.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: 9161Ankur (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "atal_tunnel_01.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Jagseer S Sidhu (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "atal_tunnel_01_cropped.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Jagseer S Sidhu (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "atal_tunnel_02.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Jagseer S Sidhu (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "atal_tunnel.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: 9161Ankur (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "stamp",
+   "text": "चुनौती"
+  }
+ },
+ {
+  "photo": "atal_tunnel_01.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Jagseer S Sidhu (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "atal_tunnel.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]
