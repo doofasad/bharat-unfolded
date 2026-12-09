@@ -3,12 +3,12 @@
  "verdict": "pass",
  "score": 100,
  "pass_score": 80,
- "attempt": 4,
- "reviewed_at": "2026-12-10T03:12:12+05:30",
+ "attempt": 5,
+ "reviewed_at": "2026-12-10T03:20:35+05:30",
  "script_sha": "9fcde88ca2bda1a3",
  "model": {
   "model": "sarvam-105b",
-  "summary": "All narration lines are factually consistent with the provided verified facts."
+  "summary": "All narration lines are factually supported by the provided verified facts."
  },
  "deductions": {},
  "flags": [],
@@ -90,6 +90,20 @@
    "flags": [],
    "script_sha": "9fcde88ca2bda1a3",
    "at": "2026-12-10T03:12:12+05:30"
+  },
+  {
+   "attempt": 5,
+   "score": 100,
+   "verdict": "pass",
+   "deductions": {},
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "All narration lines are factually supported by the provided verified facts."
+   },
+   "flags": [],
+   "script_sha": "9fcde88ca2bda1a3",
+   "at": "2026-12-10T03:20:35+05:30"
   }
  ]
 }
