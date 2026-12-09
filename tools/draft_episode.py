@@ -193,8 +193,8 @@ def parse_lines(text):
 
 def check_lines(seed, lines):
     bad = []
-    if len(lines) != 9:
-        bad.append("needs exactly 9 lines, got %d" % len(lines))
+    if not 9 <= len(lines) <= 10:
+        bad.append("needs 9 lines (10 if the closer sits on its own line), got %d" % len(lines))
     if lines and lines[-1] != CLOSER:
         if CLOSER in lines:
             lines.remove(CLOSER)
@@ -300,8 +300,9 @@ def main():
             break
         print("draft %d rejected: %s" % (attempt, "; ".join(bad)))
         feedback = "; ".join(bad) + (
-            ". The whole script must be 500 to 700 characters: expand each fact line with the "
-            "context already in the facts, keep every line under 120 characters, and add no new figure."
+            ". Write exactly nine lines. The whole script must be 500 to 700 characters, so make every "
+            "line 45 to 80 characters long by describing the same fact in more words. Use only the figures "
+            "listed in the facts, written as digits, and add no new number, date or name."
         )
     if bad:
         for b in bad:
