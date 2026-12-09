@@ -96,7 +96,15 @@ def ask_model(seed):
     )
     with urllib.request.urlopen(req, timeout=180) as r:
         payload = json.load(r)
-    text = payload["choices"][0]["message"]["content"]
+    try:
+        msg = payload["choices"][0]["message"]
+    except (KeyError, IndexError, TypeError):
+        raise SystemExit("FAIL: the model reply has no choices[0].message. Raw reply: %s" % json.dumps(payload)[:1500])
+    text = msg.get("content")
+    if not text:
+        text = msg.get("reasoning_content")
+    if not text:
+        raise SystemExit("FAIL: the model returned no text. Raw reply: %s" % json.dumps(payload)[:1500])
     return parse_lines(text)
 
 
