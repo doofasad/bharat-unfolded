@@ -144,23 +144,30 @@ The limits in section 2 are not arbitrary: they are where the four documents los
 Short scripts leave the Short empty, long ones run past the slot, and spelled-out numbers put a
 figure in the narration that no gate can check against a source.
 
-## 12. The reviewer: a script has to score 80 or more
+## 12. The reviewer: accuracy holds it, style has to score 80
 
 Every script is read again before anything is rendered, by `tools/review_episode.py`. It scores
-the script out of 100 and the pipeline only continues at 80 or more. The score is built from
-these deductions, computed in code so the same script always gets the same number:
+the script out of 100 and the pipeline only continues at 80 or more. The score is computed in code
+from what the reviewer found, so the same script always gets the same number.
+
+Two of its findings are hard holds and are never scored, because they are accuracy rather than
+style:
+
+- a line that changes a fact's meaning: a different verb, tense, actor or date (a tunnel
+  inaugurated on a date is not "completed" that year);
+- a claim no fact backs: a superlative, a name, a date, an added benefit, or a premise the seed
+  never gave, such as a route "closed every winter" when no fact says so.
+
+The same is true of a figure that is not in the facts, a magnitude said in words with no figure
+behind it, and the shape rules in section 1 and 2.
+
+The 80 threshold covers wording and style only. The score is made of these:
 
 | what it found | costs |
 |---|---|
-| a line changes a fact's meaning: a different verb, tense, actor or date | -12, up to 36 |
-| a claim no fact backs: a superlative, a name, a date, an added benefit | -10, up to 30 |
 | a line a Hindi narrator would not say | -5, up to 15 |
 | English grammar inside a Hindi line ("north of Manali") | -5, up to 10 |
 | the same photo used twice within three scenes | -5, up to 10 |
-
-Three things are not scored at all, because they are accuracy and copyright rather than style:
-a figure that is not in the facts, a magnitude said in words with no figure behind it, and the
-shape rules in section 1 and 2. Any of them fails the script whatever the score.
 
 Under 80 the writer gets the reviewer's notes and rewrites, twice at most. Still short, the
 episode is parked instead of posted. The score for every episode sits in
