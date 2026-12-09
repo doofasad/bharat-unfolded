@@ -39,7 +39,10 @@ jobs:
         with: {node-version: "22"}
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - run: pip install pillow numpy
+      - run: pip install pillow numpy openpyxl
+
+      - name: Compile the seed sheet into topic seeds
+        run: python3 tools/seed_from_sheet.py
 
       - name: Pick the episode
         id: pick
@@ -79,6 +82,12 @@ jobs:
           echo validate > "$RUNNER_TEMP/gate"
           python3 tools/validate.py "${{ steps.pick.outputs.episode }}"
 
+      - name: Gate 2 - sources checked live
+        if: steps.pick.outputs.episode != ''
+        run: |
+          echo sources > "$RUNNER_TEMP/gate"
+          python3 tools/verify_sources.py "${{ steps.pick.outputs.episode }}"
+
       - name: Photos from Wikimedia Commons (licence checked)
         if: steps.pick.outputs.episode != ''
         run: |
@@ -107,7 +116,7 @@ jobs:
           echo overlays > "$RUNNER_TEMP/gate"
           python3 tools/render/overlays.py "${{ steps.pick.outputs.episode }}"
 
-      - name: Gate 2 - motion
+      - name: Gate 3 - motion
         if: steps.pick.outputs.episode != ''
         run: |
           echo motion > "$RUNNER_TEMP/gate"
@@ -119,13 +128,13 @@ jobs:
           echo build > "$RUNNER_TEMP/gate"
           python3 tools/render/build.py "${{ steps.pick.outputs.episode }}"
 
-      - name: Gate 3 - quality
+      - name: Gate 4 - quality
         if: steps.pick.outputs.episode != ''
         run: |
           echo quality > "$RUNNER_TEMP/gate"
           python3 tools/quality_gate.py "${{ steps.pick.outputs.episode }}"
 
-      - name: Gate 4 - frame level
+      - name: Gate 5 - frame level
         if: steps.pick.outputs.episode != ''
         run: |
           echo frame > "$RUNNER_TEMP/gate"
@@ -184,7 +193,7 @@ jobs:
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           echo "Failed at: $GATE ($EP)" >> "$GITHUB_STEP_SUMMARY"
           case "$GATE" in
-            validate|photos|motion|quality|frame)
+            validate|sources|photos|motion|quality|frame)
               python3 tools/queue.py mark-failed "$EP" "gate $GATE failed"
               git config user.email "actions@github.com"; git config user.name "pipeline"
               git add -A content episodes
@@ -196,7 +205,7 @@ jobs:
               ;;
           esac
           OPEN=$(gh issue list --state open --search 'in:title "Bharat Unfolded run failed"' --json number --jq 'length')
-          BODY=$(printf 'Episode: %s\nFailed at: %s\nLogs: %s\n\nContent gates (validate, photos, motion, quality, frame) park the episode as failed in content/queue.json. Infrastructure steps (voice, render, overlays, build, post) leave it queued so the next run retries.' "$EP" "$GATE" "$RUN")
+          BODY=$(printf 'Episode: %s\nFailed at: %s\nLogs: %s\n\nContent gates (validate, sources, photos, motion, quality, frame) park the episode as failed in content/queue.json. Infrastructure steps (voice, render, overlays, build, post) leave it queued so the next run retries.' "$EP" "$GATE" "$RUN")
           if [ "$OPEN" = "0" ]; then
             gh issue create --title "Bharat Unfolded run failed" --body "$BODY"
           else
