@@ -39,6 +39,8 @@ SYSTEM = (
     "Lines 4 to 7 give one verified fact per line, using only the numbers in the facts below.\n"
     "Line 8 is the twist or why it matters.\n"
     "Line 9 must be exactly: " + CLOSER + "\n"
+    "Write words the voice reads correctly: plain Hindi, no long compound words, no unfamiliar "
+    "English words inside a Hindi sentence, and technical terms in the form a Hindi narrator would say. "
     "Rules: never invent a number, date, name or claim that is not in the facts. Each line under 120 characters. "
     "Aim for 55 to 75 characters per line so the whole script lands between 500 and 700 characters; short lines are rejected. "
     "Do not repeat the same sentence shape."
