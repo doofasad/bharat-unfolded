@@ -3,24 +3,19 @@
  "verdict": "fail",
  "score": 100,
  "pass_score": 80,
- "attempt": 1,
- "reviewed_at": "2026-12-10T03:04:07+05:30",
+ "attempt": 2,
+ "reviewed_at": "2026-12-10T03:07:31+05:30",
  "script_sha": "ba1dd7213c1b7810",
  "model": {
   "model": "sarvam-105b",
-  "summary": "Line 1 uses an unsupported superlative, and line 8 makes an unsupported claim about the project being completed with JICA funding."
+  "summary": "Line 8 drifts by implying JICA completed the project rather than just funding it."
  },
  "deductions": {},
  "flags": [
   {
-   "line": 1,
-   "kind": "model:unsupported",
-   "why": "The fact states it is India's longest sea bridge, but the narration uses the superlative 'सबसे लंबा' (longest) without specifying 'sea bridge'."
-  },
-  {
    "line": 8,
-   "kind": "model:unsupported",
-   "why": "The fact states the project was funded by Japan's JICA, but does not explicitly state it was completed with JICA funding."
+   "kind": "model:drift",
+   "why": "The fact says the project was funded by JICA, but does not explicitly say it was completed by JICA's funding. Using 'पूरा हुआ' (completed) implies JICA finished it."
   }
  ],
  "history": [
@@ -51,6 +46,28 @@
    ],
    "script_sha": "ba1dd7213c1b7810",
    "at": "2026-12-10T03:04:07+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 100,
+   "verdict": "fail",
+   "deductions": {},
+   "hard": [
+    "model:drift"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Line 8 drifts by implying JICA completed the project rather than just funding it."
+   },
+   "flags": [
+    {
+     "line": 8,
+     "kind": "model:drift",
+     "why": "The fact says the project was funded by JICA, but does not explicitly say it was completed by JICA's funding. Using 'पूरा हुआ' (completed) implies JICA finished it."
+    }
+   ],
+   "script_sha": "ba1dd7213c1b7810",
+   "at": "2026-12-10T03:07:31+05:30"
   }
  ]
 }
