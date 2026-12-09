@@ -1,23 +1,17 @@
 {
  "episode": "04-mumbai-trans-harbour-link",
- "verdict": "fail",
+ "verdict": "pass",
  "score": 100,
  "pass_score": 80,
- "attempt": 2,
- "reviewed_at": "2026-12-10T03:07:31+05:30",
- "script_sha": "ba1dd7213c1b7810",
+ "attempt": 3,
+ "reviewed_at": "2026-12-10T03:09:06+05:30",
+ "script_sha": "9fcde88ca2bda1a3",
  "model": {
   "model": "sarvam-105b",
-  "summary": "Line 8 drifts by implying JICA completed the project rather than just funding it."
+  "summary": "All narration lines are factually supported by the provided verified facts."
  },
  "deductions": {},
- "flags": [
-  {
-   "line": 8,
-   "kind": "model:drift",
-   "why": "The fact says the project was funded by JICA, but does not explicitly say it was completed by JICA's funding. Using 'पूरा हुआ' (completed) implies JICA finished it."
-  }
- ],
+ "flags": [],
  "history": [
   {
    "attempt": 1,
@@ -68,6 +62,20 @@
    ],
    "script_sha": "ba1dd7213c1b7810",
    "at": "2026-12-10T03:07:31+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 100,
+   "verdict": "pass",
+   "deductions": {},
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "All narration lines are factually supported by the provided verified facts."
+   },
+   "flags": [],
+   "script_sha": "9fcde88ca2bda1a3",
+   "at": "2026-12-10T03:09:06+05:30"
   }
  ]
 }

@@ -1,0 +1,91 @@
+{
+ "checked_at": "2026-12-09T21:39:09Z",
+ "facts": [
+  {
+   "claim": "Atal Setu, the Mumbai Trans Harbour Link, is India's longest sea bridge: 21.8 km long, with 16.5 km of it over the sea, linking Mumbai with Navi Mumbai.",
+   "value": "21.8",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.jica.go.jp/english/overseas/india/information/press/2023/20240112.html",
+     "outcome": "corroborated",
+     "detail": "found: 21.8, 21.8 km"
+    },
+    {
+     "url": "https://www.thehindu.com/news/cities/mumbai/mumbai-trans-harbour-link-indias-longest-sea-bridge-inaugurated/article67735438.ece",
+     "outcome": "corroborated",
+     "detail": "found: 21.8, 21.8 km"
+    }
+   ]
+  },
+  {
+   "claim": "It was inaugurated by the Prime Minister on 12 January 2024 and opened to traffic on 13 January 2024.",
+   "value": "12 January 2024",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mumbai_Trans_Harbour_Link",
+     "outcome": "corroborated",
+     "detail": "found: 12 january 2024, january 2024"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1995650",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "claim": "It cuts the journey between Mumbai and Navi Mumbai from about 2 hours to roughly 20 minutes.",
+   "value": "20",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.indiatoday.in/india/story/mumbai-trans-harbour-link-atal-setu-bridge-inaugurated-mumbai-navi-mumbai-commute-in-20-minutes-2487874-2024-01-12",
+     "outcome": "corroborated",
+     "detail": "found: 20, 20 minutes"
+    },
+    {
+     "url": "https://www.ndtv.com/india-news/pm-inaugurates-mumbai-trans-harbour-link-indias-longest-sea-bridge-4848937",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "claim": "Construction began in April 2018 and the project was funded by Japan's JICA.",
+   "value": "April 2018",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mumbai_Trans_Harbour_Link",
+     "outcome": "corroborated",
+     "detail": "found: april 2018"
+    },
+    {
+     "url": "https://www.jica.go.jp/english/overseas/india/information/press/2023/20240112.html",
+     "outcome": "missing",
+     "detail": "figure not found"
+    }
+   ]
+  },
+  {
+   "claim": "The six-lane highway is 27 metres wide.",
+   "value": "27",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mumbai_Trans_Harbour_Link",
+     "outcome": "corroborated",
+     "detail": "found: 27, 27 metres"
+    },
+    {
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-atal-bihari-vajpayee-sewri-nhava-sheva-atal-setu-in-navi-mumbai/",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}
