@@ -109,7 +109,9 @@ def credit(img,text):
 
 sc=SC[I]; dur=D[I]
 ph=sc.get("photo")
-im0=Image.open(os.path.join(d,"photos",ph)).convert("RGB") if ph else Image.new("RGB",(W,H),(16,20,28))
+# Commons files carry EXIF orientation (this series already shipped one photo sideways because of it),
+# and PIL does not apply the tag on its own.
+im0=ImageOps.exif_transpose(Image.open(os.path.join(d,"photos",ph))).convert("RGB") if ph else Image.new("RGB",(W,H),(16,20,28))
 if max(im0.size) > 2600:
     r = 2600 / max(im0.size); im0 = im0.resize((int(im0.size[0]*r), int(im0.size[1]*r)), Image.LANCZOS)
 k=sc.get("kb",{"z0":1.0,"z1":1.12,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.5})
