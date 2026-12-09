@@ -55,14 +55,23 @@ jobs:
         run: |
           set -euo pipefail
           EP="${{ inputs.episode }}"
+          if [ -n "$EP" ] && [ "${EP#*/}" = "$EP" ]; then EP="episodes/$EP"; fi
           if [ -z "$EP" ]; then
             if ! EP="$(python3 tools/queue.py next 2>/tmp/next.err)"; then
               cat /tmp/next.err
               if grep -q 'no ready episode' /tmp/next.err; then
-                if ! python3 tools/queue.py draft-next; then
+                set +e
+                python3 tools/queue.py draft-next
+                rc=$?
+                set -e
+                if [ "$rc" -eq 4 ]; then
                   echo "episode=" >> "$GITHUB_OUTPUT"
                   echo "Nothing to build: the queue is empty and no unused topic seed is left." >> "$GITHUB_STEP_SUMMARY"
                   exit 0
+                elif [ "$rc" -ne 0 ]; then
+                  echo "episode=" >> "$GITHUB_OUTPUT"
+                  echo "Drafting failed (exit $rc): the writer or the seed is broken, nothing was built." >> "$GITHUB_STEP_SUMMARY"
+                  exit "$rc"
                 fi
                 EP="$(python3 tools/queue.py next)"
               else
