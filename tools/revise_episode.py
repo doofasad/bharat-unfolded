@@ -78,8 +78,22 @@ def main():
 
     de.write_json(os.path.join(folder, "script.json"), lines)
 
-    if any(f.get("kind") == "photo_repeat" for f in flags):
-        scenes = de.load(os.path.join(folder, "scenes.json"))
+    # scenes.json must hold one scene per line plus the end card. When a rewrite changes the line
+    # count, a stale scene list silently drops the last line's audio from the video, which the
+    # quality gate then blocks on a duration mismatch. Rebuild it from the topic seed.
+    scenes_path = os.path.join(folder, "scenes.json")
+    scenes = de.load(scenes_path) if os.path.exists(scenes_path) else []
+    if len(scenes) != len(lines) + 1:
+        seed_path = os.path.join(ROOT, "content", "topics", os.path.basename(folder) + ".json")
+        if os.path.exists(seed_path):
+            seed_for_scenes = de.load(seed_path)
+        else:
+            seed_for_scenes = {"title": meta.get("title", ""), "title_main": meta.get("title", ""),
+                               "photos": meta.get("photos") or [], "facts": meta.get("facts") or []}
+        de.write_json(scenes_path, de.build_scenes(seed_for_scenes, lines))
+        print("scenes rebuilt for %d lines (the list held %d scenes)" % (len(lines), len(scenes) - 1))
+    elif any(f.get("kind") == "photo_repeat" for f in flags):
+        scenes = de.load(scenes_path)
         photos = meta.get("photos") or []
         recent = []
         for scene in scenes:
