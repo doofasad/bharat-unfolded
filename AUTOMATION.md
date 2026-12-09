@@ -26,6 +26,38 @@ still there for hands-on episodes; they keep their own approval gates.
 - Today's slot is already used (`content/state.json` holds the last post date).
 - The poster answers `duplicate` for that filename, which means it was already posted.
 
+## The reviewer pass (gate 1b)
+
+Before any photo, voice or render work, `tools/review_episode.py` reads the script the way an
+editor would and scores it out of 100. It passes at 80 or more.
+
+Hard flags fail the script whatever the score. They are the accuracy and copyright checks: a
+figure that is not in the verified facts, a magnitude said in words with no figure behind it,
+and the structure rules (nine lines, the series closer last, hook 60 characters or less, 450 to
+750 characters).
+
+Soft flags are what the score is made of:
+
+| flag | means | costs |
+|---|---|---|
+| `model:drift` | the line changes a fact's meaning (a tunnel inaugurated on a date is not "completed" that year) | -12 each, 36 max |
+| `model:unsupported` | a claim no fact backs: a superlative, a name, a date, an added benefit | -10 each, 30 max |
+| `model:language` | a line a Hindi narrator would not say | -5 each, 15 max |
+| `mixed_language` | English grammar inside a Hindi line ("north of Manali") | -5 each, 10 max |
+| `photo_repeat` | the same photo twice within three scenes | -5 each, 10 max |
+
+The model pass is one Sarvam call (`sarvam-105b`, then `gemma4`) given the verified facts and the
+numbered lines. The score itself is computed in code from the flags, so it is reproducible and
+auditable rather than a number the model picks.
+
+Under 80, `tools/revise_episode.py` hands the writer the reviewer's line-by-line notes and
+rewrites the script, up to two rewrites. Still under 80 after that, the episode is parked as
+`failed` in `content/queue.json` and nothing is rendered or posted. If the reviewer cannot run at
+all, the step retries once and then fails without posting, leaving the episode queued.
+
+Every verdict is on the record: `episodes/<slug>/review.json` holds the score, the flags and
+every attempt, and `content/review_log.jsonl` gets one line per review.
+
 ## What a failure leaves behind
 
 - Content gates (validate, sources, photos, motion, quality, frame): the episode is marked `failed` in
@@ -48,6 +80,8 @@ of days of runway left. One episode per day means seven a week, so the seeds hav
 ## How to stop or slow it
 
 - Actions tab, `0-daily`, "..." menu, Disable workflow.
+- Put any file at `content/HOLD` and the job builds and posts nothing while it exists; the first
+  lines of that file appear in the run summary. Delete the file to let the next run go ahead.
 - Or leave `content/queue.json` without a `ready` episode and `content/topics/` without an
   unused seed; the run then does nothing.
 - To change the cadence, edit the `cron:` line (times are UTC: 11:30 UTC is 17:00 IST).
