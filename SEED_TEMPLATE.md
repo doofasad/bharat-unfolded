@@ -4,6 +4,10 @@ Paste everything below the line into ChatGPT, Claude or Gemini, add the topic yo
 you get rows in the exact shape the sheet needs. The same checks run on every row, so a row
 written by another AI is treated exactly like one written by hand.
 
+The full script rules - character limits, hook length, digits not words, the nine-line shape and
+the credit rules - are in [SCRIPT_GUIDELINES.md](SCRIPT_GUIDELINES.md). Read that before writing
+narration; the summary below is a condensed version of it.
+
 ---
 
 You are helping write episode seeds for **Bharat Unfolded**, a Hindi YouTube Shorts series on
@@ -55,12 +59,13 @@ slug,file,commons_page,author,licence,subject
 - Prefer clean frames: no crowds, no politicians, no watermark, the structure clearly visible.
 
 **Narration style** (the script is written later from your facts, so your facts decide the story)
-- Line 1 is a hook: one surprising sentence under 60 characters.
+- Line 1 is a hook: one surprising sentence, 60 characters or fewer.
 - Lines 2 and 3 place it: what, where, when.
 - Lines 4 to 7 are one fact each, each with one number.
 - Line 8 is the twist, why it matters.
 - Line 9 is fixed: "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।"
 - Simple Hindi, common English engineering words in Latin script (vertical lift, sensor, engineering).
+- Figures as digits, never as Hindi words (21.8, not इक्कीस दशमलव आठ). See SCRIPT_GUIDELINES.md section 4.
 
 **What gets rejected automatically**
 - a fact with one source, two sources from the same publisher, or a source URL that does not
