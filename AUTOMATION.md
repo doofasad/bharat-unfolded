@@ -128,3 +128,16 @@ source check, so who filled it does not change what gets published.
 - A finished episode: drop `episodes/NN-slug/{script.json,meta.json,scenes.json}` in, then
   `python3 tools/queue.py add episodes/NN-slug "Title"`.
 - A future episode: add `content/topics/NN-slug.json` (format in `content/topics/README.md`).
+
+## Reference material for the writer
+
+`content/reference/ai-drafts.md` holds the five AI documents the owner supplied, filtered to the lines a
+verified fact backs, with every dropped line and its reason. `content/reference/kept_lines/<slug>.json`
+holds the same kept lines per episode, and the writer reads that file when it drafts that episode: reuse
+or rephrase is allowed because each line was checked against the seed's facts. When a seed is enriched,
+add the newly backed lines to both files.
+
+The writer may return 9 to 12 lines and gets four attempts. A draft that comes back under the 450
+character floor is handed the shortfall as a number ("you wrote 389, add at least 91"), because the model
+counts Devanagari characters badly; a rewrite keeps every unflagged line word for word so a fix cannot
+lose the length the draft already earned.
