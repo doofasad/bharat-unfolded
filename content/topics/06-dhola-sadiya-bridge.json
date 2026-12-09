@@ -8,7 +8,7 @@
  "format": "E",
  "facts": [
   {
-   "claim": "The 9.15 km Dhola-Sadiya bridge over the Lohit was inaugurated on 26 May 2017",
+   "claim": "The Dhola-Sadiya bridge over the Lohit in Assam is 9.15 km long, India's longest river bridge, and was inaugurated on 26 May 2017",
    "value": "9.15",
    "unit": "km",
    "short": "लंबाई",
@@ -21,12 +21,48 @@
     {
      "url": "https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece",
      "publisher": "The Hindu",
-     "quote": ""
+     "quote": "9.15"
     }
    ]
   },
   {
-   "claim": "It reduces travel time from six hours to one hour and saves 165 km",
+   "claim": "It connects Assam with Arunachal Pradesh, and it crosses the Lohit, a tributary of the Brahmaputra",
+   "value": "",
+   "unit": "",
+   "short": "जोड़",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dhola%E2%80%93Sadiya_Bridge",
+     "publisher": "Wikipedia",
+     "quote": "Arunachal Pradesh"
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece",
+     "publisher": "The Hindu",
+     "quote": "Lohit"
+    }
+   ]
+  },
+  {
+   "claim": "It is named after Bhupen Hazarika, the Assamese singer and filmmaker",
+   "value": "",
+   "unit": "",
+   "short": "नाम",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dhola%E2%80%93Sadiya_Bridge",
+     "publisher": "Wikipedia",
+     "quote": "Bhupen Hazarika"
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-indias-longest-river-bridge-inaugurated-by-pm-modi/article62071867.ece",
+     "publisher": "The Hindu",
+     "quote": "Bhupen Hazarika"
+    }
+   ]
+  },
+  {
+   "claim": "It cuts the journey between Assam and Arunachal Pradesh from about six hours to one hour, saving about 165 km",
    "value": "165",
    "unit": "km",
    "short": "बचत",
@@ -39,7 +75,7 @@
     {
      "url": "https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece",
      "publisher": "The Hindu",
-     "quote": ""
+     "quote": "165"
     }
    ]
   },
@@ -57,7 +93,7 @@
     {
      "url": "https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece",
      "publisher": "The Hindu",
-     "quote": ""
+     "quote": "28.50"
     }
    ]
   }
