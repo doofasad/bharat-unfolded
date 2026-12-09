@@ -174,7 +174,8 @@ jobs:
           git config user.name "pipeline"
           git add -A content episodes
           git commit -m "daily: ${{ steps.pick.outputs.episode }}" || echo "nothing to commit"
-          git push || echo "push skipped"
+          git pull --rebase --autostash || true
+          git push || (sleep 5 && git pull --rebase --autostash && git push) || echo "push skipped"
 
       - uses: actions/upload-artifact@v4
         if: always() && steps.pick.outputs.episode != ''
@@ -198,6 +199,7 @@ jobs:
               git config user.email "actions@github.com"; git config user.name "pipeline"
               git add -A content episodes
               git commit -m "queue: $EP failed at $GATE" || true
+              git pull --rebase --autostash || true
               git push || true
               ;;
             *)
