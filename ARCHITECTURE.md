@@ -49,7 +49,7 @@ post public at once -> record the URL in content/queue.json -> commit back -> ar
 | 1 | compile the seed sheet | `seeds.xlsx` + the CSVs become one JSON seed per topic | `tools/seed_from_sheet.py` |
 | 2 | pick | next `ready` episode in the queue; if none, draft the next unused seed (exit 4 = nothing left, a green no-op) | `tools/queue.py` |
 | 3 | gate 1 | script length, 9 lines, hook, two sources from two publishers per fact, photo credit fields, music credit | `tools/validate.py` |
-| 4 | gate 1b reviewer | score out of 100 against the facts; under 80 the writer rewrites with the reviewer's notes, twice; still under 80 parks the episode | `tools/review_episode.py`, `tools/revise_episode.py` |
+| 4 | gate 1b reviewer | unsupported claims and changed meanings hold the episode; wording and style are scored out of 100 and pass at 80. Either way the writer rewrites with the reviewer's notes, twice at most; still short, the episode is parked | `tools/review_episode.py`, `tools/revise_episode.py` |
 | 5 | gate 2 | every source URL fetched live and the figure found in the page text | `tools/verify_sources.py` |
 | 6 | photos | Wikimedia Commons, licence allow-list, author and licence recorded and drawn on screen | `tools/fetch_photos.py` |
 | 7 | voice | one Sarvam request per line, speaker Shubh, 0.92x, manifest with a checksum per line | `tools/voice.py` |
@@ -68,17 +68,25 @@ post public at once -> record the URL in content/queue.json -> commit back -> ar
 with the verified facts and returns a verdict per line. The score is then computed in code from
 those verdicts, so the same script always gets the same number:
 
+Hard flags hold the episode whatever it scores, because they are accuracy and copyright rather
+than style:
+
+- a figure that is not in the facts, a magnitude in words with no figure, the shape rules;
+- `model:drift`: the line changes a fact's meaning (inaugurated vs completed, a date moved to
+  another event, a number on the wrong thing);
+- `model:unsupported`: a claim no fact backs, including a premise the seed never gave.
+
+The 80 threshold covers wording and style only. Style flags are what the score is made of:
+
 | flag | means | costs |
 |---|---|---|
-| `model:drift` | the line changes a fact's meaning (inaugurated vs completed, a date moved to another event, a number on the wrong thing) | -12 each, 36 max |
-| `model:unsupported` | a claim no fact backs: a superlative, a name, a date, an added benefit | -10 each, 30 max |
 | `model:language` | a line a Hindi narrator would not say | -5 each, 15 max |
 | `mixed_language` | English grammar inside a Hindi line ("north of Manali") | -5 each, 10 max |
 | `photo_repeat` | the same photo twice within three scenes | -5 each, 10 max |
 
-Hard flags are never scored away, because they are accuracy and copyright rather than style: a
-figure that is not in the facts, a magnitude in words with no figure, and the shape rules. Any of
-them fails the script whatever the score.
+`tools/reviewer_selftest.py`, run by the dispatch-only workflow `9-reviewer-selftest`, proves the
+gate: known-bad text (completed in the year it was inaugurated, the winter premise) is held, and a
+clean script built only from the facts passes.
 
 Verdicts are on the record twice: `episodes/<slug>/review.json` (score, flags, every attempt) and
 one line per review in `content/review_log.jsonl`.
