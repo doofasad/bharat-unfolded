@@ -128,30 +128,55 @@ def ask_model(seed):
 
 
 def parse_lines(text):
-    """Accept a JSON array, a fenced or explained JSON array, or a plain numbered list."""
+    """Read the writer's reply as a script.
+
+    The writer sometimes answers with one JSON array, sometimes with an array wrapped in
+    explanation, and sometimes with nine one-item arrays, one per line. All three are read.
+    """
     raw = text.strip()
     body = re.sub(r"^```(?:json)?|```$", "", raw, flags=re.M).strip()
+
+    def as_list(value):
+        if isinstance(value, list) and all(isinstance(x, str) for x in value):
+            return [x.strip() for x in value if x.strip()]
+        return None
+
     for candidate in (body, raw):
         try:
-            lines = json.loads(candidate)
-            if isinstance(lines, list):
-                return [str(x).strip() for x in lines if str(x).strip()]
+            got = as_list(json.loads(candidate))
+            if got:
+                return got
         except json.JSONDecodeError:
             pass
         i, j = candidate.find("["), candidate.rfind("]")
         if i != -1 and j > i:
             try:
-                lines = json.loads(candidate[i:j + 1])
-                if isinstance(lines, list):
-                    return [str(x).strip() for x in lines if str(x).strip()]
+                got = as_list(json.loads(candidate[i:j + 1]))
+                if got:
+                    return got
             except json.JSONDecodeError:
                 pass
+
+    pieces = []
+    for chunk in re.findall(r"\[[^\[\]]*\]", body, re.S):
+        try:
+            got = as_list(json.loads(chunk))
+        except json.JSONDecodeError:
+            continue
+        if got:
+            pieces.extend(got)
+    if len(pieces) >= 8:
+        print("writer: reply was one array per line, joined %d lines" % len(pieces))
+        return pieces
+
     out = []
     for line in body.splitlines():
         s = line.strip().strip(",")
         s = re.sub(r"^(?:\d+[.)]|[-*\u2022])\s*", "", s)
+        if s.startswith("[") and s.endswith("]"):
+            s = s[1:-1]
         s = s.strip().strip('"').strip("'").strip()
-        if len(s) < 5 or s.endswith(":") or s.startswith("["):
+        if len(s) < 5 or s.endswith(":") or s.startswith("[") or s.startswith("{"):
             continue
         out.append(s)
     if len(out) >= 8:
