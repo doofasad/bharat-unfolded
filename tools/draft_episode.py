@@ -87,7 +87,8 @@ def ask_model(seed):
         "model": seed.get("model", "sarvam-105b"),
         "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
         "temperature": 0.5,
-        "max_tokens": 1200,
+        "reasoning_effort": "low",
+        "max_tokens": 4000,
     }).encode()
     req = urllib.request.Request(
         "https://api.sarvam.ai/v2/chat/completions",
@@ -102,9 +103,10 @@ def ask_model(seed):
         raise SystemExit("FAIL: the model reply has no choices[0].message. Raw reply: %s" % json.dumps(payload)[:1500])
     text = msg.get("content")
     if not text:
-        text = msg.get("reasoning_content")
-    if not text:
-        raise SystemExit("FAIL: the model returned no text. Raw reply: %s" % json.dumps(payload)[:1500])
+        raise SystemExit("FAIL: the model returned no content (finish_reason=%s, reasoning tokens=%s). Raw reply: %s" % (
+            payload["choices"][0].get("finish_reason"),
+            (payload.get("usage") or {}).get("completion_tokens_details", {}).get("reasoning_tokens"),
+            json.dumps(payload)[:1200]))
     return parse_lines(text)
 
 
