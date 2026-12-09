@@ -1,0 +1,67 @@
+{
+ "episode": "05-bogibeel-bridge",
+ "verdict": "fail",
+ "score": 100,
+ "pass_score": 80,
+ "attempt": 1,
+ "reviewed_at": "2026-12-10T02:53:55+05:30",
+ "script_sha": "1a81c56b647ed129",
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Lines 1, 2, and 9 contain unsupported or contradictory claims compared to the verified facts."
+ },
+ "deductions": {},
+ "flags": [
+  {
+   "line": 1,
+   "kind": "model:drift",
+   "why": "The fact states there is a three-lane road on the upper deck and two broad-gauge tracks on the lower deck, but the narration says the bridge takes both train and car above, which contradicts the deck arrangement."
+  },
+  {
+   "line": 2,
+   "kind": "model:unsupported",
+   "why": "The fact mentions the bridge is between Dibrugarh and Dhemaji, but does not mention it is in Assam or describe it as a 'शानदार ढांचा' (splendid structure)."
+  },
+  {
+   "line": 9,
+   "kind": "model:unsupported",
+   "why": "The fact does not support the claim that it is a 'बेहतरीन नमूना' (excellent sample) of design engineering."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 100,
+   "verdict": "fail",
+   "deductions": {},
+   "hard": [
+    "model:drift",
+    "model:unsupported",
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 1, 2, and 9 contain unsupported or contradictory claims compared to the verified facts."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:drift",
+     "why": "The fact states there is a three-lane road on the upper deck and two broad-gauge tracks on the lower deck, but the narration says the bridge takes both train and car above, which contradicts the deck arrangement."
+    },
+    {
+     "line": 2,
+     "kind": "model:unsupported",
+     "why": "The fact mentions the bridge is between Dibrugarh and Dhemaji, but does not mention it is in Assam or describe it as a 'शानदार ढांचा' (splendid structure)."
+    },
+    {
+     "line": 9,
+     "kind": "model:unsupported",
+     "why": "The fact does not support the claim that it is a 'बेहतरीन नमूना' (excellent sample) of design engineering."
+    }
+   ],
+   "script_sha": "1a81c56b647ed129",
+   "at": "2026-12-10T02:53:55+05:30"
+  }
+ ]
+}
