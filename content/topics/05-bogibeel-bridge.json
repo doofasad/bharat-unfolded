@@ -8,7 +8,7 @@
  "format": "E",
  "facts": [
   {
-   "claim": "Bogibeel Bridge is 4.94 km over the Brahmaputra between Dibrugarh and Dhemaji, inaugurated on 25 December 2018",
+   "claim": "Bogibeel Bridge is India's longest rail-road bridge, 4.94 km over the Brahmaputra between Dibrugarh and Dhemaji, inaugurated on 25 December 2018",
    "value": "4.94",
    "unit": "km",
    "short": "लंबाई",
@@ -21,7 +21,25 @@
     {
      "url": "https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece",
      "publisher": "The Hindu",
-     "quote": ""
+     "quote": "4.94"
+    }
+   ]
+  },
+  {
+   "claim": "It carries two broad-gauge rail tracks on the lower deck and a three-lane road on the upper deck",
+   "value": "",
+   "unit": "",
+   "short": "डिज़ाइन",
+   "sources": [
+    {
+     "url": "https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece",
+     "publisher": "The Hindu",
+     "quote": "three-lane"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Bogibeel_Bridge",
+     "publisher": "Wikipedia",
+     "quote": "3-lane"
     }
    ]
   },
@@ -34,30 +52,30 @@
     {
      "url": "https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece",
      "publisher": "The Hindu",
-     "quote": ""
+     "quote": "5,920"
     },
     {
      "url": "https://indianexpress.com/article/explained/bogibeel-bridge-longest-how-a-5-km-rail-bridge-brings-upper-assam-170-km-closer-to-delhi-5509311/",
      "publisher": "Indian Express",
-     "quote": ""
+     "quote": "5,920"
     }
    ]
   },
   {
-   "claim": "It has two broad-gauge tracks on the lower deck and a three-lane road on the upper deck",
-   "value": "",
-   "unit": "",
-   "short": "",
+   "claim": "It shortens the rail route from upper Assam towards Delhi by about 170 km",
+   "value": "170",
+   "unit": "km",
+   "short": "बचत",
    "sources": [
+    {
+     "url": "https://indianexpress.com/article/explained/bogibeel-bridge-longest-how-a-5-km-rail-bridge-brings-upper-assam-170-km-closer-to-delhi-5509311/",
+     "publisher": "Indian Express",
+     "quote": "170 km"
+    },
     {
      "url": "https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece",
      "publisher": "The Hindu",
-     "quote": ""
-    },
-    {
-     "url": "https://www.railjournal.com/infrastructure/india-opens-bogibeel-road-rail-bridge/",
-     "publisher": "International Railway Journal",
-     "quote": ""
+     "quote": "170 km"
     }
    ]
   }
@@ -90,5 +108,5 @@
   "author": "AtlasAudio",
   "licence": "Pixabay Content License"
  },
- "used": true
+ "used": false
 }
