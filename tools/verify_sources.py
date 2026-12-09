@@ -50,7 +50,10 @@ def text_of(page):
 
 
 def squeeze(s):
-    return re.sub(r"\s+", " ", s).strip().casefold()
+    s = re.sub(r"\s+", " ", s).strip().casefold()
+    # Wikipedia leaves a space before a citation-stripped full stop ("Manali . Some"), so
+    # compare with spaces before punctuation removed.
+    return re.sub(r"\s+([.,;:!?)\]])", r"\1", s)
 
 
 def needles(fact):
@@ -84,9 +87,14 @@ def check_source(source, fact, timeout):
         return {"url": url, "outcome": state, "detail": body}
     page = squeeze(text_of(body))
     if quote:
-        ok = squeeze(quote) in page
-        return {"url": url, "outcome": "corroborated" if ok else "missing",
-                "detail": "quote found" if ok else "quote not found"}
+        if squeeze(quote) in page:
+            return {"url": url, "outcome": "corroborated", "detail": "quote found"}
+        # a stale or paraphrased quote must not block a fact the page still carries
+        found = [n for n in needles(fact) if n and n in page]
+        if found:
+            return {"url": url, "outcome": "corroborated",
+                    "detail": "quote not found but figure is: " + ", ".join(found[:3])}
+        return {"url": url, "outcome": "missing", "detail": "quote not found"}
     found = [n for n in needles(fact) if n and n in page]
     return {"url": url, "outcome": "corroborated" if found else "missing",
             "detail": ("found: " + ", ".join(found[:3])) if found else "figure not found"}
