@@ -77,6 +77,20 @@ def narration_indices(lines):
     return [i for i, l in enumerate(lines) if not is_end_card(l, i, len(lines))]
 
 
+def log_use(kind, model, usage):
+    """Every billed Sarvam call writes one line, so the credit report can price the work."""
+    try:
+        import datetime as _dt
+        os.makedirs("content", exist_ok=True)
+        with open(os.path.join("content", "usage.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps({"kind": kind, "provider": "sarvam", "model": model,
+                                "usage": usage or {},
+                                "at": _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).replace(microsecond=0).isoformat()},
+                               ensure_ascii=False) + "\n")
+    except Exception as e:
+        print("usage log skipped:", e)
+
+
 def load(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
@@ -154,6 +168,7 @@ def ask_model(seed, feedback=None):
         except (KeyError, IndexError, TypeError):
             problems.append("%s: no choices[0].message: %s" % (attempt["model"], json.dumps(payload)[:400]))
             continue
+        log_use("writer_chat", attempt["model"], payload.get("usage"))
         text = msg.get("content")
         if text:
             print("writer: %s (reasoning_effort=%s)" % (attempt["model"], attempt["reasoning_effort"]))
