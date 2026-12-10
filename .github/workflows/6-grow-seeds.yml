@@ -1,14 +1,31 @@
 name: 6-grow-seeds
 
-# Ideas, research and (next) scripts for the story bucket. MANUAL ONLY for now: every run spends
-# Sarvam credits, so it goes on a timer only after the owner has seen a run and asked for it.
-# Every morning it asks the writer model for new
-# candidate stories, keeps only the ones whose facts survive a live two-publisher check and that
-# have at least two clean Wikimedia Commons photos, and appends them to content/seeds/*.csv as
-# status=ready. The same compile step the daily run uses then turns them into content/topics/.
-# Nothing is posted here. A short day is written to the run summary and raised as an issue.
+# Ideas, research and (next) scripts for the story bucket.
+#
+# Costs nothing to run: the panel is Groq and Gemini on their free tiers, and the research and the
+# fact checks are live public pages (Wikipedia and the citations on them). Sarvam is only a fallback
+# for the day both free keys are missing, so no credits are spent here. Measured on 10 Dec 2026:
+# 12 candidates per run of --count 5, 19,067 tokens in total (6 Groq calls 10,227, 6 Gemini calls
+# 8,840), 1 accepted. About 8 per cent of candidates survive the two-publisher fact check.
+#
+# It asks the models for candidate stories, keeps only the ones whose facts survive a live
+# two-publisher check and that have at least two clean Wikimedia Commons photos, and appends them to
+# content/seeds/*.csv as status=ready. The same compile step the daily run uses then turns them into
+# content/topics/. Nothing is posted here.
+#
+# Six runs a day, because five drafts a day eat five seeds a day and a run yields about one. That
+# keeps the pool ahead of the drafts. A run that accepts nothing, or a credit stop, is raised as an
+# issue; a run that merely comes up short is only written to the summary.
 
 on:
+  schedule:
+    # every four hours: five drafts a day need five seeds a day, and a run yields about one
+    - cron: '30 0 * * *'
+    - cron: '30 4 * * *'
+    - cron: '30 8 * * *'
+    - cron: '30 12 * * *'
+    - cron: '30 16 * * *'
+    - cron: '30 20 * * *'
   workflow_dispatch:
     inputs:
       count:
@@ -52,6 +69,7 @@ jobs:
           python3 tools/grow_seeds.py $ARGS 2>&1 | tee /tmp/grow.log
           RC=${PIPESTATUS[0]}
           echo "rc=$RC" >> "$GITHUB_OUTPUT"
+          echo "accepted=$(grep -oE '^accepted [0-9]+' /tmp/grow.log | head -1 | awk '{print $2}')" >> "$GITHUB_OUTPUT"
           {
             echo "### Seed factory"
             echo '```'
@@ -82,7 +100,9 @@ jobs:
           git push || (sleep 5 && git pull --rebase --autostash && git push) || echo "push skipped"
 
       - name: Raise a shortfall or a credit stop
-        if: steps.grow.outputs.rc == '3' || steps.grow.outputs.rc == '4'
+        # six runs a day would otherwise file six issues on an ordinary day: only a run that found
+        # nothing, or a credit stop, is worth his attention
+        if: steps.grow.outputs.rc == '3' || (steps.grow.outputs.rc == '4' && steps.grow.outputs.accepted == '0')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -90,7 +110,7 @@ jobs:
           if [ "${{ steps.grow.outputs.rc }}" = "3" ]; then
             HEADLINE="Sarvam credits are exhausted, so the bucket did not grow"
           else
-            HEADLINE="Seed factory came up short today"
+            HEADLINE="Seed factory accepted nothing this run"
           fi
           BODY="$HEADLINE
 
