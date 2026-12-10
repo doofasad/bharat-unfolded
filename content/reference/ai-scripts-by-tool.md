@@ -1,11 +1,8 @@
 # The 50 scripts in the five AI documents
 
-Every topic and its complete Hindi script, exactly as written in the document it came from, grouped
-by the AI that wrote it. Topics are in each document's own order and keep its own numbering.
+Every topic and its complete Hindi script, exactly as written in the document it came from, grouped by the AI that wrote it. Topics are in each document's own order and keep its own numbering. The scripts themselves are untouched: not corrected, shortened or rewritten.
 
-This is an extraction. Nothing here was fact-checked, rewritten, trimmed or scored. The hooks and the
-documents' own "why it works" notes are included so the framing each AI proposed stays with its
-script; the fact lists, source links, visual notes and scene lists are not, to keep the page readable.
+Under each script is the judge's verdict: the score, whether it passes the pipeline's rules, the lines that failed, and what each judge said about it.
 
 Totals: 5 documents, 50 topics, 50 scripts, 370 script lines, 22,040 characters of Hindi.
 
@@ -15,13 +12,9 @@ Totals: 5 documents, 50 topics, 50 scripts, 370 script lines, 22,040 characters 
 - Wabi - 10 Hindi Documentary Shorts Ideas (Word): 10 topics, 10 scripts, 90 lines
 - Thaura - Bharat Unfolded 10 Episode Ideas (PDF, 9 pages): 10 topics, 10 scripts, 10 lines
 
-How the text was taken out of the files. The Word documents were read directly. The three PDFs
-needed care: their Hindi is a text layer that different extractors break differently, so each PDF's
-text was pulled with two independent extractors and checked against the document's own claim about
-itself. ChatGPT and Wabi say "9 lines" for each script and every one has exactly 9; Thaura states each
-script's character count ("481 chars") and the extraction reproduces all ten counts to the character;
-Gemini's scripts are numbered 1 to 9 and every one has 9. Five ChatGPT lines where one extractor had
-dropped a letter were taken from the other. Nothing was typed by hand.
+How the text was taken out of the files. The Word documents were read directly. The three PDFs needed care: their Hindi is a text layer that different extractors break differently, so each PDF's text was pulled with two independent extractors and checked against the document's own claim about itself. ChatGPT and Wabi say "9 lines" for each script and every one has exactly 9; Thaura states each script's character count and the extraction reproduces all ten to the character; Gemini's scripts are numbered 1 to 9 and every one has 9. Five ChatGPT lines where one extractor had dropped a letter were taken from the other. Nothing was typed by hand.
+
+The judge's verdicts are not in this file yet.
 
 ## ChatGPT
 
@@ -51,6 +44,8 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: The time saving from 90 to 20 minutes is instantly visual and surprising.
 
+Judge: not scored yet.
+
 ### 2. Tehri Dam — India's High Dam
 
 Hindi title: टिहरी बांध: भागीरथी पर दीवार
@@ -72,6 +67,8 @@ In the document: SCRIPT(Hindi, 9 lines):
 ```
 
 The document's own note: A wall higher than many known landmarks, built from earth and rock, holds the viewer.
+
+Judge: not scored yet.
 
 ### 3. Chandrayaan-3 — Moon Landing
 
@@ -95,6 +92,8 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: A first-ever south-polar landing gives a clear payoff at the end.
 
+Judge: not scored yet.
+
 ### 4. Statue of Unity — 182 Metres
 
 Hindi title: एकता की मूर्ति: 182 मीटर
@@ -116,6 +115,8 @@ In the document: SCRIPT(Hindi, 9 lines):
 ```
 
 The document's own note: The height and the 33-month build make the scale feel impossible.
+
+Judge: not scored yet.
 
 ### 5. INS Vikrant — First Indigenous Carrier
 
@@ -139,6 +140,8 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: A floating city that is 76% indigenous gives a strong reveal.
 
+Judge: not scored yet.
+
 ### 6. Dhola Sadiya Bridge — 9.15 km
 
 Hindi title: ढोला सदिया सेतु: 9.15 किलो मीटर
@@ -160,6 +163,8 @@ In the document: SCRIPT(Hindi, 9 lines):
 ```
 
 The document's own note: The six-hours-to-one-hour contrast is the hook viewers wait to see proven.
+
+Judge: not scored yet.
 
 ### 7. Atal Tunnel — Under Rohtang
 
@@ -183,6 +188,8 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: Driving under a 10,000-foot pass in winter is a striking image.
 
+Judge: not scored yet.
+
 ### 8. Bogibeel Bridge — Rail + Road
 
 Hindi title: बोगीबील सेतु: रेल और सड़क
@@ -204,6 +211,8 @@ In the document: SCRIPT(Hindi, 9 lines):
 ```
 
 The document's own note: Two transport systems stacked on one bridge is easy to remember.
+
+Judge: not scored yet.
 
 ### 9. Brihadeeswara Temple — Granite Peak
 
@@ -227,6 +236,8 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: A single 80-tonne stone on top is a memorable visual mystery.
 
+Judge: not scored yet.
+
 ### 10. Vizhinjam Port — India's First Transshipment Port
 
 Hindi title: विऴिंजम बंदरगाह: पहला ट्रांसशिपमेंट पोर्ट
@@ -248,6 +259,8 @@ In the document: SCRIPT(Hindi, 9 lines):
 ```
 
 The document's own note: India's first dedicated transshipment port explains why cargo will stop going abroad.
+
+Judge: not scored yet.
 
 ## Grok
 
@@ -277,6 +290,8 @@ In the document: SCRIPT (Hindi)
 
 The document's own note: Viewers stay for the altitude record and the dramatic before/after connectivity story in extreme terrain.
 
+Judge: not scored yet.
+
 ### 2. Statue of Unity: World’s Tallest Statue
 
 Hindi title: स्टैच्यू ऑफ यूनिटी: दुनिया की सबसे ऊंची प्रतिमा
@@ -298,6 +313,8 @@ In the document: SCRIPT (Hindi)
 ```
 
 The document's own note: Scale and location make the height tangible; viewers watch to grasp the real size.
+
+Judge: not scored yet.
 
 ### 3. Bogibeel Bridge: India’s Longest Rail-cum-Road Bridge
 
@@ -321,6 +338,8 @@ In the document: SCRIPT (Hindi)
 
 The document's own note: Dual-use length over a major river is visually impressive and practical.
 
+Judge: not scored yet.
+
 ### 4. Pir Panjal Railway Tunnel: India’s Long Transportation Tunnel
 
 Hindi title: पीर पंजाल रेलवे सुरंग
@@ -342,6 +361,8 @@ In the document: SCRIPT (Hindi)
 ```
 
 The document's own note: Mountain tunnel length and all-weather impact keep viewers engaged.
+
+Judge: not scored yet.
 
 ### 5. Tehri Dam: India’s Tallest Dam
 
@@ -365,6 +386,8 @@ In the document: SCRIPT (Hindi)
 
 The document's own note: Sheer height against mountains is cinematic.
 
+Judge: not scored yet.
+
 ### 6. Bandra-Worli Sea Link: Mumbai’s Cable-Stayed Landmark
 
 Hindi title: बांद्रा-वर्ली सी लिंक
@@ -386,6 +409,8 @@ In the document: SCRIPT (Hindi)
 ```
 
 The document's own note: Iconic Mumbai skyline + sea bridge aesthetics hold attention.
+
+Judge: not scored yet.
 
 ### 7. Bhupen Hazarika Setu: Long Bridge Over Water
 
@@ -409,6 +434,8 @@ In the document: SCRIPT (Hindi)
 
 The document's own note: Extreme length over water is simple and striking.
 
+Judge: not scored yet.
+
 ### 8. Kailasa Temple, Ellora: Carved from One Rock
 
 Hindi title: कैलास मंदिर, एलोरा
@@ -430,6 +457,8 @@ In the document: SCRIPT (Hindi)
 ```
 
 The document's own note: The single-rock top-down method is inherently astonishing.
+
+Judge: not scored yet.
 
 ### 9. Iron Pillar of Delhi: 1,600-Year Corrosion Resistance
 
@@ -453,6 +482,8 @@ In the document: SCRIPT (Hindi)
 
 The document's own note: The rust mystery is a perfect short-form science hook.
 
+Judge: not scored yet.
+
 ### 10. Chand Baori: Deep Geometric Stepwell
 
 Hindi title: चंद बावड़ी
@@ -474,6 +505,8 @@ In the document: SCRIPT (Hindi)
 ```
 
 The document's own note: Perfect symmetry and depth create an instant visual puzzle that viewers finish.
+
+Judge: not scored yet.
 
 ## Gemini
 
@@ -503,6 +536,8 @@ In the document: SCRIPT (numbered, as written)
 
 The document's own note: Massive visual scale contrast (clouds, abyss, Eiffel Tower comparison) instantly arrests scrolling thumbs. Strong national engineering pride coupled with tangible scientific stats (Zone V, wind ratings). Fast-paced delivery (under 60 seconds) with continuous visual momentum.
 
+Judge: not scored yet.
+
 ### 2. The Impossible Mountain Temple Carved From Top to Bottom
 
 Hindi title: ऊपर से नीचे तराशा गया दुनिया का एकमात्र रहस्यमयी मंदिर
@@ -524,6 +559,8 @@ In the document: SCRIPT (numbered, as written)
 ```
 
 The document's own note: Taps into architectural intrigue: the reverse construction method (top-down) defies conventional intuition. Visual grandeur of high stone trenches and immense carved depth holds viewer focus. High engagement potential from history and heritage enthusiasts.
+
+Judge: not scored yet.
 
 ### 3. When ISRO Broke Space History With 104 Satellites
 
@@ -547,6 +584,8 @@ In the document: SCRIPT (numbered, as written)
 
 The document's own note: High adrenaline launch visuals combined with a clear numeric milestone (104 satellites). International validation angle (US payloads aboard an Indian launcher) drives high shareability. Clean orbital mechanics graphics explain complex space operations simply.
 
+Judge: not scored yet.
+
 ### 4. India’s Mysterious Pink Meteor Lake
 
 Hindi title: महाराष्ट्र की रहस्यमयी झील जो उल्कापिंड के टकराने से बनी
@@ -568,6 +607,8 @@ In the document: SCRIPT (numbered, as written)
 ```
 
 The document's own note: Visually striking mystery: the sudden pink transformation acts as a powerful retention magnet. Bridges astronomy, geology, and biology within a single accessible Indian location. Strong curiosity hook suitable for nature and science discovery audiences.
+
+Judge: not scored yet.
 
 ### 5. India’s Cold War Under The Rohtang Pass
 
@@ -591,6 +632,8 @@ In the document: SCRIPT (numbered, as written)
 
 The document's own note: Extreme survival and engineering adversity (freezing cold, cave-ins, water hazards). Immediate everyday relevance to travelers visiting Himachal Pradesh and Ladakh. Strong national defense and border infrastructure significance.
 
+Judge: not scored yet.
+
 ### 6. The Living Bridges of Meghalaya That Grow Stronger With Time
 
 Hindi title: मेघालय के जीवित पुल जो वक्त के साथ और भी मज़बूत होते हैं
@@ -612,6 +655,8 @@ In the document: SCRIPT (numbered, as written)
 ```
 
 The document's own note: Highly organic, visually mesmerizing green aesthetic stands out in busy feeds. Introduces indigenous environmental technology, appealing to eco-conscious and cultural viewers. "Living architecture" is an evergreen viral concept globally.
+
+Judge: not scored yet.
 
 ### 7. India’s 45,000-Ton Atmanirbhar Giant
 
@@ -635,6 +680,8 @@ In the document: SCRIPT (numbered, as written)
 
 The document's own note: High-octane military and defense theme with exceptional visual production values. Focus on self-reliance (Atmanirbhar Bharat) sparks strong community interaction. Fighter jet launch and arrested landing footage provides intense kinetic stimulation.
 
+Judge: not scored yet.
+
 ### 8. The 1,600-Year-Old Pillar That Refuses to Rust
 
 Hindi title: सोलह सौ साल पुराना रहस्य: दिल्ली का लौह स्तंभ जिस पर जंग नहीं लगता
@@ -656,6 +703,8 @@ In the document: SCRIPT (numbered, as written)
 ```
 
 The document's own note: Universal frame of reference: everyone understands that iron rusts, creating an immediate paradox. Demystifies "ancient magic" using clear, verifiable metallurgical science. Short, punchy historical explanation that respects intellectual curiosity.
+
+Judge: not scored yet.
 
 ### 9. The Desert Metropolis With Advanced Plumbing 4,500 Years Ago
 
@@ -679,6 +728,8 @@ In the document: SCRIPT (numbered, as written)
 
 The document's own note: Directly challenges stereotypes about ancient living standards through concrete archeological proof. High relevance to contemporary discussions on urban water management and climate resilience. Desert aesthetics provide a dramatic, cinematic visual palette.
 
+Judge: not scored yet.
+
 ### 10. India's 20,000-Year Clean Energy Secret
 
 Hindi title: थोरियम का भंडार: भारत का 20,000 साल लंबा ऊर्जा चक्र
@@ -700,6 +751,8 @@ In the document: SCRIPT (numbered, as written)
 ```
 
 The document's own note: High-stakes futuristic science narrative with deep national sovereignty implications. Explains the mysterious "breeder reactor" concept (generates more fuel than it consumes) simply. Very topical following recent milestone achievements at Kalpakkam.
+
+Judge: not scored yet.
 
 ## Wabi
 
@@ -729,6 +782,8 @@ In the document: SCRIPT Hindi (9 lines)
 
 The document's own note: The contrast between a snow-blocked Himalayan road and a tunnel through the mountain makes the engineering immediately understandable. Research caveat: Independent BRO technical page supporting each measurement is not identified; the generic BRO homepage is not sufficient evidence by itself.
 
+Judge: not scored yet.
+
 ### 2. Bogibeel Bridge — India's Double-Deck River Crossing
 
 Hindi title: नदी के ऊपर सड़क, नीचे रेल
@@ -750,6 +805,8 @@ In the document: SCRIPT Hindi (9 lines)
 ```
 
 The document's own note: The two-level design is a simple, striking visual reveal. Research caveat: Construction commencement date should be checked against original project records. Image licence and author should be reconfirmed on the individual Commons file page.
+
+Judge: not scored yet.
 
 ### 3. Pir Panjal Railway Tunnel — A Train Through a Mountain
 
@@ -773,6 +830,8 @@ In the document: SCRIPT Hindi (9 lines)
 
 The document's own note: A railway journey beneath a Himalayan mountain provides a natural beginning-to-end visual story. Research caveat: Verify commissioning date and distinguish trial operations from passenger services.
 
+Judge: not scored yet.
+
 ### 4. Kolkata Underwater Metro — A Train Beneath the Hooghly
 
 Hindi title: नदी के नीचे दौड़ती मेट्रो
@@ -794,6 +853,8 @@ In the document: SCRIPT Hindi (9 lines)
 ```
 
 The document's own note: A familiar metro ride becomes surprising when the route is revealed to pass beneath a river. Research caveat: Check the 520 m figure refers specifically to the underwater stretch, not the entire tunnel.
+
+Judge: not scored yet.
 
 ### 5. Tehri Dam — The Giant Wall Holding Back Water
 
@@ -817,6 +878,8 @@ In the document: SCRIPT Hindi (9 lines)
 
 The document's own note: The underground powerhouse and massive dam structure offer two distinct engineering reveals. Research caveat: Independent confirmation of the 575 m top length is needed; THDC is the primary source.
 
+Judge: not scored yet.
+
 ### 6. Bhakra Nangal Dam — A Landmark of India's Early Engineering
 
 Hindi title: आज़ाद भारत का विशाल बांध
@@ -838,6 +901,8 @@ In the document: SCRIPT Hindi (9 lines)
 ```
 
 The document's own note: Archival construction images paired with the present-day dam show the scale of India's early infrastructure development. Research caveat: Verify construction-start date against original project records and clarify the precise meaning of commencement.
+
+Judge: not scored yet.
 
 ### 7. Dholavira — How the Harappans Managed Water
 
@@ -861,6 +926,8 @@ In the document: SCRIPT Hindi (9 lines)
 
 The document's own note: The central question—how an ancient city in a dry region managed water—creates immediate curiosity. Research caveat: Ancient settlement chronology and duration need careful wording; UNESCO and ASI are not necessarily independent confirmations.
 
+Judge: not scored yet.
+
 ### 8. Rani-ki-Vav — The Stepwell Built Like an Inverted Temple
 
 Hindi title: जमीन के नीचे छिपा महल
@@ -882,6 +949,8 @@ In the document: SCRIPT Hindi (9 lines)
 ```
 
 The document's own note: A descending camera move through seven architectural levels creates a strong vertical-video payoff. Research caveat: Exact sculpture counts and dimensions should be checked against the detailed UNESCO description; sources may repeat the same underlying inventory.
+
+Judge: not scored yet.
 
 ### 9. Chandrayaan-3 — India's Journey to the Moon
 
@@ -905,6 +974,8 @@ In the document: SCRIPT Hindi (9 lines)
 
 The document's own note: Launch, orbit, descent and landing naturally build suspense toward the touchdown. Research caveat: Verify the rover's stated mass and distinguish planned operational life from actual mission activity. Commons categories are not blanket licences.
 
+Judge: not scored yet.
+
 ### 10. Mangalyaan — India's First Mission to Mars
 
 Hindi title: भारत का मंगल तक का सफर
@@ -927,6 +998,8 @@ In the document: SCRIPT Hindi (9 lines)
 
 The document's own note: The contrast between the planned six-month life and more than eight years of operation creates a strong final reveal. Research caveat: Clarify planned mission duration, actual operational duration and final mission termination; avoid implying the spacecraft is still operating.
 
+Judge: not scored yet.
+
 ## Thaura
 
 Thaura: 9-page PDF, sent 10 Dec 02:53
@@ -945,6 +1018,8 @@ In the document: SCRIPT (481 chars)
 हिमालय के बर्फीले रोहतांग दर्रे के नीचे एक बड़ा राज़ छिपा है। इस दर्रे के नीचे 9.02 किलोमीटर लंबी सुरंग बनी है। इसका नाम है अटल सुरंग, हिमाचल प्रदेश में। 10,000 फीट से ऊंचाई पर यह दुनिया की सबसे लंबी हाईवे सुरंग है। इसे बॉर्डर रोड्स ऑर्गेनाइजेशन ने कठिन परिस्थितियों में बनाया। 3 अक्टूबर 2020 को इसे देश को समर्पित किया गया। अब मनाली से लाहौल-स्पीति घाटी पूरे साल जुड़ी रहती है। पहले हर साल करीब छह महीने यह घाटी बाकी दुनिया से कट जाती थी। आइए, इस अद्भुत सुरंग के अंदर की सैर करें।
 ```
 
+Judge: not scored yet.
+
 ### 2. The Tallest Statue on Earth
 
 Hindi title: स्टैच्यू ऑफ यूनिटी
@@ -956,6 +1031,8 @@ In the document: SCRIPT (462 chars)
 ```
 दुनिया की सबसे ऊंची मूर्ति कहां है? भारत में! गुजरात की नर्मदा नदी किनारे खड़ी है एकता की विशाल मूर्ति। स्टैच्यू ऑफ यूनिटी 182 मीटर ऊंची है। यह मूर्ति सरदार वल्लभभाई पटेल को समर्पित है। यह स्टैच्यू ऑफ लिबर्टी से लगभग दोगुनी ऊंची है। 31 अक्टूबर 2018 को इसे देश को समर्पित किया गया। गिनीज वर्ल्ड रिकॉर्ड्स ने इसे दुनिया की सबसे ऊंची मूर्ति दर्ज किया है। इसके निर्माण में भारतीय इंजीनियरिंग का अद्भुत कमाल देखने को मिला। आखिर 182 मीटर की मूर्ति बनती कैसे है? देखिए।
 ```
+
+Judge: not scored yet.
 
 ### 3. India's Longest Sea Bridge
 
@@ -969,6 +1046,8 @@ In the document: SCRIPT (451 chars)
 समुद्र के ऊपर तैरता भारत का सबसे लंबा समुद्री पुल। महाराष्ट्र में यह पुल मुंबई से नवी मुंबई शहर जोड़ता है। इस पुल की कुल लंबाई 21.8 किलोमीटर है। इसमें से 16.5 किलोमीटर हिस्सा समुद्र के ऊपर बना है। 12 जनवरी 2024 को प्रधानमंत्री ने इसका उद्घाटन किया। अब यह सफर दो घंटे से घटकर करीब 20 मिनट का रह गया है। यह भारत का सबसे लंबा सी ब्रिज कहलाता है। इसे जापान की सहायता एजेंसी के वित्तपोषण से बनाया गया। इस विशाल पुल पर ड्राइव का खूबसूरत सफर अब आप खुद देखिए।
 ```
 
+Judge: not scored yet.
+
 ### 4. India's Tallest Dam
 
 Hindi title: तेहरी बांध
@@ -980,6 +1059,8 @@ In the document: SCRIPT (454 chars)
 ```
 गंगा के उदगम भागीरथी नदी पर खड़ा है देश का सबसे ऊंचा बांध। उत्तराखंड के तेहरी जिले में यह बांध 260.5 मीटर ऊंचा है। यह मिट्टी और चट्टान से बना मजबूत ढांचा है। इसकी विशाल झील पहाड़ी घाटी में दूर तक फैली है। इसके जलाशय में पुराना तेहरी शहर पूरा डूब गया। इसके लिए करीब एक लाख लोगों को उजड़ना पड़ा। फिर भी यह दुनिया के सबसे बड़े जलविद्युत प्रोजेक्ट्स में गिना जाता है। इतनी ऊंची बांध की दीवार आपको देखकर हैरान कर देगी। चलिए, इस विशाल बांध की पूरी कहानी देखें।
 ```
+
+Judge: not scored yet.
 
 ### 5. India Lands at the Moon's South Pole
 
@@ -993,6 +1074,8 @@ In the document: SCRIPT (456 chars)
 23 अगस्त 2023, शाम के ठीक 6 बजकर 4 मिनट पर। चंद्रमा के दक्षिणी ध्रुव के पास धीरे-धीरे उतरा विक्रम लैंडर। चंद्रयान-3 ने इतिहास रच दिया। चंद्रमा के दक्षिणी ध्रुव क्षेत्र में उतरने वाला भारत दुनिया का पहला देश बना। इससे पहले केवल तीन देश चंद्रमा पर उतर पाए थे। इसके साथ प्रज्ञान रोवर ने चांद की धरती पर कदम रखे। यह मिशन 14 जुलाई 2023 को लॉन्च हुआ था। 69 डिग्री दक्षिण पर उतरना हर किसी के लिए आसान नहीं था। चांद पर भारत का यह ऐतिहासिक कदम, अब पूरी कहानी देखिए।
 ```
 
+Judge: not scored yet.
+
 ### 6. India's Longest River Bridge
 
 Hindi title: भूपेन हजारिका सेतु
@@ -1004,6 +1087,8 @@ In the document: SCRIPT (463 chars)
 ```
 ब्रह्मपुत्र नदी पर खड़ा भारत का सबसे लंबा नदी पुल, असम में। असम का ढोला-सदिया पुल 9.15 किलोमीटर लंबा है। इसे भूपेन हजारिका सेतु के नाम से भी जाना जाता है। 26 मई 2017 को प्रधानमंत्री नरेंद्र मोदी ने इसका उद्घाटन किया। यह पुल असम को अरुणाचल प्रदेश से सीधा जोड़ता है। ब्रह्मपुत्र की सहायक लोहित नदी के ऊपर यह विशाल पुल बना है। पहले छह घंटे का यह सफर अब सिर्फ एक घंटे का रह गया। इससे करीब 165 किलोमीटर का रास्ता बच जाता है। इस रिकॉर्ड तोड़ पुल की पूरी कहानी अब देखिए।
 ```
+
+Judge: not scored yet.
 
 ### 7. The Temple Carved Out of a Mountain
 
@@ -1017,6 +1102,8 @@ In the document: SCRIPT (455 chars)
 एक पूरे पहाड़ को काटकर बनाया गया एक पूरा मंदिर। महाराष्ट्र के एलोरा का कैलास मंदिर, गुफा नंबर 16। यह दुनिया का सबसे बड़ा एकपाषाण, यानी एक ही चट्टान का शिल्प है। इसे ऊपर से नीचे की ओर काटते हुए उकेरा गया। आठवीं सदी में राष्ट्रकूट राजा कृष्ण प्रथम के समय इसका निर्माण हुआ। औजार थे सिर्फ छेनी और हथौड़ा, बस इतना ही। एक ही चट्टान से निकला यह पूरा मंदिर परिसर। 1983 में एलोरा की गुफाएं यूनेस्को विश्व धरोहर घोषित हुईं। ऐसा चमत्कार दोबारा बनता कैसे होगा? देखिए।
 ```
 
+Judge: not scored yet.
+
 ### 8. The World's Largest Stone Sundial
 
 Hindi title: जंतर मंतर, जयपुर
@@ -1028,6 +1115,8 @@ In the document: SCRIPT (453 chars)
 ```
 पत्थरों से बनी दुनिया की सबसे बड़ी घड़ी, सुनकर हैरान हुए? राजस्थान के जयपुर के जंतर मंतर में है सम्राट यंत्र। यह 27 मीटर ऊंचा विशाल सूर्यघड़ी है। इसे दुनिया का सबसे बड़ा पत्थर का सूर्यघड़ी माना जाता है। इससे समय की गणना करीब दो सेकंड की सटीकता से होती है, यकीन कीजिए। महाराजा सवाई जय सिंह द्वितीय ने यह पूरी वेधशाला बनवाई थी। 1734 में इसका निर्माण पूरा हुआ। यहां कुल 19 खगोलीय यंत्र आज भी वहीं खड़े हैं। 2010 में यूनेस्को विश्व धरोहर बना यह अद्भुत स्थल।
 ```
+
+Judge: not scored yet.
 
 ### 9. The 4,000-Year-Old Port
 
@@ -1041,6 +1130,8 @@ In the document: SCRIPT (471 chars)
 इतिहास के पुराने पन्नों में छिपा एक प्राचीन बंदरगाह। पश्चिम भारत के गुजरात में बसा हड़प्पा युगीन शहर लोथल। यहां मिला ईंटों से बना विशाल डॉकयार्ड, यानी जहाजों की गोदी। इसकी खुदाई 1955 से 1962 तक लगातार चली। इस खुदाई को प्रसिद्ध पुरातत्वविद् एस आर राव ने अंजाम दिया था। यह बस्ती करीब 2400 से 1900 ईसा पूर्व तक फली-फूली थी। कई विद्वान इस ईंटों के ढांचे को डॉकयार्ड मानते हैं। लेकिन कुछ अन्य विद्वान इसकी पहचान पर सवाल भी उठाते हैं। प्राचीन इस बंदरगाह की सैर आइए, चलिए कीजिए।
 ```
 
+Judge: not scored yet.
+
 ### 10. India Builds Its Own Aircraft Carrier
 
 Hindi title: आईएनएस विक्रांत
@@ -1052,3 +1143,5 @@ In the document: SCRIPT (468 chars)
 ```
 भारत ने अपना विमानवाहक पोत पूरी तरह खुद, अपने यहां बनाया है। आईएनएस विक्रांत, देश का पहला स्वदेशी विमानवाहक पोत, गर्व की बात! 2 सितंबर 2022 को कोच्चि में इसे भारतीय नौसेना में शामिल किया गया। इस विशाल जहाज को कोचीन शिपयार्ड ने बनाया है। इस विशाल युद्धपोत का वजन करीब 45,000 टन है। इसके करीब 76 प्रतिशत हिस्से भारत में ही बनाए गए हैं। यह अब तक भारत में कभी बना सबसे बड़ा युद्धपोत है। इसका डिजाइन नौसेना की अपनी टीम ने तैयार किया। इस विशाल पोत की पूरी कहानी अब आप देखिए।
 ```
+
+Judge: not scored yet.
