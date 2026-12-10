@@ -6,9 +6,11 @@ Anything else that is not approval holds it, and his words go in the queue note.
 ambiguous is a hold, never a post, because a wrong hold costs a day and a wrong post cannot be
 undone.
 
-Only messages that arrived after the draft went into review count, and only from the chat the alert
-went to, so an old "haan" can never approve a new draft. Each update is read once: the offset is kept
-in content/telegram_state.json.
+Several scripts can be waiting at once. A reply that names one (by its slug words, for example
+"atal" or "tunnel") decides that one; a reply that names none applies to the oldest, which is the
+order they were sent to him. Only messages that arrived after that script went into review count,
+and only from the chat the alerts go to, so an old "haan" can never approve a new script. Each
+update is read once: the offset is kept in content/telegram_state.json.
 
 Usage:
   telegram_replies.py            read new replies and act
@@ -102,6 +104,14 @@ def updates(tok, offset):
     return data.get("result") or [], ""
 
 
+def names_in(text, row):
+    """The slug words of an episode that the message actually mentions."""
+    words = [w for w in re.split(r"[-_/ ]+", os.path.basename(row.get("dir", "")).lower())
+             if len(w) > 2 or w.isdigit()]
+    said = tidy(text)
+    return [w for w in words if w in said]
+
+
 def main():
     dry = "--dry-run" in sys.argv
     clock = now()
@@ -115,12 +125,10 @@ def main():
     data = load(QUEUE, {"episodes": []})
     rows = [e for e in data.get("episodes", []) if e.get("status") == "review"]
     if not rows:
-        print("no episode is in review: today's row is already decided, nothing to read")
+        print("no script is in review: nothing to decide, nothing to read")
         return 0
     rows.sort(key=lambda e: parse(e.get("review_started_at")) or clock)
-    episode = rows[0]
-    started = parse(episode.get("review_started_at")) or clock
-    print(f"reading replies for {episode['dir']} (in review since {iso(started)})")
+    print("in review: " + ", ".join(e.get("dir", "?") for e in rows))
 
     tok = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not tok:
@@ -149,43 +157,64 @@ def main():
         text = msg.get("text") or msg.get("caption") or ""
         stamp = msg.get("date")
         if chat != want:
-            print(f"ignored a message from chat {chat} (the alert goes to {want})")
+            print(f"ignored a message from chat {chat} (the alerts go to {want})")
             continue
         if not text.strip():
             print("ignored a message with no text")
             continue
         sent_at = datetime.fromtimestamp(stamp, IST) if isinstance(stamp, int) else None
+
+        # which script is he talking about
+        target = rows[0]
+        if len(rows) > 1:
+            named = [e for e in rows if names_in(text, e)]
+            if named:
+                target = named[0]
+                print(f"{len(rows)} scripts in review; the reply names {target.get('dir')}")
+            else:
+                print(f"{len(rows)} scripts in review; the reply does not name one, so it applies to "
+                      f"the oldest, {target.get('dir')}")
+
+        started = parse(target.get("review_started_at")) or clock
         if sent_at and sent_at < started:
-            print(f"ignored a message from {iso(sent_at)}, before this draft went into review")
+            print(f"ignored a message from {iso(sent_at)}, before {target.get('dir')} went into review")
             continue
-        what = verdict(text)
-        print(f"reply at {iso(sent_at) if sent_at else '?'}: {what.upper()} - {text.strip()[:120]!r}")
+        # The name he used to pick the script is removed before the approval words are matched, so
+        # "atal post it" approves the Atal script while the approval phrase itself stays exact.
+        said = tidy(text)
+        for w in names_in(text, target):
+            said = re.sub(r"(?<![^\s])%s(?![^\s])" % re.escape(w), " ", said)
+        said = re.sub(r"\s+", " ", said).strip()
+        what = verdict(said)
+        print(f"reply at {iso(sent_at) if sent_at else '?'}: {what.upper()} -> {target.get('dir')} - "
+              f"{text.strip()[:120]!r}")
         if acted:
             print("already decided on an earlier message in this batch; this one is recorded only")
             break
         if dry:
-            print(f"would {'approve' if what == 'approve' else 'hold'} {episode['dir']}")
+            print(f"would {'approve' if what == 'approve' else 'hold'} {target.get('dir')}")
             acted = what
             continue
         if what == "approve":
-            episode["status"] = "approved"
-            episode["approved_at"] = iso(now())
-            episode["approved_by"] = "owner-telegram"
-            episode["note"] = f"approved in Telegram at {iso(sent_at) if sent_at else iso(now())}: {text.strip()[:200]}"
-            meta = os.path.join(episode.get("dir", ""), "meta.json")
+            target["status"] = "approved"
+            target["approved_at"] = iso(now())
+            target["approved_by"] = "owner-telegram"
+            target["note"] = (f"approved in Telegram at {iso(sent_at) if sent_at else iso(now())}: "
+                              f"{text.strip()[:200]}")
+            meta = os.path.join(target.get("dir", ""), "meta.json")
             if os.path.exists(meta):
-                episode["approved_mtime"] = os.path.getmtime(meta)
+                target["approved_mtime"] = os.path.getmtime(meta)
         else:
-            episode["status"] = "ready"
-            episode["note"] = f"held in Telegram at {iso(sent_at) if sent_at else iso(now())}: {text.strip()[:200]}"
-            episode["held_at"] = iso(now())
-            episode.pop("review_deadline", None)
-            episode.pop("approved_at", None)
-            episode.pop("approved_by", None)
+            target["status"] = "ready"
+            target["note"] = (f"held in Telegram at {iso(sent_at) if sent_at else iso(now())}: "
+                              f"{text.strip()[:200]}")
+            target["held_at"] = iso(now())
+            target.pop("review_deadline", None)
+            target.pop("approved_at", None)
+            target.pop("approved_by", None)
         acted = what
     if acted and not dry:
         save(QUEUE, data)
-        print(f"{episode['dir']}: {episode['status']}")
     state["offset"] = offset
     state["last_read_at"] = iso(now())
     if not dry:
