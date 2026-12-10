@@ -7,8 +7,10 @@ name: 0b-daily watchdog
 
 on:
   schedule:
+    - cron: '0 7 * * *'        # 12:30 IST, in case the 11:30 draft cron is dropped
+    - cron: '15 8 * * *'       # 13:45 IST, second chance for the draft
     - cron: '15 12 * * *'      # 17:45 IST, 45 minutes after the 17:00 post time
-    - cron: '15 14 * * *'      # 19:45 IST, second chance
+    - cron: '15 14 * * *'      # 19:45 IST, second chance for the post
   workflow_dispatch:
 
 permissions:
@@ -17,6 +19,8 @@ permissions:
 
 jobs:
   watch:
+    # only on its own two crons (or a manual run): the morning crons belong to draft_watch
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 12 * * *' || github.event.schedule == '15 14 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -43,3 +47,35 @@ jobs:
         if: steps.state.outputs.posted == 'yes' || steps.state.outputs.recent != '0'
         run: |
           echo "Nothing to do: today is already posted or a daily run is recent." >> "$GITHUB_STEP_SUMMARY"
+
+  draft_watch:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 7 * * *' || github.event.schedule == '15 8 * * *'
+    # The morning draft is the only way an episode gets into review, and a dropped cron there would
+    # mean a silent day with nothing to post. This dispatches 0a-draft when by 12:30 IST nothing has
+    # posted, nothing is in review, and no draft run has been created in the last hour.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is a draft in hand?
+        id: state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TODAY=$(TZ=Asia/Kolkata date +%F)
+          CUTOFF=$(date -u -d '60 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+          STATE=$(python3 -c "import json;q=json.load(open('content/queue.json'));p=[e for e in q.get('episodes',[]) if str(e.get('posted_at','')).startswith('$TODAY')];w=[e for e in q.get('episodes',[]) if e.get('status') in ('review','approved')];print('posted' if p else ('waiting' if w else 'none'))")
+          RECENT=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow 0a-draft.yml --limit 20 --json createdAt --jq "[.[] | select(.createdAt > \"$CUTOFF\")] | length")
+          echo "state=$STATE" >> "$GITHUB_OUTPUT"
+          echo "recent=$RECENT" >> "$GITHUB_OUTPUT"
+          { echo "draft state: $STATE"; echo "0a-draft runs created since $CUTOFF: $RECENT"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Dispatch the draft
+        if: steps.state.outputs.state == 'none' && steps.state.outputs.recent == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run 0a-draft.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Stand down
+        if: steps.state.outputs.state != 'none' || steps.state.outputs.recent != '0'
+        run: |
+          echo "Nothing to do: today is posted, a draft is already waiting, or a draft run is recent." >> "$GITHUB_STEP_SUMMARY"
