@@ -1,0 +1,12 @@
+{
+ "file": "content/assets/outro_closer.wav",
+ "text": "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।",
+ "duration_seconds": 5.168,
+ "bytes": 227980,
+ "sha256": "5167c6071ef3172bbe1736a8f799c846c6b291247961f637128a64f89292ceca",
+ "voice_settings": {"model": "bulbul:v3", "speaker": "shubh", "language": "hi-IN", "pace": 0.92, "pace_method": "ffmpeg atempo"},
+ "source": "episodes/04-mumbai-trans-harbour-link/audio/seg9.wav",
+ "how": "lifted whole, not re-cut: that segment is exactly the closer line, already at the series pace of 0.92x",
+ "paid_for_by": "episode 04 Atal Setu, the only time the closer was voiced",
+ "rule": "the end card is never sent to Sarvam again; voice.py copies this file into the episode"
+}
