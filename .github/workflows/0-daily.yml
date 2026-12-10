@@ -1,9 +1,10 @@
 name: 0-daily
 
-# Unattended production for Bharat Unfolded.
-# Picks the next ready episode from content/queue.json (or drafts one from the next
-# unused seed in content/topics/), runs every gate, renders, and posts it public to
-# the Funda Mentality channel. Nothing is published if any gate fails.
+# The 17:00 IST post run for Bharat Unfolded.
+# The draft, its gates and the review alert happen in 0a-draft by 12:00 IST. This run only posts an
+# episode the review loop has cleared: the owner approved it, or the 17:00 deadline passed with no
+# answer. It then makes the voice, renders, runs the build gates and posts public to Funda Mentality.
+# Nothing is published if any gate fails or if the episode is not cleared to post.
 
 on:
   schedule:
@@ -88,56 +89,35 @@ jobs:
           ffprobe -version | head -1
       - run: pip install pillow numpy openpyxl
 
-      - name: Compile the seed sheet into topic seeds
-        run: python3 tools/seed_from_sheet.py
-
-      - name: Pick the episode
+      - name: Gate 0 - approved to post, or the five hour deadline has passed
+        # Nothing is built or spent here until the review loop says this episode may post: either the
+        # owner approved it, or the 17:00 deadline passed with no answer. An explicit hold, or an edit
+        # to the script on the page, stops the day's post in code, not in a prompt.
         id: pick
-        env:
-          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
         run: |
-          set -euo pipefail
-          # Hold switch: while content/HOLD exists nothing is built or posted. One file in the
-          # repo is the whole mechanism, so a day can be stopped from a phone or by an agent.
-          if [ -f content/HOLD ]; then
-            echo "Held: content/HOLD is in the repo, so nothing was built or posted today."
-            {
-              echo "**Held.** content/HOLD is in the repo, so nothing was built or posted today."
-              sed -n 1,10p content/HOLD
-            } >> "$GITHUB_STEP_SUMMARY"
-            echo "episode=" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          EP="${{ inputs.episode }}"
-          if [ -n "$EP" ] && [ "${EP#*/}" = "$EP" ]; then EP="episodes/$EP"; fi
-          if [ -z "$EP" ]; then
-            if ! EP="$(python3 tools/queue.py next 2>/tmp/next.err)"; then
-              cat /tmp/next.err
-              if grep -q 'no ready episode' /tmp/next.err; then
-                set +e
-                python3 tools/queue.py draft-next
-                rc=$?
-                set -e
-                if [ "$rc" -eq 4 ]; then
-                  echo "episode=" >> "$GITHUB_OUTPUT"
-                  echo "Nothing to build: the queue is empty and no unused topic seed is left." >> "$GITHUB_STEP_SUMMARY"
-                  exit 0
-                elif [ "$rc" -ne 0 ]; then
-                  echo "episode=" >> "$GITHUB_OUTPUT"
-                  echo "Drafting failed (exit $rc): the writer or the seed is broken, nothing was built." >> "$GITHUB_STEP_SUMMARY"
-                  exit "$rc"
-                fi
-                EP="$(python3 tools/queue.py next)"
-              else
-                echo "episode=" >> "$GITHUB_OUTPUT"
-                echo "Nothing to build: today's slot is already used." >> "$GITHUB_STEP_SUMMARY"
-                exit 0
-              fi
-            fi
-          fi
-          echo "episode=$EP" >> "$GITHUB_OUTPUT"
-          echo "slug=$(basename "$EP")" >> "$GITHUB_OUTPUT"
-          echo "Episode: $EP" >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          EP="$(python3 tools/review_loop.py gate ${{ inputs.episode }})"
+          rc=$?
+          set -e
+          echo "episode=" >> "$GITHUB_OUTPUT"
+          echo "$EP"
+          case "$rc" in
+            0)
+              echo "episode=$EP" >> "$GITHUB_OUTPUT"
+              echo "slug=$(basename "$EP")" >> "$GITHUB_OUTPUT"
+              echo "Approved to post: $EP" >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            2)
+              echo "**Not posted.** $EP" >> "$GITHUB_STEP_SUMMARY"
+              echo "Nothing posts until he approves it or the deadline passes." >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            3)
+              echo "**Held, nothing posts today.** $EP" >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            *)
+              echo "**Nothing to post.** $EP" >> "$GITHUB_STEP_SUMMARY"
+              ;;
+          esac
 
       - name: Check the episode files are there
         if: steps.pick.outputs.episode != ''
@@ -145,64 +125,6 @@ jobs:
           for f in script.json meta.json scenes.json; do
             test -f "${{ steps.pick.outputs.episode }}/$f" || { echo "missing $f"; exit 1; }
           done
-
-      - name: Gate 1 - facts, sources, photo credits
-        if: steps.pick.outputs.episode != ''
-        run: |
-          echo validate > "$RUNNER_TEMP/gate"
-          python3 tools/validate.py "${{ steps.pick.outputs.episode }}"
-
-      - name: Gate 1b - reviewer (score out of 100, pass at 80)
-        if: steps.pick.outputs.episode != ''
-        env:
-          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
-        run: |
-          set -uo pipefail
-          echo review > "$RUNNER_TEMP/gate"
-          EP="${{ steps.pick.outputs.episode }}"
-          attempt=1
-          while true; do
-            # GitHub runs this block under bash -e, so the reviewer's exit 1 has to be caught
-            # here or the loop dies instead of rewriting.
-            rc=0
-            python3 tools/review_episode.py "$EP" || rc=$?
-            if [ "$rc" -eq 0 ]; then
-              echo "Reviewer passed the script on attempt $attempt." >> "$GITHUB_STEP_SUMMARY"
-              break
-            fi
-            if [ "$rc" -eq 2 ]; then
-              echo review_unavailable > "$RUNNER_TEMP/gate"
-              if [ "$attempt" -lt 2 ]; then
-                echo "Reviewer could not run (attempt $attempt). Retrying in 30s."
-                attempt=$((attempt+1)); sleep 30; continue
-              fi
-              echo "Reviewer could not run at all. Nothing posted; the episode stays queued for the next run." >> "$GITHUB_STEP_SUMMARY"
-              exit 1
-            fi
-            if [ "$attempt" -ge 3 ]; then
-              echo "Reviewer scored the script under 80 after two rewrites. Episode parked, nothing rendered or posted." >> "$GITHUB_STEP_SUMMARY"
-              echo review > "$RUNNER_TEMP/gate"
-              exit 1
-            fi
-            echo "Reviewer scored it under 80 (attempt $attempt). Rewriting with its notes."
-            if ! python3 tools/revise_episode.py "$EP"; then
-              echo "The writer could not produce a clean rewrite. Episode parked, nothing rendered or posted." >> "$GITHUB_STEP_SUMMARY"
-              exit 1
-            fi
-            attempt=$((attempt+1))
-          done
-
-      - name: Gate 2 - sources checked live
-        if: steps.pick.outputs.episode != ''
-        run: |
-          echo sources > "$RUNNER_TEMP/gate"
-          python3 tools/verify_sources.py "${{ steps.pick.outputs.episode }}"
-
-      - name: Photos from Wikimedia Commons (licence checked)
-        if: steps.pick.outputs.episode != ''
-        run: |
-          echo photos > "$RUNNER_TEMP/gate"
-          python3 tools/fetch_photos.py "${{ steps.pick.outputs.episode }}"
 
       - name: Voice (Sarvam, one request per line)
         if: steps.pick.outputs.episode != ''
