@@ -1,12 +1,12 @@
 {
- "at": "2026-12-10T17:33:23+05:30",
+ "at": "2026-12-10T17:34:24+05:30",
  "episode": "episodes/05-bogibeel-bridge",
  "providers": [
   "groq",
   "gemini"
  ],
  "errors": {
-  "groq": "HTTP Error 403: Forbidden"
+  "groq": "HTTP 403 from api.groq.com: error code: 1010 "
  },
  "drafts": {
   "gemini": {
@@ -15,27 +15,26 @@
     {
      "line": 1,
      "kind": "model:unsupported",
-     "why": "The fact states it is 4.94 km long but does not mention it is the longest rail and road bridge in India (सबसे लंबा). This is a superlative claim not backed by the facts."
+     "why": "The fact states the bridge is 4.94 km long, but does not claim it is India's longest rail and road bridge (सबसे लंबा), making it an unsupported superlative."
+    },
+    {
+     "line": 2,
+     "kind": "model:unsupported",
+     "why": "The word 'marvel' is an added praise/admiration not backed by the facts."
     }
    ],
    "problems": [],
    "agreed_hard_lines": [],
-   "cross": [
-    {
-     "reviewer": "gemini",
-     "of": "gemini",
-     "flags": []
-    }
-   ],
+   "cross": [],
    "lines": [
-    "भारत का सबसे लंबा रेल और सड़क पुल ब्रह्मपुत्र पर बना है।",
-    "यह असम के डिब्रूगढ़ और धेमाजी को आपस में जोड़ता है।",
-    "इस शानदार प्रोजेक्ट का उद्घाटन 25 December 2018 को हुआ था।",
-    "इस पुल की कुल लंबाई 4.94 km है।",
-    "इसकी विशाल संरचना को बनाने में 5,920 crore का खर्च आया था।",
-    "इसकी निचली मंजिल पर दो broad gauge railway tracks बने हैं।",
-    "ऊपरी मंजिल पर तीन लेन की road connectivity दी गई है।",
-    "यह engineering marvel पूर्वोत्तर भारत में transport को आसान बनाता है।",
+    "भारत का सबसे लंबा रेल और सड़क पुल असम में बना है।",
+    "Bogibeel Bridge ब्रह्मपुत्र नदी पर बनाया गया एक marvel है।",
+    "इस पुल का उद्घाटन 25 December 2018 को किया गया था।",
+    "यह पुल Dibrugarh और Dhemaji को आपस में जोड़ता है।",
+    "इसकी लंबाई exactly 4.94 km है जो इसे खास बनाती है।",
+    "इसके lower deck पर दो broad-gauge railway tracks हैं।",
+    "upper deck पर वाहनों के लिए three-lane road दी गई है।",
+    "इसे बनाने में total 5,920 crore का cost आया था।",
     "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।"
    ]
   }
