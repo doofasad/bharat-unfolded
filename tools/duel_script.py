@@ -45,8 +45,12 @@ def log_use(kind, provider, model, usage, extra=None):
 
 def post_json(url, body, headers, timeout=240):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:300].replace("\n", " ")
+        raise RuntimeError("HTTP %s from %s: %s" % (e.code, url.split("?")[0].split("/")[2], detail))
 
 
 def call_groq(system, user):
@@ -174,8 +178,10 @@ def main():
         print("only one provider answered, so there is no duel; the normal writer path stays in charge")
 
     for name, d in drafts.items():
-        others = [o for o in drafts if o != name] or [name]
+        others = [o for o in drafts if o != name]
         d["cross"] = []
+        if not others:
+            print("%s has no other draft to read; cross-review skipped" % name)
         for other in others:
             try:
                 text = PROVIDERS[name](D.SYSTEM, cross_prompt(seed, drafts[other]["lines"]))
