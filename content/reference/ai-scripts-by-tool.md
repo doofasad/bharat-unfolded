@@ -14,7 +14,9 @@ Totals: 5 documents, 50 topics, 50 scripts, 370 script lines, 22,040 characters 
 
 How the text was taken out of the files. The Word documents were read directly. The three PDFs needed care: their Hindi is a text layer that different extractors break differently, so each PDF's text was pulled with two independent extractors and checked against the document's own claim about itself. ChatGPT and Wabi say "9 lines" for each script and every one has exactly 9; Thaura states each script's character count and the extraction reproduces all ten to the character; Gemini's scripts are numbered 1 to 9 and every one has 9. Five ChatGPT lines where one extractor had dropped a letter were taken from the other. Nothing was typed by hand.
 
-The judge's verdicts are not in this file yet.
+How the scripts were judged. Each one went to two free models, Groq and Gemini, with the pipeline's own reviewer instructions, and the score is computed by the same code the pipeline uses: the shape rules (nine lines, the series closer, 450 to 750 characters, a hook of 60 or fewer), figures in digits traceable to a verified fact, one measurement-only line at most, and the hard rule that a claim no fact backs, or a line that changes a fact's meaning, holds the script whatever its style score. 1 of the 50 scripts have a seed with verified facts behind them and were judged against those facts; 0 have no seed in the pipeline (none), so those are marked style only and no accuracy verdict is claimed for them.
+
+The tally. 1 judged: 0 passed and 1 were held. Of the held, 1 fail the shape rules, 1 carry an accuracy hold, 1 read as a specification sheet, and 1 fall under the 80 style mark. Mean score Groq 55.0, Gemini 55.0. A pass means the pipeline would render it as it stands.
 
 ## ChatGPT
 
@@ -92,7 +94,40 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: A first-ever south-polar landing gives a clear payoff at the end.
 
-Judge: not scored yet.
+Judge: held, 55/100 (Groq 55/100, Gemini 55/100). Seed: 28-chandrayaan-3 (3 verified facts).
+Held on: shape, accuracy, spec sheet, style score.
+Checked in code, the same checks the pipeline runs:
+- line 9 [structure] the last line is not the series closer
+- line - [structure] script is 359 characters, the gate needs 450 to 750
+- line 1 [unsupported_number] figure 14 is not in the facts: चंद्रयान-3 14 जुलाई 2023 को रॉकेट से छूटा।
+- line 3 [unsupported_number] figure 23 is not in the facts: 23 अगस्त 2023 को विक्रम चांद पर उतरा।
+- line 6 [unsupported_number] figure 100 is not in the facts: रोवर ने लगभग 100 मीटर दूरी तय की।
+- line 7 [unsupported_number] figure 14 is not in the facts: हर दिन लगभग 14 पृथ्वी दिन के बराबर होता है।
+- line 1 [spec_line] this line only delivers a measurement: चंद्रयान-3 14 जुलाई 2023 को रॉकेट से छूटा।
+- line 3 [spec_line] this line only delivers a measurement: 23 अगस्त 2023 को विक्रम चांद पर उतरा।
+- line 6 [spec_line] this line only delivers a measurement: रोवर ने लगभग 100 मीटर दूरी तय की।
+- line 8 [spec_line] this line only delivers a measurement: दोनों को एक चंद्र दिवस तक काम करना था।
+- line - [spec_sheet] the script reads as a specification sheet: 4 measurement-only line(s)
+- line - [dry_script] nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people
+Groq's read: All lines lack factual support or contain incorrect details.
+Groq would change: Replace the script with statements that match the verified facts, e.g., correct launch date, hop on 3 Sept, apogee raise on 9 Oct, and plasma density numbers.
+- line 1 [model:unsupported] Launch date not in facts
+- line 2 [model:unsupported] No fact about a 'long flight'
+- line 3 [model:drift] Hop date is 3 Sept, not 23 Aug
+- line 4 [model:unsupported] No fact that hop was at south pole
+- line 5 [model:unsupported] Rover Pragyan not mentioned in facts
+- line 6 [model:unsupported] Distance travelled not in facts
+- line 7 [model:unsupported] Lunar day length not given; claim is incorrect
+- line 8 [model:unsupported] No fact about work duration
+- line 9 [model:unsupported] Superlative claim not backed by facts
+Gemini's read: The script relies heavily on dates and mission details not present in the verified facts.
+Gemini would change: Add the verified facts regarding the landing dates, rover distance, and mission duration to support the script's chronological claims.
+- line 1 [model:unsupported] no fact mentions the launch date of July 14, 2023
+- line 3 [model:unsupported] no fact mentions the landing date of August 23, 2023
+- line 5 [model:unsupported] no fact mentions the Pragyan rover being on the moon
+- line 6 [model:unsupported] no fact mentions the rover covering 100 meters
+- line 7 [model:unsupported] no fact mentions the lunar day length in earth days
+- line 8 [model:unsupported] no fact mentions the planned working duration of one lunar day
 
 ### 4. Statue of Unity — 182 Metres
 

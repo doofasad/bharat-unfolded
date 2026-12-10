@@ -1,0 +1,236 @@
+{
+ "scripts": {
+  "ChatGPT:3": {
+   "tool": "ChatGPT",
+   "num": 3,
+   "title": "Chandrayaan-3 — Moon Landing",
+   "hindi": "चंद्रयान-3: चांद पर उतरान",
+   "seed": "28-chandrayaan-3",
+   "seed_title": "Chandrayaan-3: The Landing at the Moon's South Pole | Bharat Unfolded #Shorts",
+   "facts": 3,
+   "style_only": false,
+   "no_seed_reason": "",
+   "lines": 9,
+   "characters": 359,
+   "code_flags": [
+    {
+     "line": 9,
+     "kind": "structure",
+     "why": "the last line is not the series closer"
+    },
+    {
+     "line": 0,
+     "kind": "structure",
+     "why": "script is 359 characters, the gate needs 450 to 750"
+    },
+    {
+     "line": 1,
+     "kind": "unsupported_number",
+     "why": "figure 14 is not in the facts: चंद्रयान-3 14 जुलाई 2023 को रॉकेट से छूटा।"
+    },
+    {
+     "line": 3,
+     "kind": "unsupported_number",
+     "why": "figure 23 is not in the facts: 23 अगस्त 2023 को विक्रम चांद पर उतरा।"
+    },
+    {
+     "line": 6,
+     "kind": "unsupported_number",
+     "why": "figure 100 is not in the facts: रोवर ने लगभग 100 मीटर दूरी तय की।"
+    },
+    {
+     "line": 7,
+     "kind": "unsupported_number",
+     "why": "figure 14 is not in the facts: हर दिन लगभग 14 पृथ्वी दिन के बराबर होता है।"
+    },
+    {
+     "line": 1,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: चंद्रयान-3 14 जुलाई 2023 को रॉकेट से छूटा।"
+    },
+    {
+     "line": 3,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: 23 अगस्त 2023 को विक्रम चांद पर उतरा।"
+    },
+    {
+     "line": 6,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: रोवर ने लगभग 100 मीटर दूरी तय की।"
+    },
+    {
+     "line": 8,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: दोनों को एक चंद्र दिवस तक काम करना था।"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 4 measurement-only line(s)"
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    }
+   ],
+   "judges": {
+    "groq": {
+     "model": "openai/gpt-oss-120b",
+     "score": 55,
+     "verdict": "held",
+     "hard": [
+      "model:drift",
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15
+     },
+     "summary": "All lines lack factual support or contain incorrect details.",
+     "fix": "Replace the script with statements that match the verified facts, e.g., correct launch date, hop on 3 Sept, apogee raise on 9 Oct, and plasma density numbers.",
+     "lines": [
+      {
+       "line": 1,
+       "kind": "model:unsupported",
+       "why": "Launch date not in facts"
+      },
+      {
+       "line": 2,
+       "kind": "model:unsupported",
+       "why": "No fact about a 'long flight'"
+      },
+      {
+       "line": 3,
+       "kind": "model:drift",
+       "why": "Hop date is 3 Sept, not 23 Aug"
+      },
+      {
+       "line": 4,
+       "kind": "model:unsupported",
+       "why": "No fact that hop was at south pole"
+      },
+      {
+       "line": 5,
+       "kind": "model:unsupported",
+       "why": "Rover Pragyan not mentioned in facts"
+      },
+      {
+       "line": 6,
+       "kind": "model:unsupported",
+       "why": "Distance travelled not in facts"
+      },
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "Lunar day length not given; claim is incorrect"
+      },
+      {
+       "line": 8,
+       "kind": "model:unsupported",
+       "why": "No fact about work duration"
+      },
+      {
+       "line": 9,
+       "kind": "model:unsupported",
+       "why": "Superlative claim not backed by facts"
+      }
+     ],
+     "usage": {
+      "queue_time": 0.099299502,
+      "prompt_tokens": 1382,
+      "prompt_time": 0.08149098,
+      "completion_tokens": 773,
+      "completion_time": 1.053521842,
+      "total_tokens": 2155,
+      "total_time": 1.135012822,
+      "completion_tokens_details": {
+       "reasoning_tokens": 453
+      }
+     },
+     "problems": []
+    },
+    "gemini": {
+     "model": "gemini-3.5-flash-lite",
+     "score": 55,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15
+     },
+     "summary": "The script relies heavily on dates and mission details not present in the verified facts.",
+     "fix": "Add the verified facts regarding the landing dates, rover distance, and mission duration to support the script's chronological claims.",
+     "lines": [
+      {
+       "line": 1,
+       "kind": "model:unsupported",
+       "why": "no fact mentions the launch date of July 14, 2023"
+      },
+      {
+       "line": 3,
+       "kind": "model:unsupported",
+       "why": "no fact mentions the landing date of August 23, 2023"
+      },
+      {
+       "line": 5,
+       "kind": "model:unsupported",
+       "why": "no fact mentions the Pragyan rover being on the moon"
+      },
+      {
+       "line": 6,
+       "kind": "model:unsupported",
+       "why": "no fact mentions the rover covering 100 meters"
+      },
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "no fact mentions the lunar day length in earth days"
+      },
+      {
+       "line": 8,
+       "kind": "model:unsupported",
+       "why": "no fact mentions the planned working duration of one lunar day"
+      }
+     ],
+     "usage": {
+      "promptTokenCount": 1339,
+      "candidatesTokenCount": 273,
+      "totalTokenCount": 1612,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 1339
+       }
+      ],
+      "serviceTier": "standard"
+     },
+     "problems": [
+      "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+     ]
+    }
+   },
+   "score": 55,
+   "verdict": "held",
+   "held_by": [
+    "model:drift",
+    "model:unsupported",
+    "spec_sheet",
+    "structure",
+    "unsupported_number"
+   ],
+   "accuracy_held": true,
+   "style_held": true,
+   "judged_at": "2026-12-10T20:21:08+05:30"
+  }
+ },
+ "updated_at": "2026-12-10T20:21:08+05:30"
+}
