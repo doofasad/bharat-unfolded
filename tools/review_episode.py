@@ -410,6 +410,22 @@ def main():
 
     score, deductions = score_of(flags)
     hard = [f for f in flags if f["kind"] in HARD]
+    suppressed = []
+    if owner_ok:
+        # He read this exact script and accepted it as written (03-atal-tunnel, 10 Dec 2026:
+        # "i dont have any problem with script.. no changes further"). The no-specs rule starts from
+        # the next episode, so a spec-only hard flag does not hold words he approved. Every accuracy
+        # flag still holds it, and any rewrite changes the hash and lapses the override.
+        kept = []
+        for f in hard:
+            if f["kind"] == "spec_sheet":
+                suppressed.append(f["kind"])
+                f["suppressed"] = True
+            else:
+                kept.append(f)
+        hard = kept
+        if suppressed:
+            print("OWNER OVERRIDE: spec_sheet does not hold a script he accepted as written")
     passed = (score >= PASS_SCORE or owner_ok) and not hard
     verdict = "pass" if passed else "fail"
     sha = hashlib.sha256("\n".join(lines).encode()).hexdigest()[:16]
@@ -429,7 +445,8 @@ def main():
         "attempt": len(history),
         "reviewed_at": now,
         "script_sha": sha,
-        "owner_override": ({"accepted_at": override.get("accepted_at"), "reason": override.get("reason")}
+        "owner_override": ({"accepted_at": override.get("accepted_at"), "reason": override.get("reason"),
+                            "suppressed_hard_flags": suppressed}
                            if owner_ok else None),
         "model": model,
         "deductions": deductions,
@@ -443,9 +460,13 @@ def main():
         with open(LOG, "a", encoding="utf-8") as f:
             f.write(entry + "\n")
 
+    def label(f):
+        if f.get("suppressed"):
+            return "suppressed"
+        return "HARD" if f["kind"] in HARD else "soft"
+
     for f in flags:
-        print("  %s line %s [%s] %s" % ("HARD" if f["kind"] in HARD else "soft",
-                                        f["line"] or "-", f["kind"], f["why"]))
+        print("  %s line %s [%s] %s" % (label(f), f["line"] or "-", f["kind"], f["why"]))
     print("REVIEWER: %s, %d/100 (attempt %d, %d hard, %d soft)%s"
           % (verdict.upper(), score, len(history), len(hard), len(flags) - len(hard),
              " - a hard flag fails the script whatever the score" if hard else ""))
@@ -462,8 +483,7 @@ def main():
             if model.get("model"):
                 f.write("model: %s. %s\n" % (model["model"], model.get("summary", "")))
             for fl in flags:
-                f.write("- %s line %s, %s: %s\n" % ("HARD" if fl["kind"] in HARD else "soft",
-                                                    fl["line"] or "-", fl["kind"], fl["why"]))
+                f.write("- %s line %s, %s: %s\n" % (label(fl), fl["line"] or "-", fl["kind"], fl["why"]))
     return 0 if passed else 1
 
 
