@@ -3,6 +3,7 @@ In:  episodes/NN/scenes.json, script.json, durs.json, photos/, ../../assets/font
 Out: episodes/NN/build/baseI.mp4
 Run: python3 tools/render/engine.py episodes/NN I   (one scene per invocation)"""
 import json, os, subprocess, sys, math, re
+import spec as SP
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageFilter, ImageOps
 
@@ -35,7 +36,10 @@ class _D:
 _Orig=ImageDraw.Draw
 ImageDraw.Draw=lambda im,*a,**k:_D(im)
 
-W,H,FPS=1080,1920,30
+_META=json.load(open(os.path.join(d,"meta.json"),encoding="utf-8"))
+K=SP.scale_of(_META)
+W,H=SP.size(_META); FPS=SP.FPS
+def px(v): return SP.px(v,K)
 S=json.load(open(os.path.join(d,"script.json"),encoding="utf-8"))+[None]
 D=json.load(open(os.path.join(d,"durs.json")))+[3.0]
 SC=json.load(open(os.path.join(d,"scenes.json"),encoding="utf-8"))
@@ -77,34 +81,34 @@ def caption(img,I,t):
         L=len("".join(c))/tot*sp
         if t<acc+L+0.0001: cur=c; break
         acc+=L
-    f=F(42); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
+    f=F(42*K); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
     def lay(words):
         ws=[tmp.textlength(x,font=f) for x in words]; sw=tmp.textlength(" ",font=f)
         return ws, sw, sum(ws)+sw*(len(words)-1)
     ws,sw,tw=lay(cur)
     lines=[cur]
-    if tw>W-160 and len(cur)>1:
+    if tw>W-px(160) and len(cur)>1:
         best=None
         for k in range(1,len(cur)):
             t1=lay(cur[:k])[2]; t2=lay(cur[k:])[2]
-            if t1<=W-160 and t2<=W-160 and (best is None or abs(t1-t2)<best[0]): best=(abs(t1-t2),k)
+            if t1<=W-px(160) and t2<=W-px(160) and (best is None or abs(t1-t2)<best[0]): best=(abs(t1-t2),k)
         if best: lines=[cur[:best[1]],cur[best[1]:]]
     lws=[lay(l)[2] for l in lines]
-    bw=min(max(lws)+56,W-60); x0=(W-bw)/2; y=1262; bh=72 if len(lines)==1 else 132
-    box=Image.new("RGBA",(W,H),(0,0,0,0)); ImageDraw.Draw(box).rounded_rectangle((x0,y,x0+bw,y+bh),24,fill=(0,0,0,128))
-    box=box.filter(ImageFilter.GaussianBlur(5))
+    bw=min(max(lws)+px(56),W-px(60)); x0=(W-bw)/2; y=px(1262); bh=px(72) if len(lines)==1 else px(132)
+    box=Image.new("RGBA",(W,H),(0,0,0,0)); ImageDraw.Draw(box).rounded_rectangle((x0,y,x0+bw,y+bh),px(24),fill=(0,0,0,128))
+    box=box.filter(ImageFilter.GaussianBlur(px(5)))
     ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov)
     for li,l in enumerate(lines):
         ws,sw,_=lay(l); x=(W-lws[li])/2
         for wd,w in zip(l,ws):
             key=any(k in wd for k in KEY)
-            dd.text((x,y+11+li*56),wd,font=f,fill=((255,255,255,255) if key else YEL)); x+=w+sw
+            dd.text((x,y+px(11)+li*px(56)),wd,font=f,fill=((255,255,255,255) if key else YEL)); x+=w+sw
     return Image.alpha_composite(Image.alpha_composite(img.convert("RGBA"),box),ov)
 def credit(img,text):
     if not text: return img
-    ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov); f=F(28)
-    w=dd.textlength(text,font=f); dd.rounded_rectangle((30,1830,50+w+20,1885),14,fill=(0,0,0,140))
-    dd.text((50,1840),text,font=f,fill=(230,230,230,255))
+    ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov); f=F(28*K)
+    w=dd.textlength(text,font=f); dd.rounded_rectangle((px(30),px(1830),px(50)+w+px(20),px(1885)),px(14),fill=(0,0,0,140))
+    dd.text((px(50),px(1840)),text,font=f,fill=(230,230,230,255))
     return Image.alpha_composite(img,ov)
 
 sc=SC[I]; dur=D[I]
@@ -112,19 +116,23 @@ ph=sc.get("photo")
 # Commons files carry EXIF orientation (this series already shipped one photo sideways because of it),
 # and PIL does not apply the tag on its own.
 im0=ImageOps.exif_transpose(Image.open(os.path.join(d,"photos",ph))).convert("RGB") if ph else Image.new("RGB",(W,H),(16,20,28))
-if max(im0.size) > 2600:
-    r = 2600 / max(im0.size); im0 = im0.resize((int(im0.size[0]*r), int(im0.size[1]*r)), Image.LANCZOS)
+# keep enough photo pixels for a 4K crop: the 9:16 window of a 4000x3000 photo is 1687x3000 and is
+# upscaled to 2160x3840, so do not throw the pixels away before the crop
+_CAP = 2600 if K == 1 else 5200
+if max(im0.size) > _CAP:
+    r = _CAP / max(im0.size); im0 = im0.resize((int(im0.size[0]*r), int(im0.size[1]*r)), Image.LANCZOS)
 k=sc.get("kb",{"z0":1.0,"z1":1.12,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.5})
 os.makedirs(os.path.join(d,"build"),exist_ok=True)
-enc=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","veryfast","-crf","14","-pix_fmt","yuv420p",os.path.join(d,"build",f"base{I}.mp4")],stdin=subprocess.PIPE)
+_PRESET,_CRF=SP.x264(K)
+enc=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset",_PRESET,"-crf",str(_CRF),"-pix_fmt","yuv420p",os.path.join(d,"build",f"base{I}.mp4")],stdin=subprocess.PIPE)
 n=int(round(dur*FPS))
 for fr in range(n):
     t=fr/FPS; p=fr/max(n-1,1)
     if sc.get("end_card"):
-        im=kb(im0,p,1.0,1.1,k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA").filter(ImageFilter.GaussianBlur(6))
-        im=dim(im,150); dd=ImageDraw.Draw(im); f=F(88)
-        t1="BHARAT UNFOLDED"; w=dd.textlength(t1,font=f); dd.text(((W-w)/2,800),t1,font=f,fill=(255,170,0,255))
-        f=F(72); t2="Follow for more"; w=dd.textlength(t2,font=f); dd.text(((W-w)/2,980),t2,font=f,fill=(255,255,255,255))
+        im=kb(im0,p,1.0,1.1,k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA").filter(ImageFilter.GaussianBlur(px(6)))
+        im=dim(im,150); dd=ImageDraw.Draw(im); f=F(88*K)
+        t1="BHARAT UNFOLDED"; w=dd.textlength(t1,font=f); dd.text(((W-w)/2,px(800)),t1,font=f,fill=(255,170,0,255))
+        f=F(72*K); t2="Follow for more"; w=dd.textlength(t2,font=f); dd.text(((W-w)/2,px(980)),t2,font=f,fill=(255,255,255,255))
     else:
         im=kb(im0,p,k["z0"],k["z1"],k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA")
         if sc.get("sepia"):
