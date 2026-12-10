@@ -10,7 +10,7 @@ from PIL import Image
 d = sys.argv[1]
 override = "--override" in sys.argv
 FPS = 5
-D = json.load(open(os.path.join(d, "durs.json"))) + [3.0]
+D = json.load(open(os.path.join(d, "durs.json")))   # ends with the end card
 SC = json.load(open(os.path.join(d, "scenes.json"), encoding="utf-8"))
 S = json.load(open(os.path.join(d, "script.json"), encoding="utf-8")) + [None]
 f = os.path.join(d, "final.mp4")
