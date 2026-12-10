@@ -61,8 +61,48 @@ FUNCTION_WORDS = {
     "is", "was", "were", "are", "which", "that", "as", "into", "under", "above", "between",
 }
 MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "करोड़", "अरब")
-HARD = ("structure", "unsupported_number", "vague_magnitude", "model:drift", "model:unsupported")
+HARD = ("structure", "unsupported_number", "vague_magnitude", "model:drift", "model:unsupported",
+        "spec_sheet")
+# A script that reads as a specification sheet is the failure this series keeps hitting: length, width,
+# capacity, speed, cost, one line after another. One number inside a sentence that says what happened,
+# who it affected or why it matters is fine. Two measurement-only lines cost 20 points; three, or two in
+# a row, is a spec sheet and the episode is held.
+SPEC_WEIGHT = (10, 30)
+YEAR = re.compile(r"\b(?:1[89]\d\d|20\d\d)\b")
+UNIT = re.compile(r"(?:km|kms|m|metre|metres|meter|meters|cm|mm|ft|feet|kg|kgs|tonnes?|tons?|mw|gw|kv|kmph|km/h|crore|lakh|billion|million|किमी|मीटर|किलोमीटर|करोड़|लाख|प्रतिशत|%)", re.I)
+NUMBER_WORDS = ("एक", "दो", "तीन", "चार", "पाँच", "पांच", "छह", "सात", "आठ", "नौ", "दस", "बीस",
+                "तीस", "चालीस", "पचास", "साठ", "सत्तर", "अस्सी", "नब्बे", "सौ")
+MEANING = ("जिससे", "क्योंकि", "इसलिए", "वजह", "मदद", "सफर", "लोग", "समय", "बचत", "आसान", "मुश्किल",
+           "पहले", "अब", "बाद", "कम", "ज़्यादा", "ज्यादा", "रोज़", "रोज", "साल", "सुरक्षा", "खतरा",
+           "मेहनत", "बदल", "गुजर", "गुज़र", "पहुंच")
+# Curiosity markers: a problem, an obstacle, a surprise, a person, a change. A script with none of
+# them informs without interesting anyone, which is the other half of what he asked for.
+STORY = ("मुश्किल", "खतरा", "समस्या", "रोक", "बाधा", "चुनौती", "हैरान", "सरप्राइज़", "अंदाज़ा",
+         "पहले", "बदल", "लोग", "मज़दूर", "मजदूर", "इंजीनियर", "वजह", "मदद", "डर", "जोखिम",
+         "सपना", "कोशिश", "इंतज़ार", "इंतजार", "गुस्सा", "राहत", "आसान", "भीड़", "परिवार")
+
+
+def spec_lines(lines):
+    """Lines whose only job is to deliver a measurement."""
+    out = []
+    for i, line in enumerate(lines):
+        if line.strip() == de.CLOSER:
+            continue
+        stripped = YEAR.sub(" ", line)                 # a bare date is scene setting, not a dimension
+        if not NUM.search(stripped) and not any(w in line.split() for w in NUMBER_WORDS):
+            continue
+        if any(m in line for m in MEANING):
+            continue
+        rest = [w for w in re.split(r"\s+", re.sub(r"[।,.!?\"'()]", " ", stripped))
+                if w and not NUM.search(w) and not UNIT.fullmatch(w) and w not in NUMBER_WORDS]
+        if len(rest) <= 8:
+            out.append(i)
+    return out
 WEIGHT = {
+    "spec_line": SPEC_WEIGHT,
+    "dry_script": (15, 15),
+    "model:spec": (8, 24),
+    "model:dry": (8, 24),
     "model:language": (5, 15),
     "model:pronunciation": (5, 10),
     "pronunciation": (5, 10),
@@ -80,6 +120,14 @@ SYSTEM = (
     "does not claim, a number attached to the wrong thing, a date moved to another event.\n"
     "  unsupported the line claims something no fact backs: a superlative (first, longest, biggest, "
     "only), a name, a date, a place, a number written in words, an added benefit.\n"
+    "  spec        the line exists only to deliver a measurement, or the script strings measurements "
+    "together (length, width, capacity, speed, cost, lane counts) so it reads like a specification "
+    "sheet. One number inside a sentence that says what happened, who it affected, or why it matters "
+    "is fine. This is a style verdict: it does not need a contradicted fact, it needs the line to be "
+    "nothing but a figure.\n"
+    "  dry         the script informs but gives nobody a reason to keep watching: no problem, no "
+    "obstacle, no surprise, no person affected, no change for people. A script can be accurate and "
+    "still be this. Flag it once, on the line that should have carried the stakes.\n"
     "  language    the line mixes English grammar into a Hindi sentence in a way a Hindi narrator "
     "would not say it. Single English nouns this series uses (sensor, engineering, vertical lift) "
     "are fine.\n"
@@ -94,7 +142,9 @@ SYSTEM = (
     "A fact that says a body funded a project supports a line saying the project was funded by that body; "
     "only a claim that the body built or completed the work needs its own support.\n"
     "Only flag a line when you can point at the fact it contradicts or the factual claim nothing backs. "
-    "Do not flag a line for being plain or short.\n"
+    "Do not flag a line for being plain or short. The two exceptions are style failures this series "
+    "holds scripts for: spec (a line that is nothing but a measurement) and dry (a script with nothing "
+    "at stake). Flag those.\n"
     "These are NOT claims and must never be flagged: praise or admiration (शानदार, बेहतरीन, अद्भुत, "
     "गर्व की बात), a plainly implied consequence of a fact (a route that now takes two hours instead of "
     "five makes the journey easier), and a general statement that a thing is in a state or a region "
@@ -181,6 +231,18 @@ def code_checks(lines, facts, scenes, titles):
             if len(words) >= 2 and any(w.lower() in FUNCTION_WORDS for w in words):
                 flag(i, "mixed_language", "English grammar inside the Hindi line (%s): %s" % (run, line))
                 break
+    spec = spec_lines(lines)
+    if len(spec) >= 2:
+        for i in spec:
+            flag(i + 1, "spec_line", "this line only delivers a measurement: %s" % lines[i])
+    runs = [i for i in spec if i + 1 in spec]
+    if len(spec) >= 3 or runs:
+        flag(0, "spec_sheet", "the script reads as a specification sheet: %d measurement-only line(s)%s"
+             % (len(spec), " including a run of them" if runs else ""))
+    body = [l for l in lines if l.strip() != de.CLOSER]
+    if body and not any(w in l for l in body for w in STORY):
+        flag(0, "dry_script", "nothing is at stake anywhere in the script: no problem, obstacle, "
+                              "surprise, person or change for people")
     photos = [s.get("photo") for s in scenes if not s.get("end_card")]
     for i in range(len(photos)):
         for back in (1, 2):
