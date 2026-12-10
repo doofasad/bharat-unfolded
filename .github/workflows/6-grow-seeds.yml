@@ -1,14 +1,14 @@
 name: 6-grow-seeds
 
-# Keeps the story bucket from running dry. Every morning it asks the writer model for new
+# Ideas, research and (next) scripts for the story bucket. MANUAL ONLY for now: every run spends
+# Sarvam credits, so it goes on a timer only after the owner has seen a run and asked for it.
+# Every morning it asks the writer model for new
 # candidate stories, keeps only the ones whose facts survive a live two-publisher check and that
 # have at least two clean Wikimedia Commons photos, and appends them to content/seeds/*.csv as
 # status=ready. The same compile step the daily run uses then turns them into content/topics/.
 # Nothing is posted here. A short day is written to the run summary and raised as an issue.
 
 on:
-  schedule:
-    - cron: '0 4 * * *'        # 04:00 UTC = 09:30 IST, ahead of the 11:30 UTC production run
   workflow_dispatch:
     inputs:
       count:
