@@ -200,16 +200,30 @@ def render(doc, entries):
     return out
 
 
-def split_blocks(body, limit=8000):
-    """Keep each append small and well inside Notion's 100-block limit: split at topic headings."""
-    if len(body) <= limit:
-        return [body]
-    parts, cur = [], []
+def split_blocks(body, max_blocks=80, max_chars=9000):
+    """Keep every append inside Notion's limits without ever cutting a script in half.
+
+    Two limits bit: a request takes at most 100 blocks (judge verdicts added five or six per topic,
+    so the old char-based split produced 140-block chunks), and one block's text is capped at 2000
+    characters. A break inside a ``` fence is worse than either: the converter then treats everything
+    that follows as one code block, which is how a 3,614-character block appeared. So a break is only
+    allowed outside a fence.
+    """
+    parts, cur, cur_chars, cur_blocks, fence = [], [], 0, 0, False
     for line in body.split("\n"):
-        if cur and line.startswith("### ") and len("\n".join(cur)) > limit:
+        starts_fence = line.strip().startswith("```")
+        block = bool(line.strip()) and not fence and not starts_fence
+        over = cur and not fence and (
+            (block and cur_blocks >= max_blocks) or cur_chars + len(line) + 1 > max_chars)
+        if over:
             parts.append("\n".join(cur).rstrip() + "\n")
-            cur = []
+            cur, cur_chars, cur_blocks = [], 0, 0
         cur.append(line)
+        cur_chars += len(line) + 1
+        if block:
+            cur_blocks += 1
+        if starts_fence:
+            fence = not fence
     if cur:
         parts.append("\n".join(cur).rstrip() + "\n")
     return parts
