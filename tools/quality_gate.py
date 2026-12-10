@@ -3,6 +3,8 @@ Checks: 1080x1920; audio/video durations match; total == sum(durs)+3s end card;
 end card exactly 3s; no missing photos/audio; no black frames (scene midpoints);
 subtitle and credit boxes inside safe margins (renderer constants)."""
 import json, os, subprocess, sys
+# spec.py lives with the renderer; the gate reads the same size the renderer used
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "render"))
 import spec as SP
 d = sys.argv[1]
 B = os.path.join(d, "build")
