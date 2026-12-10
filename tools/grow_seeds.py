@@ -501,6 +501,11 @@ def parse_story(text):
     return None
 
 
+def slug_from_title(title):
+    t = re.sub(r"\s*\([^)]*\)", "", title).lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:40]
+
+
 def next_number(existing):
     nums = [int(s.split("-")[0]) for s in existing if re.match(r"^\d+-", s)]
     return (max(nums) + 1) if nums else 1
@@ -528,12 +533,17 @@ def main():
     pfields, prows = read_csv("photos.csv")
     have = [r["slug"] for r in erows]
     titles = [r.get("title", "").split("|")[0].strip() for r in erows]
+    used_path = os.path.join(SEEDS, "used_topics.txt")
+    used = set()
+    if os.path.exists(used_path):
+        with open(used_path, encoding="utf-8") as fh:
+            used = {line.strip().lower() for line in fh if line.strip()}
 
     accepted, rejected = [], []
     attempts, budget = 0, max(count * 2, count + 2)
     while len(accepted) < count and attempts < budget:
         attempts += 1
-        avoid = titles + [str(a["cand"].get("title", "")) for a in accepted]
+        avoid = titles + sorted(used) + [str(a["cand"].get("title", "")) for a in accepted]
         feedback = ""
         if rejected:
             feedback = "\n- The last attempt was rejected because %s. Do not repeat it." % rejected[-1][1][:200]
@@ -545,10 +555,14 @@ def main():
                   % (attempts, usage.get("finish_reason"), len(text), text[:160].replace("\n", " ")))
             rejected.append(("(unparsed)", "the reply was not a story object"))
             continue
-        slug_words = re.sub(r"[^a-z0-9]+", "-", str(cand.get("slug", "")).lower()).strip("-")[:40]
         wiki = wiki_article(cand.get("wiki") or cand.get("title", ""))
         if not wiki:
-            rejected.append((slug_words, "no Wikipedia article found for %r" % (cand.get("wiki") or "")[:60]))
+            rejected.append((str(cand.get("slug", ""))[:30], "no Wikipedia article found for %r"
+                             % (cand.get("wiki") or "")[:60]))
+            continue
+        slug_words = slug_from_title(wiki["title"])
+        if wiki["title"].lower() in used:
+            rejected.append((slug_words, "already in the bucket: %s" % wiki["title"]))
             continue
         kept, why, cache = [], [], {}
         for f in (cand.get("facts") or [])[:6]:
@@ -603,6 +617,9 @@ def main():
     write_csv("episodes.csv", efields, erows)
     write_csv("facts.csv", ffields, frows)
     write_csv("photos.csv", pfields, prows)
+    with open(used_path, "a", encoding="utf-8") as fh:
+        for a in accepted[:len(written)]:
+            fh.write(a["wiki"]["title"] + "\n")
     with open(os.path.join(SEEDS, "grown.jsonl"), "a", encoding="utf-8") as fh:
         for a, slug in zip(accepted, written):
             fh.write(json.dumps({"slug": slug, "added_on": today(), "title": a["cand"].get("title"),
