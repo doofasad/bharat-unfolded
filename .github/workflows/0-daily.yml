@@ -8,6 +8,7 @@ name: 0-daily
 on:
   schedule:
     - cron: '30 11 * * *'      # 11:30 UTC = 17:00 IST, every day
+    - cron: '50 11 * * *'      # 11:50 UTC = 17:20 IST, second chance if GitHub skips the first
   workflow_dispatch:
     inputs:
       episode:
@@ -29,7 +30,27 @@ env:
   TZ: Asia/Kolkata
 
 jobs:
+  guard:
+    # One video a day, enforced here rather than trusted. A scheduled run stops if something has
+    # already posted today, so a second cron firing, a late cron, or a manual run cannot make the
+    # next episode post on the same day. A manual dispatch is never blocked.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          set -euo pipefail
+          TODAY=$(TZ=Asia/Kolkata date +%F)
+          SKIP=$(python3 -c "import json;q=json.load(open('content/queue.json'));h=[e.get('dir') for e in q.get('episodes',[]) if str(e.get('posted_at','')).startswith('$TODAY')];print('yes' if h else 'no');print('already posted today: '+', '.join(h) if h else 'nothing posted today')")
+          echo "skip=$(echo "$SKIP" | head -1)" >> "$GITHUB_OUTPUT"
+          echo "$SKIP" | tail -n +2 | tee -a "$GITHUB_STEP_SUMMARY"
+
   daily:
+    needs: guard
+    if: github.event_name == 'workflow_dispatch' || needs.guard.outputs.skip != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
