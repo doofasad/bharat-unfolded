@@ -1,0 +1,9 @@
+{
+ "balance": 91.07,
+ "unit": "credits",
+ "currency": "INR",
+ "as_of": "2026-12-10T16:27:00+05:30",
+ "read_by": "owner, from Sarvam dashboard Settings > Billing (Credits Left)",
+ "warn_at_days": [7, 3],
+ "note": "One org-level prepaid balance shared by every workspace and API key; credits do not expire. The API has no balance endpoint, so this anchor plus content/usage.jsonl is the only way to project runway. Update this file whenever the owner reads a new figure."
+}
