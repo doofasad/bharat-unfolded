@@ -1,26 +1,42 @@
 name: 0a-draft
 
-# The morning draft run for Bharat Unfolded.
-# Drafts one script from the next unused seed, runs the content gates, then sends it to him as a
-# review request with the whole script in Telegram.
+# The draft run for Bharat Unfolded: five scripts a day, one per run.
+# Each run drafts one script from the next unused seed, runs the content gates, then sends it to him
+# as a review request with the whole script in Telegram.
+#
+# Five slots a day (09:30, 12:00, 14:30, 16:30 and 19:30 IST), each with a second cron twenty minutes
+# later in case GitHub skips the first. The owner asked for five scripts a day on 10 Dec 2026.
 #
 # NOTHING JOINS THE PRODUCTION QUEUE HERE. A script he has not approved is not in production: it
 # waits in content/review.json until he approves it, and only his approval writes the queue row.
-# Several scripts can be waiting at once and none of them expires; the 17:00 post takes the oldest
-# approved one. It builds nothing and posts nothing: the voice and the render happen in 0-daily
-# after he approves, so a redraft never spends a voice.
+# Several scripts can be in review at once, each on its own five hour clock: if he stays silent for
+# five hours the script joins the queue by itself (review_loop.py expire, run from 0e-replies), and
+# any reply that is not an approval holds it instead. The 17:00 post takes the oldest approval first.
+# It builds nothing and posts nothing: the voice and the render happen in 0-daily after he approves,
+# so a redraft never spends a voice.
 
 on:
   schedule:
-    - cron: '0 6 * * *'        # 06:00 UTC = 11:30 IST, draft ready and alert sent before 12:00
-    - cron: '20 6 * * *'       # 06:20 UTC = 11:50 IST, second chance if GitHub skips the first
+    # Five drafts a day. Each line is a slot, and the second line of each pair is the same slot's
+    # second chance: if GitHub skips the first fire the backup drafts, and if the first fire worked
+    # the 30 minute guard below makes the backup stand down.
+    - cron: '0 4 * * *'        # 04:00 UTC = 09:30 IST
+    - cron: '20 4 * * *'
+    - cron: '30 6 * * *'       # 06:30 UTC = 12:00 IST
+    - cron: '50 6 * * *'
+    - cron: '0 9 * * *'        # 09:00 UTC = 14:30 IST
+    - cron: '20 9 * * *'
+    - cron: '0 11 * * *'       # 11:00 UTC = 16:30 IST
+    - cron: '20 11 * * *'
+    - cron: '0 14 * * *'       # 14:00 UTC = 19:30 IST
+    - cron: '20 14 * * *'
   workflow_dispatch:
     inputs:
       episode:
         description: "Force one episode folder (blank = draft the next unused seed)"
         default: ""
       deadline:
-        description: "Review deadline as an IST clock time (information only: nothing auto-approves)"
+        description: "Note only: a deadline string recorded with the script. The five hour clock always runs from the alert."
         default: ""
 
 permissions:
@@ -57,9 +73,10 @@ jobs:
             sed -n 1,10p content/HOLD >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          # One script per run, and the second cron must not draft another one minutes later: skip if
-          # a script was sent to him in the last 30 minutes. Several scripts may sit in review at once
-          # - that is the design, not a conflict: each one reaches him when it is ready.
+          # One script per run, and a slot's backup cron must not draft another one twenty minutes
+          # later: skip if a script was sent to him in the last 30 minutes. The five slots are hours
+          # apart, so this never blocks a real slot. Several scripts may sit in review at once - that
+          # is the design, not a conflict: each one reaches him when it is ready, on its own clock.
           STATE=$(python3 -c "import json,os,datetime;ist=datetime.timezone(datetime.timedelta(hours=5,minutes=30));n=datetime.datetime.now(ist);p='content/review.json';rv=json.load(open(p)) if os.path.exists(p) else {'scripts':[]};r=[e.get('dir') for e in rv.get('scripts',[]) if e.get('submitted_at') and (n-datetime.datetime.fromisoformat(e['submitted_at'])).total_seconds()<1800];print('recent' if r else 'go');print(', '.join(r))")
           echo "$STATE" | tail -n +2
           if [ "$(echo "$STATE" | head -1)" = "recent" ]; then
@@ -170,7 +187,8 @@ jobs:
           if [ -n "$DL" ]; then
             python3 tools/review_loop.py submit "$EP" --deadline "$DL" --title "$TITLE" | tee /tmp/submit.txt
           else
-            # the timestamp is information only: nothing approves itself, so it cannot expire
+            # five hours from its own alert: silence approves this script at that deadline, and any
+            # reply that is not an approval holds it
             python3 tools/review_loop.py submit "$EP" --hours 5 --title "$TITLE" | tee /tmp/submit.txt
           fi
           cat /tmp/submit.txt >> "$GITHUB_STEP_SUMMARY"
