@@ -150,10 +150,17 @@ def score_draft(seed, lines, title):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dry = "--dry-run" in sys.argv
-    provs = ["groq", "gemini"]
+    # The base writer is Gemini: the owner read the five AI sets and picked its scripts as the style
+    # reference (10 Dec 2026). Groq is the second opinion, not a second draft: it reads the Gemini
+    # draft and names every claim the facts do not back. The series reviewer (Sarvam) has the final
+    # say. One draft, one cross-review, one review.
+    provs = ["gemini"]
+    cross_provs = ["groq"]
     for a in sys.argv[1:]:
         if a.startswith("--providers="):
             provs = [p for p in a.split("=", 1)[1].split(",") if p]
+        if a.startswith("--cross="):
+            cross_provs = [p for p in a.split("=", 1)[1].split(",") if p]
     if not args:
         print(__doc__)
         return 2
@@ -182,22 +189,22 @@ def main():
         print("no provider produced a draft; nothing written")
         return 2
     if len(drafts) == 1:
-        print("only one provider answered, so there is no duel; the normal writer path stays in charge")
+        print("one draft, as configured: Gemini writes it, Groq cross-reviews it, the reviewer scores it")
 
     for name, d in drafts.items():
-        others = [o for o in drafts if o != name]
+        others = [o for o in cross_provs if o != name]
         d["cross"] = []
         if not others:
-            print("%s has no other draft to read; cross-review skipped" % name)
-        for other in others:
+            print("%s has no second opinion configured; cross-review skipped" % name)
+        for reviewer in others:
             try:
-                text = PROVIDERS[name](D.SYSTEM, cross_prompt(seed, drafts[other]["lines"]))
+                text = PROVIDERS[reviewer](D.SYSTEM, cross_prompt(seed, d["lines"]))
                 found = parse_flags(text)
-                log_use("duel_cross", name, GROQ_MODEL if name == "groq" else GEMINI_MODEL, {})
-                d["cross"].append({"reviewer": name, "of": other, "flags": found})
-                print("%s reviewed %s: %d flag(s)" % (name, other, len(found)))
+                log_use("duel_cross", reviewer, GROQ_MODEL if reviewer == "groq" else GEMINI_MODEL, {})
+                d["cross"].append({"reviewer": reviewer, "of": name, "flags": found})
+                print("%s cross-reviewed the %s draft: %d flag(s)" % (reviewer, name, len(found)))
             except Exception as e:
-                print("%s could not cross-review %s: %s" % (name, other, str(e)[:200]))
+                print("%s could not cross-review the %s draft: %s" % (reviewer, name, str(e)[:200]))
 
     for name, d in drafts.items():
         score, hard, flags, used = score_draft(seed, d["lines"], title)
@@ -214,7 +221,7 @@ def main():
 
     usable = {n: d for n, d in drafts.items() if not d["hard"] and not d["agreed_hard_lines"]}
     ranked = sorted(usable.items(), key=lambda kv: -kv[1]["score"])
-    result = {"at": now(), "episode": folder, "providers": provs, "errors": errors,
+    result = {"at": now(), "episode": folder, "base": provs, "cross": cross_provs, "errors": errors,
               "drafts": {n: {"score": d["score"], "hard": d["hard"], "problems": d["problems"],
                              "agreed_hard_lines": d["agreed_hard_lines"], "cross": d["cross"],
                              "lines": d["lines"]} for n, d in drafts.items()},
