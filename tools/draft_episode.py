@@ -45,8 +45,6 @@ SYSTEM = (
     "Write words the voice reads correctly: plain Hindi, no long compound words, no unfamiliar "
     "English words inside a Hindi sentence, and technical terms in the form a Hindi narrator would say. "
     "Rules: never invent a number, date, name or claim that is not in the facts. Each line under 120 characters. "
-    "When a fact says a body funded or helped finance a project, say exactly that (उसका funding मिला, उसके "
-    "वित्तपोषण से बना); never write that the body built or completed the work unless a fact says so. "
     "Aim for 55 to 75 characters per line so the whole script lands between 500 and 700 characters; short lines are rejected. "
     "Do not repeat the same sentence shape."
 )
@@ -322,6 +320,9 @@ def main():
 
     write_json(os.path.join(folder, "script.json"), lines)
     write_json(os.path.join(folder, "meta.json"), {
+        # the owner asked for 4K from the episode after Atal Setu; 04 keeps 1080x1920 because it is
+        # already rendered and posts that way
+        "scale": 2,
         "title": seed["title"],
         "format": seed.get("format", "E"),
         "facts": seed["facts"],
