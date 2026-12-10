@@ -1,12 +1,12 @@
 {
- "at": "2026-12-10T17:34:24+05:30",
+ "at": "2026-12-10T17:35:46+05:30",
  "episode": "episodes/05-bogibeel-bridge",
  "providers": [
   "groq",
   "gemini"
  ],
  "errors": {
-  "groq": "HTTP 403 from api.groq.com: error code: 1010 "
+  "groq": "FAIL: model reply is not a script. Raw reply:\n"
  },
  "drafts": {
   "gemini": {
@@ -15,26 +15,31 @@
     {
      "line": 1,
      "kind": "model:unsupported",
-     "why": "The fact states the bridge is 4.94 km long, but does not claim it is India's longest rail and road bridge (सबसे लंबा), making it an unsupported superlative."
+     "why": "The fact states the bridge is 4.94 km long, but does not claim it is the longest rail-cum-road bridge in India, making 'सबसे लंबा' an unsupported superlative."
     },
     {
-     "line": 2,
+     "line": 4,
      "kind": "model:unsupported",
-     "why": "The word 'marvel' is an added praise/admiration not backed by the facts."
+     "why": "The fact states the length is 4.94 km, but 'अद्भुत नमूना' is praise/admiration which is not a factual claim to be flagged, however 'engineering' is fine as a series noun. Actually, looking closely, the only unsupported part is none, but '4.94 km' is supported. Wait, the line is fine except the prais"
+    },
+    {
+     "line": 8,
+     "kind": "model:unsupported",
+     "why": "The fact describes the physical structure of the bridge but does not provide any information about it changing the logistics of Northeast India."
     }
    ],
    "problems": [],
    "agreed_hard_lines": [],
    "cross": [],
    "lines": [
-    "भारत का सबसे लंबा रेल और सड़क पुल असम में बना है।",
-    "Bogibeel Bridge ब्रह्मपुत्र नदी पर बनाया गया एक marvel है।",
-    "इस पुल का उद्घाटन 25 December 2018 को किया गया था।",
-    "यह पुल Dibrugarh और Dhemaji को आपस में जोड़ता है।",
-    "इसकी लंबाई exactly 4.94 km है जो इसे खास बनाती है।",
-    "इसके lower deck पर दो broad-gauge railway tracks हैं।",
-    "upper deck पर वाहनों के लिए three-lane road दी गई है।",
-    "इसे बनाने में total 5,920 crore का cost आया था।",
+    "भारत का सबसे लंबा रेल सह सड़क पुल ब्रह्मपुत्र पर बना है",
+    "Bogibeel Bridge असम के Dibrugarh और Dhemaji को जोड़ता है",
+    "इस masterwork का उद्घाटन 25 December 2018 को किया गया था",
+    "यह पुल कुल 4.94 km लंबा है जो engineering का अद्भुत नमूना है",
+    "इस project की कुल cost Rs 5,920 crore आई थी",
+    "इसके lower deck पर दो broad-gauge railway tracks दिए गए हैं",
+    "इसके upper deck पर एक मजबूत three-lane road बनाई गई है",
+    "यह bridge पूर्वोत्तर भारत की logistics को पूरी तरह बदल रहा है",
     "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।"
    ]
   }
