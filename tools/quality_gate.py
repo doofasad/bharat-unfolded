@@ -3,6 +3,7 @@ Checks: 1080x1920; audio/video durations match; total == sum(durs)+3s end card;
 end card exactly 3s; no missing photos/audio; no black frames (scene midpoints);
 subtitle and credit boxes inside safe margins (renderer constants)."""
 import json, os, subprocess, sys
+import spec as SP
 d = sys.argv[1]
 B = os.path.join(d, "build")
 f = os.path.join(d, "final.mp4")
@@ -14,7 +15,8 @@ D = json.load(open(os.path.join(d, "durs.json")))
 SC = json.load(open(os.path.join(d, "scenes.json"), encoding="utf-8"))
 meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
 v = probe("v:0"); a = probe("a:0")
-if (v["width"], v["height"]) != (1080, 1920): bad.append(f"size {v['width']}x{v['height']}")
+_W,_H=SP.size(meta); _K=SP.scale_of(meta)
+if (v["width"], v["height"]) != (_W, _H): bad.append(f"size {v['width']}x{v['height']}, expected {_W}x{_H}")
 vd, ad = float(v["duration"]), float(a["duration"])
 if abs(vd - ad) > 0.15: bad.append(f"a/v duration mismatch {vd:.2f} vs {ad:.2f}")
 want = sum(D) + 3.0
@@ -32,7 +34,7 @@ for t in mids:
     import numpy as np
     if np.asarray(Image.open("/tmp/qg.png").convert("L")).mean() < 8: bad.append(f"black frame at {t:.1f}s")
 # safe margins: renderer constants - subtitle box y=1262 h=72 (max width W-60), credit box y 1830-1885
-if 1262 + 72 > 1920 - 40 or 1885 > 1920 - 20: bad.append("subtitle/credit box outside safe margins")
+if SP.px(1262,_K) + SP.px(72,_K) > _H - SP.px(40,_K) or SP.px(1885,_K) > _H - SP.px(20,_K): bad.append("subtitle/credit box outside safe margins")
 for b in bad: print("FAIL:", b)
 print("QUALITY GATE:", "OK" if not bad else "BLOCKED", f"({vd:.1f}s, {len(D)} lines + 3s end card)")
 sys.exit(1 if bad else 0)
