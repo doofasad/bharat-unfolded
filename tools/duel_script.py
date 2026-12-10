@@ -43,7 +43,12 @@ def log_use(kind, provider, model, usage, extra=None):
         print("usage log skipped:", e)
 
 
+UA = "BharatUnfolded/1.0 (+https://github.com/doofasad/bharat-unfolded)"
+
+
 def post_json(url, body, headers, timeout=240):
+    # Groq sits behind Cloudflare, which answers 403 error 1010 to Python's default User-Agent.
+    headers = dict(headers, **{"User-Agent": UA})
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
