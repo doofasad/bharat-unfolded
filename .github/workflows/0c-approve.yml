@@ -1,8 +1,10 @@
 name: 0c-auto-approve
 
-# The 24-hour default, running on GitHub. A script that has sat in review with no feedback from
-# the owner is approved here, oldest deadline first, so the queue stays first in, first out and
-# nothing waits on him forever. A file called content/HOLD stops this, exactly as it stops the
+# The five-hour default, running on GitHub as a backstop. The 17:00 post run makes this same check
+# itself before it builds anything; this hourly job catches a deadline that passed while the post run
+# was not scheduled. A script that sat in review with no feedback from the owner is approved here,
+# oldest deadline first, so the queue stays first in, first out. A script the owner edited, or held,
+# is never approved here. A file called content/HOLD stops this, exactly as it stops the
 # daily build. This workflow posts nothing: it only moves queue states.
 
 on:
@@ -46,5 +48,5 @@ jobs:
           git config user.name "bharat-unfolded"
           git config user.email "actions@users.noreply.github.com"
           git add content/queue.json
-          git commit -m "review loop: approved on the 24-hour default"
+          git commit -m "review loop: approved on the five-hour default"
           git push || (sleep 5 && git pull --rebase --autostash && git push)
