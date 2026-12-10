@@ -121,12 +121,12 @@ A script can only say what its seed proves. Before drafting:
 7. No repeated sentence shape.
 8. Photos with author, licence and Commons page; music credit present.
 
-## 10. Pending, not adopted: four hook candidates
+## 10. Rejected by the owner: four hook candidates
 
-The scorecard turned up four hooks from the AI documents that were better than anything in our
-own set. All four belong to topics we already have, so adopting one means rewriting that
-episode's line 1. The owner has not said yes, so nothing here is in the pipeline yet. Each one
-also breaks the 60 character hook limit as written and would need shortening or moving to line 8.
+The owner was shown these four hooks and said "skip them" (10 December 2026). They are not in the
+pipeline, they are not to be offered again, and no episode is rewritten for them. Kept here only so a
+future run does not rediscover them and propose the same thing. Each one also breaks the 60 character
+hook limit as written and would need shortening or moving to line 8.
 
 | topic, seed | from | the line | why it is good |
 |---|---|---|---|
