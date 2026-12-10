@@ -28,6 +28,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEEDS = os.path.join(ROOT, "content", "seeds")
+TOPICS = os.path.join(ROOT, "content", "topics")
 USAGE = os.path.join(ROOT, "content", "usage.jsonl")
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 KEY = os.environ.get("SARVAM_API_KEY", "")
@@ -39,12 +40,29 @@ WIKI_UA = "bharat-unfolded-seedcheck/1.0 (https://github.com/doofasad/bharat-unf
 ALLOWED = ("cc0", "public domain", "cc by 4.0", "cc by-sa 4.0", "cc by 3.0", "cc by-sa 3.0",
            "cc by 2.5", "cc by-sa 2.5", "cc by 2.0", "cc by-sa 2.0", "godl")
 OFFICIAL = (".gov.in", ".nic.in", ".gov", "pib.gov.in", "indianrailways.gov.in", "isro.gov.in")
+# Words that name a kind of thing rather than a subject. They never make two stories the same one.
+GENERIC = {"india", "indian", "bridge", "bridges", "tunnel", "tunnels", "dam", "dams", "port", "ports",
+           "metro", "airport", "airports", "rail", "railway", "railways", "road", "roads", "highway",
+           "express", "expressway", "corridor", "city", "town", "village", "first", "second", "longest",
+           "tallest", "largest", "deepest", "highest", "biggest", "world", "new", "old", "sea", "river",
+           "water", "power", "station", "line", "lines", "network", "project", "projects", "link",
+           "links", "pass", "lake", "temple", "fort", "island", "beach", "coastal", "trans", "harbour",
+           "harbor", "creek", "bay", "valley", "canal", "barrage", "plant", "refinery", "terminal",
+           "flyover", "underpass", "overpass", "national", "state", "south", "north", "east", "west",
+           "central", "greater", "district", "region", "zone", "phase", "built", "made", "gets"}
 STOP = {"the", "and", "for", "with", "that", "this", "from", "was", "were", "has", "have", "its",
         "into", "over", "than", "then", "been", "being", "which", "while", "about", "after", "also",
         "india", "indian", "first", "only", "most", "more", "made", "built", "used", "one", "two"}
 
 
 # ---------------------------------------------------------------- io
+def load(path, default=None):
+    if not os.path.exists(path):
+        return default
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def read_csv(name):
     path = os.path.join(SEEDS, name)
     if not os.path.exists(path):
@@ -501,6 +519,62 @@ def parse_story(text):
     return None
 
 
+def signature(text):
+    """The subject words in a name: proper nouns, with the generic kind-of-thing words dropped."""
+    words = re.findall(r"[a-z][a-z0-9]{3,}", flat(text))
+    return {w for w in words if w not in STOP and w not in GENERIC and not w.isdigit()}
+
+
+def existing_subjects():
+    """Everything the channel has already used, published included: the queue (posted episodes have
+    no topic file), every topic file, the sheet, and the subjects this tool has already added."""
+    labels = []
+
+    def add(label):
+        label = str(label or "").split("|")[0].strip()
+        if label and label not in labels:
+            labels.append(label)
+
+    qp = os.path.join(ROOT, "content", "queue.json")
+    if os.path.exists(qp):
+        for ep in (load(qp) or {}).get("episodes", []):
+            add(ep.get("title", ""))
+            add(os.path.basename(str(ep.get("dir", ""))))
+    if os.path.isdir(TOPICS):
+        for name in sorted(os.listdir(TOPICS)):
+            if name.endswith(".json"):
+                d = load(os.path.join(TOPICS, name)) or {}
+                add(d.get("title", ""))
+                add(name[:-5])
+    _, rows = read_csv("episodes.csv")
+    for r in rows:
+        add(r.get("title", ""))
+        add(r.get("slug", ""))
+    used_path = os.path.join(SEEDS, "used_topics.txt")
+    if os.path.exists(used_path):
+        with open(used_path, encoding="utf-8") as fh:
+            for line in fh:
+                add(line.strip())
+    return [(label, signature(label)) for label in labels]
+
+
+def already_covered(title, subjects):
+    """The label this subject collides with, or None. A subject is the same one when the
+    distinctive words overlap by most of the shorter name."""
+    sig = signature(title)
+    if not sig:
+        return None
+    for label, other in subjects:
+        if not other:
+            continue
+        shared = sig & other
+        if not shared:
+            continue
+        if len(shared) >= max(1, round(0.6 * min(len(sig), len(other)))):
+            return label
+    return None
+
+
 def slug_from_title(title):
     t = re.sub(r"\s*\([^)]*\)", "", title).lower()
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:40]
@@ -534,16 +608,14 @@ def main():
     have = [r["slug"] for r in erows]
     titles = [r.get("title", "").split("|")[0].strip() for r in erows]
     used_path = os.path.join(SEEDS, "used_topics.txt")
-    used = set()
-    if os.path.exists(used_path):
-        with open(used_path, encoding="utf-8") as fh:
-            used = {line.strip().lower() for line in fh if line.strip()}
+    subjects = existing_subjects()
+    print("dedupe against %d existing subject(s)" % len(subjects))
 
     accepted, rejected = [], []
     attempts, budget = 0, max(count * 2, count + 2)
     while len(accepted) < count and attempts < budget:
         attempts += 1
-        avoid = titles + sorted(used) + [str(a["cand"].get("title", "")) for a in accepted]
+        avoid = [label for label, _ in subjects][:60] + [str(a["cand"].get("title", "")) for a in accepted]
         feedback = ""
         if rejected:
             feedback = "\n- The last attempt was rejected because %s. Do not repeat it." % rejected[-1][1][:200]
@@ -555,14 +627,19 @@ def main():
                   % (attempts, usage.get("finish_reason"), len(text), text[:160].replace("\n", " ")))
             rejected.append(("(unparsed)", "the reply was not a story object"))
             continue
+        early = already_covered(str(cand.get("title", "")), subjects)
+        if early:
+            rejected.append((str(cand.get("slug", ""))[:30], "already in the channel: %s" % early[:60]))
+            continue
         wiki = wiki_article(cand.get("wiki") or cand.get("title", ""))
         if not wiki:
             rejected.append((str(cand.get("slug", ""))[:30], "no Wikipedia article found for %r"
                              % (cand.get("wiki") or "")[:60]))
             continue
         slug_words = slug_from_title(wiki["title"])
-        if wiki["title"].lower() in used:
-            rejected.append((slug_words, "already in the bucket: %s" % wiki["title"]))
+        covered = already_covered(wiki["title"], subjects)
+        if covered:
+            rejected.append((slug_words, "already in the channel: %s" % covered[:60]))
             continue
         kept, why, cache = [], [], {}
         for f in (cand.get("facts") or [])[:6]:
