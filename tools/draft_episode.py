@@ -375,6 +375,8 @@ def main():
         # already rendered and posts that way
         "scale": 2,
         "title": seed["title"],
+        # the brief's angle travels with the episode so the reviewer can check the script delivers it
+        "angle": seed.get("angle", ""),
         "format": seed.get("format", "E"),
         "facts": seed["facts"],
         "photos": seed["photos"],
