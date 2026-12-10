@@ -1,57 +1,50 @@
-"""Stage 0: grow the story bucket.
+"""Stage 0: grow the story bucket, and the only place a story enters it.
 
-Asks the writer model for N candidate stories in the series' own shape, then keeps only the ones
-that survive the same checks the rest of the pipeline runs: every fact carried by two distinct
-publishers with at least one corroborated live, and at least two Wikimedia Commons photos with an
-allowed licence. Accepted stories are appended to content/seeds/episodes.csv, facts.csv and
-photos.csv as status=ready, so the compile step turns them into content/topics/<slug>.json and the
-daily run can draft them. Nothing here writes to content/topics directly.
+The writer model proposes a story and its claims. It is not trusted with URLs: the pipeline finds
+the pages itself. Every figure is checked against the English Wikipedia article for the topic (found
+through the search API, so no invented links) and then against a second, different publisher found
+by a web search for that figure. A fact survives only when both carry the figure near the claim's own
+words. A story needs three surviving facts and two Wikimedia Commons photos with an allowed licence.
+Nothing that fails is written.
 
-Also probes the Sarvam credit balance the only way the API allows: the smallest real call, watching
-for HTTP 402 insufficient_quota_error, and appends what it spent to content/usage.jsonl.
+Output: content/seeds/episodes.csv, facts.csv, photos.csv (status=ready, added_by=instinct-grow),
+content/seeds/grown.jsonl (the day's accepted stories, for the Notion side) and content/usage.jsonl
+(what the run spent). content/topics/<slug>.json comes from tools/seed_from_sheet.py afterwards.
 
 Usage: python3 tools/grow_seeds.py --count 5 [--dry-run] [--probe-only]
 Exit: 0 fine, 3 credits exhausted (nothing written), 4 fewer than asked (what passed is written)
 """
-import base64
 import csv
 import datetime
+import html
 import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEEDS = os.path.join(ROOT, "content", "seeds")
-TOPICS = os.path.join(ROOT, "content", "topics")
 USAGE = os.path.join(ROOT, "content", "usage.jsonl")
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 KEY = os.environ.get("SARVAM_API_KEY", "")
 API = "https://api.sarvam.ai/v2/chat/completions"
 MODEL = "sarvam-105b"
-UA = "Mozilla/5.0 (compatible; bharat-unfolded-check/1.0; +https://github.com/doofasad/bharat-unfolded)"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122 Safari/537.36"
+# Wikimedia asks for a named client with a contact page; a browser UA from a datacenter gets 429.
+WIKI_UA = "bharat-unfolded-seedcheck/1.0 (https://github.com/doofasad/bharat-unfolded)"
 ALLOWED = ("cc0", "public domain", "cc by 4.0", "cc by-sa 4.0", "cc by 3.0", "cc by-sa 3.0",
-           "cc by 2.0", "cc by-sa 2.0", "godl", "godl-india")
+           "cc by 2.5", "cc by-sa 2.5", "cc by 2.0", "cc by-sa 2.0", "godl")
+OFFICIAL = (".gov.in", ".nic.in", ".gov", "pib.gov.in", "indianrailways.gov.in", "isro.gov.in")
+STOP = {"the", "and", "for", "with", "that", "this", "from", "was", "were", "has", "have", "its",
+        "into", "over", "than", "then", "been", "being", "which", "while", "about", "after", "also",
+        "india", "indian", "first", "only", "most", "more", "made", "built", "used", "one", "two"}
 
 
-# ---------------------------------------------------------------- small helpers
-def load(path, default=None):
-    if not os.path.exists(path):
-        return default
-    with open(path, encoding="utf-8") as fh:
-        return json.load(fh)
-
-
-def write(path, obj):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(obj, fh, ensure_ascii=False, indent=1)
-        fh.write("\n")
-
-
+# ---------------------------------------------------------------- io
 def read_csv(name):
     path = os.path.join(SEEDS, name)
     if not os.path.exists(path):
@@ -62,134 +55,334 @@ def read_csv(name):
 
 
 def write_csv(name, fields, rows):
-    path = os.path.join(SEEDS, name)
-    with open(path, "w", encoding="utf-8", newline="") as fh:
+    with open(os.path.join(SEEDS, name), "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+
+
+def log_usage(entry):
+    entry["at"] = datetime.datetime.now(IST).isoformat(timespec="seconds")
+    os.makedirs(os.path.dirname(USAGE), exist_ok=True)
+    with open(USAGE, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
 def today():
     return datetime.datetime.now(IST).date().isoformat()
 
 
-# ---------------------------------------------------------------- the model
-def ask(messages, max_tokens=8000):
-    """One chat call. Returns (text, usage). Raises CreditGone on 402."""
-    if not KEY:
-        raise SystemExit("FAIL: SARVAM_API_KEY is not set")
-    body = json.dumps({"messages": messages, "temperature": 0.4, "max_tokens": max_tokens,
-                       "model": MODEL, "reasoning_effort": "none"}).encode()
-    req = urllib.request.Request(API, data=body,
-                                 headers={"api-subscription-key": KEY, "Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=240) as r:
-            payload = json.load(r)
-    except urllib.error.HTTPError as e:
-        if e.code == 402:
-            raise CreditGone(e.read().decode("utf-8", "replace")[:300])
-        raise SystemExit("FAIL: model call failed: HTTP %s %s" % (e.code, e.read().decode("utf-8", "replace")[:300]))
-    choice = (payload.get("choices") or [{}])[0]
-    text = (choice.get("message") or {}).get("content") or ""
-    usage = payload.get("usage") or {}
-    usage["finish_reason"] = choice.get("finish_reason")
-    usage["chars"] = len(text)
-    return text, usage
-
-
-class CreditGone(Exception):
-    pass
-
-
-def probe_credits():
-    """The API has no balance endpoint. The smallest real call is the check: 402 means the
-    organisation's credits are gone (distinct from a 429 rate limit)."""
-    try:
-        _, usage = ask([{"role": "user", "content": "hi"}], max_tokens=1)
-    except CreditGone as e:
-        return False, "402 insufficient_quota_error: %s" % e
-    return True, usage
-
-
-# ---------------------------------------------------------------- fact checking (same rules as verify_sources)
-def fetch(url, timeout=25):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return "ok", r.read(4_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")
-    except urllib.error.HTTPError as e:
-        return ("blocked" if e.code in (401, 403, 429, 503) else "dead"), "HTTP %s" % e.code
-    except Exception as e:
-        return "blocked", str(e)[:120]
+# ---------------------------------------------------------------- http
+def fetch(url, timeout=25, want_json=False, tries=2):
+    ua = WIKI_UA if "wikipedia.org/w/api.php" in url or "commons.wikimedia.org/w/api.php" in url else UA
+    for attempt in range(tries):
+        req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "text/html,application/json,*/*",
+                                                   "Accept-Language": "en"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read(4_000_000)
+                body = raw.decode(r.headers.get_content_charset() or "utf-8", "replace")
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503) and attempt + 1 < tries:
+                time.sleep(3)
+                continue
+            return None, "HTTP %s" % e.code
+        except Exception as e:
+            return None, str(e)[:80]
+    if want_json:
+        try:
+            return json.loads(body), ""
+        except ValueError:
+            return None, "not json"
+    return body, ""
 
 
 def text_of(page):
-    import html
     page = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", page)
     page = re.sub(r"(?s)<[^>]+>", " ", page)
     return re.sub(r"\s+", " ", html.unescape(page)).strip()
 
 
-def squeeze(s):
-    s = re.sub(r"\s+", " ", str(s)).strip().casefold()
-    return re.sub(r"\s+([.,;:!?)\]])", r"\1", s)
+def flat(s):
+    return re.sub(r"\s+", " ", str(s)).casefold()
 
 
-def needles(fact):
-    out = set()
+# ---------------------------------------------------------------- the model
+class CreditGone(Exception):
+    pass
+
+
+def ask(messages, max_tokens=1200):
+    if not KEY:
+        raise SystemExit("FAIL: SARVAM_API_KEY is not set")
+    body = json.dumps({"messages": messages, "temperature": 0.4, "max_tokens": max_tokens,
+                       "model": MODEL, "reasoning_effort": "none"}).encode()
+    req = urllib.request.Request(API, data=body, headers={"api-subscription-key": KEY,
+                                                         "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            payload = json.load(r)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:300]
+        if e.code == 402:
+            raise CreditGone(detail)
+        raise SystemExit("FAIL: model call failed: HTTP %s %s" % (e.code, detail))
+    choice = (payload.get("choices") or [{}])[0]
+    usage = payload.get("usage") or {}
+    usage["finish_reason"] = choice.get("finish_reason")
+    return ((choice.get("message") or {}).get("content") or ""), usage
+
+
+def probe_credits():
+    """The API exposes no balance. The smallest real call is the check: 402 means the
+    organisation's credits are gone, which is a different thing from a 429 rate limit."""
+    try:
+        _, usage = ask([{"role": "user", "content": "hi"}], max_tokens=1)
+    except CreditGone as e:
+        return False, str(e)
+    return True, usage
+
+
+# ---------------------------------------------------------------- sources found by the pipeline
+def strip_wikitext(t):
+    for _ in range(6):
+        t2 = re.sub(r"\{\{[^{}]*\}\}", " ", t)
+        if t2 == t:
+            break
+        t = t2
+    t = re.sub(r"<ref[^>]*/>", "", t)
+    t = re.sub(r"\[\[[^\]|]*\|([^\]]*)\]\]", r"\1", t)   # [[link|text]] -> text
+    t = re.sub(r"\[\[([^\]]*)\]\]", r"\1", t)             # [[link]] -> link
+    t = re.sub(r"''+", "", t)
+    t = re.sub(r"\[https?://[^\]]*\]", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def wiki_article(query):
+    """The English Wikipedia article for a topic: its sentences, the citations sitting in each
+    sentence, and its lead image. The wikitext is used because it still has the <ref> tags in place,
+    so a figure and the source that supports it stay together."""
+    q = ("https://en.wikipedia.org/w/api.php?action=query&format=json&list=search&srlimit=5&srsearch="
+         + urllib.parse.quote(query))
+    data, err = fetch(q, want_json=True)
+    if not data:
+        print("  wiki search failed: %s" % err)
+        return None
+    hits = ((data.get("query") or {}).get("search") or [])
+    if not hits:
+        return None
+    title = hits[0]["title"]
+    q2 = ("https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2&prop=wikitext|text&page="
+          + urllib.parse.quote(title))
+    data2, _ = fetch(q2, 30, want_json=True)
+    wikitext = ((data2 or {}).get("parse") or {}).get("wikitext") or ""
+    rendered = html.unescape(((data2 or {}).get("parse") or {}).get("text") or "")
+    if len(wikitext) < 1500:
+        return None
+    real = ((data2 or {}).get("parse") or {}).get("title", title)
+
+    chunks, all_refs = [], []
+    for raw in re.split(r"(?<=[.!?])\s+", wikitext):
+        refs = []
+        for m in re.finditer(r"<ref[^>]*>(.*?)</ref>", raw, re.S):
+            for u in re.findall(r"https?://[^\s\|\]\}<]+", m.group(1)):
+                u = html.unescape(u.rstrip(".,;"))
+                host = urllib.parse.urlparse(u).netloc.lower()
+                if any(b in host for b in ("wikipedia.org", "wikimedia.org", "doi.org", "archive.org",
+                                           "youtube.com", "facebook.com", "x.com", "twitter.com",
+                                           "instagram.com", "google.com/books", "jstor.org")):
+                    continue
+                if u not in refs:
+                    refs.append(u)
+        text = strip_wikitext(raw)
+        if len(text) < 40:
+            continue
+        chunks.append({"text": text, "refs": refs})
+        for u in refs:
+            if u not in all_refs:
+                all_refs.append(u)
+    full = " ".join(c["text"] for c in chunks)
+    if len(full) < 400:
+        return None
+    qe = ("https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1"
+          "&redirects=1&titles=" + urllib.parse.quote(real))
+    datae, _ = fetch(qe, want_json=True)
+    extract = ""
+    for pg in (((datae or {}).get("query") or {}).get("pages") or {}).values():
+        extract = pg.get("extract") or ""
+    if len(extract) > len(full):
+        full = extract
+    # figures that only exist in the infobox or a table still have to be checkable
+    for table in re.findall(r'<table class="[^"]*infobox[^"]*"[^>]*>(.*?)</table>', rendered, re.S):
+        rows = " ".join(text_of(r) for r in re.findall(r"<tr[^>]*>(.*?)</tr>", table, re.S))
+        if rows:
+            chunks.append({"text": rows, "refs": [u for u in re.findall(r'href="(https?://[^"]+)"', table)
+                                                  if not any(b in u for b in ("wikipedia.org", "wikimedia.org"))]})
+            full += " " + rows
+    q3 = ("https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&piprop=original&titles="
+          + urllib.parse.quote(real))
+    data3, _ = fetch(q3, want_json=True)
+    image = ""
+    for pg in (((data3 or {}).get("query") or {}).get("pages") or {}).values():
+        image = (pg.get("original") or {}).get("source", "")
+    all_refs.sort(key=lambda u: (0 if any(d in u.lower() for d in OFFICIAL) else 1))
+    return {"title": real,
+            "url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(real.replace(" ", "_")),
+            "text": full, "paragraphs": chunks, "links": all_refs[:60], "image": image}
+
+
+def search_links(query, limit=8):
+    """Result links from a plain search page. DuckDuckGo first, Mojeek as the fallback."""
+    out = []
+    body, _ = fetch("https://html.duckduckgo.com/html/?q=" + urllib.parse.quote(query), 25)
+    if body:
+        for m in re.finditer(r'href="(?:https?://duckduckgo\.com/l/\?uddg=)?([^"]+)"[^>]*class="result__a"', body):
+            pass
+        for m in re.finditer(r'class="result__a"[^>]*href="([^"]+)"', body):
+            u = html.unescape(m.group(1))
+            if "uddg=" in u:
+                u = urllib.parse.unquote(re.search(r"uddg=([^&]+)", u).group(1))
+            out.append(u)
+        if not out:
+            for m in re.finditer(r'href="(//duckduckgo\.com/l/\?uddg=[^"]+)"', body):
+                u = urllib.parse.unquote(re.search(r"uddg=([^&]+)", m.group(1)).group(1))
+                out.append(u)
+    if not out:
+        body, _ = fetch("https://www.mojeek.com/search?q=" + urllib.parse.quote(query), 25)
+        if body:
+            for m in re.finditer(r'<a class="ob" href="(https?://[^"]+)"', body):
+                out.append(html.unescape(m.group(1)))
+    clean = []
+    for u in out:
+        u = u.split("&rut=")[0]
+        if not u.startswith("http"):
+            continue
+        host = urllib.parse.urlparse(u).netloc.lower()
+        if any(b in host for b in ("wikipedia.org", "wikimedia.org", "duckduckgo", "mojeek", "google.",
+                                   "facebook.com", "youtube.com", "x.com", "twitter.com")):
+            continue
+        if u not in clean:
+            clean.append(u)
+    return clean[:limit]
+
+
+def figure_variants(fact):
     value = str(fact.get("value", "")).strip()
     unit = str(fact.get("unit", "")).strip()
+    out = set()
     if value:
         out.add(value)
         out.add(value.replace(",", ""))
-        if unit:
-            out.add(value + unit)
-            out.add(value + " " + unit)
-    if not out:
-        out.update(re.findall(r"\d[\d,.]*", fact.get("claim", "")))
-    return {squeeze(x) for x in out if x}
+        if value.replace(",", "").replace(".", "").isdigit():
+            try:
+                n = float(value.replace(",", ""))
+                if n == int(n):
+                    out.add("{:,}".format(int(n)))
+                    out.add(str(int(n)))
+            except ValueError:
+                pass
+    else:
+        for d in re.findall(r"\d[\d,.]*", str(fact.get("claim", ""))):
+            out.add(d)
+    return {v for v in out if v}
 
 
-def check_source(src, fact, timeout=25):
-    url = src.get("url", "")
-    quote = src.get("quote", "")
-    if not url:
-        return {"url": url, "outcome": "missing", "detail": "no url"}
-    state, body = fetch(url, timeout)
-    if state != "ok":
-        return {"url": url, "outcome": state, "detail": body}
-    page = squeeze(text_of(body))
-    if quote and squeeze(quote) in page:
-        return {"url": url, "outcome": "corroborated", "detail": "quote found"}
-    found = [n for n in needles(fact) if n and n in page]
-    if found:
-        return {"url": url, "outcome": "corroborated", "detail": "found: " + ", ".join(found[:3])}
-    return {"url": url, "outcome": "missing", "detail": "figure not found"}
+def keywords(claim):
+    words = re.findall(r"[a-z]{4,}", flat(claim))
+    return [w for w in words if w not in STOP][:12]
 
 
-def verify_fact(fact):
-    sources = fact.get("sources") or []
-    pubs = {str(s.get("publisher", "")).strip() for s in sources if isinstance(s, dict)}
-    urls = {s.get("url", "") for s in sources if isinstance(s, dict)}
-    checks = [check_source(s, fact) for s in sources[:2]]
-    ok = any(c["outcome"] == "corroborated" for c in checks)
-    two = len(pubs - {""}) >= 2 and len(urls) >= 2
-    return ok and two, checks
+def carries(text, fact, need_words=2):
+    """The figure has to appear in the page, near enough to the claim's own words that it is the
+    same fact and not a coincidence."""
+    page = flat(text)
+    keys = keywords(fact.get("claim", ""))
+    for fig in figure_variants(fact):
+        f = flat(fig)
+        start = 0
+        while True:
+            i = page.find(f, start)
+            if i < 0:
+                break
+            window = page[max(0, i - 350):i + 350]
+            hit = sum(1 for k in keys if k in window)
+            if hit >= need_words:
+                return True, fig
+            start = i + 1
+    return False, ""
 
 
-# ---------------------------------------------------------------- photos from Commons
-def commons_photos(query, want=3):
+DEAD_HOSTS = set()
+
+
+def get_page(url, cache, timeout=12):
+    host = urllib.parse.urlparse(url).netloc.lower()
+    if host in DEAD_HOSTS:
+        return ""
+    if url in cache:
+        return cache[url]
+    body, _ = fetch(url, timeout)
+    text = text_of(body) if body else ""
+    if not text:
+        DEAD_HOSTS.add(host)
+    cache[url] = text
+    return text
+
+
+def check_fact(fact, wiki, cache):
+    """Two different publishers. First the article paragraph that carries the figure; then one of
+    that paragraph's own citations, which is a real URL the article stands behind. A web search for
+    the figure is the fallback when a paragraph has no usable citation."""
+    claim = str(fact.get("claim", "")).strip()
+    ok_wiki, fig = carries(wiki["text"], fact)
+    if not ok_wiki:
+        return None, "not in %s (%s)" % (wiki["title"], ", ".join(figure_variants(fact)) or "no figure")
+    candidates = []
+    for para in wiki.get("paragraphs", []):
+        good, _ = carries(para["text"], fact, need_words=1)
+        if good:
+            candidates.extend(para["refs"])
+    candidates = candidates + [u for u in wiki.get("links", []) if u not in candidates]
+    seen = set()
+    for url in candidates[:10]:
+        if url in seen:
+            continue
+        seen.add(url)
+        page_text = get_page(url, cache)
+        if not page_text:
+            continue
+        good, _ = carries(page_text, fact, need_words=1)
+        if good:
+            return {"claim": claim, "value": fact.get("value", ""), "unit": fact.get("unit", ""),
+                    "short": fact.get("short", ""),
+                    "sources": [{"url": wiki["url"], "publisher": "en.wikipedia.org", "quote": ""},
+                                {"url": url, "publisher": urllib.parse.urlparse(url).netloc.replace("www.", ""),
+                                 "quote": ""}]}, ""
+    for url in search_links("%s %s" % (fig, " ".join(keywords(claim)[:4])), 5):
+        page_text = get_page(url, cache)
+        if not page_text:
+            continue
+        good, _ = carries(page_text, fact, need_words=1)
+        if good:
+            return {"claim": claim, "value": fact.get("value", ""), "unit": fact.get("unit", ""),
+                    "short": fact.get("short", ""),
+                    "sources": [{"url": wiki["url"], "publisher": "en.wikipedia.org", "quote": ""},
+                                {"url": url, "publisher": urllib.parse.urlparse(url).netloc.replace("www.", ""),
+                                 "quote": ""}]}, ""
+    if candidates:
+        return None, "figure %s in the article but none of its %d citation(s) carried it" % (fig, len(seen))
+    return None, "figure %s in the article but that paragraph cites nothing" % fig
+
+
+# ---------------------------------------------------------------- photos
+def commons_search(query, want=3):
     q = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
          "&gsrsearch=" + urllib.parse.quote("filetype:bitmap " + query) +
-         "&gsrnamespace=6&gsrlimit=25&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=2000")
-    state, body = fetch(q, 30)
-    if state != "ok":
-        return []
-    try:
-        pages = (json.loads(body).get("query") or {}).get("pages") or {}
-    except ValueError:
-        return []
+         "&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|extmetadata|size|mime&iiurlwidth=2000")
+    data, _ = fetch(q, 30, want_json=True)
     out = []
+    pages = ((data or {}).get("query") or {}).get("pages") or {}
     for _, p in pages.items():
         ii = (p.get("imageinfo") or [{}])[0]
         md = ii.get("extmetadata") or {}
@@ -202,18 +395,64 @@ def commons_photos(query, want=3):
             continue
         if (ii.get("width") or 0) < 1200:
             continue
-        if (ii.get("mime") or "") not in ("image/jpeg", "image/png"):
+        mime = ii.get("mime") or ""
+        if mime and mime not in ("image/jpeg", "image/png"):
             continue
         out.append({"file": title.split(":", 1)[-1].replace(" ", "_").lower()[:60],
                     "commons_page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
                     "author": artist[:80], "licence": lic, "subject": title.split(":", 1)[-1],
-                    "width": ii.get("width"), "url": ii.get("url")})
+                    "width": ii.get("width")})
         if len(out) >= want:
             break
     return out
 
 
-# ---------------------------------------------------------------- candidate stories
+def commons_file_for_image_url(url):
+    """The Commons file page behind a Wikipedia lead image, if it is a free one."""
+    name = urllib.parse.unquote(url.rsplit("/", 1)[-1])
+    if not name:
+        return None
+    q = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=File:"
+         + urllib.parse.quote(name) + "&prop=imageinfo&iiprop=url|extmetadata|size")
+    data, _ = fetch(q, 25, want_json=True)
+    pages = ((data or {}).get("query") or {}).get("pages") or {}
+    for _, p in pages.items():
+        ii = (p.get("imageinfo") or [{}])[0]
+        md = ii.get("extmetadata") or {}
+        lic = (md.get("LicenseShortName") or {}).get("value", "")
+        artist = re.sub(r"<[^>]+>", "", (md.get("Artist") or {}).get("value", "")).strip()
+        if not lic or not artist or not any(a in lic.lower() for a in ALLOWED):
+            return None
+        if (ii.get("width") or 0) < 1200:
+            return None
+        return {"file": name.lower()[:60],
+                "commons_page": "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(name),
+                "author": artist[:80], "licence": lic, "subject": name, "width": ii.get("width")}
+    return None
+
+
+def find_photos(cand, wiki):
+    seen, photos = set(), []
+
+    def add(items):
+        for p in items:
+            if p["commons_page"] in seen:
+                continue
+            seen.add(p["commons_page"])
+            photos.append(p)
+
+    add(commons_search(cand.get("photo_query") or cand.get("title", ""), 3))
+    if len(photos) < 2 and wiki:
+        add(commons_search(wiki["title"], 3))
+        lead = commons_file_for_image_url(wiki.get("image", ""))
+        if lead:
+            add([lead])
+    if len(photos) < 2:
+        add(commons_search(" ".join(keywords(cand.get("title", ""))[:3]), 3))
+    return photos[:4]
+
+
+# ---------------------------------------------------------------- the story prompt
 PROMPT = """You research stories for 'Bharat Unfolded', a Hindi YouTube Shorts series about India's
 engineering, infrastructure, science and history. The audience is Indian and the tone is calm and factual.
 
@@ -221,17 +460,18 @@ Give me ONE new story as a single JSON object and nothing else, no markdown, no 
 
 {"slug":"two-or-three-english-words", "title":"<English YouTube title, under 90 characters, ends with ' | Bharat Unfolded #Shorts'>",
  "title_main":"<2-4 Hindi words>", "title_sub":"<2-4 Hindi words>", "angle":"<one English sentence: what the story is>",
- "stamp":"<one Hindi word: the single idea, e.g. समुद्र, चुनौती, रिकॉर्ड>", "photo_query":"<what to search on Wikimedia Commons>",
- "facts":[{"claim":"<one sentence, a fact a viewer would repeat>", "value":"<the figure, digits, or empty>", "unit":"<km, crore, metres, or empty>", "short":"<one Hindi word for the figure>",
-           "sources":[{"url":"<page 1>","publisher":"<publisher 1>"},{"url":"<page 2>","publisher":"<publisher 2>"}]}]}
+ "stamp":"<one Hindi word: the single idea, e.g. समुद्र, चुनौती, रिकॉर्ड>",
+ "wiki":"<the exact English Wikipedia article title this story is about>",
+ "photo_query":"<what to search on Wikimedia Commons>",
+ "facts":[{"claim":"<one sentence, a fact a viewer would repeat>", "value":"<the figure in digits, or empty>", "unit":"<km, crore, metres, or empty>", "short":"<one Hindi word for the figure>"}]}
 
 Rules, and a story that breaks one is discarded before it reaches the queue:
-- 4 to 6 facts. Every fact needs TWO DIFFERENT publishers. Prefer official pages (PIB, a ministry,
-  the project's own site, an official authority, Wikipedia) over news.
+- The story must have a Wikipedia article (that is where your figures are checked), so pick a real,
+  named subject: a bridge, tunnel, dam, launch, mission, project, plant, line.
+- 4 to 6 facts. Each fact must contain a number or a year, because every figure is checked against
+  the article and then against a second publisher.
 - No politics, no religion, no disputes, nothing about a living person's reputation.
-- Never invent a URL. Use pages that exist and that state the fact. If you are not sure a page
-  carries the figure, leave that fact out.
-- The figure must be in digits exactly as the source gives it, with its unit.
+- Use the figure exactly as the sources give it. Never invent or round a number.
 - A hook-worthy fact beats a list of measurements: what it is, where, when, why it matters, and the
   one number that makes it surprising.
 - Do not reuse these topics, which are already in the series: %s
@@ -239,42 +479,26 @@ Rules, and a story that breaks one is discarded before it reaches the queue:
 
 
 def loads_tolerant(t):
-    """The model's JSON, with the small breakages models actually produce: fences, prose around
-    the object, and raw control characters inside strings."""
-    t = t.strip()
+    """The model's JSON, with the breakages models actually produce: fences, prose around the
+    object, raw control characters inside strings."""
+    t = (t or "").strip()
     t = re.sub(r"^```(?:json)?|```$", "", t).strip()
-    for cand in (t, t[t.find("{"):] if "{" in t else t):
-        try:
-            return json.loads(cand)
-        except ValueError:
-            pass
-        dec = json.JSONDecoder()
-        try:
-            return dec.raw_decode(cand)[0]
-        except ValueError:
-            pass
-        cleaned = re.sub(r"[\x00-\x1f]", " ", cand)
-        try:
-            return dec.raw_decode(cleaned)[0]
-        except ValueError as e:
-            last = e
-    print("parse failed: %s | tail: %s" % (last, t[-200:].replace("\n", " ")))
+    last = None
+    for cand in [c for c in (t, t[t.find("{"):] if "{" in t else t) if c]:
+        for attempt in (cand, re.sub(r"[\x00-\x1f]", " ", cand)):
+            try:
+                return json.JSONDecoder().raw_decode(attempt)[0]
+            except ValueError as e:
+                last = e
+    print("parse failed: %s | tail: %s" % (last, t[-160:].replace("\n", " ")))
     return None
 
 
-def parse_candidates(text):
-    """Tolerant of fences and of an object wrapper, strict about what a candidate must carry."""
+def parse_story(text):
     data = loads_tolerant(text)
     if isinstance(data, dict) and data.get("slug") and data.get("facts"):
-        data = [data]
-    elif isinstance(data, dict):
-        for k in ("stories", "candidates", "items", "data"):
-            if isinstance(data.get(k), list):
-                data = data[k]
-                break
-    if not isinstance(data, list):
-        return []
-    return [d for d in data if isinstance(d, dict) and d.get("slug") and d.get("facts")]
+        return data
+    return None
 
 
 def next_number(existing):
@@ -282,6 +506,7 @@ def next_number(existing):
     return (max(nums) + 1) if nums else 1
 
 
+# ---------------------------------------------------------------- main
 def main():
     count = 5
     if "--count" in sys.argv:
@@ -289,12 +514,10 @@ def main():
     dry = "--dry-run" in sys.argv
     probe_only = "--probe-only" in sys.argv
 
-    ok, usage = probe_credits()
-    with open(USAGE, "a", encoding="utf-8") as fh:
-        fh.write(json.dumps({"at": datetime.datetime.now(IST).isoformat(timespec="seconds"),
-                             "kind": "credit_probe", "ok": ok, "usage": usage}, ensure_ascii=False) + "\n")
+    ok, info = probe_credits()
+    log_usage({"kind": "credit_probe", "ok": ok, "detail": info if not ok else info})
     if not ok:
-        print("CREDITS EXHAUSTED: %s" % usage)
+        print("CREDITS EXHAUSTED: %s" % info)
         return 3
     print("credit probe ok")
     if probe_only:
@@ -307,86 +530,85 @@ def main():
     titles = [r.get("title", "").split("|")[0].strip() for r in erows]
 
     accepted, rejected = [], []
-    n0 = next_number(have)
-    attempts, budget = 0, count * 2
+    attempts, budget = 0, max(count * 2, count + 2)
     while len(accepted) < count and attempts < budget:
         attempts += 1
         avoid = titles + [str(a["cand"].get("title", "")) for a in accepted]
         feedback = ""
         if rejected:
-            feedback = ("\n- The last attempt was rejected because %s. Do not repeat it." % rejected[-1][1][:200])
-        text, usage = ask([{"role": "user", "content": PROMPT % ("; ".join(avoid), feedback)}])
-        with open(USAGE, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"at": datetime.datetime.now(IST).isoformat(timespec="seconds"),
-                                 "kind": "grow_seeds_chat", "attempt": attempts, "usage": usage},
-                                ensure_ascii=False) + "\n")
-        cands = parse_candidates(text)
-        if not cands:
+            feedback = "\n- The last attempt was rejected because %s. Do not repeat it." % rejected[-1][1][:200]
+        text, usage = ask([{"role": "user", "content": PROMPT % ("; ".join(avoid), feedback)}], 1200)
+        log_usage({"kind": "grow_seeds_chat", "attempt": attempts, "usage": usage})
+        cand = parse_story(text)
+        if not cand:
             print("attempt %d: no story parsed (finish=%s, %d chars): %s"
-                  % (attempts, usage.get("finish_reason"), len(text), text[:200].replace("\n", " ")))
+                  % (attempts, usage.get("finish_reason"), len(text), text[:160].replace("\n", " ")))
             rejected.append(("(unparsed)", "the reply was not a story object"))
             continue
-        c = cands[0]
-        slug_words = re.sub(r"[^a-z0-9]+", "-", str(c.get("slug", "")).lower()).strip("-")[:40]
-        if not slug_words:
-            rejected.append(("(bad slug)", "no usable slug"))
+        slug_words = re.sub(r"[^a-z0-9]+", "-", str(cand.get("slug", "")).lower()).strip("-")[:40]
+        wiki = wiki_article(cand.get("wiki") or cand.get("title", ""))
+        if not wiki:
+            rejected.append((slug_words, "no Wikipedia article found for %r" % (cand.get("wiki") or "")[:60]))
             continue
-        facts_ok, why = [], []
-        for f in (c.get("facts") or [])[:6]:
-            good, checks = verify_fact(f)
+        kept, why, cache = [], [], {}
+        for f in (cand.get("facts") or [])[:6]:
+            good, reason = check_fact(f, wiki, cache)
             if good:
-                facts_ok.append(f)
+                kept.append(good)
             else:
-                why.append("%s -> %s" % (str(f.get("claim"))[:50],
-                                         ",".join("%s:%s" % (ch["outcome"], ch["detail"][:30]) for ch in checks)))
-        if len(facts_ok) < 3:
-            rejected.append((slug_words, "only %d fact(s) held up: %s" % (len(facts_ok), "; ".join(why[:2]))))
+                why.append("%s -> %s" % (str(f.get("claim"))[:40], reason))
+        if len(kept) < 3:
+            rejected.append((slug_words, "only %d fact(s) held up on %s: %s"
+                             % (len(kept), wiki["title"], "; ".join(why[:3]))))
             continue
-        photos = commons_photos(c.get("photo_query") or c.get("title", ""), 3)
+        photos = find_photos(cand, wiki)
         if len(photos) < 2:
             rejected.append((slug_words, "only %d clean Commons photo(s)" % len(photos)))
             continue
-        accepted.append({"cand": c, "slug_words": slug_words, "facts": facts_ok, "photos": photos})
-        print("attempt %d: %s held up (%d facts, %d photos)" % (attempts, slug_words, len(facts_ok), len(photos)))
+        accepted.append({"cand": cand, "slug_words": slug_words, "wiki": wiki, "facts": kept, "photos": photos})
+        print("attempt %d: %s held up (%d facts, %d photos) on %s"
+              % (attempts, slug_words, len(kept), len(photos), wiki["title"]))
 
+    n0 = next_number(have)
     written = []
     for i, a in enumerate(accepted):
-        c = a["cand"]
-        slug = "%02d-%s" % (n0 + i, a["slug_words"])
+        c, slug = a["cand"], "%02d-%s" % (n0 + i, a["slug_words"])
         if slug in have:
             continue
         written.append(slug)
         if dry:
-            print("would add %s: %d facts, %d photos" % (slug, len(a["facts"]), len(a["photos"])))
+            print("would add %s: %d facts, %d photos, %s" % (slug, len(a["facts"]), len(a["photos"]), a["wiki"]["url"]))
             continue
-        erows.append({"slug": slug, "status": "ready", "pillar": "", "title": str(c.get("title", ""))[:120],
-                      "title_main": str(c.get("title_main", ""))[:40], "title_sub": str(c.get("title_sub", ""))[:40],
+        erows.append({"slug": slug, "status": "ready", "pillar": "",
+                      "title": str(c.get("title", ""))[:120],
+                      "title_main": str(c.get("title_main", ""))[:40],
+                      "title_sub": str(c.get("title_sub", ""))[:40],
                       "angle": str(c.get("angle", ""))[:200], "stamp": str(c.get("stamp", ""))[:20],
                       "added_by": "instinct-grow", "added_on": today()})
         for f in a["facts"]:
-            s1, s2 = (f["sources"] + [{}, {}])[:2]
-            frows.append({"slug": slug, "claim": f.get("claim", ""), "value": f.get("value", ""),
-                          "unit": f.get("unit", ""), "short": f.get("short", ""),
-                          "src1_url": s1.get("url", ""), "src1_publisher": s1.get("publisher", ""), "src1_quote": s1.get("quote", ""),
-                          "src2_url": s2.get("url", ""), "src2_publisher": s2.get("publisher", ""), "src2_quote": s2.get("quote", "")})
-        for ph in a["photos"][:4]:
+            s1, s2 = f["sources"][:2]
+            frows.append({"slug": slug, "claim": f["claim"], "value": f["value"], "unit": f["unit"],
+                          "short": f["short"], "src1_url": s1["url"], "src1_publisher": s1["publisher"],
+                          "src1_quote": "", "src2_url": s2["url"], "src2_publisher": s2["publisher"],
+                          "src2_quote": ""})
+        for ph in a["photos"]:
             prows.append({"slug": slug, "file": ph["file"], "commons_page": ph["commons_page"],
                           "author": ph["author"], "licence": ph["licence"], "subject": ph["subject"]})
 
     print("accepted %d, rejected %d" % (len(written), len(rejected)))
-    for slug, why in rejected:
-        print("  rejected %s: %s" % (slug, why))
+    for slug, reason in rejected:
+        print("  rejected %s: %s" % (slug, reason))
     if dry or not written:
         return 0 if len(written) >= count else 4
     write_csv("episodes.csv", efields, erows)
     write_csv("facts.csv", ffields, frows)
     write_csv("photos.csv", pfields, prows)
-    # the day's accepted stories, for the Notion side
     with open(os.path.join(SEEDS, "grown.jsonl"), "a", encoding="utf-8") as fh:
         for a, slug in zip(accepted, written):
             fh.write(json.dumps({"slug": slug, "added_on": today(), "title": a["cand"].get("title"),
-                                 "facts": [f.get("claim") for f in a["facts"]],
-                                 "sources": [[s.get("url") for s in (f.get("sources") or [])[:2]] for f in a["facts"]],
+                                 "wiki": a["wiki"]["url"],
+                                 "facts": [f["claim"] for f in a["facts"]],
+                                 "sources": [[s["url"] for s in f["sources"]] for f in a["facts"]],
                                  "photos": [p["commons_page"] for p in a["photos"]]}, ensure_ascii=False) + "\n")
     return 0 if len(written) >= count else 4
 
