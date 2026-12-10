@@ -400,8 +400,9 @@ def cmd_notify(a):
     left = hours_left(e)
     text = (f"Script ready for review: {title}\n"
             f"{e['dir']}\n"
-            f"Edit the script text on this page if you want changes; your words are used as written. "
-            f"No reply by {e.get('review_deadline', 'the deadline')} and it is approved automatically"
+            f'Reply "post it" to approve it for the 17:00 post. Any other reply holds it for tomorrow, '
+            f"and your words go on the queue note.\n"
+            f"No reply by {e.get('review_deadline', 'the deadline')} and it posts on the five-hour default"
             + (f" ({left}h left)." if left else "."))
     sent = []
     if notion_comment(page, text):
