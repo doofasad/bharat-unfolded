@@ -389,19 +389,9 @@ def main():
     seed["used"] = True
     write_json(seed_path, seed)
 
-    sys.path.insert(0, os.path.join(ROOT, "tools"))
-    import queue as q  # local module
-    data = q.load(q.QUEUE, {"episodes": []})
-    entry = q.find(data, "episodes/" + slug)
-    if entry is None:
-        data["episodes"].append({"dir": "episodes/" + slug, "title": seed["title"], "status": "ready"})
-    else:
-        # a redraft of an episode that was parked earlier has to go back to ready, or the run's
-        # own "pick the episode" step cannot find the script it just wrote
-        entry["status"] = "ready"
-        entry.pop("note", None)
-        entry.pop("failed_at", None)
-    q.save(q.QUEUE, data)
+    # Nothing is queued here. A script he has not approved is not in production: the draft run sends
+    # it to him and it waits in content/review.json until he says post it. Writing a queue row here
+    # was how scripts used to join the queue silently.
 
     print("drafted episodes/%s (%d lines, %d characters)" % (slug, len(lines), sum(len(x) for x in lines)))
     for line in lines:

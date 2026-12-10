@@ -1,15 +1,14 @@
 name: 0a-draft
 
-# The 12:00 IST draft run for Bharat Unfolded.
-# Picks the next ready episode (or drafts one from the next unused seed), runs the content gates,
-# then puts the script in review with a five hour deadline and alerts the owner with the whole script.
-# It builds nothing and posts nothing: the voice and the render happen in 0-daily after the review
-# loop clears the episode, so a redraft never spends a voice.
+# The morning draft run for Bharat Unfolded.
+# Drafts one script from the next unused seed, runs the content gates, then sends it to him as a
+# review request with the whole script in Telegram.
 #
-# The window is five hours, same day. If he says nothing by 17:00 the deadline passes and 0-daily
-# posts it. If he answers with anything that is not approval - an explicit hold, or an edit to the
-# script on the page - the episode does not post that day: it goes back to the queue and takes the
-# next day's slot.
+# NOTHING JOINS THE PRODUCTION QUEUE HERE. A script he has not approved is not in production: it
+# waits in content/review.json until he approves it, and only his approval writes the queue row.
+# Several scripts can be waiting at once and none of them expires; the 17:00 post takes the oldest
+# approved one. It builds nothing and posts nothing: the voice and the render happen in 0-daily
+# after he approves, so a redraft never spends a voice.
 
 on:
   schedule:
@@ -18,10 +17,10 @@ on:
   workflow_dispatch:
     inputs:
       episode:
-        description: "Force one episode folder (blank = next ready in the queue)"
+        description: "Force one episode folder (blank = draft the next unused seed)"
         default: ""
       deadline:
-        description: "Review deadline as an IST clock time (blank = five hours from ready)"
+        description: "Review deadline as an IST clock time (information only: nothing auto-approves)"
         default: ""
 
 permissions:
@@ -58,11 +57,10 @@ jobs:
             sed -n 1,10p content/HOLD >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          # One draft per run, and the second cron must not draft another one minutes later: skip if a
-          # draft was submitted in the last 30 minutes. Several scripts may sit in review or approved at
-          # once - that is the design, not a conflict: he is told about each one as it is ready and the
-          # daily post takes the next approved script in the order he approved them.
-          STATE=$(python3 -c "import json,datetime;q=json.load(open('content/queue.json'));ist=datetime.timezone(datetime.timedelta(hours=5,minutes=30));n=datetime.datetime.now(ist);r=[e.get('dir') for e in q.get('episodes',[]) if e.get('review_started_at') and (n-datetime.datetime.fromisoformat(e['review_started_at'])).total_seconds()<1800];print('recent' if r else 'go');print(', '.join(r))")
+          # One script per run, and the second cron must not draft another one minutes later: skip if
+          # a script was sent to him in the last 30 minutes. Several scripts may sit in review at once
+          # - that is the design, not a conflict: each one reaches him when it is ready.
+          STATE=$(python3 -c "import json,os,datetime;ist=datetime.timezone(datetime.timedelta(hours=5,minutes=30));n=datetime.datetime.now(ist);p='content/review.json';rv=json.load(open(p)) if os.path.exists(p) else {'scripts':[]};r=[e.get('dir') for e in rv.get('scripts',[]) if e.get('submitted_at') and (n-datetime.datetime.fromisoformat(e['submitted_at'])).total_seconds()<1800];print('recent' if r else 'go');print(', '.join(r))")
           echo "$STATE" | tail -n +2
           if [ "$(echo "$STATE" | head -1)" = "recent" ]; then
             echo "**A draft was submitted in the last 30 minutes.** Nothing drafted this run." >> "$GITHUB_STEP_SUMMARY"
@@ -71,26 +69,20 @@ jobs:
           EP="${{ inputs.episode }}"
           if [ -n "$EP" ] && [ "${EP#*/}" = "$EP" ]; then EP="episodes/$EP"; fi
           if [ -z "$EP" ]; then
-            if ! EP="$(python3 tools/queue.py next 2>/tmp/next.err)"; then
-              cat /tmp/next.err
-              if grep -q 'no ready episode' /tmp/next.err; then
-                set +e
-                python3 tools/queue.py draft-next
-                rc=$?
-                set -e
-                if [ "$rc" -eq 4 ]; then
-                  echo "Nothing to build: the queue is empty and no unused topic seed is left." >> "$GITHUB_STEP_SUMMARY"
-                  exit 0
-                elif [ "$rc" -ne 0 ]; then
-                  echo "Drafting failed (exit $rc): the writer or the seed is broken, nothing was built." >> "$GITHUB_STEP_SUMMARY"
-                  exit "$rc"
-                fi
-                EP="$(python3 tools/queue.py next)"
-              else
-                echo "Nothing to build: $(cat /tmp/next.err)" >> "$GITHUB_STEP_SUMMARY"
-                exit 0
-              fi
+            # The queue is not read here at all: a script in review has to be able to become one more
+            # review request even while several others are already waiting for him.
+            set +e
+            EP="$(python3 tools/queue.py draft-next)"
+            rc=$?
+            set -e
+            if [ "$rc" -eq 4 ]; then
+              echo "Nothing to draft: no unused topic seed left in content/topics." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            elif [ "$rc" -ne 0 ]; then
+              echo "Drafting failed (exit $rc): the writer or the seed is broken, nothing was written." >> "$GITHUB_STEP_SUMMARY"
+              exit "$rc"
             fi
+            echo "Drafted: $EP" >> "$GITHUB_STEP_SUMMARY"
           fi
           echo "episode=$EP" >> "$GITHUB_OUTPUT"
           echo "slug=$(basename "$EP")" >> "$GITHUB_OUTPUT"
@@ -163,7 +155,7 @@ jobs:
           echo photos > "$RUNNER_TEMP/gate"
           python3 tools/fetch_photos.py "${{ steps.pick.outputs.episode }}"
 
-      - name: Put it in review and alert him
+      - name: Send it to him for approval
         if: steps.pick.outputs.episode != ''
         id: review
         env:
@@ -178,19 +170,19 @@ jobs:
           if [ -n "$DL" ]; then
             python3 tools/review_loop.py submit "$EP" --deadline "$DL" --title "$TITLE" | tee /tmp/submit.txt
           else
-            # five hours from ready, not a slot: a script drafted at 20:00 is not waiting until tomorrow
+            # the timestamp is information only: nothing approves itself, so it cannot expire
             python3 tools/review_loop.py submit "$EP" --hours 5 --title "$TITLE" | tee /tmp/submit.txt
           fi
           cat /tmp/submit.txt >> "$GITHUB_STEP_SUMMARY"
           python3 tools/review_loop.py notify "$EP" | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Keep the episode and the queue in the repo
+      - name: Keep the script and the review file in the repo
         if: always() && steps.pick.outputs.episode != ''
         run: |
           git config user.email "actions@github.com"
           git config user.name "pipeline"
           git add -A content episodes
-          git commit -m "draft: ${{ steps.pick.outputs.episode }} in review" || echo "nothing to commit"
+          git commit -m "review: ${{ steps.pick.outputs.episode }} sent to him" || echo "nothing to commit"
           git pull --rebase --autostash || true
           git push || (sleep 5 && git pull --rebase --autostash && git push) || echo "push skipped"
 
@@ -206,10 +198,12 @@ jobs:
           echo "Failed at: $GATE ($EP)" >> "$GITHUB_STEP_SUMMARY"
           case "$GATE" in
             validate|review|sources|photos)
-              python3 tools/queue.py mark-failed "$EP" "gate $GATE failed"
+              # a script that fails a content gate never reached him, so it is parked in the review
+              # file, not in the production queue
+              python3 tools/review_loop.py fail "$EP" --note "gate $GATE failed"
               git config user.email "actions@github.com"; git config user.name "pipeline"
               git add -A content episodes
-              git commit -m "queue: $EP failed at $GATE" || true
+              git commit -m "review: $EP failed at $GATE" || true
               git pull --rebase --autostash || true
               git push || true
               ;;
@@ -217,7 +211,7 @@ jobs:
               echo "Infrastructure step '$GATE' failed. The episode stays queued and retries on the next run."
               ;;
           esac
-          BODY=$(printf 'Episode: %s\nFailed at: %s\nLogs: %s\n\nContent gates (validate, review, sources, photos) park the episode as failed in content/queue.json.' "$EP" "$GATE" "$RUN")
+          BODY=$(printf 'Episode: %s\nFailed at: %s\nLogs: %s\n\nContent gates (validate, review, sources, photos) park the script as failed in content/review.json. Nothing was queued and nothing was posted.' "$EP" "$GATE" "$RUN")
           OPEN=$(gh issue list --state open --search 'in:title "Bharat Unfolded draft failed"' --json number --jq 'length')
           if [ "$OPEN" = "0" ]; then
             gh issue create --title "Bharat Unfolded draft failed" --body "$BODY"

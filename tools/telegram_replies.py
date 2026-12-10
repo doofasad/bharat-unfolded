@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Read his Telegram replies and decide the day's episode from them.
 
-The rule, and nothing looser than it: a reply that is an explicit approval approves that episode.
-Anything else that is not approval holds it, and his words go in the queue note. A message that is
-ambiguous is a hold, never a post, because a wrong hold costs a day and a wrong post cannot be
-undone.
+The rule, and nothing looser than it: a reply that is an explicit approval approves that script, and
+approving it is the only way it enters the production queue. Anything else that is not approval holds
+it, and his words stay with the script. A message that is ambiguous is a hold, never a post, because
+a wrong hold costs a day and a wrong post cannot be undone.
 
-Several scripts can be waiting at once. A reply that names one (by its slug words, for example
-"atal" or "tunnel") decides that one; a reply that names none applies to the oldest, which is the
-order they were sent to him. Only messages that arrived after that script went into review count,
+Several scripts can be waiting at once (content/review.json), and none of them expires: approval is
+not tied to a slot. A reply that names one (by its slug words, for example "atal" or "tunnel") decides
+that one; a reply that names none applies to the oldest, which is the order they were sent to him. Only messages that arrived after that script went into review count,
 and only from the chat the alerts go to, so an old "haan" can never approve a new script. Each
 update is read once: the offset is kept in content/telegram_state.json.
 
@@ -24,15 +24,20 @@ import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import review_loop as rl          # the queue admission rule lives in one place, not two
+
 IST = timezone(timedelta(hours=5, minutes=30))
 QUEUE = os.environ.get("QUEUE_PATH", "content/queue.json")
+REVIEW = os.environ.get("REVIEW_PATH", "content/review.json")
 HOLD = os.environ.get("HOLD_PATH", "content/HOLD")
 STATE = os.environ.get("TELEGRAM_STATE_PATH", "content/telegram_state.json")
 CHAT_CACHE = os.environ.get("TELEGRAM_CHAT_PATH", "content/telegram.json")
 
 # The only words that approve an episode. Exact matches after tidying, nothing else.
 APPROVE = ("post it", "approved", "haan", "haan post karo", "हाँ", "ok post")
-WINDOW_START, WINDOW_END = 12, 17          # he reviews between 12:00 and 17:00 IST
+# He approves whenever a script reaches him, so replies are read all day. The workflow only runs
+# between 08:00 and midnight IST, which is when he is awake to send them.
 
 
 def now():
@@ -80,6 +85,17 @@ def verdict(text):
     return "approve" if tidy(text) in APPROVE else "hold"
 
 
+def drop_from_queue(directory):
+    """A script that is not approved is not in the production queue."""
+    if not directory:
+        return
+    q = rl.load_queue()
+    keep = [e for e in q["episodes"] if not rl.same(e, directory) or e.get("status") == "posted"]
+    if len(keep) != len(q["episodes"]):
+        q["episodes"] = keep
+        rl.save_queue(q)
+
+
 def chat_id():
     env = os.environ.get("TELEGRAM_CHAT_ID")
     if env:
@@ -115,19 +131,16 @@ def names_in(text, row):
 def main():
     dry = "--dry-run" in sys.argv
     clock = now()
-    if not (WINDOW_START <= clock.hour < WINDOW_END):
-        print(f"{iso(clock)}: outside the review window ({WINDOW_START}:00-{WINDOW_END}:00 IST), nothing to read")
-        return 0
     if os.path.exists(HOLD):
         print(f"HOLD is set ({HOLD}); replies are not read")
         return 0
 
-    data = load(QUEUE, {"episodes": []})
-    rows = [e for e in data.get("episodes", []) if e.get("status") == "review"]
+    data = load(REVIEW, {"scripts": []})
+    rows = [e for e in data.get("scripts", []) if e.get("status") == "pending"]
     if not rows:
-        print("no script is in review: nothing to decide, nothing to read")
+        print("no script is waiting for his approval: nothing to decide, nothing to read")
         return 0
-    rows.sort(key=lambda e: parse(e.get("review_started_at")) or clock)
+    rows.sort(key=lambda e: parse(e.get("submitted_at") or e.get("review_started_at")) or clock)
     print("in review: " + ", ".join(e.get("dir", "?") for e in rows))
 
     tok = os.environ.get("TELEGRAM_BOT_TOKEN")
@@ -195,26 +208,29 @@ def main():
             print(f"would {'approve' if what == 'approve' else 'hold'} {target.get('dir')}")
             acted = what
             continue
+        words = f"in Telegram at {iso(sent_at) if sent_at else iso(now())}: {text.strip()[:200]}"
         if what == "approve":
             target["status"] = "approved"
             target["approved_at"] = iso(now())
             target["approved_by"] = "owner-telegram"
-            target["note"] = (f"approved in Telegram at {iso(sent_at) if sent_at else iso(now())}: "
-                              f"{text.strip()[:200]}")
-            meta = os.path.join(target.get("dir", ""), "meta.json")
-            if os.path.exists(meta):
-                target["approved_mtime"] = os.path.getmtime(meta)
+            target["note"] = "approved " + words
+            for k in ("held_at", "review_deadline"):
+                target.pop(k, None)
+            # the one place a script joins the production queue: his approval
+            rl.admit(target, "owner-telegram")
+            print(f"approved and queued: {target.get('dir')}")
         else:
-            target["status"] = "ready"
-            target["note"] = (f"held in Telegram at {iso(sent_at) if sent_at else iso(now())}: "
-                              f"{text.strip()[:200]}")
+            target["status"] = "held"
+            target["note"] = "held " + words
             target["held_at"] = iso(now())
             target.pop("review_deadline", None)
             target.pop("approved_at", None)
             target.pop("approved_by", None)
+            drop_from_queue(target.get("dir", ""))
+            print(f"held, not queued: {target.get('dir')}")
         acted = what
     if acted and not dry:
-        save(QUEUE, data)
+        save(REVIEW, data)
     state["offset"] = offset
     state["last_read_at"] = iso(now())
     if not dry:

@@ -1,29 +1,32 @@
 #!/usr/bin/env python3
 """The review loop for Bharat Unfolded.
 
-A script that passes the gates goes into review instead of straight to posting. The owner sees it
-on the Notion queue page and can edit the text there. The window is five hours, same day: the draft
-goes up by 12:00 IST and the deadline is 17:00 IST. If he says nothing, the deadline passes and the
-item is approved automatically, so the queue stays first in, first out and nothing waits on him
-forever. Anything that is not approval - an explicit hold, or an edit to the script - stops the
-episode posting that day: it goes back to the queue for the revision and takes the next day's slot.
-Nothing posts without either his approval or the deadline passing; gate() is the check the post run
-makes, in code, before it builds anything.
+Two lists, and the difference between them is the whole rule:
 
-States: review -> approved -> posted. HOLD (a file called content/HOLD in the repo) stops every
-automatic approval, the same way it stops the daily build.
+  content/review.json   scripts waiting for his decision. The panel and the writer put a script here.
+                        Nothing here is in production and nothing here can post.
+  content/queue.json    the production queue: scripts he approved, in the order he approved them, and
+                        the ones already posted. A row appears here only when he approves a script.
+
+He is sent each script as its own Telegram message, with the text and how to approve it, whenever it
+is ready - several can be waiting at once and none of them expires. His approval is the only thing
+that admits a script to the queue; anything else he says holds it and his words are kept with it. The
+17:00 post takes the oldest approved script. gate() is the check the post run makes, in code, before
+it spends anything.
+
+HOLD (a file called content/HOLD in the repo) stops everything automatic.
 
 Usage:
-  review_loop.py submit  <dir> [--deadline 17:00] [--hours 5] [--title T]
-  review_loop.py gate    [<dir>]        exit 0 = post it (prints the dir), 2 = not approved yet,
-                                        3 = held or HOLD set, 4 = nothing to post
-  review_loop.py hold    <dir> [--note TEXT]   his answer was not approval: back to the queue
+  review_loop.py submit  <dir> [--hours 5] [--deadline 17:00] [--title T]   review request, not a queue add
+  review_loop.py approve <dir> --by owner [--note TEXT]   the only way into the queue
+  review_loop.py hold    <dir> [--note TEXT]              his answer was not approval: out of the queue
+  review_loop.py fail    <dir> [--note TEXT]              a content gate rejected the script; parked
+  review_loop.py gate    [<dir>]        exit 0 = post it (prints the dir), 2 = waiting for his approval,
+                                        3 = held or HOLD set, 4 = nothing approved to post
   review_loop.py list
-  review_loop.py approve <dir> --by owner|auto [--note TEXT]
-  review_loop.py auto    [--dry-run]
-  review_loop.py next
-  review_loop.py notify  <dir> [--page-id ID]   Notion comment plus a Telegram alert; exit 3 if the
-                                                alert could not be sent
+  review_loop.py next                   the next approved script, oldest approval first
+  review_loop.py notify  <dir> [--page-id ID]   Notion comment plus the Telegram alert with the script;
+                                                exit 3 if the alert could not be sent
   review_loop.py ping    [--text T]             one test alert through the same path
 """
 import argparse, json, os, sys, urllib.request
@@ -31,6 +34,7 @@ from datetime import datetime, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30))
 QUEUE = os.environ.get("QUEUE_PATH", "content/queue.json")
+REVIEW = os.environ.get("REVIEW_PATH", "content/review.json")
 HOLD = os.environ.get("HOLD_PATH", "content/HOLD")
 
 
@@ -51,25 +55,52 @@ def parse(s):
         return None
 
 
-def load():
-    if not os.path.exists(QUEUE):
-        return {"episodes": []}
-    with open(QUEUE, encoding="utf-8") as f:
+def load(path=None, fallback=None):
+    path = path or QUEUE
+    if not os.path.exists(path):
+        return fallback if fallback is not None else {"episodes": []}
+    with open(path, encoding="utf-8") as f:
         data = json.load(f)
-    data.setdefault("episodes", [])
     return data
 
 
-def save(data):
-    with open(QUEUE, "w", encoding="utf-8") as f:
+def save(data, path=None):
+    path = path or QUEUE
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
 
 
+def load_queue():
+    data = load(QUEUE, {"episodes": []})
+    data.setdefault("episodes", [])
+    return data
+
+
+def save_queue(data):
+    save(data, QUEUE)
+
+
+def load_review():
+    data = load(REVIEW, {"scripts": []})
+    data.setdefault("scripts", [])
+    return data
+
+
+def save_review(data):
+    save(data, REVIEW)
+
+
+def same(entry, key):
+    a, b = entry.get("dir", "").rstrip("/"), str(key or "").rstrip("/")
+    return a == b or os.path.basename(a) == os.path.basename(b)
+
+
 def find(data, key):
-    key = key.rstrip("/")
-    for e in data["episodes"]:
-        if e.get("dir", "").rstrip("/") == key or os.path.basename(e.get("dir", "")) == os.path.basename(key):
+    """A queue row, or a review entry: both are keyed by the episode folder."""
+    for e in data.get("episodes", []) + data.get("scripts", []):
+        if same(e, key):
             return e
     return None
 
@@ -81,6 +112,13 @@ def hours_left(e):
     return round((dl - now()).total_seconds() / 3600, 1)
 
 
+def hours_since(stamp):
+    t = parse(stamp)
+    if not t:
+        return None
+    return round((now() - t).total_seconds() / 3600, 1)
+
+
 def deadline_at(hhmm):
     """Today at HH:MM IST, or tomorrow when that time has already gone."""
     hh, mm = [int(x) for x in str(hhmm).split(":")]
@@ -90,106 +128,168 @@ def deadline_at(hhmm):
     return dl
 
 
+def script_sha(directory):
+    path = os.path.join(directory or "", "script.json")
+    if not os.path.exists(path):
+        return None
+    import hashlib
+    with open(path, "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:16]
+
+
+def admit(e, by, words=None):
+    """Put a script in the production queue. This is called from exactly one place: his approval."""
+    q = load_queue()
+    row = find(q, e["dir"])
+    if row is None:
+        row = {"dir": e["dir"].rstrip("/")}
+        q["episodes"].append(row)
+    row["status"] = "approved"
+    row["approved_at"] = e.get("approved_at") or iso(now())
+    row["approved_by"] = by
+    if e.get("title"):
+        row["title"] = e["title"]
+    if e.get("note"):
+        row["note"] = e["note"]
+    for k in ("held_at", "failed_at", "review_deadline"):
+        row.pop(k, None)
+    meta = os.path.join(row["dir"], "meta.json")
+    if os.path.exists(meta):
+        row["approved_mtime"] = os.path.getmtime(meta)
+    save_queue(q)
+    return row
+
+
 def cmd_submit(a):
-    data = load()
-    e = find(data, a.dir) or {}
-    if e.get("status") == "posted":
-        print(f"{e['dir']} is already posted; not putting it back in review")
+    q = load_queue()
+    row = find(q, a.dir)
+    if row is not None and row.get("status") == "posted":
+        print(f"{row['dir']} is already posted; not putting it back in review")
         return 1
-    if not e:
+    r = load_review()
+    e = find(r, a.dir)
+    if e is None:
         e = {"dir": a.dir.rstrip("/")}
-        data["episodes"].append(e)
+        r["scripts"].append(e)
     if a.title:
         e["title"] = a.title
-    e["status"] = "review"
-    e["review_started_at"] = iso(now())
+    e["status"] = "pending"
+    e["submitted_at"] = iso(now())
+    e["review_started_at"] = e["submitted_at"]      # older readers use this name
     dl = deadline_at(a.deadline) if a.deadline else now() + timedelta(hours=a.hours)
-    e["review_deadline"] = iso(dl)
-    e["approved_at"] = None
-    e["approved_by"] = None
-    e.pop("note", None)
-    save(data)
-    left = round((dl - now()).total_seconds() / 3600, 1)
-    print(f"{e['dir']}: in review until {e['review_deadline']} ({left}h)")
+    e["review_deadline"] = iso(dl)                   # information only: nothing approves itself
+    e["script_sha"] = script_sha(e["dir"])
+    for k in ("approved_at", "approved_by", "held_at", "note", "no_alert"):
+        e.pop(k, None)
+    save_review(r)
+    # A script being reviewed is not approved, so it must not be sitting in the production queue.
+    if row is not None and row.get("status") != "posted":
+        q["episodes"] = [x for x in q["episodes"] if not same(x, e["dir"])]
+        save_queue(q)
+        print(f"removed {e['dir']} from the production queue: it is in review, not approved")
+    print(f"{e['dir']}: waiting for his approval, NOT in the production queue")
     return 0
 
 
 def cmd_list(a):
-    data = load()
-    rows = [e for e in data["episodes"] if e.get("status") in ("review", "approved")]
-    if not rows:
-        print("nothing waiting: no scripts in review and none approved")
+    r = load_review()
+    rows = [e for e in r["scripts"] if e.get("status") != "posted"]
+    q = load_queue()
+    approved = sorted([e for e in q["episodes"] if e.get("status") == "approved"],
+                      key=lambda e: parse(e.get("approved_at")) or now())
+    if not rows and not approved:
+        print("nothing waiting: no script in review and nothing approved")
         return 0
-    for e in rows:
-        left = hours_left(e)
-        if e["status"] == "review":
-            when = f"{left}h left" if left is not None and left > 0 else "deadline passed, waiting for auto-approve"
+    for e in sorted(rows, key=lambda e: parse(e.get("submitted_at")) or now()):
+        if e.get("status") == "approved":
+            continue                      # listed below, in the order they will post
+        waited = hours_since(e.get("submitted_at"))
+        when = f", {waited}h ago" if waited is not None else ""
+        if e.get("status") == "pending":
+            print(f"{'pending':9s} {os.path.basename(e['dir']):34s} sent to him{when}")
         else:
-            when = f"approved by {e.get('approved_by')} at {e.get('approved_at')}"
-        print(f"{e['status']:9s} {os.path.basename(e['dir']):32s} {when}")
+            print(f"{e.get('status', '?'):9s} {os.path.basename(e['dir']):34s} {e.get('note', '')[:70]}")
+    for i, e in enumerate(approved, 1):
+        print(f"{'queue %d' % i:9s} {os.path.basename(e['dir']):34s} approved by {e.get('approved_by')} "
+              f"at {e.get('approved_at')}")
+    if approved:
+        print(f"\nthe 17:00 post takes {approved[0]['dir']}")
     return 0
 
 
 def cmd_approve(a):
-    data = load()
-    e = find(data, a.dir)
-    if not e:
-        print(f"no queue row for {a.dir}", file=sys.stderr)
-        return 1
-    if e.get("status") == "posted":
-        print(f"{e['dir']} is already posted")
-        return 0
+    r = load_review()
+    e = find(r, a.dir)
+    if e is None:
+        # an episode that predates the review file can still be approved by name
+        row = find(load_queue(), a.dir)
+        if row is None:
+            print(f"{a.dir} is neither in review nor in the queue: nothing to approve", file=sys.stderr)
+            return 1
+        e = {"dir": row["dir"], "title": row.get("title", "")}
+        r["scripts"].append(e)
+    if e.get("status") == "approved" and e.get("approved_at"):
+        print(f"{e['dir']} was already approved at {e['approved_at']}; keeping its place in the queue")
+    else:
+        e["approved_at"] = iso(now())
     e["status"] = "approved"
-    e["approved_at"] = iso(now())
     e["approved_by"] = a.by
-    meta = os.path.join(e.get("dir", ""), "meta.json")
-    if os.path.exists(meta):
-        e["approved_mtime"] = os.path.getmtime(meta)
     if a.note:
         e["note"] = a.note
-    save(data)
-    print(f"{e['dir']}: approved by {a.by}")
+    e.pop("held_at", None)
+    e.pop("review_deadline", None)
+    save_review(r)
+    row = admit(e, a.by)
+    print(f"{e['dir']}: approved by {a.by}, added to the production queue at {row['approved_at']}")
     return 0
 
 
-def cmd_auto(a):
-    if os.path.exists(HOLD):
-        print(f"HOLD is set ({HOLD}); nothing is approved automatically")
-        return 0
-    data = load()
-    due = []
-    for e in data["episodes"]:
-        if e.get("status") != "review":
-            continue
-        if owner_edited_since_review(e):
-            continue
-        if e.get("no_alert"):
-            print(f"skipped {e['dir']}: its alert never reached him, so the deadline default does not apply")
-            continue
-        dl = parse(e.get("review_deadline"))
-        if dl and dl <= now():
-            due.append((dl, e))
-    due.sort(key=lambda x: x[0])          # oldest deadline first: first in, first out
-    if not due:
-        print("nothing past its review deadline")
-        return 0
-    for dl, e in due:
-        e["status"] = "approved"
-        e["approved_at"] = iso(now())
-        e["approved_by"] = "auto"
-        e["note"] = f"no feedback by {iso(dl)}, approved on the five-hour default"
-        print(f"{'would approve' if a.dry_run else 'approved'} {e['dir']} (deadline was {iso(dl)})")
-    if not a.dry_run:
-        save(data)
+def cmd_hold(a):
+    r = load_review()
+    e = find(r, a.dir)
+    if e is None:
+        print(f"{a.dir} is not in review: nothing to hold", file=sys.stderr)
+        return 1
+    e["status"] = "held"
+    e["held_at"] = iso(now())
+    e["note"] = "held: " + (a.note or "his answer was not approval")
+    e.pop("approved_at", None)
+    e.pop("approved_by", None)
+    e.pop("review_deadline", None)
+    save_review(r)
+    q = load_queue()
+    row = find(q, e["dir"])
+    if row is not None and row.get("status") != "posted":
+        q["episodes"] = [x for x in q["episodes"] if not same(x, e["dir"])]
+        save_queue(q)
+    print(f"{e['dir']}: held, out of the production queue; his words are with the script")
     return 0
 
 
-def owner_edited_since_review(e):
-    """An edit to the script on the page is an answer, and it is not approval: the words changed.
-    After an explicit approval only a later edit counts, so approving the version he just edited
-    still posts."""
-    started = parse(e.get("review_started_at"))
-    if not started:
+def cmd_fail(a):
+    r = load_review()
+    e = find(r, a.dir)
+    if e is None:
+        e = {"dir": a.dir.rstrip("/")}
+        r["scripts"].append(e)
+    e["status"] = "failed"
+    e["failed_at"] = iso(now())
+    e["note"] = a.note or "a content gate rejected it"
+    save_review(r)
+    q = load_queue()
+    row = find(q, e["dir"])
+    if row is not None and row.get("status") != "posted":
+        q["episodes"] = [x for x in q["episodes"] if not same(x, e["dir"])]
+        save_queue(q)
+    print(f"{e['dir']}: parked as failed ({e['note']}); it is not in the production queue")
+    return 0
+
+
+def edited_after_approval(e):
+    """He approved a script. If the script changed after that, the approval was for other words and
+    the episode must not post on it."""
+    approved_mtime = e.get("approved_mtime")
+    if approved_mtime is None:
         return False
     meta = os.path.join(e.get("dir", ""), "meta.json")
     if not os.path.exists(meta):
@@ -201,101 +301,68 @@ def owner_edited_since_review(e):
         return False
     if not m.get("owner_edited"):
         return False
-    edited = os.path.getmtime(meta)
-    approved_mtime = e.get("approved_mtime")
-    if e.get("status") == "approved" and approved_mtime is not None:
-        return edited > float(approved_mtime) + 1
-    return datetime.fromtimestamp(edited, IST) >= started
+    return os.path.getmtime(meta) > float(approved_mtime) + 1
 
 
 def cmd_gate(a):
     """The check the post run makes before it spends anything. Exit 0 means: build and post this
-    episode. Anything else means nothing posts today, and the reason is printed."""
+    episode. Anything else means nothing posts, and the reason is printed."""
     if os.path.exists(HOLD):
         print(f"HOLD is set ({HOLD}); nothing posts")
         return 3
-    data = load()
+    q = load_queue()
     if a.dir:
-        row = find(data, a.dir)
+        row = find(q, a.dir)
         if row is None:
-            print(f"no queue row for {a.dir}")
+            s = find(load_review(), a.dir)
+            if s is not None and s.get("status") == "pending":
+                print(f"{s['dir']} is waiting for his approval and is not in the production queue")
+                return 2
+            print(f"{a.dir} is not in the production queue (nothing is queued without his approval)")
             return 4
         rows = [row]
     else:
-        approved = [e for e in data["episodes"] if e.get("status") == "approved"]
+        approved = [e for e in q["episodes"] if e.get("status") == "approved"]
         approved.sort(key=lambda e: parse(e.get("approved_at")) or now())
-        if approved:
-            rows = [approved[0]]
-        else:
-            waiting = [e for e in data["episodes"] if e.get("status") == "review" and not e.get("no_alert")]
-            silent = [e for e in data["episodes"] if e.get("status") == "review" and e.get("no_alert")]
-            if not waiting and silent:
-                print(f"{silent[0]['dir']}: the alert never reached him ({silent[0].get('no_alert')}), so "
-                      "the deadline default does not apply; it posts only if he approves it")
+        if not approved:
+            pending = [e for e in load_review()["scripts"] if e.get("status") == "pending"]
+            if pending:
+                print("%d script(s) waiting for his approval (%s): nothing posts until he approves one"
+                      % (len(pending), ", ".join(os.path.basename(e["dir"]) for e in pending)))
                 return 2
-            if not waiting:
-                print("nothing approved and nothing in review: nothing posts today")
-                return 4
-            rows = sorted(waiting, key=lambda e: parse(e.get("review_deadline")) or now())[:1]
+            print("nothing approved in the queue: nothing posts")
+            return 4
+        rows = [approved[0]]
     e = rows[0]
     if e.get("status") == "posted":
         print(f"{e['dir']} is already posted")
         return 4
-    if owner_edited_since_review(e):
-        e["status"] = "ready"
-        e["note"] = "held for revision: the script was edited on the page after the review began"
+    if edited_after_approval(e):
+        e["status"] = "held"
+        e["note"] = "held for revision: the script was edited after he approved it"
         e["held_at"] = iso(now())
-        e.pop("review_deadline", None)
-        save(data)
-        print(f"{e['dir']}: the script was edited on the page and not approved since, so it is held, "
-              "not posted")
+        e.pop("approved_at", None)
+        e.pop("approved_by", None)
+        save_queue(q)
+        r = load_review()
+        s = find(r, e["dir"])
+        if s is not None:
+            s["status"] = "held"
+            s["note"] = e["note"]
+            s["held_at"] = e["held_at"]
+            save_review(r)
+        print(f"{e['dir']}: the script changed after he approved it, so it is held, not posted")
         return 3
     if e.get("status") == "approved":
         print(e["dir"])
         return 0
-    if e.get("status") == "review" and e.get("no_alert"):
-        print(f"{e['dir']}: the alert never reached him ({e.get('no_alert')}), so the deadline default "
-              "does not apply; it posts only if he approves it")
-        return 2
-    if e.get("status") == "review":
-        dl = parse(e.get("review_deadline")) or now()
-        if dl <= now():
-            e["status"] = "approved"
-            e["approved_at"] = iso(now())
-            e["approved_by"] = "auto"
-            e["note"] = f"no reply by {iso(dl)}, approved on the five-hour default"
-            save(data)
-            print(e["dir"])
-            return 0
-        print(f"{e['dir']} is in review until {iso(dl)}; not approved and the deadline has not passed")
-        return 2
-    print(f"{e['dir']} is {e.get('status')}; not approved")
+    print(f"{e['dir']} is {e.get('status')}, not approved; nothing posts")
     return 3
 
 
-def cmd_hold(a):
-    data = load()
-    e = find(data, a.dir)
-    if not e:
-        print(f"no queue row for {a.dir}", file=sys.stderr)
-        return 1
-    if e.get("status") == "posted":
-        print(f"{e['dir']} is already posted")
-        return 0
-    e["status"] = "ready"
-    e["note"] = "held for revision: " + (a.note or "his answer was not approval")
-    e["held_at"] = iso(now())
-    e.pop("review_deadline", None)
-    e.pop("approved_at", None)
-    e.pop("approved_by", None)
-    save(data)
-    print(f"{e['dir']}: held for revision, back in the queue for the next slot")
-    return 0
-
-
 def cmd_next(a):
-    data = load()
-    rows = [e for e in data["episodes"] if e.get("status") == "approved"]
+    q = load_queue()
+    rows = [e for e in q["episodes"] if e.get("status") == "approved"]
     if not rows:
         print("")
         return 0
@@ -405,32 +472,27 @@ def episode_page_url(e):
     return QUEUE_PAGE_URL
 
 
-def deadline_text(e):
-    """The deadline the way a person says it, not as a raw timestamp."""
-    dl = parse(e.get("review_deadline"))
-    if not dl:
-        return "the deadline"
-    today = now().date()
-    if dl.date() == today:
-        return dl.strftime("%H:%M IST today")
-    if dl.date() == today + timedelta(days=1):
-        return dl.strftime("%H:%M IST tomorrow")
-    return dl.strftime("%H:%M IST on %-d %b")
+def queue_position(e):
+    """How many approved scripts are ahead of this one. Said plainly so he knows where it stands."""
+    q = load_queue()
+    ahead = [x for x in q["episodes"] if x.get("status") == "approved" and not same(x, e["dir"])]
+    return len(ahead)
 
 
 def cmd_notify(a):
-    data = load()
-    e = find(data, a.dir)
-    if not e:
-        print(f"no queue row for {a.dir}", file=sys.stderr)
+    r = load_review()
+    e = find(r, a.dir)
+    if e is None:
+        print(f"{a.dir} is not in review", file=sys.stderr)
         return 1
     page = a.page_id or os.environ.get("NOTION_PAGE_ID", "")
     title = e.get("title") or os.path.basename(e["dir"])
-    left = hours_left(e)
-    tail = (f'Reply "post it" to approve it. Any other reply holds it, and your words go on the '
-            f"queue note.\n"
-            f"No reply by {deadline_text(e)} and it is approved automatically"
-            + (f" ({left}h left)." if left else "."))
+    ahead = queue_position(e)
+    tail = ('Reply "post it" to approve it. Any other reply holds it, and your words stay with the '
+            "script.\n"
+            "Nothing enters the production queue until you approve it. The 17:00 post takes the next "
+            "script you have approved, oldest approval first."
+            + (f"\n{ahead} approved script(s) are ahead of this one." if ahead else ""))
     url = episode_page_url(e)
     # the Notion comment is short: the script is already on that page
     text = f"Script ready for review: {title}\n{url}\n{tail}"
@@ -453,17 +515,17 @@ def cmd_notify(a):
         sent.append("telegram %d message(s): %s" % (len(parts), "; ".join(ids)))
     print("notified via " + (", ".join(sent) if sent else "nothing: no NOTION_API_KEY and no working Telegram"))
     if not ok:
-        # Loud on purpose: a draft nobody is told about is the failure this window exists to avoid,
-        # so the run goes red rather than reporting a quiet success. It also blocks the silent
-        # auto-approval: he cannot be asked for an answer he was never told to give.
+        # Loud on purpose: a script nobody was told about is the failure this whole loop exists to
+        # avoid, so the run goes red rather than reporting a quiet success.
         e["no_alert"] = detail
-        save(data)
+        save_review(r)
         print("ALERT NOT SENT: " + detail, file=sys.stderr)
-        print("The draft is on the page, but the deadline default will not approve it without an "
-              "alert. It needs his explicit approval, or a working alert and a fresh deadline.")
+        print("The script is on disk, but he was not told about it. It stays out of the queue until "
+              "he approves it, and he cannot approve what he never saw: fix the alert and submit again.")
         return 3
     e.pop("no_alert", None)
-    save(data)
+    e["alerted_at"] = iso(now())
+    save_review(r)
     return 0
 
 
@@ -522,9 +584,9 @@ def main():
     s = sub.add_parser("submit"); s.add_argument("dir"); s.add_argument("--hours", type=float, default=5); s.add_argument("--deadline"); s.add_argument("--title"); s.set_defaults(fn=cmd_submit)
     s = sub.add_parser("list"); s.set_defaults(fn=cmd_list)
     s = sub.add_parser("approve"); s.add_argument("dir"); s.add_argument("--by", default="owner"); s.add_argument("--note"); s.set_defaults(fn=cmd_approve)
-    s = sub.add_parser("auto"); s.add_argument("--dry-run", action="store_true"); s.set_defaults(fn=cmd_auto)
-    s = sub.add_parser("gate"); s.add_argument("dir", nargs="?", default=""); s.set_defaults(fn=cmd_gate)
     s = sub.add_parser("hold"); s.add_argument("dir"); s.add_argument("--note"); s.set_defaults(fn=cmd_hold)
+    s = sub.add_parser("fail"); s.add_argument("dir"); s.add_argument("--note"); s.set_defaults(fn=cmd_fail)
+    s = sub.add_parser("gate"); s.add_argument("dir", nargs="?", default=""); s.set_defaults(fn=cmd_gate)
     s = sub.add_parser("next"); s.set_defaults(fn=cmd_next)
     s = sub.add_parser("notify"); s.add_argument("dir"); s.add_argument("--page-id"); s.set_defaults(fn=cmd_notify)
     s = sub.add_parser("ping"); s.add_argument("--text"); s.set_defaults(fn=cmd_ping)

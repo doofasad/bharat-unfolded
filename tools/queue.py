@@ -6,13 +6,16 @@ script.json, meta.json and scenes.json; the job fetches the photos, makes the
 voice, renders, runs every gate and posts the result.
 
 Status values
-  ready    queued, built on the next free day
+  approved he approved the script in review; this is the production queue, oldest approval first
   posted   already public, with the YouTube link recorded
-  failed   a content gate rejected it; needs a fix before it runs again
+  failed   a content gate rejected it after it was approved; needs a fix before it runs again
+
+A row appears here only when he approves a script (tools/review_loop.py approve, or his Telegram
+reply). Drafting a script does NOT queue it: it goes to content/review.json and waits for him.
 
 Commands
-  next                     print the folder of the next ready episode
-  draft-next               draft the next unused topic seed, then queue it
+  next                     print the folder of the next approved episode
+  draft-next               draft the next unused topic seed; prints the folder, queues nothing
   mark-posted DIR [URL]    record a published episode (also stamps today's slot)
   mark-failed DIR [NOTE]   park an episode after a content gate rejected it
   add DIR TITLE            queue an episode
@@ -21,6 +24,7 @@ Commands
 import datetime
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -62,7 +66,7 @@ def cmd_next(queue, state):
         print("today's slot is already used by %s" % state.get("last_dir", "an episode"), file=sys.stderr)
         return 3
     for entry in queue["episodes"]:
-        if entry.get("status") != "ready":
+        if entry.get("status") != "approved":
             continue
         folder = os.path.join(ROOT, entry["dir"])
         missing = [f for f in FILES if not os.path.exists(os.path.join(folder, f))]
@@ -71,11 +75,14 @@ def cmd_next(queue, state):
             continue
         print(entry["dir"])
         return 0
-    print("no ready episode in the queue", file=sys.stderr)
+    print("no approved episode in the queue", file=sys.stderr)
     return 3
 
 
 def cmd_draft_next():
+    """Draft one script from the next unused seed. The folder goes to stdout, the writer's own output
+    to stderr, so the caller can capture the one line it needs. Nothing is queued here: a new script
+    waits in content/review.json until he approves it."""
     seeds = sorted(f for f in os.listdir(TOPICS) if f.endswith(".json")) if os.path.isdir(TOPICS) else []
     for name in seeds:
         path = os.path.join(TOPICS, name)
@@ -83,8 +90,18 @@ def cmd_draft_next():
         if seed.get("used"):
             continue
         print("drafting from %s" % path, file=sys.stderr)
-        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "draft_episode.py"), path])
-        return r.returncode
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "draft_episode.py"), path],
+                           capture_output=True, text=True)
+        sys.stderr.write(r.stdout or "")
+        sys.stderr.write(r.stderr or "")
+        if r.returncode != 0:
+            return r.returncode
+        m = re.search(r"^drafted (\S+) ", r.stdout or "", re.M)
+        if not m:
+            print("the writer reported success but named no folder", file=sys.stderr)
+            return 1
+        print(m.group(1))
+        return 0
     print("no unused topic seed left in content/topics", file=sys.stderr)
     return 4
 
@@ -153,11 +170,15 @@ def main():
         for entry in queue["episodes"]:
             print("%-9s %-28s %-12s %s" % (entry.get("status"), entry["dir"], entry.get("posted_at", ""), entry.get("video_url", "") or entry.get("note", "")))
         print("last post: %s %s" % (state.get("last_post_date", "-"), state.get("last_video_url", "")))
-        ready = sum(1 for e in queue["episodes"] if e.get("status") == "ready")
+        approved = sum(1 for e in queue["episodes"] if e.get("status") == "approved")
+        waiting = 0
+        review = load(os.path.join(ROOT, "content", "review.json"), {"scripts": []})
+        waiting = sum(1 for e in review.get("scripts", []) if e.get("status") == "pending")
         seeds = 0
         if os.path.isdir(TOPICS):
             seeds = sum(1 for f in os.listdir(TOPICS) if f.endswith(".json") and not load(os.path.join(TOPICS, f), {}).get("used"))
-        print("ready episodes: %d, unused topic seeds: %d, days of runway: %d" % (ready, seeds, ready + seeds))
+        print("approved and waiting to post: %d, scripts waiting for his approval: %d, unused topic seeds: %d"
+              % (approved, waiting, seeds))
         return 0
 
     print("unknown command: %s" % cmd, file=sys.stderr)

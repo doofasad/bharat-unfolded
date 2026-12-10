@@ -1,21 +1,20 @@
 name: 0-daily
 
 # The 17:00 IST post run for Bharat Unfolded.
-# The draft, its gates and the review alert happen in 0a-draft by 12:00 IST. This run only posts an
-# episode the review loop has cleared: the owner approved it, or the 17:00 deadline passed with no
-# answer. It then makes the voice, renders, runs the build gates and posts public to Funda Mentality.
-# Nothing is published if any gate fails or if the episode is not cleared to post.
+# The draft, its gates and the review request happen in 0a-draft in the morning. This run posts only a
+# script the owner approved: his approval is the only way a script enters the production queue, and
+# the post takes the oldest approval first. It then makes the voice, renders, runs the build gates and
+# posts public to Funda Mentality. Nothing is published if any gate fails or if nothing is approved.
 
 on:
   schedule:
-    # 17:02 IST, two minutes after the review deadline, so the gate always runs after 17:00 and never
-    # two minutes before it. GitHub can start a scheduled run slightly late, never early.
+    # 17:02 IST. GitHub can start a scheduled run slightly late, never early.
     - cron: '32 11 * * *'      # 11:32 UTC = 17:02 IST, every day
     - cron: '50 11 * * *'      # 11:50 UTC = 17:20 IST, second chance if GitHub skips the first
   workflow_dispatch:
     inputs:
       episode:
-        description: "Force one episode folder (blank = next ready in the queue)"
+        description: "Force one episode folder (blank = the oldest approved script)"
         default: ""
       post:
         description: "yes = publish after the gates pass, no = build and stop"
@@ -91,10 +90,10 @@ jobs:
           ffprobe -version | head -1
       - run: pip install pillow numpy openpyxl
 
-      - name: Gate 0 - approved to post, or the five hour deadline has passed
-        # Nothing is built or spent here until the review loop says this episode may post: either the
-        # owner approved it, or the 17:00 deadline passed with no answer. An explicit hold, or an edit
-        # to the script on the page, stops the day's post in code, not in a prompt.
+      - name: Gate 0 - he approved this script
+        # Nothing is built or spent here until the review loop says this episode may post, and the only
+        # thing that puts a script in the queue is his approval. A hold, or an edit to the script after
+        # he approved it, stops the day's post in code, not in a prompt.
         id: pick
         run: |
           set +e
@@ -111,7 +110,7 @@ jobs:
               ;;
             2)
               echo "**Not posted.** $EP" >> "$GITHUB_STEP_SUMMARY"
-              echo "Nothing posts until he approves it or the deadline passes." >> "$GITHUB_STEP_SUMMARY"
+              echo "Nothing posts until he approves a script. Approval is not tied to this slot: it posts on the next run after he says yes." >> "$GITHUB_STEP_SUMMARY"
               ;;
             3)
               echo "**Held, nothing posts today.** $EP" >> "$GITHUB_STEP_SUMMARY"

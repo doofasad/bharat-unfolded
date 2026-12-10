@@ -1,0 +1,21 @@
+{
+ "scripts": [
+  {
+   "dir": "episodes/03-atal-tunnel",
+   "title": "Atal Tunnel: The Highway That Cuts Through a Himalayan Pass | Bharat Unfolded #Shorts",
+   "status": "approved",
+   "submitted_at": "2026-12-10T16:01:00+05:30",
+   "review_started_at": "2026-12-10T16:01:00+05:30",
+   "approved_at": "2026-12-10T16:01:00+05:30",
+   "approved_by": "owner",
+   "note": "approved by him on 2026-12-10: \"i dont have any problem with script.. no changes further\" (review_override.json pins the script hash)"
+  },
+  {
+   "dir": "episodes/05-bogibeel-bridge",
+   "title": "Bogibeel Bridge: Train Below, Road Above | Bharat Unfolded #Shorts",
+   "status": "failed",
+   "failed_at": "2026-12-10T02:54:00+05:30",
+   "note": "gate review failed on 2026-12-10; parked, not in the production queue, needs a redraft"
+  }
+ ]
+}
