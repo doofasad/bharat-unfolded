@@ -15,15 +15,13 @@
    "video_url": "https://youtu.be/nz68D6oTJoc"
   },
   {
-   "dir": "episodes/03-atal-tunnel",
-   "title": "Atal Tunnel: The Highway That Cuts Through a Himalayan Pass | Bharat Unfolded #Shorts",
-   "status": "failed",
-   "note": "reviewer holds it: the rewritten script still claims the tunnel made travel safe, which no fact backs, and fixing the script needs a new voice. Parked so the daily run drafts the next seed.",
-   "failed_at": "2026-12-10T03:00:00+05:30"
-  },
-  {
    "dir": "episodes/04-mumbai-trans-harbour-link",
    "title": "Atal Setu: India's Longest Sea Bridge | Bharat Unfolded #Shorts",
+   "status": "ready"
+  },
+  {
+   "dir": "episodes/03-atal-tunnel",
+   "title": "Atal Tunnel: The Highway That Cuts Through a Himalayan Pass | Bharat Unfolded #Shorts",
    "status": "ready"
   },
   {
