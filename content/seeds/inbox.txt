@@ -1,0 +1,4 @@
+# Ideas to feed the seed tool, one per line: Topic name as it appears on English Wikipedia
+# Optional: Topic name | what the story is about
+# Lines starting with # are ignored. Accepted topics are removed automatically; rejected ones
+# stay here with the reason in the run summary, so you can reword them.
