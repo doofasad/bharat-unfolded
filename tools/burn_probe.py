@@ -174,10 +174,11 @@ def main():
     print("drafting, paid writer path      Rs %.2f a day, Rs %.0f a month" % (paid_path * per_day, paid_path * per_day * 30))
     print("drafting, gemini base path      Rs %.2f a day, Rs %.0f a month" % (free_path * per_day, free_path * per_day * 30))
     print("speech, one posted episode      Rs %.2f a day, Rs %.0f a month" % (speech, speech * 30))
-    print("all in, paid writer path        Rs %.2f a day, Rs %.0f a month"
-          % ((paid_path + speech) * per_day, (paid_path + speech) * per_day * 30))
-    print("all in, gemini base path        Rs %.2f a day, Rs %.0f a month"
-          % ((free_path + speech) * per_day, (free_path + speech) * per_day * 30))
+    # drafting happens per draft, speech happens once per posted episode: the day's total is
+    # per_day drafts plus one voice, not five voices
+    paid_day, free_day = paid_path * per_day + speech, free_path * per_day + speech
+    print("all in, paid writer path        Rs %.2f a day, Rs %.0f a month" % (paid_day, paid_day * 30))
+    print("all in, gemini base path        Rs %.2f a day, Rs %.0f a month" % (free_day, free_day * 30))
     if failed:
         print("\nnot measured: " + "; ".join(failed))
         return 2
