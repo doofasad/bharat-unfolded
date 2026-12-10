@@ -65,7 +65,7 @@ def call_groq(system, user):
     p = post_json("https://api.groq.com/openai/v1/chat/completions",
                   # gpt-oss-120b is a reasoning model: without reasoning_effort none its thinking
                   # eats the token budget and content comes back empty.
-                  {"model": GROQ_MODEL, "temperature": 0.5, "max_tokens": 3000, "reasoning_effort": "none",
+                  {"model": GROQ_MODEL, "temperature": 0.5, "max_tokens": 3000, "reasoning_effort": "low",
                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]},
                   {"Authorization": "Bearer " + key, "Content-Type": "application/json"})
     text = p["choices"][0]["message"].get("content") or ""
