@@ -217,7 +217,7 @@ def commons_photos(query, want=3):
 PROMPT = """You research stories for 'Bharat Unfolded', a Hindi YouTube Shorts series about India's
 engineering, infrastructure, science and history. The audience is Indian and the tone is calm and factual.
 
-Give me %d NEW story candidates as JSON and nothing else, no markdown. Each one:
+Give me ONE new story as a single JSON object and nothing else, no markdown, no array:
 
 {"slug":"two-or-three-english-words", "title":"<English YouTube title, under 90 characters, ends with ' | Bharat Unfolded #Shorts'>",
  "title_main":"<2-4 Hindi words>", "title_sub":"<2-4 Hindi words>", "angle":"<one English sentence: what the story is>",
@@ -226,15 +226,16 @@ Give me %d NEW story candidates as JSON and nothing else, no markdown. Each one:
            "sources":[{"url":"<page 1>","publisher":"<publisher 1>"},{"url":"<page 2>","publisher":"<publisher 2>"}]}]}
 
 Rules, and a story that breaks one is discarded before it reaches the queue:
-- 4 to 6 facts per story. Every fact needs TWO DIFFERENT publishers. Prefer official pages (PIB,
-  a ministry, the project's own site, an official authority, Wikipedia) over news.
+- 4 to 6 facts. Every fact needs TWO DIFFERENT publishers. Prefer official pages (PIB, a ministry,
+  the project's own site, an official authority, Wikipedia) over news.
 - No politics, no religion, no disputes, nothing about a living person's reputation.
 - Never invent a URL. Use pages that exist and that state the fact. If you are not sure a page
   carries the figure, leave that fact out.
 - The figure must be in digits exactly as the source gives it, with its unit.
 - A hook-worthy fact beats a list of measurements: what it is, where, when, why it matters, and the
   one number that makes it surprising.
-- Do not reuse these topics, which are already in the series: %s"""
+- Do not reuse these topics, which are already in the series: %s
+%s"""
 
 
 def parse_candidates(text):
@@ -249,7 +250,9 @@ def parse_candidates(text):
             break
         except ValueError:
             continue
-    if isinstance(data, dict):
+    if isinstance(data, dict) and data.get("slug") and data.get("facts"):
+        data = [data]
+    elif isinstance(data, dict):
         for k in ("stories", "candidates", "items", "data"):
             if isinstance(data.get(k), list):
                 data = data[k]
@@ -288,32 +291,39 @@ def main():
     have = [r["slug"] for r in erows]
     titles = [r.get("title", "").split("|")[0].strip() for r in erows]
 
-    text, usage = ask([{"role": "user", "content": PROMPT % (count, "; ".join(titles))}])
-    cands = parse_candidates(text)
-    print("model offered %d candidate(s) (finish=%s, %s chars)"
-          % (len(cands), usage.get("finish_reason"), len(text)))
-    if not cands:
-        print("raw reply head: " + text[:400].replace("\n", " "))
-    with open(USAGE, "a", encoding="utf-8") as fh:
-        fh.write(json.dumps({"at": datetime.datetime.now(IST).isoformat(timespec="seconds"),
-                             "kind": "grow_seeds_chat", "candidates": len(cands), "usage": usage},
-                            ensure_ascii=False) + "\n")
-
     accepted, rejected = [], []
-    for c in cands:
+    n0 = next_number(have)
+    attempts, budget = 0, count * 2
+    while len(accepted) < count and attempts < budget:
+        attempts += 1
+        avoid = titles + [str(a["cand"].get("title", "")) for a in accepted]
+        feedback = ""
+        if rejected:
+            feedback = ("\n- The last attempt was rejected because %s. Do not repeat it." % rejected[-1][1][:200])
+        text, usage = ask([{"role": "user", "content": PROMPT % ("; ".join(avoid), feedback)}])
+        with open(USAGE, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"at": datetime.datetime.now(IST).isoformat(timespec="seconds"),
+                                 "kind": "grow_seeds_chat", "attempt": attempts, "usage": usage},
+                                ensure_ascii=False) + "\n")
+        cands = parse_candidates(text)
+        if not cands:
+            print("attempt %d: no story parsed (finish=%s, %d chars): %s"
+                  % (attempts, usage.get("finish_reason"), len(text), text[:200].replace("\n", " ")))
+            rejected.append(("(unparsed)", "the reply was not a story object"))
+            continue
+        c = cands[0]
         slug_words = re.sub(r"[^a-z0-9]+", "-", str(c.get("slug", "")).lower()).strip("-")[:40]
         if not slug_words:
-            rejected.append((c.get("slug"), "bad slug"))
+            rejected.append(("(bad slug)", "no usable slug"))
             continue
-        facts_ok, fact_rows, why = [], [], []
+        facts_ok, why = [], []
         for f in (c.get("facts") or [])[:6]:
             good, checks = verify_fact(f)
             if good:
                 facts_ok.append(f)
-                fact_rows.append(f)
             else:
-                why.append("%s -> %s" % (str(f.get("claim"))[:60],
-                                         ",".join("%s:%s" % (ch["outcome"], ch["detail"][:40]) for ch in checks)))
+                why.append("%s -> %s" % (str(f.get("claim"))[:50],
+                                         ",".join("%s:%s" % (ch["outcome"], ch["detail"][:30]) for ch in checks)))
         if len(facts_ok) < 3:
             rejected.append((slug_words, "only %d fact(s) held up: %s" % (len(facts_ok), "; ".join(why[:2]))))
             continue
@@ -321,9 +331,9 @@ def main():
         if len(photos) < 2:
             rejected.append((slug_words, "only %d clean Commons photo(s)" % len(photos)))
             continue
-        accepted.append({"cand": c, "slug_words": slug_words, "facts": fact_rows, "photos": photos})
+        accepted.append({"cand": c, "slug_words": slug_words, "facts": facts_ok, "photos": photos})
+        print("attempt %d: %s held up (%d facts, %d photos)" % (attempts, slug_words, len(facts_ok), len(photos)))
 
-    n0 = next_number(have)
     written = []
     for i, a in enumerate(accepted):
         c = a["cand"]
