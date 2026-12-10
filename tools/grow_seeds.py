@@ -233,7 +233,7 @@ def probe_credits(provs):
 def gather(provs, answered, avoid, extra="", quiet=False):
     """One story from every provider that can still answer this round."""
     out = []
-    prompt = PROMPT % ("; ".join(avoid[:60]), "") + extra
+    prompt = build_prompt(avoid, "", extra)
     for p in provs:
         st = answered[p["name"]]
         if st["error"] or st["calls"] >= st["cap"]:
@@ -594,14 +594,42 @@ Give me ONE new story as a single JSON object and nothing else, no markdown, no 
 Rules, and a story that breaks one is discarded before it reaches the queue:
 - The story must have a Wikipedia article (that is where your figures are checked), so pick a real,
   named subject: a bridge, tunnel, dam, launch, mission, project, plant, line.
-- 4 to 6 facts. Each fact must contain a number or a year, because every figure is checked against
-  the article and then against a second publisher.
+- 5 facts. Each must contain a number or a year, because every figure is checked against the article
+  and then against a second publisher.
 - No politics, no religion, no disputes, nothing about a living person's reputation.
 - Use the figure exactly as the sources give it. Never invent or round a number.
 - A hook-worthy fact beats a list of measurements: what it is, where, when, why it matters, and the
   one number that makes it surprising.
 - Do not reuse these topics, which are already in the series: %s
 %s"""
+
+# the recency line and the weekly railway-history theme
+RECENT = ("Today is %s. Lean towards recent news: a line, tunnel, port, plant, launch, mission or record "
+          "that opened or happened in the last 18 months, so the story feels current.")
+HISTORY = ("This week the story comes from the HISTORY OF INDIAN RAILWAYS instead of current news: a "
+           "pre-2000 line, bridge, workshop, station, locomotive, ghat section or railway event. Pick "
+           "something genuinely interesting and not the obvious one.")
+
+
+def month_year():
+    now = datetime.datetime.now(IST)
+    return now.strftime("%B %Y")
+
+
+def history_week():
+    """One story a week comes from railway history instead of the news: Sunday, or --history."""
+    if "--history" in sys.argv:
+        return True
+    return datetime.datetime.now(IST).weekday() == 6
+
+
+def build_prompt(avoid, feedback, extra=""):
+    """Short on purpose: every token here is paid for on each call."""
+    text = PROMPT % ("; ".join(avoid[:40]), feedback)
+    text += "\n- " + (RECENT % month_year())
+    if history_week():
+        text += "\n- " + HISTORY
+    return text + extra
 
 
 def loads_tolerant(t):
@@ -762,7 +790,7 @@ def main():
             break
         topic = line.split("|")[0].strip()
         extra = ("\n- The story MUST be about: %s. Do not pick a different subject." % topic)
-        pool = gather(provs, answered, [l for l, _ in subjects][:60], extra=extra)
+        pool = gather(provs, answered, [l for l, _ in subjects][:40], extra=extra)
         if not pool:
             rejected.append((topic[:30], "no provider could research this pasted topic", "inbox"))
             continue
@@ -780,7 +808,7 @@ def main():
     rounds = 0
     while len(accepted) < count and rounds < max(2, count * 2):
         rounds += 1
-        avoid = ([l for l, _ in subjects][:60]
+        avoid = ([l for l, _ in subjects][:40]
                  + [str(a["cand"].get("title", "")) for a in accepted])
         pool = gather(provs, answered, avoid)
         if not pool:
