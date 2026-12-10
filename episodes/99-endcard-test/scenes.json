@@ -1,0 +1,66 @@
+[
+ {
+  "photo": "atal_setu_trans_harbour_link_mumbai.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Amitbalani (CC0)",
+  "overlay": {
+   "type": "title",
+   "main": "Atal Setu: India's Longest Sea Bridge",
+   "sub": ""
+  }
+ },
+ {
+  "photo": "trans_harbour_link_mumbai.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Amitbalani (CC0)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 21.8,
+     "decimals": 1,
+     "unit": " km",
+     "label": " लंबाई"
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 20.0,
+     "decimals": 0,
+     "unit": " minutes",
+     "label": " समय"
+    }
+   ]
+  }
+ },
+ {
+  "photo": "atal_setu_trans_harbour_link_mumbai.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]
