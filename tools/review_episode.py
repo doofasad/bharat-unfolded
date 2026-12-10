@@ -265,6 +265,7 @@ def ask(key, facts, lines, title):
         except (KeyError, IndexError, TypeError):
             problems.append("%s: no choices[0].message: %s" % (attempt["model"], json.dumps(payload)[:300]))
             continue
+        de.log_use("reviewer_chat", attempt["model"], payload.get("usage"))
         if text:
             obj = parse_reply(text)
             if obj:
