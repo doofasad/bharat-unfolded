@@ -3,19 +3,33 @@ In:  episodes/NN/script.json (approved by the owner before this runs)
 Out: episodes/NN/audio/segN.wav (0.92x) and durs.json (seconds per line)
 Guard: never regenerates an existing segN.wav unless FORCE=1 is passed explicitly.
 Needs SARVAM_API_KEY in the environment (repo secret, added by the owner)."""
-import hashlib, json, os, subprocess, sys, urllib.request
+import datetime, hashlib, json, os, subprocess, sys, urllib.request
 d = sys.argv[1]; force = len(sys.argv) > 2 and sys.argv[2] == "--force"
 key = os.environ.get("SARVAM_API_KEY")
 if not key: print("FAIL: SARVAM_API_KEY not set"); sys.exit(1)
 lines = json.load(open(os.path.join(d, "script.json"), encoding="utf-8"))
 out = os.path.join(d, "audio"); os.makedirs(out, exist_ok=True)
 SETTINGS = {"model": "bulbul:v3", "speaker": "shubh", "language": "hi-IN", "pace": 0.92, "pace_method": "ffmpeg atempo"}
+USAGE = os.path.join("content", "usage.jsonl")
+def log_use(chars):
+    """One line per billed TTS request, so the credit report can project runway."""
+    try:
+        os.makedirs("content", exist_ok=True)
+        with open(USAGE, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"kind": "tts", "provider": "sarvam", "model": "bulbul:v3",
+                                "chars": chars,
+                                "at": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).replace(microsecond=0).isoformat()},
+                               ensure_ascii=False) + "\n")
+    except Exception as e:
+        print("usage log skipped:", e)
+
 def tts(text, dest):
     body = json.dumps({"text": text, "target_language_code": "hi-IN", "speaker": "shubh",
         "model": "bulbul:v3", "output_audio_codec": "wav"}).encode()
     req = urllib.request.Request("https://api.sarvam.ai/text-to-speech", data=body,
         headers={"api-subscription-key": key, "Content-Type": "application/json"})
     r = json.load(urllib.request.urlopen(req, timeout=120))
+    log_use(len(text))
     import base64
     open(dest, "wb").write(base64.b64decode(r["audios"][0]))
 def dur(p):
