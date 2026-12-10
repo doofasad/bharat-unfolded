@@ -389,6 +389,35 @@ def telegram(text, tok=None, chat=None):
     return True, f"chat {chat}, message {msg}, sent at {iso(now())}"
 
 
+QUEUE_PAGE_URL = os.environ.get(
+    "NOTION_QUEUE_URL", "https://app.notion.com/p/Bharat-Unfolded-queue-4327b83d09cc8148bb96d39e11ecf932")
+
+
+def episode_page_url(e):
+    """The episode's own Notion page when it has one, else the queue page. A row that gains
+    notion_url or notion_page_id gets the deeper link with no other change here."""
+    url = str(e.get("notion_url") or "").strip()
+    if url.startswith("http"):
+        return url
+    pid = str(e.get("notion_page_id") or "").replace("-", "").strip()
+    if len(pid) == 32:
+        return "https://app.notion.com/p/" + pid
+    return QUEUE_PAGE_URL
+
+
+def deadline_text(e):
+    """The deadline the way a person says it, not as a raw timestamp."""
+    dl = parse(e.get("review_deadline"))
+    if not dl:
+        return "the deadline"
+    today = now().date()
+    if dl.date() == today:
+        return dl.strftime("%H:%M IST today")
+    if dl.date() == today + timedelta(days=1):
+        return dl.strftime("%H:%M IST tomorrow")
+    return dl.strftime("%H:%M IST on %-d %b")
+
+
 def cmd_notify(a):
     data = load()
     e = find(data, a.dir)
@@ -399,10 +428,10 @@ def cmd_notify(a):
     title = e.get("title") or os.path.basename(e["dir"])
     left = hours_left(e)
     text = (f"Script ready for review: {title}\n"
-            f"{e['dir']}\n"
+            f"{episode_page_url(e)}\n"
             f'Reply "post it" to approve it for the 17:00 post. Any other reply holds it for tomorrow, '
             f"and your words go on the queue note.\n"
-            f"No reply by {e.get('review_deadline', 'the deadline')} and it posts on the five-hour default"
+            f"No reply by {deadline_text(e)} and it posts on the five-hour default"
             + (f" ({left}h left)." if left else "."))
     sent = []
     if notion_comment(page, text):
