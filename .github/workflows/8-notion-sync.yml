@@ -1,0 +1,61 @@
+name: 8-notion-sync
+
+# Two-way sync between the Notion queue page and the repo, so the page is the place he looks and
+# edits and the repo stays the thing that builds. Runs before the daily production run (11:15 UTC =
+# 16:45 IST, fifteen minutes ahead of 11:30) and again after it (12:30 UTC = 18:00 IST) to carry the
+# real status back. Dispatch runs it any time.
+#
+# Pull: a script he edited on the page becomes episodes/<slug>/script.json with owner_edited set, and
+# the writer and the duel must never redraft it. Topics pasted under "New ideas" land in
+# content/seeds/inbox.txt for the seed tool. Push: status, score and failure reason go back out.
+# HOLD is never touched here: content/HOLD stops the daily run, not this sync.
+
+on:
+  schedule:
+    - cron: '15 11 * * *'      # 16:45 IST, before the daily run
+    - cron: '30 12 * * *'      # 18:00 IST, after the daily run
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bharat-notion
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Kolkata
+  NOTION_PAGE_ID: 4327b83d-09cc-8148-bb96-d39e11ecf932
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+
+      - name: Sync
+        env:
+          NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
+        run: |
+          set +e
+          python3 tools/notion_sync.py 2>&1 | tee /tmp/sync.log
+          echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Notion sync"
+            echo '```'
+            tail -30 /tmp/sync.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit what he changed
+        run: |
+          set -euo pipefail
+          git config user.email "actions@github.com"
+          git config user.name "notion-sync"
+          git add content episodes 2>/dev/null || true
+          git commit -m "notion: sync from the queue page" || echo "nothing to commit"
+          git push || (sleep 5 && git pull --rebase --autostash && git push) || echo "push skipped"
