@@ -1,12 +1,14 @@
 """Stage 3c: assemble. Concat base scenes, lay the WebM overlays at scene starts,
-mix voice (already 0.92x) + music, keep the silent end card. Out: episodes/NN/final.mp4
+mix voice (already 0.92x) + music. The end card carries the cached outro audio. Out: episodes/NN/final.mp4
 Run: python3 tools/render/build.py episodes/NN"""
 import json, os, subprocess, sys
 import spec as SP
 d = sys.argv[1]
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 B = os.path.join(d, "build")
-D = json.load(open(os.path.join(d, "durs.json"))) + [3.0]
+# durs.json already ends with the end card's own length (the cached outro), so the audio
+# timeline is exactly the scene timeline and nothing is padded past the last frame.
+D = json.load(open(os.path.join(d, "durs.json")))
 SC = json.load(open(os.path.join(d, "scenes.json"), encoding="utf-8"))
 ov = set(json.load(open(os.path.join(B, "overlays.json")))) if os.path.exists(os.path.join(B, "overlays.json")) else set()
 n = len(SC)
