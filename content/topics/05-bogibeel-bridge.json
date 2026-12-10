@@ -44,24 +44,6 @@
    ]
   },
   {
-   "claim": "Construction began in April 2002",
-   "value": "April 2002",
-   "unit": "",
-   "short": "शुरुआत",
-   "sources": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Bogibeel_Bridge",
-     "publisher": "Wikipedia",
-     "quote": "April 2002"
-    },
-    {
-     "url": "https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece",
-     "publisher": "The Hindu",
-     "quote": "2002"
-    }
-   ]
-  },
-  {
    "claim": "Its cost was Rs 5,920 crore",
    "value": "5,920",
    "unit": "crore",
