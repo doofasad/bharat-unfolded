@@ -3,7 +3,7 @@ In:  episodes/NN/script.json (approved by the owner before this runs)
 Out: episodes/NN/audio/segN.wav (0.92x) and durs.json (seconds per line)
 Guard: never regenerates an existing segN.wav unless FORCE=1 is passed explicitly.
 Needs SARVAM_API_KEY in the environment (repo secret, added by the owner)."""
-import datetime, hashlib, json, os, re, subprocess, sys, urllib.request
+import datetime, hashlib, json, os, re, shutil, subprocess, sys, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
@@ -18,7 +18,7 @@ out = os.path.join(d, "audio"); os.makedirs(out, exist_ok=True)
 # The end card is silent text on screen. It must never be sent to Sarvam: no credits are spent on it,
 # and the voice must not read a follow/subscribe line out loud. The strip is a pattern, not an exact
 # string, so a reworded sign-off is still caught.
-END_CARD_SECONDS = 3.0
+OUTRO = os.path.join("content", "assets", "outro_closer.wav")
 SIGN_OFF = ("कल मिलते हैं", "मिलते हैं अगली", "अगली कहानी", "फ़ॉलो करें", "फॉलो करें", "फ़ॉलो",
             "फॉलो", "सब्सक्राइब", "subscribe", "follow us", "follow")
 CHANNEL = ("funda mentality",)
@@ -78,15 +78,17 @@ while len(segs) < len(lines): segs.append({})
 for i, line in enumerate(lines):
     raw = os.path.join(out, f"raw{i}.wav"); seg = os.path.join(out, f"seg{i}.wav")
     if is_end_card(line, i, len(lines)):
-        # keep a silent segment of the end card's own length so the render still has one segment per
-        # script line, and nothing is sent to Sarvam
+        # the outro is the segment Atal Setu (04) already paid for: same words, same voice, same pace.
+        # Reuse the file, never the API. One segment per script line keeps the render aligned.
         if not os.path.exists(seg) or force:
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi",
-                            "-i", "anullsrc=r=24000:cl=mono", "-t", str(END_CARD_SECONDS), seg], check=True)
+            if not os.path.exists(OUTRO):
+                raise SystemExit("FAIL: the cached outro is missing at %s; refusing to build a video "
+                                 "with a silent end card" % OUTRO)
+            shutil.copyfile(OUTRO, seg)
         dd = dur(seg); durs.append(dd)
-        segs[i] = {"text": line, "duration": round(dd, 3), "end_card": True,
+        segs[i] = {"text": line, "duration": round(dd, 3), "end_card": True, "audio": OUTRO,
                    "sha256": hashlib.sha256(open(seg, "rb").read()).hexdigest()}
-        print("end card: silent %.1fs, not sent to Sarvam" % dd)
+        print("end card: cached outro %.2fs, Sarvam not called" % dd)
         continue
     if os.path.exists(seg) and i not in stale and not force:
         print("keep", seg); durs.append(dur(seg)); continue
