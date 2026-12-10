@@ -1,7 +1,7 @@
 """Gate before voice generation. Usage: python tools/validate.py episodes/NN-name
 Fails (exit 1) when: script is outside 450-750 characters, a fact has fewer than the needed sources,
 a photo lacks author/licence/source, or music credit is missing."""
-import json, sys, os
+import json, re, sys, os
 d = sys.argv[1]
 script = json.load(open(os.path.join(d, "script.json"), encoding="utf-8"))
 meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
@@ -21,6 +21,14 @@ for p in meta["photos"]:
     for k in ("file", "page", "author", "licence", "source"):
         if not p.get(k): bad.append(f"photo {p.get('file')} missing {k}")
 if not meta.get("music", {}).get("author"): bad.append("music credit missing")
+# Owner's rule, 10 December 2026: episode titles stay English. The on-screen card is Hindi
+# (title_main / title_sub); the YouTube title, the file name and the search terms are English.
+title = meta.get("title", "")
+if not title: bad.append("title missing")
+if re.search(r"[\u0900-\u097F]", title):
+    bad.append(f"title must be English, it carries Devanagari: {title}")
+if not title.split("|")[0].strip().isascii():
+    bad.append(f"title before the pipe must be plain English: {title}")
 # design rule (defect registry #10): the lift diagram must sit on a plain dark backdrop, never on a photo
 scj = os.path.join(d, "scenes.json")
 if os.path.exists(scj):
