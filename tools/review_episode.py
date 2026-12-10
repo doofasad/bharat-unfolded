@@ -104,6 +104,7 @@ WEIGHT = {
     "model:spec": (8, 24),
     "model:dry": (8, 24),
     "model:off_angle": (10, 30),
+    "model:flat": (8, 24),
     "model:language": (5, 15),
     "model:pronunciation": (5, 10),
     "pronunciation": (5, 10),
@@ -130,6 +131,9 @@ SYSTEM = (
     "obstacle, no surprise, no person affected, no change for people. A script can be accurate and "
     "still be this. Flag it once, on the line that should have carried the stakes.\n"
     "  off_angle   the script informs about the subject but never delivers the brief's angle: the one "
+    "  flat        the script tells the story but its middle lines still list what the thing has - "
+    "length, capacity, speed, cost, how many of each - instead of what happened, who was there and "
+    "what it cost them. Flag it once, on the first line that recites a property.\n"
     "surprising or human thing and why a stranger should care. A script about a bridge's numbers when the "
     "angle is the villages that were cut off is off_angle. Judge this once for the whole script, on the "
     "line that should have carried the angle.\n"
@@ -140,6 +144,13 @@ SYSTEM = (
     "unusual transliteration, a long compound word, or an English word sitting inside a Hindi "
     "sentence that the voice is likely to garble. Plain Hindi words and the series' usual English "
     "nouns are fine.\n"
+    "The owner's style reference is one set of ten scripts he picked out as the best of five AI sets "
+    "(the Gemini set). They tell each subject as a problem that people beat: they open on the situation "
+    "and name the thing a line or two later, every figure in them is proof of the difficulty or of the "
+    "win rather than a property of the thing, the people doing the hard work appear in the middle "
+    "lines, and the script ends on what it means for people. Judge every script against that "
+    "reference: a script that recites what the thing has, with nobody in it and nothing in the way, is "
+    "dry; one that has a story but spends its middle lines on properties is flat.\n"
     "Read every line exactly as it is written, including the Hindi words inside it: a superlative the "
     "line itself qualifies is supported when a fact says the same (सबसे लंबा समुद्री पुल, the longest sea "
     "bridge, is supported by a fact calling it India's longest sea bridge). Never flag a line for a "

@@ -173,6 +173,7 @@ The 80 threshold covers wording and style only. The score is made of these:
 | a name, compound word or English word the voice will garble | -5, up to 10 |
 | English grammar inside a Hindi line ("north of Manali") | -5, up to 10 |
 | the same photo used twice within three scenes | -5, up to 10 |
+| a script that recites what the thing has instead of telling the story (`model:flat`) | -8, up to 24 |
 
 Under 80 the writer gets the reviewer's notes and rewrites, twice at most. Still short, the
 episode is parked instead of posted. The score for every episode sits in
@@ -191,3 +192,26 @@ The YouTube title (`title` in the seed, e.g. "Atal Setu: India's Longest Sea Bri
 #Shorts") is English, always. The on-screen title card is Hindi (`title_main`, `title_sub`). Gate 1 fails a
 script whose title carries Devanagari, so a run cannot quietly switch the series to Hindi titles. Video
 resolution stays 1080x1920 until the owner says otherwise.
+
+## 15. The style reference: the ten scripts he picked
+
+On 10 December 2026 the owner read the five AI sets and said he liked the Gemini scripts because they are
+not about measurements. That set is now the style reference, and both the writer (`tools/draft_episode.py`)
+and the reviewer (`tools/review_episode.py`) are told to work to it. Five things make that set different:
+
+1. **They open on the situation, not the subject.** The name of the thing arrives in line 2 or 3, after the
+   viewer wants it. The first sentence is a picture or a contrast: a pass shut six months a year, an
+   unlit city, a hill that was cut from the top down.
+2. **Every script has an obstacle that fought back** - the mountain, the glacier, the wind, the water, the
+   rust, the distance - and says what beating it cost. A script with nothing in the way reads as a brochure.
+3. **A figure is proof, never a property.** It lands inside the sentence that shows the difficulty or the
+   win ("359 मीटर, यानी एफिल टॉवर से भी 35 मीटर ज़्यादा"; "जड़ पकड़ने में 15 से 20 साल"). The same figures
+   listed as dimensions are dead weight.
+4. **People appear in the middle lines**, doing the hard thing: engineers in the fault zone, workers cutting
+   rock, villagers waiting. That is what keeps a viewer watching a documentary about a bridge.
+5. **They end on what it means for people**, not on one more fact.
+
+What is not copied from that set, because it breaks a gate: its hooks are questions and 128 to 187
+characters long (the gate rejects both), 9 of its 10 scripts run past 750 characters, and it writes 89
+figures as Hindi words, which nothing can check. The contrast in those hooks is what is worth taking; write
+it as a statement under 60 characters. Its "like and subscribe" endings are replaced by the fixed closer.
