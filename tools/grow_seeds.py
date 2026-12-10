@@ -89,8 +89,12 @@ def ask(messages, max_tokens=8000):
         if e.code == 402:
             raise CreditGone(e.read().decode("utf-8", "replace")[:300])
         raise SystemExit("FAIL: model call failed: HTTP %s %s" % (e.code, e.read().decode("utf-8", "replace")[:300]))
-    text = (payload.get("choices") or [{}])[0].get("message", {}).get("content") or ""
-    return text, payload.get("usage") or {}
+    choice = (payload.get("choices") or [{}])[0]
+    text = (choice.get("message") or {}).get("content") or ""
+    usage = payload.get("usage") or {}
+    usage["finish_reason"] = choice.get("finish_reason")
+    usage["chars"] = len(text)
+    return text, usage
 
 
 class CreditGone(Exception):
@@ -234,12 +238,23 @@ Rules, and a story that breaks one is discarded before it reaches the queue:
 
 
 def parse_candidates(text):
-    m = re.search(r"\[.*\]", text, re.S)
-    if not m:
-        return []
-    try:
-        data = json.loads(m.group(0))
-    except ValueError:
+    """Tolerant of fences and of an object wrapper, strict about what a candidate must carry."""
+    body = re.sub(r"^\s*```(?:json)?|```\s*$", "", text.strip())
+    m = re.search(r"\[.*\]", body, re.S)
+    raw = m.group(0) if m else body
+    data = None
+    for attempt in (raw, body):
+        try:
+            data = json.loads(attempt)
+            break
+        except ValueError:
+            continue
+    if isinstance(data, dict):
+        for k in ("stories", "candidates", "items", "data"):
+            if isinstance(data.get(k), list):
+                data = data[k]
+                break
+    if not isinstance(data, list):
         return []
     return [d for d in data if isinstance(d, dict) and d.get("slug") and d.get("facts")]
 
@@ -275,7 +290,10 @@ def main():
 
     text, usage = ask([{"role": "user", "content": PROMPT % (count, "; ".join(titles))}])
     cands = parse_candidates(text)
-    print("model offered %d candidate(s)" % len(cands))
+    print("model offered %d candidate(s) (finish=%s, %s chars)"
+          % (len(cands), usage.get("finish_reason"), len(text)))
+    if not cands:
+        print("raw reply head: " + text[:400].replace("\n", " "))
     with open(USAGE, "a", encoding="utf-8") as fh:
         fh.write(json.dumps({"at": datetime.datetime.now(IST).isoformat(timespec="seconds"),
                              "kind": "grow_seeds_chat", "candidates": len(cands), "usage": usage},
