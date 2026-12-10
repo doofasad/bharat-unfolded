@@ -296,8 +296,20 @@ def main():
     flags = code_checks(lines, facts, scenes, (meta.get("title", ""),))
     print("code checks: %d flag(s)" % len(flags))
 
+    # Owner override, per episode and tied to the exact words: the owner read this script and accepted
+    # it as written (Atal Tunnel, 10 Dec 2026: "i dont have any problem with script.. no changes further").
+    # The override names the script hash it applies to, so it lapses the moment the words change. It
+    # replaces the score threshold only; a code-check hard flag still parks the episode.
+    override = load(os.path.join(folder, "review_override.json"), {}) or {}
+    sha_now = hashlib.sha256("\n".join(lines).encode()).hexdigest()[:16]
+    owner_ok = bool(override) and override.get("script_sha") == sha_now
+    if owner_ok:
+        print("OWNER OVERRIDE (%s): %s" % (override.get("accepted_at", ""), override.get("reason", "")))
+
     model = {"model": None, "summary": "code checks only"}
-    if os.environ.get("REVIEW_OFFLINE") != "1":
+    if owner_ok:
+        model = {"model": None, "summary": "owner accepted this script as written; model pass skipped"}
+    elif os.environ.get("REVIEW_OFFLINE") != "1":
         key = os.environ.get("SARVAM_API_KEY")
         if not key:
             print("REVIEWER UNAVAILABLE: SARVAM_API_KEY is not set")
@@ -323,7 +335,7 @@ def main():
 
     score, deductions = score_of(flags)
     hard = [f for f in flags if f["kind"] in HARD]
-    passed = score >= PASS_SCORE and not hard
+    passed = (score >= PASS_SCORE or owner_ok) and not hard
     verdict = "pass" if passed else "fail"
     sha = hashlib.sha256("\n".join(lines).encode()).hexdigest()[:16]
     now = datetime.datetime.now(IST).isoformat(timespec="seconds")
@@ -342,6 +354,8 @@ def main():
         "attempt": len(history),
         "reviewed_at": now,
         "script_sha": sha,
+        "owner_override": ({"accepted_at": override.get("accepted_at"), "reason": override.get("reason")}
+                           if owner_ok else None),
         "model": model,
         "deductions": deductions,
         "flags": flags,
