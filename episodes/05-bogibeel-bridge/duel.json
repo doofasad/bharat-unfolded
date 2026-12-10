@@ -1,47 +1,97 @@
 {
- "at": "2026-12-10T17:37:01+05:30",
+ "at": "2026-12-10T17:39:16+05:30",
  "episode": "episodes/05-bogibeel-bridge",
  "providers": [
   "groq",
   "gemini"
  ],
- "errors": {
-  "groq": "HTTP 400 from api.groq.com: {\"error\":{\"message\":\"`reasoning_effort` must be one of `low`, `medium`, or `high`\",\"type\":\"invalid_request_error\"}} "
- },
+ "errors": {},
  "drafts": {
-  "gemini": {
+  "groq": {
    "score": 100,
    "hard": [
     {
-     "line": 0,
+     "line": 1,
      "kind": "structure",
-     "why": "script is 431 characters, the gate needs 450 to 750"
+     "why": "hook is 66 characters, the limit is 60: भारत का सबसे लंबा दो-स्तरीय पुल, बोगीबील, जो विश्व में भी अनोखा है"
     },
     {
      "line": 1,
      "kind": "model:unsupported",
-     "why": "The fact states it is 4.94 km long but does not call it India's longest rail-road bridge (सबसे लंबा), making this a superlative claim without support."
+     "why": "The fact does not state that Bogibeel is India's longest two-level bridge or that it is unique in the world."
+    },
+    {
+     "line": 4,
+     "kind": "model:unsupported",
+     "why": "The fact states the cost was Rs 5,920 crore, but does not describe it as a big investment for India."
+    }
+   ],
+   "problems": [
+    "line 1 is 66 characters, the hook limit is 60: भारत का सबसे लंबा दो-स्तरीय पुल, बोगीबील, जो विश्व में भी अनोखा है"
+   ],
+   "agreed_hard_lines": [
+    1
+   ],
+   "cross": [
+    {
+     "reviewer": "groq",
+     "of": "gemini",
+     "flags": [
+      {
+       "line": 1,
+       "why": "Claim of being the longest rail and road bridge not in facts"
+      },
+      {
+       "line": 8,
+       "why": "Statement about boosting army strength not in facts"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    "भारत का सबसे लंबा दो-स्तरीय पुल, बोगीबील, जो विश्व में भी अनोखा है",
+    "बोगीबील पुल 4.94 km लंबा, ब्रह्मपुत्र पर दो किनारों को जोड़ता",
+    "दिब्रुगढ़ से धेमाजी तक, 25 December 2018 को खोला गया",
+    "पुल की लागत 5,920 crore थी, भारत का बड़ा निवेश",
+    "नीचे दो broad-gauge ट्रैक हैं, जहाँ ट्रेनें बिना रुकाव चलती हैं",
+    "ऊपर तीन lane road है, जहाँ कारें और बसें तेज़ी से गुजरती हैं",
+    "ब्रह्मपुत्र की धारा के ऊपर यह 4.94 km का इंजीनियरिंग चमत्कार है",
+    "एक ही संरचना में रेल और सड़क, भारत की engineering शक्ति दिखाता",
+    "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।"
+   ]
+  },
+  "gemini": {
+   "score": 100,
+   "hard": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The fact states it is 4.94 km long, but does not claim it is India's longest rail and road bridge (superlative unsupported)."
     },
     {
      "line": 8,
      "kind": "model:unsupported",
-     "why": "The fact describes the deck configuration but does not mention logistics or ease of logistics."
+     "why": "The fact does not mention anything about increasing the army's strength in Northeast India."
     }
    ],
-   "problems": [
-    "script is 431 characters, the gate needs 450 to 750"
-   ],
+   "problems": [],
    "agreed_hard_lines": [],
-   "cross": [],
+   "cross": [
+    {
+     "reviewer": "gemini",
+     "of": "groq",
+     "flags": []
+    }
+   ],
    "lines": [
-    "भारत का सबसे लंबा रेल सह सड़क पुल ब्रह्मपुत्र पर बना है",
-    "यह असम में Dibrugarh और Dhemaji को जोड़ता है",
-    "इसकी शुरुआत 25 December 2018 को हुई थी",
-    "इसकी लंबाई 4.94 km है",
-    "इस विशाल project की लागत 5,920 crore रुपये थी",
-    "इसके lower deck पर दो broad-gauge tracks हैं",
-    "इसके upper deck पर three-lane road बनी है",
-    "यह engineering marvel पूर्वोत्तर में logistics को आसान बनाता है",
+    "भारत का सबसे लंबा रेल और सड़क पुल ब्रह्मपुत्र पर बना है",
+    "यह असम के डिब्रूगढ़ और धमाजी के बीच स्थित है",
+    "इस अद्भुत इंजीनियरिंग का उद्घाटन 25 December 2018 को हुआ था",
+    "इसकी लंबाई नदी के ऊपर कुल 4.94 km है",
+    "इस विशाल प्रोजेक्ट की कुल लागत 5,920 crore थी",
+    "इसके निचले डेक पर दो broad-gauge रेलवे ट्रैक बने हैं",
+    "इसके ऊपर तीन-lane वाली सड़क का निर्माण किया गया है",
+    "यह पुल पूर्वोत्तर भारत में सेना की ताकत भी बढ़ाता है",
     "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।"
    ]
   }
