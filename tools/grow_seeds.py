@@ -35,6 +35,9 @@ KEY = os.environ.get("SARVAM_API_KEY", "")
 GROQ_KEY = os.environ.get("GROQ_API_KEY", "")
 GROQ_API = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODEL = "openai/gpt-oss-120b"   # free tier: 30 rpm, 1,000 requests and 200,000 tokens a day
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
+GEMINI_MODEL = "gemini-3.5-flash-lite"   # free tier: input and output free of charge
+GEMINI_API = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
 API = "https://api.sarvam.ai/v2/chat/completions"
 MODEL = "sarvam-105b"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122 Safari/537.36"
@@ -129,38 +132,16 @@ def flat(s):
     return re.sub(r"\s+", " ", str(s)).casefold()
 
 
-# ---------------------------------------------------------------- the model
+# ---------------------------------------------------------------- the panel of idea providers
 class CreditGone(Exception):
     pass
-
-
-def provider():
-    """Ideas and research run on a free model. Sarvam stays for what it is actually needed for:
-    the voice, and the writer until a free draft has proved it can pass the reviewer."""
-    if GROQ_KEY:
-        return "groq"
-    if KEY:
-        return "sarvam"
-    raise SystemExit("FAIL: set GROQ_API_KEY (free) or SARVAM_API_KEY")
 
 
 class RateLimited(Exception):
     pass
 
 
-def ask(messages, max_tokens=1200):
-    if provider() == "groq":
-        body = json.dumps({"model": GROQ_MODEL, "messages": messages, "temperature": 0.4,
-                           "max_tokens": max(max_tokens, 2000), "reasoning_effort": "low",
-                           "response_format": {"type": "json_object"}}).encode()
-        req = urllib.request.Request(GROQ_API, data=body,
-                                     headers={"Authorization": "Bearer " + GROQ_KEY,
-                                              "Content-Type": "application/json"})
-    else:
-        body = json.dumps({"messages": messages, "temperature": 0.4, "max_tokens": max_tokens,
-                           "model": MODEL, "reasoning_effort": "none"}).encode()
-        req = urllib.request.Request(API, data=body, headers={"api-subscription-key": KEY,
-                                                             "Content-Type": "application/json"})
+def _openai_style(req):
     try:
         with urllib.request.urlopen(req, timeout=180) as r:
             payload = json.load(r)
@@ -170,24 +151,114 @@ def ask(messages, max_tokens=1200):
             raise CreditGone(detail)
         if e.code == 429:
             raise RateLimited(detail)
-        raise SystemExit("FAIL: model call failed: HTTP %s %s" % (e.code, detail))
+        raise RuntimeError("HTTP %s %s" % (e.code, detail))
     choice = (payload.get("choices") or [{}])[0]
     usage = payload.get("usage") or {}
     usage["finish_reason"] = choice.get("finish_reason")
     return ((choice.get("message") or {}).get("content") or ""), usage
 
 
-def probe_credits():
-    """Sarvam exposes no balance, so the smallest real call is the check: 402 means the
-    organisation's credits are gone, which is a different thing from a 429 rate limit.
-    On the free provider there is no balance to run out; the call itself is the probe."""
-    if provider() == "groq":
-        return True, "groq free tier: no balance to exhaust"
+def call_groq(messages, max_tokens):
+    body = json.dumps({"model": GROQ_MODEL, "messages": messages, "temperature": 0.6,
+                       "max_tokens": max(max_tokens, 2000), "reasoning_effort": "low",
+                       "response_format": {"type": "json_object"}}).encode()
+    req = urllib.request.Request(GROQ_API, data=body,
+                                 headers={"Authorization": "Bearer " + GROQ_KEY,
+                                          "Content-Type": "application/json"})
+    return _openai_style(req)
+
+
+def call_gemini(messages, max_tokens):
+    contents = [{"role": "user" if m.get("role") != "assistant" else "model",
+                 "parts": [{"text": m.get("content", "")}]} for m in messages]
+    body = json.dumps({"contents": contents,
+                       "generationConfig": {"temperature": 0.6, "maxOutputTokens": max(max_tokens, 2000),
+                                            "responseMimeType": "application/json"}}).encode()
+    req = urllib.request.Request(GEMINI_API % GEMINI_MODEL, data=body,
+                                 headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"})
     try:
-        _, usage = ask([{"role": "user", "content": "hi"}], max_tokens=1)
+        with urllib.request.urlopen(req, timeout=180) as r:
+            payload = json.load(r)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:300]
+        if e.code == 429:
+            raise RateLimited(detail)
+        raise RuntimeError("HTTP %s %s" % (e.code, detail))
+    cand = (payload.get("candidates") or [{}])[0]
+    text = "".join(part.get("text", "") for part in ((cand.get("content") or {}).get("parts") or []))
+    um = payload.get("usageMetadata") or {}
+    return text, {"prompt_tokens": um.get("promptTokenCount"),
+                  "completion_tokens": um.get("candidatesTokenCount"),
+                  "finish_reason": cand.get("finishReason")}
+
+
+def call_sarvam(messages, max_tokens):
+    body = json.dumps({"messages": messages, "temperature": 0.5, "max_tokens": max_tokens,
+                       "model": MODEL, "reasoning_effort": "none"}).encode()
+    req = urllib.request.Request(API, data=body, headers={"api-subscription-key": KEY,
+                                                         "Content-Type": "application/json"})
+    return _openai_style(req)
+
+
+def panel():
+    """Every free provider whose key is present. More than one is the point: ideas are
+    brainstormed across models, not taken from one. Sarvam is only a fallback."""
+    out = []
+    if GROQ_KEY:
+        out.append({"name": "groq", "model": GROQ_MODEL, "fn": call_groq})
+    if GEMINI_KEY:
+        out.append({"name": "gemini", "model": GEMINI_MODEL, "fn": call_gemini})
+    if not out and KEY:
+        out.append({"name": "sarvam", "model": MODEL, "fn": call_sarvam})
+    return out
+
+
+def probe_credits(provs):
+    """Sarvam exposes no balance, so the smallest real call is the check: 402 means the
+    organisation's credits are gone, a different thing from a 429. Free providers have no
+    balance to exhaust."""
+    if not any(p["name"] == "sarvam" for p in provs):
+        return True, "free providers only: no balance to exhaust"
+    try:
+        call_sarvam([{"role": "user", "content": "hi"}], 1)
     except CreditGone as e:
         return False, str(e)
-    return True, usage
+    return True, "sarvam credits available"
+
+
+def gather(provs, answered, avoid, extra="", quiet=False):
+    """One story from every provider that can still answer this round."""
+    out = []
+    prompt = PROMPT % ("; ".join(avoid[:60]), "") + extra
+    for p in provs:
+        st = answered[p["name"]]
+        if st["error"] or st["calls"] >= st["cap"]:
+            continue
+        st["calls"] += 1
+        try:
+            text, usage = p["fn"]([{"role": "user", "content": prompt}], 2000)
+        except RateLimited as e:
+            st["error"] = "rate limited"
+            print("  %s: rate limited, sitting out (%s)" % (p["name"], str(e)[:80]))
+            continue
+        except CreditGone:
+            st["error"] = "credits exhausted"
+            print("  %s: credits exhausted, sitting out" % p["name"])
+            continue
+        except (RuntimeError, SystemExit) as e:
+            st["error"] = str(e)[:80]
+            print("  %s: %s" % (p["name"], str(e)[:160]))
+            continue
+        log_usage({"kind": "grow_seeds_chat", "provider": p["name"], "model": p["model"], "usage": usage})
+        cand = parse_story(text)
+        if cand:
+            st["stories"] += 1
+            out.append({"provider": p["name"], "cand": cand})
+        else:
+            st["unparsed"] += 1
+            print("  %s: no story parsed (finish=%s, %d chars): %s"
+                  % (p["name"], usage.get("finish_reason"), len(text), text[:120].replace("\n", " ")))
+    return out
 
 
 # ---------------------------------------------------------------- sources found by the pipeline
@@ -614,6 +685,33 @@ def next_number(existing):
 
 
 # ---------------------------------------------------------------- main
+def verify(cand, subjects):
+    """The gate. Same checks no matter which model proposed the story."""
+    early = already_covered(str(cand.get("title", "")), subjects)
+    if early:
+        return None, "already in the channel: %s" % early[:60]
+    wiki = wiki_article(cand.get("wiki") or cand.get("title", ""))
+    if not wiki:
+        return None, "no Wikipedia article found for %r" % str(cand.get("wiki"))[:60]
+    slug_words = slug_from_title(wiki["title"])
+    covered = already_covered(wiki["title"], subjects)
+    if covered:
+        return None, "already in the channel: %s" % covered[:60]
+    kept, why, cache = [], [], {}
+    for f in (cand.get("facts") or [])[:6]:
+        good, reason = check_fact(f, wiki, cache)
+        if good:
+            kept.append(good)
+        else:
+            why.append("%s -> %s" % (str(f.get("claim"))[:40], reason))
+    if len(kept) < 3:
+        return None, "only %d fact(s) held up on %s: %s" % (len(kept), wiki["title"], "; ".join(why[:3]))
+    photos = find_photos(cand, wiki)
+    if len(photos) < 2:
+        return None, "only %d clean Commons photo(s)" % len(photos)
+    return {"cand": cand, "slug_words": slug_words, "wiki": wiki, "facts": kept, "photos": photos}, ""
+
+
 def main():
     count = 5
     if "--count" in sys.argv:
@@ -621,12 +719,15 @@ def main():
     dry = "--dry-run" in sys.argv
     probe_only = "--probe-only" in sys.argv
 
-    ok, info = probe_credits()
-    log_usage({"kind": "credit_probe", "ok": ok, "detail": info if not ok else info})
+    provs = panel()
+    if not provs:
+        raise SystemExit("FAIL: no idea provider. Set GROQ_API_KEY and/or GEMINI_API_KEY (both free).")
+    print("panel: " + ", ".join("%s (%s)" % (p["name"], p["model"]) for p in provs))
+    ok, info = probe_credits(provs)
+    log_usage({"kind": "credit_probe", "ok": ok, "detail": str(info)[:200]})
     if not ok:
         print("CREDITS EXHAUSTED: %s" % info)
         return 3
-    print("credit probe ok")
     if probe_only:
         return 0
 
@@ -634,68 +735,65 @@ def main():
     ffields, frows = read_csv("facts.csv")
     pfields, prows = read_csv("photos.csv")
     have = [r["slug"] for r in erows]
-    titles = [r.get("title", "").split("|")[0].strip() for r in erows]
     used_path = os.path.join(SEEDS, "used_topics.txt")
     subjects = existing_subjects()
     print("dedupe against %d existing subject(s)" % len(subjects))
 
+    answered = {p["name"]: {"calls": 0, "cap": 6, "stories": 0, "unparsed": 0, "error": ""} for p in provs}
     accepted, rejected = [], []
-    attempts, budget = 0, max(count * 2, count + 2)
-    while len(accepted) < count and attempts < budget:
-        attempts += 1
-        avoid = [label for label, _ in subjects][:60] + [str(a["cand"].get("title", "")) for a in accepted]
-        feedback = ""
-        if rejected:
-            feedback = "\n- The last attempt was rejected because %s. Do not repeat it." % rejected[-1][1][:200]
-        try:
-            text, usage = ask([{"role": "user", "content": PROMPT % ("; ".join(avoid), feedback)}], 1200)
-        except RateLimited:
-            print("attempt %d: free provider rate limit, waiting 30s" % attempts)
-            time.sleep(30)
-            try:
-                text, usage = ask([{"role": "user", "content": PROMPT % ("; ".join(avoid), feedback)}], 1200)
-            except RateLimited as e:
-                print("attempt %d: still rate limited, stopping the run: %s" % (attempts, e))
-                return 5
-        log_usage({"kind": "grow_seeds_chat", "attempt": attempts, "provider": provider(), "usage": usage})
-        cand = parse_story(text)
-        if not cand:
-            print("attempt %d: no story parsed (finish=%s, %d chars): %s"
-                  % (attempts, usage.get("finish_reason"), len(text), text[:160].replace("\n", " ")))
-            rejected.append(("(unparsed)", "the reply was not a story object"))
+
+    # his own list first: ideas pasted into content/seeds/inbox.txt outrank anything a model offers
+    inbox_path = os.path.join(SEEDS, "inbox.txt")
+    pasted, used_inbox = [], []
+    if os.path.exists(inbox_path):
+        with open(inbox_path, encoding="utf-8") as fh:
+            pasted = [l.strip() for l in fh if l.strip() and not l.strip().startswith("#")]
+    for line in pasted:
+        if len(accepted) >= count:
+            break
+        topic = line.split("|")[0].strip()
+        extra = ("\n- The story MUST be about: %s. Do not pick a different subject." % topic)
+        pool = gather(provs, answered, [l for l, _ in subjects][:60], extra=extra)
+        if not pool:
+            rejected.append((topic[:30], "no provider could research this pasted topic", "inbox"))
             continue
-        early = already_covered(str(cand.get("title", "")), subjects)
-        if early:
-            rejected.append((str(cand.get("slug", ""))[:30], "already in the channel: %s" % early[:60]))
+        got, why = verify(pool[0]["cand"], subjects)
+        if got:
+            got["provider"] = pool[0]["provider"] + "+inbox"
+            accepted.append(got)
+            used_inbox.append(line)
+            print("inbox: %s held up via %s (%d facts, %d photos)"
+                  % (got["slug_words"], pool[0]["provider"], len(got["facts"]), len(got["photos"])))
+        else:
+            rejected.append((topic[:30], why, "inbox"))
+
+    rounds = 0
+    while len(accepted) < count and rounds < max(2, count * 2):
+        rounds += 1
+        avoid = ([l for l, _ in subjects][:60]
+                 + [str(a["cand"].get("title", "")) for a in accepted])
+        pool = gather(provs, answered, avoid)
+        if not pool:
+            if all(st["error"] for st in answered.values()):
+                break
             continue
-        wiki = wiki_article(cand.get("wiki") or cand.get("title", ""))
-        if not wiki:
-            rejected.append((str(cand.get("slug", ""))[:30], "no Wikipedia article found for %r"
-                             % (cand.get("wiki") or "")[:60]))
-            continue
-        slug_words = slug_from_title(wiki["title"])
-        covered = already_covered(wiki["title"], subjects)
-        if covered:
-            rejected.append((slug_words, "already in the channel: %s" % covered[:60]))
-            continue
-        kept, why, cache = [], [], {}
-        for f in (cand.get("facts") or [])[:6]:
-            good, reason = check_fact(f, wiki, cache)
-            if good:
-                kept.append(good)
+        for item in pool:
+            if len(accepted) >= count:
+                break
+            got, why = verify(item["cand"], subjects)
+            if got:
+                got["provider"] = item["provider"]
+                accepted.append(got)
+                print("%s: %s held up (%d facts, %d photos) on %s"
+                      % (item["provider"], got["slug_words"], len(got["facts"]), len(got["photos"]),
+                         got["wiki"]["title"]))
             else:
-                why.append("%s -> %s" % (str(f.get("claim"))[:40], reason))
-        if len(kept) < 3:
-            rejected.append((slug_words, "only %d fact(s) held up on %s: %s"
-                             % (len(kept), wiki["title"], "; ".join(why[:3]))))
-            continue
-        photos = find_photos(cand, wiki)
-        if len(photos) < 2:
-            rejected.append((slug_words, "only %d clean Commons photo(s)" % len(photos)))
-            continue
-        accepted.append({"cand": cand, "slug_words": slug_words, "wiki": wiki, "facts": kept, "photos": photos})
-        print("attempt %d: %s held up (%d facts, %d photos) on %s"
-              % (attempts, slug_words, len(kept), len(photos), wiki["title"]))
+                rejected.append((str(item["cand"].get("slug", ""))[:30], why, item["provider"]))
+
+    print("panel answered: " + "; ".join(
+        "%s %d stor%s%s" % (name, st["stories"], "y" if st["stories"] == 1 else "ies",
+                            (" [" + st["error"] + "]") if st["error"] else "")
+        for name, st in answered.items()))
 
     n0 = next_number(have)
     written = []
@@ -705,7 +803,8 @@ def main():
             continue
         written.append(slug)
         if dry:
-            print("would add %s: %d facts, %d photos, %s" % (slug, len(a["facts"]), len(a["photos"]), a["wiki"]["url"]))
+            print("would add %s: %d facts, %d photos, %s (from %s)"
+                  % (slug, len(a["facts"]), len(a["photos"]), a["wiki"]["url"], a.get("provider", "?")))
             continue
         erows.append({"slug": slug, "status": "ready", "pillar": "",
                       "title": str(c.get("title", ""))[:120],
@@ -724,20 +823,24 @@ def main():
                           "author": ph["author"], "licence": ph["licence"], "subject": ph["subject"]})
 
     print("accepted %d, rejected %d" % (len(written), len(rejected)))
-    for slug, reason in rejected:
-        print("  rejected %s: %s" % (slug, reason))
+    for slug, reason, who in rejected:
+        print("  rejected %s [%s]: %s" % (slug, who, reason))
     if dry or not written:
         return 0 if len(written) >= count else 4
     write_csv("episodes.csv", efields, erows)
     write_csv("facts.csv", ffields, frows)
     write_csv("photos.csv", pfields, prows)
+    if used_inbox:
+        left = [l for l in pasted if l not in used_inbox]
+        with open(inbox_path, "w", encoding="utf-8") as fh:
+            fh.write("".join(l + "\n" for l in left))
     with open(used_path, "a", encoding="utf-8") as fh:
         for a in accepted[:len(written)]:
             fh.write(a["wiki"]["title"] + "\n")
     with open(os.path.join(SEEDS, "grown.jsonl"), "a", encoding="utf-8") as fh:
         for a, slug in zip(accepted, written):
             fh.write(json.dumps({"slug": slug, "added_on": today(), "title": a["cand"].get("title"),
-                                 "wiki": a["wiki"]["url"],
+                                 "provider": a.get("provider", ""), "wiki": a["wiki"]["url"],
                                  "facts": [f["claim"] for f in a["facts"]],
                                  "sources": [[s["url"] for s in f["sources"]] for f in a["facts"]],
                                  "photos": [p["commons_page"] for p in a["photos"]]}, ensure_ascii=False) + "\n")
