@@ -22,7 +22,9 @@ Usage:
   review_loop.py approve <dir> --by owner|auto [--note TEXT]
   review_loop.py auto    [--dry-run]
   review_loop.py next
-  review_loop.py notify  <dir> [--page-id ID]
+  review_loop.py notify  <dir> [--page-id ID]   Notion comment plus a Telegram alert; exit 3 if the
+                                                alert could not be sent
+  review_loop.py ping    [--text T]             one test alert through the same path
 """
 import argparse, json, os, sys, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -140,6 +142,9 @@ def cmd_approve(a):
     e["status"] = "approved"
     e["approved_at"] = iso(now())
     e["approved_by"] = a.by
+    meta = os.path.join(e.get("dir", ""), "meta.json")
+    if os.path.exists(meta):
+        e["approved_mtime"] = os.path.getmtime(meta)
     if a.note:
         e["note"] = a.note
     save(data)
@@ -157,6 +162,9 @@ def cmd_auto(a):
         if e.get("status") != "review":
             continue
         if owner_edited_since_review(e):
+            continue
+        if e.get("no_alert"):
+            print(f"skipped {e['dir']}: its alert never reached him, so the deadline default does not apply")
             continue
         dl = parse(e.get("review_deadline"))
         if dl and dl <= now():
@@ -177,7 +185,9 @@ def cmd_auto(a):
 
 
 def owner_edited_since_review(e):
-    """An edit to the script on the page is an answer, and it is not approval: the words changed."""
+    """An edit to the script on the page is an answer, and it is not approval: the words changed.
+    After an explicit approval only a later edit counts, so approving the version he just edited
+    still posts."""
     started = parse(e.get("review_started_at"))
     if not started:
         return False
@@ -191,7 +201,11 @@ def owner_edited_since_review(e):
         return False
     if not m.get("owner_edited"):
         return False
-    return datetime.fromtimestamp(os.path.getmtime(meta), IST) >= started
+    edited = os.path.getmtime(meta)
+    approved_mtime = e.get("approved_mtime")
+    if e.get("status") == "approved" and approved_mtime is not None:
+        return edited > float(approved_mtime) + 1
+    return datetime.fromtimestamp(edited, IST) >= started
 
 
 def cmd_gate(a):
@@ -213,7 +227,12 @@ def cmd_gate(a):
         if approved:
             rows = [approved[0]]
         else:
-            waiting = [e for e in data["episodes"] if e.get("status") == "review"]
+            waiting = [e for e in data["episodes"] if e.get("status") == "review" and not e.get("no_alert")]
+            silent = [e for e in data["episodes"] if e.get("status") == "review" and e.get("no_alert")]
+            if not waiting and silent:
+                print(f"{silent[0]['dir']}: the alert never reached him ({silent[0].get('no_alert')}), so "
+                      "the deadline default does not apply; it posts only if he approves it")
+                return 2
             if not waiting:
                 print("nothing approved and nothing in review: nothing posts today")
                 return 4
@@ -224,15 +243,20 @@ def cmd_gate(a):
         return 4
     if owner_edited_since_review(e):
         e["status"] = "ready"
-        e["note"] = "held for revision: the script was edited on the page, so it was not approved"
+        e["note"] = "held for revision: the script was edited on the page after the review began"
         e["held_at"] = iso(now())
         e.pop("review_deadline", None)
         save(data)
-        print(f"{e['dir']}: the script was edited after review started, so it is held, not posted")
+        print(f"{e['dir']}: the script was edited on the page and not approved since, so it is held, "
+              "not posted")
         return 3
     if e.get("status") == "approved":
         print(e["dir"])
         return 0
+    if e.get("status") == "review" and e.get("no_alert"):
+        print(f"{e['dir']}: the alert never reached him ({e.get('no_alert')}), so the deadline default "
+              "does not apply; it posts only if he approves it")
+        return 2
     if e.get("status") == "review":
         dl = parse(e.get("review_deadline")) or now()
         if dl <= now():
@@ -292,15 +316,77 @@ def notion_comment(page_id, text):
         return json.load(r).get("id")
 
 
-def telegram(text):
-    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if not tok or not chat:
-        return None
+CHAT_CACHE = os.environ.get("TELEGRAM_CHAT_PATH", "content/telegram.json")
+
+
+def telegram_chat_id(tok):
+    """The chat to alert: TELEGRAM_CHAT_ID if it is set, else the one found before, else the last chat
+    that ever messaged the bot. Only the token has to be set by hand."""
+    env = os.environ.get("TELEGRAM_CHAT_ID")
+    if env:
+        return str(env), "TELEGRAM_CHAT_ID"
+    if os.path.exists(CHAT_CACHE):
+        try:
+            with open(CHAT_CACHE, encoding="utf-8") as f:
+                cached = json.load(f).get("chat_id")
+        except (OSError, ValueError):
+            cached = None
+        if cached:
+            return str(cached), "the chat id saved in " + CHAT_CACHE
+    try:
+        with urllib.request.urlopen(
+                f"https://api.telegram.org/bot{tok}/getUpdates?limit=100&allowed_updates=%5B%22message%22%5D",
+                timeout=30) as r:
+            data = json.load(r)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:200]
+        return None, f"getUpdates returned HTTP {e.code}: {detail}"
+    except Exception as e:
+        return None, f"getUpdates failed: {e}"
+    if not data.get("ok"):
+        return None, f"getUpdates said: {data.get('description')}"
+    for update in reversed(data.get("result") or []):
+        chat = ((update.get("message") or update.get("edited_message") or {}).get("chat") or {})
+        if chat.get("id"):
+            who = chat.get("username") or chat.get("first_name") or chat.get("title") or "no name"
+            try:
+                os.makedirs(os.path.dirname(CHAT_CACHE) or ".", exist_ok=True)
+                with open(CHAT_CACHE, "w", encoding="utf-8") as f:
+                    json.dump({"chat_id": chat["id"], "who": who, "type": chat.get("type"),
+                               "found_at": iso(now())}, f, ensure_ascii=False, indent=1)
+                    f.write("\n")
+            except OSError:
+                pass
+            return str(chat["id"]), f"getUpdates (chat {who}, {chat.get('type')})"
+    return None, ("getUpdates has no message from anyone: send the bot any message once "
+                  "(Telegram only keeps updates for 24 hours)")
+
+
+def telegram(text, tok=None, chat=None):
+    """Send one alert. Returns (ok, detail) and never hides why it failed."""
+    tok = tok or os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not tok:
+        return False, "TELEGRAM_BOT_TOKEN is not set, so no alert can be sent"
+    if not chat:
+        chat, how = telegram_chat_id(tok)
+        if not chat:
+            if "HTTP 401" in how:
+                return False, "the bot token was rejected by Telegram (" + how + ")"
+            return False, "no chat to send to: " + how
     body = json.dumps({"chat_id": chat, "text": text[:4000], "disable_web_page_preview": False}).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=body, method="POST",
                                  headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r).get("ok")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            got = json.load(r)
+    except urllib.error.HTTPError as e:
+        return False, f"sendMessage returned HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}"
+    except Exception as e:
+        return False, f"sendMessage failed: {e}"
+    if not got.get("ok"):
+        return False, f"sendMessage said: {got.get('description')}"
+    msg = (got.get("result") or {}).get("message_id")
+    return True, f"chat {chat}, message {msg}, sent at {iso(now())}"
 
 
 def cmd_notify(a):
@@ -320,10 +406,31 @@ def cmd_notify(a):
     sent = []
     if notion_comment(page, text):
         sent.append("notion")
-    if telegram(text):
-        sent.append("telegram")
-    print("notified via " + (", ".join(sent) if sent else "nothing: no NOTION_API_KEY or TELEGRAM_BOT_TOKEN"))
+    ok, detail = telegram(text)
+    if ok:
+        sent.append("telegram (" + detail + ")")
+    print("notified via " + (", ".join(sent) if sent else "nothing: no NOTION_API_KEY and no working Telegram"))
+    if not ok:
+        # Loud on purpose: a draft nobody is told about is the failure this window exists to avoid,
+        # so the run goes red rather than reporting a quiet success. It also blocks the silent
+        # auto-approval: he cannot be asked for an answer he was never told to give.
+        e["no_alert"] = detail
+        save(data)
+        print("ALERT NOT SENT: " + detail, file=sys.stderr)
+        print("The draft is on the page, but the deadline default will not approve it without an "
+              "alert. It needs his explicit approval, or a working alert and a fresh deadline.")
+        return 3
+    e.pop("no_alert", None)
+    save(data)
     return 0
+
+
+def cmd_ping(a):
+    text = a.text or ("Bharat Unfolded test alert. If you can read this on your phone, the review "
+                      "alert path works. Nothing was posted.")
+    ok, detail = telegram(text)
+    print(("sent: " + detail) if ok else ("ALERT NOT SENT: " + detail))
+    return 0 if ok else 3
 
 
 def main():
@@ -337,6 +444,7 @@ def main():
     s = sub.add_parser("hold"); s.add_argument("dir"); s.add_argument("--note"); s.set_defaults(fn=cmd_hold)
     s = sub.add_parser("next"); s.set_defaults(fn=cmd_next)
     s = sub.add_parser("notify"); s.add_argument("dir"); s.add_argument("--page-id"); s.set_defaults(fn=cmd_notify)
+    s = sub.add_parser("ping"); s.add_argument("--text"); s.set_defaults(fn=cmd_ping)
     a = p.parse_args()
     sys.exit(a.fn(a))
 
