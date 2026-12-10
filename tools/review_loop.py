@@ -427,18 +427,30 @@ def cmd_notify(a):
     page = a.page_id or os.environ.get("NOTION_PAGE_ID", "")
     title = e.get("title") or os.path.basename(e["dir"])
     left = hours_left(e)
-    text = (f"Script ready for review: {title}\n"
-            f"{episode_page_url(e)}\n"
-            f'Reply "post it" to approve it for the 17:00 post. Any other reply holds it for tomorrow, '
+    tail = (f'Reply "post it" to approve it for the 17:00 post. Any other reply holds it for tomorrow, '
             f"and your words go on the queue note.\n"
             f"No reply by {deadline_text(e)} and it posts on the five-hour default"
             + (f" ({left}h left)." if left else "."))
+    url = episode_page_url(e)
+    # the Notion comment is short: the script is already on that page
+    text = f"Script ready for review: {title}\n{url}\n{tail}"
+    # the Telegram alert carries the whole script, so he can read it and answer without opening Notion
+    body = script_text(e)
+    full = (f"Script ready for review: {title}\n\n{body}\n\n{url}\n{tail}" if body
+            else f"Script ready for review: {title}\n\n(the script file is missing)\n\n{url}\n{tail}")
     sent = []
     if notion_comment(page, text):
         sent.append("notion")
-    ok, detail = telegram(text)
+    parts = split_message(full)
+    ok, detail, ids = True, "", []
+    for i, part in enumerate(parts, 1):
+        one_ok, one_detail = telegram(part)
+        if not one_ok:
+            ok, detail = False, one_detail + (" (part %d of %d)" % (i, len(parts)) if len(parts) > 1 else "")
+            break
+        ids.append(one_detail)
     if ok:
-        sent.append("telegram (" + detail + ")")
+        sent.append("telegram %d message(s): %s" % (len(parts), "; ".join(ids)))
     print("notified via " + (", ".join(sent) if sent else "nothing: no NOTION_API_KEY and no working Telegram"))
     if not ok:
         # Loud on purpose: a draft nobody is told about is the failure this window exists to avoid,
@@ -453,6 +465,47 @@ def cmd_notify(a):
     e.pop("no_alert", None)
     save(data)
     return 0
+
+
+TELEGRAM_LIMIT = 4000          # Telegram's own cap is 4096; leave room for the counter line
+
+
+def split_message(text, limit=TELEGRAM_LIMIT):
+    """One message, or as many as it takes. Nothing is ever cut off: a script that does not fit is
+    continued in the next message."""
+    if len(text) <= limit:
+        return [text]
+    parts, cur = [], ""
+    for line in text.split("\n"):
+        while len(line) > limit:
+            if cur.strip():
+                parts.append(cur.rstrip("\n"))
+                cur = ""
+            parts.append(line[:limit])
+            line = line[limit:]
+        if len(cur) + len(line) + 1 > limit:
+            parts.append(cur.rstrip("\n"))
+            cur = line + "\n"
+        else:
+            cur += line + "\n"
+    if cur.strip():
+        parts.append(cur.rstrip("\n"))
+    return parts
+
+
+def script_text(e):
+    """The script as he will read it: numbered, so a reply can say 'line 3'."""
+    path = os.path.join(e.get("dir", ""), "script.json")
+    if not os.path.exists(path):
+        return ""
+    try:
+        with open(path, encoding="utf-8") as f:
+            lines = json.load(f)
+    except (OSError, ValueError):
+        return ""
+    if not isinstance(lines, list) or not lines:
+        return ""
+    return "\n".join("%d. %s" % (i, str(l).strip()) for i, l in enumerate(lines, 1))
 
 
 def cmd_ping(a):
