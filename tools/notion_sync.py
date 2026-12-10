@@ -228,7 +228,7 @@ def push(page_id, queue):
 
     order = [os.path.basename(e.get("dir", "")) for e in queue.get("episodes", [])]
     order = [s for s in order if s in scripts][::-1]      # newest first
-    added = 0
+    added, after = 0, top
     for slug in order:
         meta = load(os.path.join(EPISODES, slug, "meta.json"), {}) or {}
         review = load(os.path.join(EPISODES, slug, "review.json"), {}) or {}
@@ -237,8 +237,11 @@ def push(page_id, queue):
         status = status_line(slug, queue, meta, review)
         got = have.get(slug)
         if not got:
-            append(page_id, [heading("%s · %s" % (slug, title), 2), para(status),
-                             code("\n".join(scripts[slug]))], after=top)
+            made = append(page_id, [heading("%s · %s" % (slug, title), 2), para(status),
+                                    code("\n".join(scripts[slug]))], after=after)
+            results = made.get("results") or []
+            if results:
+                after = results[-1].get("id", after)
             added += 1
             continue
         if got.get("status"):
