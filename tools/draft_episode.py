@@ -339,6 +339,22 @@ def write_json(path, obj):
         f.write("\n")
 
 
+def queue_state(directory):
+    """posted / approved / None for this episode, from the one list that decides production."""
+    path = os.path.join(ROOT, "content", "queue.json")
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as f:
+            q = json.load(f)
+    except (OSError, ValueError):
+        return None
+    for e in q.get("episodes", []):
+        if e.get("dir", "").rstrip("/") == directory.rstrip("/"):
+            return e.get("status")
+    return None
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -347,9 +363,18 @@ def main():
     seed = load(seed_path)
     slug = seed["slug"]
     folder = os.path.join(ROOT, "episodes", slug)
-    if os.path.exists(os.path.join(folder, "script.json")) and "--force" not in sys.argv:
-        print("FAIL: %s already has a script.json (use --force to overwrite)" % folder)
+    if os.path.exists(os.path.join(folder, "audio")):
+        print("FAIL: %s already has audio; a voice is made once and never regenerated" % folder)
         return 1
+    if "--force" not in sys.argv:
+        state = queue_state("episodes/" + slug)
+        if state in ("posted", "approved"):
+            print("FAIL: %s is %s in the production queue; not redrafting it" % (folder, state))
+            return 1
+        if os.path.exists(os.path.join(folder, "script.json")):
+            # a script that was parked (a failed gate, or one he held) is expected to come back from
+            # its seed; it is not in the queue, so nothing he approved is being overwritten
+            print("%s has an unapproved script.json from an earlier attempt; redrafting it" % folder)
 
     lines = None
     bad = []
