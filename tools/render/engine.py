@@ -41,7 +41,8 @@ K=SP.scale_of(_META)
 W,H=SP.size(_META); FPS=SP.FPS
 def px(v): return SP.px(v,K)
 S=json.load(open(os.path.join(d,"script.json"),encoding="utf-8"))+[None]
-D=json.load(open(os.path.join(d,"durs.json")))+[3.0]
+# durs.json now ends with the end card's own length (the cached outro), so nothing is appended here.
+D=json.load(open(os.path.join(d,"durs.json")))
 SC=json.load(open(os.path.join(d,"scenes.json"),encoding="utf-8"))
 KEY=json.load(open(os.path.join(d,"meta.json"),encoding="utf-8")).get("keywords",[])
 F=lambda n:ImageFont.truetype(_DEV,n)
@@ -142,7 +143,9 @@ for fr in range(n):
         else:
             im=ImageEnhance.Contrast(im).enhance(1.2)
         im=dim(im,sc.get("dim",40))
-    im=caption(im,I,t); im=credit(im,sc.get("credit",""))
+    if not sc.get("end_card"):               # the end card carries its own words, not a caption
+        im=caption(im,I,t)
+    im=credit(im,sc.get("credit",""))
     a=1.0
     if I==0: a=min(1,t/0.2)
     if I==len(SC)-1: a=min(1,max(0,(dur-t)/0.5))
