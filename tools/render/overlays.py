@@ -13,7 +13,7 @@ S = json.load(open(os.path.join(d, "scenes.json"), encoding="utf-8"))
 _META = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
 K = SP.scale_of(_META)
 W, H = SP.size(_META)
-D = json.load(open(os.path.join(d, "durs.json"))) + [3.0]
+D = json.load(open(os.path.join(d, "durs.json")))   # ends with the end card
 GSAP = "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
 CSS = """@font-face{font-family:'DevaBold';src:url('NotoSansDevanagari-Bold.ttf')}@font-face{font-family:'LatB';src:url('NotoSans-Bold.ttf')}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:__W__px;height:__H__px;overflow:hidden;background:transparent}
