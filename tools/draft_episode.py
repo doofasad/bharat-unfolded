@@ -50,6 +50,33 @@ SYSTEM = (
 )
 
 
+# The end card is text on screen, never narration. This pattern is the single source of truth: the
+# writer marks the line, voice.py refuses to send it to Sarvam, and build_scenes leaves it out of the
+# scene list so the renderer draws exactly one end card.
+SIGN_OFF = ("कल मिलते हैं", "मिलते हैं अगली", "अगली कहानी", "फ़ॉलो करें", "फॉलो करें", "फ़ॉलो",
+            "फॉलो", "सब्सक्राइब", "subscribe", "follow us", "follow")
+CHANNEL = ("funda mentality",)
+
+
+def flat(text):
+    return re.sub(r"[\s,।.!?\"'’“”()\[\]-]", "", str(text)).lower()
+
+
+def is_end_card(line, index=None, total=None):
+    n = flat(line)
+    if CLOSER and n == flat(CLOSER):
+        return True
+    if any(flat(c) in n for c in CHANNEL) and any(flat(m) in n for m in SIGN_OFF):
+        return True
+    if index is not None and total and index >= total - 2 and any(flat(m) in n for m in SIGN_OFF):
+        return True
+    return False
+
+
+def narration_indices(lines):
+    return [i for i, l in enumerate(lines) if not is_end_card(l, i, len(lines))]
+
+
 def load(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
@@ -254,20 +281,21 @@ def build_scenes(seed, lines):
     overlays = seed.get("overlays") or {}
     nums = numeric_facts(seed)
     scenes = []
-    for i in range(len(lines)):
+    keep = narration_indices(lines)          # an end-card line is drawn by the renderer, not as a scene
+    for pos, i in enumerate(keep):
         photo = photos[i % len(photos)]
         scene = {"photo": photo["file"], "kb": KB[i % len(KB)], "dim": seed.get("dim", 45), "credit": credit(photo)}
         overlay = overlays.get(str(i))
-        if overlay is None and i == 0:
+        if overlay is None and pos == 0:
             overlay = {"type": "title", "main": seed["title_main"], "sub": seed.get("title_sub", "")}
-        if overlay is None and i == 1 and nums:
+        if overlay is None and pos == 1 and nums:
             items = []
             for k, fact in enumerate(nums[:2]):
                 items.append({"y": 320 + 260 * k, "t": round(0.8 + 1.6 * k, 1), "target": fact["target"],
                               "decimals": fact["decimals"], "unit": fact["unit"],
                               "label": (" " + fact["label"]).rstrip()})
             overlay = {"type": "counters", "items": items}
-        if overlay is None and i == len(lines) - 2 and seed.get("stamp"):
+        if overlay is None and pos == len(keep) - 2 and seed.get("stamp"):
             overlay = {"type": "stamp", "text": seed["stamp"]}
         if overlay:
             scene["overlay"] = overlay
