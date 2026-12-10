@@ -230,7 +230,1953 @@
    "accuracy_held": true,
    "style_held": true,
    "judged_at": "2026-12-10T20:21:08+05:30"
+  },
+  "ChatGPT:1": {
+   "tool": "ChatGPT",
+   "num": 1,
+   "title": "Atal Setu — Sea Bridge in 20 Minutes",
+   "hindi": "अटल सेतु: समंदर पर पुल",
+   "seed": "04-mumbai-trans-harbour-link",
+   "seed_title": "Atal Setu: India's Longest Sea Bridge | Bharat Unfolded #Shorts",
+   "facts": 5,
+   "style_only": false,
+   "no_seed_reason": "",
+   "lines": 9,
+   "characters": 344,
+   "code_flags": [
+    {
+     "line": 9,
+     "kind": "structure",
+     "why": "the last line is not the series closer"
+    },
+    {
+     "line": 0,
+     "kind": "structure",
+     "why": "script is 344 characters, the gate needs 450 to 750"
+    },
+    {
+     "line": 4,
+     "kind": "unsupported_number",
+     "why": "figure 5.5 is not in the facts: इसका 5.5 किलो मीटर हिस्सा जमीन पर है।"
+    },
+    {
+     "line": 8,
+     "kind": "unsupported_number",
+     "why": "figure 17840 is not in the facts: इसकी लागत लगभग 17840 करोड़ रुपये बताई गई है।"
+    },
+    {
+     "line": 9,
+     "kind": "unsupported_number",
+     "why": "figure 90 is not in the facts: अब 90 मिनट का सफर लगभग 20 मिनट में होता है।"
+    },
+    {
+     "line": 2,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यह अटल सेतु 21.8 किलो मीटर लंबा है।"
+    },
+    {
+     "line": 3,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसका 16.5 किलो मीटर हिस्सा समंदर के ऊपर है।"
+    },
+    {
+     "line": 4,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसका 5.5 किलो मीटर हिस्सा जमीन पर है।"
+    },
+    {
+     "line": 5,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यह छह लेन की पुलिया है।"
+    },
+    {
+     "line": 6,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसका उद्घाटन 12 जनवरी 2024 को हुआ।"
+    },
+    {
+     "line": 7,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यातायात के लिए यह 13 जनवरी 2024 को खुली।"
+    },
+    {
+     "line": 8,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसकी लागत लगभग 17840 करोड़ रुपये बताई गई है।"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 7 measurement-only line(s) including a run of them"
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    }
+   ],
+   "judges": {
+    "groq": {
+     "model": "openai/gpt-oss-120b",
+     "score": 55,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15
+     },
+     "summary": "Several lines add unsupported numbers (land length, cost, travel time).",
+     "fix": "Remove or correct the unsupported figures—especially the 5.5 km land segment—to align with verified facts.",
+     "lines": [
+      {
+       "line": 4,
+       "kind": "model:unsupported",
+       "why": "land length 5.5 km not provided by any fact"
+      },
+      {
+       "line": 8,
+       "kind": "model:unsupported",
+       "why": "cost figure has no supporting fact"
+      },
+      {
+       "line": 9,
+       "kind": "model:unsupported",
+       "why": "states original travel time 90 min, fact says about 2 hours (≈120 min)"
+      }
+     ],
+     "usage": {
+      "queue_time": 0.229495689,
+      "prompt_tokens": 1417,
+      "prompt_time": 0.269204042,
+      "completion_tokens": 773,
+      "completion_time": 1.626340256,
+      "total_tokens": 2190,
+      "total_time": 1.895544298,
+      "completion_tokens_details": {
+       "reasoning_tokens": 490
+      }
+     },
+     "problems": []
+    },
+    "gemini": {
+     "model": "gemini-3.5-flash-lite",
+     "score": 55,
+     "verdict": "held",
+     "hard": [
+      "model:drift",
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15
+     },
+     "summary": "The script contains unsupported claims regarding the land portion length and cost, and drifts on the original travel time.",
+     "fix": "Remove the unverified land portion length and cost, and correct the previous travel time to two hours.",
+     "lines": [
+      {
+       "line": 4,
+       "kind": "model:unsupported",
+       "why": "no fact gives the length of the land portion"
+      },
+      {
+       "line": 8,
+       "kind": "model:unsupported",
+       "why": "no fact mentions the cost of 17840 crore rupees"
+      },
+      {
+       "line": 9,
+       "kind": "model:drift",
+       "why": "facts state it cuts the journey from about 2 hours (120 minutes), not 90 minutes, to roughly 20 minutes"
+      }
+     ],
+     "usage": {
+      "promptTokenCount": 1391,
+      "candidatesTokenCount": 313,
+      "totalTokenCount": 1704,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 1391
+       }
+      ],
+      "serviceTier": "standard"
+     },
+     "problems": []
+    }
+   },
+   "score": 55,
+   "verdict": "held",
+   "held_by": [
+    "model:drift",
+    "model:unsupported",
+    "spec_sheet",
+    "structure",
+    "unsupported_number"
+   ],
+   "accuracy_held": true,
+   "style_held": true,
+   "judged_at": "2026-12-10T20:21:57+05:30"
+  },
+  "ChatGPT:2": {
+   "tool": "ChatGPT",
+   "num": 2,
+   "title": "Tehri Dam — India's High Dam",
+   "hindi": "टिहरी बांध: भागीरथी पर दीवार",
+   "seed": "12-tehri-dam",
+   "seed_title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
+   "facts": 5,
+   "style_only": false,
+   "no_seed_reason": "",
+   "lines": 9,
+   "characters": 281,
+   "code_flags": [
+    {
+     "line": 9,
+     "kind": "structure",
+     "why": "the last line is not the series closer"
+    },
+    {
+     "line": 0,
+     "kind": "structure",
+     "why": "script is 281 characters, the gate needs 450 to 750"
+    },
+    {
+     "line": 4,
+     "kind": "unsupported_number",
+     "why": "figure 575 is not in the facts: इसकी चोटी की लंबाई 575 मीटर है।"
+    },
+    {
+     "line": 8,
+     "kind": "unsupported_number",
+     "why": "figure 2005 is not in the facts: इसका निर्माण 2005 में पूरा हुआ।"
+    },
+    {
+     "line": 9,
+     "kind": "unsupported_number",
+     "why": "figure 2007 is not in the facts: परियोजना 2007 में पूरी तरह चालू हुई।"
+    },
+    {
+     "line": 2,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यह बांध 260.5 मीटर ऊंचा है।"
+    },
+    {
+     "line": 4,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसकी चोटी की लंबाई 575 मीटर है।"
+    },
+    {
+     "line": 5,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इससे 1000 मेगावाट बिजली बनती है।"
+    },
+    {
+     "line": 6,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: बिजली के लिए चार मशीनें हैं।"
+    },
+    {
+     "line": 7,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: हर मशीन 250 मेगावाट देती है।"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 5 measurement-only line(s) including a run of them"
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    }
+   ],
+   "judges": {
+    "groq": {
+     "model": "openai/gpt-oss-120b",
+     "score": 45,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15,
+      "model:off_angle": 10
+     },
+     "summary": "Several lines lack factual support and the script misses the brief's angle about being the tallest dam in an earthquake‑prone zone.",
+     "fix": "Add a line stating that Tehri Dam is India's tallest dam and is located in a high‑seismic zone.",
+     "lines": [
+      {
+       "line": 2,
+       "kind": "model:off_angle",
+       "why": "Correct height but fails to state it is India's tallest dam as required by the angle"
+      },
+      {
+       "line": 4,
+       "kind": "model:unsupported",
+       "why": "Length of 575 m not provided in facts"
+      },
+      {
+       "line": 8,
+       "kind": "model:unsupported",
+       "why": "Completion year 2005 not in facts"
+      },
+      {
+       "line": 9,
+       "kind": "model:unsupported",
+       "why": "Operational year 2007 not in facts"
+      }
+     ],
+     "usage": {
+      "queue_time": 0.221822936,
+      "prompt_tokens": 1447,
+      "prompt_time": 0.081376926,
+      "completion_tokens": 907,
+      "completion_time": 1.900239908,
+      "total_tokens": 2354,
+      "total_time": 1.981616834,
+      "completion_tokens_details": {
+       "reasoning_tokens": 626
+      }
+     },
+     "problems": []
+    },
+    "gemini": {
+     "model": "gemini-3.5-flash-lite",
+     "score": 39,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15,
+      "model:spec": 16
+     },
+     "summary": "The script includes unsupported dates and measurements while missing the brief's angle on earthquake-prone risks.",
+     "fix": "Add the brief's angle about the seismic vulnerability of building India's tallest dam in a high-risk earthquake zone.",
+     "lines": [
+      {
+       "line": 2,
+       "kind": "model:spec",
+       "why": "The line is purely a measurement spec."
+      },
+      {
+       "line": 4,
+       "kind": "model:unsupported",
+       "why": "No fact provides the crest length of 575 meters."
+      },
+      {
+       "line": 7,
+       "kind": "model:spec",
+       "why": "The line is entirely a capacity specification."
+      },
+      {
+       "line": 8,
+       "kind": "model:unsupported",
+       "why": "No fact mentions the completion year as 2005."
+      },
+      {
+       "line": 9,
+       "kind": "model:unsupported",
+       "why": "No fact mentions the year 2007 for full operation."
+      }
+     ],
+     "usage": {
+      "promptTokenCount": 1420,
+      "candidatesTokenCount": 448,
+      "totalTokenCount": 1868,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 1420
+       }
+      ],
+      "serviceTier": "standard"
+     },
+     "problems": []
+    }
+   },
+   "score": 39,
+   "verdict": "held",
+   "held_by": [
+    "model:unsupported",
+    "spec_sheet",
+    "structure",
+    "unsupported_number"
+   ],
+   "accuracy_held": true,
+   "style_held": true,
+   "judged_at": "2026-12-10T20:21:59+05:30"
+  },
+  "ChatGPT:4": {
+   "tool": "ChatGPT",
+   "num": 4,
+   "title": "Statue of Unity — 182 Metres",
+   "hindi": "एकता की मूर्ति: 182 मीटर",
+   "seed": "33-statue-of-unity",
+   "seed_title": "Statue of Unity: The World's Tallest Statue | Bharat Unfolded #Shorts",
+   "facts": 5,
+   "style_only": false,
+   "no_seed_reason": "",
+   "lines": 9,
+   "characters": 323,
+   "code_flags": [
+    {
+     "line": 9,
+     "kind": "structure",
+     "why": "the last line is not the series closer"
+    },
+    {
+     "line": 0,
+     "kind": "structure",
+     "why": "script is 323 characters, the gate needs 450 to 750"
+    },
+    {
+     "line": 4,
+     "kind": "unsupported_number",
+     "why": "figure 31 is not in the facts: इसका उद्घाटन 31 अक्टूबर 2018 को हुआ।"
+    },
+    {
+     "line": 4,
+     "kind": "unsupported_number",
+     "why": "figure 2018 is not in the facts: इसका उद्घाटन 31 अक्टूबर 2018 को हुआ।"
+    },
+    {
+     "line": 6,
+     "kind": "unsupported_number",
+     "why": "figure 33 is not in the facts: इसे 33 महीनों में बनाया गया।"
+    },
+    {
+     "line": 7,
+     "kind": "unsupported_number",
+     "why": "figure 2989 is not in the facts: इसकी लागत 2989 करोड़ रुपये बताई गई है।"
+    },
+    {
+     "line": 2,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यह मूर्ति 182 मीटर ऊंची है।"
+    },
+    {
+     "line": 4,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसका उद्घाटन 31 अक्टूबर 2018 को हुआ।"
+    },
+    {
+     "line": 6,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसे 33 महीनों में बनाया गया।"
+    },
+    {
+     "line": 7,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसकी लागत 2989 करोड़ रुपये बताई गई है।"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 4 measurement-only line(s) including a run of them"
+    }
+   ],
+   "judges": {
+    "groq": {
+     "model": "openai/gpt-oss-120b",
+     "score": 70,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30
+     },
+     "summary": "Several lines add unsupported details about dedication, opening date, build time, and cost.",
+     "fix": "Remove or replace lines 3, 4, 6, and 7 with information that is backed by the verified facts.",
+     "lines": [
+      {
+       "line": 3,
+       "kind": "model:unsupported",
+       "why": "Dedication not in facts"
+      },
+      {
+       "line": 4,
+       "kind": "model:unsupported",
+       "why": "Opening date not provided"
+      },
+      {
+       "line": 6,
+       "kind": "model:unsupported",
+       "why": "Construction duration not in facts"
+      },
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "Cost figure not supported by facts"
+      }
+     ],
+     "usage": {
+      "queue_time": 0.172695317,
+      "prompt_tokens": 1456,
+      "prompt_time": 0.130523185,
+      "completion_tokens": 623,
+      "completion_time": 1.349329972,
+      "total_tokens": 2079,
+      "total_time": 1.479853157,
+      "completion_tokens_details": {
+       "reasoning_tokens": 341
+      }
+     },
+     "problems": []
+    },
+    "gemini": {
+     "model": "gemini-3.5-flash-lite",
+     "score": 52,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "model:spec": 8,
+      "model:off_angle": 10
+     },
+     "summary": "The script relies too heavily on unsupported details like dates and costs while missing the brief's specific angle about visibility from the dam.",
+     "fix": "Add a line describing how the statue's height lets it be seen from the Sardar Sarovar Dam, matching the brief's angle.",
+     "lines": [
+      {
+       "line": 2,
+       "kind": "model:spec",
+       "why": "line consists entirely of a measurement"
+      },
+      {
+       "line": 3,
+       "kind": "model:unsupported",
+       "why": "no fact mentions Sardar Vallabhbhai Patel"
+      },
+      {
+       "line": 4,
+       "kind": "model:unsupported",
+       "why": "no fact mentions the inauguration date of 31 October 2018"
+      },
+      {
+       "line": 6,
+       "kind": "model:unsupported",
+       "why": "no fact mentions a construction time of 33 months"
+      },
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "no fact mentions a cost of 2989 crore rupees"
+      },
+      {
+       "line": 9,
+       "kind": "model:off_angle",
+       "why": "the script relies on standard specs instead of delivering the brief's angle about being tall enough to be seen from a dam"
+      }
+     ],
+     "usage": {
+      "promptTokenCount": 1431,
+      "candidatesTokenCount": 292,
+      "totalTokenCount": 1723,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 1431
+       }
+      ],
+      "serviceTier": "standard"
+     },
+     "problems": []
+    }
+   },
+   "score": 52,
+   "verdict": "held",
+   "held_by": [
+    "model:unsupported",
+    "spec_sheet",
+    "structure",
+    "unsupported_number"
+   ],
+   "accuracy_held": true,
+   "style_held": true,
+   "judged_at": "2026-12-10T20:22:04+05:30"
+  },
+  "ChatGPT:5": {
+   "tool": "ChatGPT",
+   "num": 5,
+   "title": "INS Vikrant — First Indigenous Carrier",
+   "hindi": "आईएनएस विक्रांत: स्वदेशी वाहक",
+   "seed": "30-ins-vikrant",
+   "seed_title": "INS Vikrant: The Carrier India Built | Bharat Unfolded #Shorts",
+   "facts": 3,
+   "style_only": false,
+   "no_seed_reason": "",
+   "lines": 9,
+   "characters": 283,
+   "code_flags": [
+    {
+     "line": 9,
+     "kind": "structure",
+     "why": "the last line is not the series closer"
+    },
+    {
+     "line": 0,
+     "kind": "structure",
+     "why": "script is 283 characters, the gate needs 450 to 750"
+    },
+    {
+     "line": 6,
+     "kind": "unsupported_number",
+     "why": "figure 28 is not in the facts: इसकी अधिकतम गति 28 नॉट है।"
+    },
+    {
+     "line": 7,
+     "kind": "unsupported_number",
+     "why": "figure 7500 is not in the facts: यह 7500 समुद्री मील तक चल सकता है।"
+    },
+    {
+     "line": 9,
+     "kind": "unsupported_number",
+     "why": "figure 2 is not in the facts: यह 2 सितंबर 2022 को नौसेना में शामिल हुआ।"
+    },
+    {
+     "line": 9,
+     "kind": "unsupported_number",
+     "why": "figure 2022 is not in the facts: यह 2 सितंबर 2022 को नौसेना में शामिल हुआ।"
+    },
+    {
+     "line": 3,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यह जहाज 262.5 मीटर लंबा है।"
+    },
+    {
+     "line": 4,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसकी चौड़ाई 61.6 मीटर है।"
+    },
+    {
+     "line": 5,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसका वजन लगभग 43000 टन है।"
+    },
+    {
+     "line": 6,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसकी अधिकतम गति 28 नॉट है।"
+    },
+    {
+     "line": 7,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यह 7500 समुद्री मील तक चल सकता है।"
+    },
+    {
+     "line": 8,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसमें 76 प्रतिशत स्वदेशी सामान है।"
+    },
+    {
+     "line": 9,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यह 2 सितंबर 2022 को नौसेना में शामिल हुआ।"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 7 measurement-only line(s) including a run of them"
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    }
+   ],
+   "judges": {
+    "groq": {
+     "model": "openai/gpt-oss-120b",
+     "score": 55,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15
+     },
+     "summary": "Most lines lack factual support; only length, width, displacement, and indigenous content are verified.",
+     "fix": "Remove or replace all unsupported statements (lines 1,2,6,7,9) with only the verified facts.",
+     "lines": [
+      {
+       "line": 1,
+       "kind": "model:unsupported",
+       "why": "No fact confirms the ship arrived in Kochi"
+      },
+      {
+       "line": 2,
+       "kind": "model:unsupported",
+       "why": "Fact does not state it is the first indigenous carrier"
+      },
+      {
+       "line": 6,
+       "kind": "model:unsupported",
+       "why": "Speed not provided in facts"
+      },
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "Range not provided in facts"
+      },
+      {
+       "line": 9,
+       "kind": "model:unsupported",
+       "why": "Commission date not provided in facts"
+      }
+     ],
+     "usage": {
+      "queue_time": 0.221978993,
+      "prompt_tokens": 1282,
+      "prompt_time": 0.059698972,
+      "completion_tokens": 406,
+      "completion_time": 0.852310595,
+      "total_tokens": 1688,
+      "total_time": 0.912009567,
+      "completion_tokens_details": {
+       "reasoning_tokens": 162
+      }
+     },
+     "problems": []
+    },
+    "gemini": {
+     "model": "gemini-3.5-flash-lite",
+     "score": 31,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15,
+      "model:spec": 24
+     },
+     "summary": "The script relies heavily on specification lists and includes unsupported operational details like speed and commissioning date.",
+     "fix": "Remove the unsupported specs and commissioning date, and focus on the engineering milestone of building an aircraft carrier in an Indian shipyard.",
+     "lines": [
+      {
+       "line": 3,
+       "kind": "model:spec",
+       "why": "line is nothing but length measurement"
+      },
+      {
+       "line": 4,
+       "kind": "model:spec",
+       "why": "line is nothing but width measurement"
+      },
+      {
+       "line": 5,
+       "kind": "model:spec",
+       "why": "line is nothing but weight measurement"
+      },
+      {
+       "line": 6,
+       "kind": "model:unsupported",
+       "why": "no fact provides maximum speed"
+      },
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "no fact provides range in nautical miles"
+      },
+      {
+       "line": 9,
+       "kind": "model:unsupported",
+       "why": "no fact provides the commissioning date"
+      }
+     ],
+     "usage": {
+      "promptTokenCount": 1239,
+      "candidatesTokenCount": 226,
+      "totalTokenCount": 1465,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 1239
+       }
+      ],
+      "serviceTier": "standard"
+     },
+     "problems": [
+      "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+     ]
+    }
+   },
+   "score": 31,
+   "verdict": "held",
+   "held_by": [
+    "model:unsupported",
+    "spec_sheet",
+    "structure",
+    "unsupported_number"
+   ],
+   "accuracy_held": true,
+   "style_held": true,
+   "judged_at": "2026-12-10T20:23:19+05:30"
+  },
+  "ChatGPT:6": {
+   "tool": "ChatGPT",
+   "num": 6,
+   "title": "Dhola Sadiya Bridge — 9.15 km",
+   "hindi": "ढोला सदिया सेतु: 9.15 किलो मीटर",
+   "seed": "06-dhola-sadiya-bridge",
+   "seed_title": "Bhupen Hazarika Setu: Six Hours to One | Bharat Unfolded #Shorts",
+   "facts": 5,
+   "style_only": false,
+   "no_seed_reason": "",
+   "lines": 9,
+   "characters": 318,
+   "code_flags": [
+    {
+     "line": 9,
+     "kind": "structure",
+     "why": "the last line is not the series closer"
+    },
+    {
+     "line": 0,
+     "kind": "structure",
+     "why": "script is 318 characters, the gate needs 450 to 750"
+    },
+    {
+     "line": 8,
+     "kind": "vague_magnitude",
+     "why": "a magnitude in words with no figure behind it: इसका नाम भूपेन हजारिका सेतु रखा गया।"
+    },
+    {
+     "line": 2,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यह ढोला सदिया सेतु 9.15 किलो मीटर लंबा है।"
+    },
+    {
+     "line": 4,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसका उद्घाटन 26 मई 2017 को हुआ।"
+    },
+    {
+     "line": 5,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इस project की पूरी लंबाई 28.50 km है।"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 3 measurement-only line(s) including a run of them"
+    }
+   ],
+   "judges": {
+    "groq": {
+     "model": "openai/gpt-oss-120b",
+     "score": 70,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "vague_magnitude"
+     ],
+     "deductions": {
+      "spec_line": 30
+     },
+     "summary": "One line unsupported (season claim).",
+     "fix": "Replace line 9 with a statement supported by facts, e.g., “अब तेज़ और सुगम यात्रा संभव है।”",
+     "lines": [
+      {
+       "line": 9,
+       "kind": "model:unsupported",
+       "why": "no fact about all‑season travel"
+      }
+     ],
+     "usage": {
+      "queue_time": 0.098140803,
+      "prompt_tokens": 1392,
+      "prompt_time": 0.067417856,
+      "completion_tokens": 669,
+      "completion_time": 1.416392906,
+      "total_tokens": 2061,
+      "total_time": 1.483810762,
+      "completion_tokens_details": {
+       "reasoning_tokens": 450
+      }
+     },
+     "problems": []
+    },
+    "gemini": {
+     "model": "gemini-3.5-flash-lite",
+     "score": 46,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "vague_magnitude"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "model:spec": 24
+     },
+     "summary": "The script relies too heavily on specification numbers and includes an unsupported claim about weather conditions.",
+     "fix": "Remove the consecutive measurement lines and replace them with the human impact of the shortened journey.",
+     "lines": [
+      {
+       "line": 2,
+       "kind": "model:spec",
+       "why": "The line is solely a measurement specification without narrative context."
+      },
+      {
+       "line": 5,
+       "kind": "model:spec",
+       "why": "The line exists only to deliver a measurement specification."
+      },
+      {
+       "line": 7,
+       "kind": "model:spec",
+       "why": "The line is solely a measurement specification."
+      },
+      {
+       "line": 9,
+       "kind": "model:unsupported",
+       "why": "No fact supports the claim about weather conditions or all-season transit."
+      }
+     ],
+     "usage": {
+      "promptTokenCount": 1350,
+      "candidatesTokenCount": 245,
+      "totalTokenCount": 1595,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 1350
+       }
+      ],
+      "serviceTier": "standard"
+     },
+     "problems": []
+    }
+   },
+   "score": 46,
+   "verdict": "held",
+   "held_by": [
+    "model:unsupported",
+    "spec_sheet",
+    "structure",
+    "vague_magnitude"
+   ],
+   "accuracy_held": true,
+   "style_held": true,
+   "judged_at": "2026-12-10T20:23:21+05:30"
+  },
+  "ChatGPT:7": {
+   "tool": "ChatGPT",
+   "num": 7,
+   "title": "Atal Tunnel — Under Rohtang",
+   "hindi": "अटल टनल: रोहतांग के नीचे",
+   "seed": "03-atal-tunnel",
+   "seed_title": "Atal Tunnel: The Highway That Cuts Through a Himalayan Pass | Bharat Unfolded #Shorts",
+   "facts": 6,
+   "style_only": false,
+   "no_seed_reason": "",
+   "lines": 9,
+   "characters": 345,
+   "code_flags": [
+    {
+     "line": 9,
+     "kind": "structure",
+     "why": "the last line is not the series closer"
+    },
+    {
+     "line": 0,
+     "kind": "structure",
+     "why": "script is 345 characters, the gate needs 450 to 750"
+    },
+    {
+     "line": 3,
+     "kind": "unsupported_number",
+     "why": "figure 3000 is not in the facts: यह 3000 मीटर ऊंचाई पर बनी है।"
+    },
+    {
+     "line": 4,
+     "kind": "unsupported_number",
+     "why": "figure 10000 is not in the facts: यह 10000 फीट से ऊपर की सबसे लंबी राजमार्ग टनल मानी जाती है।"
+    },
+    {
+     "line": 7,
+     "kind": "unsupported_number",
+     "why": "figure 46 is not in the facts: इससे मनाली लेह दूरी 46 किलो मीटर कम होती है।"
+    },
+    {
+     "line": 8,
+     "kind": "unsupported_number",
+     "why": "figure 5 is not in the facts: इससे सफर का समय 4 से 5 घंटे कम होता है।"
+    },
+    {
+     "line": 2,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यह अटल टनल 9.02 किलो मीटर लंबी है।"
+    },
+    {
+     "line": 3,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यह 3000 मीटर ऊंचाई पर बनी है।"
+    },
+    {
+     "line": 6,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसका समर्पण 3 अक्टूबर 2020 को हुआ।"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 3 measurement-only line(s) including a run of them"
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    }
+   ],
+   "judges": {
+    "groq": {
+     "model": "openai/gpt-oss-120b",
+     "score": 55,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15
+     },
+     "summary": "Several lines contain unsupported quantitative claims.",
+     "fix": "Replace the inaccurate altitude, superlative, distance‑reduction and time‑saving figures with the verified numbers (9.02 km length, inauguration 3 Oct 2020, and note that travel now takes about 2 hours).",
+     "lines": [
+      {
+       "line": 3,
+       "kind": "model:unsupported",
+       "why": "no fact given for 3000 m elevation"
+      },
+      {
+       "line": 4,
+       "kind": "model:unsupported",
+       "why": "superlative claim not backed by any fact"
+      },
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "distance reduction of 46 km not supported"
+      },
+      {
+       "line": 8,
+       "kind": "model:unsupported",
+       "why": "time saving of 4‑5 hours not supported"
+      }
+     ],
+     "usage": {
+      "queue_time": 0.222297861,
+      "prompt_tokens": 1459,
+      "prompt_time": 0.041441921,
+      "completion_tokens": 727,
+      "completion_time": 1.986829878,
+      "total_tokens": 2186,
+      "total_time": 2.028271799,
+      "prompt_tokens_details": {
+       "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 433
+      }
+     },
+     "problems": []
+    },
+    "gemini": {
+     "model": "gemini-3.5-flash-lite",
+     "score": 37,
+     "verdict": "held",
+     "hard": [
+      "model:drift",
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15,
+      "model:spec": 8,
+      "model:off_angle": 10
+     },
+     "summary": "The script contains multiple unsupported claims about altitude, connections, and time reductions, along with specification-heavy lines.",
+     "fix": "Remove the unsupported altitude and distance claims and focus strictly on the verified length, inauguration date, and total travel time.",
+     "lines": [
+      {
+       "line": 2,
+       "kind": "model:spec",
+       "why": "line is entirely a measurement"
+      },
+      {
+       "line": 3,
+       "kind": "model:unsupported",
+       "why": "no fact backs the altitude of 3000 meters"
+      },
+      {
+       "line": 4,
+       "kind": "model:unsupported",
+       "why": "no fact states this is the longest highway tunnel above 10000 feet"
+      },
+      {
+       "line": 5,
+       "kind": "model:unsupported",
+       "why": "no fact mentions connecting Manali to Lahaul Spiti"
+      },
+      {
+       "line": 6,
+       "kind": "model:drift",
+       "why": "inaugurated on 3 October 2020, not described as dedicated or समर्पण"
+      },
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "no fact states distance to Leh is reduced by 46 km"
+      },
+      {
+       "line": 8,
+       "kind": "model:unsupported",
+       "why": "facts state the entire journey takes about 2 hours with a reduction of 3 to 4 hours, but not a time reduction of 4 to 5 hours"
+      },
+      {
+       "line": 9,
+       "kind": "model:off_angle",
+       "why": "the script relies on a standard hook about weather that is not backed by the verified facts"
+      }
+     ],
+     "usage": {
+      "promptTokenCount": 1426,
+      "candidatesTokenCount": 303,
+      "totalTokenCount": 1729,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 1426
+       }
+      ],
+      "serviceTier": "standard"
+     },
+     "problems": []
+    }
+   },
+   "score": 37,
+   "verdict": "held",
+   "held_by": [
+    "model:drift",
+    "model:unsupported",
+    "spec_sheet",
+    "structure",
+    "unsupported_number"
+   ],
+   "accuracy_held": true,
+   "style_held": true,
+   "judged_at": "2026-12-10T20:23:24+05:30"
+  },
+  "ChatGPT:8": {
+   "tool": "ChatGPT",
+   "num": 8,
+   "title": "Bogibeel Bridge — Rail + Road",
+   "hindi": "बोगीबील सेतु: रेल और सड़क",
+   "seed": "05-bogibeel-bridge",
+   "seed_title": "Bogibeel Bridge: Train Below, Road Above | Bharat Unfolded #Shorts",
+   "facts": 5,
+   "style_only": false,
+   "no_seed_reason": "",
+   "lines": 9,
+   "characters": 294,
+   "code_flags": [
+    {
+     "line": 9,
+     "kind": "structure",
+     "why": "the last line is not the series closer"
+    },
+    {
+     "line": 0,
+     "kind": "structure",
+     "why": "script is 294 characters, the gate needs 450 to 750"
+    },
+    {
+     "line": 3,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यह पुल 4.94 किलो मीटर लंबा है।"
+    },
+    {
+     "line": 4,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसका उद्घाटन 25 दिसंबर 2018 को हुआ।"
+    },
+    {
+     "line": 5,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: नीचे दो रेल पटरी हैं।"
+    },
+    {
+     "line": 6,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: ऊपर तीन लेन की सड़क है।"
+    },
+    {
+     "line": 7,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसकी लागत 5920 करोड़ रुपये बताई गई है।"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 5 measurement-only line(s) including a run of them"
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    }
+   ],
+   "judges": {
+    "groq": {
+     "model": "openai/gpt-oss-120b",
+     "score": 55,
+     "verdict": "held",
+     "hard": [
+      "spec_sheet",
+      "structure"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15
+     },
+     "summary": "All lines are factually accurate.",
+     "fix": "Mention that Bogibeel Bridge is India’s longest rail‑road bridge to strengthen the angle.",
+     "lines": [],
+     "usage": {
+      "queue_time": 0.249766407,
+      "prompt_tokens": 1366,
+      "prompt_time": 0.0825634,
+      "completion_tokens": 554,
+      "completion_time": 1.146209326,
+      "total_tokens": 1920,
+      "total_time": 1.228772726,
+      "completion_tokens_details": {
+       "reasoning_tokens": 296
+      }
+     },
+     "problems": []
+    },
+    "gemini": {
+     "model": "gemini-3.5-flash-lite",
+     "score": 21,
+     "verdict": "held",
+     "hard": [
+      "spec_sheet",
+      "structure"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15,
+      "model:spec": 24,
+      "model:off_angle": 10
+     },
+     "summary": "The script relies too heavily on raw specifications instead of engaging narrative, and misses the brief's angle about the dual-deck design.",
+     "fix": "Rewrite the script to emphasize the dual-deck engineering where trains run below and cars run above, removing the dry listing of measurements.",
+     "lines": [
+      {
+       "line": 5,
+       "kind": "model:spec",
+       "why": "line consists entirely of a measurement specification"
+      },
+      {
+       "line": 6,
+       "kind": "model:spec",
+       "why": "line consists entirely of a measurement specification"
+      },
+      {
+       "line": 7,
+       "kind": "model:spec",
+       "why": "line consists entirely of a measurement specification"
+      },
+      {
+       "line": 8,
+       "kind": "model:off_angle",
+       "why": "the script merely lists numbers and features without capturing the human stake or the brief's angle about dual-deck transport"
+      }
+     ],
+     "usage": {
+      "promptTokenCount": 1335,
+      "candidatesTokenCount": 283,
+      "totalTokenCount": 1618,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 1335
+       }
+      ],
+      "serviceTier": "standard"
+     },
+     "problems": []
+    }
+   },
+   "score": 21,
+   "verdict": "held",
+   "held_by": [
+    "spec_sheet",
+    "structure"
+   ],
+   "accuracy_held": false,
+   "style_held": true,
+   "judged_at": "2026-12-10T20:23:29+05:30"
+  },
+  "ChatGPT:9": {
+   "tool": "ChatGPT",
+   "num": 9,
+   "title": "Brihadeeswara Temple — Granite Peak",
+   "hindi": "बृहदीश्वर मंदिर: ग्रेनाइट शिखर",
+   "seed": "37-brihadeeswara-temple",
+   "seed_title": "Brihadeeswara Temple: 80 Tonnes on Top | Bharat Unfolded #Shorts",
+   "facts": 4,
+   "style_only": false,
+   "no_seed_reason": "",
+   "lines": 9,
+   "characters": 270,
+   "code_flags": [
+    {
+     "line": 9,
+     "kind": "structure",
+     "why": "the last line is not the series closer"
+    },
+    {
+     "line": 0,
+     "kind": "structure",
+     "why": "script is 270 characters, the gate needs 450 to 750"
+    },
+    {
+     "line": 7,
+     "kind": "unsupported_number",
+     "why": "figure 1009 is not in the facts: इसका उद्घाटन 1009-10 में हुआ।"
+    },
+    {
+     "line": 7,
+     "kind": "unsupported_number",
+     "why": "figure 10 is not in the facts: इसका उद्घाटन 1009-10 में हुआ।"
+    },
+    {
+     "line": 3,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यह 1003 से 1010 के बीच बना।"
+    },
+    {
+     "line": 4,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसका शिखर 13 मंजिला है।"
+    },
+    {
+     "line": 5,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: शिखर पर 80 टन का अखंड पत्थर है।"
+    },
+    {
+     "line": 7,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसका उद्घाटन 1009-10 में हुआ।"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 4 measurement-only line(s) including a run of them"
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    }
+   ],
+   "judges": {
+    "groq": {
+     "model": "openai/gpt-oss-120b",
+     "score": 55,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15
+     },
+     "summary": "One line (7) makes an unsupported claim about inauguration.",
+     "fix": "Remove or replace line 7 with a fact‑supported statement, e.g., “यह 1010 में पूरा हुआ।”",
+     "lines": [
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "No fact about an inauguration; only construction dates are given"
+      }
+     ],
+     "usage": {
+      "queue_time": 0.17445911,
+      "prompt_tokens": 1352,
+      "prompt_time": 0.082384403,
+      "completion_tokens": 571,
+      "completion_time": 1.208689233,
+      "total_tokens": 1923,
+      "total_time": 1.2910736360000001,
+      "completion_tokens_details": {
+       "reasoning_tokens": 329
+      }
+     },
+     "problems": []
+    },
+    "gemini": {
+     "model": "gemini-3.5-flash-lite",
+     "score": 37,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15,
+      "model:dry": 8,
+      "model:off_angle": 10
+     },
+     "summary": "The script is mostly accurate to the facts but includes an unsupported inauguration date and lacks narrative engagement and focus on the brief's angle.",
+     "fix": "Remove the unsupported inauguration date and center the narration around the incredible engineering challenge of placing the 80-tonne stone atop the 13-storey tower.",
+     "lines": [
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "no fact mentions an inauguration in 1009-10."
+      },
+      {
+       "line": 9,
+       "kind": "model:dry",
+       "why": "the script lacks any human element, obstacle, or narrative tension making it dry."
+      },
+      {
+       "line": 0,
+       "kind": "model:off_angle",
+       "why": "the script misses the brief's specific angle focusing on the engineering feat of the 80-tonne capstone."
+      }
+     ],
+     "usage": {
+      "promptTokenCount": 1304,
+      "candidatesTokenCount": 315,
+      "totalTokenCount": 1619,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 1304
+       }
+      ],
+      "serviceTier": "standard"
+     },
+     "problems": []
+    }
+   },
+   "score": 37,
+   "verdict": "held",
+   "held_by": [
+    "model:unsupported",
+    "spec_sheet",
+    "structure",
+    "unsupported_number"
+   ],
+   "accuracy_held": true,
+   "style_held": true,
+   "judged_at": "2026-12-10T20:23:34+05:30"
+  },
+  "ChatGPT:10": {
+   "tool": "ChatGPT",
+   "num": 10,
+   "title": "Vizhinjam Port — India's First Transshipment Port",
+   "hindi": "विऴिंजम बंदरगाह: पहला ट्रांसशिपमेंट पोर्ट",
+   "seed": "09-vizhinjam-port",
+   "seed_title": "Vizhinjam Port: India's Deepest Container Port | Bharat Unfolded #Shorts",
+   "facts": 5,
+   "style_only": false,
+   "no_seed_reason": "",
+   "lines": 9,
+   "characters": 359,
+   "code_flags": [
+    {
+     "line": 9,
+     "kind": "structure",
+     "why": "the last line is not the series closer"
+    },
+    {
+     "line": 0,
+     "kind": "structure",
+     "why": "script is 359 characters, the gate needs 450 to 750"
+    },
+    {
+     "line": 3,
+     "kind": "unsupported_number",
+     "why": "figure 20 is not in the facts: इसकी प्राकृतिक गहराई लगभग 20 मीटर है।"
+    },
+    {
+     "line": 5,
+     "kind": "unsupported_number",
+     "why": "figure 3 is not in the facts: इसकी व्यावसायिक सेवाएं 3 दिसंबर 2024 को शुरू हुईं।"
+    },
+    {
+     "line": 5,
+     "kind": "unsupported_number",
+     "why": "figure 2024 is not in the facts: इसकी व्यावसायिक सेवाएं 3 दिसंबर 2024 को शुरू हुईं।"
+    },
+    {
+     "line": 6,
+     "kind": "unsupported_number",
+     "why": "figure 12 is not in the facts: पहला बड़ा जहाज 12 जुलाई 2024 को आया।"
+    },
+    {
+     "line": 6,
+     "kind": "unsupported_number",
+     "why": "figure 2024 is not in the facts: पहला बड़ा जहाज 12 जुलाई 2024 को आया।"
+    },
+    {
+     "line": 8,
+     "kind": "unsupported_number",
+     "why": "figure 2 is not in the facts: यह 2 मई 2025 को राष्ट्र को समर्पित हुआ।"
+    },
+    {
+     "line": 8,
+     "kind": "unsupported_number",
+     "why": "figure 2025 is not in the facts: यह 2 मई 2025 को राष्ट्र को समर्पित हुआ।"
+    },
+    {
+     "line": 9,
+     "kind": "unsupported_number",
+     "why": "figure 8800 is not in the facts: इसकी लागत 8800 करोड़ रुपये बताई गई है।"
+    },
+    {
+     "line": 3,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसकी प्राकृतिक गहराई लगभग 20 मीटर है।"
+    },
+    {
+     "line": 5,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसकी व्यावसायिक सेवाएं 3 दिसंबर 2024 को शुरू हुईं।"
+    },
+    {
+     "line": 6,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: पहला बड़ा जहाज 12 जुलाई 2024 को आया।"
+    },
+    {
+     "line": 8,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यह 2 मई 2025 को राष्ट्र को समर्पित हुआ।"
+    },
+    {
+     "line": 9,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसकी लागत 8800 करोड़ रुपये बताई गई है।"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 5 measurement-only line(s) including a run of them"
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    }
+   ],
+   "judges": {
+    "groq": {
+     "model": "openai/gpt-oss-120b",
+     "score": 55,
+     "verdict": "held",
+     "hard": [
+      "model:drift",
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15
+     },
+     "summary": "Several lines contain unsupported specifics; line 3 misstates depth.",
+     "fix": "Correct line 3 to state the natural depth as 24 metres.",
+     "lines": [
+      {
+       "line": 3,
+       "kind": "model:drift",
+       "why": "gives 20 m depth while fact says 24 m"
+      },
+      {
+       "line": 5,
+       "kind": "model:unsupported",
+       "why": "no fact about commercial services starting on 3 Dec 2024"
+      },
+      {
+       "line": 6,
+       "kind": "model:unsupported",
+       "why": "no fact about first big ship arrival date"
+      },
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "no fact naming the ship MV San Fernando"
+      },
+      {
+       "line": 8,
+       "kind": "model:unsupported",
+       "why": "no fact about dedication on 2 May 2025"
+      },
+      {
+       "line": 9,
+       "kind": "model:unsupported",
+       "why": "no fact stating total cost of 8800 crore rupees"
+      }
+     ],
+     "usage": {
+      "queue_time": 0.144416585,
+      "prompt_tokens": 1483,
+      "prompt_time": 0.104796316,
+      "completion_tokens": 698,
+      "completion_time": 1.4704654050000001,
+      "total_tokens": 2181,
+      "total_time": 1.575261721,
+      "completion_tokens_details": {
+       "reasoning_tokens": 420
+      }
+     },
+     "problems": []
+    },
+    "gemini": {
+     "model": "gemini-3.5-flash-lite",
+     "score": 55,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "dry_script": 15
+     },
+     "summary": "The script contains multiple unsupported claims regarding dates, names, costs, and depth, while completely missing the brief's angle of the natural deep water.",
+     "fix": "Replace the unsupported dates, names, and incorrect depth with the verified 24-metre natural depth and focus on the deep water right off the shore.",
+     "lines": [
+      {
+       "line": 2,
+       "kind": "model:unsupported",
+       "why": "pehla samarpit transshipment port is not backed by the provided facts"
+      },
+      {
+       "line": 3,
+       "kind": "model:unsupported",
+       "why": "natural depth of 20 meters contradicts the verified fact of 24 meters"
+      },
+      {
+       "line": 5,
+       "kind": "model:unsupported",
+       "why": "commercial services starting on 3 december 2024 has no backing in the facts"
+      },
+      {
+       "line": 6,
+       "kind": "model:unsupported",
+       "why": "first big ship arrival date is not present in the facts"
+      },
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "mv san fernando is not mentioned in the verified facts"
+      },
+      {
+       "line": 8,
+       "kind": "model:unsupported",
+       "why": "dedicated to the nation on 2 may 2025 is not supported by the facts"
+      },
+      {
+       "line": 9,
+       "kind": "model:unsupported",
+       "why": "cost of 8800 crore rupees has no support in the facts"
+      }
+     ],
+     "usage": {
+      "promptTokenCount": 1450,
+      "candidatesTokenCount": 333,
+      "totalTokenCount": 1783,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 1450
+       }
+      ],
+      "serviceTier": "standard"
+     },
+     "problems": [
+      "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+     ]
+    }
+   },
+   "score": 55,
+   "verdict": "held",
+   "held_by": [
+    "model:drift",
+    "model:unsupported",
+    "spec_sheet",
+    "structure",
+    "unsupported_number"
+   ],
+   "accuracy_held": true,
+   "style_held": true,
+   "judged_at": "2026-12-10T20:24:14+05:30"
+  },
+  "Grok:1": {
+   "tool": "Grok",
+   "num": 1,
+   "title": "Atal Tunnel: World’s Longest Highway Tunnel Above 10,000 Feet",
+   "hindi": "अटल सुरंग: 10,000 फीट से ऊपर दुनिया की सबसे लंबी हाईवे सुरंग",
+   "seed": "03-atal-tunnel",
+   "seed_title": "Atal Tunnel: The Highway That Cuts Through a Himalayan Pass | Bharat Unfolded #Shorts",
+   "facts": 6,
+   "style_only": false,
+   "no_seed_reason": "",
+   "lines": 9,
+   "characters": 320,
+   "code_flags": [
+    {
+     "line": 9,
+     "kind": "structure",
+     "why": "the last line is not the series closer"
+    },
+    {
+     "line": 0,
+     "kind": "structure",
+     "why": "script is 320 characters, the gate needs 450 to 750"
+    },
+    {
+     "line": 4,
+     "kind": "unsupported_number",
+     "why": "figure 46 is not in the facts: यह मनाली से लेह की दूरी 46 किलोमीटर कम करती है।"
+    },
+    {
+     "line": 5,
+     "kind": "unsupported_number",
+     "why": "figure 5 is not in the facts: समय भी 4 से 5 घंटे बचता है।"
+    },
+    {
+     "line": 6,
+     "kind": "unsupported_number",
+     "why": "figure 6 is not in the facts: पहले लाहौल-स्पीति साल में 6 महीने कट जाता था।"
+    },
+    {
+     "line": 1,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: अटल सुरंग 9.02 किलोमीटर लंबी है।"
+    },
+    {
+     "line": 3,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: 3 अक्टूबर 2020 को इसका उद्घाटन हुआ।"
+    },
+    {
+     "line": 9,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसमें दो लेन हैं।"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 3 measurement-only line(s)"
+    }
+   ],
+   "judges": {
+    "groq": {
+     "model": "openai/gpt-oss-120b",
+     "score": 60,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "model:off_angle": 10
+     },
+     "summary": "Several lines contain unsupported claims; line 2 uses an unverified superlative, line 4‑5‑7‑9 lack factual backing, and line 6 fails to deliver the brief’s angle.",
+     "fix": "Replace line 2 with a factual statement about the tunnel’s altitude without claiming it’s the world’s longest.",
+     "lines": [
+      {
+       "line": 2,
+       "kind": "model:unsupported",
+       "why": "claims world’s longest superlative not in facts"
+      },
+      {
+       "line": 4,
+       "kind": "model:unsupported",
+       "why": "distance reduction 46 km not provided"
+      },
+      {
+       "line": 5,
+       "kind": "model:unsupported",
+       "why": "time saved 4‑5 hrs not in facts"
+      },
+      {
+       "line": 6,
+       "kind": "model:off_angle",
+       "why": "should convey winter closure angle but does not"
+      },
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "year‑round opening not backed by facts"
+      },
+      {
+       "line": 9,
+       "kind": "model:unsupported",
+       "why": "lane count not mentioned in facts"
+      }
+     ],
+     "usage": {
+      "queue_time": 0.276123745,
+      "prompt_tokens": 1452,
+      "prompt_time": 0.075402471,
+      "completion_tokens": 967,
+      "completion_time": 2.041167544,
+      "total_tokens": 2419,
+      "total_time": 2.116570015,
+      "completion_tokens_details": {
+       "reasoning_tokens": 686
+      }
+     },
+     "problems": []
+    },
+    "gemini": {
+     "model": "gemini-3.5-flash-lite",
+     "score": 52,
+     "verdict": "held",
+     "hard": [
+      "model:unsupported",
+      "spec_sheet",
+      "structure",
+      "unsupported_number"
+     ],
+     "deductions": {
+      "spec_line": 30,
+      "model:spec": 8,
+      "model:off_angle": 10
+     },
+     "summary": "The script relies heavily on unverified claims about distance reduction, time saved, and structural features not present in the facts.",
+     "fix": "Remove the unverified specifications, shape details, and unsupported time/distance claims, keeping only the facts about length, cost, and inauguration date.",
+     "lines": [
+      {
+       "line": 1,
+       "kind": "model:spec",
+       "why": "The line is solely a measurement specification."
+      },
+      {
+       "line": 4,
+       "kind": "model:unsupported",
+       "why": "No fact backs the 46 km reduction in distance to Leh."
+      },
+      {
+       "line": 5,
+       "kind": "model:unsupported",
+       "why": "No fact backs saving 4 to 5 hours."
+      },
+      {
+       "line": 6,
+       "kind": "model:off_angle",
+       "why": "The brief's angle of winter isolation is brought in here as an unverified premise."
+      },
+      {
+       "line": 7,
+       "kind": "model:unsupported",
+       "why": "No fact backs the round-the-year opening claim."
+      },
+      {
+       "line": 8,
+       "kind": "model:unsupported",
+       "why": "No fact mentions the horseshoe shape of the tunnel."
+      },
+      {
+       "line": 9,
+       "kind": "model:unsupported",
+       "why": "No fact mentions the number of lanes."
+      }
+     ],
+     "usage": {
+      "promptTokenCount": 1422,
+      "candidatesTokenCount": 284,
+      "totalTokenCount": 1706,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 1422
+       }
+      ],
+      "serviceTier": "standard"
+     },
+     "problems": []
+    }
+   },
+   "score": 52,
+   "verdict": "held",
+   "held_by": [
+    "model:unsupported",
+    "spec_sheet",
+    "structure",
+    "unsupported_number"
+   ],
+   "accuracy_held": true,
+   "style_held": true,
+   "judged_at": "2026-12-10T20:24:16+05:30"
   }
  },
- "updated_at": "2026-12-10T20:21:08+05:30"
+ "updated_at": "2026-12-10T20:24:16+05:30"
 }

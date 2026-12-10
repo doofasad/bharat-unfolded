@@ -14,9 +14,9 @@ Totals: 5 documents, 50 topics, 50 scripts, 370 script lines, 22,040 characters 
 
 How the text was taken out of the files. The Word documents were read directly. The three PDFs needed care: their Hindi is a text layer that different extractors break differently, so each PDF's text was pulled with two independent extractors and checked against the document's own claim about itself. ChatGPT and Wabi say "9 lines" for each script and every one has exactly 9; Thaura states each script's character count and the extraction reproduces all ten to the character; Gemini's scripts are numbered 1 to 9 and every one has 9. Five ChatGPT lines where one extractor had dropped a letter were taken from the other. Nothing was typed by hand.
 
-How the scripts were judged. Each one went to two free models, Groq and Gemini, with the pipeline's own reviewer instructions, and the score is computed by the same code the pipeline uses: the shape rules (nine lines, the series closer, 450 to 750 characters, a hook of 60 or fewer), figures in digits traceable to a verified fact, one measurement-only line at most, and the hard rule that a claim no fact backs, or a line that changes a fact's meaning, holds the script whatever its style score. 1 of the 50 scripts have a seed with verified facts behind them and were judged against those facts; 0 have no seed in the pipeline (none), so those are marked style only and no accuracy verdict is claimed for them.
+How the scripts were judged. Each one went to two free models, Groq and Gemini, with the pipeline's own reviewer instructions, and the score is computed by the same code the pipeline uses: the shape rules (nine lines, the series closer, 450 to 750 characters, a hook of 60 or fewer), figures in digits traceable to a verified fact, one measurement-only line at most, and the hard rule that a claim no fact backs, or a line that changes a fact's meaning, holds the script whatever its style score. 11 of the 50 scripts have a seed with verified facts behind them and were judged against those facts; 0 have no seed in the pipeline (none), so those are marked style only and no accuracy verdict is claimed for them.
 
-The tally. 1 judged: 0 passed and 1 were held. Of the held, 1 fail the shape rules, 1 carry an accuracy hold, 1 read as a specification sheet, and 1 fall under the 80 style mark. Mean score Groq 55.0, Gemini 55.0. A pass means the pipeline would render it as it stands.
+The tally. 11 judged: 0 passed and 11 were held. Of the held, 11 fail the shape rules, 10 carry an accuracy hold, 11 read as a specification sheet, and 11 fall under the 80 style mark. Mean score Groq 57.3, Gemini 43.6. A pass means the pipeline would render it as it stands.
 
 ## ChatGPT
 
@@ -46,7 +46,33 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: The time saving from 90 to 20 minutes is instantly visual and surprising.
 
-Judge: not scored yet.
+Judge: held, 55/100 (Groq 55/100, Gemini 55/100). Seed: 04-mumbai-trans-harbour-link (5 verified facts).
+Held on: shape, accuracy, spec sheet, style score.
+Checked in code, the same checks the pipeline runs:
+- line 9 [structure] the last line is not the series closer
+- line - [structure] script is 344 characters, the gate needs 450 to 750
+- line 4 [unsupported_number] figure 5.5 is not in the facts: इसका 5.5 किलो मीटर हिस्सा जमीन पर है।
+- line 8 [unsupported_number] figure 17840 is not in the facts: इसकी लागत लगभग 17840 करोड़ रुपये बताई गई है।
+- line 9 [unsupported_number] figure 90 is not in the facts: अब 90 मिनट का सफर लगभग 20 मिनट में होता है।
+- line 2 [spec_line] this line only delivers a measurement: यह अटल सेतु 21.8 किलो मीटर लंबा है।
+- line 3 [spec_line] this line only delivers a measurement: इसका 16.5 किलो मीटर हिस्सा समंदर के ऊपर है।
+- line 4 [spec_line] this line only delivers a measurement: इसका 5.5 किलो मीटर हिस्सा जमीन पर है।
+- line 5 [spec_line] this line only delivers a measurement: यह छह लेन की पुलिया है।
+- line 6 [spec_line] this line only delivers a measurement: इसका उद्घाटन 12 जनवरी 2024 को हुआ।
+- line 7 [spec_line] this line only delivers a measurement: यातायात के लिए यह 13 जनवरी 2024 को खुली।
+- line 8 [spec_line] this line only delivers a measurement: इसकी लागत लगभग 17840 करोड़ रुपये बताई गई है।
+- line - [spec_sheet] the script reads as a specification sheet: 7 measurement-only line(s) including a run of them
+- line - [dry_script] nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people
+Groq's read: Several lines add unsupported numbers (land length, cost, travel time).
+Groq would change: Remove or correct the unsupported figures—especially the 5.5 km land segment—to align with verified facts.
+- line 4 [model:unsupported] land length 5.5 km not provided by any fact
+- line 8 [model:unsupported] cost figure has no supporting fact
+- line 9 [model:unsupported] states original travel time 90 min, fact says about 2 hours (≈120 min)
+Gemini's read: The script contains unsupported claims regarding the land portion length and cost, and drifts on the original travel time.
+Gemini would change: Remove the unverified land portion length and cost, and correct the previous travel time to two hours.
+- line 4 [model:unsupported] no fact gives the length of the land portion
+- line 8 [model:unsupported] no fact mentions the cost of 17840 crore rupees
+- line 9 [model:drift] facts state it cuts the journey from about 2 hours (120 minutes), not 90 minutes, to roughly 20 minutes
 
 ### 2. Tehri Dam — India's High Dam
 
@@ -70,7 +96,34 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: A wall higher than many known landmarks, built from earth and rock, holds the viewer.
 
-Judge: not scored yet.
+Judge: held, 39/100 (Groq 45/100, Gemini 39/100). Seed: 12-tehri-dam (5 verified facts).
+Held on: shape, accuracy, spec sheet, style score.
+Checked in code, the same checks the pipeline runs:
+- line 9 [structure] the last line is not the series closer
+- line - [structure] script is 281 characters, the gate needs 450 to 750
+- line 4 [unsupported_number] figure 575 is not in the facts: इसकी चोटी की लंबाई 575 मीटर है।
+- line 8 [unsupported_number] figure 2005 is not in the facts: इसका निर्माण 2005 में पूरा हुआ।
+- line 9 [unsupported_number] figure 2007 is not in the facts: परियोजना 2007 में पूरी तरह चालू हुई।
+- line 2 [spec_line] this line only delivers a measurement: यह बांध 260.5 मीटर ऊंचा है।
+- line 4 [spec_line] this line only delivers a measurement: इसकी चोटी की लंबाई 575 मीटर है।
+- line 5 [spec_line] this line only delivers a measurement: इससे 1000 मेगावाट बिजली बनती है।
+- line 6 [spec_line] this line only delivers a measurement: बिजली के लिए चार मशीनें हैं।
+- line 7 [spec_line] this line only delivers a measurement: हर मशीन 250 मेगावाट देती है।
+- line - [spec_sheet] the script reads as a specification sheet: 5 measurement-only line(s) including a run of them
+- line - [dry_script] nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people
+Groq's read: Several lines lack factual support and the script misses the brief's angle about being the tallest dam in an earthquake‑prone zone.
+Groq would change: Add a line stating that Tehri Dam is India's tallest dam and is located in a high‑seismic zone.
+- line 2 [model:off_angle] Correct height but fails to state it is India's tallest dam as required by the angle
+- line 4 [model:unsupported] Length of 575 m not provided in facts
+- line 8 [model:unsupported] Completion year 2005 not in facts
+- line 9 [model:unsupported] Operational year 2007 not in facts
+Gemini's read: The script includes unsupported dates and measurements while missing the brief's angle on earthquake-prone risks.
+Gemini would change: Add the brief's angle about the seismic vulnerability of building India's tallest dam in a high-risk earthquake zone.
+- line 2 [model:spec] The line is purely a measurement spec.
+- line 4 [model:unsupported] No fact provides the crest length of 575 meters.
+- line 7 [model:spec] The line is entirely a capacity specification.
+- line 8 [model:unsupported] No fact mentions the completion year as 2005.
+- line 9 [model:unsupported] No fact mentions the year 2007 for full operation.
 
 ### 3. Chandrayaan-3 — Moon Landing
 
@@ -151,7 +204,34 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: The height and the 33-month build make the scale feel impossible.
 
-Judge: not scored yet.
+Judge: held, 52/100 (Groq 70/100, Gemini 52/100). Seed: 33-statue-of-unity (5 verified facts).
+Held on: shape, accuracy, spec sheet, style score.
+Checked in code, the same checks the pipeline runs:
+- line 9 [structure] the last line is not the series closer
+- line - [structure] script is 323 characters, the gate needs 450 to 750
+- line 4 [unsupported_number] figure 31 is not in the facts: इसका उद्घाटन 31 अक्टूबर 2018 को हुआ।
+- line 4 [unsupported_number] figure 2018 is not in the facts: इसका उद्घाटन 31 अक्टूबर 2018 को हुआ।
+- line 6 [unsupported_number] figure 33 is not in the facts: इसे 33 महीनों में बनाया गया।
+- line 7 [unsupported_number] figure 2989 is not in the facts: इसकी लागत 2989 करोड़ रुपये बताई गई है।
+- line 2 [spec_line] this line only delivers a measurement: यह मूर्ति 182 मीटर ऊंची है।
+- line 4 [spec_line] this line only delivers a measurement: इसका उद्घाटन 31 अक्टूबर 2018 को हुआ।
+- line 6 [spec_line] this line only delivers a measurement: इसे 33 महीनों में बनाया गया।
+- line 7 [spec_line] this line only delivers a measurement: इसकी लागत 2989 करोड़ रुपये बताई गई है।
+- line - [spec_sheet] the script reads as a specification sheet: 4 measurement-only line(s) including a run of them
+Groq's read: Several lines add unsupported details about dedication, opening date, build time, and cost.
+Groq would change: Remove or replace lines 3, 4, 6, and 7 with information that is backed by the verified facts.
+- line 3 [model:unsupported] Dedication not in facts
+- line 4 [model:unsupported] Opening date not provided
+- line 6 [model:unsupported] Construction duration not in facts
+- line 7 [model:unsupported] Cost figure not supported by facts
+Gemini's read: The script relies too heavily on unsupported details like dates and costs while missing the brief's specific angle about visibility from the dam.
+Gemini would change: Add a line describing how the statue's height lets it be seen from the Sardar Sarovar Dam, matching the brief's angle.
+- line 2 [model:spec] line consists entirely of a measurement
+- line 3 [model:unsupported] no fact mentions Sardar Vallabhbhai Patel
+- line 4 [model:unsupported] no fact mentions the inauguration date of 31 October 2018
+- line 6 [model:unsupported] no fact mentions a construction time of 33 months
+- line 7 [model:unsupported] no fact mentions a cost of 2989 crore rupees
+- line 9 [model:off_angle] the script relies on standard specs instead of delivering the brief's angle about being tall enough to be seen from a dam
 
 ### 5. INS Vikrant — First Indigenous Carrier
 
@@ -175,7 +255,39 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: A floating city that is 76% indigenous gives a strong reveal.
 
-Judge: not scored yet.
+Judge: held, 31/100 (Groq 55/100, Gemini 31/100). Seed: 30-ins-vikrant (3 verified facts).
+Held on: shape, accuracy, spec sheet, style score.
+Checked in code, the same checks the pipeline runs:
+- line 9 [structure] the last line is not the series closer
+- line - [structure] script is 283 characters, the gate needs 450 to 750
+- line 6 [unsupported_number] figure 28 is not in the facts: इसकी अधिकतम गति 28 नॉट है।
+- line 7 [unsupported_number] figure 7500 is not in the facts: यह 7500 समुद्री मील तक चल सकता है।
+- line 9 [unsupported_number] figure 2 is not in the facts: यह 2 सितंबर 2022 को नौसेना में शामिल हुआ।
+- line 9 [unsupported_number] figure 2022 is not in the facts: यह 2 सितंबर 2022 को नौसेना में शामिल हुआ।
+- line 3 [spec_line] this line only delivers a measurement: यह जहाज 262.5 मीटर लंबा है।
+- line 4 [spec_line] this line only delivers a measurement: इसकी चौड़ाई 61.6 मीटर है।
+- line 5 [spec_line] this line only delivers a measurement: इसका वजन लगभग 43000 टन है।
+- line 6 [spec_line] this line only delivers a measurement: इसकी अधिकतम गति 28 नॉट है।
+- line 7 [spec_line] this line only delivers a measurement: यह 7500 समुद्री मील तक चल सकता है।
+- line 8 [spec_line] this line only delivers a measurement: इसमें 76 प्रतिशत स्वदेशी सामान है।
+- line 9 [spec_line] this line only delivers a measurement: यह 2 सितंबर 2022 को नौसेना में शामिल हुआ।
+- line - [spec_sheet] the script reads as a specification sheet: 7 measurement-only line(s) including a run of them
+- line - [dry_script] nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people
+Groq's read: Most lines lack factual support; only length, width, displacement, and indigenous content are verified.
+Groq would change: Remove or replace all unsupported statements (lines 1,2,6,7,9) with only the verified facts.
+- line 1 [model:unsupported] No fact confirms the ship arrived in Kochi
+- line 2 [model:unsupported] Fact does not state it is the first indigenous carrier
+- line 6 [model:unsupported] Speed not provided in facts
+- line 7 [model:unsupported] Range not provided in facts
+- line 9 [model:unsupported] Commission date not provided in facts
+Gemini's read: The script relies heavily on specification lists and includes unsupported operational details like speed and commissioning date.
+Gemini would change: Remove the unsupported specs and commissioning date, and focus on the engineering milestone of building an aircraft carrier in an Indian shipyard.
+- line 3 [model:spec] line is nothing but length measurement
+- line 4 [model:spec] line is nothing but width measurement
+- line 5 [model:spec] line is nothing but weight measurement
+- line 6 [model:unsupported] no fact provides maximum speed
+- line 7 [model:unsupported] no fact provides range in nautical miles
+- line 9 [model:unsupported] no fact provides the commissioning date
 
 ### 6. Dhola Sadiya Bridge — 9.15 km
 
@@ -199,7 +311,25 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: The six-hours-to-one-hour contrast is the hook viewers wait to see proven.
 
-Judge: not scored yet.
+Judge: held, 46/100 (Groq 70/100, Gemini 46/100). Seed: 06-dhola-sadiya-bridge (5 verified facts).
+Held on: shape, accuracy, spec sheet, style score.
+Checked in code, the same checks the pipeline runs:
+- line 9 [structure] the last line is not the series closer
+- line - [structure] script is 318 characters, the gate needs 450 to 750
+- line 8 [vague_magnitude] a magnitude in words with no figure behind it: इसका नाम भूपेन हजारिका सेतु रखा गया।
+- line 2 [spec_line] this line only delivers a measurement: यह ढोला सदिया सेतु 9.15 किलो मीटर लंबा है।
+- line 4 [spec_line] this line only delivers a measurement: इसका उद्घाटन 26 मई 2017 को हुआ।
+- line 5 [spec_line] this line only delivers a measurement: इस project की पूरी लंबाई 28.50 km है।
+- line - [spec_sheet] the script reads as a specification sheet: 3 measurement-only line(s) including a run of them
+Groq's read: One line unsupported (season claim).
+Groq would change: Replace line 9 with a statement supported by facts, e.g., “अब तेज़ और सुगम यात्रा संभव है।”
+- line 9 [model:unsupported] no fact about all‑season travel
+Gemini's read: The script relies too heavily on specification numbers and includes an unsupported claim about weather conditions.
+Gemini would change: Remove the consecutive measurement lines and replace them with the human impact of the shortened journey.
+- line 2 [model:spec] The line is solely a measurement specification without narrative context.
+- line 5 [model:spec] The line exists only to deliver a measurement specification.
+- line 7 [model:spec] The line is solely a measurement specification.
+- line 9 [model:unsupported] No fact supports the claim about weather conditions or all-season transit.
 
 ### 7. Atal Tunnel — Under Rohtang
 
@@ -223,7 +353,36 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: Driving under a 10,000-foot pass in winter is a striking image.
 
-Judge: not scored yet.
+Judge: held, 37/100 (Groq 55/100, Gemini 37/100). Seed: 03-atal-tunnel (6 verified facts).
+Held on: shape, accuracy, spec sheet, style score.
+Checked in code, the same checks the pipeline runs:
+- line 9 [structure] the last line is not the series closer
+- line - [structure] script is 345 characters, the gate needs 450 to 750
+- line 3 [unsupported_number] figure 3000 is not in the facts: यह 3000 मीटर ऊंचाई पर बनी है।
+- line 4 [unsupported_number] figure 10000 is not in the facts: यह 10000 फीट से ऊपर की सबसे लंबी राजमार्ग टनल मानी जाती है।
+- line 7 [unsupported_number] figure 46 is not in the facts: इससे मनाली लेह दूरी 46 किलो मीटर कम होती है।
+- line 8 [unsupported_number] figure 5 is not in the facts: इससे सफर का समय 4 से 5 घंटे कम होता है।
+- line 2 [spec_line] this line only delivers a measurement: यह अटल टनल 9.02 किलो मीटर लंबी है।
+- line 3 [spec_line] this line only delivers a measurement: यह 3000 मीटर ऊंचाई पर बनी है।
+- line 6 [spec_line] this line only delivers a measurement: इसका समर्पण 3 अक्टूबर 2020 को हुआ।
+- line - [spec_sheet] the script reads as a specification sheet: 3 measurement-only line(s) including a run of them
+- line - [dry_script] nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people
+Groq's read: Several lines contain unsupported quantitative claims.
+Groq would change: Replace the inaccurate altitude, superlative, distance‑reduction and time‑saving figures with the verified numbers (9.02 km length, inauguration 3 Oct 2020, and note that travel now takes about 2 hours).
+- line 3 [model:unsupported] no fact given for 3000 m elevation
+- line 4 [model:unsupported] superlative claim not backed by any fact
+- line 7 [model:unsupported] distance reduction of 46 km not supported
+- line 8 [model:unsupported] time saving of 4‑5 hours not supported
+Gemini's read: The script contains multiple unsupported claims about altitude, connections, and time reductions, along with specification-heavy lines.
+Gemini would change: Remove the unsupported altitude and distance claims and focus strictly on the verified length, inauguration date, and total travel time.
+- line 2 [model:spec] line is entirely a measurement
+- line 3 [model:unsupported] no fact backs the altitude of 3000 meters
+- line 4 [model:unsupported] no fact states this is the longest highway tunnel above 10000 feet
+- line 5 [model:unsupported] no fact mentions connecting Manali to Lahaul Spiti
+- line 6 [model:drift] inaugurated on 3 October 2020, not described as dedicated or समर्पण
+- line 7 [model:unsupported] no fact states distance to Leh is reduced by 46 km
+- line 8 [model:unsupported] facts state the entire journey takes about 2 hours with a reduction of 3 to 4 hours, but not a time reduction of 4 to 5 hours
+- line 9 [model:off_angle] the script relies on a standard hook about weather that is not backed by the verified facts
 
 ### 8. Bogibeel Bridge — Rail + Road
 
@@ -247,7 +406,26 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: Two transport systems stacked on one bridge is easy to remember.
 
-Judge: not scored yet.
+Judge: held, 21/100 (Groq 55/100, Gemini 21/100). Seed: 05-bogibeel-bridge (5 verified facts).
+Held on: shape, spec sheet, style score.
+Checked in code, the same checks the pipeline runs:
+- line 9 [structure] the last line is not the series closer
+- line - [structure] script is 294 characters, the gate needs 450 to 750
+- line 3 [spec_line] this line only delivers a measurement: यह पुल 4.94 किलो मीटर लंबा है।
+- line 4 [spec_line] this line only delivers a measurement: इसका उद्घाटन 25 दिसंबर 2018 को हुआ।
+- line 5 [spec_line] this line only delivers a measurement: नीचे दो रेल पटरी हैं।
+- line 6 [spec_line] this line only delivers a measurement: ऊपर तीन लेन की सड़क है।
+- line 7 [spec_line] this line only delivers a measurement: इसकी लागत 5920 करोड़ रुपये बताई गई है।
+- line - [spec_sheet] the script reads as a specification sheet: 5 measurement-only line(s) including a run of them
+- line - [dry_script] nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people
+Groq's read: All lines are factually accurate.
+Groq would change: Mention that Bogibeel Bridge is India’s longest rail‑road bridge to strengthen the angle.
+Gemini's read: The script relies too heavily on raw specifications instead of engaging narrative, and misses the brief's angle about the dual-deck design.
+Gemini would change: Rewrite the script to emphasize the dual-deck engineering where trains run below and cars run above, removing the dry listing of measurements.
+- line 5 [model:spec] line consists entirely of a measurement specification
+- line 6 [model:spec] line consists entirely of a measurement specification
+- line 7 [model:spec] line consists entirely of a measurement specification
+- line 8 [model:off_angle] the script merely lists numbers and features without capturing the human stake or the brief's angle about dual-deck transport
 
 ### 9. Brihadeeswara Temple — Granite Peak
 
@@ -271,7 +449,27 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: A single 80-tonne stone on top is a memorable visual mystery.
 
-Judge: not scored yet.
+Judge: held, 37/100 (Groq 55/100, Gemini 37/100). Seed: 37-brihadeeswara-temple (4 verified facts).
+Held on: shape, accuracy, spec sheet, style score.
+Checked in code, the same checks the pipeline runs:
+- line 9 [structure] the last line is not the series closer
+- line - [structure] script is 270 characters, the gate needs 450 to 750
+- line 7 [unsupported_number] figure 1009 is not in the facts: इसका उद्घाटन 1009-10 में हुआ।
+- line 7 [unsupported_number] figure 10 is not in the facts: इसका उद्घाटन 1009-10 में हुआ।
+- line 3 [spec_line] this line only delivers a measurement: यह 1003 से 1010 के बीच बना।
+- line 4 [spec_line] this line only delivers a measurement: इसका शिखर 13 मंजिला है।
+- line 5 [spec_line] this line only delivers a measurement: शिखर पर 80 टन का अखंड पत्थर है।
+- line 7 [spec_line] this line only delivers a measurement: इसका उद्घाटन 1009-10 में हुआ।
+- line - [spec_sheet] the script reads as a specification sheet: 4 measurement-only line(s) including a run of them
+- line - [dry_script] nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people
+Groq's read: One line (7) makes an unsupported claim about inauguration.
+Groq would change: Remove or replace line 7 with a fact‑supported statement, e.g., “यह 1010 में पूरा हुआ।”
+- line 7 [model:unsupported] No fact about an inauguration; only construction dates are given
+Gemini's read: The script is mostly accurate to the facts but includes an unsupported inauguration date and lacks narrative engagement and focus on the brief's angle.
+Gemini would change: Remove the unsupported inauguration date and center the narration around the incredible engineering challenge of placing the 80-tonne stone atop the 13-storey tower.
+- line 7 [model:unsupported] no fact mentions an inauguration in 1009-10.
+- line 9 [model:dry] the script lacks any human element, obstacle, or narrative tension making it dry.
+- line - [model:off_angle] the script misses the brief's specific angle focusing on the engineering feat of the 80-tonne capstone.
 
 ### 10. Vizhinjam Port — India's First Transshipment Port
 
@@ -295,7 +493,43 @@ In the document: SCRIPT(Hindi, 9 lines):
 
 The document's own note: India's first dedicated transshipment port explains why cargo will stop going abroad.
 
-Judge: not scored yet.
+Judge: held, 55/100 (Groq 55/100, Gemini 55/100). Seed: 09-vizhinjam-port (5 verified facts).
+Held on: shape, accuracy, spec sheet, style score.
+Checked in code, the same checks the pipeline runs:
+- line 9 [structure] the last line is not the series closer
+- line - [structure] script is 359 characters, the gate needs 450 to 750
+- line 3 [unsupported_number] figure 20 is not in the facts: इसकी प्राकृतिक गहराई लगभग 20 मीटर है।
+- line 5 [unsupported_number] figure 3 is not in the facts: इसकी व्यावसायिक सेवाएं 3 दिसंबर 2024 को शुरू हुईं।
+- line 5 [unsupported_number] figure 2024 is not in the facts: इसकी व्यावसायिक सेवाएं 3 दिसंबर 2024 को शुरू हुईं।
+- line 6 [unsupported_number] figure 12 is not in the facts: पहला बड़ा जहाज 12 जुलाई 2024 को आया।
+- line 6 [unsupported_number] figure 2024 is not in the facts: पहला बड़ा जहाज 12 जुलाई 2024 को आया।
+- line 8 [unsupported_number] figure 2 is not in the facts: यह 2 मई 2025 को राष्ट्र को समर्पित हुआ।
+- line 8 [unsupported_number] figure 2025 is not in the facts: यह 2 मई 2025 को राष्ट्र को समर्पित हुआ।
+- line 9 [unsupported_number] figure 8800 is not in the facts: इसकी लागत 8800 करोड़ रुपये बताई गई है।
+- line 3 [spec_line] this line only delivers a measurement: इसकी प्राकृतिक गहराई लगभग 20 मीटर है।
+- line 5 [spec_line] this line only delivers a measurement: इसकी व्यावसायिक सेवाएं 3 दिसंबर 2024 को शुरू हुईं।
+- line 6 [spec_line] this line only delivers a measurement: पहला बड़ा जहाज 12 जुलाई 2024 को आया।
+- line 8 [spec_line] this line only delivers a measurement: यह 2 मई 2025 को राष्ट्र को समर्पित हुआ।
+- line 9 [spec_line] this line only delivers a measurement: इसकी लागत 8800 करोड़ रुपये बताई गई है।
+- line - [spec_sheet] the script reads as a specification sheet: 5 measurement-only line(s) including a run of them
+- line - [dry_script] nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people
+Groq's read: Several lines contain unsupported specifics; line 3 misstates depth.
+Groq would change: Correct line 3 to state the natural depth as 24 metres.
+- line 3 [model:drift] gives 20 m depth while fact says 24 m
+- line 5 [model:unsupported] no fact about commercial services starting on 3 Dec 2024
+- line 6 [model:unsupported] no fact about first big ship arrival date
+- line 7 [model:unsupported] no fact naming the ship MV San Fernando
+- line 8 [model:unsupported] no fact about dedication on 2 May 2025
+- line 9 [model:unsupported] no fact stating total cost of 8800 crore rupees
+Gemini's read: The script contains multiple unsupported claims regarding dates, names, costs, and depth, while completely missing the brief's angle of the natural deep water.
+Gemini would change: Replace the unsupported dates, names, and incorrect depth with the verified 24-metre natural depth and focus on the deep water right off the shore.
+- line 2 [model:unsupported] pehla samarpit transshipment port is not backed by the provided facts
+- line 3 [model:unsupported] natural depth of 20 meters contradicts the verified fact of 24 meters
+- line 5 [model:unsupported] commercial services starting on 3 december 2024 has no backing in the facts
+- line 6 [model:unsupported] first big ship arrival date is not present in the facts
+- line 7 [model:unsupported] mv san fernando is not mentioned in the verified facts
+- line 8 [model:unsupported] dedicated to the nation on 2 may 2025 is not supported by the facts
+- line 9 [model:unsupported] cost of 8800 crore rupees has no support in the facts
 
 ## Grok
 
@@ -325,7 +559,35 @@ In the document: SCRIPT (Hindi)
 
 The document's own note: Viewers stay for the altitude record and the dramatic before/after connectivity story in extreme terrain.
 
-Judge: not scored yet.
+Judge: held, 52/100 (Groq 60/100, Gemini 52/100). Seed: 03-atal-tunnel (6 verified facts).
+Held on: shape, accuracy, spec sheet, style score.
+Checked in code, the same checks the pipeline runs:
+- line 9 [structure] the last line is not the series closer
+- line - [structure] script is 320 characters, the gate needs 450 to 750
+- line 4 [unsupported_number] figure 46 is not in the facts: यह मनाली से लेह की दूरी 46 किलोमीटर कम करती है।
+- line 5 [unsupported_number] figure 5 is not in the facts: समय भी 4 से 5 घंटे बचता है।
+- line 6 [unsupported_number] figure 6 is not in the facts: पहले लाहौल-स्पीति साल में 6 महीने कट जाता था।
+- line 1 [spec_line] this line only delivers a measurement: अटल सुरंग 9.02 किलोमीटर लंबी है।
+- line 3 [spec_line] this line only delivers a measurement: 3 अक्टूबर 2020 को इसका उद्घाटन हुआ।
+- line 9 [spec_line] this line only delivers a measurement: इसमें दो लेन हैं।
+- line - [spec_sheet] the script reads as a specification sheet: 3 measurement-only line(s)
+Groq's read: Several lines contain unsupported claims; line 2 uses an unverified superlative, line 4‑5‑7‑9 lack factual backing, and line 6 fails to deliver the brief’s angle.
+Groq would change: Replace line 2 with a factual statement about the tunnel’s altitude without claiming it’s the world’s longest.
+- line 2 [model:unsupported] claims world’s longest superlative not in facts
+- line 4 [model:unsupported] distance reduction 46 km not provided
+- line 5 [model:unsupported] time saved 4‑5 hrs not in facts
+- line 6 [model:off_angle] should convey winter closure angle but does not
+- line 7 [model:unsupported] year‑round opening not backed by facts
+- line 9 [model:unsupported] lane count not mentioned in facts
+Gemini's read: The script relies heavily on unverified claims about distance reduction, time saved, and structural features not present in the facts.
+Gemini would change: Remove the unverified specifications, shape details, and unsupported time/distance claims, keeping only the facts about length, cost, and inauguration date.
+- line 1 [model:spec] The line is solely a measurement specification.
+- line 4 [model:unsupported] No fact backs the 46 km reduction in distance to Leh.
+- line 5 [model:unsupported] No fact backs saving 4 to 5 hours.
+- line 6 [model:off_angle] The brief's angle of winter isolation is brought in here as an unverified premise.
+- line 7 [model:unsupported] No fact backs the round-the-year opening claim.
+- line 8 [model:unsupported] No fact mentions the horseshoe shape of the tunnel.
+- line 9 [model:unsupported] No fact mentions the number of lanes.
 
 ### 2. Statue of Unity: World’s Tallest Statue
 
