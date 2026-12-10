@@ -427,9 +427,9 @@ def cmd_notify(a):
     page = a.page_id or os.environ.get("NOTION_PAGE_ID", "")
     title = e.get("title") or os.path.basename(e["dir"])
     left = hours_left(e)
-    tail = (f'Reply "post it" to approve it for the 17:00 post. Any other reply holds it for tomorrow, '
-            f"and your words go on the queue note.\n"
-            f"No reply by {deadline_text(e)} and it posts on the five-hour default"
+    tail = (f'Reply "post it" to approve it. Any other reply holds it, and your words go on the '
+            f"queue note.\n"
+            f"No reply by {deadline_text(e)} and it is approved automatically"
             + (f" ({left}h left)." if left else "."))
     url = episode_page_url(e)
     # the Notion comment is short: the script is already on that page
