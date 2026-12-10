@@ -17,6 +17,9 @@ on:
       post:
         description: "yes = publish after the gates pass, no = build and stop"
         default: "yes"
+      force:
+        description: "yes = allow this manual run even if something already posted today"
+        default: "no"
 
 permissions:
   contents: write
@@ -50,7 +53,7 @@ jobs:
 
   daily:
     needs: guard
-    if: github.event_name == 'workflow_dispatch' || needs.guard.outputs.skip != 'yes'
+    if: needs.guard.outputs.skip != 'yes' || inputs.force == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
