@@ -3,14 +3,21 @@ rendered to WebM by the hyperframes CLI (npm i hyperframes, needs Chrome).
 Overlay types: bars, counters, pills, title, stamp, route, join, reveal, diagram.
 Run: python3 tools/render/overlays.py episodes/NN   (writes build/ovI/ + ovI.webm)"""
 import json, os, shutil, subprocess, sys
+import spec as SP
 d = sys.argv[1]; only = set(int(x) for x in sys.argv[2:])
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FD = os.path.join(ROOT, "assets", "fonts")
 S = json.load(open(os.path.join(d, "scenes.json"), encoding="utf-8"))
+# Overlay specs are written in 1080x1920 coordinates. At 4K the stage keeps those coordinates and is
+# scaled up as one block, so text stays vector-sharp and no coordinate has to be touched.
+_META = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
+K = SP.scale_of(_META)
+W, H = SP.size(_META)
+CSS = CSS.replace("__W__", str(W)).replace("__H__", str(H))
 D = json.load(open(os.path.join(d, "durs.json"))) + [3.0]
 GSAP = "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
 CSS = """@font-face{font-family:'DevaBold';src:url('NotoSansDevanagari-Bold.ttf')}@font-face{font-family:'LatB';src:url('NotoSans-Bold.ttf')}
-*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:__W__px;height:__H__px;overflow:hidden;background:transparent}
 body{font-family:'LatB','DevaBold',sans-serif;font-weight:700}
 .pill{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;white-space:nowrap;border-radius:34px;padding:18px 40px;opacity:0}
 .amber{background:rgba(255,170,0,.95);color:#141414}.navy{background:rgba(10,40,80,.92);color:#fff}.red{background:rgba(180,30,30,.95);color:#fff}.white{background:rgba(255,255,255,.93);color:#141414}"""
@@ -159,10 +166,11 @@ for i, sc in enumerate(S):
     if os.path.exists(sd): shutil.rmtree(sd)
     os.makedirs(sd)
     for f in ("NotoSansDevanagari-Bold.ttf", "NotoSans-Bold.ttf"): shutil.copy(os.path.join(FD, f), os.path.join(sd, f))
-    open(os.path.join(sd, "index.html"), "w").write(f'''<!doctype html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920"><script src="{GSAP}"></script><style>{CSS}</style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="{D[i]:.3f}" data-width="1080" data-height="1920" style="position:relative;width:1080px;height:1920px">
+    open(os.path.join(sd, "index.html"), "w").write(f'''<!doctype html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width={W}, height={H}"><script src="{GSAP}"></script><style>{CSS}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{D[i]:.3f}" data-width="{W}" data-height="{H}" style="position:relative;width:{W}px;height:{H}px;overflow:hidden">
+<div id="stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale({K});transform-origin:top left">
 {body}
-</div><script>const tl=gsap.timeline({{paused:true}});{js}
+</div></div><script>const tl=gsap.timeline({{paused:true}});{js}
 window.__timelines={{"main":tl}};tl.seek(0);</script></body></html>''')
     r = subprocess.run(["npx", "--yes", "hyperframes@0.10.23", "render", ".", "-o", "out.mov", "--format", "mov", "-f", "30"], cwd=sd, capture_output=True, text=True)
     if r.returncode != 0: print(r.stdout[-500:], r.stderr[-500:]); raise SystemExit(f"hyperframes failed on scene {i}")
