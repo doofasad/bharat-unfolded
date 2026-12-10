@@ -8,7 +8,9 @@ name: 0-daily
 
 on:
   schedule:
-    - cron: '30 11 * * *'      # 11:30 UTC = 17:00 IST, every day
+    # 17:02 IST, two minutes after the review deadline, so the gate always runs after 17:00 and never
+    # two minutes before it. GitHub can start a scheduled run slightly late, never early.
+    - cron: '32 11 * * *'      # 11:32 UTC = 17:02 IST, every day
     - cron: '50 11 * * *'      # 11:50 UTC = 17:20 IST, second chance if GitHub skips the first
   workflow_dispatch:
     inputs:
