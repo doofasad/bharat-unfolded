@@ -40,6 +40,26 @@ PRICE = {"sarvam-105b": (10.0, 25.0), "gemma4": (35.0, 90.0), "bulbul:v3": 3.0 /
 PAID_IF_NOT_FREE = {"groq": (0.15, 0.60), "gemini": (0.10, 0.40)}
 
 
+def gemini_snake(system, user):
+    """The same Gemini call with system_instruction spelled the other way, for the day the API
+    rejects one spelling. Logs its usage like the main path."""
+    import urllib.request
+    key = os.environ["GEMINI_API_KEY"]
+    url = ("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s"
+           % (U.GEMINI_MODEL, key))
+    body = {"system_instruction": {"parts": [{"text": system}]},
+            "contents": [{"parts": [{"text": user}]}],
+            "generationConfig": {"temperature": 0.5, "maxOutputTokens": 2000}}
+    req = urllib.request.Request(url, data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json",
+                                          "User-Agent": U.UA}, method="POST")
+    with urllib.request.urlopen(req, timeout=240) as r:
+        p = json.load(r)
+    U.log_use("duel_draft", "gemini", U.GEMINI_MODEL, p.get("usageMetadata"))
+    cand = (p.get("candidates") or [{}])[0]
+    return "".join(x.get("text", "") for x in (cand.get("content") or {}).get("parts") or [])
+
+
 def rows():
     if not os.path.exists(USAGE):
         return []
@@ -103,6 +123,10 @@ def main():
     sar_lines = step("writer sarvam-105b", lambda: D.ask_model(seed))
     # 2. the free base the duel uses, same SYSTEM prompt and same facts
     gem_text = step("writer gemini", lambda: U.call_gemini(D.SYSTEM, U.user_prompt(seed)))
+    if not gem_text:
+        # the REST API has accepted both spellings of the system instruction over time; try the other
+        # one before calling it a failure
+        gem_text = step("writer gemini (snake_case)", lambda: gemini_snake(D.SYSTEM, U.user_prompt(seed)))
     gem_lines = D.parse_lines(gem_text) if gem_text else None
     # 3. the second opinion on the Gemini draft
     if gem_lines:

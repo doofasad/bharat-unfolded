@@ -66,7 +66,7 @@ SYSTEM = (
     "  - End on what it means for people, then the closer. Never one more fact.\n"
     "The hook is that contrast in one statement: what it was before against what it is now. The best of the "
     "AI sets opened with a question to set that contrast up; the gate forbids a question, so write the same "
-    "contrast as a statement.",
+    "contrast as a statement.\n"
     "Line 8 is the twist or why it matters.\n"
     "Line 9 must be exactly: " + CLOSER + "\n"
     "Write words the voice reads correctly: plain Hindi, no long compound words, no unfamiliar "
@@ -142,13 +142,12 @@ def allowed_numbers(seed):
     return allowed
 
 
-def ask_model(seed, feedback=None):
-    fake = os.environ.get("FAKE_LINES")
-    if fake:
-        return load(fake)
-    key = os.environ.get("SARVAM_API_KEY")
-    if not key:
-        raise SystemExit("FAIL: SARVAM_API_KEY not set (and FAKE_LINES not given)")
+def writer_prompt(seed, feedback=None):
+    """The exact prompt the writer gets: the series SYSTEM, then the facts and the ask.
+
+    Kept separate from the call so a measurement (tools/burn_probe.py) can send the same words to
+    another model and compare like with like.
+    """
     facts = "\n".join(
         "- %s%s" % (f["claim"], (" = " + str(f["value"]) + " " + f.get("unit", "")).rstrip())
         for f in seed["facts"]
@@ -163,6 +162,17 @@ def ask_model(seed, feedback=None):
             "\n\nThe previous draft failed these checks: %s\nRewrite all nine lines and fix every point. "
             "Do not add a number, date or name that is not in the facts above." % feedback
         )
+    return SYSTEM, user
+
+
+def ask_model(seed, feedback=None):
+    fake = os.environ.get("FAKE_LINES")
+    if fake:
+        return load(fake)
+    key = os.environ.get("SARVAM_API_KEY")
+    if not key:
+        raise SystemExit("FAIL: SARVAM_API_KEY not set (and FAKE_LINES not given)")
+    _, user = writer_prompt(seed, feedback)
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
     # sarvam-105b is a reasoning model: its thinking trace counts against max_tokens and can
     # eat the whole budget, leaving content=null with finish_reason=length. Try the seed's
