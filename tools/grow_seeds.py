@@ -32,6 +32,9 @@ TOPICS = os.path.join(ROOT, "content", "topics")
 USAGE = os.path.join(ROOT, "content", "usage.jsonl")
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 KEY = os.environ.get("SARVAM_API_KEY", "")
+GROQ_KEY = os.environ.get("GROQ_API_KEY", "")
+GROQ_API = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODEL = "openai/gpt-oss-120b"   # free tier: 30 rpm, 1,000 requests and 200,000 tokens a day
 API = "https://api.sarvam.ai/v2/chat/completions"
 MODEL = "sarvam-105b"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122 Safari/537.36"
@@ -131,13 +134,33 @@ class CreditGone(Exception):
     pass
 
 
+def provider():
+    """Ideas and research run on a free model. Sarvam stays for what it is actually needed for:
+    the voice, and the writer until a free draft has proved it can pass the reviewer."""
+    if GROQ_KEY:
+        return "groq"
+    if KEY:
+        return "sarvam"
+    raise SystemExit("FAIL: set GROQ_API_KEY (free) or SARVAM_API_KEY")
+
+
+class RateLimited(Exception):
+    pass
+
+
 def ask(messages, max_tokens=1200):
-    if not KEY:
-        raise SystemExit("FAIL: SARVAM_API_KEY is not set")
-    body = json.dumps({"messages": messages, "temperature": 0.4, "max_tokens": max_tokens,
-                       "model": MODEL, "reasoning_effort": "none"}).encode()
-    req = urllib.request.Request(API, data=body, headers={"api-subscription-key": KEY,
-                                                         "Content-Type": "application/json"})
+    if provider() == "groq":
+        body = json.dumps({"model": GROQ_MODEL, "messages": messages, "temperature": 0.4,
+                           "max_tokens": max(max_tokens, 2000), "reasoning_effort": "low",
+                           "response_format": {"type": "json_object"}}).encode()
+        req = urllib.request.Request(GROQ_API, data=body,
+                                     headers={"Authorization": "Bearer " + GROQ_KEY,
+                                              "Content-Type": "application/json"})
+    else:
+        body = json.dumps({"messages": messages, "temperature": 0.4, "max_tokens": max_tokens,
+                           "model": MODEL, "reasoning_effort": "none"}).encode()
+        req = urllib.request.Request(API, data=body, headers={"api-subscription-key": KEY,
+                                                             "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=180) as r:
             payload = json.load(r)
@@ -145,6 +168,8 @@ def ask(messages, max_tokens=1200):
         detail = e.read().decode("utf-8", "replace")[:300]
         if e.code == 402:
             raise CreditGone(detail)
+        if e.code == 429:
+            raise RateLimited(detail)
         raise SystemExit("FAIL: model call failed: HTTP %s %s" % (e.code, detail))
     choice = (payload.get("choices") or [{}])[0]
     usage = payload.get("usage") or {}
@@ -153,8 +178,11 @@ def ask(messages, max_tokens=1200):
 
 
 def probe_credits():
-    """The API exposes no balance. The smallest real call is the check: 402 means the
-    organisation's credits are gone, which is a different thing from a 429 rate limit."""
+    """Sarvam exposes no balance, so the smallest real call is the check: 402 means the
+    organisation's credits are gone, which is a different thing from a 429 rate limit.
+    On the free provider there is no balance to run out; the call itself is the probe."""
+    if provider() == "groq":
+        return True, "groq free tier: no balance to exhaust"
     try:
         _, usage = ask([{"role": "user", "content": "hi"}], max_tokens=1)
     except CreditGone as e:
@@ -619,8 +647,17 @@ def main():
         feedback = ""
         if rejected:
             feedback = "\n- The last attempt was rejected because %s. Do not repeat it." % rejected[-1][1][:200]
-        text, usage = ask([{"role": "user", "content": PROMPT % ("; ".join(avoid), feedback)}], 1200)
-        log_usage({"kind": "grow_seeds_chat", "attempt": attempts, "usage": usage})
+        try:
+            text, usage = ask([{"role": "user", "content": PROMPT % ("; ".join(avoid), feedback)}], 1200)
+        except RateLimited:
+            print("attempt %d: free provider rate limit, waiting 30s" % attempts)
+            time.sleep(30)
+            try:
+                text, usage = ask([{"role": "user", "content": PROMPT % ("; ".join(avoid), feedback)}], 1200)
+            except RateLimited as e:
+                print("attempt %d: still rate limited, stopping the run: %s" % (attempts, e))
+                return 5
+        log_usage({"kind": "grow_seeds_chat", "attempt": attempts, "provider": provider(), "usage": usage})
         cand = parse_story(text)
         if not cand:
             print("attempt %d: no story parsed (finish=%s, %d chars): %s"
