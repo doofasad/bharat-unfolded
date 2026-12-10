@@ -1,0 +1,45 @@
+{
+ "at": "2026-12-10T17:33:23+05:30",
+ "episode": "episodes/05-bogibeel-bridge",
+ "providers": [
+  "groq",
+  "gemini"
+ ],
+ "errors": {
+  "groq": "HTTP Error 403: Forbidden"
+ },
+ "drafts": {
+  "gemini": {
+   "score": 100,
+   "hard": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The fact states it is 4.94 km long but does not mention it is the longest rail and road bridge in India (सबसे लंबा). This is a superlative claim not backed by the facts."
+    }
+   ],
+   "problems": [],
+   "agreed_hard_lines": [],
+   "cross": [
+    {
+     "reviewer": "gemini",
+     "of": "gemini",
+     "flags": []
+    }
+   ],
+   "lines": [
+    "भारत का सबसे लंबा रेल और सड़क पुल ब्रह्मपुत्र पर बना है।",
+    "यह असम के डिब्रूगढ़ और धेमाजी को आपस में जोड़ता है।",
+    "इस शानदार प्रोजेक्ट का उद्घाटन 25 December 2018 को हुआ था।",
+    "इस पुल की कुल लंबाई 4.94 km है।",
+    "इसकी विशाल संरचना को बनाने में 5,920 crore का खर्च आया था।",
+    "इसकी निचली मंजिल पर दो broad gauge railway tracks बने हैं।",
+    "ऊपरी मंजिल पर तीन लेन की road connectivity दी गई है।",
+    "यह engineering marvel पूर्वोत्तर भारत में transport को आसान बनाता है।",
+    "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।"
+   ]
+  }
+ },
+ "winner": null,
+ "reason": "every draft carried a hard flag, so nothing is written"
+}
