@@ -2,15 +2,22 @@
 """The review loop for Bharat Unfolded.
 
 A script that passes the gates goes into review instead of straight to posting. The owner sees it
-on the Notion queue page and can edit the text there (his words win). If he says nothing for
-24 hours, the deadline passes and the item is approved automatically, oldest first, so the queue
-stays first in, first out and nothing waits on him forever.
+on the Notion queue page and can edit the text there. The window is five hours, same day: the draft
+goes up by 12:00 IST and the deadline is 17:00 IST. If he says nothing, the deadline passes and the
+item is approved automatically, so the queue stays first in, first out and nothing waits on him
+forever. Anything that is not approval - an explicit hold, or an edit to the script - stops the
+episode posting that day: it goes back to the queue for the revision and takes the next day's slot.
+Nothing posts without either his approval or the deadline passing; gate() is the check the post run
+makes, in code, before it builds anything.
 
 States: review -> approved -> posted. HOLD (a file called content/HOLD in the repo) stops every
 automatic approval, the same way it stops the daily build.
 
 Usage:
-  review_loop.py submit  <dir> [--hours 24] [--title T]
+  review_loop.py submit  <dir> [--deadline 17:00] [--hours 5] [--title T]
+  review_loop.py gate    [<dir>]        exit 0 = post it (prints the dir), 2 = not approved yet,
+                                        3 = held or HOLD set, 4 = nothing to post
+  review_loop.py hold    <dir> [--note TEXT]   his answer was not approval: back to the queue
   review_loop.py list
   review_loop.py approve <dir> --by owner|auto [--note TEXT]
   review_loop.py auto    [--dry-run]
@@ -72,6 +79,15 @@ def hours_left(e):
     return round((dl - now()).total_seconds() / 3600, 1)
 
 
+def deadline_at(hhmm):
+    """Today at HH:MM IST, or tomorrow when that time has already gone."""
+    hh, mm = [int(x) for x in str(hhmm).split(":")]
+    dl = now().replace(hour=hh, minute=mm, second=0)
+    if dl <= now():
+        dl = dl + timedelta(days=1)
+    return dl
+
+
 def cmd_submit(a):
     data = load()
     e = find(data, a.dir) or {}
@@ -85,12 +101,14 @@ def cmd_submit(a):
         e["title"] = a.title
     e["status"] = "review"
     e["review_started_at"] = iso(now())
-    e["review_deadline"] = iso(now() + timedelta(hours=a.hours))
+    dl = deadline_at(a.deadline) if a.deadline else now() + timedelta(hours=a.hours)
+    e["review_deadline"] = iso(dl)
     e["approved_at"] = None
     e["approved_by"] = None
     e.pop("note", None)
     save(data)
-    print(f"{e['dir']}: in review until {e['review_deadline']} ({a.hours}h)")
+    left = round((dl - now()).total_seconds() / 3600, 1)
+    print(f"{e['dir']}: in review until {e['review_deadline']} ({left}h)")
     return 0
 
 
@@ -138,6 +156,8 @@ def cmd_auto(a):
     for e in data["episodes"]:
         if e.get("status") != "review":
             continue
+        if owner_edited_since_review(e):
+            continue
         dl = parse(e.get("review_deadline"))
         if dl and dl <= now():
             due.append((dl, e))
@@ -149,10 +169,103 @@ def cmd_auto(a):
         e["status"] = "approved"
         e["approved_at"] = iso(now())
         e["approved_by"] = "auto"
-        e["note"] = f"no feedback by {iso(dl)}, approved on the 24-hour default"
+        e["note"] = f"no feedback by {iso(dl)}, approved on the five-hour default"
         print(f"{'would approve' if a.dry_run else 'approved'} {e['dir']} (deadline was {iso(dl)})")
     if not a.dry_run:
         save(data)
+    return 0
+
+
+def owner_edited_since_review(e):
+    """An edit to the script on the page is an answer, and it is not approval: the words changed."""
+    started = parse(e.get("review_started_at"))
+    if not started:
+        return False
+    meta = os.path.join(e.get("dir", ""), "meta.json")
+    if not os.path.exists(meta):
+        return False
+    try:
+        with open(meta, encoding="utf-8") as f:
+            m = json.load(f)
+    except (OSError, ValueError):
+        return False
+    if not m.get("owner_edited"):
+        return False
+    return datetime.fromtimestamp(os.path.getmtime(meta), IST) >= started
+
+
+def cmd_gate(a):
+    """The check the post run makes before it spends anything. Exit 0 means: build and post this
+    episode. Anything else means nothing posts today, and the reason is printed."""
+    if os.path.exists(HOLD):
+        print(f"HOLD is set ({HOLD}); nothing posts")
+        return 3
+    data = load()
+    if a.dir:
+        row = find(data, a.dir)
+        if row is None:
+            print(f"no queue row for {a.dir}")
+            return 4
+        rows = [row]
+    else:
+        approved = [e for e in data["episodes"] if e.get("status") == "approved"]
+        approved.sort(key=lambda e: parse(e.get("approved_at")) or now())
+        if approved:
+            rows = [approved[0]]
+        else:
+            waiting = [e for e in data["episodes"] if e.get("status") == "review"]
+            if not waiting:
+                print("nothing approved and nothing in review: nothing posts today")
+                return 4
+            rows = sorted(waiting, key=lambda e: parse(e.get("review_deadline")) or now())[:1]
+    e = rows[0]
+    if e.get("status") == "posted":
+        print(f"{e['dir']} is already posted")
+        return 4
+    if owner_edited_since_review(e):
+        e["status"] = "ready"
+        e["note"] = "held for revision: the script was edited on the page, so it was not approved"
+        e["held_at"] = iso(now())
+        e.pop("review_deadline", None)
+        save(data)
+        print(f"{e['dir']}: the script was edited after review started, so it is held, not posted")
+        return 3
+    if e.get("status") == "approved":
+        print(e["dir"])
+        return 0
+    if e.get("status") == "review":
+        dl = parse(e.get("review_deadline")) or now()
+        if dl <= now():
+            e["status"] = "approved"
+            e["approved_at"] = iso(now())
+            e["approved_by"] = "auto"
+            e["note"] = f"no reply by {iso(dl)}, approved on the five-hour default"
+            save(data)
+            print(e["dir"])
+            return 0
+        print(f"{e['dir']} is in review until {iso(dl)}; not approved and the deadline has not passed")
+        return 2
+    print(f"{e['dir']} is {e.get('status')}; not approved")
+    return 3
+
+
+def cmd_hold(a):
+    data = load()
+    e = find(data, a.dir)
+    if not e:
+        print(f"no queue row for {a.dir}", file=sys.stderr)
+        return 1
+    if e.get("status") == "posted":
+        print(f"{e['dir']} is already posted")
+        return 0
+    e["status"] = "ready"
+    e["note"] = "held for revision: " + (a.note or "his answer was not approval")
+    e["held_at"] = iso(now())
+    e.pop("review_deadline", None)
+    e.pop("approved_at", None)
+    e.pop("approved_by", None)
+    save(data)
+    print(f"{e['dir']}: held for revision, back in the queue for the next slot")
     return 0
 
 
@@ -216,10 +329,12 @@ def cmd_notify(a):
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("submit"); s.add_argument("dir"); s.add_argument("--hours", type=float, default=24); s.add_argument("--title"); s.set_defaults(fn=cmd_submit)
+    s = sub.add_parser("submit"); s.add_argument("dir"); s.add_argument("--hours", type=float, default=5); s.add_argument("--deadline"); s.add_argument("--title"); s.set_defaults(fn=cmd_submit)
     s = sub.add_parser("list"); s.set_defaults(fn=cmd_list)
     s = sub.add_parser("approve"); s.add_argument("dir"); s.add_argument("--by", default="owner"); s.add_argument("--note"); s.set_defaults(fn=cmd_approve)
     s = sub.add_parser("auto"); s.add_argument("--dry-run", action="store_true"); s.set_defaults(fn=cmd_auto)
+    s = sub.add_parser("gate"); s.add_argument("dir", nargs="?", default=""); s.set_defaults(fn=cmd_gate)
+    s = sub.add_parser("hold"); s.add_argument("dir"); s.add_argument("--note"); s.set_defaults(fn=cmd_hold)
     s = sub.add_parser("next"); s.set_defaults(fn=cmd_next)
     s = sub.add_parser("notify"); s.add_argument("dir"); s.add_argument("--page-id"); s.set_defaults(fn=cmd_notify)
     a = p.parse_args()
