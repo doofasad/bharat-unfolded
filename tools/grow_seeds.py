@@ -585,7 +585,8 @@ engineering, infrastructure, science and history. The audience is Indian and the
 Give me ONE new story as a single JSON object and nothing else, no markdown, no array:
 
 {"slug":"two-or-three-english-words", "title":"<English YouTube title, under 90 characters, ends with ' | Bharat Unfolded #Shorts'>",
- "title_main":"<2-4 Hindi words>", "title_sub":"<2-4 Hindi words>", "angle":"<one English sentence: what the story is>",
+ "title_main":"<2-4 Hindi words>", "title_sub":"<2-4 Hindi words>",
+ "angle":"<one English sentence: the single surprising or human thing in this story, and why a stranger should care - name the person, the obstacle, the surprise or what changed for people. Not the size, not the opening date.>",
  "stamp":"<one Hindi word: the single idea, e.g. समुद्र, चुनौती, रिकॉर्ड>",
  "wiki":"<the exact English Wikipedia article title this story is about>",
  "photo_query":"<what to search on Wikimedia Commons>",
@@ -600,6 +601,11 @@ Rules, and a story that breaks one is discarded before it reaches the queue:
 - Use the figure exactly as the sources give it. Never invent or round a number.
 - A hook-worthy fact beats a list of measurements: what it is, where, when, why it matters, and the
   one number that makes it surprising.
+- The angle is the reason a stranger keeps watching, not a label for the subject. "It is the longest
+  sea bridge" and "it opened recently" are not angles and the story is thrown away. An angle says who
+  was stuck, what it cost them, what was surprising, or what changed for people once it was built.
+- Two stories with the same angle are the same story, even about different subjects. Do not send a
+  second angle that only swaps the bridge for a tunnel.
 - Do not reuse these topics, which are already in the series: %s
 %s"""
 
@@ -722,11 +728,53 @@ def next_number(existing):
 
 
 # ---------------------------------------------------------------- main
-def verify(cand, subjects):
+ANGLE_BIGNESS = re.compile(r"\b(largest|biggest|tallest|longest|highest|deepest|widest|first|newest|"
+                           r"world'?s|asia'?s|india'?s|opened|opening|inaugurated|launched|recently|new)\b")
+ANGLE_STAKE = ("people", "passenger", "commuter", "driver", "farmer", "worker", "villager", "fisher",
+               "family", "families", "student", "school", "hospital", "patient", "trader", "market",
+               "job", "income", "money", "hour", "hours", "day", "days", "week", "month", "winter",
+               "monsoon", "time", "saved", "save", "cut", "blocked", "closed", "stuck", "stranded",
+               "risk", "accident", "death", "safe", "struggle", "problem", "obstacle", "surprise",
+               "instead", "longer", "until", "because", "so that", "means", "cheaper", "faster",
+               "easier", "harder", "water", "power", "traffic", "pollution", "travel", "journey",
+               "wait", "delay", "cost", "afford", "lost", "gain", "protect", "rescue", "change",
+               "changed", "no longer", "shorter", "smoother")
+
+
+def weak_angle(angle):
+    """The angle has to be a reason to watch. 'It is big' and 'it opened' are the two the owner named."""
+    a = flat(str(angle or "")).lower()
+    words = re.findall(r"[a-z']+", a)
+    if ANGLE_BIGNESS.search(a) and not any(s in a for s in ANGLE_STAKE):
+        return "only says it is big or new"
+    if len(words) < 10:
+        return "too short to name a stake"
+    if not any(s in a for s in ANGLE_STAKE):
+        return "does not say why a stranger should care"
+    return ""
+
+
+def same_angle(a, b):
+    """Two angles are one story when most of the shorter one's distinctive words are in the other."""
+    wa = {w for w in re.findall(r"[a-z][a-z0-9]{2,}", flat(str(a or "")).lower()) if w not in STOP}
+    wb = {w for w in re.findall(r"[a-z][a-z0-9]{2,}", flat(str(b or "")).lower()) if w not in STOP}
+    if not wa or not wb:
+        return False
+    shared = wa & wb
+    return len(shared) >= 4 and len(shared) >= 0.6 * min(len(wa), len(wb))
+
+
+def verify(cand, subjects, angles=()):
     """The gate. Same checks no matter which model proposed the story."""
     early = already_covered(str(cand.get("title", "")), subjects)
     if early:
         return None, "already in the channel: %s" % early[:60]
+    why_angle = weak_angle(cand.get("angle"))
+    if why_angle:
+        return None, "weak angle, %s: %r" % (why_angle, str(cand.get("angle"))[:90])
+    for old_angle in angles:
+        if same_angle(cand.get("angle"), old_angle):
+            return None, "same angle as an accepted story: %s" % str(old_angle)[:90]
     wiki = wiki_article(cand.get("wiki") or cand.get("title", ""))
     if not wiki:
         return None, "no Wikipedia article found for %r" % str(cand.get("wiki"))[:60]
@@ -777,7 +825,7 @@ def main():
     print("dedupe against %d existing subject(s)" % len(subjects))
 
     answered = {p["name"]: {"calls": 0, "cap": 6, "stories": 0, "unparsed": 0, "error": ""} for p in provs}
-    accepted, rejected = [], []
+    accepted, rejected, angles = [], [], []
 
     # his own list first: ideas pasted into content/seeds/inbox.txt outrank anything a model offers
     inbox_path = os.path.join(SEEDS, "inbox.txt")
@@ -794,11 +842,12 @@ def main():
         if not pool:
             rejected.append((topic[:30], "no provider could research this pasted topic", "inbox"))
             continue
-        got, why = verify(pool[0]["cand"], subjects)
+        got, why = verify(pool[0]["cand"], subjects, angles)
         if got:
             got["provider"] = pool[0]["provider"] + "+inbox"
             accepted.append(got)
             subjects.append((got["wiki"]["title"], signature(got["wiki"]["title"])))
+            angles.append(str(got["cand"].get("angle", "")))
             used_inbox.append(line)
             print("inbox: %s held up via %s (%d facts, %d photos)"
                   % (got["slug_words"], pool[0]["provider"], len(got["facts"]), len(got["photos"])))
@@ -818,11 +867,12 @@ def main():
         for item in pool:
             if len(accepted) >= count:
                 break
-            got, why = verify(item["cand"], subjects)
+            got, why = verify(item["cand"], subjects, angles)
             if got:
                 got["provider"] = item["provider"]
                 accepted.append(got)
                 subjects.append((got["wiki"]["title"], signature(got["wiki"]["title"])))
+                angles.append(str(got["cand"].get("angle", "")))
                 print("%s: %s held up (%d facts, %d photos) on %s"
                       % (item["provider"], got["slug_words"], len(got["facts"]), len(got["photos"]),
                          got["wiki"]["title"]))
@@ -844,6 +894,7 @@ def main():
         if dry:
             print("would add %s: %d facts, %d photos, %s (from %s)"
                   % (slug, len(a["facts"]), len(a["photos"]), a["wiki"]["url"], a.get("provider", "?")))
+            print("   angle: %s" % str(c.get("angle", ""))[:200])
             continue
         erows.append({"slug": slug, "status": "ready", "pillar": "",
                       "title": str(c.get("title", ""))[:120],
