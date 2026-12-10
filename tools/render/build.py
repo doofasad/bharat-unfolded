@@ -2,6 +2,7 @@
 mix voice (already 0.92x) + music, keep the silent end card. Out: episodes/NN/final.mp4
 Run: python3 tools/render/build.py episodes/NN"""
 import json, os, subprocess, sys
+import spec as SP
 d = sys.argv[1]
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 B = os.path.join(d, "build")
@@ -24,7 +25,8 @@ for j, i in enumerate(sorted(ov)):
     out = f"[v{j}]"
     fc.append(f"{last}[ov{j}]overlay=0:0:enable='between(t,{st:.3f},{en:.3f})'{out}")
     last = out
-cmd += ["-filter_complex", ";".join(fc), "-map", last, "-c:v","libx264","-preset","veryfast","-crf","14","-pix_fmt","yuv420p", os.path.join(B,"comp.mp4")] if fc else ["-c","copy", os.path.join(B,"comp.mp4")]
+_P,_C=SP.x264(SP.scale_of(json.load(open(os.path.join(d,"meta.json"),encoding="utf-8"))))
+cmd += ["-filter_complex", ";".join(fc), "-map", last, "-c:v","libx264","-preset",_P,"-crf",str(_C),"-pix_fmt","yuv420p", os.path.join(B,"comp.mp4")] if fc else ["-c","copy", os.path.join(B,"comp.mp4")]
 subprocess.run(cmd, check=True)
 voice = os.path.join(B, "voice.wav")
 parts = [os.path.abspath(os.path.join(d, "audio", f"seg{i}.wav")) for i in range(len(D) - 1)]
