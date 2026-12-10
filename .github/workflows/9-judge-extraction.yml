@@ -57,7 +57,7 @@ jobs:
           set -euo pipefail
           git config user.name "bharat-unfolded"
           git config user.email "actions@users.noreply.github.com"
-          git add content/reference/ai-script-scores.json content/reference/ai-scripts-by-tool.md
+          git add -A content/reference
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -m "judge: the 50 AI-document scripts scored on the free providers"
           git push || (sleep 5 && git pull --rebase --autostash && git push)

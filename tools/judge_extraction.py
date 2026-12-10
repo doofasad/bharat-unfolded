@@ -30,7 +30,6 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -238,25 +237,37 @@ def entry_for(tool, num, topic, providers):
              "style_only": not has_facts, "no_seed_reason": NO_SEED.get((tool, num), ""),
              "lines": len(lines), "characters": sum(len(x) for x in lines),
              "code_flags": code_flags, "judges": {}}
-    with ThreadPoolExecutor(max_workers=len(providers)) as pool:
-        futures = {p: pool.submit(judge, p, lines, facts, topic.get("title", ""), angle)
-                   for p in providers}
-        for p in providers:
-            got = futures[p].result()
-            if got["flags"] is None:
-                entry["judges"][p] = {"model": got["model"], "failed": True,
-                                      "problems": got["problems"], "usage": got["usage"]}
-                continue
-            flags = code_flags + got["flags"]
-            score, deductions = R.score_of(flags)
-            hard = sorted({f["kind"] for f in flags if f["kind"] in R.HARD})
-            entry["judges"][p] = {
-                "model": got["model"], "score": score,
-                "verdict": "pass" if score >= R.PASS_SCORE and not hard else "held",
-                "hard": hard, "deductions": deductions,
-                "summary": got["summary"], "fix": got["fix"], "lines": got["flags"],
-                "usage": got["usage"], "problems": got["problems"],
-            }
+    # plain threads, not ThreadPoolExecutor: tools/queue.py shadows the stdlib queue module
+    results, errors = {}, {}
+
+    def work(p):
+        try:
+            results[p] = judge(p, lines, facts, topic.get("title", ""), angle)
+        except Exception as e:                      # a provider that dies must not kill the run
+            errors[p] = str(e)[:200]
+
+    threads = [threading.Thread(target=work, args=(p,)) for p in providers]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    for p in providers:
+        got = results.get(p) or {"flags": None, "summary": "", "fix": "", "usage": {},
+                                 "model": MODEL[p], "problems": [errors.get(p, "no result")]}
+        if got["flags"] is None:
+            entry["judges"][p] = {"model": got["model"], "failed": True,
+                                  "problems": got["problems"], "usage": got["usage"]}
+            continue
+        flags = code_flags + got["flags"]
+        score, deductions = R.score_of(flags)
+        hard = sorted({f["kind"] for f in flags if f["kind"] in R.HARD})
+        entry["judges"][p] = {
+            "model": got["model"], "score": score,
+            "verdict": "pass" if score >= R.PASS_SCORE and not hard else "held",
+            "hard": hard, "deductions": deductions,
+            "summary": got["summary"], "fix": got["fix"], "lines": got["flags"],
+            "usage": got["usage"], "problems": got["problems"],
+        }
     scored = [j for j in entry["judges"].values() if not j.get("failed")]
     entry["score"] = min(j["score"] for j in scored) if scored else None
     entry["verdict"] = ("unjudged" if not scored else
