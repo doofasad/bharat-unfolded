@@ -104,13 +104,16 @@ def narration_indices(lines):
     return [i for i, l in enumerate(lines) if not is_end_card(l, i, len(lines))]
 
 
-def log_use(kind, model, usage):
-    """Every billed Sarvam call writes one line, so the credit report can price the work."""
+def log_use(kind, model, usage, provider="sarvam"):
+    """Every billed call writes one line, so the credit report can price the work.
+
+    provider says who answered: sarvam is the paid one, gemini and groq are the free tiers.
+    """
     try:
         import datetime as _dt
         os.makedirs("content", exist_ok=True)
         with open(os.path.join("content", "usage.jsonl"), "a", encoding="utf-8") as f:
-            f.write(json.dumps({"kind": kind, "provider": "sarvam", "model": model,
+            f.write(json.dumps({"kind": kind, "provider": provider, "model": model,
                                 "usage": usage or {},
                                 "at": _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).replace(microsecond=0).isoformat()},
                                ensure_ascii=False) + "\n")
@@ -165,6 +168,29 @@ def writer_prompt(seed, feedback=None):
     return SYSTEM, user
 
 
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_API = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s"
+UA = "BharatUnfolded/1.0 (+https://github.com/doofasad/bharat-unfolded)"
+
+
+def call_gemini(system, user, max_tokens=2000):
+    """Gemini drafts the base script. Its set is the owner's style reference (10 Dec 2026)."""
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY not set")
+    body = {"systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"parts": [{"text": user}]}],
+            "generationConfig": {"temperature": 0.5, "maxOutputTokens": max_tokens}}
+    req = urllib.request.Request(
+        GEMINI_API % (GEMINI_MODEL, key), data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json", "User-Agent": UA}, method="POST")
+    with urllib.request.urlopen(req, timeout=240) as r:
+        p = json.load(r)
+    cand = (p.get("candidates") or [{}])[0]
+    text = "".join(x.get("text", "") for x in (cand.get("content") or {}).get("parts") or [])
+    return text, (p.get("usageMetadata") or {})
+
+
 def ask_model(seed, feedback=None):
     fake = os.environ.get("FAKE_LINES")
     if fake:
@@ -178,11 +204,24 @@ def ask_model(seed, feedback=None):
     # eat the whole budget, leaving content=null with finish_reason=length. Try the seed's
     # model with thinking switched off first, then a non-reasoning model, and report every
     # attempt so a failure says which knob was wrong.
+    # Gemini writes the base script: the owner read the five AI sets and picked its scripts as the
+    # style reference (10 Dec 2026). Sarvam stays behind it as the fallback, then Gemma. Whichever
+    # answers, the same gates run afterwards.
+    problems = []
+    if os.environ.get("GEMINI_API_KEY"):
+        try:
+            text, usage = call_gemini(*writer_prompt(seed, feedback))
+            log_use("writer_chat", GEMINI_MODEL, usage, "gemini")
+            if text and text.strip():
+                print("writer: %s" % GEMINI_MODEL)
+                return parse_lines(text)
+            problems.append("%s: empty reply" % GEMINI_MODEL)
+        except Exception as e:
+            problems.append("%s: %s" % (GEMINI_MODEL, str(e)[:200]))
     attempts = [
         {"model": seed.get("model", "sarvam-105b"), "reasoning_effort": "none", "max_tokens": 4000},
         {"model": "gemma4", "reasoning_effort": None, "max_tokens": 4000},
     ]
-    problems = []
     for attempt in attempts:
         body = {"messages": messages, "temperature": 0.5, "max_tokens": attempt["max_tokens"],
                 "model": attempt["model"]}
