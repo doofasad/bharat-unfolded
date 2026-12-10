@@ -141,3 +141,15 @@ The writer may return 9 to 12 lines and gets four attempts. A draft that comes b
 character floor is handed the shortfall as a number ("you wrote 389, add at least 91"), because the model
 counts Devanagari characters badly; a rewrite keeps every unflagged line word for word so a fix cannot
 lose the length the draft already earned.
+
+## Render size
+
+`tools/render/spec.py` holds the size. An episode whose `meta.json` carries `"scale": 2` renders at
+2160x3840; without the key it renders at 1080x1920. New episodes get `"scale": 2` from the writer, so the
+switch applies from the next episode on and Atal Setu keeps the 1080x1920 it was built and reviewed at.
+Every geometry constant in the renderer is written for 1080x1920 and multiplied by the scale; overlay
+pages keep the 1080x1920 stage and scale it as one block so text stays vector-sharp at 4K.
+
+Cost measured on one core: 1080x1920 veryfast crf14 encodes at 7.5 fps, 2160x3840 veryfast at 1.8 fps,
+2160x3840 ultrafast crf18 at 7.2 fps, so 4K uses ultrafast crf18 to keep the wall clock near today's run.
+One real 4K scene (63 frames) took 25 s end to end including the PIL pass, against 7 s at 1080p.
