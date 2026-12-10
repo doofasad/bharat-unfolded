@@ -31,7 +31,7 @@ _P,_C=SP.x264(SP.scale_of(json.load(open(os.path.join(d,"meta.json"),encoding="u
 cmd += ["-filter_complex", ";".join(fc), "-map", last, "-c:v","libx264","-preset",_P,"-crf",str(_C),"-pix_fmt","yuv420p", os.path.join(B,"comp.mp4")] if fc else ["-c","copy", os.path.join(B,"comp.mp4")]
 subprocess.run(cmd, check=True)
 voice = os.path.join(B, "voice.wav")
-parts = [os.path.abspath(os.path.join(d, "audio", f"seg{i}.wav")) for i in range(len(D) - 1)]
+parts = [os.path.abspath(os.path.join(d, "audio", f"seg{i}.wav")) for i in range(len(D))]   # every segment, the end card included
 vl = os.path.join(B, "vlist.txt"); open(vl, "w").write("".join(f"file '{p}'\n" for p in parts))
 subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",vl,"-c","copy",voice.replace(".wav","_raw.wav")], check=True)
 subprocess.run(["ffmpeg","-y","-v","error","-i",voice.replace(".wav","_raw.wav"),"-af","apad","-t",str(sum(D)),voice], check=True)
