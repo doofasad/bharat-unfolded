@@ -1,5 +1,5 @@
 """Stage 4d: final quality gate on episodes/NN/final.mp4.
-Checks: 1080x1920; audio/video durations match; total == sum(durs)+3s end card;
+Checks: the size the episode's scale asks for (2160x3840 at scale 2, else 1080x1920); audio/video durations match; total == sum(durs)+3s end card;
 end card exactly 3s; no missing photos/audio; no black frames (scene midpoints);
 subtitle and credit boxes inside safe margins (renderer constants)."""
 import json, os, subprocess, sys
