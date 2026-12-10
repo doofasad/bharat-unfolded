@@ -184,3 +184,10 @@ episode is parked instead of posted. The score for every episode sits in
 the fact check for that episode. Reuse or rephrase them; never add a claim of your own to one. If a line
 needs a fact that is not in the seed, it does not belong in the script, and the seed is where it has to be
 added first (`content/reference/ai-drafts.md` says which lines were dropped and why).
+
+## 14. Titles stay English
+
+The YouTube title (`title` in the seed, e.g. "Atal Setu: India's Longest Sea Bridge | Bharat Unfolded
+#Shorts") is English, always. The on-screen title card is Hindi (`title_main`, `title_sub`). Gate 1 fails a
+script whose title carries Devanagari, so a run cannot quietly switch the series to Hindi titles. Video
+resolution stays 1080x1920 until the owner says otherwise.
