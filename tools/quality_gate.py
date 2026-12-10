@@ -1,8 +1,8 @@
 """Stage 4d: final quality gate on episodes/NN/final.mp4.
-Checks: the size the episode's scale asks for (2160x3840 at scale 2, else 1080x1920); audio/video durations match; total == sum(durs)+3s end card;
-end card exactly 3s; no missing photos/audio; no black frames (scene midpoints);
+Checks: the size the episode's scale asks for (2160x3840 at scale 2, else 1080x1920); audio/video durations match; total == sum(durs), which already ends with the end card;
+the end card segment is the cached outro, byte for byte; no missing photos/audio; no black frames (scene midpoints);
 subtitle and credit boxes inside safe margins (renderer constants)."""
-import json, os, subprocess, sys
+import hashlib, json, os, subprocess, sys
 # spec.py lives with the renderer; the gate reads the same size the renderer used
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "render"))
 import spec as SP
@@ -21,8 +21,14 @@ _W,_H=SP.size(meta); _K=SP.scale_of(meta)
 if (v["width"], v["height"]) != (_W, _H): bad.append(f"size {v['width']}x{v['height']}, expected {_W}x{_H}")
 vd, ad = float(v["duration"]), float(a["duration"])
 if abs(vd - ad) > 0.15: bad.append(f"a/v duration mismatch {vd:.2f} vs {ad:.2f}")
-want = sum(D) + 3.0
-if abs(vd - want) > 0.35: bad.append(f"total {vd:.2f} != voice {sum(D):.2f} + 3s end card")
+want = sum(D)                       # durs.json ends with the end card's own length
+if abs(vd - want) > 0.35: bad.append(f"total {vd:.2f} != sum(durs) {want:.2f}")
+if SC and SC[-1].get("end_card"):
+    card = os.path.join(d, "audio", f"seg{len(D) - 1}.wav")
+    outro = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content", "assets", "outro_closer.wav")
+    if os.path.exists(card) and os.path.exists(outro):
+        h = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+        if h(card) != h(outro): bad.append("end card audio is not the cached outro")
 for sc in SC:
     if sc.get("photo") and not os.path.exists(os.path.join(d, "photos", sc["photo"])): bad.append(f"missing photo {sc['photo']}")
 for i in range(len(D)):
@@ -38,5 +44,5 @@ for t in mids:
 # safe margins: renderer constants - subtitle box y=1262 h=72 (max width W-60), credit box y 1830-1885
 if SP.px(1262,_K) + SP.px(72,_K) > _H - SP.px(40,_K) or SP.px(1885,_K) > _H - SP.px(20,_K): bad.append("subtitle/credit box outside safe margins")
 for b in bad: print("FAIL:", b)
-print("QUALITY GATE:", "OK" if not bad else "BLOCKED", f"({vd:.1f}s, {len(D)} lines + 3s end card)")
+print("QUALITY GATE:", "OK" if not bad else "BLOCKED", f"({vd:.1f}s, {len(D)} segments, last one the end card)")
 sys.exit(1 if bad else 0)
