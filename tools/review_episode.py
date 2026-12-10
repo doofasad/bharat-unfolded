@@ -103,6 +103,7 @@ WEIGHT = {
     "dry_script": (15, 15),
     "model:spec": (8, 24),
     "model:dry": (8, 24),
+    "model:off_angle": (10, 30),
     "model:language": (5, 15),
     "model:pronunciation": (5, 10),
     "pronunciation": (5, 10),
@@ -128,6 +129,10 @@ SYSTEM = (
     "  dry         the script informs but gives nobody a reason to keep watching: no problem, no "
     "obstacle, no surprise, no person affected, no change for people. A script can be accurate and "
     "still be this. Flag it once, on the line that should have carried the stakes.\n"
+    "  off_angle   the script informs about the subject but never delivers the brief's angle: the one "
+    "surprising or human thing and why a stranger should care. A script about a bridge's numbers when the "
+    "angle is the villages that were cut off is off_angle. Judge this once for the whole script, on the "
+    "line that should have carried the angle.\n"
     "  language    the line mixes English grammar into a Hindi sentence in a way a Hindi narrator "
     "would not say it. Single English nouns this series uses (sensor, engineering, vertical lift) "
     "are fine.\n"
@@ -141,10 +146,14 @@ SYSTEM = (
     "qualifier it does say.\n"
     "A fact that says a body funded a project supports a line saying the project was funded by that body; "
     "only a claim that the body built or completed the work needs its own support.\n"
+    "Check the hook (line 1) first. A hook that sets up a premise no fact gives - a road closed every "
+    "winter, a town cut off for months, a problem the project solved - is unsupported, and so is a "
+    "habitual 'used to' claim (रहता था, हुआ करता था, हर सर्दी, हर साल, पहले). A fact that a project "
+    "shortened a route does not support a claim about what used to happen on that route.\n"
     "Only flag a line when you can point at the fact it contradicts or the factual claim nothing backs. "
-    "Do not flag a line for being plain or short. The two exceptions are style failures this series "
-    "holds scripts for: spec (a line that is nothing but a measurement) and dry (a script with nothing "
-    "at stake). Flag those.\n"
+    "Do not flag a line for being plain or short. The three exceptions are style failures this series "
+    "watches for: spec (a line that is nothing but a measurement), dry (a script with nothing at stake) "
+    "and off_angle (a script that never delivers the brief's angle). Flag those.\n"
     "These are NOT claims and must never be flagged: praise or admiration (शानदार, बेहतरीन, अद्भुत, "
     "गर्व की बात), a plainly implied consequence of a fact (a route that now takes two hours instead of "
     "five makes the journey easier), and a general statement that a thing is in a state or a region "
@@ -281,7 +290,7 @@ def parse_reply(text):
     return obj
 
 
-def ask(key, facts, lines, title):
+def ask(key, facts, lines, title, angle=""):
     facts_text = []
     for fact in facts:
         value = fact.get("value")
@@ -295,8 +304,11 @@ def ask(key, facts, lines, title):
     # the fixed series closer is boilerplate, not a claim about the topic: never review it
     numbered = "\n".join("%d. %s" % (i, l) for i, l in enumerate(lines, 1)
                          if not (i == len(lines) and l.strip() == de.CLOSER))
-    user = ("Episode: %s\n\nVerified facts:\n%s\n\nNarration lines:\n%s\n\nReview every line now."
-            % (title, "\n".join(facts_text), numbered))
+    user = ("Episode: %s\n" % title)
+    if angle:
+        user += "Brief's angle: %s\n" % angle
+    user += ("\nVerified facts:\n%s\n\nNarration lines:\n%s\n\nReview every line now."
+             % ("\n".join(facts_text), numbered))
     attempts = [
         {"model": "sarvam-105b", "reasoning_effort": "none", "max_tokens": 3000},
         {"model": "gemma4", "reasoning_effort": None, "max_tokens": 3000},
@@ -378,7 +390,7 @@ def main():
             print("REVIEWER UNAVAILABLE: SARVAM_API_KEY is not set")
             return 2
         try:
-            used, obj = ask(key, facts, lines, meta.get("title", ""))
+            used, obj = ask(key, facts, lines, meta.get("title", ""), meta.get("angle", ""))
         except RuntimeError as e:
             print("REVIEWER UNAVAILABLE: %s" % e)
             return 2
