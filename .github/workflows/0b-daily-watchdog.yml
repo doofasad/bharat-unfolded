@@ -1,0 +1,45 @@
+name: 0b-daily watchdog
+
+# GitHub's scheduler is best effort: a due slot can be delayed or dropped. 0-daily already has two
+# crons and a guard that allows one post a day. This file is the backstop for the case where both
+# of those crons are dropped. It publishes nothing itself. It only dispatches 0-daily, and only
+# when nothing has posted today and no daily run has been created in the last 90 minutes.
+
+on:
+  schedule:
+    - cron: '15 12 * * *'      # 17:45 IST, 45 minutes after the 17:00 post time
+    - cron: '15 14 * * *'      # 19:45 IST, second chance
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is today already covered?
+        id: state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TODAY=$(TZ=Asia/Kolkata date +%F)
+          CUTOFF=$(date -u -d '90 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+          POSTED=$(python3 -c "import json;q=json.load(open('content/queue.json'));print('yes' if [e for e in q.get('episodes',[]) if str(e.get('posted_at','')).startswith('$TODAY')] else 'no')")
+          RECENT=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow 0-daily.yml --limit 20 --json createdAt --jq "[.[] | select(.createdAt > \"$CUTOFF\")] | length")
+          echo "posted=$POSTED" >> "$GITHUB_OUTPUT"
+          echo "recent=$RECENT" >> "$GITHUB_OUTPUT"
+          { echo "posted today: $POSTED"; echo "0-daily runs created since $CUTOFF: $RECENT"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Dispatch the daily
+        if: steps.state.outputs.posted != 'yes' && steps.state.outputs.recent == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run 0-daily.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Stand down
+        if: steps.state.outputs.posted == 'yes' || steps.state.outputs.recent != '0'
+        run: |
+          echo "Nothing to do: today is already posted or a daily run is recent." >> "$GITHUB_STEP_SUMMARY"
