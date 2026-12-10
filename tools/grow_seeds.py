@@ -238,18 +238,33 @@ Rules, and a story that breaks one is discarded before it reaches the queue:
 %s"""
 
 
+def loads_tolerant(t):
+    """The model's JSON, with the small breakages models actually produce: fences, prose around
+    the object, and raw control characters inside strings."""
+    t = t.strip()
+    t = re.sub(r"^```(?:json)?|```$", "", t).strip()
+    for cand in (t, t[t.find("{"):] if "{" in t else t):
+        try:
+            return json.loads(cand)
+        except ValueError:
+            pass
+        dec = json.JSONDecoder()
+        try:
+            return dec.raw_decode(cand)[0]
+        except ValueError:
+            pass
+        cleaned = re.sub(r"[\x00-\x1f]", " ", cand)
+        try:
+            return dec.raw_decode(cleaned)[0]
+        except ValueError as e:
+            last = e
+    print("parse failed: %s | tail: %s" % (last, t[-200:].replace("\n", " ")))
+    return None
+
+
 def parse_candidates(text):
     """Tolerant of fences and of an object wrapper, strict about what a candidate must carry."""
-    body = re.sub(r"^\s*```(?:json)?|```\s*$", "", text.strip())
-    m = re.search(r"\[.*\]", body, re.S)
-    raw = m.group(0) if m else body
-    data = None
-    for attempt in (raw, body):
-        try:
-            data = json.loads(attempt)
-            break
-        except ValueError:
-            continue
+    data = loads_tolerant(text)
     if isinstance(data, dict) and data.get("slug") and data.get("facts"):
         data = [data]
     elif isinstance(data, dict):
