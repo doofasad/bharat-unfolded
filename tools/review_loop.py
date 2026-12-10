@@ -9,10 +9,13 @@ Two lists, and the difference between them is the whole rule:
                         the ones already posted. A row appears here only when he approves a script.
 
 He is sent each script as its own Telegram message, with the text and how to approve it, whenever it
-is ready - several can be waiting at once and none of them expires. His approval is the only thing
-that admits a script to the queue; anything else he says holds it and his words are kept with it. The
-17:00 post takes the oldest approved script. gate() is the check the post run makes, in code, before
-it spends anything.
+is ready - several can be waiting at once, each on its own clock. A script he approves goes into the
+queue at the moment he approves it. A script he does not answer within five hours of the alert joins
+the queue on its own (silence approves), stamped with the moment its clock ran out, so the queue stays
+oldest first. Any reply that is not an approval word holds it instead, and his words are kept with the
+script. If the alert never went out there is no auto-approval: he cannot approve what he never saw.
+The 17:00 post takes the oldest approved script. gate() is the check the post run makes, in code,
+before it spends anything.
 
 HOLD (a file called content/HOLD in the repo) stops everything automatic.
 
@@ -26,7 +29,10 @@ Usage:
   review_loop.py list
   review_loop.py next                   the next approved script, oldest approval first
   review_loop.py notify  <dir> [--page-id ID]   Notion comment plus the Telegram alert with the script;
-                                                exit 3 if the alert could not be sent
+                                                starts this script's five hour clock; exit 3 if the
+                                                alert could not be sent
+  review_loop.py expire  [--dry-run]            silence approves: every pending script whose five hours
+                                                ran out joins the queue, on its own clock
   review_loop.py ping    [--text T]             one test alert through the same path
 """
 import argparse, json, os, sys, urllib.request
@@ -151,6 +157,9 @@ def admit(e, by, words=None):
         row["title"] = e["title"]
     if e.get("note"):
         row["note"] = e["note"]
+    if e.get("approved_by", "").startswith("auto"):
+        row["approved_by"] = e["approved_by"]
+        row["auto_approved_at"] = e.get("auto_approved_at")
     for k in ("held_at", "failed_at", "review_deadline"):
         row.pop(k, None)
     meta = os.path.join(row["dir"], "meta.json")
@@ -177,7 +186,11 @@ def cmd_submit(a):
     e["submitted_at"] = iso(now())
     e["review_started_at"] = e["submitted_at"]      # older readers use this name
     dl = deadline_at(a.deadline) if a.deadline else now() + timedelta(hours=a.hours)
-    e["review_deadline"] = iso(dl)                   # information only: nothing approves itself
+    e["review_deadline"] = iso(dl)
+    e["review_hours"] = a.hours
+    # The clock that matters starts when he is actually told (notify). Until then this one is only a
+    # record of what was asked for; expire() needs auto_approve_at, which only notify sets.
+    e.pop("auto_approve_at", None)
     e["script_sha"] = script_sha(e["dir"])
     for k in ("approved_at", "approved_by", "held_at", "note", "no_alert"):
         e.pop(k, None)
@@ -188,6 +201,60 @@ def cmd_submit(a):
         save_queue(q)
         print(f"removed {e['dir']} from the production queue: it is in review, not approved")
     print(f"{e['dir']}: waiting for his approval, NOT in the production queue")
+    return 0
+
+
+def cmd_expire(a):
+    """Silence approves, per script, on the clock its own alert started.
+
+    A script he was told about and did not answer within five hours joins the production queue. Its
+    approved_at is the moment that clock ran out, not the moment this sweep noticed, so a script whose
+    five hours ended earlier keeps its place ahead of one that ended later, even when both are picked
+    up in the same sweep. A reply that is not approval holds the script, and a held script is not
+    pending, so it never reaches this point. Two things stop an auto-approval: no alert on record, and
+    a failed alert (no_alert). He cannot approve what he never saw.
+    """
+    r = load_review()
+    picked, waiting, skipped = [], [], []
+    for e in r["scripts"]:
+        if e.get("status") != "pending":
+            continue
+        name = os.path.basename(e.get("dir", ""))
+        due = parse(e.get("auto_approve_at"))
+        if e.get("no_alert"):
+            skipped.append((name, "the alert never went out (%s)" % str(e["no_alert"])[:90]))
+            continue
+        if not due:
+            skipped.append((name, "no alert on record"))
+            continue
+        if now() < due:
+            waiting.append((name, round((due - now()).total_seconds() / 3600, 1)))
+            continue
+        picked.append((e, name, due))
+    for name, left in waiting:
+        print("%-34s %sh left before silence approves it" % (name, left))
+    for name, why in skipped:
+        print("%-34s no auto-approval: %s" % (name, why))
+    if not picked:
+        print("nothing expired: no script's five hours ran out")
+        return 0
+    picked.sort(key=lambda x: x[2])
+    for e, name, due in picked:
+        if getattr(a, "dry_run", False):
+            print("%-34s would join the queue, clock ran out at %s" % (name, iso(due)))
+            continue
+        e["status"] = "approved"
+        e["approved_at"] = iso(due)
+        e["approved_by"] = "auto: no reply in %g hours" % (e.get("review_hours") or 5)
+        e["auto_approved_at"] = iso(now())
+        e["note"] = ("approved by silence: he was told at %s and did not reply within %g hours"
+                     % (e.get("alerted_at"), e.get("review_hours") or 5))
+        for k in ("held_at", "review_deadline"):
+            e.pop(k, None)
+        row = admit(e, e["approved_by"])
+        print("%-34s joined the production queue, approved_at %s (silence)" % (name, row["approved_at"]))
+    if not getattr(a, "dry_run", False):
+        save_review(r)
     return 0
 
 
@@ -206,7 +273,16 @@ def cmd_list(a):
         waited = hours_since(e.get("submitted_at"))
         when = f", {waited}h ago" if waited is not None else ""
         if e.get("status") == "pending":
-            print(f"{'pending':9s} {os.path.basename(e['dir']):34s} sent to him{when}")
+            due = parse(e.get("auto_approve_at"))
+            if e.get("no_alert"):
+                clock = ", alert never went out: no auto-approval"
+            elif due:
+                left = round((due - now()).total_seconds() / 3600, 1)
+                clock = (f", joins the queue in {left}h if he stays silent" if left > 0
+                         else f", clock ran out at {iso(due)}: the next expire approves it")
+            else:
+                clock = ", no alert on record: no auto-approval"
+            print(f"{'pending':9s} {os.path.basename(e['dir']):34s} sent to him{when}{clock}")
         else:
             print(f"{e.get('status', '?'):9s} {os.path.basename(e['dir']):34s} {e.get('note', '')[:70]}")
     for i, e in enumerate(approved, 1):
@@ -429,7 +505,25 @@ def telegram_chat_id(tok):
                   "(Telegram only keeps updates for 24 hours)")
 
 
-def telegram(text, tok=None, chat=None):
+def esc(text):
+    """Telegram's HTML parse mode needs these three escaped, or the message is rejected."""
+    return (str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
+def tap_data(verb, e):
+    """The callback_data a button carries: the verb and the episode folder, inside Telegram's 64 bytes."""
+    return ("%s:%s" % (verb, os.path.basename(str(e.get("dir", "")).rstrip("/"))))[:64]
+
+
+def keyboard(e):
+    """Two buttons, one tap each. A tap and the typed word go through the same path."""
+    return {"inline_keyboard": [[
+        {"text": "Post it", "callback_data": tap_data("post", e)},
+        {"text": "Hold", "callback_data": tap_data("hold", e)},
+    ]]}
+
+
+def telegram(text, tok=None, chat=None, parse_mode=None, reply_markup=None):
     """Send one alert. Returns (ok, detail) and never hides why it failed."""
     tok = tok or os.environ.get("TELEGRAM_BOT_TOKEN")
     if not tok:
@@ -440,7 +534,12 @@ def telegram(text, tok=None, chat=None):
             if "HTTP 401" in how:
                 return False, "the bot token was rejected by Telegram (" + how + ")"
             return False, "no chat to send to: " + how
-    body = json.dumps({"chat_id": chat, "text": text[:4000], "disable_web_page_preview": False}).encode()
+    payload = {"chat_id": chat, "text": text[:4000], "disable_web_page_preview": True}
+    if parse_mode:
+        payload["parse_mode"] = parse_mode
+    if reply_markup:
+        payload["reply_markup"] = reply_markup
+    body = json.dumps(payload).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=body, method="POST",
                                  headers={"Content-Type": "application/json"})
     try:
@@ -488,25 +587,41 @@ def cmd_notify(a):
     page = a.page_id or os.environ.get("NOTION_PAGE_ID", "")
     title = e.get("title") or os.path.basename(e["dir"])
     ahead = queue_position(e)
+    hours = e.get("review_hours") or 5
+    due = parse(e.get("auto_approve_at")) or (now() + timedelta(hours=hours))
     tail = ('Reply "post it" to approve it. Any other reply holds it, and your words stay with the '
             "script.\n"
-            "Nothing enters the production queue until you approve it. The 17:00 post takes the next "
-            "script you have approved, oldest approval first."
+            "If you do not reply within %g hours of this message it joins the production queue on its "
+            "own, so silence counts as approval.\n"
+            "The 17:00 post takes the next script you have approved, oldest approval first." % hours
             + (f"\n{ahead} approved script(s) are ahead of this one." if ahead else ""))
     url = episode_page_url(e)
     # the Notion comment is short: the script is already on that page
     text = f"Script ready for review: {title}\n{url}\n{tail}"
     # the Telegram alert carries the whole script, so he can read it and answer without opening Notion
     body = script_text(e)
-    full = (f"Script ready for review: {title}\n\n{body}\n\n{url}\n{tail}" if body
-            else f"Script ready for review: {title}\n\n(the script file is missing)\n\n{url}\n{tail}")
+    # Laid out to be read on a phone: a bold title, the script one numbered line per row, then the
+    # clock and the instruction on their own lines, so neither can be mistaken for part of the script.
+    head = "<b>New script for review</b>\n<b>%s</b>" % esc(title)
+    script_html = "\n".join(esc(l) for l in body.split("\n")) if body else "(the script file is missing)"
+    when = ("<b>Time to decide:</b> %g hours, until %s IST (%s)."
+            % (hours, due.strftime("%H:%M"), due.strftime("%d %b")))
+    silence = "<b>If you stay silent</b> it joins the production queue by itself."
+    how = ('<b>To decide now:</b> tap Post it or Hold below, or reply "post it" to approve. '
+           "Any other reply holds it and your words stay with the script.")
+    if ahead:
+        how += " %d approved script(s) are ahead of this one." % ahead
+    link = 'Notion: <a href="%s">open the page</a>' % esc(url)
+    full = "\n\n".join([head, script_html, when + "\n" + silence, how, link])
     sent = []
     if notion_comment(page, text):
         sent.append("notion")
     parts = split_message(full)
     ok, detail, ids = True, "", []
     for i, part in enumerate(parts, 1):
-        one_ok, one_detail = telegram(part)
+        last = i == len(parts)
+        one_ok, one_detail = telegram(part, parse_mode="HTML",
+                                      reply_markup=keyboard(e) if last else None)
         if not one_ok:
             ok, detail = False, one_detail + (" (part %d of %d)" % (i, len(parts)) if len(parts) > 1 else "")
             break
@@ -525,7 +640,10 @@ def cmd_notify(a):
         return 3
     e.pop("no_alert", None)
     e["alerted_at"] = iso(now())
+    # his five hours start now, per script: several can be in review with different clocks
+    e["auto_approve_at"] = iso(now() + timedelta(hours=e.get("review_hours") or 5))
     save_review(r)
+    print("this script's clock: silence approves it at %s" % e["auto_approve_at"])
     return 0
 
 
@@ -589,6 +707,7 @@ def main():
     s = sub.add_parser("gate"); s.add_argument("dir", nargs="?", default=""); s.set_defaults(fn=cmd_gate)
     s = sub.add_parser("next"); s.set_defaults(fn=cmd_next)
     s = sub.add_parser("notify"); s.add_argument("dir"); s.add_argument("--page-id"); s.set_defaults(fn=cmd_notify)
+    s = sub.add_parser("expire"); s.add_argument("--dry-run", action="store_true"); s.set_defaults(fn=cmd_expire)
     s = sub.add_parser("ping"); s.add_argument("--text"); s.set_defaults(fn=cmd_ping)
     a = p.parse_args()
     sys.exit(a.fn(a))

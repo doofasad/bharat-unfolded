@@ -6,8 +6,10 @@ approving it is the only way it enters the production queue. Anything else that 
 it, and his words stay with the script. A message that is ambiguous is a hold, never a post, because
 a wrong hold costs a day and a wrong post cannot be undone.
 
-Several scripts can be waiting at once (content/review.json), and none of them expires: approval is
-not tied to a slot. A reply that names one (by its slug words, for example "atal" or "tunnel") decides
+Several scripts can be waiting at once (content/review.json), each on its own five hour clock. A
+script he never answers joins the production queue by itself when that clock runs out (silence
+approves), so a script the pipeline approved that way is still read here: his next reply can approve
+it again (no change) or hold it, which takes it back out of the queue. Approval is not tied to a slot. A reply that names one (by its slug words, for example "atal" or "tunnel") decides
 that one; a reply that names none applies to the oldest, which is the order they were sent to him. Only messages that arrived after that script went into review count,
 and only from the chat the alerts go to, so an old "haan" can never approve a new script. Each
 update is read once: the offset is kept in content/telegram_state.json.
@@ -128,6 +130,21 @@ def names_in(text, row):
     return [w for w in words if w in said]
 
 
+def answer_callback(tok, callback_id, text):
+    """Stop the spinner on the button he tapped, and tell him what happened. Never fatal."""
+    if not tok or not callback_id:
+        return False
+    body = json.dumps({"callback_query_id": callback_id, "text": text[:190]}).encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/answerCallbackQuery", data=body,
+                                 method="POST", headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return bool(json.load(r).get("ok"))
+    except Exception as e:
+        print(f"could not answer the button tap: {e}")
+        return False
+
+
 def main():
     dry = "--dry-run" in sys.argv
     clock = now()
@@ -136,7 +153,11 @@ def main():
         return 0
 
     data = load(REVIEW, {"scripts": []})
-    rows = [e for e in data.get("scripts", []) if e.get("status") == "pending"]
+    # pending scripts, and the ones silence already approved: a reply must still be able to hold a
+    # script the clock approved, because any reply that is not approval holds it
+    rows = [e for e in data.get("scripts", [])
+            if e.get("status") == "pending"
+            or (e.get("status") == "approved" and str(e.get("approved_by", "")).startswith("auto"))]
     if not rows:
         print("no script is waiting for his approval: nothing to decide, nothing to read")
         return 0
@@ -163,8 +184,70 @@ def main():
         return 0
 
     acted = None
+
+    def apply_decision(target, what, text, sent_at):
+        """The one place a reply or a button tap changes a script: same approval path, same words."""
+        words = f"in Telegram at {iso(sent_at) if sent_at else iso(now())}: {text.strip()[:200]}"
+        if what == "approve" and target.get("status") == "approved":
+            print(f"{target.get('dir')} is already in the production queue; his approval is on record")
+        elif what == "approve":
+            target["status"] = "approved"
+            target["approved_at"] = iso(now())
+            target["approved_by"] = "owner-telegram"
+            target["note"] = "approved " + words
+            for k in ("held_at", "review_deadline"):
+                target.pop(k, None)
+            # the one place a script joins the production queue: his approval
+            rl.admit(target, "owner-telegram")
+            print(f"approved and queued: {target.get('dir')}")
+        else:
+            if target.get("status") == "approved":
+                print(f"{target.get('dir')} was approved by silence; his reply takes it back out")
+            target["status"] = "held"
+            target["note"] = "held " + words
+            target["held_at"] = iso(now())
+            target.pop("review_deadline", None)
+            target.pop("approved_at", None)
+            target.pop("approved_by", None)
+            drop_from_queue(target.get("dir", ""))
+            print(f"held, not queued: {target.get('dir')}")
+
     for update in got:
         offset = max(offset or 0, int(update.get("update_id", 0)) + 1)
+
+        # A button tap. The button carries the script it belongs to, so a tap never falls back to the
+        # oldest script the way a plain reply does, and the "not before review started" guard is not
+        # needed: he can only tap a message the pipeline sent him about that script.
+        cb = update.get("callback_query")
+        if cb:
+            cb_data = str(cb.get("data") or "")      # not "data": that name holds the review file
+            cmsg = cb.get("message") or {}
+            cchat = str((cmsg.get("chat") or {}).get("id", ""))
+            if cchat != want:
+                print(f"ignored a button tap from chat {cchat} (the alerts go to {want})")
+                continue
+            verb, _, slug = cb_data.partition(":")
+            named = [e for e in rows
+                     if os.path.basename(str(e.get("dir", "")).rstrip("/")) == slug]
+            if verb not in ("post", "hold") or not named:
+                print(f"ignored a tap {cb_data!r}: no script in review matches it")
+                answer_callback(tok, cb.get("id"), "That script is not in review")
+                continue
+            target = named[0]
+            what = "approve" if verb == "post" else "hold"
+            label = "Post it" if what == "approve" else "Hold"
+            print(f"button tap: {label} -> {target.get('dir')}")
+            if acted:
+                print("already decided on an earlier update in this batch; this one is recorded only")
+                break
+            if dry:
+                print(f"would {'approve' if what == 'approve' else 'hold'} {target.get('dir')}")
+            else:
+                apply_decision(target, what, "button: " + label, now())
+                answer_callback(tok, cb.get("id"), "Approved" if what == "approve" else "Held")
+            acted = what
+            continue
+
         msg = update.get("message") or update.get("edited_message") or {}
         chat = str((msg.get("chat") or {}).get("id", ""))
         text = msg.get("text") or msg.get("caption") or ""
@@ -208,26 +291,7 @@ def main():
             print(f"would {'approve' if what == 'approve' else 'hold'} {target.get('dir')}")
             acted = what
             continue
-        words = f"in Telegram at {iso(sent_at) if sent_at else iso(now())}: {text.strip()[:200]}"
-        if what == "approve":
-            target["status"] = "approved"
-            target["approved_at"] = iso(now())
-            target["approved_by"] = "owner-telegram"
-            target["note"] = "approved " + words
-            for k in ("held_at", "review_deadline"):
-                target.pop(k, None)
-            # the one place a script joins the production queue: his approval
-            rl.admit(target, "owner-telegram")
-            print(f"approved and queued: {target.get('dir')}")
-        else:
-            target["status"] = "held"
-            target["note"] = "held " + words
-            target["held_at"] = iso(now())
-            target.pop("review_deadline", None)
-            target.pop("approved_at", None)
-            target.pop("approved_by", None)
-            drop_from_queue(target.get("dir", ""))
-            print(f"held, not queued: {target.get('dir')}")
+        apply_decision(target, what, text, sent_at)
         acted = what
     if acted and not dry:
         save(REVIEW, data)
