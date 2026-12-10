@@ -149,8 +149,8 @@ def _openai_style(req):
         detail = e.read().decode("utf-8", "replace")[:300]
         if e.code == 402:
             raise CreditGone(detail)
-        if e.code == 429:
-            raise RateLimited(detail)
+        if e.code in (429, 500, 502, 503, 504):
+            raise RateLimited("HTTP %s %s" % (e.code, detail))
         raise RuntimeError("HTTP %s %s" % (e.code, detail))
     choice = (payload.get("choices") or [{}])[0]
     usage = payload.get("usage") or {}
@@ -164,7 +164,9 @@ def call_groq(messages, max_tokens):
                        "response_format": {"type": "json_object"}}).encode()
     req = urllib.request.Request(GROQ_API, data=body,
                                  headers={"Authorization": "Bearer " + GROQ_KEY,
-                                          "Content-Type": "application/json"})
+                                          "Content-Type": "application/json",
+                                          "Accept": "application/json",
+                                          "User-Agent": UA})
     return _openai_style(req)
 
 
@@ -181,8 +183,8 @@ def call_gemini(messages, max_tokens):
             payload = json.load(r)
     except urllib.error.HTTPError as e:
         detail = e.read().decode("utf-8", "replace")[:300]
-        if e.code == 429:
-            raise RateLimited(detail)
+        if e.code in (429, 500, 502, 503, 504):
+            raise RateLimited("HTTP %s %s" % (e.code, detail))
         raise RuntimeError("HTTP %s %s" % (e.code, detail))
     cand = (payload.get("candidates") or [{}])[0]
     text = "".join(part.get("text", "") for part in ((cand.get("content") or {}).get("parts") or []))
@@ -238,9 +240,14 @@ def gather(provs, answered, avoid, extra="", quiet=False):
         try:
             text, usage = p["fn"]([{"role": "user", "content": prompt}], 2000)
         except RateLimited as e:
-            st["error"] = "rate limited"
-            print("  %s: rate limited, sitting out (%s)" % (p["name"], str(e)[:80]))
-            continue
+            print("  %s: %s - retrying once in 10s" % (p["name"], str(e)[:80]))
+            time.sleep(10)
+            try:
+                text, usage = p["fn"]([{"role": "user", "content": prompt}], 2000)
+            except (RateLimited, RuntimeError) as e2:
+                st["error"] = str(e2)[:80]
+                print("  %s: still failing, sitting out (%s)" % (p["name"], str(e2)[:120]))
+                continue
         except CreditGone:
             st["error"] = "credits exhausted"
             print("  %s: credits exhausted, sitting out" % p["name"])
