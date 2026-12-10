@@ -1,0 +1,229 @@
+name: 0a-draft
+
+# The 12:00 IST draft run for Bharat Unfolded.
+# Picks the next ready episode (or drafts one from the next unused seed), runs the content gates,
+# then puts the script in review with a deadline of 17:00 IST today and alerts the owner.
+# It builds nothing and posts nothing: the voice and the render happen in 0-daily after the review
+# loop clears the episode, so a redraft never spends a voice.
+#
+# The window is five hours, same day. If he says nothing by 17:00 the deadline passes and 0-daily
+# posts it. If he answers with anything that is not approval - an explicit hold, or an edit to the
+# script on the page - the episode does not post that day: it goes back to the queue and takes the
+# next day's slot.
+
+on:
+  schedule:
+    - cron: '0 6 * * *'        # 06:00 UTC = 11:30 IST, draft ready and alert sent before 12:00
+    - cron: '20 6 * * *'       # 06:20 UTC = 11:50 IST, second chance if GitHub skips the first
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Force one episode folder (blank = next ready in the queue)"
+        default: ""
+      deadline:
+        description: "Review deadline, IST clock time (default 17:00)"
+        default: "17:00"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: bharat-draft
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Kolkata
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pillow numpy openpyxl
+
+      - name: Pick the episode
+        id: pick
+        env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+        run: |
+          set -euo pipefail
+          echo "episode=" >> "$GITHUB_OUTPUT"
+          # Hold switch: while content/HOLD exists nothing is built, drafted or posted.
+          if [ -f content/HOLD ]; then
+            echo "**Held.** content/HOLD is in the repo, so nothing was drafted today." >> "$GITHUB_STEP_SUMMARY"
+            sed -n 1,10p content/HOLD >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # One draft a day: if today's episode is already posted, or one is already waiting for his
+          # answer, this run has nothing to do. A manual dispatch with an episode named skips the check.
+          STATE=$(python3 - <<'PY'
+          import json, datetime
+          q = json.load(open('content/queue.json'))
+          ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+          today = datetime.datetime.now(ist).strftime('%Y-%m-%d')
+          posted = [e.get('dir') for e in q.get('episodes', []) if str(e.get('posted_at', '')).startswith(today)]
+          waiting = [e.get('dir') for e in q.get('episodes', []) if e.get('status') in ('review', 'approved')]
+          print('posted' if posted else ('waiting' if waiting else 'go'))
+          print(', '.join(posted) if posted else (', '.join(waiting) if waiting else ''))
+          PY
+          )
+          echo "$STATE" | tail -n +2
+          case "$(echo "$STATE" | head -1)" in
+            posted) echo "**Already posted today.** Nothing drafted." >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
+            waiting) echo "**Already in review or approved.** Nothing drafted." >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
+          esac
+          EP="${{ inputs.episode }}"
+          if [ -n "$EP" ] && [ "${EP#*/}" = "$EP" ]; then EP="episodes/$EP"; fi
+          if [ -z "$EP" ]; then
+            if ! EP="$(python3 tools/queue.py next 2>/tmp/next.err)"; then
+              cat /tmp/next.err
+              if grep -q 'no ready episode' /tmp/next.err; then
+                set +e
+                python3 tools/queue.py draft-next
+                rc=$?
+                set -e
+                if [ "$rc" -eq 4 ]; then
+                  echo "Nothing to build: the queue is empty and no unused topic seed is left." >> "$GITHUB_STEP_SUMMARY"
+                  exit 0
+                elif [ "$rc" -ne 0 ]; then
+                  echo "Drafting failed (exit $rc): the writer or the seed is broken, nothing was built." >> "$GITHUB_STEP_SUMMARY"
+                  exit "$rc"
+                fi
+                EP="$(python3 tools/queue.py next)"
+              else
+                echo "Nothing to build: $(cat /tmp/next.err)" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+            fi
+          fi
+          echo "episode=$EP" >> "$GITHUB_OUTPUT"
+          echo "slug=$(basename "$EP")" >> "$GITHUB_OUTPUT"
+          echo "Episode: $EP" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Compile the seed sheet into topic seeds
+        if: steps.pick.outputs.episode != ''
+        run: python3 tools/seed_from_sheet.py
+
+      - name: Check the episode files are there
+        if: steps.pick.outputs.episode != ''
+        run: |
+          for f in script.json meta.json scenes.json; do
+            test -f "${{ steps.pick.outputs.episode }}/$f" || { echo "missing $f"; exit 1; }
+          done
+
+      - name: Gate 1 - facts, sources, photo credits
+        if: steps.pick.outputs.episode != ''
+        run: |
+          echo validate > "$RUNNER_TEMP/gate"
+          python3 tools/validate.py "${{ steps.pick.outputs.episode }}"
+
+      - name: Gate 1b - reviewer (score out of 100, pass at 80)
+        if: steps.pick.outputs.episode != ''
+        env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+        run: |
+          set -uo pipefail
+          echo review > "$RUNNER_TEMP/gate"
+          EP="${{ steps.pick.outputs.episode }}"
+          attempt=1
+          while true; do
+            rc=0
+            python3 tools/review_episode.py "$EP" || rc=$?
+            if [ "$rc" -eq 0 ]; then
+              echo "Reviewer passed the script on attempt $attempt." >> "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+            if [ "$rc" -eq 2 ]; then
+              echo review_unavailable > "$RUNNER_TEMP/gate"
+              if [ "$attempt" -lt 2 ]; then
+                echo "Reviewer could not run (attempt $attempt). Retrying in 30s."
+                attempt=$((attempt+1)); sleep 30; continue
+              fi
+              echo "Reviewer could not run at all. Nothing drafted; the episode stays queued for the next run." >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            if [ "$attempt" -ge 3 ]; then
+              echo "Reviewer scored the script under 80 after two rewrites. Episode parked, nothing rendered or posted." >> "$GITHUB_STEP_SUMMARY"
+              echo review > "$RUNNER_TEMP/gate"
+              exit 1
+            fi
+            echo "Reviewer scored it under 80 (attempt $attempt). Rewriting with its notes."
+            if ! python3 tools/revise_episode.py "$EP"; then
+              echo "The writer could not produce a clean rewrite. Episode parked, nothing rendered or posted." >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            attempt=$((attempt+1))
+          done
+
+      - name: Gate 2 - sources checked live
+        if: steps.pick.outputs.episode != ''
+        run: |
+          echo sources > "$RUNNER_TEMP/gate"
+          python3 tools/verify_sources.py "${{ steps.pick.outputs.episode }}"
+
+      - name: Photos from Wikimedia Commons (licence checked)
+        if: steps.pick.outputs.episode != ''
+        run: |
+          echo photos > "$RUNNER_TEMP/gate"
+          python3 tools/fetch_photos.py "${{ steps.pick.outputs.episode }}"
+
+      - name: Put it in review with a 17:00 deadline
+        if: steps.pick.outputs.episode != ''
+        id: review
+        env:
+          NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
+          NOTION_PAGE_ID: 4327b83d-09cc-8148-bb96-d39e11ecf932
+        run: |
+          set -euo pipefail
+          EP="${{ steps.pick.outputs.episode }}"
+          DL="${{ inputs.deadline }}"
+          if [ -z "$DL" ]; then DL="17:00"; fi
+          python3 tools/review_loop.py submit "$EP" --deadline "$DL" --title "$(python3 -c "import json;print(json.load(open('$EP/meta.json')).get('title',''))")" | tee /tmp/submit.txt
+          cat /tmp/submit.txt >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/review_loop.py notify "$EP" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the episode and the queue in the repo
+        if: always() && steps.pick.outputs.episode != ''
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "pipeline"
+          git add -A content episodes
+          git commit -m "draft: ${{ steps.pick.outputs.episode }} in review" || echo "nothing to commit"
+          git pull --rebase --autostash || true
+          git push || (sleep 5 && git pull --rebase --autostash && git push) || echo "push skipped"
+
+      - name: Report a failure
+        if: failure() && steps.pick.outputs.episode != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          EP="${{ steps.pick.outputs.episode }}"
+          GATE="$(cat "$RUNNER_TEMP/gate" 2>/dev/null || echo unknown)"
+          RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          echo "Failed at: $GATE ($EP)" >> "$GITHUB_STEP_SUMMARY"
+          case "$GATE" in
+            validate|review|sources|photos)
+              python3 tools/queue.py mark-failed "$EP" "gate $GATE failed"
+              git config user.email "actions@github.com"; git config user.name "pipeline"
+              git add -A content episodes
+              git commit -m "queue: $EP failed at $GATE" || true
+              git pull --rebase --autostash || true
+              git push || true
+              ;;
+            *)
+              echo "Infrastructure step '$GATE' failed. The episode stays queued and retries on the next run."
+              ;;
+          esac
+          BODY=$(printf 'Episode: %s\nFailed at: %s\nLogs: %s\n\nContent gates (validate, review, sources, photos) park the episode as failed in content/queue.json.' "$EP" "$GATE" "$RUN")
+          OPEN=$(gh issue list --state open --search 'in:title "Bharat Unfolded draft failed"' --json number --jq 'length')
+          if [ "$OPEN" = "0" ]; then
+            gh issue create --title "Bharat Unfolded draft failed" --body "$BODY"
+          else
+            NUM=$(gh issue list --state open --search 'in:title "Bharat Unfolded draft failed"' --json number --jq '.[0].number')
+            gh issue comment "$NUM" --body "$BODY"
+          fi
