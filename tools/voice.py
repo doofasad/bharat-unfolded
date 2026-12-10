@@ -3,12 +3,43 @@ In:  episodes/NN/script.json (approved by the owner before this runs)
 Out: episodes/NN/audio/segN.wav (0.92x) and durs.json (seconds per line)
 Guard: never regenerates an existing segN.wav unless FORCE=1 is passed explicitly.
 Needs SARVAM_API_KEY in the environment (repo secret, added by the owner)."""
-import datetime, hashlib, json, os, subprocess, sys, urllib.request
+import datetime, hashlib, json, os, re, subprocess, sys, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from draft_episode import CLOSER
+except Exception:
+    CLOSER = ""
 d = sys.argv[1]; force = len(sys.argv) > 2 and sys.argv[2] == "--force"
 key = os.environ.get("SARVAM_API_KEY")
 if not key: print("FAIL: SARVAM_API_KEY not set"); sys.exit(1)
 lines = json.load(open(os.path.join(d, "script.json"), encoding="utf-8"))
 out = os.path.join(d, "audio"); os.makedirs(out, exist_ok=True)
+# The end card is silent text on screen. It must never be sent to Sarvam: no credits are spent on it,
+# and the voice must not read a follow/subscribe line out loud. The strip is a pattern, not an exact
+# string, so a reworded sign-off is still caught.
+END_CARD_SECONDS = 3.0
+SIGN_OFF = ("कल मिलते हैं", "मिलते हैं अगली", "अगली कहानी", "फ़ॉलो करें", "फॉलो करें", "फ़ॉलो",
+            "फॉलो", "सब्सक्राइब", "subscribe", "follow us", "follow")
+CHANNEL = ("funda mentality",)
+
+
+def flat(text):
+    """Lower case, punctuation and spaces removed, so a reworded line still matches."""
+    return re.sub(r"[\s,।.!?\"'’“”()\[\]-]", "", str(text)).lower()
+
+
+def is_end_card(line, index=None, total=None):
+    n = flat(line)
+    if CLOSER and n == flat(CLOSER):
+        return True
+    if any(flat(c) in n for c in CHANNEL) and any(flat(m) in n for m in SIGN_OFF):
+        return True
+    if index is not None and total and index >= total - 2 and any(flat(m) in n for m in SIGN_OFF):
+        return True
+    return False
+
+
 SETTINGS = {"model": "bulbul:v3", "speaker": "shubh", "language": "hi-IN", "pace": 0.92, "pace_method": "ffmpeg atempo"}
 USAGE = os.path.join("content", "usage.jsonl")
 def log_use(chars):
@@ -24,6 +55,8 @@ def log_use(chars):
         print("usage log skipped:", e)
 
 def tts(text, dest):
+    if is_end_card(text):
+        raise SystemExit("REFUSED: the end card line must never be voiced: %r" % text[:60])
     body = json.dumps({"text": text, "target_language_code": "hi-IN", "speaker": "shubh",
         "model": "bulbul:v3", "output_audio_codec": "wav"}).encode()
     req = urllib.request.Request("https://api.sarvam.ai/text-to-speech", data=body,
@@ -44,6 +77,17 @@ durs = []; segs = man.get("segments", [])
 while len(segs) < len(lines): segs.append({})
 for i, line in enumerate(lines):
     raw = os.path.join(out, f"raw{i}.wav"); seg = os.path.join(out, f"seg{i}.wav")
+    if is_end_card(line, i, len(lines)):
+        # keep a silent segment of the end card's own length so the render still has one segment per
+        # script line, and nothing is sent to Sarvam
+        if not os.path.exists(seg) or force:
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi",
+                            "-i", "anullsrc=r=24000:cl=mono", "-t", str(END_CARD_SECONDS), seg], check=True)
+        dd = dur(seg); durs.append(dd)
+        segs[i] = {"text": line, "duration": round(dd, 3), "end_card": True,
+                   "sha256": hashlib.sha256(open(seg, "rb").read()).hexdigest()}
+        print("end card: silent %.1fs, not sent to Sarvam" % dd)
+        continue
     if os.path.exists(seg) and i not in stale and not force:
         print("keep", seg); durs.append(dur(seg)); continue
     if not os.path.exists(raw) or force or i in stale:
