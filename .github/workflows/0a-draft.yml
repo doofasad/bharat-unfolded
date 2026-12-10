@@ -2,7 +2,7 @@ name: 0a-draft
 
 # The 12:00 IST draft run for Bharat Unfolded.
 # Picks the next ready episode (or drafts one from the next unused seed), runs the content gates,
-# then puts the script in review with a deadline of 17:00 IST today and alerts the owner.
+# then puts the script in review with a five hour deadline and alerts the owner with the whole script.
 # It builds nothing and posts nothing: the voice and the render happen in 0-daily after the review
 # loop clears the episode, so a redraft never spends a voice.
 #
@@ -21,8 +21,8 @@ on:
         description: "Force one episode folder (blank = next ready in the queue)"
         default: ""
       deadline:
-        description: "Review deadline, IST clock time (default 17:00)"
-        default: "17:00"
+        description: "Review deadline as an IST clock time (blank = five hours from ready)"
+        default: ""
 
 permissions:
   contents: write
@@ -58,24 +58,16 @@ jobs:
             sed -n 1,10p content/HOLD >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          # One draft a day: if today's episode is already posted, or one is already waiting for his
-          # answer, this run has nothing to do. A manual dispatch with an episode named skips the check.
-          STATE=$(python3 - <<'PY'
-          import json, datetime
-          q = json.load(open('content/queue.json'))
-          ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
-          today = datetime.datetime.now(ist).strftime('%Y-%m-%d')
-          posted = [e.get('dir') for e in q.get('episodes', []) if str(e.get('posted_at', '')).startswith(today)]
-          waiting = [e.get('dir') for e in q.get('episodes', []) if e.get('status') in ('review', 'approved')]
-          print('posted' if posted else ('waiting' if waiting else 'go'))
-          print(', '.join(posted) if posted else (', '.join(waiting) if waiting else ''))
-          PY
-          )
+          # One draft per run, and the second cron must not draft another one minutes later: skip if a
+          # draft was submitted in the last 30 minutes. Several scripts may sit in review or approved at
+          # once - that is the design, not a conflict: he is told about each one as it is ready and the
+          # daily post takes the next approved script in the order he approved them.
+          STATE=$(python3 -c "import json,datetime;q=json.load(open('content/queue.json'));ist=datetime.timezone(datetime.timedelta(hours=5,minutes=30));n=datetime.datetime.now(ist);r=[e.get('dir') for e in q.get('episodes',[]) if e.get('review_started_at') and (n-datetime.datetime.fromisoformat(e['review_started_at'])).total_seconds()<1800];print('recent' if r else 'go');print(', '.join(r))")
           echo "$STATE" | tail -n +2
-          case "$(echo "$STATE" | head -1)" in
-            posted) echo "**Already posted today.** Nothing drafted." >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
-            waiting) echo "**Already in review or approved.** Nothing drafted." >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
-          esac
+          if [ "$(echo "$STATE" | head -1)" = "recent" ]; then
+            echo "**A draft was submitted in the last 30 minutes.** Nothing drafted this run." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           EP="${{ inputs.episode }}"
           if [ -n "$EP" ] && [ "${EP#*/}" = "$EP" ]; then EP="episodes/$EP"; fi
           if [ -z "$EP" ]; then
@@ -171,7 +163,7 @@ jobs:
           echo photos > "$RUNNER_TEMP/gate"
           python3 tools/fetch_photos.py "${{ steps.pick.outputs.episode }}"
 
-      - name: Put it in review with a 17:00 deadline
+      - name: Put it in review and alert him
         if: steps.pick.outputs.episode != ''
         id: review
         env:
@@ -182,8 +174,13 @@ jobs:
           echo alert > "$RUNNER_TEMP/gate"
           EP="${{ steps.pick.outputs.episode }}"
           DL="${{ inputs.deadline }}"
-          if [ -z "$DL" ]; then DL="17:00"; fi
-          python3 tools/review_loop.py submit "$EP" --deadline "$DL" --title "$(python3 -c "import json;print(json.load(open('$EP/meta.json')).get('title',''))")" | tee /tmp/submit.txt
+          TITLE="$(python3 -c "import json;print(json.load(open('$EP/meta.json')).get('title',''))")"
+          if [ -n "$DL" ]; then
+            python3 tools/review_loop.py submit "$EP" --deadline "$DL" --title "$TITLE" | tee /tmp/submit.txt
+          else
+            # five hours from ready, not a slot: a script drafted at 20:00 is not waiting until tomorrow
+            python3 tools/review_loop.py submit "$EP" --hours 5 --title "$TITLE" | tee /tmp/submit.txt
+          fi
           cat /tmp/submit.txt >> "$GITHUB_STEP_SUMMARY"
           python3 tools/review_loop.py notify "$EP" | tee -a "$GITHUB_STEP_SUMMARY"
 
