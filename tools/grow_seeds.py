@@ -55,7 +55,9 @@ GENERIC = {"india", "indian", "bridge", "bridges", "tunnel", "tunnels", "dam", "
            "links", "pass", "lake", "temple", "fort", "island", "beach", "coastal", "trans", "harbour",
            "harbor", "creek", "bay", "valley", "canal", "barrage", "plant", "refinery", "terminal",
            "flyover", "underpass", "overpass", "national", "state", "south", "north", "east", "west",
-           "central", "greater", "district", "region", "zone", "phase", "built", "made", "gets"}
+           "central", "greater", "district", "region", "zone", "phase", "built", "made", "gets",
+           "western", "eastern", "northern", "southern", "north", "south", "east", "west", "ghats",
+           "coast", "coastal", "upper", "lower", "inner", "outer", "greater"}
 STOP = {"the", "and", "for", "with", "that", "this", "from", "was", "were", "has", "have", "its",
         "into", "over", "than", "then", "been", "being", "which", "while", "about", "after", "also",
         "india", "indian", "first", "only", "most", "more", "made", "built", "used", "one", "two"}
@@ -768,6 +770,7 @@ def main():
         if got:
             got["provider"] = pool[0]["provider"] + "+inbox"
             accepted.append(got)
+            subjects.append((got["wiki"]["title"], signature(got["wiki"]["title"])))
             used_inbox.append(line)
             print("inbox: %s held up via %s (%d facts, %d photos)"
                   % (got["slug_words"], pool[0]["provider"], len(got["facts"]), len(got["photos"])))
@@ -791,6 +794,7 @@ def main():
             if got:
                 got["provider"] = item["provider"]
                 accepted.append(got)
+                subjects.append((got["wiki"]["title"], signature(got["wiki"]["title"])))
                 print("%s: %s held up (%d facts, %d photos) on %s"
                       % (item["provider"], got["slug_words"], len(got["facts"]), len(got["photos"]),
                          got["wiki"]["title"]))
