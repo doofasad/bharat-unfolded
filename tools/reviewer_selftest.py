@@ -8,7 +8,8 @@ Three cases, all against the real facts of episodes/03-atal-tunnel:
                      -> must be HELD
   winter_premise     the hook says the old route closed every winter, which no fact says
                      -> must be HELD
-  clean              only restates the six facts -> must PASS
+  clean              the same six facts inside sentences that say why they matter -> must PASS
+                     (a bare list of the facts is no longer clean: the spec rule holds it)
 
 A hold needs exit 1 from the reviewer with a hard flag on the accuracy kinds (drift or
 unsupported). The score does not matter for a hold: style points cannot buy an unsupported
@@ -58,14 +59,14 @@ CASES = {
         CLOSER,
     ],
     "clean": [
-        "यह सुरंग 3 अक्टूबर 2020 को देश को समर्पित की गई थी।",
-        "इस अटल टनल की कुल लंबाई 9.02 km है।",
-        "इस सुरंग की खुदाई 28 जून 2010 को दक्षिण पोर्टल से शुरू हुई थी।",
-        "यह दक्षिण पोर्टल मनाली शहर से 25 km उत्तर की दिशा में स्थित है।",
-        "इस नए रास्ते से कुल दूरी घटकर 71 km रह जाती है।",
-        "इस पूरी दूरी को तय करने में लगभग 2 घंटे का समय लगता है।",
-        "साल 2000 में इस परियोजना का अनुमान 500 crore रुपये लगाया गया था।",
-        "साल 2004 तक यह अनुमान बढ़कर 900 crore रुपये हो गया था।",
+        "इस सुरंग ने पहाड़ के उस पार जाने का रास्ता छोटा कर दिया।",
+        "अब यह सफर 71 km का रह जाता है और लगभग 2 घंटे में पूरा हो जाता है, जिससे समय बचता है।",
+        "साल 2000 में इस परियोजना का अनुमान 500 crore रुपये था और इसे सात साल में पूरा करना था।",
+        "साल 2004 तक यही अनुमान बढ़कर 900 crore रुपये हो गया था।",
+        "28 जून 2010 को मनाली से 25 km उत्तर में दक्षिण पोर्टल से खुदाई शुरू हुई थी।",
+        "इस सुरंग की लंबाई 9.02 km है, जिससे पहाड़ के नीचे से सीधा रास्ता निकलता है।",
+        "3 अक्टूबर 2020 को यह सुरंग देश को समर्पित की गई थी।",
+        "जो लोग इस रास्ते से गुजरते हैं, उनका सफर अब आसान है, क्योंकि दूरी और समय दोनों कम हो गए हैं।",
         CLOSER,
     ],
 }
