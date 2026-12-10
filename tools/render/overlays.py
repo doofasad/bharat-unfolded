@@ -13,7 +13,6 @@ S = json.load(open(os.path.join(d, "scenes.json"), encoding="utf-8"))
 _META = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
 K = SP.scale_of(_META)
 W, H = SP.size(_META)
-CSS = CSS.replace("__W__", str(W)).replace("__H__", str(H))
 D = json.load(open(os.path.join(d, "durs.json"))) + [3.0]
 GSAP = "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
 CSS = """@font-face{font-family:'DevaBold';src:url('NotoSansDevanagari-Bold.ttf')}@font-face{font-family:'LatB';src:url('NotoSans-Bold.ttf')}
@@ -21,6 +20,7 @@ CSS = """@font-face{font-family:'DevaBold';src:url('NotoSansDevanagari-Bold.ttf'
 body{font-family:'LatB','DevaBold',sans-serif;font-weight:700}
 .pill{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;white-space:nowrap;border-radius:34px;padding:18px 40px;opacity:0}
 .amber{background:rgba(255,170,0,.95);color:#141414}.navy{background:rgba(10,40,80,.92);color:#fff}.red{background:rgba(180,30,30,.95);color:#fff}.white{background:rgba(255,255,255,.93);color:#141414}"""
+CSS = CSS.replace("__W__", str(W)).replace("__H__", str(H))
 def pills(items, t0=0.4, step=1.4):
     body = "".join(f'<div id="q{k}" class="pill {it.get("style","amber")}" style="top:{it["y"]}px;font-size:{it.get("size",68)}px">{it["text"]}</div>' for k, it in enumerate(items))
     js = ";".join(f'tl.fromTo("#q{k}",{{opacity:0,x:{120 if k%2 else -120}}},{{opacity:1,x:0,duration:.45,ease:"power3.out"}},{t0+k*step})' for k in range(len(items)))
