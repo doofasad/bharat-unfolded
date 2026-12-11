@@ -197,6 +197,11 @@ jobs:
         env:
           SHORTS_DRIVE_URL: ${{ secrets.SHORTS_DRIVE_URL }}
           SHORTS_DRIVE_TOKEN: ${{ secrets.SHORTS_DRIVE_TOKEN }}
+          # when these three exist post.py uploads through the YouTube Data API instead of the Apps
+          # Script poster, with a resumable upload; empty secrets leave the live path exactly as it is
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CONFIRM_POST: "yes"
         run: |

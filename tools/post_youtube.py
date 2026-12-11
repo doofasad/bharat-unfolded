@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Upload an episode to YouTube from the runner, with a resumable upload.
+
+Why this exists: the Apps Script poster inlines the whole video as base64 in one request and dies at
+Google's six minute execution limit, which cost the channel its 11 Dec post. The runner has 45 minutes
+and no such wall, and a resumable upload survives a dropped connection instead of restarting.
+
+It is off until the three secrets exist. post.py prefers this path when YT_CLIENT_ID,
+YT_CLIENT_SECRET and YT_REFRESH_TOKEN are all set, and falls back to the Apps Script poster when they
+are not, so nothing changes for the live pipeline until the owner pastes them.
+
+Env:  YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+Usage: python3 tools/post_youtube.py <episode-dir> [--dry-run]
+Exit: 0 uploaded (prints the video URL), 1 refused or failed, 3 the secrets are not set
+
+No secrets are printed: the token exchange result is reported by status only.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+UPLOAD_URL = ("https://www.googleapis.com/upload/youtube/v3/videos"
+              "?uploadType=resumable&part=snippet,status")
+CHUNK = 8 * 1024 * 1024          # 8 MB, a multiple of 256 KB as Google requires
+CATEGORY = "28"                  # Science & Technology
+
+
+def have_secrets():
+    return all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
+
+
+def access_token():
+    body = urllib.parse.urlencode({
+        "client_id": os.environ["YT_CLIENT_ID"],
+        "client_secret": os.environ["YT_CLIENT_SECRET"],
+        "refresh_token": os.environ["YT_REFRESH_TOKEN"],
+        "grant_type": "refresh_token",
+    }).encode()
+    req = urllib.request.Request(TOKEN_URL, data=body, method="POST",
+                                 headers={"Content-Type": "application/x-www-form-urlencoded"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        got = json.load(r)
+    tok = got.get("access_token")
+    if not tok:
+        raise RuntimeError("the token exchange returned no access_token: %s" % str(got)[:200])
+    return tok
+
+
+def start_session(tok, title, desc, size):
+    body = json.dumps({
+        "snippet": {"title": title[:95], "description": desc[:4900], "categoryId": CATEGORY},
+        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
+    }).encode()
+    req = urllib.request.Request(UPLOAD_URL, data=body, method="POST", headers={
+        "Authorization": "Bearer " + tok,
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-Upload-Content-Length": str(size),
+        "X-Upload-Content-Type": "video/mp4",
+    })
+    with urllib.request.urlopen(req, timeout=120) as r:
+        location = r.headers.get("Location")
+    if not location:
+        raise RuntimeError("no resumable session URL came back")
+    return location
+
+
+def upload(session, path, tries=4):
+    """PUT the file in chunks. A 308 means 'still going, send the rest from this byte'."""
+    size = os.path.getsize(path)
+    sent = 0
+    with open(path, "rb") as f:
+        while sent < size:
+            f.seek(sent)
+            chunk = f.read(CHUNK)
+            end = sent + len(chunk) - 1
+            for attempt in range(1, tries + 1):
+                req = urllib.request.Request(session, data=chunk, method="PUT", headers={
+                    "Content-Length": str(len(chunk)),
+                    "Content-Range": "bytes %d-%d/%d" % (sent, end, size),
+                    "Content-Type": "video/mp4",
+                })
+                try:
+                    with urllib.request.urlopen(req, timeout=600) as r:
+                        if r.status in (200, 201):
+                            return json.load(r)
+                        if r.status == 308:
+                            break
+                except urllib.error.HTTPError as e:
+                    if e.code == 308:
+                        rng = e.headers.get("Range")
+                        if rng and "-" in rng:
+                            sent = int(rng.split("-")[1]) + 1
+                        break
+                    detail = e.read().decode("utf-8", "replace")[:400]
+                    if attempt == tries:
+                        raise RuntimeError("upload failed at byte %d: HTTP %s %s" % (sent, e.code, detail))
+                    print("chunk failed (HTTP %s), retrying in %ds" % (e.code, 5 * attempt))
+                    time.sleep(5 * attempt)
+                except Exception as e:
+                    if attempt == tries:
+                        raise RuntimeError("upload failed at byte %d: %s" % (sent, str(e)[:200]))
+                    print("chunk failed (%s), retrying in %ds" % (str(e)[:80], 5 * attempt))
+                    time.sleep(5 * attempt)
+            sent = end + 1
+    raise RuntimeError("upload finished without a video id")
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not args:
+        print(__doc__)
+        return 2
+    if not have_secrets():
+        print("FAIL: YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN are not all set; "
+              "the Apps Script poster stays the live path")
+        return 3
+    folder = args[0].rstrip("/")
+    video = os.path.join(folder, "final.mp4")
+    if not os.path.exists(video):
+        print("FAIL: no %s to upload" % video)
+        return 1
+    meta = json.load(open(os.path.join(folder, "meta.json"), encoding="utf-8"))
+    title = meta.get("title", "")
+    desc = subprocess.check_output([sys.executable, os.path.join(os.path.dirname(__file__),
+                                                                "make_description.py"), folder]).decode()
+    if "--dry-run" in sys.argv:
+        print("would upload %s (%.1f MB) as %r" % (video, os.path.getsize(video) / 1e6, title[:60]))
+        return 0
+    tok = access_token()
+    session = start_session(tok, title, desc, os.path.getsize(video))
+    print("resumable session opened for %.1f MB" % (os.path.getsize(video) / 1e6))
+    got = upload(session, video)
+    vid = got.get("id")
+    if not vid:
+        print("FAIL: upload returned no video id: %s" % json.dumps(got)[:300])
+        return 1
+    print("uploaded: %s" % vid)
+    print("https://youtu.be/%s" % vid)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

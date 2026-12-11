@@ -15,6 +15,13 @@ if os.path.exists(_qpath):
         if _e.get("dir", "").rstrip("/") == d.rstrip("/") and _e.get("status") == "posted":
             print("FAIL: %s is already posted (%s); refusing to publish it again" % (d, _e.get("video_url", "")))
             sys.exit(1)
+# The YouTube API path takes over the moment the three OAuth secrets exist; until then the Apps Script
+# poster below stays the live path, unchanged.
+if all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
+    print("posting through the YouTube Data API (resumable)")
+    sys.exit(subprocess.call([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                           "post_youtube.py"), d]))
+
 meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
 num = os.path.basename(d.rstrip("/")).split("-")[0]
 desc = subprocess.check_output([sys.executable, os.path.join(os.path.dirname(__file__), "make_description.py"), d]).decode()
