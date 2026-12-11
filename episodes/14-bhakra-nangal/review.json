@@ -1,0 +1,60 @@
+{
+ "episode": "14-bhakra-nangal",
+ "verdict": "fail",
+ "score": 92,
+ "pass_score": 80,
+ "attempt": 1,
+ "reviewed_at": "2026-12-11T21:24:05+05:30",
+ "script_sha": "91c4c2f86d4eaafd",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Most lines accurately reflect the verified facts, but line 4 introduces an unsupported claim about visibility from space, and line 8 is flagged as dry for lacking human stakes."
+ },
+ "deductions": {
+  "model:dry": 8
+ },
+ "flags": [
+  {
+   "line": 4,
+   "kind": "model:unsupported",
+   "why": "The fact mentions the reservoir's size but does not state it is visible from space, making this an unsupported superlative/claim."
+  },
+  {
+   "line": 8,
+   "kind": "model:dry",
+   "why": "The line provides a generic concluding thought but lacks the human element or stakes required by the series style reference, serving only as a platitude."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 92,
+   "verdict": "fail",
+   "deductions": {
+    "model:dry": 8
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Most lines accurately reflect the verified facts, but line 4 introduces an unsupported claim about visibility from space, and line 8 is flagged as dry for lacking human stakes."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "model:unsupported",
+     "why": "The fact mentions the reservoir's size but does not state it is visible from space, making this an unsupported superlative/claim."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "The line provides a generic concluding thought but lacks the human element or stakes required by the series style reference, serving only as a platitude."
+    }
+   ],
+   "script_sha": "91c4c2f86d4eaafd",
+   "at": "2026-12-11T21:24:05+05:30"
+  }
+ ]
+}

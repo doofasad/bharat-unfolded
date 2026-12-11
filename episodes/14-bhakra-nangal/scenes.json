@@ -1,0 +1,148 @@
+[
+ {
+  "photo": "banghra_nagal_dam.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Realanant 1995 (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "title",
+   "main": "भाखड़ा बांध",
+   "sub": "सतलुज नदी"
+  }
+ },
+ {
+  "photo": "bhakhda_dam_view_during_sunset_with_a_vi.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Ambuj Mishra (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 226.0,
+     "decimals": 0,
+     "unit": "m",
+     "label": ""
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 9.34,
+     "decimals": 1,
+     "unit": "billion",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "photo": "bhakhra.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Hslovely (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "bhakhra_nangal_project_visit_of_jawaharl.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Unknown authorUnknown author (Public domain)"
+ },
+ {
+  "photo": "banghra_nagal_dam.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Realanant 1995 (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "bhakhda_dam_view_during_sunset_with_a_vi.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Ambuj Mishra (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "bhakhra.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Hslovely (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "stamp",
+   "text": "इतिहास"
+  }
+ },
+ {
+  "photo": "bhakhra_nangal_project_visit_of_jawaharl.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Unknown authorUnknown author (Public domain)"
+ },
+ {
+  "photo": "banghra_nagal_dam.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]
