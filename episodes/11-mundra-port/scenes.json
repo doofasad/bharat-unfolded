@@ -1,0 +1,148 @@
+[
+ {
+  "photo": "adani_mundra_port_kutch_gujarat.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Emperor Genius (talk) (CC BY-SA 3.0)",
+  "overlay": {
+   "type": "title",
+   "main": "मुंद्रा बंदरगाह",
+   "sub": "कच्छ की खाड़ी"
+  }
+ },
+ {
+  "photo": "adani_ports_logo.png",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Adani Ports and SEZ (Public domain)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 155.0,
+     "decimals": 0,
+     "unit": "MT",
+     "label": ""
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 16.5,
+     "decimals": 1,
+     "unit": "meters",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "photo": "gujarat_mundra_port_aerial_view_1999_to.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: NASA (Public domain)"
+ },
+ {
+  "photo": "mundra_port.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Vijay8808 (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "adani_mundra_port_kutch_gujarat.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Emperor Genius (talk) (CC BY-SA 3.0)"
+ },
+ {
+  "photo": "adani_ports_logo.png",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Adani Ports and SEZ (Public domain)"
+ },
+ {
+  "photo": "gujarat_mundra_port_aerial_view_1999_to.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: NASA (Public domain)",
+  "overlay": {
+   "type": "stamp",
+   "text": "व्यापार"
+  }
+ },
+ {
+  "photo": "mundra_port.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Vijay8808 (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "adani_mundra_port_kutch_gujarat.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]

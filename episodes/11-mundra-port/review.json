@@ -1,0 +1,215 @@
+{
+ "episode": "11-mundra-port",
+ "verdict": "fail",
+ "score": 48,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-11T18:16:26+05:30",
+ "script_sha": "7cd9f202c556a4fc",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script drifts into unsupported superlatives in line 1, becomes dry in lines 3 and 7, and falls into a flat/spec style in lines 4 and 6 by listing measurements without narrative context."
+ },
+ "deductions": {
+  "spec_line": 20,
+  "model:dry": 16,
+  "model:spec": 16
+ },
+ "flags": [
+  {
+   "line": 4,
+   "kind": "spec_line",
+   "why": "this line only delivers a measurement: बर्थ वन की लंबाई 275 meters और गहराई 15.5 meters है।"
+  },
+  {
+   "line": 6,
+   "kind": "spec_line",
+   "why": "this line only delivers a measurement: बर्थ टू की लंबाई 180 meters और गहराई 13 meters है।"
+  },
+  {
+   "line": 1,
+   "kind": "model:unsupported",
+   "why": "The fact states it is the highest cargo volume in India (155 MT), but does not explicitly state it is the 'largest' private port by size or capacity; calling it the 'biggest' (सबसे बड़ा) is an unsupported superlative."
+  },
+  {
+   "line": 3,
+   "kind": "model:dry",
+   "why": "It states handling ships is a challenge but does not mention any obstacle, problem, or human element that created the stakes for the story."
+  },
+  {
+   "line": 4,
+   "kind": "model:spec",
+   "why": "The line exists only to deliver a measurement (275 meters and 15.5 meters) without contextualizing who built it or why it matters."
+  },
+  {
+   "line": 6,
+   "kind": "model:spec",
+   "why": "The line exists only to deliver measurements (180 meters and 13 meters) without contextualizing the narrative."
+  },
+  {
+   "line": 7,
+   "kind": "model:dry",
+   "why": "It states trade becomes easier but provides no specific problem, obstacle, or human impact to create stakes."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 100,
+   "verdict": "fail",
+   "deductions": {},
+   "hard": [
+    "model:unsupported",
+    "model:unsupported",
+    "model:unsupported",
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 1, 4, 5, and 6 introduce unsupported premises about the coast and engineering challenges that are not present in the verified facts."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention Gujarat or a marshy coast being previously useless; this is an unsupported premise."
+    },
+    {
+     "line": 4,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention raw or marshy paths being a challenge; this is an unsupported premise."
+    },
+    {
+     "line": 5,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention engineers facing difficult ocean waves; this is an unsupported claim."
+    },
+    {
+     "line": 6,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention handling heavy cargo on sandy ground being difficult; this is an unsupported claim."
+    }
+   ],
+   "script_sha": "b7fd76bb411f9ab7",
+   "at": "2026-12-11T18:16:14+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 41,
+   "verdict": "fail",
+   "deductions": {
+    "spec_line": 20,
+    "dry_script": 15,
+    "model:spec": 24
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script recites berth measurements as a specification sheet without conveying the brief's angle of the marshy coast turning into the busiest private port, making it flat and spec."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: यहाँ नौ बड़े बर्थ मिलकर कुल 1.8 thousand meters लंबे हैं।"
+    },
+    {
+     "line": 6,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: बर्थ टू की लंबाई 180 meters और गहराई 13 meters है।"
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    },
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The fact states it handles the highest cargo (155 MT) but does not explicitly state it is the 'most busy' (सबसे व्यस्त); this is a superlative claim unsupported by the facts."
+    },
+    {
+     "line": 3,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement (1.8 thousand meters) without context of what happened or why it matters."
+    },
+    {
+     "line": 4,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver measurements (275 meters, 15.5 meters) without context of what happened or why it matters."
+    },
+    {
+     "line": 6,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver measurements (180 meters, 13 meters) without context of what happened or why it matters."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver measurements (225 meters, 60 thousand DWT) without context of what happened or why it matters."
+    }
+   ],
+   "script_sha": "7b251c1490fdb5ab",
+   "at": "2026-12-11T18:16:22+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 48,
+   "verdict": "fail",
+   "deductions": {
+    "spec_line": 20,
+    "model:dry": 16,
+    "model:spec": 16
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script drifts into unsupported superlatives in line 1, becomes dry in lines 3 and 7, and falls into a flat/spec style in lines 4 and 6 by listing measurements without narrative context."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: बर्थ वन की लंबाई 275 meters और गहराई 15.5 meters है।"
+    },
+    {
+     "line": 6,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: बर्थ टू की लंबाई 180 meters और गहराई 13 meters है।"
+    },
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The fact states it is the highest cargo volume in India (155 MT), but does not explicitly state it is the 'largest' private port by size or capacity; calling it the 'biggest' (सबसे बड़ा) is an unsupported superlative."
+    },
+    {
+     "line": 3,
+     "kind": "model:dry",
+     "why": "It states handling ships is a challenge but does not mention any obstacle, problem, or human element that created the stakes for the story."
+    },
+    {
+     "line": 4,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement (275 meters and 15.5 meters) without contextualizing who built it or why it matters."
+    },
+    {
+     "line": 6,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver measurements (180 meters and 13 meters) without contextualizing the narrative."
+    },
+    {
+     "line": 7,
+     "kind": "model:dry",
+     "why": "It states trade becomes easier but provides no specific problem, obstacle, or human impact to create stakes."
+    }
+   ],
+   "script_sha": "7cd9f202c556a4fc",
+   "at": "2026-12-11T18:16:26+05:30"
+  }
+ ]
+}
