@@ -1,17 +1,16 @@
 name: 0a-draft
 
 # The draft run for Bharat Unfolded: five scripts a day, one per run.
-# Each run drafts one script from the next unused seed, runs the content gates, then sends it to him
-# as a review request with the whole script in Telegram.
+# Each run drafts one script from the next unused seed, runs the content gates, and queues the ones
+# that pass. He is told, not asked (11 Dec 2026): the gates are the approval now.
 #
 # Five slots a day (09:30, 12:00, 14:30, 16:30 and 19:30 IST), each with a second cron twenty minutes
 # later in case GitHub skips the first. The owner asked for five scripts a day on 10 Dec 2026.
 #
-# NOTHING JOINS THE PRODUCTION QUEUE HERE. A script he has not approved is not in production: it
-# waits in content/review.json until he approves it, and only his approval writes the queue row.
-# Several scripts can be in review at once, each on its own five hour clock: if he stays silent for
-# five hours the script joins the queue by itself (review_loop.py expire, run from 0e-replies), and
-# any reply that is not an approval holds it instead. The 17:00 post takes the oldest approval first.
+# A script that clears every gate joins the production queue here, in code, with approved_by
+# "gates". Nothing waits on him: he is informed after the fact and can reply "hold" to stop it. The
+# 17:00 post takes the oldest queued script first. The approval clock and the auto-approve by silence
+# were removed on 11 Dec 2026 when he said he did not want to be asked.
 # It builds nothing and posts nothing: the voice and the render happen in 0-daily after he approves,
 # so a redraft never spends a voice.
 
@@ -174,28 +173,24 @@ jobs:
           echo photos > "$RUNNER_TEMP/gate"
           python3 tools/fetch_photos.py "${{ steps.pick.outputs.episode }}"
 
-      - name: Send it to him for approval
+      - name: Queue it and tell him
+        # He is not the approver any more (11 Dec 2026: "stop asking me approval then... Just inform
+        # me"). A script that cleared every gate above goes straight into the production queue and he
+        # is told afterwards. A reply of "hold" still takes it back out before it posts.
         if: steps.pick.outputs.episode != ''
         id: review
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # without it notify cannot alert him
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
           NOTION_PAGE_ID: 4327b83d-09cc-8148-bb96-d39e11ecf932
         run: |
           set -euo pipefail
           echo alert > "$RUNNER_TEMP/gate"
           EP="${{ steps.pick.outputs.episode }}"
-          DL="${{ inputs.deadline }}"
           TITLE="$(python3 -c "import json;print(json.load(open('$EP/meta.json')).get('title',''))")"
-          if [ -n "$DL" ]; then
-            python3 tools/review_loop.py submit "$EP" --deadline "$DL" --title "$TITLE" | tee /tmp/submit.txt
-          else
-            # five hours from its own alert: silence approves this script at that deadline, and any
-            # reply that is not an approval holds it
-            python3 tools/review_loop.py submit "$EP" --hours 5 --title "$TITLE" | tee /tmp/submit.txt
-          fi
-          cat /tmp/submit.txt >> "$GITHUB_STEP_SUMMARY"
-          python3 tools/review_loop.py notify "$EP" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 tools/review_loop.py queue "$EP" --title "$TITLE" | tee /tmp/queued.txt
+          cat /tmp/queued.txt >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/review_loop.py inform "$EP" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the script and the review file in the repo
         if: always() && steps.pick.outputs.episode != ''

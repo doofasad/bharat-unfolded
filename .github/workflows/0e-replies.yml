@@ -1,12 +1,11 @@
 name: 0e-replies
 
-# Two jobs, every fifteen minutes.
-# 1. Silence approves: a script he was alerted about and did not answer within five hours joins the
-#    production queue on its own clock. Each script has its own clock, started by its own alert, so
-#    several can be in review at once. A script whose alert never went out is never auto-approved.
-# 2. Reads his Telegram replies. An explicit approval ("post it", "approved", "haan", "haan post karo",
-#    "हाँ", "ok post") approves that script; anything else holds it and keeps his words with the script,
-#    including a script the clock already approved. Ambiguous is a hold, never a post.
+# Reads his Telegram replies, every fifteen minutes.
+#
+# The approval clock is gone (11 Dec 2026: he does not want to be asked). Scripts join the queue from
+# the gates in 0a-draft, and the only thing a reply can still do is hold one before it posts: an
+# explicit approval ("post it", "approved", "haan") on a queued script is a no-op, and anything else
+# holds it and keeps his words with it. Ambiguous is a hold, never a post.
 
 on:
   schedule:
@@ -31,10 +30,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - name: Silence approves the scripts whose five hours ran out
-        run: |
-          set -euo pipefail
-          python3 tools/review_loop.py expire | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Read new replies
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

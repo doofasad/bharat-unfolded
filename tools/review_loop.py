@@ -578,6 +578,98 @@ def queue_position(e):
     return len(ahead)
 
 
+def cmd_queue(a):
+    """The gates passed, so the script goes straight into the production queue.
+
+    He stopped being the approver on 11 Dec 2026: "stop asking me approval then... Just inform me..
+    not requiring my approval or waiting for me..". Nothing waits on him any more; the gates are the
+    approval, and he hears about the script afterwards. A reply of "hold" still stops it before it
+    posts, because that is an instruction rather than a permission.
+    """
+    r = load_review()
+    e = find(r, a.dir)
+    if e is None:
+        e = {"dir": a.dir.rstrip("/")}
+        r["scripts"].append(e)
+    if a.title:
+        e["title"] = a.title
+    e["status"] = "approved"
+    e["approved_at"] = iso(now())
+    e["approved_by"] = "gates"
+    e["note"] = "queued by the gates: validate, reviewer, sources, photos"
+    for k in ("held_at", "review_deadline", "auto_approve_at", "review_hours", "no_alert"):
+        e.pop(k, None)
+    e["script_sha"] = script_sha(e["dir"])
+    save_review(r)
+    admit(e, "gates")
+    q = load_queue()
+    row = find(q, e["dir"])
+    if row is not None and row.get("approved_by") != "gates":
+        row["approved_by"] = "gates"
+        save_queue(q)
+    ahead = queue_position(e)
+    print("%s queued by the gates%s" % (e["dir"], (" behind %d script(s)" % ahead) if ahead else ""))
+    return 0
+
+
+def cmd_inform(a):
+    """Tell him what was queued. No buttons, no clock, nothing to answer.
+
+    The script still goes out in full: he reads them in Telegram, and a short line saying it posts at
+    the next 17:00 slot is all the decision he is asked for, which is none. A reply of "hold" stops it.
+    """
+    r = load_review()
+    e = find(r, a.dir)
+    if e is None:
+        print("%s is not in the review file" % a.dir, file=sys.stderr)
+        return 1
+    title = e.get("title") or os.path.basename(str(e["dir"]).rstrip("/"))
+    body = script_text(e)
+    ahead = queue_position(e)
+    head = "<b>Script queued for posting</b>\n<b>%s</b>" % esc(title)
+    script_html = "\n".join(esc(l) for l in body.split("\n")) if body else "(the script file is missing)"
+    tail = "<b>No reply needed.</b> It goes out at the next 17:00 post."
+    if ahead:
+        tail += " %d script(s) are ahead of it." % ahead
+    tail += ' Reply "hold" if you do not want it posted.'
+    link = 'Notion: <a href="%s">open the page</a>' % esc(episode_page_url(e))
+    full = "\n\n".join([head, script_html, tail, link])
+    parts = split_message(full)
+    ok, detail, ids = True, "", []
+    for i, part in enumerate(parts, 1):
+        one_ok, one_detail = telegram(part, parse_mode="HTML")
+        if not one_ok:
+            ok, detail = False, one_detail
+            break
+        ids.append(one_detail)
+    if ok:
+        print("informed him: %d message(s): %s" % (len(parts), "; ".join(ids)))
+        return 0
+    print("could not tell him: " + detail, file=sys.stderr)
+    return 3
+
+
+def cmd_posted(a):
+    """After the post: one short line with the link. This is the only thing he has to read to know
+    the day happened, so it is sent whether or not anything else went out."""
+    q = load_queue()
+    row = find(q, a.dir)
+    if row is None:
+        print("%s is not in the queue" % a.dir, file=sys.stderr)
+        return 1
+    title = str(row.get("title") or a.dir).split("|")[0].strip()
+    url = row.get("video_url") or ""
+    when = str(row.get("posted_at") or "")
+    text = "<b>Posted</b>\n<b>%s</b>" % esc(title)
+    if when:
+        text += "\n%s IST" % esc(when[11:16])
+    if url:
+        text += '\n<a href="%s">%s</a>' % (esc(url), esc(url))
+    ok, detail = telegram(text, parse_mode="HTML")
+    print(("told him it is live: " if ok else "could not tell him: ") + detail)
+    return 0 if ok else 3
+
+
 def cmd_notify(a):
     r = load_review()
     e = find(r, a.dir)
@@ -714,6 +806,9 @@ def main():
     s = sub.add_parser("next"); s.set_defaults(fn=cmd_next)
     s = sub.add_parser("notify"); s.add_argument("dir"); s.add_argument("--page-id"); s.set_defaults(fn=cmd_notify)
     s = sub.add_parser("expire"); s.add_argument("--dry-run", action="store_true"); s.set_defaults(fn=cmd_expire)
+    s = sub.add_parser("queue"); s.add_argument("dir"); s.add_argument("--title"); s.set_defaults(fn=cmd_queue)
+    s = sub.add_parser("inform"); s.add_argument("dir"); s.set_defaults(fn=cmd_inform)
+    s = sub.add_parser("posted"); s.add_argument("dir"); s.set_defaults(fn=cmd_posted)
     s = sub.add_parser("ping"); s.add_argument("--text"); s.set_defaults(fn=cmd_ping)
     a = p.parse_args()
     sys.exit(a.fn(a))

@@ -11,6 +11,11 @@ on:
     # 17:02 IST. GitHub can start a scheduled run slightly late, never early.
     - cron: '32 11 * * *'      # 11:32 UTC = 17:02 IST, every day
     - cron: '50 11 * * *'      # 11:50 UTC = 17:20 IST, second chance if GitHub skips the first
+    # GitHub drops fires: on 11 Dec 2026 both slots above were skipped and the day had no post at
+    # all. These later fires are the fallback. They cannot double post, because the guard job reads
+    # the queue and stops when anything already went out today.
+    - cron: '0 14 * * *'       # 14:00 UTC = 19:30 IST
+    - cron: '30 16 * * *'      # 16:30 UTC = 22:00 IST
   workflow_dispatch:
     inputs:
       episode:
@@ -200,6 +205,16 @@ jobs:
             python3 tools/queue.py mark-posted "${{ steps.pick.outputs.episode }}"
           fi
           python3 tools/queue.py status >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Tell him it is live
+        # The only message he has to read to know the day happened. A Telegram hiccup must not fail a
+        # run whose video is already public, so this step never turns the run red.
+        if: steps.pick.outputs.episode != '' && inputs.post != 'no'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set +e
+          python3 tools/review_loop.py posted "${{ steps.pick.outputs.episode }}" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the episode and the queue in the repo
         if: always() && steps.pick.outputs.episode != ''

@@ -164,11 +164,14 @@ def main():
         return 0
 
     data = load(REVIEW, {"scripts": []})
-    # pending scripts, and the ones silence already approved: a reply must still be able to hold a
-    # script the clock approved, because any reply that is not approval holds it
+    # A script that is waiting or queued but not yet posted is still his to stop: he is told, not
+    # asked, but "hold" is an instruction and it must land. Once it has posted, nothing here touches it.
+    q = rl.load_queue()
+    posted = {str(x.get("dir", "")).rstrip("/") for x in q.get("episodes", [])
+              if x.get("status") == "posted"}
     rows = [e for e in data.get("scripts", [])
-            if e.get("status") == "pending"
-            or (e.get("status") == "approved" and str(e.get("approved_by", "")).startswith("auto"))]
+            if (e.get("status") in ("pending", "approved")
+                and str(e.get("dir", "")).rstrip("/") not in posted)]
     if not rows:
         print("no script is waiting for his approval: nothing to decide, nothing to read")
         return 0
