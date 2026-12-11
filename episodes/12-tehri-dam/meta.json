@@ -1,0 +1,133 @@
+{
+ "scale": 2,
+ "title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
+ "angle": "The tallest dam in India, in one of the most earthquake-prone zones",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "With a height of 260.5 m (855 ft), it is the tallest dam in India and the 13th-tallest dam in the world.",
+   "value": "260.5",
+   "unit": "m",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "publisher": "Wikipedia",
+     "quote": "With a height of 260.5 m (855 ft), it is the tallest dam in India and the 13th-tallest dam in the world."
+    },
+    {
+     "url": "https://www.uttarakhandirrigation.com/tehri-dam-project",
+     "publisher": "uttarakhandirrigation.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The dam's 1,000 MW variable-speed pumped-storage scheme is nearing completion.",
+   "value": "1,000",
+   "unit": "MW",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "publisher": "Wikipedia",
+     "quote": "The dam's 1,000 MW variable-speed pumped-storage scheme is nearing completion."
+    },
+    {
+     "url": "https://www.thdc.co.in/en/projects/hydro/tehri-dam-HPP-stage-I",
+     "publisher": "thdc.co.in",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "== Technical description == Tehri Dam is a 260.5-metre-high (855 ft) rock and earth-fill embankment dam.",
+   "value": "855",
+   "unit": "ft",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "publisher": "Wikipedia",
+     "quote": "== Technical description ==\n\nTehri Dam is a 260.5-metre-high (855 ft) rock and earth-fill embankment dam."
+    },
+    {
+     "url": "https://thdc.co.in/sites/default/files/employee-login/O%26M_Manual_TehriDam.pdf",
+     "publisher": "thdc.co.in",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The Tehri Dam and the Tehri Pumped Storage Hydroelectric Power Plant are part of the Tehri Hydropower Complex, which also includes the 400 MW Koteshwar Dam.",
+   "value": "400",
+   "unit": "MW",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "publisher": "Wikipedia",
+     "quote": "The Tehri Dam and the Tehri Pumped Storage Hydroelectric Power Plant are part of the Tehri Hydropower Complex, which also includes the 400 MW Koteshwar Dam."
+    },
+    {
+     "url": "https://www.uttarakhandirrigation.com/tehri-dam-project",
+     "publisher": "uttarakhandirrigation.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The Tehri pumped storage plant (4 × 250 MW) has variable-speed features that can optimize the round-trip efficiency under varying water levels in its reservoirs.",
+   "value": "250",
+   "unit": "MW",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "publisher": "Wikipedia",
+     "quote": "The Tehri pumped storage plant (4 × 250 MW) has variable-speed features that can optimize the round-trip efficiency under varying water levels in its reservoirs."
+    },
+    {
+     "url": "https://thdc.co.in/sites/default/files/employee-login/O%26M_Manual_TehriDam.pdf",
+     "publisher": "thdc.co.in",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "a_protest_message_against_tehri_dam_garh.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_protest_message_against_Tehri_dam%2C_Garhwal%2C_Uttarakhand.jpg",
+   "author": "LingarajGJ",
+   "licence": "CC BY 2.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "heart_of_india_tehri_dam.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Heart_of_India_Tehri_dam.jpg",
+   "author": "Sachinbauriyan",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "lake_created_by_tehri_dam_on_river_bagir.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lake_created_By_Tehri_Dam_on_river_Bagirathie.jpg",
+   "author": "Goldi.negi",
+   "licence": "CC BY-SA 3.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "power_house_of_tehri_dam.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Power_House_of_Tehri_Dam.jpg",
+   "author": "Haccom",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "episode": "12-tehri-dam",
+ "verdict": "pass",
+ "score": 82,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-11T21:03:29+05:30",
+ "script_sha": "630ea411b70d151e",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script is mostly accurate and supported by facts, but line 6 is dry and line 8 is off_angle as it misses the brief's focus on the seismic risk and height."
+ },
+ "deductions": {
+  "model:dry": 8,
+  "model:off_angle": 10
+ },
+ "flags": [
+  {
+   "line": 6,
+   "kind": "model:dry",
+   "why": "Recites a general challenge without introducing a specific obstacle, person, or surprise to maintain stakes."
+  },
+  {
+   "line": 8,
+   "kind": "model:off_angle",
+   "why": "Delivers a generic positive outcome rather than the brief's specific angle about the tallest dam in a highly earthquake-prone zone."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 71,
+   "verdict": "fail",
+   "deductions": {
+    "mixed_language": 5,
+    "model:dry": 8,
+    "model:spec": 16
+   },
+   "hard": [
+    "model:drift"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Line 3 incorrectly calls the dam the longest instead of the tallest, and lines 6-8 are dry or spec-style recitations of capacity figures that miss the brief's human-interest angle."
+   },
+   "flags": [
+    {
+     "line": 5,
+     "kind": "mixed_language",
+     "why": "English grammar inside the Hindi line (rock and earth-fill): इस चुनौती से निपटने के लिए मज़बूत rock and earth-fill तकनीक चुनी गई"
+    },
+    {
+     "line": 3,
+     "kind": "model:drift",
+     "why": "The fact states it is the tallest dam (सबसे ऊँचा बांध), but the line says it is the longest (सबसे लंबा), which changes the meaning."
+    },
+    {
+     "line": 6,
+     "kind": "model:dry",
+     "why": "The line states the structure is an example of stability but lacks the human stakes or the people/obstacles involved in building it, making it dry."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement (1,000 MW capacity) without explaining who it affects or why it matters."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement (400 MW Koteshwar Dam) without explaining who it affects or why it matters."
+    }
+   ],
+   "script_sha": "308261a0b9fde23b",
+   "at": "2026-12-11T21:03:20+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 76,
+   "verdict": "fail",
+   "deductions": {
+    "model:dry": 8,
+    "model:spec": 8,
+    "model:flat": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens well on the earthquake-prone context but becomes dry and flat in the middle lines by listing technical capacities and properties instead of focusing on the human challenge and impact."
+   },
+   "flags": [
+    {
+     "line": 6,
+     "kind": "model:dry",
+     "why": "Lists a property (stability) without explaining the human obstacle or surprise behind it."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "Strings a measurement (1,000 MW capacity) as a standalone specification without narrative context."
+    },
+    {
+     "line": 8,
+     "kind": "model:flat",
+     "why": "Recites a property (400 MW Koteshwar Dam) instead of continuing the human story or impact."
+    }
+   ],
+   "script_sha": "6d008ed69bfa75fe",
+   "at": "2026-12-11T21:03:25+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 82,
+   "verdict": "pass",
+   "deductions": {
+    "model:dry": 8,
+    "model:off_angle": 10
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script is mostly accurate and supported by facts, but line 6 is dry and line 8 is off_angle as it misses the brief's focus on the seismic risk and height."
+   },
+   "flags": [
+    {
+     "line": 6,
+     "kind": "model:dry",
+     "why": "Recites a general challenge without introducing a specific obstacle, person, or surprise to maintain stakes."
+    },
+    {
+     "line": 8,
+     "kind": "model:off_angle",
+     "why": "Delivers a generic positive outcome rather than the brief's specific angle about the tallest dam in a highly earthquake-prone zone."
+    }
+   ],
+   "script_sha": "630ea411b70d151e",
+   "at": "2026-12-11T21:03:29+05:30"
+  }
+ ]
+}

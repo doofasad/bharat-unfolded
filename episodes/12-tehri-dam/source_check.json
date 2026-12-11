@@ -1,0 +1,91 @@
+{
+ "checked_at": "2026-12-11T15:33:43Z",
+ "facts": [
+  {
+   "claim": "With a height of 260.5 m (855 ft), it is the tallest dam in India and the 13th-tallest dam in the world.",
+   "value": "260.5",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.uttarakhandirrigation.com/tehri-dam-project",
+     "outcome": "corroborated",
+     "detail": "found: 260.5, 260.5 m"
+    }
+   ]
+  },
+  {
+   "claim": "The dam's 1,000 MW variable-speed pumped-storage scheme is nearing completion.",
+   "value": "1,000",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.thdc.co.in/en/projects/hydro/tehri-dam-HPP-stage-I",
+     "outcome": "corroborated",
+     "detail": "found: 1,000, 1000, 1,000 mw"
+    }
+   ]
+  },
+  {
+   "claim": "== Technical description == Tehri Dam is a 260.5-metre-high (855 ft) rock and earth-fill embankment dam.",
+   "value": "855",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "outcome": "corroborated",
+     "detail": "quote not found but figure is: 855 ft, 855"
+    },
+    {
+     "url": "https://thdc.co.in/sites/default/files/employee-login/O%26M_Manual_TehriDam.pdf",
+     "outcome": "corroborated",
+     "detail": "found: 855"
+    }
+   ]
+  },
+  {
+   "claim": "The Tehri Dam and the Tehri Pumped Storage Hydroelectric Power Plant are part of the Tehri Hydropower Complex, which also includes the 400 MW Koteshwar Dam.",
+   "value": "400",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.uttarakhandirrigation.com/tehri-dam-project",
+     "outcome": "corroborated",
+     "detail": "found: 400 mw, 400"
+    }
+   ]
+  },
+  {
+   "claim": "The Tehri pumped storage plant (4 × 250 MW) has variable-speed features that can optimize the round-trip efficiency under varying water levels in its reservoirs.",
+   "value": "250",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://thdc.co.in/sites/default/files/employee-login/O%26M_Manual_TehriDam.pdf",
+     "outcome": "corroborated",
+     "detail": "found: 250"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}
