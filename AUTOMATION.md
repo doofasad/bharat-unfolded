@@ -231,7 +231,54 @@ serialises them as well, but the claim does not depend on it.
 - Layer 3: delete the Vercel cron, or leave it; it is not built.
 - Never disable the claim. It is the only thing that stops two videos going up.
 
-### Posting to YouTube: the two paths
+### What a day costs, and where it is wasted (audit, 11 Dec 2026)
+
+Measured, not estimated, from the run history and content/usage.jsonl for 11 Dec, the worst day so far.
+
+**Runner minutes.** 108.8 minutes of GitHub Actions time across 57 runs. 85.1 of them, 78 per cent,
+were spent on runs that failed or were cancelled. 0-daily alone accounted for 88.4 minutes, of which 80
+were waste: three failed post attempts that each rebuilt episode 03 from scratch, plus a fourth build
+that hung 30 minutes in the poster step and was cancelled.
+
+**Sarvam credits.** 0.56 credits of paid text usage: 19 reviewer calls and 2 fallback writer calls. The
+voice was already cached, so nothing was spent on narration. Groq and Gemini are free tiers and cost
+nothing; the 29 Gemini writer calls and 24 Groq seed calls today are free.
+
+**Where the money and the minutes actually went**
+
+1. **Retries rebuild instead of reposting.** Each failed 0-daily run re-rendered the same episode
+   (about 5.5 minutes of render and assemble) before reaching the poster again. Three artifacts of
+   episode 03 exist from three separate builds of identical input. `5b-post-artifact` already posts an
+   existing artifact in 18 seconds, which is how 03 finally went out at 21:04. The daily run should
+   check for today's artifact before it renders anything.
+2. **The Apps Script fallback hangs instead of failing.** The 20:25 watchdog run started before the
+   YouTube secrets existed, so `post.py` silently took the poster path and sat in it for 30 minutes
+   until it was cancelled. A missing secret must fail in seconds with a reason, not fall back to the
+   path that has never once succeeded at this file size.
+3. **A failed run marks the day as posted.** `day_claim.py release` writes `state: posted` even when it
+   is called from the failure step, so after a failed post the claim file says the day is done. The
+   90-minute staleness timeout is the only thing that lets a later attempt through, which is why the
+   evening recovered at all. A failure should release the claim as free, not as posted.
+4. **Drafts that fail the reviewer spend a seed and the credits.** 8 drafts were attempted today, 4
+   failed Gate 1b (08, 09, 11, 14) and are parked. Each one costs a writer call, two to three reviewer
+   calls and one topic seed. A score in the high seventies is a rewrite, not a discard: one targeted
+   rewrite using the reviewer's own flags would cost about 0.03 credits and save the seed.
+5. **Duplicate and empty schedules.** `0d-credit-check` (09:30 IST, opens a GitHub issue) computes the
+   same runway as `0f-credits` (09:00 IST, Telegram). Two signals for one fact, in two channels, and
+   the issue channel is one he does not read. The `9-*` workflows are manual-only and cost nothing until
+   dispatched. `0e-replies` is the largest recurring cost at 64 fires a day, about 2.5 minutes, and that
+   drops to an hourly reconciler once the Vercel webhook is switched on.
+
+**Paths that can start a post, and whether they can double up**
+
+`0-daily` (four crons plus manual dispatch) is the only path with a day guard: the posted-today check
+plus the git-push claim. `0b-daily watchdog` dispatches `0-daily` and is therefore covered by the same
+guard. `5b-post-artifact` shares the `bharat-daily` concurrency group and refuses an episode already
+marked posted, but it takes no claim, so it could post a second, different episode on a day that has
+already posted. `5-post` has neither a concurrency group nor a guard: a manual run of it can post in
+parallel with `0-daily`. Both are manual-only, so the exposure is a hand-run mistake, not the schedule.
+
+## Posting to YouTube: the two paths
 
 The runner uploads through the YouTube Data API (tools/post_youtube.py) when YT_CLIENT_ID,
 YT_CLIENT_SECRET and YT_REFRESH_TOKEN all exist, and falls back to the Apps Script poster when they do
