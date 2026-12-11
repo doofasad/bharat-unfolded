@@ -34,6 +34,18 @@
    "script_sha": "8af62dd750d1b759",
    "alerted_at": "2026-12-11T11:06:20+05:30",
    "auto_approve_at": "2026-12-11T16:06:20+05:30"
+  },
+  {
+   "dir": "episodes/07-anji-khad-bridge",
+   "title": "Anji Khad Bridge: India's First Cable-Stayed Rail Bridge | Bharat Unfolded #Shorts",
+   "status": "pending",
+   "submitted_at": "2026-12-11T14:00:29+05:30",
+   "review_started_at": "2026-12-11T14:00:29+05:30",
+   "review_deadline": "2026-12-11T19:00:29+05:30",
+   "review_hours": 5.0,
+   "script_sha": "09e103e948fb8c10",
+   "alerted_at": "2026-12-11T14:00:30+05:30",
+   "auto_approve_at": "2026-12-11T19:00:30+05:30"
   }
  ]
 }

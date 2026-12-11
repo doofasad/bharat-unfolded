@@ -1,0 +1,90 @@
+{
+ "episode": "07-anji-khad-bridge",
+ "verdict": "pass",
+ "score": 84,
+ "pass_score": 80,
+ "attempt": 2,
+ "reviewed_at": "2026-12-11T14:00:08+05:30",
+ "script_sha": "f38e9e108cdc6276",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script accurately tells the story of the Anji Khad bridge's construction over weak terrain, but lines 7 and 8 are flagged as spec for listing measurements without narrative context."
+ },
+ "deductions": {
+  "model:spec": 16
+ },
+ "flags": [
+  {
+   "line": 7,
+   "kind": "model:spec",
+   "why": "The line exists only to deliver the measurement of the single pylon height."
+  },
+  {
+   "line": 8,
+   "kind": "model:spec",
+   "why": "The line exists only to deliver the measurement of the bridge height from the river bed."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 76,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 24
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens well with the problem and need, but lines 4, 7, and 8 drift into dry specification-style measurements without maintaining the human or engineering challenge angle."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the distance measurement of 23 km without adding narrative context or stakes."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the pylon height measurement of 193 m without adding narrative context or stakes."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the height measurement of 331 m and reads like a specification sheet."
+    }
+   ],
+   "script_sha": "2aae2fb44be72dd6",
+   "at": "2026-12-11T14:00:05+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 84,
+   "verdict": "pass",
+   "deductions": {
+    "model:spec": 16
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately tells the story of the Anji Khad bridge's construction over weak terrain, but lines 7 and 8 are flagged as spec for listing measurements without narrative context."
+   },
+   "flags": [
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the measurement of the single pylon height."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the measurement of the bridge height from the river bed."
+    }
+   ],
+   "script_sha": "f38e9e108cdc6276",
+   "at": "2026-12-11T14:00:08+05:30"
+  }
+ ]
+}

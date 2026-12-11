@@ -1,0 +1,57 @@
+{
+ "checked_at": "2026-12-11T08:30:09Z",
+ "facts": [
+  {
+   "claim": "With a height of 331 m (1,086 ft) from the river bed, it is the second-highest railway bridge in India, after the Chenab Rail Bridge, and India's first...",
+   "value": "331",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Anji_Khad_Bridge",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160489&id=160489&lang=1&reg=39",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "claim": "The cable-stayed bridge features an asymmetrical design with 96 steel cables anchored to a single 193 m (633 ft) high pylon.",
+   "value": "193",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Anji_Khad_Bridge",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160489&id=160489&lang=1&reg=39",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "claim": "The Anji Khad Bridge was proposed over the Anji river, about 23 km north of Katra, towards and Reasi.",
+   "value": "23",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Anji_Khad_Bridge",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160489&id=160489&lang=1&reg=39",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}

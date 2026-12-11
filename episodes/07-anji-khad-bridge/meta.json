@@ -1,0 +1,90 @@
+{
+ "scale": 2,
+ "title": "Anji Khad Bridge: India's First Cable-Stayed Rail Bridge | Bharat Unfolded #Shorts",
+ "angle": "One pylon holds up a rail bridge over a gorge",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "With a height of 331 m (1,086 ft) from the river bed, it is the second-highest railway bridge in India, after the Chenab Rail Bridge, and India's first...",
+   "value": "331",
+   "unit": "m",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Anji_Khad_Bridge",
+     "publisher": "Wikipedia",
+     "quote": "With a height of 331 m (1,086 ft) from the river bed, it is the second-highest railway bridge in India, after the Chenab Rail Bridge, and \nIndia's first cable-stayed railway bridge."
+    },
+    {
+     "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160489&id=160489&lang=1&reg=39",
+     "publisher": "PIB",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The cable-stayed bridge features an asymmetrical design with 96 steel cables anchored to a single 193 m (633 ft) high pylon.",
+   "value": "193",
+   "unit": "m",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Anji_Khad_Bridge",
+     "publisher": "Wikipedia",
+     "quote": "The cable-stayed bridge features an asymmetrical design with 96 steel cables anchored to a single 193 m (633 ft) high pylon."
+    },
+    {
+     "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160489&id=160489&lang=1&reg=39",
+     "publisher": "PIB",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The Anji Khad Bridge was proposed over the Anji river, about 23 km north of Katra, towards and Reasi.",
+   "value": "23",
+   "unit": "km",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Anji_Khad_Bridge",
+     "publisher": "Wikipedia",
+     "quote": "The Anji Khad Bridge was proposed over the Anji river, about 23 km north of Katra, towards and Reasi."
+    },
+    {
+     "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160489&id=160489&lang=1&reg=39",
+     "publisher": "PIB",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "anji_khad_bridge_photo_by_atanu.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:ANJI_KHAD_BRIDGE_PHOTO_BY_-ATANU.jpg",
+   "author": "Lokb123",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "anji_khad_rail_bridge.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:ANJI_KHAD_Rail_BRIDGE.jpg",
+   "author": "Gopalindians",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "prime_minister_of_bharat_shri_narendra_d.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat%2C_Shri_Narendra_Damodardas_Modi_looks_on_at_Anji_Khad_Bridge.jpg",
+   "author": "Prime Minister's Office",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
