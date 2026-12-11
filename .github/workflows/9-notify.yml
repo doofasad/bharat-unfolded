@@ -1,0 +1,57 @@
+name: 9-notify
+
+# Send the review alert for an episode that is already drafted. Dispatch only.
+#
+# This exists because the alert is the one step whose failure leaves a script sitting where he cannot
+# see it: the draft is on disk, the clock has not started, and nothing reaches him. Re-running this
+# after fixing whatever stopped the alert is the recovery path, and it is also how the 09:30 slot's
+# draft was rescued when a Notion 403 aborted notify before the Telegram message went out.
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder, for example episodes/05-bogibeel-bridge"
+        required: true
+      hours:
+        description: "Review hours before silence approves it"
+        default: "5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bharat-notify
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Kolkata
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Submit and alert
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
+          NOTION_PAGE_ID: 4327b83d-09cc-8148-bb96-d39e11ecf932
+        run: |
+          set -euo pipefail
+          EP="${{ inputs.episode }}"
+          TITLE="$(python3 -c "import json;print(json.load(open('$EP/meta.json')).get('title',''))")"
+          python3 tools/review_loop.py submit "$EP" --hours ${{ inputs.hours }} --title "$TITLE" | tee /tmp/out.txt
+          python3 tools/review_loop.py notify "$EP" | tee -a /tmp/out.txt
+          cat /tmp/out.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the review file in the repo
+        if: always()
+        run: |
+          git config user.email "actions@github.com"; git config user.name "pipeline"
+          git add content/review.json content/queue.json || true
+          git commit -m "review: alert re-sent for ${{ inputs.episode }}" || echo "nothing to commit"
+          git pull --rebase --autostash || true
+          git push || (sleep 5 && git pull --rebase --autostash && git push) || echo "push skipped"

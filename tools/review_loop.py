@@ -614,8 +614,14 @@ def cmd_notify(a):
     link = 'Notion: <a href="%s">open the page</a>' % esc(url)
     full = "\n\n".join([head, script_html, when + "\n" + silence, how, link])
     sent = []
-    if notion_comment(page, text):
-        sent.append("notion")
+    # The Notion comment is a second copy of the same words. If Notion refuses it (a 403 means the
+    # integration lost access to that page), the Telegram alert is still the thing that reaches him,
+    # so a Notion failure is reported and stepped over, never allowed to stop the alert.
+    try:
+        if notion_comment(page, text):
+            sent.append("notion")
+    except Exception as e:
+        print("notion comment skipped: %s" % str(e)[:200])
     parts = split_message(full)
     ok, detail, ids = True, "", []
     for i, part in enumerate(parts, 1):
