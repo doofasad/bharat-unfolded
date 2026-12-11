@@ -95,6 +95,11 @@ def line_for(status, directory, reason, attempt, maximum, retries, posts_on):
     raise SystemExit("unknown status %r" % status)
 
 
+# The Share button hands him a WhatsApp deep link. That route dies when Instinct leaves WhatsApp on
+# 14 Dec 2026, so it is a bridge, not the design: the replacement depends on which channel he picks,
+# and until he picks one the button stays as it is rather than guessing a target that cannot deliver.
+# Reminder: never send unlabelled sample lines to his chat. On 11 Dec six demo lines were mistaken for
+# real events; a demo goes as one message that says it is a demo, or not at all.
 INSTINCT_WA = "16508702892"
 
 
