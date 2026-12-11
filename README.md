@@ -35,3 +35,4 @@ Nothing is published when a gate fails. To hold a day, put any file at `content/
 - `SCRIPT_GUIDELINES.md` what a script must have, including limits and the reviewer score
 - `SEED_TEMPLATE.md` the template to paste into any AI; `SEEDS.md` the researched seed set
 - `CHECKLIST.md` the defect registry and pre-flight checks
+- `YOUTUBE-SETUP.md` the three secrets for direct upload, step by step, with the seven day token trap

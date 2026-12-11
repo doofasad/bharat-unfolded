@@ -9,9 +9,14 @@ It is off until the three secrets exist. post.py prefers this path when YT_CLIEN
 YT_CLIENT_SECRET and YT_REFRESH_TOKEN are all set, and falls back to the Apps Script poster when they
 are not, so nothing changes for the live pipeline until the owner pastes them.
 
+Scope: exactly https://www.googleapis.com/auth/youtube.upload, and nothing else. This file calls one
+YouTube endpoint, videos.insert, with part=snippet,status. It never reads analytics, comments, playlists
+or channel settings, so a broader scope would be privilege we do not use and cannot justify.
+
 Env:  YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 Usage: python3 tools/post_youtube.py <episode-dir> [--dry-run]
-Exit: 0 uploaded (prints the video URL), 1 refused or failed, 3 the secrets are not set
+       python3 tools/post_youtube.py --check-token      exchange the token, upload nothing
+Exit: 0 uploaded (prints the video URL) or the token is good, 1 refused or failed, 3 the secrets are not set
 
 No secrets are printed: the token exchange result is reported by status only.
 """
@@ -111,8 +116,40 @@ def upload(session, path, tries=4):
     raise RuntimeError("upload finished without a video id")
 
 
+def check_token():
+    """Prove the refresh token still works without uploading anything.
+
+    This exists because a project left in Testing hands out a refresh token that dies after seven days.
+    The failure looks like a working pipeline that suddenly stops posting, so there is a weekly workflow
+    that runs this and speaks only when the answer is no.
+    """
+    if not have_secrets():
+        print("FAIL: YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN are not all set; "
+              "the Apps Script poster stays the live path")
+        return 3
+    try:
+        tok = access_token()
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")[:300]
+        print("FAIL: the refresh token was refused: HTTP %s %s" % (e.code, body))
+        if "invalid_grant" in body:
+            print("That is the seven day expiry: the Google Cloud project is in Testing. "
+                  "See YOUTUBE-SETUP.md, step 1.")
+        return 1
+    except Exception as e:
+        print("FAIL: the token exchange failed: %s" % str(e)[:200])
+        return 1
+    if not tok:
+        print("FAIL: the token exchange returned no access token")
+        return 1
+    print("token ok: the refresh token still exchanges for an access token")
+    return 0
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--check-token" in sys.argv:
+        return check_token()
     if not args:
         print(__doc__)
         return 2

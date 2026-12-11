@@ -231,7 +231,26 @@ serialises them as well, but the claim does not depend on it.
 - Layer 3: delete the Vercel cron, or leave it; it is not built.
 - Never disable the claim. It is the only thing that stops two videos going up.
 
-### Notifications on every event
+### Posting to YouTube: the two paths
+
+The runner uploads through the YouTube Data API (tools/post_youtube.py) when YT_CLIENT_ID,
+YT_CLIENT_SECRET and YT_REFRESH_TOKEN all exist, and falls back to the Apps Script poster when they do
+not. The API path exists because the Apps Script poster inlines the whole video in one request and died
+at Google's six minute limit four times on 11 Dec 2026, which cost the channel its post that day.
+
+Two things about the credentials are decided once, at setup, and both are easy to get wrong:
+
+- **The project must not sit in Testing.** Google's own documentation: "Authorizations by a test user
+  will expire seven days from the time of consent. If your OAuth client requests an `offline` access type
+  and receives a refresh token, that token will also expire." A Testing project therefore posts for a
+  week and then fails with `invalid_grant`. Use Personal mode, or publish an External app to production.
+- **One scope.** `https://www.googleapis.com/auth/youtube.upload` is the only one the code needs: it calls
+  `videos.insert` and nothing else. No analytics, no channel management, no broader `youtube` scope.
+
+The full walkthrough is `YOUTUBE-SETUP.md`. `9-yt-token-check` runs weekly and exchanges the token without
+uploading anything, so an expired or revoked token is caught before a post is lost.
+
+## Notifications on every event
 
 `tools/notify_line.py` sends one line per event on the bot and chat the script hand-off already uses:
 `posted`, `failed`, `queued`, `miss`, `retry`. A retry line is sent when the wait before the retry is
