@@ -22,6 +22,7 @@ Env: TELEGRAM_BOT_TOKEN (required), TELEGRAM_CHAT_ID optional, TELEGRAM_CHAT_PAT
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.request
@@ -31,6 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import review_loop as rl          # the queue admission rule lives in one place, not two
 
 IST = timezone(timedelta(hours=5, minutes=30))
+TOOLS = os.path.dirname(os.path.abspath(__file__))
 QUEUE = os.environ.get("QUEUE_PATH", "content/queue.json")
 REVIEW = os.environ.get("REVIEW_PATH", "content/review.json")
 HOLD = os.environ.get("HOLD_PATH", "content/HOLD")
@@ -156,6 +158,108 @@ def answer_callback(tok, callback_id, text):
         return False
 
 
+def edit_message(tok, chat, message_id, text, markup=None):
+    """Edit the message the button sits on, so the chat does not fill with a second copy."""
+    if not (tok and chat and message_id):
+        return False
+    body = {"chat_id": chat, "message_id": message_id, "text": text[:4000], "parse_mode": "HTML",
+            "disable_web_page_preview": True}
+    if markup:
+        body["reply_markup"] = markup
+    req = urllib.request.Request("https://api.telegram.org/bot%s/editMessageText" % tok,
+                                 data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return bool(json.load(r).get("ok"))
+    except Exception as e:
+        print("could not edit the message: %s" % str(e)[:160])
+        return False
+
+
+def dispatch_daily(episode=None):
+    """Send the poster after a button tap. It goes through the normal path, so the guard and the
+    day-claim still decide whether this run is the one that posts."""
+    args = ["gh", "workflow", "run", "0-daily.yml", "-f", "post=yes", "-f", "force=no"]
+    if episode:
+        args += ["-f", "episode=" + episode]
+    r = subprocess.run(args, capture_output=True, text=True)
+    if r.returncode != 0:
+        return False, (r.stderr or r.stdout or "").strip()[:200]
+    return True, "the poster is queued; the day-claim decides whether it posts"
+
+
+def dashboard_tap(tok, cb, verb, slug):
+    """The dashboard and status-line buttons. Returns a one-line outcome for the message edit."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import credits_line
+    cmsg = cb.get("message") or {}
+    chat = str((cmsg.get("chat") or {}).get("id", ""))
+    mid = cmsg.get("message_id")
+    # stale: a button on a message from an earlier day must never act on today's state
+    try:
+        sent_day = datetime.fromtimestamp(int(cmsg.get("date", 0)), IST).date()
+    except Exception:
+        sent_day = None
+    if sent_day and sent_day != now().date():
+        answer_callback(tok, cb.get("id"), "That button is from %s, so it is stale" % sent_day.strftime("%-d %b"))
+        return "stale button from %s, nothing done" % sent_day.strftime("%-d %b")
+
+    if verb == "credits":
+        answer_callback(tok, cb.get("id"), "Credits")
+        text = credits_line.full_breakdown()
+        edit_message(tok, chat, mid, text)
+        return "showed the credit breakdown"
+    if verb == "queue":
+        answer_callback(tok, cb.get("id"), "Queue")
+        q = rl.load_queue()
+        rows = [e for e in q.get("episodes", []) if e.get("status") == "approved"]
+        rows.sort(key=lambda e: str(e.get("approved_at") or ""))
+        lines = ["<b>Queued for production, in post order</b>"]
+        for i, e in enumerate(rows, 1):
+            lines.append("%d. %s" % (i, os.path.basename(str(e.get("dir", "")).rstrip("/"))))
+        if not rows:
+            lines.append("nothing queued")
+        edit_message(tok, chat, mid, "\n".join(lines))
+        return "showed the queue"
+    if verb == "next":
+        answer_callback(tok, cb.get("id"), "Next up")
+        q = rl.load_queue()
+        rows = [e for e in q.get("episodes", []) if e.get("status") == "approved"]
+        rows.sort(key=lambda e: str(e.get("approved_at") or ""))
+        if rows:
+            e = rows[0]
+            title = str(e.get("title") or e.get("dir")).split("|")[0].strip()
+            text = "<b>Next up</b>\n%s\nposts at the next 17:00 slot" % rl.esc(title)
+        else:
+            text = "<b>Next up</b>\nnothing queued"
+        edit_message(tok, chat, mid, text)
+        return "showed the next script"
+    if verb == "postnow":
+        answer_callback(tok, cb.get("id"), "Posting now")
+        edit_message(tok, chat, mid, "<b>Posting now</b>\nthe poster is starting; the day-claim decides whether this run posts")
+        ok, detail = dispatch_daily()
+        edit_message(tok, chat, mid, "<b>Posting now</b>\n%s" % rl.esc(detail))
+        return "dispatched the poster: " + detail
+    if verb == "retry":
+        answer_callback(tok, cb.get("id"), "Retrying")
+        ep = "episodes/" + slug if slug and not slug.startswith("episodes/") else slug
+        edit_message(tok, chat, mid, "<b>Retrying</b>\n%s is going back through the normal path" % rl.esc(slug or "the day's post"))
+        ok, detail = dispatch_daily(ep or None)
+        edit_message(tok, chat, mid, "<b>Retry dispatched</b>\n%s" % rl.esc(detail))
+        return "dispatched a retry: " + detail
+    if verb == "skip":
+        ep = "episodes/" + slug if slug and not slug.startswith("episodes/") else slug
+        r = subprocess.run([sys.executable, os.path.join(TOOLS, "queue.py"), "mark-skipped", ep,
+                            "skipped from Telegram"], capture_output=True, text=True)
+        detail = (r.stdout or r.stderr).strip()[:200]
+        answer_callback(tok, cb.get("id"), "Skipped" if r.returncode == 0 else "Could not skip")
+        edit_message(tok, chat, mid, "<b>Skipped</b>\n%s\nnothing else was approved by this" % rl.esc(detail))
+        return detail
+    answer_callback(tok, cb.get("id"), "Unknown button")
+    return "unknown button %r" % verb
+
+
 def main():
     dry = "--dry-run" in sys.argv
     clock = now()
@@ -269,6 +373,9 @@ def main():
                 print(f"ignored a button tap from chat {cchat} (the alerts go to {want})")
                 continue
             verb, _, slug = cb_data.partition(":")
+            if verb in ("credits", "queue", "next", "postnow", "retry", "skip"):
+                print("dashboard tap: %s -> %s" % (verb, dashboard_tap(tok, cb, verb, slug)))
+                continue
             named = [e for e in rows
                      if os.path.basename(str(e.get("dir", "")).rstrip("/")) == slug]
             if verb not in ("post", "hold") or not named:

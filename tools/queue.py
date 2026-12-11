@@ -156,6 +156,26 @@ def main():
         print("failed: %s %s" % (entry["dir"], entry.get("note", "")))
         return 0
 
+    if cmd == "mark-skipped":
+        # A skipped row is not approved any more: the day moves on to the next script and nothing
+        # else is approved by this action.
+        if len(sys.argv) < 3:
+            print("usage: queue.py mark-skipped DIR [NOTE]", file=sys.stderr)
+            return 2
+        entry = find(queue, sys.argv[2])
+        if entry is None:
+            print("not in the queue: %s" % sys.argv[2], file=sys.stderr)
+            return 1
+        if entry.get("status") == "posted":
+            print("already posted, not skipping: %s" % entry["dir"])
+            return 1
+        entry["status"] = "skipped"
+        entry["note"] = sys.argv[3] if len(sys.argv) > 3 else "skipped from Telegram"
+        entry["skipped_at"] = datetime.datetime.now(IST).isoformat(timespec="seconds")
+        save(QUEUE, queue)
+        print("skipped: %s" % entry["dir"])
+        return 0
+
     if cmd == "add":
         if len(sys.argv) < 3:
             print("usage: queue.py add DIR [TITLE]", file=sys.stderr)

@@ -299,8 +299,15 @@ def alert_texts():
     return out, m
 
 
-def send(text):
-    ok, detail = rl.telegram(text, parse_mode="HTML")
+DASHBOARD_KEYS = {"inline_keyboard": [[
+    {"text": "Credits", "callback_data": "credits"},
+    {"text": "Queue", "callback_data": "queue"},
+    {"text": "Next up", "callback_data": "next"},
+]]}
+
+
+def send(text, markup=None):
+    ok, detail = rl.telegram(text, parse_mode="HTML", reply_markup=markup)
     print(("sent: " if ok else "NOT sent: ") + detail)
     return ok
 
@@ -311,7 +318,7 @@ def main():
         text, m, c = dashboard_text()
         print(text)
         if not dry:
-            send(text)
+            send(text, DASHBOARD_KEYS)
         return 0
     if "--credits" in sys.argv:
         text = full_breakdown()

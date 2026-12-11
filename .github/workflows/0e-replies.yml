@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write     # a button tap may dispatch the poster
 
 concurrency:
   group: bharat-replies
@@ -33,6 +34,7 @@ jobs:
       - name: Read new replies
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           python3 tools/telegram_replies.py | tee -a "$GITHUB_STEP_SUMMARY"
