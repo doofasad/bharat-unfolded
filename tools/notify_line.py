@@ -96,8 +96,10 @@ def line_for(status, directory, reason, attempt, maximum, retries, posts_on):
 
 
 # The Share button hands him a WhatsApp deep link. That route dies when Instinct leaves WhatsApp on
-# 14 Dec 2026, so it is a bridge, not the design: the replacement depends on which channel he picks,
-# and until he picks one the button stays as it is rather than guessing a target that cannot deliver.
+# 14 Dec 2026, so it is a bridge, not the design. Decided 11 Dec 2026: the button is DROPPED on the
+# 14th, not repointed. Telegram has no equivalent prefill (t.me/<bot>?start= carries a start payload,
+# not free text), and Telegram's own forward control already does the job in one tap once he is on
+# Telegram with Instinct, whatever this code does. Do not build a Telegram share.
 # Reminder: never send unlabelled sample lines to his chat. On 11 Dec six demo lines were mistaken for
 # real events; a demo goes as one message that says it is a demo, or not at all.
 INSTINCT_WA = "16508702892"
