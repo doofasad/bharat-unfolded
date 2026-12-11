@@ -205,6 +205,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CONFIRM_POST: "yes"
         run: |
+          # GitHub runs every step as `bash -e`, and -e kills the step at the first failure, which
+          # silently defeated the retry loop below and hid post.py's own output. set +e first.
+          set +e
           set -uo pipefail
           echo post > "$RUNNER_TEMP/gate"
           EP="${{ steps.pick.outputs.episode }}"
@@ -212,7 +215,7 @@ jobs:
           max=3
           while true; do
             OUT="$(python3 tools/post.py "$EP" 2>&1)"; rc=$?
-            printf '%s\n' "$OUT"
+            printf 'post.py said: %s\n' "$OUT"
             if [ "$rc" -eq 0 ]; then
               URL="$(printf '%s' "$OUT" | grep -oE 'https://youtu\.be/[A-Za-z0-9_-]+' | head -1 || true)"
               echo "url=$URL" >> "$GITHUB_OUTPUT"
