@@ -27,6 +27,16 @@
    "status": "approved",
    "approved_at": "2026-12-10T16:01:00+05:30",
    "approved_by": "owner"
+  },
+  {
+   "dir": "episodes/05-bogibeel-bridge",
+   "status": "approved",
+   "approved_at": "2026-12-11T14:34:55+05:30",
+   "approved_by": "auto: no reply in 5 hours",
+   "title": "Bogibeel Bridge: Train Below, Road Above | Bharat Unfolded #Shorts",
+   "note": "approved by silence: he was told at 2026-12-11T09:34:55+05:30 and did not reply within 5 hours",
+   "auto_approved_at": "2026-12-11T14:53:42+05:30",
+   "approved_mtime": 1796981022.1314583
   }
  ]
 }

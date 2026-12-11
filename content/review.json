@@ -13,15 +13,18 @@
   {
    "dir": "episodes/05-bogibeel-bridge",
    "title": "Bogibeel Bridge: Train Below, Road Above | Bharat Unfolded #Shorts",
-   "status": "pending",
+   "status": "approved",
    "failed_at": "2026-12-10T02:54:00+05:30",
    "submitted_at": "2026-12-11T09:34:54+05:30",
    "review_started_at": "2026-12-11T09:34:54+05:30",
-   "review_deadline": "2026-12-11T14:34:54+05:30",
    "review_hours": 5.0,
    "script_sha": "3e7990f3e65fedc7",
    "alerted_at": "2026-12-11T09:34:55+05:30",
-   "auto_approve_at": "2026-12-11T14:34:55+05:30"
+   "auto_approve_at": "2026-12-11T14:34:55+05:30",
+   "approved_at": "2026-12-11T14:34:55+05:30",
+   "approved_by": "auto: no reply in 5 hours",
+   "auto_approved_at": "2026-12-11T14:53:42+05:30",
+   "note": "approved by silence: he was told at 2026-12-11T09:34:55+05:30 and did not reply within 5 hours"
   },
   {
    "dir": "episodes/06-dhola-sadiya-bridge",
