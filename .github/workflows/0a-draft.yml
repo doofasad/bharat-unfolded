@@ -178,6 +178,7 @@ jobs:
         if: steps.pick.outputs.episode != ''
         id: review
         env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # without it notify cannot alert him
           NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
           NOTION_PAGE_ID: 4327b83d-09cc-8148-bb96-d39e11ecf932
         run: |
