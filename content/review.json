@@ -49,6 +49,12 @@
    "script_sha": "09e103e948fb8c10",
    "alerted_at": "2026-12-11T14:00:30+05:30",
    "auto_approve_at": "2026-12-11T19:00:30+05:30"
+  },
+  {
+   "dir": "episodes/08-signature-bridge",
+   "status": "failed",
+   "failed_at": "2026-12-11T16:10:46+05:30",
+   "note": "gate review failed"
   }
  ]
 }
