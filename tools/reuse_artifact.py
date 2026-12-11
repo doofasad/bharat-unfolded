@@ -89,15 +89,29 @@ def api(url, raw=False):
         return json.load(r)
 
 
+def _git(*args):
+    return subprocess.run(["git"] + list(args), capture_output=True, text=True, timeout=60)
+
+
 def last_script_change(episode):
-    """Epoch seconds of the last commit that could change what the video looks like."""
+    """Epoch seconds of the last commit that could change what the video looks like.
+
+    Returns None when the answer cannot be trusted. A shallow clone with a single commit is the case
+    that matters: git treats every file as newly added there, so the one commit looks like a change to
+    every path and the check would reject every artifact. On 11 Dec 2026 that is exactly what happened
+    in the runner, one second of difference, and the reuse silently fell back to a full rebuild.
+    """
     paths = [os.path.join(episode, f) for f in FILES_THAT_CHANGE_THE_VIDEO]
     try:
-        out = subprocess.run(["git", "log", "-1", "--format=%ct", "--"] + paths,
-                             capture_output=True, text=True, timeout=60)
+        shallow = _git("rev-parse", "--is-shallow-repository").stdout.strip()
+        if shallow == "true":
+            count = _git("rev-list", "--count", "HEAD").stdout.strip()
+            if count.isdigit() and int(count) <= 1:
+                return None
+        out = _git("log", "-1", "--format=%ct", "--", *paths)
         return int(out.stdout.strip() or 0)
     except Exception:
-        return 0
+        return None
 
 
 def looks_like_mp4(path):
@@ -169,6 +183,10 @@ def main():
     except ValueError:
         created_epoch = 0
     changed = last_script_change(episode)
+    if changed is None:
+        print("miss: the checkout has no usable history, so it cannot be proved that this artifact "
+              "matches the current script")
+        return 3
     if changed and created_epoch and created_epoch < changed:
         print("miss: the artifact was built %s, before the script's last change %s, so it would post "
               "an older video" % (created, datetime.fromtimestamp(changed, timezone.utc).isoformat()))
