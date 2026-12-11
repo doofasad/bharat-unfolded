@@ -186,3 +186,11 @@
 {"kind": "writer_chat", "provider": "gemini", "model": "gemini-3.5-flash-lite", "usage": {"promptTokenCount": 1583, "candidatesTokenCount": 192, "totalTokenCount": 1775, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 1583}], "serviceTier": "standard"}, "at": "2026-12-11T21:24:06+05:30"}
 {"kind": "writer_chat", "provider": "gemini", "model": "gemini-3.5-flash-lite", "usage": {"promptTokenCount": 1563, "candidatesTokenCount": 206, "totalTokenCount": 1769, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 1563}], "serviceTier": "standard"}, "at": "2026-12-11T21:24:13+05:30"}
 {"kind": "writer_chat", "provider": "gemini", "model": "gemini-3.5-flash-lite", "usage": {"promptTokenCount": 1563, "candidatesTokenCount": 198, "totalTokenCount": 1761, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 1563}], "serviceTier": "standard"}, "at": "2026-12-11T21:24:20+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v3", "chars": 47, "at": "2026-12-11T21:57:10+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v3", "chars": 82, "at": "2026-12-11T21:57:13+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v3", "chars": 62, "at": "2026-12-11T21:57:15+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v3", "chars": 87, "at": "2026-12-11T21:57:18+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v3", "chars": 93, "at": "2026-12-11T21:57:22+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v3", "chars": 86, "at": "2026-12-11T21:57:26+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v3", "chars": 72, "at": "2026-12-11T21:57:29+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v3", "chars": 86, "at": "2026-12-11T21:57:32+05:30"}
