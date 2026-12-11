@@ -213,8 +213,15 @@ jobs:
           EP="${{ steps.pick.outputs.episode }}"
           attempt=1
           max=3
+          # What the poster itself said, kept where the failure step can read it. A step's variable does
+          # not outlive the step; RUNNER_TEMP does. Without this the notification could only name the
+          # step ("gate post failed"), which is not a reason, it is a location.
+          OUT_FILE="$RUNNER_TEMP/post_out.txt"
+          REASON_FILE="$RUNNER_TEMP/post_reason.txt"
+          : > "$OUT_FILE"; : > "$REASON_FILE"
           while true; do
             OUT="$(python3 tools/post.py "$EP" 2>&1)"; rc=$?
+            printf '%s\n' "$OUT" > "$OUT_FILE"
             printf 'post.py said: %s\n' "$OUT"
             if [ "$rc" -eq 0 ]; then
               URL="$(printf '%s' "$OUT" | grep -oE 'https://youtu\.be/[A-Za-z0-9_-]+' | head -1 || true)"
@@ -223,11 +230,23 @@ jobs:
               python3 tools/notify_line.py --status posted --dir "$EP" --retries $((attempt-1)) || true
               exit 0
             fi
-            REASON="$(printf '%s' "$OUT" | grep -oE 'FAIL: .*' | head -1 | cut -c7-70)"
+            # The poster's own words, not the step name: its FAIL line if it printed one, otherwise
+            # the last thing it printed, otherwise nothing at all - which the line then says plainly.
+            REASON="$(printf '%s' "$OUT" | grep -oE 'FAIL: .*' | head -1 | sed 's/^FAIL: *//' | cut -c1-200)"
+            if [ -z "$REASON" ]; then
+              REASON="$(printf '%s' "$OUT" | grep -v '^[[:space:]]*$' | tail -1 | cut -c1-200)"
+            fi
+            printf '%s' "$REASON" > "$REASON_FILE"
             if [ "$attempt" -ge "$max" ]; then
-              python3 tools/notify_line.py --status failed --dir "$EP" \
-                --reason "upload failed ${max} times: ${REASON}" || true
-              echo "Post failed after ${max} attempts: ${REASON}" >> "$GITHUB_STEP_SUMMARY"
+              if [ -n "$REASON" ]; then
+                python3 tools/notify_line.py --status failed --dir "$EP" \
+                  --reason "${max} tries, ${REASON}" || true
+              else
+                python3 tools/notify_line.py --status failed --dir "$EP" \
+                  --reason "the poster printed nothing on ${max} tries; the run log has the rest" || true
+              fi
+              touch "$RUNNER_TEMP/failed_notified"
+              echo "Post failed after ${max} attempts: ${REASON:-no output}" >> "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
             attempt=$((attempt+1))
@@ -293,7 +312,28 @@ jobs:
           GATE="$(cat "$RUNNER_TEMP/gate" 2>/dev/null || echo unknown)"
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           echo "Failed at: $GATE ($EP)" >> "$GITHUB_STEP_SUMMARY"
-          python3 tools/notify_line.py --status failed --dir "$EP" --reason "gate $GATE failed" || true
+          # The post step sends its own failure line with the poster's words, so this step must not
+          # overwrite it with a second, vaguer one. That is exactly what happened on 11 Dec: the good
+          # reason was edited over with "gate post failed" and that is what he ended up reading.
+          if [ -e "$RUNNER_TEMP/failed_notified" ]; then
+            echo "Failure line already sent by the step that failed; not sending another."
+          else
+            case "$GATE" in
+              post)
+                if [ -s "$RUNNER_TEMP/post_out.txt" ]; then
+                  WHY="$(grep -oE 'FAIL: .*' "$RUNNER_TEMP/post_out.txt" | head -1 | sed 's/^FAIL: *//' | cut -c1-200)"
+                  [ -z "$WHY" ] && WHY="$(grep -v '^[[:space:]]*$' "$RUNNER_TEMP/post_out.txt" | tail -1 | cut -c1-200)"
+                  python3 tools/notify_line.py --status failed --dir "$EP" --reason "${WHY:-the poster printed nothing; the run log has the rest}" || true
+                else
+                  python3 tools/notify_line.py --status failed --dir "$EP" --reason "the poster printed nothing; the run log has the rest" || true
+                fi
+                ;;
+              *)
+                python3 tools/notify_line.py --status failed --dir "$EP" \
+                  --reason "the ${GATE} step broke; its output is in the run log" || true
+                ;;
+            esac
+          fi
           python3 tools/day_claim.py release --by "run-${{ github.run_id }}" || true
           case "$GATE" in
             validate|review|sources|photos|motion|quality|frame)

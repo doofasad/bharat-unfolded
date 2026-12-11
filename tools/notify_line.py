@@ -5,8 +5,8 @@ His spec, 11 Dec 2026: one line each, date, title, status, and the time where it
 paragraphs and no diagnostics. A failure carries a short reason in the same line. A miss (a cron that
 never fired) is a different event from a failure (something broke), and a queued script is neither.
 
-  11 Dec · Atal Tunnel · posted 5:56pm
-  11 Dec · Anji Khad Bridge · failed, video did not render
+  Bharat Unfolded · 11 Dec · Atal Tunnel · ✅ posted 5:56pm
+  Bharat Unfolded · 11 Dec · Anji Khad Bridge · ❌ failed, video did not render
   11 Dec · Signature Bridge · queued, posts 12 Dec
   11 Dec · no post went out, GitHub skipped both fires
   11 Dec · Atal Tunnel · retry 2 of 3, upload timed out
@@ -35,6 +35,8 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import review_loop as rl
 
 IST = timezone(timedelta(hours=5, minutes=30))
+MAX_REASON = 100
+SERIES = "Bharat Unfolded"
 ICON = {"posted": "\u2705", "failed": "\u274c", "queued": "\u23f3", "miss": "\u26a0\ufe0f",
         "retry": "\U0001f501"}
 
@@ -68,9 +70,20 @@ def short_title(directory):
 
 
 def short_reason(reason):
-    """Four or five words, enough to know what broke. Longer text is cut at a word boundary."""
-    words = str(reason or "").replace("\n", " ").split()
-    return " ".join(words[:5]).rstrip(",.;:")
+    """Enough to know what broke, in one line. Cut by length, not by a fixed word count: five words of
+    "the poster refused the upload: HTTP 400" loses the 400, which is the only part worth reading."""
+    text = " ".join(str(reason or "").replace("\n", " ").split())
+    text = text.replace("FAIL:", " ").strip()
+    # A poster error carries a JSON body; the only part worth reading is the provider's own message.
+    body = re.search(r'"message"\s*:\s*"([^"]{1,80})"', text)
+    if "{" in text:
+        text = text.split("{", 1)[0].rstrip(" ,;:")
+        if body:
+            text = "%s (%s)" % (text, body.group(1))
+    if len(text) <= MAX_REASON:
+        return text.rstrip(",.;:")
+    cut = text[:MAX_REASON].rsplit(" ", 1)[0]
+    return (cut or text[:MAX_REASON]).rstrip(",.;:") + "\u2026"
 
 
 def line_for(status, directory, reason, attempt, maximum, retries, posts_on):
@@ -78,20 +91,24 @@ def line_for(status, directory, reason, attempt, maximum, retries, posts_on):
     title = short_title(directory) if directory else ""
     icon = ICON.get(status, "")
     if status == "posted":
-        text = "%s \u00b7 %s \u00b7 %s posted %s" % (day, title, icon, now().strftime("%-I:%M%p").lower())
+        text = "%s \u00b7 %s \u00b7 %s \u00b7 %s posted %s" % (SERIES, day, title, icon,
+                                                              now().strftime("%-I:%M%p").lower())
         if retries:
             text += ", after %d retr%s" % (retries, "y" if retries == 1 else "ies")
         return text
     if status == "failed":
-        return "%s \u00b7 %s \u00b7 %s failed, %s" % (day, title, icon, short_reason(reason) or "see the run log")
+        return "%s \u00b7 %s \u00b7 %s \u00b7 %s failed, %s" % (SERIES, day, title, icon,
+                                                               short_reason(reason) or "the run log has it")
     if status == "queued":
         when = posts_on or (now() + timedelta(days=1)).strftime("%-d %b")
-        return "%s \u00b7 %s \u00b7 %s queued, posts %s" % (day, title, icon, when)
+        return "%s \u00b7 %s \u00b7 %s \u00b7 %s queued, posts %s" % (SERIES, day, title, icon, when)
     if status == "retry":
-        return "%s \u00b7 %s \u00b7 %s retry %s of %s, %s" % (
-            day, title, icon, attempt or "?", maximum or "?", short_reason(reason) or "trying again")
+        return "%s \u00b7 %s \u00b7 %s \u00b7 %s retry %s of %s, %s" % (
+            SERIES, day, title, icon, attempt or "?", maximum or "?",
+            short_reason(reason) or "trying again")
     if status == "miss":
-        return "%s \u00b7 %s no post went out, %s" % (day, icon, short_reason(reason) or "no run was created")
+        return "%s \u00b7 %s \u00b7 %s no post went out, %s" % (SERIES, day, icon,
+                                                                short_reason(reason) or "no run was created")
     raise SystemExit("unknown status %r" % status)
 
 
@@ -123,11 +140,12 @@ def context_block(status, directory, reason, attempt, maximum, retries, run_id):
     """What Instinct needs to act without asking: date, title and number, status, time, run, link."""
     title = short_title(directory) if directory else "-"
     num = os.path.basename(str(directory).rstrip("/")).split("-")[0] if directory else "-"
-    lines = ["%s · %s (#%s)" % (now().strftime("%d %b"), title, num),
+    lines = ["%s · %s · %s (#%s)" % (SERIES, now().strftime("%d %b"), title, num),
              "status: %s at %s" % (status, now().strftime("%-I:%M%p").lower()),
+             "channel: Funda Mentality (YouTube Shorts)",
              "run: %s" % (run_id or os.environ.get("GITHUB_RUN_ID") or "-")]
     if reason:
-        lines.append("reason: %s" % str(reason)[:120])
+        lines.append("reason: %s" % short_reason(reason))
     if status == "retry":
         lines.append("attempt: %s of %s" % (attempt, maximum))
     if retries:
