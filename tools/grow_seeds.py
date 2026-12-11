@@ -456,6 +456,16 @@ def get_page(url, cache, timeout=12):
     return text
 
 
+def as_fact(f):
+    """A fact as the checks want it. The models mostly answer with objects
+    ({"claim": ..., "value": ..., "unit": ...}), but now and then with a bare string, which used to
+    crash the whole run at the first fact check and throw away every candidate in it."""
+    if isinstance(f, dict):
+        return f
+    text = str(f or "").strip()
+    return {"claim": text, "value": None, "unit": ""}
+
+
 def check_fact(fact, wiki, cache):
     """Two different publishers. First the article paragraph that carries the figure; then one of
     that paragraph's own citations, which is a real URL the article stands behind. A web search for
@@ -783,7 +793,8 @@ def verify(cand, subjects, angles=()):
     if covered:
         return None, "already in the channel: %s" % covered[:60]
     kept, why, cache = [], [], {}
-    for f in (cand.get("facts") or [])[:6]:
+    for raw in (cand.get("facts") or [])[:6]:
+        f = as_fact(raw)
         good, reason = check_fact(f, wiki, cache)
         if good:
             kept.append(good)
