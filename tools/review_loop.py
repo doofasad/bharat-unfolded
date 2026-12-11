@@ -398,17 +398,41 @@ def cmd_gate(a):
             return 4
         rows = [row]
     else:
-        approved = [e for e in q["episodes"] if e.get("status") == "approved"]
-        approved.sort(key=lambda e: parse(e.get("approved_at")) or now())
-        if not approved:
-            pending = [e for e in load_review()["scripts"] if e.get("status") == "pending"]
-            if pending:
-                print("%d script(s) waiting for his approval (%s): nothing posts until he approves one"
-                      % (len(pending), ", ".join(os.path.basename(e["dir"]) for e in pending)))
-                return 2
-            print("nothing approved in the queue: nothing posts")
-            return 4
-        rows = [approved[0]]
+        # Take the oldest episode that is actually approved. A script edited after his approval is
+        # held and set aside in the same sweep, and this run carries on to the next approved one
+        # rather than stopping: a held script must never block the head of the queue (11 Dec 2026).
+        for _ in range(10):
+            approved = [e for e in q["episodes"] if e.get("status") == "approved"]
+            approved.sort(key=lambda e: parse(e.get("approved_at")) or now())
+            if not approved:
+                pending = [e for e in load_review()["scripts"] if e.get("status") == "pending"]
+                if pending:
+                    print("%d script(s) waiting for his approval (%s): nothing posts until he approves one"
+                          % (len(pending), ", ".join(os.path.basename(e["dir"]) for e in pending)))
+                    return 2
+                print("nothing approved in the queue: nothing posts")
+                return 4
+            e = approved[0]
+            if not edited_after_approval(e):
+                print(e["dir"])
+                return 0
+            e["status"] = "held"
+            e["note"] = "held for revision: the script was edited after he approved it"
+            e["held_at"] = iso(now())
+            e.pop("approved_at", None)
+            e.pop("approved_by", None)
+            save_queue(q)
+            r = load_review()
+            s = find(r, e["dir"])
+            if s is not None:
+                s["status"] = "held"
+                s["note"] = e["note"]
+                s["held_at"] = e["held_at"]
+                save_review(r)
+            print(f"{e['dir']}: the script changed after he approved it, so it is held and set aside; "
+                  f"taking the next approved episode", file=sys.stderr)
+        print("ten approved scripts were all held in one sweep; stopping rather than looping")
+        return 3
     e = rows[0]
     if e.get("status") == "posted":
         print(f"{e['dir']} is already posted")
