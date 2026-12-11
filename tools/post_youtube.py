@@ -18,7 +18,8 @@ Usage: python3 tools/post_youtube.py <episode-dir> [--dry-run]
        python3 tools/post_youtube.py --check-token      exchange the token, upload nothing
 Exit: 0 uploaded (prints the video URL) or the token is good, 1 refused or failed, 3 the secrets are not set
 
-No secrets are printed: the token exchange result is reported by status only.
+No secrets are printed: the token exchange is reported by status, token lifetime, the granted
+scope and whether the refresh token carries a Testing expiry. Never the token or secret itself.
 """
 import json
 import os
@@ -34,6 +35,10 @@ UPLOAD_URL = ("https://www.googleapis.com/upload/youtube/v3/videos"
               "?uploadType=resumable&part=snippet,status")
 CHUNK = 8 * 1024 * 1024          # 8 MB, a multiple of 256 KB as Google requires
 CATEGORY = "28"                  # Science & Technology
+
+# The token endpoint's reply, kept for --check-token to report. It holds no secret: only lifetimes
+# and the granted scope. The access token itself is never stored here.
+LAST_EXCHANGE = {}
 
 
 def have_secrets():
@@ -51,6 +56,10 @@ def access_token():
                                  headers={"Content-Type": "application/x-www-form-urlencoded"})
     with urllib.request.urlopen(req, timeout=60) as r:
         got = json.load(r)
+    LAST_EXCHANGE.clear()
+    for k in ("expires_in", "scope", "refresh_token_expires_in"):
+        if k in got:
+            LAST_EXCHANGE[k] = got[k]
     tok = got.get("access_token")
     if not tok:
         raise RuntimeError("the token exchange returned no access_token: %s" % str(got)[:200])
@@ -68,8 +77,15 @@ def start_session(tok, title, desc, size):
         "X-Upload-Content-Length": str(size),
         "X-Upload-Content-Type": "video/mp4",
     })
-    with urllib.request.urlopen(req, timeout=120) as r:
-        location = r.headers.get("Location")
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            location = r.headers.get("Location")
+    except urllib.error.HTTPError as e:
+        # A refusal here happens before a single byte moves: the API not enabled on the project, the
+        # granted scope not being youtube.upload, or quota. Google puts the reason in the body, and
+        # without it every failure is a guess (11 Dec 2026: a bare "HTTP Error 403" cost a round trip).
+        raise RuntimeError("the upload session was refused: HTTP %s %s"
+                           % (e.code, e.read().decode("utf-8", "replace")[:600]))
     if not location:
         raise RuntimeError("no resumable session URL came back")
     return location
@@ -143,6 +159,15 @@ def check_token():
         print("FAIL: the token exchange returned no access token")
         return 1
     print("token ok: the refresh token still exchanges for an access token")
+    print("access token lives %s seconds" % LAST_EXCHANGE.get("expires_in"))
+    print("granted scope: %s" % LAST_EXCHANGE.get("scope"))
+    rte = LAST_EXCHANGE.get("refresh_token_expires_in")
+    if rte:
+        print("refresh token expires in %s seconds (%.1f days): the project is in Testing, so the "
+              "daily post stops when it lapses. Publish the app to In production, or move the app to a "
+              "Personal-mode project. See YOUTUBE-SETUP.md, step 3." % (rte, float(rte) / 86400))
+    else:
+        print("refresh token: no Testing expiry returned, so the app is not in Testing")
     return 0
 
 
