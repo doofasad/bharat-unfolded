@@ -15,11 +15,13 @@
    "title": "Bogibeel Bridge: Train Below, Road Above | Bharat Unfolded #Shorts",
    "status": "pending",
    "failed_at": "2026-12-10T02:54:00+05:30",
-   "submitted_at": "2026-12-11T09:34:21+05:30",
-   "review_started_at": "2026-12-11T09:34:21+05:30",
-   "review_deadline": "2026-12-11T14:34:21+05:30",
+   "submitted_at": "2026-12-11T09:34:54+05:30",
+   "review_started_at": "2026-12-11T09:34:54+05:30",
+   "review_deadline": "2026-12-11T14:34:54+05:30",
    "review_hours": 5.0,
-   "script_sha": "3e7990f3e65fedc7"
+   "script_sha": "3e7990f3e65fedc7",
+   "alerted_at": "2026-12-11T09:34:55+05:30",
+   "auto_approve_at": "2026-12-11T14:34:55+05:30"
   }
  ]
 }
