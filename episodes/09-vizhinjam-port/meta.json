@@ -1,0 +1,133 @@
+{
+ "scale": 2,
+ "title": "Vizhinjam Port: India's Deepest Container Port | Bharat Unfolded #Shorts",
+ "angle": "Deep water right off the shore, where the sea drops away",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The port has a natural depth of 24 metres (reducing the need for dredging) and can host many of the world's massive cargo ships, including those exceeding 24,000...",
+   "value": "24",
+   "unit": "metres",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Vizhinjam_International_Seaport",
+     "publisher": "Wikipedia",
+     "quote": "The port has a natural depth of 24 metres (reducing the need for dredging) and can host many of the world's massive cargo ships, including those exceeding 24,000 TEU such as ULCS container ships."
+    },
+    {
+     "url": "https://www.thehindubusinessline.com/economy/logistics/vizhinjam-port-greets-first-mothership-calling-in-with-water-salute/article68391939.ece",
+     "publisher": "thehindubusinessline.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The port's breakwater is India's deepest, reaching a depth of 28 metres – roughly equal to the height of a nine-storey building.",
+   "value": "28",
+   "unit": "metres",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Vizhinjam_International_Seaport",
+     "publisher": "Wikipedia",
+     "quote": "The port's breakwater is India's deepest, reaching a depth of 28 metres – roughly equal to the height of a nine-storey building."
+    },
+    {
+     "url": "https://www.thehindubusinessline.com/economy/logistics/vizhinjam-port-greets-first-mothership-calling-in-with-water-salute/article68391939.ece",
+     "publisher": "thehindubusinessline.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "In 2009 and 2010, the IFC produced a series of studies and reports recommending a landlord model (where the state would invest over US$1 billion in constructing...",
+   "value": "1",
+   "unit": "billion",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Vizhinjam_International_Seaport",
+     "publisher": "Wikipedia",
+     "quote": "In 2009 and 2010, the IFC produced a series of studies and reports recommending a landlord model (where the state would invest over US$1 billion in constructing the port) instead of the PPP model."
+    },
+    {
+     "url": "https://www.thehindubusinessline.com/economy/logistics/vizhinjam-port-greets-first-mothership-calling-in-with-water-salute/article68391939.ece",
+     "publisher": "thehindubusinessline.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "In negotiations between the Kerala government and the Welspun Group, Welspun agreed to reduce its grant request to 400 crore; the state government rejected its...",
+   "value": "400",
+   "unit": "crore",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Vizhinjam_International_Seaport",
+     "publisher": "Wikipedia",
+     "quote": "In negotiations between the Kerala government and the Welspun Group, Welspun agreed to reduce its grant request to 400 crore; the state government rejected its offer."
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2032811&lang=2&reg=48",
+     "publisher": "PIB",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Its proximity to Thiruvananthapuram International Airport, 16 km (9.9 mi) from the seaport, facilitates crew changes.The port supported crew changes for 736...",
+   "value": "16",
+   "unit": "km",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Vizhinjam_International_Seaport",
+     "publisher": "Wikipedia",
+     "quote": "Its proximity to Thiruvananthapuram International Airport, 16 km (9.9 mi) from the seaport, facilitates crew changes.The port supported crew changes for 736 vessels during the COVID-19 pandemic in 202"
+    },
+    {
+     "url": "https://www.thehindubusinessline.com/economy/logistics/vizhinjam-port-greets-first-mothership-calling-in-with-water-salute/article68391939.ece",
+     "publisher": "thehindubusinessline.com",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "first_mother_ship_mv_san_fernando_at_viz.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:First_Mother_Ship_MV_San_Fernando_at_Vizhinjam_International_Seaport.jpg",
+   "author": "Ministry of Ports, Shipping and Waterways",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "msc_claude_at_vizhinjam.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:MSC_Claude_at_Vizhinjam.jpg",
+   "author": "Hobbywriterae",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "msc_irina_trivandrum_port_hd.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:MSC_IRINA_TRIVANDRUM_PORT_HD.jpg",
+   "author": "Giridharseeman",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "msc_irina_trivandrum_port.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:MSC_IRINA_Trivandrum_Port.jpg",
+   "author": "Giridharseeman",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}

@@ -1,0 +1,148 @@
+[
+ {
+  "photo": "first_mother_ship_mv_san_fernando_at_viz.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Ministry of Ports, Shipping and Waterways (GODL-India)",
+  "overlay": {
+   "type": "title",
+   "main": "विझिंजम बंदरगाह",
+   "sub": "केरल का तट"
+  }
+ },
+ {
+  "photo": "msc_claude_at_vizhinjam.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Hobbywriterae (CC0)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 24.0,
+     "decimals": 0,
+     "unit": "metres",
+     "label": ""
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 28.0,
+     "decimals": 0,
+     "unit": "metres",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "photo": "msc_irina_trivandrum_port_hd.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Giridharseeman (CC0)"
+ },
+ {
+  "photo": "msc_irina_trivandrum_port.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Giridharseeman (CC0)"
+ },
+ {
+  "photo": "first_mother_ship_mv_san_fernando_at_viz.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Ministry of Ports, Shipping and Waterways (GODL-India)"
+ },
+ {
+  "photo": "msc_claude_at_vizhinjam.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Hobbywriterae (CC0)"
+ },
+ {
+  "photo": "msc_irina_trivandrum_port_hd.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Giridharseeman (CC0)",
+  "overlay": {
+   "type": "stamp",
+   "text": "बंदरगाह"
+  }
+ },
+ {
+  "photo": "msc_irina_trivandrum_port.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Giridharseeman (CC0)"
+ },
+ {
+  "photo": "first_mother_ship_mv_san_fernando_at_viz.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]

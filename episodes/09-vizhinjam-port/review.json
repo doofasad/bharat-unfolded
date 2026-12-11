@@ -1,0 +1,124 @@
+{
+ "episode": "09-vizhinjam-port",
+ "verdict": "fail",
+ "score": 90,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-11T17:44:51+05:30",
+ "script_sha": "f7059aca9a083a6e",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Most lines accurately reflect the verified facts, but line 6 adds an unsupported metaphor, and line 8 misses the brief's specific angle regarding the sudden drop-off of deep water."
+ },
+ "deductions": {
+  "model:off_angle": 10
+ },
+ "flags": [
+  {
+   "line": 6,
+   "kind": "model:unsupported",
+   "why": "Claims the wall 'fought the sea' (समुद्र से लड़ी), which is a metaphorical/personified claim not present in the facts."
+  },
+  {
+   "line": 8,
+   "kind": "model:off_angle",
+   "why": "The brief's angle is the deep water right off the shore cutting off/isolating places; this line shifts to a generic 'changing India's maritime map' without tying back to the specific problem or human impact of the deep water."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 82,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 8,
+    "model:off_angle": 10
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately covers the port's depth and breakwater but drifts into an unsupported claim about dredging, includes a spec-style measurement line, and misses the brief's angle on the sudden drop-off in the final line."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "model:unsupported",
+     "why": "Claims ships do not need dredging repeatedly; the fact only says the natural depth reduces the need for dredging, not that it eliminates it entirely."
+    },
+    {
+     "line": 6,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement comparison (nine-storey building) without adding narrative context."
+    },
+    {
+     "line": 8,
+     "kind": "model:off_angle",
+     "why": "The brief's angle is the deep water right off the shore where the sea drops away; this line shifts to a generic national trade benefit instead of focusing on the specific geographical depth."
+    }
+   ],
+   "script_sha": "bb00aa7dc2908934",
+   "at": "2026-12-11T17:44:44+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 90,
+   "verdict": "fail",
+   "deductions": {
+    "model:off_angle": 10
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Most lines are factually supported, but line 6 introduces an unsupported claim about engineering challenges, and line 8 drifts off the brief's specific angle about the deep water right off the shore."
+   },
+   "flags": [
+    {
+     "line": 6,
+     "kind": "model:unsupported",
+     "why": "Claims engineers faced heavy challenges to achieve this depth, but the facts only provide measurements and do not mention any engineering challenges or obstacles."
+    },
+    {
+     "line": 8,
+     "kind": "model:off_angle",
+     "why": "The brief's angle is the deep water right off the shore; this line recites a general consequence about India's maritime routes without focusing on the specific geographical drop-off or human impact."
+    }
+   ],
+   "script_sha": "28ea58040c8cf157",
+   "at": "2026-12-11T17:44:47+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 90,
+   "verdict": "fail",
+   "deductions": {
+    "model:off_angle": 10
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Most lines accurately reflect the verified facts, but line 6 adds an unsupported metaphor, and line 8 misses the brief's specific angle regarding the sudden drop-off of deep water."
+   },
+   "flags": [
+    {
+     "line": 6,
+     "kind": "model:unsupported",
+     "why": "Claims the wall 'fought the sea' (समुद्र से लड़ी), which is a metaphorical/personified claim not present in the facts."
+    },
+    {
+     "line": 8,
+     "kind": "model:off_angle",
+     "why": "The brief's angle is the deep water right off the shore cutting off/isolating places; this line shifts to a generic 'changing India's maritime map' without tying back to the specific problem or human impact of the deep water."
+    }
+   ],
+   "script_sha": "f7059aca9a083a6e",
+   "at": "2026-12-11T17:44:51+05:30"
+  }
+ ]
+}
