@@ -141,8 +141,10 @@ def api_enabled(tok):
     without publishing anything, because an enabled API rejects the empty body with 400 and a disabled
     one never looks at the body at all.
     """
-    req = urllib.request.Request(UPLOAD_URL, data=json.dumps({"snippet": {}, "status": {}}).encode(),
-                                 method="POST", headers={
+    # Deliberately broken JSON: a valid body opens a resumable session (HTTP 200) and leaves an
+    # abandoned session behind, which is a worse probe than a body the API must reject. Broken JSON
+    # cannot create anything; it can only be answered 400 (API on) or 403 accessNotConfigured (API off).
+    req = urllib.request.Request(UPLOAD_URL, data=b'{"snippet":', method="POST", headers={
         "Authorization": "Bearer " + tok,
         "Content-Type": "application/json; charset=UTF-8",
         "X-Upload-Content-Length": "0",
@@ -150,8 +152,8 @@ def api_enabled(tok):
     })
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
-            print("api check: the endpoint accepted an empty upload (HTTP %s); unexpected, but the API "
-                  "is answering" % r.status)
+            print("api check: the endpoint answered HTTP %s for a body it should have rejected: %s"
+                  % (r.status, r.read().decode("utf-8", "replace")[:200]))
             return True
     except urllib.error.HTTPError as e:
         detail = e.read().decode("utf-8", "replace")
