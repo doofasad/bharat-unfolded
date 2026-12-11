@@ -55,8 +55,20 @@ jobs:
           set -euo pipefail
           TODAY=$(TZ=Asia/Kolkata date +%F)
           SKIP=$(python3 -c "import json;q=json.load(open('content/queue.json'));h=[e.get('dir') for e in q.get('episodes',[]) if str(e.get('posted_at','')).startswith('$TODAY')];print('yes' if h else 'no');print('already posted today: '+', '.join(h) if h else 'nothing posted today')")
-          echo "skip=$(echo "$SKIP" | head -1)" >> "$GITHUB_OUTPUT"
+          SKIPVAL=$(echo "$SKIP" | head -1)
           echo "$SKIP" | tail -n +2 | tee -a "$GITHUB_STEP_SUMMARY"
+          # The claim is taken here, in the one job every layer passes through, and it is a git push:
+          # two runs starting in the same minute both call claim, one push lands, the loser's push is
+          # rejected, it re-reads the file and stands down. Reading the queue is not a claim.
+          if [ "$SKIPVAL" = "no" ]; then
+            if python3 tools/day_claim.py claim --by "run-$GITHUB_RUN_ID"; then
+              echo "**Claimed today's post.** run-$GITHUB_RUN_ID holds it." >> "$GITHUB_STEP_SUMMARY"
+            else
+              SKIPVAL=yes
+              echo "**Stood down.** Another run already claimed today's post." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          echo "skip=$SKIPVAL" >> "$GITHUB_OUTPUT"
 
   daily:
     needs: guard
@@ -185,15 +197,37 @@ jobs:
         env:
           SHORTS_DRIVE_URL: ${{ secrets.SHORTS_DRIVE_URL }}
           SHORTS_DRIVE_TOKEN: ${{ secrets.SHORTS_DRIVE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CONFIRM_POST: "yes"
         run: |
-          set -euo pipefail
+          set -uo pipefail
           echo post > "$RUNNER_TEMP/gate"
-          OUT="$(python3 tools/post.py "${{ steps.pick.outputs.episode }}")"
-          printf '%s\n' "$OUT"
-          URL="$(printf '%s' "$OUT" | grep -oE 'https://youtu\.be/[A-Za-z0-9_-]+' | head -1 || true)"
-          echo "url=$URL" >> "$GITHUB_OUTPUT"
-          echo "Posted: $URL" >> "$GITHUB_STEP_SUMMARY"
+          EP="${{ steps.pick.outputs.episode }}"
+          attempt=1
+          max=3
+          while true; do
+            OUT="$(python3 tools/post.py "$EP" 2>&1)"; rc=$?
+            printf '%s\n' "$OUT"
+            if [ "$rc" -eq 0 ]; then
+              URL="$(printf '%s' "$OUT" | grep -oE 'https://youtu\.be/[A-Za-z0-9_-]+' | head -1 || true)"
+              echo "url=$URL" >> "$GITHUB_OUTPUT"
+              echo "Posted: $URL" >> "$GITHUB_STEP_SUMMARY"
+              python3 tools/notify_line.py --status posted --dir "$EP" --retries $((attempt-1)) || true
+              exit 0
+            fi
+            REASON="$(printf '%s' "$OUT" | grep -oE 'FAIL: .*' | head -1 | cut -c7-70)"
+            if [ "$attempt" -ge "$max" ]; then
+              python3 tools/notify_line.py --status failed --dir "$EP" \
+                --reason "upload failed ${max} times: ${REASON}" || true
+              echo "Post failed after ${max} attempts: ${REASON}" >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            attempt=$((attempt+1))
+            # the retry line is worth sending only because there is a real wait before it
+            sleep 30
+            python3 tools/notify_line.py --status retry --dir "$EP" --attempt "$attempt" --max "$max" \
+              --reason "${REASON}" || true
+          done
 
       - name: Record it in the queue
         if: steps.pick.outputs.episode != '' && inputs.post != 'no'
@@ -205,16 +239,7 @@ jobs:
             python3 tools/queue.py mark-posted "${{ steps.pick.outputs.episode }}"
           fi
           python3 tools/queue.py status >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Tell him it is live
-        # The only message he has to read to know the day happened. A Telegram hiccup must not fail a
-        # run whose video is already public, so this step never turns the run red.
-        if: steps.pick.outputs.episode != '' && inputs.post != 'no'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        run: |
-          set +e
-          python3 tools/review_loop.py posted "${{ steps.pick.outputs.episode }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 tools/day_claim.py release --by "run-${{ github.run_id }}" || true
 
       - name: Keep the episode and the queue in the repo
         if: always() && steps.pick.outputs.episode != ''
@@ -236,12 +261,15 @@ jobs:
         if: failure() && steps.pick.outputs.episode != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           set +e
           EP="${{ steps.pick.outputs.episode }}"
           GATE="$(cat "$RUNNER_TEMP/gate" 2>/dev/null || echo unknown)"
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           echo "Failed at: $GATE ($EP)" >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/notify_line.py --status failed --dir "$EP" --reason "gate $GATE failed" || true
+          python3 tools/day_claim.py release --by "run-${{ github.run_id }}" || true
           case "$GATE" in
             validate|review|sources|photos|motion|quality|frame)
               python3 tools/queue.py mark-failed "$EP" "gate $GATE failed"

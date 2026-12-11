@@ -153,3 +153,87 @@ pages keep the 1080x1920 stage and scale it as one block so text stays vector-sh
 Cost measured on one core: 1080x1920 veryfast crf14 encodes at 7.5 fps, 2160x3840 veryfast at 1.8 fps,
 2160x3840 ultrafast crf18 at 7.2 fps, so 4K uses ultrafast crf18 to keep the wall clock near today's run.
 One real 4K scene (63 frames) took 25 s end to end including the PIL pass, against 7 s at 1080p.
+
+## Post fail-safe: three layers and the day claim
+
+Written 11 Dec 2026, after GitHub's scheduler dropped both of the day's 0-daily fires and no video went
+out at all. Everything here is in the repo; nothing needs a person.
+
+### The failure mode this exists for
+
+GitHub's scheduled triggers are best effort. A due fire can be late by one to two hours, or dropped
+entirely: no run is created and nothing in the repo records that anything was missed. On 11 Dec 2026
+both 0-daily crons (11:32 and 11:50 UTC) produced no run at all, while other workflows on the same
+account fired normally, so this is per-workflow and silent. A cron is therefore a hint, not a promise,
+and the post cannot depend on one fire happening.
+
+### Layer 1: the poster's own schedule
+
+`0-daily.yml`. Crons 11:32 and 11:50 UTC (17:02 and 17:20 IST), then two catch-up fires at 14:00 and
+16:30 UTC (19:30 and 22:00 IST). It picks the oldest queued script, voices it if the audio is missing,
+renders, runs the motion, quality and frame gates, uploads through the Apps Script poster, records the
+queue row and tells him one line. If nothing is queued it does nothing.
+
+### Layer 2: the watchdog dispatching the poster
+
+`0b-daily-watchdog.yml`, job `watch`. Crons 12:15, 13:15, 14:15, 15:15 and 16:45 UTC (17:45 to 22:15
+IST), five fires so the worst case gap is about an hour. Each fire asks three questions: has anything
+posted today, is anything queued, and was a 0-daily run created in the last 90 minutes. When the answer
+is no, no and no, it dispatches `0-daily.yml` through the API and sends him a miss line. It publishes
+nothing itself.
+
+### Layer 3: a trigger outside GitHub
+
+Not built. It needs his Vercel account, which I do not have credentials for. The shape is a Vercel Cron
+function that POSTs to
+`https://api.github.com/repos/doofasad/bharat-unfolded/actions/workflows/0-daily.yml/dispatches`
+with `{"ref":"main"}` and a fine-grained GitHub token limited to Actions:write on this one repo. Cost:
+Vercel Hobby is free but allows one cron a day at an approximate time, which is enough for a single
+safety net; Pro is 20 USD a month for finer schedules. If this layer never exists, layers 1 and 2 still
+cover the day; if it exists and lapses, nothing else breaks.
+
+### The day claim: what makes the guard atomic
+
+`tools/day_claim.py` plus `content/day-claim.json`. The claim is taken in the guard job of `0-daily`,
+which every layer passes through, and it is a `git push`, not a read:
+
+1. `day_claim.py claim` reads the queue and the claim file. Posted today, or a claim younger than 90
+   minutes held by someone else, means stand down.
+2. Otherwise it writes `content/day-claim.json` with `state: posting`, the run id and the time, commits
+   and pushes.
+3. A push that is rejected because the remote moved means another run wrote first. It pulls, re-reads,
+   and loses. Only one push can win, because git refuses a non-fast-forward update.
+4. The guard job's `skip` output is `yes` for the loser, so the rest of the run never starts.
+5. After the queue row is written, `day_claim.py release` rewrites the claim as `state: posted` and
+   pushes. A run that dies mid-post leaves a `posting` claim that goes stale after 90 minutes, so the
+   day is never blocked forever by a crashed run.
+
+Two layers firing in the same minute therefore end the same way: one wins the push, the other sees a
+claim it did not write and exits before rendering anything. GitHub's `concurrency: bharat-daily` group
+serialises them as well, but the claim does not depend on it.
+
+### How to tell, from the repo alone, whether today posted and who carried it
+
+- `content/queue.json`: a row with `posted_at` today and a `video_url` means the day is done. That is
+  the authoritative record.
+- `content/day-claim.json`: `by` names the run id that claimed the day. A `posting` claim with no queue
+  row means a run started and did not finish.
+- `content/state.json`: `last_post_date` and `last_video_url` are the same fact in one line.
+- Which layer: the claim's run id resolves with `gh run view <id>`; a run whose `event` is
+  `workflow_dispatch` was dispatched, and the dispatching watchdog run is the one that logged
+  "dispatching the poster". A run whose `event` is `schedule` is layer 1.
+
+### Disabling a layer on purpose (this is how to test)
+
+- Layer 1 only: comment out the four crons under `on.schedule` in `0-daily.yml` and push. The workflow
+  stays dispatchable, so layers 2 and 3 still work.
+- Layer 2 only: comment out the crons in `0b-daily-watchdog.yml`.
+- Layer 3: delete the Vercel cron, or leave it; it is not built.
+- Never disable the claim. It is the only thing that stops two videos going up.
+
+### Notifications on every event
+
+`tools/notify_line.py` sends one line per event on the bot and chat the script hand-off already uses:
+`posted`, `failed`, `queued`, `miss`, `retry`. A retry line is sent when the wait before the retry is
+20 seconds or more; the poster retries up to three times, 30 seconds apart, and the final line says how
+many retries it took.

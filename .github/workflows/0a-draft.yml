@@ -191,6 +191,7 @@ jobs:
           python3 tools/review_loop.py queue "$EP" --title "$TITLE" | tee /tmp/queued.txt
           cat /tmp/queued.txt >> "$GITHUB_STEP_SUMMARY"
           python3 tools/review_loop.py inform "$EP" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 tools/notify_line.py --status queued --dir "$EP" || true
 
       - name: Keep the script and the review file in the repo
         if: always() && steps.pick.outputs.episode != ''
