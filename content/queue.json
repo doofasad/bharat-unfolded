@@ -24,9 +24,11 @@
   {
    "dir": "episodes/03-atal-tunnel",
    "title": "Atal Tunnel: The Highway That Cuts Through a Himalayan Pass | Bharat Unfolded #Shorts",
-   "status": "approved",
+   "status": "posted",
    "approved_at": "2026-12-10T16:01:00+05:30",
-   "approved_by": "owner"
+   "approved_by": "owner",
+   "posted_at": "2026-12-11T21:04:53+05:30",
+   "video_url": "https://youtu.be/IfICc_LqlIU"
   },
   {
    "dir": "episodes/05-bogibeel-bridge",
