@@ -132,6 +132,41 @@ def upload(session, path, tries=4):
     raise RuntimeError("upload finished without a video id")
 
 
+def api_enabled(tok):
+    """Is the YouTube Data API switched on for this project?
+
+    A perfect token is not enough: API enablement is a separate switch, and when it is off every upload
+    is refused with 403 accessNotConfigured no matter how good the credentials are (11 Dec 2026: exactly
+    that, on a project nobody had enabled it on). A deliberately invalid insert tells the two apart
+    without publishing anything, because an enabled API rejects the empty body with 400 and a disabled
+    one never looks at the body at all.
+    """
+    req = urllib.request.Request(UPLOAD_URL, data=json.dumps({"snippet": {}, "status": {}}).encode(),
+                                 method="POST", headers={
+        "Authorization": "Bearer " + tok,
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-Upload-Content-Length": "0",
+        "X-Upload-Content-Type": "video/mp4",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            print("api check: the endpoint accepted an empty upload (HTTP %s); unexpected, but the API "
+                  "is answering" % r.status)
+            return True
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")
+        if "accessNotConfigured" in detail or "has not been used in project" in detail:
+            print("api check: FAIL - the YouTube Data API v3 is not enabled on this project: %s"
+                  % detail[:300])
+            return False
+        print("api check: the API is enabled; it answered HTTP %s for the empty body: %s"
+              % (e.code, detail[:200]))
+        return True
+    except Exception as e:
+        print("api check: could not reach the upload endpoint: %s" % str(e)[:200])
+        return True
+
+
 def check_token():
     """Prove the refresh token still works without uploading anything.
 
@@ -168,6 +203,8 @@ def check_token():
               "Personal-mode project. See YOUTUBE-SETUP.md, step 3." % (rte, float(rte) / 86400))
     else:
         print("refresh token: no Testing expiry returned, so the app is not in Testing")
+    if not api_enabled(tok):
+        return 1
     return 0
 
 
