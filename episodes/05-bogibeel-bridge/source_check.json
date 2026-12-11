@@ -1,0 +1,74 @@
+{
+ "checked_at": "2026-12-11T04:02:55Z",
+ "facts": [
+  {
+   "claim": "Bogibeel Bridge is India's longest rail-road bridge, 4.94 km over the Brahmaputra between Dibrugarh and Dhemaji, inaugurated on 25 December 2018",
+   "value": "4.94",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1557286",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "It carries two broad-gauge rail tracks on the lower deck and a three-lane road on the upper deck",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Bogibeel_Bridge",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "Its cost was Rs 5,920 crore",
+   "value": "5,920",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://indianexpress.com/article/explained/bogibeel-bridge-longest-how-a-5-km-rail-bridge-brings-upper-assam-170-km-closer-to-delhi-5509311/",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "claim": "It shortens the rail route from upper Assam towards Delhi by about 170 km",
+   "value": "170",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://indianexpress.com/article/explained/bogibeel-bridge-longest-how-a-5-km-rail-bridge-brings-upper-assam-170-km-closer-to-delhi-5509311/",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/narendra-modi-inaugurates-bogibeel-rail-cum-road-bridge/article62013148.ece",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}

@@ -1,33 +1,18 @@
 {
  "episode": "05-bogibeel-bridge",
- "verdict": "fail",
+ "verdict": "pass",
  "score": 100,
  "pass_score": 80,
- "attempt": 1,
- "reviewed_at": "2026-12-10T02:53:55+05:30",
- "script_sha": "1a81c56b647ed129",
+ "attempt": 3,
+ "reviewed_at": "2026-12-11T09:32:53+05:30",
+ "script_sha": "99befa9fcb5ab12a",
+ "owner_override": null,
  "model": {
   "model": "sarvam-105b",
-  "summary": "Lines 1, 2, and 9 contain unsupported or contradictory claims compared to the verified facts."
+  "summary": "All lines are factually supported and align with the series' style of presenting the bridge as a solution to a geographical problem."
  },
  "deductions": {},
- "flags": [
-  {
-   "line": 1,
-   "kind": "model:drift",
-   "why": "The fact states there is a three-lane road on the upper deck and two broad-gauge tracks on the lower deck, but the narration says the bridge takes both train and car above, which contradicts the deck arrangement."
-  },
-  {
-   "line": 2,
-   "kind": "model:unsupported",
-   "why": "The fact mentions the bridge is between Dibrugarh and Dhemaji, but does not mention it is in Assam or describe it as a 'शानदार ढांचा' (splendid structure)."
-  },
-  {
-   "line": 9,
-   "kind": "model:unsupported",
-   "why": "The fact does not support the claim that it is a 'बेहतरीन नमूना' (excellent sample) of design engineering."
-  }
- ],
+ "flags": [],
  "history": [
   {
    "attempt": 1,
@@ -62,6 +47,48 @@
    ],
    "script_sha": "1a81c56b647ed129",
    "at": "2026-12-10T02:53:55+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 100,
+   "verdict": "fail",
+   "deductions": {},
+   "hard": [
+    "model:unsupported",
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens with unsupported claims about a past struggle and people being cut off, but the remaining lines accurately reflect the verified facts about the bridge's dimensions, inauguration, structure, cost, and route reduction."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The fact states the bridge shortens the rail route by 170 km, but does not support the premise that crossing the river used to be a one-day struggle."
+    },
+    {
+     "line": 2,
+     "kind": "model:unsupported",
+     "why": "The facts mention the bridge connects Dibrugarh and Dhemaji over the Brahmaputra, but do not support the claim that the people of Assam were cut off for years."
+    }
+   ],
+   "script_sha": "4b795cab58e791ce",
+   "at": "2026-12-11T09:32:50+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 100,
+   "verdict": "pass",
+   "deductions": {},
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "All lines are factually supported and align with the series' style of presenting the bridge as a solution to a geographical problem."
+   },
+   "flags": [],
+   "script_sha": "99befa9fcb5ab12a",
+   "at": "2026-12-11T09:32:53+05:30"
   }
  ]
 }

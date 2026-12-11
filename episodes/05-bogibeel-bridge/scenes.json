@@ -114,7 +114,11 @@
    "ty": 0.52
   },
   "dim": 45,
-  "credit": "फ़ोटो: Vikramjit Kakati (CC BY-SA 4.0)"
+  "credit": "फ़ोटो: Vikramjit Kakati (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "stamp",
+   "text": "नदी"
+  }
  },
  {
   "photo": "the_river_brahmaputra_as_seen_from_the_b.jpg",
@@ -128,36 +132,6 @@
   },
   "dim": 45,
   "credit": "फ़ोटो: অনামিকা(চুমু) বড়া (CC BY-SA 4.0)"
- },
- {
-  "photo": "bogibeel.jpg",
-  "kb": {
-   "z0": 1.0,
-   "z1": 1.18,
-   "fx": 0.5,
-   "fy": 0.5,
-   "tx": 0.5,
-   "ty": 0.5
-  },
-  "dim": 45,
-  "credit": "फ़ोटो: Trideep Dutta Photography (CC BY-SA 4.0)",
-  "overlay": {
-   "type": "stamp",
-   "text": "नदी"
-  }
- },
- {
-  "photo": "bogibeel_bridge.jpg",
-  "kb": {
-   "z0": 1.18,
-   "z1": 1.02,
-   "fx": 0.4,
-   "fy": 0.5,
-   "tx": 0.62,
-   "ty": 0.5
-  },
-  "dim": 45,
-  "credit": "फ़ोटो: Vikramjit Kakati (CC BY-SA 4.0)"
  },
  {
   "photo": "bogibeel_bridge.jpg",
