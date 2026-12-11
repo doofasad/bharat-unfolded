@@ -172,17 +172,45 @@ def main():
     rows = [e for e in data.get("scripts", [])
             if (e.get("status") in ("pending", "approved")
                 and str(e.get("dir", "")).rstrip("/") not in posted)]
-    if not rows:
-        print("no script is waiting for his approval: nothing to decide, nothing to read")
-        return 0
-    rows.sort(key=lambda e: parse(e.get("submitted_at") or e.get("review_started_at")) or clock)
-    print("in review: " + ", ".join(e.get("dir", "?") for e in rows))
-
     tok = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not tok:
         print("TELEGRAM_BOT_TOKEN is not set, so no reply can be read", file=sys.stderr)
         return 3
     want = chat_id()
+
+    if not rows:
+        # Nothing to decide. A typed "credits" must still be answered without anyone in the loop, so
+        # the updates are read for that word alone and nothing else is acted on.
+        if not want:
+            print("no script is waiting and no chat id is known: nothing to read")
+            return 0
+        state = load(STATE, {})
+        got, err = updates(tok, state.get("offset"))
+        if got is None:
+            print(err, file=sys.stderr)
+            return 3
+        answered = 0
+        for update in got:
+            msg = update.get("message") or {}
+            if str((msg.get("chat") or {}).get("id", "")) != want:
+                continue
+            if str(msg.get("text") or "").strip().lower() in ("credits", "credit", "credit?", "credits?"):
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                import credits_line
+                text = credits_line.full_breakdown()
+                ok, detail = rl.telegram(text, parse_mode="HTML")
+                print(("sent the credit breakdown: " if ok else "could not send the breakdown: ") + detail)
+                answered += 1
+            state["offset"] = max(state.get("offset") or 0, int(update.get("update_id", 0)) + 1)
+        if got:
+            state["last_read_at"] = iso(now())
+            rl.save(state, STATE)
+        if not answered:
+            print("no script is waiting for his approval: nothing to decide, nothing to read")
+        return 0
+    rows.sort(key=lambda e: parse(e.get("submitted_at") or e.get("review_started_at")) or clock)
+    print("in review: " + ", ".join(e.get("dir", "?") for e in rows))
+
     if not want:
         print("no chat id known yet: the alert has not been sent from this repo", file=sys.stderr)
         return 3

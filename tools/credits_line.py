@@ -182,6 +182,81 @@ def counts():
     return {"seeds": seeds, "waiting": len(waiting), "queued": queued, "posted": len(posted)}
 
 
+def provider_usage(hours=24):
+    """Calls and tokens per provider in the window, which is what a free tier is limited in."""
+    cut = now() - timedelta(hours=hours)
+    out = {}
+    for row in usage_rows():
+        at = parse(row.get("at"))
+        if at is None or at < cut:
+            continue
+        prov = str(row.get("provider") or "sarvam")
+        tin, tout = tokens(row)
+        slot = out.setdefault(prov, {"calls": 0, "tokens": 0})
+        slot["calls"] += 1
+        slot["tokens"] += tin + tout
+    return out
+
+
+def provider_lines(m, hours=24):
+    """One line per provider that is actually in use, in the unit that provider bills in.
+
+    Sarvam bills rupees from a prepaid pack, so it shows the balance and the runway in episodes.
+    Groq and Gemini are free tiers with a daily token cap, so they show tokens used against the cap
+    and no balance, because there is no balance to show.
+    """
+    used = provider_usage(hours)
+    lines = []
+    sarv = used.get("sarvam", {"calls": 0, "tokens": 0})
+    days, episodes = runway(m)
+    lines.append("Sarvam · %.2f credits · about %s episodes" % (
+        m["left"], ("%d" % episodes) if episodes else "?"))
+    if "gemini" in used:
+        lines.append("Gemini · free tier · %s tokens today · no balance" % "{:,}".format(used["gemini"]["tokens"]))
+    if "groq" in used:
+        lines.append("Groq · free tier · %s of 200,000 tokens today" % "{:,}".format(used["groq"]["tokens"]))
+    return lines
+
+
+def full_breakdown():
+    """The expanded form, sent when he types "credits": every provider, who uses it, what it costs,
+    what stops when it runs out."""
+    m = money()
+    days, episodes = runway(m)
+    used = provider_usage()
+    anchor = m["anchor"] or {}
+    lines = ["<b>Credits, full breakdown</b>", ""]
+    lines.append("<b>Sarvam</b> · %.2f credits left (prepaid, 1 credit = 1 rupee)" % m["left"])
+    lines.append("  read from his %s figure minus Rs %.2f billed since" % (
+        (m["as_of"].strftime("%d %b %H:%M") if m["as_of"] else "anchor"), m["spent_since"]))
+    lines.append("  used by: 0a-draft (reviewer, fallback writer), 0-daily (voice), 7-script-duel, 3-voice, 9-reviewer-selftest, 6-grow-seeds fallback")
+    lines.append("  burn: about Rs 0.03 a draft for the reviewer, about Rs 1.47 an episode for the voice")
+    lines.append("  runway: about %s episodes" % (("%d" % episodes) if episodes else "?"))
+    lines.append("  expiry: %s" % ("none recorded; the anchor note says credits do not expire, unverified on Sarvam's side"
+                                   if not anchor.get("expires_on") else anchor.get("expires_on")))
+    lines.append("  if it runs out: no voice and no reviewer, so no episode can be finished")
+    lines.append("")
+    lines.append("<b>Groq</b> · free tier, 200,000 tokens and 1,000 requests a day")
+    lines.append("  used by: 6-grow-seeds (the panel), 7-script-duel (cross-review), 9-burn-probe")
+    lines.append("  today: %s tokens, %d calls" % ("{:,}".format(used.get("groq", {}).get("tokens", 0)),
+                                                   used.get("groq", {}).get("calls", 0)))
+    lines.append("  if it runs out: the seed factory yields less and the cross-review disappears")
+    lines.append("")
+    lines.append("<b>Gemini</b> · free tier, no balance")
+    lines.append("  used by: 0a-draft (the writer), 6-grow-seeds, 7-script-duel, 9-burn-probe")
+    lines.append("  today: %s tokens, %d calls" % ("{:,}".format(used.get("gemini", {}).get("tokens", 0)),
+                                                   used.get("gemini", {}).get("calls", 0)))
+    lines.append("  if it runs out: the writer falls back to Sarvam and drafting starts costing money")
+    lines.append("")
+    lines.append("<b>YouTube upload</b> · the Apps Script poster in his Google account")
+    lines.append("  quota is not visible to me; default is 10,000 units a day and one upload is about 1,600")
+    lines.append("  if it runs out: the poster refuses the upload and the post fails")
+    lines.append("")
+    lines.append("<b>Notion, Telegram, Wikimedia Commons</b> · free, no credits")
+    lines.append("<b>GitHub Actions</b> · private repo, minutes are billable in principle; the API reports none to this token, so I cannot read it")
+    return "\n".join(lines)
+
+
 def dashboard_text():
     m, c = money(), counts()
     days, episodes = runway(m)
@@ -191,16 +266,15 @@ def dashboard_text():
         anchor_age = " (balance computed from his %s reading, %.0f h old)" % (
             m["as_of"].strftime("%d %b %H:%M"), age) if age >= 12 else ""
     order = ", ".join(str(e.get("dir", "")).split("/")[-1] for e in c["queued"]) or "none"
+    per = provider_lines(m)
     lines = [
         "<b>Bharat Unfolded · %s</b>" % now().strftime("%d %b, %H:%M"),
         "Seeds unused: %d" % c["seeds"],
         "Scripts drafted, waiting on nothing: %d" % c["waiting"],
         "Queued for production: %d (%s)" % (c["queued"] and len(c["queued"]) or 0, order),
         "Posted to date: %d" % c["posted"],
-        "Credits used last 24h: Rs %.2f" % m["spent_24h"],
-        "Credits left: Rs %.2f%s" % (m["left"], anchor_age),
+    ] + per + [
         "Runway: %s" % ("about %d episodes (%d days)" % (episodes, days) if days else "not measurable yet"),
-        "Free-tier tokens last 24h: %s" % ("{:,}".format(m["free_tokens"]) if m["free_tokens"] else "0"),
     ]
     return "\n".join(lines), m, c
 
@@ -235,6 +309,12 @@ def main():
     dry = "--dry-run" in sys.argv
     if "--dashboard" in sys.argv:
         text, m, c = dashboard_text()
+        print(text)
+        if not dry:
+            send(text)
+        return 0
+    if "--credits" in sys.argv:
+        text = full_breakdown()
         print(text)
         if not dry:
             send(text)
