@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -110,13 +111,23 @@ def updates(tok, offset):
     url = f"https://api.telegram.org/bot{tok}/getUpdates?limit=100&timeout=0"
     if offset:
         url += f"&offset={offset}"
-    try:
-        with urllib.request.urlopen(url, timeout=30) as r:
-            data = json.load(r)
-    except urllib.error.HTTPError as e:
-        return None, f"getUpdates returned HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}"
-    except Exception as e:
-        return None, f"getUpdates failed: {e}"
+    # Telegram drops connections now and then ("connection reset by peer"), and a run that gives up
+    # on the first one neither reads his reply nor lets the expiry step's work be seen. One retry.
+    last = ""
+    for attempt in (1, 2):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                data = json.load(r)
+            break
+        except urllib.error.HTTPError as e:
+            return None, f"getUpdates returned HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}"
+        except Exception as e:
+            last = str(e)
+            if attempt == 1:
+                print(f"getUpdates failed ({last}); retrying once")
+                time.sleep(5)
+    else:
+        return None, f"getUpdates failed: {last}"
     if not data.get("ok"):
         return None, f"getUpdates said: {data.get('description')}"
     return data.get("result") or [], ""
