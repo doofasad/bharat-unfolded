@@ -27,7 +27,8 @@ for j, i in enumerate(sorted(ov)):
     out = f"[v{j}]"
     fc.append(f"{last}[ov{j}]overlay=0:0:enable='between(t,{st:.3f},{en:.3f})'{out}")
     last = out
-_P,_C=SP.x264(SP.scale_of(json.load(open(os.path.join(d,"meta.json"),encoding="utf-8"))))
+_M=json.load(open(os.path.join(d,"meta.json"),encoding="utf-8"))
+_P,_C=SP.x264(SP.scale_of(_M), _M.get("crf"))
 cmd += ["-filter_complex", ";".join(fc), "-map", last, "-c:v","libx264","-preset",_P,"-crf",str(_C),"-pix_fmt","yuv420p", os.path.join(B,"comp.mp4")] if fc else ["-c","copy", os.path.join(B,"comp.mp4")]
 subprocess.run(cmd, check=True)
 voice = os.path.join(B, "voice.wav")
