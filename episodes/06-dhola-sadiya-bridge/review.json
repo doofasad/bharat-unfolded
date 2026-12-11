@@ -1,0 +1,87 @@
+{
+ "episode": "06-dhola-sadiya-bridge",
+ "verdict": "pass",
+ "score": 92,
+ "pass_score": 80,
+ "attempt": 2,
+ "reviewed_at": "2026-12-11T11:05:50+05:30",
+ "script_sha": "9bbe9158462bcb34",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script accurately follows the facts and the brief's angle, but line 5 is flagged as flat because it recites the project's length without conveying the human stakes or the obstacle."
+ },
+ "deductions": {
+  "model:flat": 8
+ },
+ "flags": [
+  {
+   "line": 5,
+   "kind": "model:flat",
+   "why": "This line lists the project length (28.50 km) as a property without explaining the human impact or the obstacle it overcame, making it flat."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 66,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 16,
+    "model:dry": 8,
+    "model:off_angle": 10
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately conveys the time and distance saved but drifts into dry specification recitations in the middle and loses the human angle in the final line."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "model:spec",
+     "why": "The line is a dry recitation of the bridge's length (9.15 km) and its superlative status as India's longest river bridge, serving only as a specification sheet."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "The line recites the total project length (28.50 km) as a property, functioning as a specification."
+    },
+    {
+     "line": 6,
+     "kind": "model:dry",
+     "why": "This line attempts to introduce the human stakes of the six-hour detour but is too vague and generic, failing to deliver a compelling reason to keep watching."
+    },
+    {
+     "line": 8,
+     "kind": "model:off_angle",
+     "why": "The brief's angle is the six-hour detour turned into a one-hour drive; this line shifts to generic modern engineering benefits without mentioning the time saved or the specific human impact of the detour."
+    }
+   ],
+   "script_sha": "126322900a64d482",
+   "at": "2026-12-11T11:05:46+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 92,
+   "verdict": "pass",
+   "deductions": {
+    "model:flat": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately follows the facts and the brief's angle, but line 5 is flagged as flat because it recites the project's length without conveying the human stakes or the obstacle."
+   },
+   "flags": [
+    {
+     "line": 5,
+     "kind": "model:flat",
+     "why": "This line lists the project length (28.50 km) as a property without explaining the human impact or the obstacle it overcame, making it flat."
+    }
+   ],
+   "script_sha": "9bbe9158462bcb34",
+   "at": "2026-12-11T11:05:50+05:30"
+  }
+ ]
+}

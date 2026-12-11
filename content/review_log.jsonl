@@ -11,3 +11,5 @@
 {"at": "2026-12-10T17:17:55+05:30", "episode": "04-mumbai-trans-harbour-link", "attempt": 6, "score": 100, "verdict": "pass", "hard": [], "soft": {}, "model": "sarvam-105b"}
 {"at": "2026-12-11T09:32:50+05:30", "episode": "05-bogibeel-bridge", "attempt": 2, "score": 100, "verdict": "fail", "hard": ["model:unsupported", "model:unsupported"], "soft": {}, "model": "sarvam-105b"}
 {"at": "2026-12-11T09:32:53+05:30", "episode": "05-bogibeel-bridge", "attempt": 3, "score": 100, "verdict": "pass", "hard": [], "soft": {}, "model": "sarvam-105b"}
+{"at": "2026-12-11T11:05:46+05:30", "episode": "06-dhola-sadiya-bridge", "attempt": 1, "score": 66, "verdict": "fail", "hard": [], "soft": {"model:spec": 16, "model:dry": 8, "model:off_angle": 10}, "model": "sarvam-105b"}
+{"at": "2026-12-11T11:05:50+05:30", "episode": "06-dhola-sadiya-bridge", "attempt": 2, "score": 92, "verdict": "pass", "hard": [], "soft": {"model:flat": 8}, "model": "sarvam-105b"}

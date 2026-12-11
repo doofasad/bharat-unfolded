@@ -1,0 +1,91 @@
+{
+ "checked_at": "2026-12-11T05:35:59Z",
+ "facts": [
+  {
+   "claim": "The Dhola-Sadiya bridge over the Lohit in Assam is 9.15 km long, India's longest river bridge, and was inaugurated on 26 May 2017",
+   "value": "9.15",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-indias-longest-bridge-in-assam-addresses-public-meeting-at-dhola/",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "It connects Assam with Arunachal Pradesh, and it crosses the Lohit, a tributary of the Brahmaputra",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dhola%E2%80%93Sadiya_Bridge",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "It is named after Bhupen Hazarika, the Assamese singer and filmmaker",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dhola%E2%80%93Sadiya_Bridge",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-indias-longest-river-bridge-inaugurated-by-pm-modi/article62071867.ece",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "It cuts the journey between Assam and Arunachal Pradesh from about six hours to one hour, saving about 165 km",
+   "value": "165",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1490735",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "Total project length including approach roads is 28.50 km",
+   "value": "28.50",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1490735",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/dhola-sadiya-bridge-10-things-to-know/article18582536.ece",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}
