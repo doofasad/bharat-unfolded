@@ -1,0 +1,184 @@
+{
+ "episode": "08-signature-bridge",
+ "verdict": "fail",
+ "score": 74,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-11T16:10:44+05:30",
+ "script_sha": "3bb91831dc6cfc06",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Lines 1 and 4 introduce unsupported past travel difficulties, lines 5 and 7 drift into dry specifications, and the script fails to carry the brief's angle of the bridge as a viewing landmark."
+ },
+ "deductions": {
+  "model:spec": 16,
+  "model:off_angle": 10
+ },
+ "flags": [
+  {
+   "line": 1,
+   "kind": "model:unsupported",
+   "why": "The fact does not mention that crossing the Yamuna was a tiring journey; it is an unsupported premise about the past situation."
+  },
+  {
+   "line": 4,
+   "kind": "model:unsupported",
+   "why": "The facts do not mention taking a boat or a long detour before; this is an unsupported claim about past travel."
+  },
+  {
+   "line": 5,
+   "kind": "model:spec",
+   "why": "The line strings together the length (675 meters) purely as a property/measurement without explaining what problem it solved for people or why it matters."
+  },
+  {
+   "line": 7,
+   "kind": "model:spec",
+   "why": "The line lists structural steel weight (5800 tonne) as a property of the structure without connecting it to a human problem or the people who built it."
+  },
+  {
+   "line": 8,
+   "kind": "model:off_angle",
+   "why": "The brief's angle is that the bridge is built to be looked at, not just driven over; this line states that but the script never delivers on the human angle of viewing/tourism in the middle lines, making it off_angle."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 84,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 8,
+    "model:dry": 8
+   },
+   "hard": [
+    "model:unsupported",
+    "model:drift",
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens with an unsupported claim about travel habits, adds an unsupported opening date, makes an unsupported superlative, includes a spec-style measurement line, and ends on a dry, unsupported praise line."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention any change in how Delhiites travel or that the journey is no longer just about crossing; it claims a habitual shift ('अब सिर्फ... नहीं बचा है') not supported by the facts."
+    },
+    {
+     "line": 3,
+     "kind": "model:drift",
+     "why": "The fact states the bridge is 675 meters long but does not mention when it opened; adding the year 2018 is an unsupported date."
+    },
+    {
+     "line": 4,
+     "kind": "model:unsupported",
+     "why": "The facts do not support the claim that it is India's first such bridge; 'first' is an unsupported superlative."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement (5800 tonne structural steel) without explaining what happened, who it affected, or why it matters."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "The line offers praise ('इंजीनियरिंग और कला का ऐसा मेल') but lacks a problem, obstacle, surprise, or human impact to give the viewer a reason to keep watching."
+    }
+   ],
+   "script_sha": "5cfcf039e1499f50",
+   "at": "2026-12-11T16:10:35+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 51,
+   "verdict": "fail",
+   "deductions": {
+    "dry_script": 15,
+    "model:spec": 24,
+    "model:off_angle": 10
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 3, 5, and 7 are flagged as spec for reciting measurements without stakes, and line 8 is flagged as off_angle for missing the brief's focus on the bridge as an architectural spectacle."
+   },
+   "flags": [
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    },
+    {
+     "line": 3,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement (675 meters) without connecting it to a problem, person, or impact."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement (154 m) and a capability without connecting it to a problem or impact."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement (5800 tonne) without connecting it to a problem or impact."
+    },
+    {
+     "line": 8,
+     "kind": "model:off_angle",
+     "why": "States the tilted structure makes it different, but misses the brief's angle of it being built to be looked at rather than just driven over, and lacks human stakes."
+    }
+   ],
+   "script_sha": "1c13a00aa04bbfed",
+   "at": "2026-12-11T16:10:38+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 74,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 16,
+    "model:off_angle": 10
+   },
+   "hard": [
+    "model:unsupported",
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 1 and 4 introduce unsupported past travel difficulties, lines 5 and 7 drift into dry specifications, and the script fails to carry the brief's angle of the bridge as a viewing landmark."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The fact does not mention that crossing the Yamuna was a tiring journey; it is an unsupported premise about the past situation."
+    },
+    {
+     "line": 4,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention taking a boat or a long detour before; this is an unsupported claim about past travel."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "The line strings together the length (675 meters) purely as a property/measurement without explaining what problem it solved for people or why it matters."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line lists structural steel weight (5800 tonne) as a property of the structure without connecting it to a human problem or the people who built it."
+    },
+    {
+     "line": 8,
+     "kind": "model:off_angle",
+     "why": "The brief's angle is that the bridge is built to be looked at, not just driven over; this line states that but the script never delivers on the human angle of viewing/tourism in the middle lines, making it off_angle."
+    }
+   ],
+   "script_sha": "3bb91831dc6cfc06",
+   "at": "2026-12-11T16:10:44+05:30"
+  }
+ ]
+}

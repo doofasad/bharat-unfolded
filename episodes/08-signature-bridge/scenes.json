@@ -1,0 +1,148 @@
+[
+ {
+  "photo": "aerial_view_of_signature_bridge_road_and.png",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Narendra Modi (CC BY 3.0)",
+  "overlay": {
+   "type": "title",
+   "main": "सिग्नेचर ब्रिज",
+   "sub": "यमुना नदी"
+  }
+ },
+ {
+  "photo": "aerial_view_of_signature_bridge_and_rail.png",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Narendra Modi (CC BY 3.0)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 675.0,
+     "decimals": 0,
+     "unit": "meters",
+     "label": ""
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 154.0,
+     "decimals": 0,
+     "unit": "m",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "photo": "delhi_signature_bridge_02_rampe_2016_gje.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
+ },
+ {
+  "photo": "delhi_signature_bridge_04_rampe_kiosk_20.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
+ },
+ {
+  "photo": "aerial_view_of_signature_bridge_road_and.png",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Narendra Modi (CC BY 3.0)"
+ },
+ {
+  "photo": "aerial_view_of_signature_bridge_and_rail.png",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Narendra Modi (CC BY 3.0)"
+ },
+ {
+  "photo": "delhi_signature_bridge_02_rampe_2016_gje.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)",
+  "overlay": {
+   "type": "stamp",
+   "text": "डिज़ाइन"
+  }
+ },
+ {
+  "photo": "delhi_signature_bridge_04_rampe_kiosk_20.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
+ },
+ {
+  "photo": "aerial_view_of_signature_bridge_road_and.png",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]
