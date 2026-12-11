@@ -29,9 +29,16 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-QUEUE = os.path.join(ROOT, "content", "queue.json")
-STATE = os.path.join(ROOT, "content", "state.json")
-TOPICS = os.path.join(ROOT, "content", "topics")
+# QUEUE_PATH and STATE_PATH exist so a test can never write the real queue: on 11 Dec 2026 a local
+# test of the skip path marked a live episode skipped because this file ignored the variable the rest
+# of the tools honour. If the variable names a file that is not there, this exits loudly instead of
+# quietly falling back to production state.
+QUEUE = os.environ.get("QUEUE_PATH") or os.path.join(ROOT, "content", "queue.json")
+STATE = os.environ.get("STATE_PATH") or os.path.join(ROOT, "content", "state.json")
+TOPICS = os.environ.get("TOPICS_PATH") or os.path.join(ROOT, "content", "topics")
+if os.environ.get("QUEUE_PATH") and not os.path.exists(QUEUE):
+    raise SystemExit("FAIL: QUEUE_PATH is set to %s but that file does not exist; refusing to touch "
+                     "the real queue" % QUEUE)
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 FILES = ("script.json", "meta.json", "scenes.json")
 

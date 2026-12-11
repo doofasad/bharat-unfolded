@@ -1,19 +1,24 @@
 """One place for the render size.
 
-1 = 1080x1920, 2 = 2160x3840 (4K). meta.json carries "scale": 2 for a 4K episode; an episode without
-that key stays at 1080x1920, so an episode already rendered keeps the size it was built at (Atal Setu,
-04, posts at 1080x1920). Every geometry constant in the renderer is written for 1080x1920 and multiplied
-by the scale, so one number switches the whole look.
+2 = 2160x3840 (4K) and 1 = 1080x1920. 4K is the default: an episode whose meta.json says nothing about
+scale renders at 4K, because the owner's standard is 4K and a default of 1 meant every episode built
+before the writer started writing "scale": 2 came out at 1080x1920 without anyone deciding that.
+An episode that was already built at 1080x1920 keeps it by carrying "scale": 1 explicitly; that is the
+only way to opt out. Every geometry constant in the renderer is written for 1080x1920 and multiplied by
+the scale, so one number switches the whole look.
 """
 BASE_W, BASE_H, FPS = 1080, 1920, 30
 
 
+DEFAULT_SCALE = 2          # 4K. See the module docstring: this used to be 1, and that was a bug.
+
+
 def scale_of(meta):
     try:
-        k = int((meta or {}).get("scale", 1))
+        k = int((meta or {}).get("scale", DEFAULT_SCALE))
     except (TypeError, ValueError):
-        k = 1
-    return k if k in (1, 2, 3) else 1
+        k = DEFAULT_SCALE
+    return k if k in (1, 2, 3) else DEFAULT_SCALE
 
 
 def size(meta):

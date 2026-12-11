@@ -94,6 +94,64 @@ def line_for(status, directory, reason, attempt, maximum, retries, posts_on):
     raise SystemExit("unknown status %r" % status)
 
 
+INSTINCT_WA = "16508702892"
+
+
+def share_url(context):
+    """A wa.me deep link that opens his WhatsApp thread with Instinct, the message already composed.
+
+    A URL button, not a callback: there is no route from Telegram into his WhatsApp thread that does
+    not involve him pressing send, and a callback that pretended otherwise would be worse than a link.
+    """
+    import urllib.parse
+    return "https://wa.me/%s?text=%s" % (INSTINCT_WA, urllib.parse.quote(str(context)[:1200]))
+
+
+def share_button(context):
+    return {"text": "Share with Instinct", "url": share_url(context)}
+
+
+def context_block(status, directory, reason, attempt, maximum, retries, run_id):
+    """What Instinct needs to act without asking: date, title and number, status, time, run, link."""
+    title = short_title(directory) if directory else "-"
+    num = os.path.basename(str(directory).rstrip("/")).split("-")[0] if directory else "-"
+    lines = ["%s · %s (#%s)" % (now().strftime("%d %b"), title, num),
+             "status: %s at %s" % (status, now().strftime("%-I:%M%p").lower()),
+             "run: %s" % (run_id or os.environ.get("GITHUB_RUN_ID") or "-")]
+    if reason:
+        lines.append("reason: %s" % str(reason)[:120])
+    if status == "retry":
+        lines.append("attempt: %s of %s" % (attempt, maximum))
+    if retries:
+        lines.append("retries: %s" % retries)
+    try:
+        import json as _j
+        q = _j.load(open(os.path.join(ROOT, "content", "queue.json"), encoding="utf-8"))
+        row = [e for e in q.get("episodes", []) if str(e.get("dir", "")).rstrip("/") == str(directory).rstrip("/")]
+        if row and row[0].get("video_url"):
+            lines.append("video: %s" % row[0]["video_url"])
+    except Exception:
+        pass
+    return "\n".join(lines)
+
+
+def keyboard_for(status, directory):
+    """The buttons that sit under each line. Share with Instinct is on every one of them, as a URL
+    button, because no route from Telegram into his WhatsApp thread exists without him pressing send.
+    """
+    slug = os.path.basename(str(directory).rstrip("/")) if directory else ""
+    rows = []
+    if status == "failed" and slug:
+        rows.append([{"text": "Retry now", "callback_data": "retry:" + slug},
+                     {"text": "Skip to next", "callback_data": "skip:" + slug}])
+    if status == "miss":
+        rows.append([{"text": "Post now", "callback_data": "postnow"}])
+    ctx = context_block(status, directory, arg("--reason"), arg("--attempt"), arg("--max"),
+                        int(arg("--retries", "0") or 0), os.environ.get("GITHUB_RUN_ID"))
+    rows.append([share_button(ctx)])
+    return {"inline_keyboard": rows}
+
+
 def main():
     status = arg("--status")
     if status not in ICON:
@@ -104,7 +162,7 @@ def main():
     print(text)
     if "--dry-run" in sys.argv:
         return 0
-    ok, detail = rl.telegram(text)
+    ok, detail = rl.telegram(text, reply_markup=keyboard_for(status, arg("--dir")))
     if not ok:
         print("line not sent: " + detail, file=sys.stderr)
         return 3

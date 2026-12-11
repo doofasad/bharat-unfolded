@@ -299,11 +299,16 @@ def alert_texts():
     return out, m
 
 
-DASHBOARD_KEYS = {"inline_keyboard": [[
-    {"text": "Credits", "callback_data": "credits"},
-    {"text": "Queue", "callback_data": "queue"},
-    {"text": "Next up", "callback_data": "next"},
-]]}
+def dashboard_keys(text):
+    """Three buttons and the share link. The share button carries the dashboard itself, so a tap
+    opens WhatsApp with the whole block composed and he only has to send."""
+    import notify_line
+    return {"inline_keyboard": [[
+        {"text": "Credits", "callback_data": "credits"},
+        {"text": "Queue", "callback_data": "queue"},
+        {"text": "Next up", "callback_data": "next"},
+    ], [notify_line.share_button(notify_line.context_block("dashboard", "", "", None, None, 0,
+                                                           os.environ.get("GITHUB_RUN_ID")) + "\n\n" + text)]]}
 
 
 def send(text, markup=None):
@@ -318,7 +323,7 @@ def main():
         text, m, c = dashboard_text()
         print(text)
         if not dry:
-            send(text, DASHBOARD_KEYS)
+            send(text, dashboard_keys(text))
         return 0
     if "--credits" in sys.argv:
         text = full_breakdown()
