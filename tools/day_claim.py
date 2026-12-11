@@ -18,7 +18,10 @@ State file: content/day-claim.json
 
 Exit codes: 0 free / claim won, 3 posted or held by someone else, 4 the claim could not be pushed.
 
-Usage: python3 tools/day_claim.py check | claim [--by NAME] | release [--by NAME]
+Usage: python3 tools/day_claim.py check | claim [--by NAME] | release [--by NAME] | abandon [--by NAME]
+
+  release  the post happened: the claim is finished and marked posted
+  abandon  the run failed: the day goes back to free at once, so a retry does not wait 90 minutes
 """
 import json
 import os
@@ -54,6 +57,11 @@ def posted_today():
 def claim_state():
     c = load(CLAIM, {})
     if c.get("date") != now().strftime("%Y-%m-%d"):
+        return None
+    # A finished claim holds nothing. Before 11 Dec 2026 a failed run called release, which wrote
+    # state "posted", and every later attempt for the next 90 minutes was told another run held the
+    # day. A claim only blocks while it is still in progress.
+    if c.get("state") in ("posted", "free"):
         return None
     try:
         at = datetime.fromisoformat(str(c.get("at")))
@@ -118,6 +126,15 @@ def cmd_release(by):
     return 0
 
 
+def cmd_abandon(by):
+    """Give the day back after a failure, so the next attempt can start at once instead of waiting out
+    the 90 minute staleness timeout. This is not the same as release: nothing was posted."""
+    write_claim("free", by)
+    push_claim("claim: %s gave today's claim back after a failure" % by)
+    print("claim abandoned as free; the day can be claimed again now")
+    return 0
+
+
 def main():
     args = [a for a in sys.argv[1:]]
     by = os.environ.get("GITHUB_RUN_ID") or os.environ.get("USER") or "pipeline"
@@ -130,6 +147,8 @@ def main():
         return cmd_claim(by)
     if cmd == "release":
         return cmd_release(by)
+    if cmd == "abandon":
+        return cmd_abandon(by)
     print(__doc__)
     return 2
 

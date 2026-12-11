@@ -371,7 +371,9 @@ jobs:
                 ;;
             esac
           fi
-          python3 tools/day_claim.py release --by "run-${{ github.run_id }}" || true
+          # A failed run gives the day back rather than marking it posted, so the next attempt can go
+          # immediately instead of waiting out the 90 minute staleness timeout.
+          python3 tools/day_claim.py abandon --by "run-${{ github.run_id }}" || true
           case "$GATE" in
             validate|review|sources|photos|motion|quality|frame)
               python3 tools/queue.py mark-failed "$EP" "gate $GATE failed"
