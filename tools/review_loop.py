@@ -620,8 +620,8 @@ def cmd_notify(a):
     try:
         if notion_comment(page, text):
             sent.append("notion")
-    except Exception as e:
-        print("notion comment skipped: %s" % str(e)[:200])
+    except Exception as exc:            # not "e": this function's review entry is called e, and
+        print("notion comment skipped: %s" % str(exc)[:200])   # `as e` unbinds it after the block
     parts = split_message(full)
     ok, detail, ids = True, "", []
     for i, part in enumerate(parts, 1):
