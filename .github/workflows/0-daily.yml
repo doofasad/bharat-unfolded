@@ -257,6 +257,23 @@ jobs:
           name: "final-${{ steps.pick.outputs.slug }}"
           path: "${{ steps.pick.outputs.episode }}/final.mp4"
 
+      - name: Write the step log
+        # Runs whatever happened, because a failed run is exactly when the log matters. The lines come
+        # from the run's own step timings, so nothing has to be instrumented step by step, and the file
+        # is committed so it outlives the run's own log.
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          EP="${{ steps.pick.outputs.episode }}"
+          python3 tools/steplog.py --from-run "${{ github.run_id }}" --episode "$EP" || true
+          git config user.email "actions@github.com"; git config user.name "pipeline"
+          git add logs 2>/dev/null || true
+          git commit -m "logs: 0-daily ${{ github.run_id }}" || echo "nothing to commit"
+          git pull --rebase --autostash || true
+          git push || echo "log push skipped"
+
       - name: Report a failure
         if: failure() && steps.pick.outputs.episode != ''
         env:

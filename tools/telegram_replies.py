@@ -235,6 +235,21 @@ def dashboard_tap(tok, cb, verb, slug):
             text = "<b>Next up</b>\nnothing queued"
         edit_message(tok, chat, mid, text)
         return "showed the next script"
+    if verb == "logs":
+        answer_callback(tok, cb.get("id"), "Logs")
+        import steplog
+        rows = steplog.recent(8)
+        if not rows:
+            text = "<b>Logs</b>\nnothing has failed in the last %d days" % steplog.KEEP_DAYS
+        else:
+            lines = ["<b>Last failures</b>"]
+            for r in rows:
+                lines.append("%s · %s · %s · %s" % (str(r.get("ts"))[5:16].replace("T", " "),
+                                                    r.get("episode") or "-", r.get("step"),
+                                                    (r.get("detail") or "")[:90]))
+            text = "\n".join(lines)
+        edit_message(tok, chat, mid, text)
+        return "showed the last %d failure line(s)" % len(rows)
     if verb == "postnow":
         answer_callback(tok, cb.get("id"), "Posting now")
         edit_message(tok, chat, mid, "<b>Posting now</b>\nthe poster is starting; the day-claim decides whether this run posts")
@@ -373,7 +388,7 @@ def main():
                 print(f"ignored a button tap from chat {cchat} (the alerts go to {want})")
                 continue
             verb, _, slug = cb_data.partition(":")
-            if verb in ("credits", "queue", "next", "postnow", "retry", "skip"):
+            if verb in ("credits", "queue", "next", "postnow", "retry", "skip", "logs"):
                 print("dashboard tap: %s -> %s" % (verb, dashboard_tap(tok, cb, verb, slug)))
                 continue
             named = [e for e in rows

@@ -307,6 +307,7 @@ def dashboard_keys(text):
         {"text": "Credits", "callback_data": "credits"},
         {"text": "Queue", "callback_data": "queue"},
         {"text": "Next up", "callback_data": "next"},
+        {"text": "Logs", "callback_data": "logs"},
     ], [notify_line.share_button(notify_line.context_block("dashboard", "", "", None, None, 0,
                                                            os.environ.get("GITHUB_RUN_ID")) + "\n\n" + text)]]}
 
