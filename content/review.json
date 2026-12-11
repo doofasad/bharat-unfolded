@@ -79,6 +79,12 @@
    "approved_by": "gates",
    "note": "queued by the gates: validate, reviewer, sources, photos",
    "script_sha": "1e39aa78bfb9a553"
+  },
+  {
+   "dir": "episodes/14-bhakra-nangal",
+   "status": "failed",
+   "failed_at": "2026-12-11T21:24:23+05:30",
+   "note": "gate review failed"
   }
  ]
 }
