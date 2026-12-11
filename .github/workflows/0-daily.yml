@@ -27,10 +27,17 @@ on:
       force:
         description: "yes = allow this manual run even if something already posted today"
         default: "no"
+      rebuild:
+        description: "yes = ignore any finished build and render from scratch"
+        default: "no"
+      artifact_name:
+        description: "proof only: look for this artifact name instead of final-<slug>"
+        default: ""
 
 permissions:
   contents: write
   issues: write
+  actions: read        # the reuse step reads this workflow's own artifacts
 
 concurrency:
   group: bharat-daily
@@ -144,8 +151,38 @@ jobs:
             test -f "${{ steps.pick.outputs.episode }}/$f" || { echo "missing $f"; exit 1; }
           done
 
-      - name: Voice (Sarvam, one request per line)
+      - name: Reuse a finished build if one exists
+        # The same episode was rendered four times on 11 Dec 2026 because every retry went through this
+        # workflow from the top. If a previous run already uploaded final.mp4, take it and go straight to
+        # the post step. Every failure here is a rebuild, which is exactly what happened before this
+        # existed, so the worst case is the old behaviour and never a broken run.
+        id: reuse
         if: steps.pick.outputs.episode != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set +e
+          echo "used=no" >> "$GITHUB_OUTPUT"
+          EP="${{ steps.pick.outputs.episode }}"
+          if [ "${{ inputs.rebuild }}" = "yes" ]; then
+            echo "**Full build.** rebuild=yes was asked for, so no finished build is reused." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          ARGS=""
+          if [ -n "${{ inputs.artifact_name }}" ]; then ARGS="--artifact ${{ inputs.artifact_name }}"; fi
+          OUT="$(python3 tools/reuse_artifact.py "$EP" $ARGS 2>&1)"; rc=$?
+          printf '%s\n' "$OUT" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" -eq 0 ]; then
+            echo "used=yes" >> "$GITHUB_OUTPUT"
+            echo "**Reused a finished build.** Voice, render, assemble and the build gates were skipped; the post step runs next." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "**Rendering from scratch.** The reuse check found nothing usable, which is the normal path." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0
+
+      - name: Voice (Sarvam, one request per line)
+        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
         env:
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
         run: |
@@ -153,7 +190,7 @@ jobs:
           python3 tools/voice.py "${{ steps.pick.outputs.episode }}"
 
       - name: Render base scenes
-        if: steps.pick.outputs.episode != ''
+        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
         run: |
           echo render > "$RUNNER_TEMP/gate"
           EP="${{ steps.pick.outputs.episode }}"
@@ -161,31 +198,31 @@ jobs:
           for i in $(seq 0 $((N-1))); do python3 tools/render/engine.py "$EP" $i; done
 
       - name: Render overlays
-        if: steps.pick.outputs.episode != ''
+        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
         run: |
           echo overlays > "$RUNNER_TEMP/gate"
           python3 tools/render/overlays.py "${{ steps.pick.outputs.episode }}"
 
       - name: Gate 3 - motion
-        if: steps.pick.outputs.episode != ''
+        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
         run: |
           echo motion > "$RUNNER_TEMP/gate"
           python3 tools/motion_check.py "${{ steps.pick.outputs.episode }}"
 
       - name: Assemble final.mp4
-        if: steps.pick.outputs.episode != ''
+        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
         run: |
           echo build > "$RUNNER_TEMP/gate"
           python3 tools/render/build.py "${{ steps.pick.outputs.episode }}"
 
       - name: Gate 4 - quality
-        if: steps.pick.outputs.episode != ''
+        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
         run: |
           echo quality > "$RUNNER_TEMP/gate"
           python3 tools/quality_gate.py "${{ steps.pick.outputs.episode }}"
 
       - name: Gate 5 - frame level
-        if: steps.pick.outputs.episode != ''
+        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
         run: |
           echo frame > "$RUNNER_TEMP/gate"
           python3 tools/frame_gate.py "${{ steps.pick.outputs.episode }}"
