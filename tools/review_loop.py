@@ -559,6 +559,27 @@ QUEUE_PAGE_URL = os.environ.get(
     "NOTION_QUEUE_URL", "https://app.notion.com/p/Bharat-Unfolded-queue-4327b83d09cc8148bb96d39e11ecf932")
 
 
+def edit_message(tok, chat, message_id, text, markup=None):
+    """Edit an existing message instead of sending another one. Used by the status lines so one
+    episode owns one message that changes as it moves."""
+    tok = tok or os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not (tok and chat and message_id):
+        return False
+    body = {"chat_id": chat, "message_id": int(message_id), "text": text[:4000], "parse_mode": "HTML",
+            "disable_web_page_preview": True}
+    if markup:
+        body["reply_markup"] = markup
+    req = urllib.request.Request("https://api.telegram.org/bot%s/editMessageText" % tok,
+                                 data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return bool(json.load(r).get("ok"))
+    except Exception as e:
+        print("could not edit the message: %s" % str(e)[:160])
+        return False
+
+
 def episode_page_url(e):
     """The episode's own Notion page when it has one, else the queue page. A row that gains
     notion_url or notion_page_id gets the deeper link with no other change here."""

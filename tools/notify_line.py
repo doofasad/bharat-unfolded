@@ -26,6 +26,7 @@ Env: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (or the chat the bot already knows)
 """
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 
@@ -135,6 +136,52 @@ def context_block(status, directory, reason, attempt, maximum, retries, run_id):
     return "\n".join(lines)
 
 
+NOTIFY_STATE = os.path.join(ROOT, "content", "notify_state.json")
+
+
+def _state():
+    try:
+        with open(NOTIFY_STATE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_state(state):
+    try:
+        os.makedirs(os.path.dirname(NOTIFY_STATE), exist_ok=True)
+        with open(NOTIFY_STATE, "w", encoding="utf-8") as f:
+            json.dump(state, f, indent=1)
+    except OSError as e:
+        print("notify state not saved: %s" % str(e)[:120])
+
+
+def remember(directory, detail):
+    """Keep the message id of the line that owns this episode today, so later events edit it rather
+    than adding another message to the chat. One episode, one message."""
+    if not directory:
+        return
+    m = re.search(r"message (\d+)", str(detail or ""))
+    chat = re.search(r"chat (-?\d+)", str(detail or ""))
+    if not m:
+        return
+    state = _state()
+    state[os.path.basename(str(directory).rstrip("/"))] = {
+        "chat": chat.group(1) if chat else os.environ.get("TELEGRAM_CHAT_ID", ""),
+        "message_id": int(m.group(1)), "date": now().strftime("%Y-%m-%d"), "at": now().isoformat()}
+    _save_state(state)
+
+
+def owner_message(directory):
+    """The message this episode already owns today, or None."""
+    if not directory:
+        return None
+    row = _state().get(os.path.basename(str(directory).rstrip("/")))
+    if row and row.get("date") == now().strftime("%Y-%m-%d"):
+        return row
+    return None
+
+
 def keyboard_for(status, directory):
     """The buttons that sit under each line. Share with Instinct is on every one of them, as a URL
     button, because no route from Telegram into his WhatsApp thread exists without him pressing send.
@@ -162,7 +209,20 @@ def main():
     print(text)
     if "--dry-run" in sys.argv:
         return 0
-    ok, detail = rl.telegram(text, reply_markup=keyboard_for(status, arg("--dir")))
+    directory = arg("--dir")
+    markup = keyboard_for(status, directory)
+    owned = owner_message(directory)
+    if owned and owned.get("message_id"):
+        # the episode already has a message today: edit it instead of adding another line
+        ok = rl.edit_message(os.environ.get("TELEGRAM_BOT_TOKEN"), owned.get("chat"), owned["message_id"],
+                             text, markup)
+        detail = "edited message %s" % owned["message_id"]
+        if not ok:
+            ok, detail = rl.telegram(text, reply_markup=markup)
+    else:
+        ok, detail = rl.telegram(text, reply_markup=markup)
+    if ok:
+        remember(directory, detail)
     if not ok:
         print("line not sent: " + detail, file=sys.stderr)
         return 3
