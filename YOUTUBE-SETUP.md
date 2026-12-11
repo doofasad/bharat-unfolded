@@ -22,6 +22,9 @@ it needs makes the consent screen scarier and verification harder. Step 3 and st
 - One client secret exists and it is the one n8n uses. Google no longer displays existing secrets, the
   console only offers Add secret. Do not disable or delete it.
 - No JavaScript origins, no API keys, no service accounts.
+- The YouTube Data API v3 was **not enabled** on this project as of 11 Dec 2026: the first real upload
+  attempt was refused with `accessNotConfigured` and Google's own message named it. Step 4 is not a
+  formality, it is the switch that was off.
 - Repository secrets today: GEMINI_API_KEY, GROQ_API_KEY, NOTION_API_KEY, SARVAM_API_KEY,
   SHORTS_DRIVE_TOKEN, SHORTS_DRIVE_URL, TELEGRAM_BOT_TOKEN. None of the three YT_ values are set.
 
@@ -128,6 +131,15 @@ and no code is deployed.
 access token and uploads nothing. Green means the credentials work. A weekly run does the same every
 Monday and messages only if the token has stopped working.
 
+## Posting an episode that is already built
+
+If a run built the video and then failed at the poster, do not re-run 0-daily: it would render the same
+video again. `.github/workflows/5b-post-artifact.yml` takes the `final.mp4` out of the artifact an earlier
+run uploaded, posts it through the same `tools/post.py`, records the queue row and commits only
+`content/`. Inputs: the episode folder, the run id that owns the artifact, the artifact name
+(`final-<episode-slug>`), and `post=yes`. The video is fetched into the runner's temp directory and never
+enters the repository.
+
 ## When it stops working
 
 | What you see | What it means | What to do |
@@ -137,7 +149,7 @@ Monday and messages only if the token has stopped working.
 | `client_user_mismatch` | a Personal mode app was authorised by a different Google account than the one that created it | authorise with the creating account only |
 | `access_denied`, or an unverified-app screen you cannot pass | External project still in Testing | publish the app, then accept the warning |
 | `403 quotaExceeded` | the daily API quota | an upload costs 1600 units of 10,000, so a daily Short is far below it; this means something else is calling the API |
-| `403 accessNotConfigured` | the API is not enabled on the project | step 4 |
+| `403 accessNotConfigured` | the API is not enabled on the project | step 4; Google's message carries the exact enable link |
 | `401 invalid_client` | the secret in `YT_CLIENT_SECRET` was disabled or deleted | add a new secret (step 2) and replace the value |
 
 ## Rotating the token
