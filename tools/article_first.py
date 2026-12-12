@@ -298,7 +298,9 @@ def _made_filter():
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     import grow_seeds as gs
     subjects = gs.existing_subjects()
-    return lambda title: bool(gs.already_covered(title, subjects))
+    # strict: the pool is filtered before any model is asked, so a made subject slipping through
+    # costs a whole attempt. Over-filtering here costs nothing.
+    return lambda title: bool(gs.already_covered(title, subjects, strict=True))
 
 
 def build_cache(path=CACHE, depth=2, budget=4000, min_refs=MIN_REFS):

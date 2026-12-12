@@ -790,9 +790,15 @@ def existing_subjects():
     return [(label, signature(label)) for label in labels]
 
 
-def already_covered(title, subjects):
+def already_covered(title, subjects, strict=False):
     """The label this subject collides with, or None. A subject is the same one when the
-    distinctive words overlap by most of the shorter name."""
+    distinctive words overlap by most of the shorter name.
+
+    strict=True is for filtering a pool of candidates before any model is asked about them, where
+    over-filtering costs nothing and letting a made subject through costs a whole attempt. It uses the
+    loose rule: every distinctive word of a made label appearing in the candidate is enough. That is
+    how "Delhi Metro" is caught even though "Delhi" is common across the made-list.
+    """
     sig = signature(title)
     if not sig:
         return None
@@ -806,6 +812,8 @@ def already_covered(title, subjects):
         shared = sig & other
         if not shared:
             continue
+        if strict and other <= sig:
+            return label
         # Two shared distinctive words are the bar. One word was enough before, and on 12 Dec 2026
         # that rejected "Uttarakhand tunnel rescue" as a duplicate of a Kolkata Metro episode, and
         # "ITO Barrage" as a duplicate of Delhi Metro, purely because a common word appeared in both.
