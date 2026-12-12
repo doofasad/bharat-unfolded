@@ -1,13 +1,13 @@
 [
  {
-  "photo": "verified_01_delhi_signature_bridge_10_under_constrction_.jpg",
+  "photo": "delhi_signature_bridge_12_under_construction.jpg",
   "kb": {
-   "z0": 1.0,
-   "z1": 1.18,
+   "z0": 1.27,
+   "z1": 1.36,
    "fx": 0.5,
-   "fy": 0.5,
+   "fy": 0.39,
    "tx": 0.5,
-   "ty": 0.5
+   "ty": 0.39
   },
   "dim": 15,
   "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)",
@@ -18,7 +18,7 @@
   }
  },
  {
-  "photo": "delhi_signature_bridge_12_under_construction.jpg",
+  "photo": "verified_03_delhi_signature_bridge_22_under_constrction_.jpg",
   "kb": {
    "z0": 1.27,
    "z1": 1.36,
@@ -52,7 +52,7 @@
   }
  },
  {
-  "photo": "verified_03_delhi_signature_bridge_22_under_constrction_.jpg",
+  "photo": "delhi_signature_bridge_12_under_construction.jpg",
   "kb": {
    "z0": 1.27,
    "z1": 1.36,
@@ -65,14 +65,14 @@
   "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
  },
  {
-  "photo": "verified_01_delhi_signature_bridge_10_under_constrction_.jpg",
+  "photo": "verified_03_delhi_signature_bridge_22_under_constrction_.jpg",
   "kb": {
-   "z0": 1.14,
-   "z1": 1.02,
+   "z0": 1.27,
+   "z1": 1.36,
    "fx": 0.5,
-   "fy": 0.5,
+   "fy": 0.39,
    "tx": 0.5,
-   "ty": 0.5
+   "ty": 0.39
   },
   "dim": 15,
   "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
@@ -104,14 +104,14 @@
   "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
  },
  {
-  "photo": "verified_01_delhi_signature_bridge_10_under_constrction_.jpg",
+  "photo": "delhi_signature_bridge_12_under_construction.jpg",
   "kb": {
-   "z0": 1.02,
-   "z1": 1.16,
+   "z0": 1.27,
+   "z1": 1.36,
    "fx": 0.5,
-   "fy": 0.5,
+   "fy": 0.39,
    "tx": 0.5,
-   "ty": 0.5
+   "ty": 0.39
   },
   "dim": 15,
   "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)",
@@ -121,7 +121,7 @@
   }
  },
  {
-  "photo": "delhi_signature_bridge_12_under_construction.jpg",
+  "photo": "verified_03_delhi_signature_bridge_22_under_constrction_.jpg",
   "kb": {
    "z0": 1.27,
    "z1": 1.36,
@@ -134,7 +134,7 @@
   "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
  },
  {
-  "photo": "verified_03_delhi_signature_bridge_22_under_constrction_.jpg",
+  "photo": "delhi_signature_bridge_12_under_construction.jpg",
   "kb": {
    "z0": 1.27,
    "z1": 1.36,
