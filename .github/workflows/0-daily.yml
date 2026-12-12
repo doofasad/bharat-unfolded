@@ -25,7 +25,7 @@ on:
         description: "yes = publish after the gates pass, no = build and stop"
         default: "yes"
       force:
-        description: "yes = allow this manual run even if something already posted today"
+        description: "yes = run build despite the day guard; the upload ledger still blocks duplicates"
         default: "no"
       rebuild:
         description: "yes = ignore any finished build and render from scratch"
