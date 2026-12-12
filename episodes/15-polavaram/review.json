@@ -1,0 +1,268 @@
+{
+ "episode": "15-polavaram",
+ "verdict": "fail",
+ "score": 74,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-12T10:51:17+05:30",
+ "script_sha": "a537355e34dfa4ac",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script accurately reports the facts but becomes dry in line 7 and flat/speculative in line 8 by focusing on measurements rather than the human stakes of the project."
+ },
+ "deductions": {
+  "photo_repeat": 10,
+  "model:dry": 8,
+  "model:spec": 8
+ },
+ "flags": [
+  {
+   "line": 3,
+   "kind": "photo_repeat",
+   "why": "scene 3 uses abandoned_house_near_polavaram_project.jpg again, 2 scenes after scene 1"
+  },
+  {
+   "line": 4,
+   "kind": "photo_repeat",
+   "why": "scene 4 uses aqueduct_on_polavaram_canal_near_eluru_m.jpg again, 2 scenes after scene 2"
+  },
+  {
+   "line": 5,
+   "kind": "photo_repeat",
+   "why": "scene 5 uses abandoned_house_near_polavaram_project.jpg again, 2 scenes after scene 3"
+  },
+  {
+   "line": 6,
+   "kind": "photo_repeat",
+   "why": "scene 6 uses aqueduct_on_polavaram_canal_near_eluru_m.jpg again, 2 scenes after scene 4"
+  },
+  {
+   "line": 7,
+   "kind": "photo_repeat",
+   "why": "scene 7 uses abandoned_house_near_polavaram_project.jpg again, 2 scenes after scene 5"
+  },
+  {
+   "line": 8,
+   "kind": "photo_repeat",
+   "why": "scene 8 uses aqueduct_on_polavaram_canal_near_eluru_m.jpg again, 2 scenes after scene 6"
+  },
+  {
+   "line": 7,
+   "kind": "model:dry",
+   "why": "States engineers prepared to hold water despite the obstacle, but lacks the human stakes or problem context required by the series style."
+  },
+  {
+   "line": 8,
+   "kind": "model:spec",
+   "why": "Strings measurements together (41 metres) without stating the human impact or problem it solves."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 66,
+   "verdict": "fail",
+   "deductions": {
+    "photo_repeat": 10,
+    "model:spec": 24
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens with an unsupported vague hook, and lines 4, 5, and 8 are flagged as spec because they only recite measurements without narrative context, though the overall story about the project's difficulties is accurate."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses abandoned_house_near_polavaram_project.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses aqueduct_on_polavaram_canal_near_eluru_m.jpg again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses abandoned_house_near_polavaram_project.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses aqueduct_on_polavaram_canal_near_eluru_m.jpg again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses abandoned_house_near_polavaram_project.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses aqueduct_on_polavaram_canal_near_eluru_m.jpg again, 2 scenes after scene 6"
+    },
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The brief's angle is about moving water between river basins, but the hook only states a vague dream of connecting rivers without mentioning the inter-basin transfer or the Polavaram project."
+    },
+    {
+     "line": 4,
+     "kind": "model:spec",
+     "why": "The line exists only to recite the river width measurement of 300 m without explaining what happened or why it matters."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "The line exists only to recite the bedrock depth measurement of 30 m without explaining what happened or why it matters."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "The line exists only to recite the 41 metres measurement of the cofferdam without explaining what happened or why it matters."
+    }
+   ],
+   "script_sha": "3a72cccaa3eead5c",
+   "at": "2026-12-12T10:51:12+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 58,
+   "verdict": "fail",
+   "deductions": {
+    "photo_repeat": 10,
+    "model:spec": 24,
+    "model:dry": 8
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 1, 4, 5, and 8 contain unsupported superlatives or spec-style measurements, and line 7 is dry as it lacks human stakes."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses abandoned_house_near_polavaram_project.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses aqueduct_on_polavaram_canal_near_eluru_m.jpg again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses abandoned_house_near_polavaram_project.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses aqueduct_on_polavaram_canal_near_eluru_m.jpg again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses abandoned_house_near_polavaram_project.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses aqueduct_on_polavaram_canal_near_eluru_m.jpg again, 2 scenes after scene 6"
+    },
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The line claims it is the biggest dream (सबसे बड़ा सपना) to link rivers, which is a superlative not supported by the facts."
+    },
+    {
+     "line": 4,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement (300 m) without context of who or what it affected."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement (30 m) without context of who or what it affected."
+    },
+    {
+     "line": 7,
+     "kind": "model:dry",
+     "why": "States engineers prepared to stop water despite heavy obstacles, but lacks the human stakes or problem context required by the series style."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement (41 metres) without context of who or what it affected."
+    }
+   ],
+   "script_sha": "16ce6d97d42a34d6",
+   "at": "2026-12-12T10:51:14+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 74,
+   "verdict": "fail",
+   "deductions": {
+    "photo_repeat": 10,
+    "model:dry": 8,
+    "model:spec": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately reports the facts but becomes dry in line 7 and flat/speculative in line 8 by focusing on measurements rather than the human stakes of the project."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses abandoned_house_near_polavaram_project.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses aqueduct_on_polavaram_canal_near_eluru_m.jpg again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses abandoned_house_near_polavaram_project.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses aqueduct_on_polavaram_canal_near_eluru_m.jpg again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses abandoned_house_near_polavaram_project.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses aqueduct_on_polavaram_canal_near_eluru_m.jpg again, 2 scenes after scene 6"
+    },
+    {
+     "line": 7,
+     "kind": "model:dry",
+     "why": "States engineers prepared to hold water despite the obstacle, but lacks the human stakes or problem context required by the series style."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "Strings measurements together (41 metres) without stating the human impact or problem it solves."
+    }
+   ],
+   "script_sha": "a537355e34dfa4ac",
+   "at": "2026-12-12T10:51:17+05:30"
+  }
+ ]
+}
