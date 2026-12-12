@@ -31,3 +31,6 @@
 {"at": "2026-12-12T10:51:12+05:30", "episode": "15-polavaram", "attempt": 1, "score": 66, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"photo_repeat": 10, "model:spec": 24}, "model": "sarvam-105b"}
 {"at": "2026-12-12T10:51:14+05:30", "episode": "15-polavaram", "attempt": 2, "score": 58, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"photo_repeat": 10, "model:spec": 24, "model:dry": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-12T10:51:17+05:30", "episode": "15-polavaram", "attempt": 3, "score": 74, "verdict": "fail", "hard": [], "soft": {"photo_repeat": 10, "model:dry": 8, "model:spec": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-12T11:23:48+05:30", "episode": "18-delhi-metro", "attempt": 1, "score": 84, "verdict": "fail", "hard": ["model:drift"], "soft": {"model:spec": 8, "model:flat": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-12T11:23:51+05:30", "episode": "18-delhi-metro", "attempt": 2, "score": 76, "verdict": "fail", "hard": [], "soft": {"model:dry": 8, "model:flat": 8, "model:spec": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-12T11:23:54+05:30", "episode": "18-delhi-metro", "attempt": 3, "score": 84, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"model:spec": 16}, "model": "sarvam-105b"}

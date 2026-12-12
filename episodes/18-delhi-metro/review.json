@@ -1,0 +1,139 @@
+{
+ "episode": "18-delhi-metro",
+ "verdict": "fail",
+ "score": 84,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-12T11:23:54+05:30",
+ "script_sha": "ba742a3185359237",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Lines 4 introduces unsupported details about underground tunnels, while lines 7 and 8 are dry specification recitations of network length and driverless capacity."
+ },
+ "deductions": {
+  "model:spec": 16
+ },
+ "flags": [
+  {
+   "line": 4,
+   "kind": "model:unsupported",
+   "why": "The fact mentions a crane collapse on a bus during a bridge span lift, but does not mention engineers digging underground tunnels or facing heavy challenges."
+  },
+  {
+   "line": 7,
+   "kind": "model:spec",
+   "why": "The line is entirely a specification recitation (416 km length) without explaining what happened, who was affected, or why it matters."
+  },
+  {
+   "line": 8,
+   "kind": "model:spec",
+   "why": "The line is entirely a specification recitation (97 km driverless) without explaining what happened, who was affected, or why it matters."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 84,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 8,
+    "model:flat": 8
+   },
+   "hard": [
+    "model:drift"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately covers the 2000 gauge dispute and costs but drifts on claiming uninterrupted work, and becomes flat and spec-like in its final lines by listing network properties instead of delivering the human angle."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "model:drift",
+     "why": "The facts mention a major disagreement in 2000, so claiming work proceeded without any interruption contradicts the facts."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "Recites a property (416 km total length) without explaining what it means for people or the story."
+    },
+    {
+     "line": 8,
+     "kind": "model:flat",
+     "why": "Lists a property (driverless network ranking) instead of explaining the human impact or the story's angle."
+    }
+   ],
+   "script_sha": "15f1b9223ad2ed49",
+   "at": "2026-12-12T11:23:48+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 76,
+   "verdict": "fail",
+   "deductions": {
+    "model:dry": 8,
+    "model:flat": 8,
+    "model:spec": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens with a good problem-solution setup but becomes dry and flat in the middle lines, ending with unsupported spec lines that merely recite measurements."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "model:dry",
+     "why": "Merely states construction was fast with no obstacle, person, or stakes."
+    },
+    {
+     "line": 7,
+     "kind": "model:flat",
+     "why": "Recites the 416 km length as a property without explaining the human impact or why it matters for the city's growth."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "Strings together a measurement (97 km) without context of what happened or why it matters."
+    }
+   ],
+   "script_sha": "23680dfc0464dc79",
+   "at": "2026-12-12T11:23:51+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 84,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 16
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 4 introduces unsupported details about underground tunnels, while lines 7 and 8 are dry specification recitations of network length and driverless capacity."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "model:unsupported",
+     "why": "The fact mentions a crane collapse on a bus during a bridge span lift, but does not mention engineers digging underground tunnels or facing heavy challenges."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line is entirely a specification recitation (416 km length) without explaining what happened, who was affected, or why it matters."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "The line is entirely a specification recitation (97 km driverless) without explaining what happened, who was affected, or why it matters."
+    }
+   ],
+   "script_sha": "ba742a3185359237",
+   "at": "2026-12-12T11:23:54+05:30"
+  }
+ ]
+}

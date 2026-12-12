@@ -1,0 +1,126 @@
+{
+ "scale": 2,
+ "title": "Delhi Metro: The Network That Changed a City | Bharat Unfolded #Shorts",
+ "angle": "A city that grew a metro faster than almost anywhere else",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The system consists of 10 colour-coded lines serving 303 stations, with a total length of 416 km (258 mi).",
+   "value": "416",
+   "unit": "km",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Delhi_Metro",
+     "publisher": "Wikipedia",
+     "quote": "The system consists of 10 colour-coded lines serving 303 stations, with a total length of 416 km (258 mi)."
+    },
+    {
+     "url": "https://backend.delhimetrorail.com/documents/7611/Annual-Report-2023-24-English.pdf",
+     "publisher": "backend.delhimetrorail.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Construction proceeded smoothly except for a major disagreement in 2000, when the Ministry of Railways forced the system to use 5 ft 6 in (1,676 mm) broad gauge...",
+   "value": "5",
+   "unit": "ft",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Delhi_Metro",
+     "publisher": "Wikipedia",
+     "quote": "Construction proceeded smoothly except for a major disagreement in 2000, when the Ministry of Railways forced the system to use 5 ft 6 in (1,676 mm) broad gauge despite the DMRC's preference for stand"
+    },
+    {
+     "url": "https://backend.delhimetrorail.com/documents/7611/Annual-Report-2023-24-English.pdf",
+     "publisher": "backend.delhimetrorail.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "This decision led to an additional capital expenditure of ₹260 crore (US$28 million).",
+   "value": "260",
+   "unit": "crore",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Delhi_Metro",
+     "publisher": "Wikipedia",
+     "quote": "This decision led to an additional capital expenditure of ₹260 crore (US$28 million)."
+    },
+    {
+     "url": "https://backend.delhimetrorail.com/documents/7611/Annual-Report-2023-24-English.pdf",
+     "publisher": "backend.delhimetrorail.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The total driverless DMRC network is nearly 97 km (60 mi), putting Delhi Metro in fourth position globally among such networks, behind Kuala Lumpur.",
+   "value": "97",
+   "unit": "km",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Delhi_Metro",
+     "publisher": "Wikipedia",
+     "quote": "The total driverless DMRC network is nearly 97 km (60 mi), putting Delhi Metro in fourth position globally among such networks, behind Kuala Lumpur."
+    },
+    {
+     "url": "https://backend.delhimetrorail.com/documents/7611/Annual-Report-2023-24-English.pdf",
+     "publisher": "backend.delhimetrorail.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Workers were using a crane to lift a 400-tonne concrete span of the bridge when the gantry and a 34-metre-long (112 ft) span of the bridge collapsed on the bus.",
+   "value": "112",
+   "unit": "ft",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Delhi_Metro",
+     "publisher": "Wikipedia",
+     "quote": "Workers were using a crane to lift a 400-tonne concrete span of the bridge when the gantry and a 34-metre-long (112 ft) span of the bridge collapsed on the bus."
+    },
+    {
+     "url": "https://backend.delhimetrorail.com/documents/7611/Annual-Report-2023-24-English.pdf",
+     "publisher": "backend.delhimetrorail.com",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "a_hyundai_rotem_coach_of_delhi_metro_s_p.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_Hyundai-Rotem_Coach_of_Delhi_Metro%27s_Pink_Line_at_Karkardooma_Court_Metro_Station.jpg",
+   "author": "Kool Nerd 123",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "a_hyundai_rotem_train_on_the_magenta_lin.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_Hyundai-Rotem_train_on_the_Magenta_Line_of_the_Botanical_Garden_metro_station_of_Delhi_Metro.jpg",
+   "author": "Kool Nerd 123",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "a_rooftop_solar_system_of_delhi_metro_at.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_Rooftop_Solar_System_of_Delhi_Metro_at_the_Welcome_Metro_Station_of_Delhi_Metro.jpg",
+   "author": "Kool Nerd 123",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
