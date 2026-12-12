@@ -110,6 +110,12 @@
    "status": "failed",
    "failed_at": "2026-12-12T14:04:38+05:30",
    "note": "gate review failed"
+  },
+  {
+   "dir": "episodes/27-mumbai-coastal-road",
+   "status": "failed",
+   "failed_at": "2026-12-12T16:09:45+05:30",
+   "note": "gate review failed"
   }
  ]
 }
