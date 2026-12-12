@@ -125,9 +125,9 @@ def category_members(category, limit=400, depth=1, _budget=None):
     out = [t for t in _members(category, "page", limit)
            if not t.lower().startswith(("list of", "category:"))]
     _budget["pages"] += len(out)
-    if depth > 0 and _budget["pages"] < 2500:
+    if depth > 0 and _budget["pages"] < _budget.get("cap", 2500):
         for sub in _members(category, "subcat", 40):
-            if _budget["pages"] >= 2500:
+            if _budget["pages"] >= _budget.get("cap", 2500):
                 break
             out.extend(category_members(sub, limit, depth - 1, _budget))
     return out[:limit]
@@ -198,12 +198,13 @@ def score(title, wikitext):
             "image": has_commons_image(wikitext)}
 
 
-def pool(want=20, categories=None, min_refs=MIN_REFS, min_chars=MIN_CHARS, covered=None, verbose=True):
+def pool(want=20, categories=None, min_refs=MIN_REFS, min_chars=MIN_CHARS, covered=None, verbose=True,
+         depth=1, budget=2500):
     """Articles that can carry a story: enough citations, enough text, a Commons image, not already made."""
     categories = categories or CATEGORIES
     seen, scored = set(), []
     for cat in categories:
-        titles = category_members(cat)
+        titles = category_members(cat, depth=depth, _budget={"pages": 0, "cap": budget})
         fresh = [t for t in titles if t not in seen]
         if verbose:
             print("  %-52s %3d page(s), %3d new" % (cat, len(titles), len(fresh)))
@@ -245,8 +246,10 @@ def main():
     if "--category" in sys.argv:
         cats = [sys.argv[sys.argv.index("--category") + 1]]
     min_refs = int(sys.argv[sys.argv.index("--min-refs") + 1]) if "--min-refs" in sys.argv else MIN_REFS
+    depth = int(sys.argv[sys.argv.index("--depth") + 1]) if "--depth" in sys.argv else 1
+    budget = int(sys.argv[sys.argv.index("--budget") + 1]) if "--budget" in sys.argv else 2500
     print("walking categories for articles with at least %d citations:" % min_refs)
-    got = pool(want=want, categories=cats, min_refs=min_refs, covered=covered)
+    got = pool(want=want, categories=cats, min_refs=min_refs, covered=covered, depth=depth, budget=budget)
     print("\n%d article(s) with enough citations to carry a story:" % len(got))
     for s in got:
         print("  %-60s %3d refs  %6d chars" % (s["title"][:60], s["refs"], s["chars"]))
