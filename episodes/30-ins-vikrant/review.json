@@ -1,0 +1,92 @@
+{
+ "episode": "30-ins-vikrant",
+ "verdict": "fail",
+ "score": 68,
+ "pass_score": 80,
+ "attempt": 1,
+ "reviewed_at": "2026-12-12T17:55:21+05:30",
+ "script_sha": "edbcb1cce0bfa479",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script opens with an unsupported historical claim, contains two spec lines listing measurements without stakes, and ends with dry, generic statements lacking human impact or narrative angle."
+ },
+ "deductions": {
+  "model:spec": 16,
+  "model:dry": 16
+ },
+ "flags": [
+  {
+   "line": 1,
+   "kind": "model:unsupported",
+   "why": "The fact states India built the INS Vikrant, but does not support the claim that the country 'used to buy warships from abroad' (रहता था/पहले)."
+  },
+  {
+   "line": 3,
+   "kind": "model:spec",
+   "why": "The line exists only to deliver a measurement (43,000 tonnes) without explaining what it means for the people or the project's stakes."
+  },
+  {
+   "line": 5,
+   "kind": "model:spec",
+   "why": "The line exists only to deliver measurements (262.5 m and width) without explaining what happened or why it matters."
+  },
+  {
+   "line": 7,
+   "kind": "model:dry",
+   "why": "It states what the ship does but lacks any problem, obstacle, surprise, or human impact to give the viewer a reason to keep watching."
+  },
+  {
+   "line": 8,
+   "kind": "model:dry",
+   "why": "It is a generic statement of praise with no specific problem, obstacle, or human impact detailed."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 68,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 16,
+    "model:dry": 16
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens with an unsupported historical claim, contains two spec lines listing measurements without stakes, and ends with dry, generic statements lacking human impact or narrative angle."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The fact states India built the INS Vikrant, but does not support the claim that the country 'used to buy warships from abroad' (रहता था/पहले)."
+    },
+    {
+     "line": 3,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement (43,000 tonnes) without explaining what it means for the people or the project's stakes."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver measurements (262.5 m and width) without explaining what happened or why it matters."
+    },
+    {
+     "line": 7,
+     "kind": "model:dry",
+     "why": "It states what the ship does but lacks any problem, obstacle, surprise, or human impact to give the viewer a reason to keep watching."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "It is a generic statement of praise with no specific problem, obstacle, or human impact detailed."
+    }
+   ],
+   "script_sha": "edbcb1cce0bfa479",
+   "at": "2026-12-12T17:55:21+05:30"
+  }
+ ]
+}
