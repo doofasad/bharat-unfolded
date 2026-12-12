@@ -104,6 +104,12 @@
    "status": "failed",
    "failed_at": "2026-12-12T13:46:41+05:30",
    "note": "gate review failed"
+  },
+  {
+   "dir": "episodes/24-western-dfc",
+   "status": "failed",
+   "failed_at": "2026-12-12T14:04:38+05:30",
+   "note": "gate review failed"
   }
  ]
 }
