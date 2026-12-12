@@ -1,0 +1,133 @@
+{
+ "scale": 2,
+ "title": "Statue of Unity: The World's Tallest Statue | Bharat Unfolded #Shorts",
+ "angle": "A statue tall enough to be seen from a dam",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The Statue of Unity is the world's tallest statue, with a height of 182 metres (597 feet), located in Narmada valley, near Kevadia in the state of Gujarat, India.",
+   "value": "182",
+   "unit": "metres",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Statue_of_Unity",
+     "publisher": "Wikipedia",
+     "quote": "The Statue of Unity is the world's tallest statue, with a height of 182 metres (597 feet), located in Narmada valley, near Kevadia in the state of Gujarat, India."
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/salient-points-about-the-statue-of-unity/article61518886.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The Gujarat state government had allotted ₹500 crore (equivalent to ₹823 crore or US$88 million in 2026) for the project in its budget from 2012 to 2015.",
+   "value": "500",
+   "unit": "crore",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Statue_of_Unity",
+     "publisher": "Wikipedia",
+     "quote": "The Gujarat state government had allotted ₹500 crore (equivalent to ₹823 crore or US$88 million in 2026) for the project in its budget from 2012 to 2015."
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/salient-points-about-the-statue-of-unity/article61518886.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "In the 2014–15 Union Budget, ₹200 crore (equivalent to ₹349 crore or US$37 million in 2026) was allocated for the construction of the statue.",
+   "value": "200",
+   "unit": "crore",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Statue_of_Unity",
+     "publisher": "Wikipedia",
+     "quote": "In the 2014–15 Union Budget, ₹200 crore (equivalent to ₹349 crore or US$37 million in 2026) was allocated for the construction of the statue."
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/salient-points-about-the-statue-of-unity/article61518886.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The Sadhu Bet hillock was flattened from 70 metres to 55 metres to lay the foundation of the statue.",
+   "value": "70",
+   "unit": "metres",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Statue_of_Unity",
+     "publisher": "Wikipedia",
+     "quote": "The Sadhu Bet hillock was flattened from 70 metres to 55 metres to lay the foundation of the statue."
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/salient-points-about-the-statue-of-unity/article61518886.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The previous tallest statue in India was the 41 m (135 ft) tall statue of Lord Hanuman at the Paritala Anjaneya Temple near Vijayawada in the state of Andhra...",
+   "value": "41",
+   "unit": "m",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Statue_of_Unity",
+     "publisher": "Wikipedia",
+     "quote": "The previous tallest statue in India was the 41 m (135 ft) tall statue of Lord Hanuman at the Paritala Anjaneya Temple near Vijayawada in the state of Andhra Pradesh."
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/salient-points-about-the-statue-of-unity/article61518886.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "entrance_of_statue_of_unity.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Entrance_of_Statue_of_Unity.jpg",
+   "author": "Veera.sj",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "full_length_shot_of_the_statue_of_unity.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Full_Length_shot_of_The_Statue_of_Unity.jpg",
+   "author": "Veera.sj",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "highly_close_view_of_statue_of_unity.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Highly_close_view_of_statue_of_Unity.jpg",
+   "author": "Coolshaurya",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "inside_of_statue_of_unity_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Inside_of_Statue_of_Unity_%282%29.jpg",
+   "author": "Coolshaurya",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}

@@ -1,0 +1,148 @@
+[
+ {
+  "photo": "entrance_of_statue_of_unity.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Veera.sj (CC0)",
+  "overlay": {
+   "type": "title",
+   "main": "स्टैच्यू ऑफ यूनिटी",
+   "sub": "केवड़िया"
+  }
+ },
+ {
+  "photo": "full_length_shot_of_the_statue_of_unity.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Veera.sj (CC0)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 182.0,
+     "decimals": 0,
+     "unit": "metres",
+     "label": ""
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 500.0,
+     "decimals": 0,
+     "unit": "crore",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "photo": "highly_close_view_of_statue_of_unity.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Coolshaurya (CC0)"
+ },
+ {
+  "photo": "inside_of_statue_of_unity_2.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Coolshaurya (CC0)"
+ },
+ {
+  "photo": "entrance_of_statue_of_unity.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Veera.sj (CC0)"
+ },
+ {
+  "photo": "full_length_shot_of_the_statue_of_unity.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Veera.sj (CC0)"
+ },
+ {
+  "photo": "highly_close_view_of_statue_of_unity.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Coolshaurya (CC0)",
+  "overlay": {
+   "type": "stamp",
+   "text": "रिकॉर्ड"
+  }
+ },
+ {
+  "photo": "inside_of_statue_of_unity_2.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Coolshaurya (CC0)"
+ },
+ {
+  "photo": "entrance_of_statue_of_unity.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]

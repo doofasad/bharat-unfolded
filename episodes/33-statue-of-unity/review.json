@@ -1,0 +1,72 @@
+{
+ "episode": "33-statue-of-unity",
+ "verdict": "fail",
+ "score": 84,
+ "pass_score": 80,
+ "attempt": 1,
+ "reviewed_at": "2026-12-12T20:30:47+05:30",
+ "script_sha": "89a12a13463a6197",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Lines 4, 6, and 8 contain unsupported claims, spec-style measurements, and a dry conclusion respectively."
+ },
+ "deductions": {
+  "model:spec": 8,
+  "model:dry": 8
+ },
+ "flags": [
+  {
+   "line": 4,
+   "kind": "model:unsupported",
+   "why": "The fact states the hillock was flattened, but does not mention it was 'cut' (काटना) or use the superlative 'अद्भुत' (wonderful)."
+  },
+  {
+   "line": 6,
+   "kind": "model:spec",
+   "why": "The line exists only to deliver the measurement of 182 metres."
+  },
+  {
+   "line": 8,
+   "kind": "model:dry",
+   "why": "States a general fact about modern engineering without any human stake, problem, or surprise to keep the viewer engaged."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 84,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 8,
+    "model:dry": 8
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 4, 6, and 8 contain unsupported claims, spec-style measurements, and a dry conclusion respectively."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "model:unsupported",
+     "why": "The fact states the hillock was flattened, but does not mention it was 'cut' (काटना) or use the superlative 'अद्भुत' (wonderful)."
+    },
+    {
+     "line": 6,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the measurement of 182 metres."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "States a general fact about modern engineering without any human stake, problem, or surprise to keep the viewer engaged."
+    }
+   ],
+   "script_sha": "89a12a13463a6197",
+   "at": "2026-12-12T20:30:47+05:30"
+  }
+ ]
+}
