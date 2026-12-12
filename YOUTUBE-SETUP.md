@@ -128,8 +128,14 @@ and no code is deployed.
 ## Step 8: prove it before it matters
 
 **Actions**, then **9-yt-token-check**, then **Run workflow**. It exchanges the refresh token for an
-access token and uploads nothing. Green means the credentials work. A weekly run does the same every
-Monday and messages only if the token has stopped working.
+access token and uploads nothing. A weekly run does the same every Monday and messages only if the token
+has stopped working.
+
+Read all four lines of its output, not the first one. "token ok" only proves the token still exchanges,
+which a Testing-mode token also does right up until the day it dies. The line that distinguishes the two
+modes is `refresh token: no Testing expiry returned, so the app is not in Testing`: a project in Testing
+always returns `refresh_token_expires_in`, and the check prints it when it appears. The other two lines
+name the granted scope and confirm the API is enabled.
 
 ## Posting an episode that is already built
 
