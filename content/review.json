@@ -125,6 +125,12 @@
    "approved_by": "gates",
    "note": "queued by the gates: validate, reviewer, sources, photos",
    "script_sha": "a11e60232cb79f7c"
+  },
+  {
+   "dir": "episodes/29-aditya-l1",
+   "status": "failed",
+   "failed_at": "2026-12-12T17:27:32+05:30",
+   "note": "gate review failed"
   }
  ]
 }
