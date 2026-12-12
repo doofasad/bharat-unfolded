@@ -38,3 +38,6 @@
 {"at": "2026-12-12T13:46:35+05:30", "episode": "22-mumbai-ahmedabad-hsr", "attempt": 2, "score": 76, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"model:spec": 16, "model:dry": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-12T13:46:38+05:30", "episode": "22-mumbai-ahmedabad-hsr", "attempt": 3, "score": 76, "verdict": "fail", "hard": [], "soft": {"model:spec": 24}, "model": "sarvam-105b"}
 {"at": "2026-12-12T14:04:32+05:30", "episode": "24-western-dfc", "attempt": 1, "score": 76, "verdict": "fail", "hard": ["model:unsupported", "model:unsupported"], "soft": {"model:spec": 16, "model:dry": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-12T16:09:32+05:30", "episode": "27-mumbai-coastal-road", "attempt": 1, "score": 92, "verdict": "fail", "hard": ["model:unsupported", "model:drift"], "soft": {"model:dry": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-12T16:09:37+05:30", "episode": "27-mumbai-coastal-road", "attempt": 2, "score": 100, "verdict": "fail", "hard": ["model:unsupported"], "soft": {}, "model": "sarvam-105b"}
+{"at": "2026-12-12T16:09:42+05:30", "episode": "27-mumbai-coastal-road", "attempt": 3, "score": 58, "verdict": "fail", "hard": [], "soft": {"model:spec": 24, "model:dry": 8, "model:off_angle": 10}, "model": "sarvam-105b"}

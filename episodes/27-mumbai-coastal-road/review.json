@@ -1,0 +1,149 @@
+{
+ "episode": "27-mumbai-coastal-road",
+ "verdict": "fail",
+ "score": 58,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-12T16:09:42+05:30",
+ "script_sha": "fae1efe62d325e4e",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script recites project properties and measurements without building a human-centric story around the sea-reclaimed road, missing the brief's angle."
+ },
+ "deductions": {
+  "model:spec": 24,
+  "model:dry": 8,
+  "model:off_angle": 10
+ },
+ "flags": [
+  {
+   "line": 2,
+   "kind": "model:spec",
+   "why": "The line strings a measurement (35.6 km) as a property without context of who decided it or why, reading like a specification sheet."
+  },
+  {
+   "line": 4,
+   "kind": "model:spec",
+   "why": "Strings a measurement (10.58 km) as a property without context of the impact or story."
+  },
+  {
+   "line": 5,
+   "kind": "model:dry",
+   "why": "Mentions a debate on safety but does not explain the stakes, the people affected, or the obstacle clearly."
+  },
+  {
+   "line": 6,
+   "kind": "model:spec",
+   "why": "Strings a measurement (200 metres) as a demand without explaining the human obstacle or why it mattered to the fishermen."
+  },
+  {
+   "line": 8,
+   "kind": "model:off_angle",
+   "why": "Focuses on engineering and distance reduction rather than the brief's angle of road space created by building into the sea and its impact on people."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 92,
+   "verdict": "fail",
+   "deductions": {
+    "model:dry": 8
+   },
+   "hard": [
+    "model:unsupported",
+    "model:drift"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens with an unsupported claim about traffic stopping, accurately covers the inauguration and fishermen's demands, but drifts on the 120-metre span detail and ends on a dry note."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The hook claims traffic has stopped ('थम गया है') on the sea, which is an unsupported superlative/premise not found in the facts."
+    },
+    {
+     "line": 7,
+     "kind": "model:drift",
+     "why": "The fact states the Chief Minister directed pillars to be constructed at a 120-metre span, not that a previous short distance was later increased to 120 metres."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "The line is a generic descriptive statement with no problem, obstacle, or human element to maintain viewer interest."
+    }
+   ],
+   "script_sha": "2328e4d5ca531288",
+   "at": "2026-12-12T16:09:32+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 100,
+   "verdict": "fail",
+   "deductions": {},
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately narrates the Mumbai Coastal Road's first phase, the fishermen's span demands, and the government's resolution, though it introduces an unsupported premise about bypassing daily traffic in line 2."
+   },
+   "flags": [
+    {
+     "line": 2,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention 'daily traffic' or 'bypassing' it as the reason for building the road into the sea; this is an unsupported premise."
+    }
+   ],
+   "script_sha": "81750fc5a9b5a90c",
+   "at": "2026-12-12T16:09:37+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 58,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 24,
+    "model:dry": 8,
+    "model:off_angle": 10
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script recites project properties and measurements without building a human-centric story around the sea-reclaimed road, missing the brief's angle."
+   },
+   "flags": [
+    {
+     "line": 2,
+     "kind": "model:spec",
+     "why": "The line strings a measurement (35.6 km) as a property without context of who decided it or why, reading like a specification sheet."
+    },
+    {
+     "line": 4,
+     "kind": "model:spec",
+     "why": "Strings a measurement (10.58 km) as a property without context of the impact or story."
+    },
+    {
+     "line": 5,
+     "kind": "model:dry",
+     "why": "Mentions a debate on safety but does not explain the stakes, the people affected, or the obstacle clearly."
+    },
+    {
+     "line": 6,
+     "kind": "model:spec",
+     "why": "Strings a measurement (200 metres) as a demand without explaining the human obstacle or why it mattered to the fishermen."
+    },
+    {
+     "line": 8,
+     "kind": "model:off_angle",
+     "why": "Focuses on engineering and distance reduction rather than the brief's angle of road space created by building into the sea and its impact on people."
+    }
+   ],
+   "script_sha": "fae1efe62d325e4e",
+   "at": "2026-12-12T16:09:42+05:30"
+  }
+ ]
+}
