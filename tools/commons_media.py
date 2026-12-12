@@ -197,8 +197,11 @@ def matches_bytes(path, commons_sha1):
     import re
     if not isinstance(commons_sha1, str) or not re.fullmatch(r'[a-z0-9]{1,40}', commons_sha1):
         return False
+    h = hashlib.sha1()  # Wikimedia's revision checksum, not a security signature
     with open(path, 'rb') as stream:
-        digest = hashlib.file_digest(stream, 'sha1').hexdigest()
+        for chunk in iter(lambda: stream.read(1048576), b''):
+            h.update(chunk)
+    digest = h.hexdigest()
     if len(commons_sha1) == 40:
         return digest == commons_sha1
     return int(digest, 16) == int(commons_sha1, 36)
