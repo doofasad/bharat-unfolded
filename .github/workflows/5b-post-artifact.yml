@@ -1,33 +1,18 @@
 name: 5b-post-artifact
 
-# Post an episode that is already built, without touching voice, render or the gates.
-#
-# Why this exists: on 11 Dec 2026 the daily run rendered 03-atal-tunnel, passed every gate, then spent
-# 28 minutes inside the poster step before the owner cancelled it. Retrying a post by re-running 0-daily
-# means re-rendering a video that already exists, which wastes the runner and the day. This takes
-# final.mp4 straight out of the artifact an earlier run uploaded, posts it through the same tools/post.py
-# the daily run uses, and records the queue row. The video never enters the repository: it is fetched
-# into $RUNNER_TEMP and only content/queue.json is committed.
-
+# Recovery, not a second upload attempt. An uncertain outcome cannot be cleared by a stale queue.
 on:
   workflow_dispatch:
     inputs:
       episode:
         description: "Episode folder, e.g. episodes/03-atal-tunnel"
         required: true
-      run_id:
-        description: "Run id that uploaded the artifact"
-        required: true
-      artifact:
-        description: "Artifact name, e.g. final-03-atal-tunnel"
-        required: true
       post:
-        description: "Type yes: owner approves posting THIS episode"
+        description: "Type yes: owner approves checking and repairing THIS episode"
         default: "no"
 
 permissions:
   contents: write
-  actions: read
 
 concurrency:
   group: bharat-daily
@@ -39,8 +24,6 @@ jobs:
     timeout-minutes: 30
     env:
       EPISODE: ${{ inputs.episode }}
-      SOURCE_RUN: ${{ inputs.run_id }}
-      ARTIFACT: ${{ inputs.artifact }}
       CONFIRM_POST: ${{ inputs.post }}
     steps:
       - uses: actions/checkout@v4
@@ -48,45 +31,13 @@ jobs:
         with: {python-version: "3.12"}
 
       - name: Owner approval and prior upload check
-        id: prior
         run: |
           set -euo pipefail
           test "$CONFIRM_POST" = yes
-          python3 tools/upload_ledger.py check-video "$EPISODE" >> "$GITHUB_OUTPUT"
+          python3 tools/upload_ledger.py check-video "$EPISODE"
           python3 tools/upload_ledger.py repair
           git add content/queue.json content/state.json
           if ! git diff --cached --quiet; then
             bash tools/persist_git.sh 'queue: reconcile confirmed YouTube upload'
           fi
 
-      - name: Fetch the built video out of the artifact
-        if: steps.prior.outputs.exists != 'yes'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
-          [[ "$ARTIFACT" == "final-${EPISODE##*/}" ]]
-          python3 tools/review_loop.py gate "$EPISODE"
-          gh run download "$SOURCE_RUN" -n "$ARTIFACT" -D "$RUNNER_TEMP/art"
-          SRC="$(find "$RUNNER_TEMP/art" -name 'final.mp4' -type f -print -quit)"
-          test -n "$SRC" && test "$(stat -c %s "$SRC")" -gt 1000000
-          cp "$SRC" "$EPISODE/final.mp4"
-
-      - name: Upload or fail closed
-        if: steps.prior.outputs.exists != 'yes'
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python3 -u tools/post.py "$EPISODE"
-
-      - name: Commit the queue, never the video
-        if: steps.prior.outputs.exists != 'yes'
-        run: |
-          set -euo pipefail
-          python3 tools/upload_ledger.py repair
-          git add content/queue.json content/state.json
-          if ! git diff --cached --quiet; then
-            bash tools/persist_git.sh "post-only: $EPISODE"
-          fi

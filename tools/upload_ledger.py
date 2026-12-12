@@ -161,7 +161,7 @@ def check_video(episode):
     elif ep in records:
         raise RuntimeError('an earlier upload may exist without a recorded ID; check YouTube Studio')
     else:
-        print('exists=no')  # No earlier attempt tracked. Not a claim about arbitrary manual uploads.
+        raise RuntimeError('5b cannot verify an untracked prior outcome. Check YouTube Studio; use the daily workflow for a new upload.')
 
 
 if __name__ == '__main__':

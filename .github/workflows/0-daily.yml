@@ -57,6 +57,7 @@ jobs:
       skip: ${{ steps.check.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}
       - name: Reconcile durable upload receipts before checking the queue
         if: inputs.post != 'no'
         run: |
@@ -98,6 +99,7 @@ jobs:
         with:
           # History, because the reuse step has to know when this episode's script last changed. A
           # one-commit clone makes every path look newly added and rejects every artifact.
+          ref: main
           fetch-depth: 50
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
@@ -250,7 +252,6 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CONFIRM_POST: "yes"
         run: |
           set -uo pipefail
