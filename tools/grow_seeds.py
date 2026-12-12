@@ -266,18 +266,28 @@ Rules, and a story that breaks one is discarded:
 """
 
 
-def article_prompt(wiki, avoid):
-    text = str(wiki.get("text") or "")[:6000]
+def article_prompt(wiki, avoid, sentences=None):
+    """The prompt for article-first mode. When cited sentences are available they replace the raw
+    text: the model then writes from figures that already have a citation behind them."""
+    if sentences:
+        lines = []
+        for i, s in enumerate(sentences, 1):
+            lines.append("%d. %s" % (i, s["sentence"]))
+            for u in s["refs"][:2]:
+                lines.append("     cited: " + u)
+        text = "SENTENCES THAT CARRY A CITATION:\n" + "\n".join(lines)
+    else:
+        text = "TEXT:\n" + str(wiki.get("text") or "")[:6000]
     refs = [u for u in (wiki.get("links") or [])][:12]
     return ARTICLE_PROMPT % {"title": wiki.get("title", ""), "text": text,
                              "refs": "\n".join("- " + u for u in refs) or "- none listed",
                              "avoid": "; ".join(avoid[:250])}
 
 
-def gather_from_article(provs, answered, wiki, avoid):
+def gather_from_article(provs, answered, wiki, avoid, sentences=None):
     """One story per provider that can still answer, written to a named article."""
     out = []
-    prompt = article_prompt(wiki, avoid)
+    prompt = article_prompt(wiki, avoid, sentences)
     for p in provs:
         st = answered[p["name"]]
         if st["error"] or st["calls"] >= st["cap"]:
@@ -959,9 +969,20 @@ def main():
 
     if "--article-first" in sys.argv:
         import article_first as af
-        print("article-first: looking for articles that already carry citations")
+        print("article-first: reading the cached article pool")
         covered = lambda t: bool(already_covered(t, subjects))
-        arts = af.pool(want=max(8, count * 3), covered=covered)
+        arts, note = af.load_cache(covered=covered)
+        print("article cache: %s" % note)
+        if not arts or note.startswith(("stale", "empty", "no cache")):
+            # A stale or empty cache is rebuilt rather than trusted, because a cache that quietly
+            # serves old articles is exactly the quiet failure this pipeline has already had once.
+            print("rebuilding the pool at depth 2 with backoff; this takes a few minutes")
+            af.build_cache()
+            arts, note = af.load_cache(covered=covered)
+            print("article cache after rebuild: %s" % note)
+        if not arts:
+            print("no usable articles in the pool; falling back to the model-proposes path")
+            arts = []
         print("article pool: %d article(s) with citations, none already made" % len(arts))
         for art in arts:
             if len(accepted) >= count:
@@ -970,7 +991,10 @@ def main():
             if not wiki:
                 rejected.append((art["title"][:30], "no article text could be read", "article-first"))
                 continue
-            pool = gather_from_article(provs, answered, wiki, [l for l, _ in subjects])
+            sentences = af.cited_sentences(art["title"])
+            if sentences:
+                print("  %s: %d sentence(s) with a figure and a citation" % (art["title"][:50], len(sentences)))
+            pool = gather_from_article(provs, answered, wiki, [l for l, _ in subjects], sentences)
             for item in pool:
                 if len(accepted) >= count:
                     break

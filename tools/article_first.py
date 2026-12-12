@@ -16,11 +16,13 @@ have, and the existing gates check it against that same article. Neither gate is
 Usage: python3 tools/article_first.py --probe 10 [--category "Category:Bridges in India"] [--min-refs 6]
 Exit: 0 fine, 3 nothing found
 """
+import html
 import json
 import os
 import re
 import sys
 import time
+from datetime import datetime, timezone
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -75,7 +77,14 @@ CATEGORIES = [
 ]
 
 
-def _get(params, tries=3):
+def _get(params, tries=5):
+    """One Wikipedia API call, with backoff that respects a 429.
+
+    Depth 2 walks hit the API hard enough to be throttled: six calls were lost to 429s in a single
+    measurement on 12 Dec 2026, and a lost call is a silently smaller pool. So a 429 is waited out
+    properly (Retry-After when the response sends one) instead of being retried a couple of seconds
+    later, and the attempt count is higher.
+    """
     params = dict(params)
     params.setdefault("format", "json")
     params.setdefault("formatversion", "2")
@@ -85,11 +94,21 @@ def _get(params, tries=3):
             req = urllib.request.Request(url, headers={"User-Agent": WIKI_UA})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError) as e:
+        except urllib.error.HTTPError as e:
+            if attempt == tries:
+                print("  wiki call failed: HTTP %s" % e.code)
+                return None
+            wait = None
+            try:
+                wait = float(e.headers.get("Retry-After") or 0)
+            except (TypeError, ValueError):
+                wait = None
+            time.sleep(wait if wait and wait <= 120 else min(60, 5 * attempt))
+        except (urllib.error.URLError, TimeoutError, ValueError) as e:
             if attempt == tries:
                 print("  wiki call failed: %s" % str(e)[:120])
                 return None
-            time.sleep(2 * attempt)
+            time.sleep(min(30, 3 * attempt))
     return None
 
 
@@ -231,7 +250,113 @@ def pool(want=20, categories=None, min_refs=MIN_REFS, min_chars=MIN_CHARS, cover
     return unique[:want]
 
 
+def cited_sentences(title, max_n=20):
+    """The sentences of an article that carry both a figure and a citation.
+
+    The gate needs the figure to be in the article AND in one of the citations that sentence carries.
+    Asking a model to write from the whole article leaves it guessing which figures have a source
+    behind them; handing it only these sentences removes the guess. On Mullaperiyar Dam the article
+    has 66 sentences with a figure and far fewer with a figure and a citation, and the difference is
+    exactly the 15 per cent of rejections that failed the citation half of the gate.
+    """
+    text = wikitext_batch([title]).get(title, "")
+    if not text:
+        return []
+    out = []
+    for para in re.split(r"\n\s*\n", text):
+        if para.lstrip().startswith(("==", "{|", "|", "{{Infobox", "{{Infobox")):
+            continue
+        for sent in re.split(r"(?<=[.!?])\s+", para):
+            if not re.search(r"\d", sent):
+                continue
+            refs = re.findall(r"<ref[^>]*>(.*?)</ref>", sent, flags=re.S | re.I)
+            urls = [u for r in refs for u in re.findall(r'https?://[^\s|<>"]+', r)]
+            if not urls:
+                continue
+            clean = re.sub(r"<ref.*?</ref>|<ref[^>]*/>", " ", sent, flags=re.S | re.I)
+            clean = re.sub(r"\{\{[^{}]*\}\}", " ", clean)
+            clean = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", clean)
+            clean = re.sub(r"<[^>]+>", " ", clean)
+            clean = html.unescape(re.sub(r"\s+", " ", clean)).strip()
+            if len(clean) < 40:
+                continue
+            # infobox and table rows survive the tag stripping and are not sentences
+            if "Infobox" in clean or clean.count("=") >= 2 or clean.startswith(("{|", "|", "!")):
+                continue
+            out.append({"sentence": clean, "refs": urls[:3]})
+            if len(out) >= max_n:
+                return out
+    return out
+
+
+CACHE = os.path.join(ROOT, "content", "seeds", "article_pool.json")
+CACHE_MAX_AGE_HOURS = 30
+
+
+def _made_filter():
+    """The live made-list, so a cached article that has since been used is dropped on load."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import grow_seeds as gs
+    subjects = gs.existing_subjects()
+    return lambda title: bool(gs.already_covered(title, subjects))
+
+
+def build_cache(path=CACHE, depth=2, budget=4000, min_refs=MIN_REFS):
+    """Walk the categories once and write the pool to the repo."""
+    covered = _made_filter()
+    started = time.time()
+    arts = pool(want=2000, categories=CATEGORIES, covered=covered, verbose=False,
+                depth=depth, budget=budget, min_refs=min_refs)
+    payload = {"built_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+               "depth": depth, "min_refs": min_refs, "categories": len(CATEGORIES),
+               "seconds": round(time.time() - started, 1), "count": len(arts), "articles": arts}
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=1, ensure_ascii=False)
+    print("cache written: %s, %d article(s), depth %d, %.0f s"
+          % (path, len(arts), depth, payload["seconds"]))
+    return payload
+
+
+def load_cache(path=CACHE, max_age_hours=CACHE_MAX_AGE_HOURS, covered=None):
+    """(articles, note). Articles are re-filtered against the live made-list on every load, so a
+    cached article that has since become an episode is dropped rather than offered to the model.
+    The note says plainly whether the cache was usable, and why not when it was not."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return [], "no cache file at %s" % path
+    arts = d.get("articles") or []
+    try:
+        built = datetime.fromisoformat(str(d.get("built_at")))
+        age_h = (datetime.now(timezone.utc) - built).total_seconds() / 3600.0
+    except (TypeError, ValueError):
+        return [], "the cache has no usable build time"
+    dropped = 0
+    if covered:
+        kept = [a for a in arts if not covered(a.get("title", ""))]
+        dropped = len(arts) - len(kept)
+        arts = kept
+    if age_h > max_age_hours:
+        return arts, "stale: built %.1f hours ago, limit %d" % (age_h, max_age_hours)
+    if not arts:
+        return [], "empty: %d cached, %d dropped as already made" % (len(d.get("articles") or []), dropped)
+    return arts, "ok: %.1f hours old, %d usable, %d dropped as already made" % (age_h, len(arts), dropped)
+
+
 def main():
+    if "--build-cache" in sys.argv:
+        depth = int(sys.argv[sys.argv.index("--depth") + 1]) if "--depth" in sys.argv else 2
+        path = sys.argv[sys.argv.index("--cache-path") + 1] if "--cache-path" in sys.argv else CACHE
+        payload = build_cache(path=path, depth=depth)
+        return 0 if payload["count"] else 3
+    if "--show-cache" in sys.argv:
+        arts, note = load_cache(covered=_made_filter())
+        print("cache: %s" % note)
+        for a in arts[:10]:
+            print("  %-58s %3d refs" % (a["title"][:58], a["refs"]))
+        return 0 if arts else 3
     want = 10
     if "--probe" in sys.argv:
         want = int(sys.argv[sys.argv.index("--probe") + 1])

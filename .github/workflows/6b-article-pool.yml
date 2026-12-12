@@ -1,0 +1,53 @@
+name: 6b-article-pool
+
+# Builds the article pool once a day and commits it, so the seed runs do not each pay for walking
+# Wikipedia. Depth 2 across 39 categories takes minutes and trips rate limits; six Wikipedia calls were
+# lost to 429s in one measurement on 12 Dec 2026. tools/article_first.py now waits out a 429 properly,
+# and this job is the only place that walk happens.
+#
+# The cache is content/seeds/article_pool.json. It carries its own build time. The seed run re-filters
+# it against the live made-list on every load, so an article that has since become an episode is
+# dropped, and a cache older than 30 hours is rebuilt rather than trusted.
+
+on:
+  schedule:
+    - cron: '45 2 * * *'     # 08:15 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bharat-pool
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Kolkata
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 50}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+
+      - name: Walk the categories at depth 2
+        run: |
+          set +e
+          python3 tools/article_first.py --build-cache --depth 2 2>&1 | tee /tmp/pool.log
+          rc=${PIPESTATUS[0]}
+          { echo "### Article pool"; echo '```'; tail -20 /tmp/pool.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
+      - name: Commit the pool
+        run: |
+          set -euo pipefail
+          git config user.email "actions@github.com"
+          git config user.name "seed-factory"
+          git add content/seeds/article_pool.json
+          git commit -m "seeds: article pool rebuilt ($(date +%F))" || echo "nothing to commit"
+          git pull --rebase --autostash || true
+          git push || (sleep 5 && git pull --rebase --autostash && git push) || echo "push skipped"
