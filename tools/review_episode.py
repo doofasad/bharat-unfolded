@@ -197,7 +197,7 @@ def norm(text):
 def allowed_numbers(facts, titles=()):
     allowed = set()
     for fact in facts:
-        for value in (fact.get("value"), fact.get("claim")):
+        for value in (fact.get("value"), fact.get("claim"), de.source_quote(fact)):
             if value is None:
                 continue
             for m in NUM.findall(str(value)):
@@ -239,7 +239,7 @@ def code_checks(lines, facts, scenes, titles):
         for m in NUM.findall(line):
             if norm(m) not in allowed:
                 flag(i, "unsupported_number", "figure %s is not in the facts: %s" % (m, line))
-        if any(w in line for w in MAGNITUDE) and not NUM.search(line):
+        if de.magnitude_in_words(line) and not NUM.search(line):
             flag(i, "vague_magnitude", "a magnitude in words with no figure behind it: %s" % line)
         for word in line.split():
             bare = word.strip("।,.;:!?\"'()")
@@ -309,8 +309,9 @@ def ask(key, facts, lines, title, angle=""):
         if value is not None:
             line += " = %s %s" % (value, fact.get("unit", ""))
         src = sources_of(fact)
-        if src:
-            line += "  [" + src + "]"
+        quote = de.source_quote(fact)
+        if src or quote:
+            line += "  [" + src + (": " + quote if quote else "") + "]"
         facts_text.append(line.rstrip())
     # the fixed series closer is boilerplate, not a claim about the topic: never review it
     numbered = "\n".join("%d. %s" % (i, l) for i, l in enumerate(lines, 1)

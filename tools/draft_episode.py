@@ -28,6 +28,11 @@ KB = [
     {"z0": 1.14, "z1": 1.02, "fx": 0.50, "fy": 0.42, "tx": 0.50, "ty": 0.56},
 ]
 MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "करोड़", "अरब")
+# 'अरब' is also the first word of अरब सागर, the Arabian Sea, which is where half this series is built.
+# A proper name is not a magnitude in words: the phrase is removed before the check. Without this,
+# seed 27 (Mumbai Coastal Road) was thrown out three drafts in a row on 12 Dec 2026 for saying
+# अरब सागर, and the whole 16:00 slot drafted nothing.
+MAGNITUDE_PROPER = ("अरब सागर", "अरब महासागर", "अरब देश", "अरब अमीरात")
 NUM = re.compile(r"\d+(?:[.,]\d+)?")
 SYSTEM = (
     "You write narration for 'Bharat Unfolded', a Hindi YouTube Short about India's big engineering projects. "
@@ -130,10 +135,61 @@ def norm(text):
     return re.sub(r"[,\s]", "", str(text))
 
 
+def magnitude_in_words(line):
+    """True when the line leans on a magnitude word (सौ, हज़ार, लाख, करोड़, अरब) with no figure behind it.
+
+    अरब सागर (the Arabian Sea) is a place name, not a billion: it is stripped before the check.
+    """
+    text = line
+    for phrase in MAGNITUDE_PROPER:
+        text = text.replace(phrase, " ")
+    return any(w in text for w in MAGNITUDE)
+
+
+def source_quote(fact, limit=260):
+    """The sourced sentence behind a fact, trimmed for a prompt.
+
+    A seed claim is cut at about 140 characters ("... at Nariman Point to"), and the cut hides the reason
+    a project exists. The writer then invents the reason and the reviewer rightly flags it as unsupported:
+    on 12 Dec 2026 every draft of seed 27 failed on a premise that the source quote states outright
+    ("to ease traffic congestion"). The quote is the verified sentence, so both models get it; when the
+    claim is the quote's own opening, only the part the claim cut off is passed.
+    """
+    claim = (fact.get("claim") or "").strip()
+    core = re.sub(r"[.\s]+$", "", claim)          # a truncated claim ends in "..."
+    for src in fact.get("sources") or []:
+        if not isinstance(src, dict):
+            continue
+        quote = re.sub(r"\s+", " ", (src.get("quote") or "").strip())
+        if not quote:
+            continue
+        if core and quote.startswith(core):
+            tail = quote[len(core):].strip()
+            if len(tail) < 12:
+                return ""      # the quote only repeats the claim: nothing new to give the models
+            quote = "... " + tail
+        if len(quote) > limit:
+            quote = quote[:limit].rsplit(" ", 1)[0].rstrip(",;:") + " ..."
+        return quote
+    return ""
+
+
+def fact_line(fact):
+    """One fact as the writer sees it: the claim, its figure, and the sourced sentence behind it."""
+    text = fact["claim"]
+    value = fact.get("value")
+    if value is not None:
+        text += (" = " + str(value) + " " + fact.get("unit", "")).rstrip()
+    quote = source_quote(fact)
+    if quote:
+        text += "  [source: " + quote + "]"
+    return "- " + text
+
+
 def allowed_numbers(seed):
     allowed = set()
     for fact in seed["facts"]:
-        for value in (fact.get("value"), fact.get("claim")):
+        for value in (fact.get("value"), fact.get("claim"), source_quote(fact)):
             if value is None:
                 continue
             for m in NUM.findall(str(value)):
@@ -151,10 +207,7 @@ def writer_prompt(seed, feedback=None):
     Kept separate from the call so a measurement (tools/burn_probe.py) can send the same words to
     another model and compare like with like.
     """
-    facts = "\n".join(
-        "- %s%s" % (f["claim"], (" = " + str(f["value"]) + " " + f.get("unit", "")).rstrip())
-        for f in seed["facts"]
-    )
+    facts = "\n".join(fact_line(f) for f in seed["facts"])
     user = (
         "Topic: %s\nAngle: %s\n\nVerified facts (the only numbers you may use):\n%s\n\n"
         "Write the 9 lines now as a JSON array of strings."
@@ -314,6 +367,29 @@ def parse_lines(text):
     raise SystemExit("FAIL: model reply is not a script. Raw reply:\n" + raw[:1200])
 
 
+def shorten_hook(line, limit=60):
+    """Cut a hook to the limit at a clause or word boundary, dropping a particle that would dangle.
+
+    The hook limit is the one check the writer kept missing (71, 66 and 61 characters on 12 Dec 2026),
+    and three misses cost the whole slot. A long hook is a subtitle problem, not a reason to throw the
+    script away: shorten it here and keep the draft.
+    """
+    text = line.strip()
+    if len(text) <= limit:
+        return text
+    head = text[:limit]
+    for sep in ("।", ",", ";", "—", " और ", " बल्कि ", " लेकिन ", " क्योंकि "):
+        idx = head.rfind(sep)
+        if idx >= 25:
+            return head[:idx].strip().rstrip(" ,;:।—")
+    cut = head.rsplit(" ", 1)[0].rstrip(" ,;:।")
+    words = cut.split()
+    while words and words[-1] in ("का", "की", "के", "से", "में", "पर", "को", "ने", "और", "था", "थी",
+                                 "थे", "है", "हैं", "गया", "गई", "गए", "हुआ", "हुई", "हुए", "कर", "करके"):
+        words.pop()
+    return " ".join(words).rstrip(" ,;:।") or head.rstrip()
+
+
 def check_lines(seed, lines):
     bad = []
     if not 9 <= len(lines) <= 10:
@@ -335,7 +411,7 @@ def check_lines(seed, lines):
         for m in NUM.findall(line):
             if norm(m) not in allowed:
                 bad.append("line %d has an unverified number %s: %s" % (i + 1, m, line))
-        if any(w in line for w in MAGNITUDE) and not NUM.search(line):
+        if magnitude_in_words(line) and not NUM.search(line):
             bad.append("line %d claims a magnitude in words, not backed by a fact: %s" % (i + 1, line))
         if len(line) > 130:
             bad.append("line %d is %d characters, too long for one subtitle" % (i + 1, len(line)))
@@ -444,7 +520,7 @@ def main():
     lines = None
     bad = []
     feedback = None
-    for attempt in range(1, 4):
+    for attempt in range(1, 5):
         lines = ask_model(seed, feedback)
         bad = check_lines(seed, lines)
         if not bad:
@@ -456,10 +532,16 @@ def main():
             "fact in more words. Use only the figures listed in the facts, written as digits, and add no new "
             "number, date or name."
         )
+    if bad and lines and all(b.startswith("line 1 is") for b in bad):
+        # the only thing left is a long hook: shorten it instead of losing the draft
+        print("hook was %d characters, shortening it: %s" % (len(lines[0].strip()), lines[0].strip()))
+        lines[0] = shorten_hook(lines[0])
+        bad = check_lines(seed, lines)
+        print("hook is now %d characters: %s" % (len(lines[0]), lines[0]))
     if bad:
         for b in bad:
             print("FAIL:", b)
-        print("Nothing written after 3 drafts. Fix the seed or re-run.")
+        print("Nothing written after 4 drafts. Fix the seed or re-run.")
         return 1
 
     write_json(os.path.join(folder, "script.json"), lines)

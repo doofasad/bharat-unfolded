@@ -149,11 +149,11 @@ jobs:
               exit 1
             fi
             if [ "$attempt" -ge 3 ]; then
-              echo "Reviewer scored the script under 80 after two rewrites. Episode parked, nothing rendered or posted." >> "$GITHUB_STEP_SUMMARY"
+              echo "Reviewer held the script after two rewrites (a hard flag, or a score under 80). Episode parked, nothing rendered or posted." >> "$GITHUB_STEP_SUMMARY"
               echo review > "$RUNNER_TEMP/gate"
               exit 1
             fi
-            echo "Reviewer scored it under 80 (attempt $attempt). Rewriting with its notes."
+            echo "Reviewer did not pass it (attempt $attempt): a hard flag or a score under 80. Rewriting with its notes."
             if ! python3 tools/revise_episode.py "$EP"; then
               echo "The writer could not produce a clean rewrite. Episode parked, nothing rendered or posted." >> "$GITHUB_STEP_SUMMARY"
               exit 1
