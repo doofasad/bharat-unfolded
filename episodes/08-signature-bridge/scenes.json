@@ -9,7 +9,7 @@
    "tx": 0.5,
    "ty": 0.5
   },
-  "dim": 45,
+  "dim": 15,
   "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)",
   "overlay": {
    "type": "title",
@@ -18,16 +18,16 @@
   }
  },
  {
-  "photo": "verified_02_delhi_signature_bridge_20_under_constrction_.jpg",
+  "photo": "delhi_signature_bridge_12_under_construction.jpg",
   "kb": {
-   "z0": 1.18,
-   "z1": 1.02,
-   "fx": 0.4,
-   "fy": 0.5,
-   "tx": 0.62,
-   "ty": 0.5
+   "z0": 1.27,
+   "z1": 1.36,
+   "fx": 0.5,
+   "fy": 0.39,
+   "tx": 0.5,
+   "ty": 0.39
   },
-  "dim": 45,
+  "dim": 15,
   "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)",
   "overlay": {
    "type": "counters",
@@ -54,66 +54,66 @@
  {
   "photo": "verified_03_delhi_signature_bridge_22_under_constrction_.jpg",
   "kb": {
-   "z0": 1.02,
-   "z1": 1.16,
-   "fx": 0.62,
-   "fy": 0.48,
-   "tx": 0.38,
-   "ty": 0.52
-  },
-  "dim": 45,
-  "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
- },
- {
-  "photo": "verified_04_delhi_signature_bridge_02_rampe_2016_gje.jpg",
-  "kb": {
-   "z0": 1.14,
-   "z1": 1.02,
+   "z0": 1.27,
+   "z1": 1.36,
    "fx": 0.5,
-   "fy": 0.42,
+   "fy": 0.39,
    "tx": 0.5,
-   "ty": 0.56
+   "ty": 0.39
   },
-  "dim": 45,
+  "dim": 15,
   "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
  },
  {
   "photo": "verified_01_delhi_signature_bridge_10_under_constrction_.jpg",
   "kb": {
-   "z0": 1.0,
-   "z1": 1.18,
+   "z0": 1.14,
+   "z1": 1.02,
    "fx": 0.5,
    "fy": 0.5,
    "tx": 0.5,
    "ty": 0.5
   },
-  "dim": 45,
+  "dim": 15,
   "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
  },
  {
-  "photo": "verified_02_delhi_signature_bridge_20_under_constrction_.jpg",
+  "photo": "delhi_signature_bridge_12_under_construction.jpg",
   "kb": {
-   "z0": 1.18,
-   "z1": 1.02,
-   "fx": 0.4,
-   "fy": 0.5,
-   "tx": 0.62,
-   "ty": 0.5
+   "z0": 1.27,
+   "z1": 1.36,
+   "fx": 0.5,
+   "fy": 0.39,
+   "tx": 0.5,
+   "ty": 0.39
   },
-  "dim": 45,
+  "dim": 15,
   "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
  },
  {
   "photo": "verified_03_delhi_signature_bridge_22_under_constrction_.jpg",
   "kb": {
+   "z0": 1.27,
+   "z1": 1.36,
+   "fx": 0.5,
+   "fy": 0.39,
+   "tx": 0.5,
+   "ty": 0.39
+  },
+  "dim": 15,
+  "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
+ },
+ {
+  "photo": "verified_01_delhi_signature_bridge_10_under_constrction_.jpg",
+  "kb": {
    "z0": 1.02,
    "z1": 1.16,
-   "fx": 0.62,
-   "fy": 0.48,
-   "tx": 0.38,
-   "ty": 0.52
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
   },
-  "dim": 45,
+  "dim": 15,
   "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)",
   "overlay": {
    "type": "stamp",
@@ -121,29 +121,30 @@
   }
  },
  {
-  "photo": "verified_04_delhi_signature_bridge_02_rampe_2016_gje.jpg",
+  "photo": "delhi_signature_bridge_12_under_construction.jpg",
   "kb": {
-   "z0": 1.14,
-   "z1": 1.02,
+   "z0": 1.27,
+   "z1": 1.36,
    "fx": 0.5,
-   "fy": 0.42,
+   "fy": 0.39,
    "tx": 0.5,
-   "ty": 0.56
+   "ty": 0.39
   },
-  "dim": 45,
+  "dim": 15,
   "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
  },
  {
-  "photo": "verified_01_delhi_signature_bridge_10_under_constrction_.jpg",
+  "photo": "verified_03_delhi_signature_bridge_22_under_constrction_.jpg",
   "kb": {
-   "z0": 1.0,
-   "z1": 1.08,
+   "z0": 1.27,
+   "z1": 1.36,
    "fx": 0.5,
-   "fy": 0.45,
+   "fy": 0.39,
    "tx": 0.5,
-   "ty": 0.45
+   "ty": 0.39
   },
   "end_card": true,
-  "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)"
+  "credit": "फ़ोटो: Gerd Eichmann (CC BY 4.0)",
+  "dim": 15
  }
 ]
