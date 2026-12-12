@@ -34,6 +34,9 @@ on:
       dry_run:
         description: "yes = check and report, write nothing"
         default: "no"
+      article_first:
+        description: "yes = pick the article first and have the model write to it"
+        default: "yes"
 
 permissions:
   contents: write
@@ -66,6 +69,9 @@ jobs:
           set +e
           ARGS="--count ${{ github.event.inputs.count || '5' }}"
           if [ "${{ github.event.inputs.dry_run || 'no' }}" = "yes" ]; then ARGS="$ARGS --dry-run"; fi
+          # article-first became the default on 12 Dec 2026: the model writes to an article that already
+          # carries citations instead of proposing a title the pipeline then has to resolve
+          if [ "${{ github.event.inputs.article_first || 'yes' }}" = "yes" ]; then ARGS="$ARGS --article-first"; fi
           python3 tools/grow_seeds.py $ARGS 2>&1 | tee /tmp/grow.log
           RC=${PIPESTATUS[0]}
           echo "rc=$RC" >> "$GITHUB_OUTPUT"

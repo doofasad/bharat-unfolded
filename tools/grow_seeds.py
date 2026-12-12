@@ -230,6 +230,76 @@ def probe_credits(provs):
     return True, "sarvam credits available"
 
 
+ARTICLE_PROMPT = """You write ONE story for 'Bharat Unfolded', a Hindi YouTube Shorts series about India's
+engineering, infrastructure, science and history. This time the source comes first: below is a Wikipedia
+article that already exists and already carries citations. Write the story from THIS article only.
+
+ARTICLE: %(title)s
+
+TEXT:
+%(text)s
+
+CITATIONS THE ARTICLE ALREADY CARRIES (for your own sense of what is solid):
+%(refs)s
+
+Give me ONE story as a single JSON object and nothing else, no markdown, no array:
+
+{"slug":"two-or-three-english-words", "title":"<English YouTube title, under 90 characters, ends with ' | Bharat Unfolded #Shorts'>",
+ "title_main":"<2-4 Hindi words>", "title_sub":"<2-4 Hindi words>",
+ "angle":"<one English sentence: the single surprising or human thing in this story, and why a stranger should care - name the person, the obstacle, the surprise or what changed for people. Not the size, not the opening date.>",
+ "stamp":"<one Hindi word: the single idea, e.g. समुद्र, चुनौती, रिकॉर्ड>",
+ "wiki":"%(title)s",
+ "photo_query":"<what to search on Wikimedia Commons>",
+ "facts":[{"claim":"<one sentence, a fact a viewer would repeat>", "value":"<the figure in digits, or empty>", "unit":"<km, crore, metres, or empty>", "short":"<one Hindi word for the figure>"}]}
+
+Rules, and a story that breaks one is discarded:
+- Every fact must be a sentence from the TEXT above, kept as close to its wording as you can, with its
+  figure intact. You may shorten it, but do not paraphrase the figure's sentence into your own words:
+  the pipeline finds that exact sentence in the article and then checks the figure in the citations that
+  sentence carries. Do not add a figure that is not in the text, do not round one, do not bring in
+  anything you know from elsewhere. A figure that is not in the text is a failed story.
+- 5 facts, each carrying a number or a year from the text.
+- No politics, no religion, no disputes, nothing about a living person's reputation.
+- The angle is the reason a stranger keeps watching. "It is the longest" and "it opened recently" are not
+  angles. An angle says who was stuck, what it cost them, what was surprising, or what changed for people.
+- Do not reuse these topics, which are already in the series: %(avoid)s
+"""
+
+
+def article_prompt(wiki, avoid):
+    text = str(wiki.get("text") or "")[:6000]
+    refs = [u for u in (wiki.get("links") or [])][:12]
+    return ARTICLE_PROMPT % {"title": wiki.get("title", ""), "text": text,
+                             "refs": "\n".join("- " + u for u in refs) or "- none listed",
+                             "avoid": "; ".join(avoid[:250])}
+
+
+def gather_from_article(provs, answered, wiki, avoid):
+    """One story per provider that can still answer, written to a named article."""
+    out = []
+    prompt = article_prompt(wiki, avoid)
+    for p in provs:
+        st = answered[p["name"]]
+        if st["error"] or st["calls"] >= st["cap"]:
+            continue
+        st["calls"] += 1
+        try:
+            text, usage = p["fn"]([{"role": "user", "content": prompt}], 2000)
+        except (RateLimited, RuntimeError, SystemExit, CreditGone) as e:
+            st["error"] = str(e)[:80]
+            print("  %s: %s" % (p["name"], str(e)[:120]))
+            continue
+        log_usage({"kind": "grow_seeds_chat", "provider": p["name"], "model": p["model"], "usage": usage})
+        cand = parse_story(text)
+        if cand:
+            st["stories"] += 1
+            out.append({"provider": p["name"], "cand": cand})
+        else:
+            st["unparsed"] += 1
+            print("  %s: no story parsed on %s" % (p["name"], wiki.get("title", "")[:50]))
+    return out
+
+
 def gather(provs, answered, avoid, extra="", quiet=False):
     """One story from every provider that can still answer this round."""
     out = []
@@ -640,8 +710,8 @@ def history_week():
 
 
 def build_prompt(avoid, feedback, extra=""):
-    """Short on purpose: every token here is paid for on each call."""
-    text = PROMPT % ("; ".join(avoid[:40]), feedback)
+    """The made-list is passed whole: a repeated topic costs a whole candidate slot."""
+    text = PROMPT % ("; ".join(avoid[:250]), feedback)
     text += "\n- " + (RECENT % month_year())
     if history_week():
         text += "\n- " + HISTORY
@@ -774,8 +844,13 @@ def same_angle(a, b):
     return len(shared) >= 4 and len(shared) >= 0.6 * min(len(wa), len(wb))
 
 
-def verify(cand, subjects, angles=()):
-    """The gate. Same checks no matter which model proposed the story."""
+def verify(cand, subjects, angles=(), wiki=None):
+    """The gate. Same checks no matter which model proposed the story.
+
+    wiki is the article the caller already resolved. Article-first mode passes it so the facts are
+    judged against the page the model was actually shown, instead of a second resolution that could
+    land somewhere else (that mismatch caused 16 of the 60 rejections on 11-12 Dec).
+    """
     early = already_covered(str(cand.get("title", "")), subjects)
     if early:
         return None, "already in the channel: %s" % early[:60]
@@ -785,9 +860,10 @@ def verify(cand, subjects, angles=()):
     for old_angle in angles:
         if same_angle(cand.get("angle"), old_angle):
             return None, "same angle as an accepted story: %s" % str(old_angle)[:90]
-    wiki = wiki_article(cand.get("wiki") or cand.get("title", ""))
-    if not wiki:
-        return None, "no Wikipedia article found for %r" % str(cand.get("wiki"))[:60]
+    if wiki is None:
+        wiki = wiki_article(cand.get("wiki") or cand.get("title", ""))
+        if not wiki:
+            return None, "no Wikipedia article found for %r" % str(cand.get("wiki"))[:60]
     slug_words = slug_from_title(wiki["title"])
     covered = already_covered(wiki["title"], subjects)
     if covered:
@@ -849,7 +925,7 @@ def main():
             break
         topic = line.split("|")[0].strip()
         extra = ("\n- The story MUST be about: %s. Do not pick a different subject." % topic)
-        pool = gather(provs, answered, [l for l, _ in subjects][:40], extra=extra)
+        pool = gather(provs, answered, [l for l, _ in subjects], extra=extra)
         if not pool:
             rejected.append((topic[:30], "no provider could research this pasted topic", "inbox"))
             continue
@@ -865,10 +941,44 @@ def main():
         else:
             rejected.append((topic[:30], why, "inbox"))
 
+    if "--article-first" in sys.argv:
+        import article_first as af
+        print("article-first: looking for articles that already carry citations")
+        covered = lambda t: bool(already_covered(t, subjects))
+        arts = af.pool(want=max(8, count * 3), covered=covered)
+        print("article pool: %d article(s) with citations, none already made" % len(arts))
+        for art in arts:
+            if len(accepted) >= count:
+                break
+            wiki = wiki_article(art["title"])
+            if not wiki:
+                rejected.append((art["title"][:30], "no article text could be read", "article-first"))
+                continue
+            pool = gather_from_article(provs, answered, wiki, [l for l, _ in subjects])
+            for item in pool:
+                if len(accepted) >= count:
+                    break
+                got, why = verify(item["cand"], subjects, angles, wiki=wiki)
+                if got:
+                    got["provider"] = item["provider"]
+                    accepted.append(got)
+                    subjects.append((got["wiki"]["title"], signature(got["wiki"]["title"])))
+                    angles.append(str(got["cand"].get("angle", "")))
+                    print("%s: %s held up (%d facts, %d photos) on %s"
+                          % (item["provider"], got["slug_words"], len(got["facts"]), len(got["photos"]),
+                             got["wiki"]["title"]))
+                else:
+                    rejected.append((str(item["cand"].get("slug", ""))[:30], why, item["provider"]))
+            if all(st["error"] for st in answered.values()):
+                print("every provider is out; stopping the article loop")
+                break
+
     rounds = 0
     while len(accepted) < count and rounds < max(2, count * 2):
         rounds += 1
-        avoid = ([l for l, _ in subjects][:40]
+        # the whole made-list, not the first forty: a candidate spent on Kochi Metro again is a
+        # candidate wasted, and the model cannot avoid what it is not told
+        avoid = ([l for l, _ in subjects]
                  + [str(a["cand"].get("title", "")) for a in accepted])
         pool = gather(provs, answered, avoid)
         if not pool:
