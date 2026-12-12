@@ -992,6 +992,15 @@ def main():
             print("no usable articles in the pool; falling back to the model-proposes path")
             arts = []
         print("article pool: %d article(s) with citations, none already made" % len(arts))
+        # one of each kind first, then a second of each kind only if the run still needs candidates
+        wanted = max(6, count * 3)
+        chosen = af.pick_varied(arts, wanted, per_type=1)
+        if len(chosen) < wanted:
+            chosen += af.pick_varied([a for a in arts if a not in chosen], wanted - len(chosen), per_type=1)
+        print("this run will try %d article(s), one per kind: %s"
+              % (len(chosen), ", ".join("%s (%s)" % (a["title"][:34], af.subject_type(a["title"]))
+                                        for a in chosen[:8])))
+        arts = chosen
         for art in arts:
             if len(accepted) >= count:
                 break

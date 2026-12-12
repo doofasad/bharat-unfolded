@@ -187,17 +187,43 @@ NOT_A_SUBJECT = re.compile(r"\b(is|was|are|were)\b[^.]{0,40}\b(a|an|the)\b[^.]{0
                            r"singer|writer|actor|footballer|cricketer)\b", re.I)
 
 
+BROAD_FIRST_WORDS = ("transport", "expressways", "highways", "tourism", "economy", "culture", "history",
+                     "education", "health", "list", "geography", "climate", "demographics", "outline",
+                     "index", "timeline", "aviation", "railways", "irrigation in", "power in")
+# his standing content rules: no religion, no politics, nothing about a living person
+NO_SUBJECT_WORDS = ("temple", "mosque", "church", "gurudwara", "shrine", "synagogue", "monastery",
+                    "dargah", "masjid", "mandir")
+
+
+def title_ok(title):
+    """Title-only version of the subject filter, cheap enough to run on every cached article."""
+    low = (title or "").lower().strip()
+    if not low:
+        return False
+    if not any(w in low for w in WANTED):
+        return False
+    if low.startswith(BROAD_FIRST_WORDS) or " of india" in low or low.endswith("in india"):
+        return False
+    # A title that opens with a sector word is an overview of a sector, not one work:
+    # "Power sector in Andhra Pradesh", "Solar power in Gujarat", "Transport in India".
+    if re.match(r"^(power|solar|wind|nuclear|hydro|rail|road|water|irrigation|aviation|energy|mining)\b", low):
+        return False
+    if any(w in low for w in NO_SUBJECT_WORDS):
+        return False
+    if re.search(r"\b(18|19|20)\d\d\b", low):
+        return False
+    if re.search(r"\b(disaster|collapse|accident|attack|riot|earthquake|flood|scam|election)\b", low):
+        return False
+    return True
+
+
 def subject_shaped(title, wikitext):
     """Is this an article about a work, a mission or a structure, rather than a place or a person?"""
     low = (title or "").lower()
-    if not any(w in low for w in WANTED):
+    if not title_ok(title):
         return False
     # An event or a list is not a subject: "2022 Morbi bridge collapse", "Bridges in Bihar".
-    if re.search(r"\b(18|19|20)\d\d\b", title or ""):
-        return False
     if re.search(r"\b(bridges|tunnels|dams|ports|airports|power stations|railway lines) in \w", low):
-        return False
-    if re.search(r"\b(disaster|collapse|accident|attack|riot|earthquake|flood|scam|election)\b", low):
         return False
     head = re.sub(r"\{\{[^{}]*\}\}", " ", (wikitext or "")[:1200])
     head = re.sub(r"<ref[^>]*>.*?</ref>", " ", head, flags=re.S | re.I)
@@ -289,6 +315,45 @@ def cited_sentences(title, max_n=20):
     return out
 
 
+# One story per kind of thing per run. Without this the pool is ordered by citation count, airports
+# carry the most citations of anything in it, and a run took three airports in a row: on 12 Dec 2026 all
+# six accepted stories across two runs were airports. This is a variety rule, not a volume one.
+TYPE_WORDS = [
+    ("airport", ("airport", "aerodrome", "airbase")),
+    ("bridge", ("bridge", "viaduct", "flyover", "setu")),
+    ("tunnel", ("tunnel", "underpass")),
+    ("dam", ("dam", "barrage", "weir", "reservoir")),
+    ("port", ("port", "harbour", "harbor", "dock", "shipyard", "terminal")),
+    ("rail", ("railway", "rail", "metro", "train", "locomotive")),
+    ("power", ("power station", "power plant", "solar", "wind farm", "nuclear", "hydroelectric", "reactor")),
+    ("water", ("canal", "aqueduct", "irrigation", "water supply")),
+    ("space", ("satellite", "mission", "launch vehicle", "space")),
+    ("heritage", ("fort", "stepwell", "temple", "monument", "world heritage", "observatory", "lighthouse")),
+]
+
+
+def subject_type(title):
+    low = (title or "").lower()
+    for name, words in TYPE_WORDS:
+        if any(w in low for w in words):
+            return name
+    return "other"
+
+
+def pick_varied(articles, want, per_type=1):
+    """Take at most per_type articles of each kind, in pool order."""
+    used, out = {}, []
+    for a in articles:
+        t = subject_type(a.get("title", ""))
+        if used.get(t, 0) >= per_type:
+            continue
+        used[t] = used.get(t, 0) + 1
+        out.append(a)
+        if len(out) >= want:
+            break
+    return out
+
+
 CACHE = os.path.join(ROOT, "content", "seeds", "article_pool.json")
 CACHE_MAX_AGE_HOURS = 30
 
@@ -336,6 +401,7 @@ def load_cache(path=CACHE, max_age_hours=CACHE_MAX_AGE_HOURS, covered=None):
     except (TypeError, ValueError):
         return [], "the cache has no usable build time"
     dropped = 0
+    arts = [a for a in arts if title_ok(a.get("title", ""))]
     if covered:
         kept = [a for a in arts if not covered(a.get("title", ""))]
         dropped = len(arts) - len(kept)
