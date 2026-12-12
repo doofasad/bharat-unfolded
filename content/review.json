@@ -156,6 +156,12 @@
    "approved_by": "gates",
    "note": "queued by the gates: validate, reviewer, sources, photos",
    "script_sha": "325c3cdfbafb3b88"
+  },
+  {
+   "dir": "episodes/33-statue-of-unity",
+   "status": "failed",
+   "failed_at": "2026-12-12T20:30:52+05:30",
+   "note": "gate review failed"
   }
  ]
 }
