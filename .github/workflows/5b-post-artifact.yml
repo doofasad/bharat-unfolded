@@ -37,93 +37,56 @@ jobs:
   post:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      EPISODE: ${{ inputs.episode }}
+      SOURCE_RUN: ${{ inputs.run_id }}
+      ARTIFACT: ${{ inputs.artifact }}
+      CONFIRM_POST: ${{ inputs.post }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
 
-      - name: Owner approval gate
-        run: test "${{ inputs.post }}" = "yes"
-
-      - name: Refuse if the queue already says posted
-        id: q
-        run: |
-          python3 -c "
-          import json
-          q = json.load(open('content/queue.json'))
-          ep = '${{ inputs.episode }}'.rstrip('/')
-          hit = [e for e in q.get('episodes', []) if e.get('dir','').rstrip('/') == ep and e.get('status') == 'posted']
-          print('posted=' + ('yes' if hit else 'no'))
-          print('url=' + (hit[0].get('video_url','') if hit else ''))
-          " >> "$GITHUB_OUTPUT"
-          cat "$GITHUB_OUTPUT"
-
-      - name: Stop when it is already posted
-        if: steps.q.outputs.posted == 'yes'
-        run: |
-          echo "**Not posted.** ${{ inputs.episode }} is already recorded as posted (${{ steps.q.outputs.url }}); nothing to do." >> "$GITHUB_STEP_SUMMARY"
-          exit 0
-
-      - name: Fetch the built video out of the artifact
-        if: steps.q.outputs.posted != 'yes'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Owner approval and prior upload check
+        id: prior
         run: |
           set -euo pipefail
-          gh run download "${{ inputs.run_id }}" -n "${{ inputs.artifact }}" -D "$RUNNER_TEMP/art"
-          SRC="$(find "$RUNNER_TEMP/art" -name 'final.mp4' -type f | head -1)"
-          test -n "$SRC" || { echo "FAIL: no final.mp4 inside artifact ${{ inputs.artifact }}"; exit 1; }
-          mkdir -p "${{ inputs.episode }}"
-          cp "$SRC" "${{ inputs.episode }}/final.mp4"
-          python3 -c "
-          import os
-          p = '${{ inputs.episode }}/final.mp4'
-          n = os.path.getsize(p)
-          print('final.mp4: %.1f MB' % (n/1e6))
-          assert n > 1000000, 'refusing to post a file under 1 MB'
-          " | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$CONFIRM_POST" = yes
+          python3 tools/upload_ledger.py check-video "$EPISODE" >> "$GITHUB_OUTPUT"
+          python3 tools/upload_ledger.py repair
+          git add content/queue.json content/state.json
+          if ! git diff --cached --quiet; then
+            bash tools/persist_git.sh 'queue: reconcile confirmed YouTube upload'
+          fi
 
-      - name: Post to YouTube (public at once for this series)
-        id: post
-        if: steps.q.outputs.posted != 'yes'
+      - name: Fetch the built video out of the artifact
+        if: steps.prior.outputs.exists != 'yes'
         env:
-          # post.py takes the YouTube Data API path when these three exist, and the Apps Script poster
-          # when they do not; the poster secrets are here only so a missing YT secret fails loudly
-          # instead of silently falling back to the path that timed out on 11 Dec.
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          [[ "$ARTIFACT" == "final-${EPISODE##*/}" ]]
+          python3 tools/review_loop.py gate "$EPISODE"
+          gh run download "$SOURCE_RUN" -n "$ARTIFACT" -D "$RUNNER_TEMP/art"
+          SRC="$(find "$RUNNER_TEMP/art" -name 'final.mp4' -type f -print -quit)"
+          test -n "$SRC" && test "$(stat -c %s "$SRC")" -gt 1000000
+          cp "$SRC" "$EPISODE/final.mp4"
+
+      - name: Upload or fail closed
+        if: steps.prior.outputs.exists != 'yes'
+        env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          SHORTS_DRIVE_URL: ${{ secrets.SHORTS_DRIVE_URL }}
-          SHORTS_DRIVE_TOKEN: ${{ secrets.SHORTS_DRIVE_TOKEN }}
-          CONFIRM_POST: "yes"
-        run: |
-          set +e
-          START=$(date +%s)
-          OUT="$(python3 tools/post.py "${{ inputs.episode }}" 2>&1)"; rc=$?
-          END=$(date +%s)
-          printf '%s\n' "$OUT"
-          echo "post.py exit $rc after $((END-START))s" | tee -a "$GITHUB_STEP_SUMMARY"
-          if [ "$rc" -eq 0 ]; then
-            URL="$(printf '%s' "$OUT" | grep -oE 'https://youtu\.be/[A-Za-z0-9_-]+' | head -1 || true)"
-            echo "url=$URL" >> "$GITHUB_OUTPUT"
-            echo "Posted: $URL" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          echo "url=" >> "$GITHUB_OUTPUT"
-          exit 1
-
-      - name: Record it in the queue
-        if: steps.q.outputs.posted != 'yes' && steps.post.outputs.url != ''
-        run: |
-          python3 tools/queue.py mark-posted "${{ inputs.episode }}" "${{ steps.post.outputs.url }}"
-          python3 tools/queue.py status >> "$GITHUB_STEP_SUMMARY"
+        run: python3 -u tools/post.py "$EPISODE"
 
       - name: Commit the queue, never the video
-        if: steps.post.outputs.url != ''
+        if: steps.prior.outputs.exists != 'yes'
         run: |
-          git config user.email "actions@github.com"
-          git config user.name "pipeline"
-          git add content
-          git commit -m "post-only: ${{ inputs.episode }}" || echo "nothing to commit"
-          git pull --rebase --autostash || true
-          git push || (sleep 5 && git pull --rebase --autostash && git push) || echo "push skipped"
+          set -euo pipefail
+          python3 tools/upload_ledger.py repair
+          git add content/queue.json content/state.json
+          if ! git diff --cached --quiet; then
+            bash tools/persist_git.sh "post-only: $EPISODE"
+          fi

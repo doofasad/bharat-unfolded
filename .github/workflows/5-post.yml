@@ -24,10 +24,12 @@ jobs:
       - name: Get rendered video
         run: |
           test -f "episodes/${{ inputs.episode }}/final.mp4" || { echo "final.mp4 not in repo - run 4-render and download/commit it first"; exit 1; }
-      - name: Send to poster (posts public at once)
+      - name: Legacy publish path disabled; use 5b
         if: inputs.post == 'yes'
         env:
           SHORTS_DRIVE_URL: ${{ secrets.SHORTS_DRIVE_URL }}
           SHORTS_DRIVE_TOKEN: ${{ secrets.SHORTS_DRIVE_TOKEN }}
           CONFIRM_POST: ${{ inputs.post }}
-        run: python3 tools/post.py "episodes/${{ inputs.episode }}"
+        run: |
+          echo "Use 5b-post-artifact. The legacy path cannot reconcile upload outcomes."
+          exit 1

@@ -5,9 +5,7 @@ Why this exists: the Apps Script poster inlines the whole video as base64 in one
 Google's six minute execution limit, which cost the channel its 11 Dec post. The runner has 45 minutes
 and no such wall, and a resumable upload survives a dropped connection instead of restarting.
 
-It is off until the three secrets exist. post.py prefers this path when YT_CLIENT_ID,
-YT_CLIENT_SECRET and YT_REFRESH_TOKEN are all set, and falls back to the Apps Script poster when they
-are not, so nothing changes for the live pipeline until the owner pastes them.
+All real uploads use the durable intent and receipt ledger.
 
 Scope: exactly https://www.googleapis.com/auth/youtube.upload, and nothing else. This file calls one
 YouTube endpoint, videos.insert, with part=snippet,status. It never reads analytics, comments, playlists
@@ -29,6 +27,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+import upload_ledger
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = ("https://www.googleapis.com/upload/youtube/v3/videos"
@@ -62,7 +62,7 @@ def access_token():
             LAST_EXCHANGE[k] = got[k]
     tok = got.get("access_token")
     if not tok:
-        raise RuntimeError("the token exchange returned no access_token: %s" % str(got)[:200])
+        raise RuntimeError("the token exchange returned no access token")
     return tok
 
 
@@ -126,7 +126,7 @@ def upload(session, path, tries=4):
                 except Exception as e:
                     if attempt == tries:
                         raise RuntimeError("upload failed at byte %d: %s" % (sent, str(e)[:200]))
-                    print("chunk failed (%s), retrying in %ds" % (str(e)[:80], 5 * attempt))
+                    print("chunk transport failed (%s), retrying same session in %ds" % (type(e).__name__, 5 * attempt))
                     time.sleep(5 * attempt)
             sent = end + 1
     raise RuntimeError("upload finished without a video id")
@@ -178,7 +178,7 @@ def check_token():
     """
     if not have_secrets():
         print("FAIL: YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN are not all set; "
-              "the Apps Script poster stays the live path")
+              "no upload attempted")
         return 3
     try:
         tok = access_token()
@@ -217,12 +217,13 @@ def main():
     if not args:
         print(__doc__)
         return 2
-    if not have_secrets():
-        print("FAIL: YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN are not all set; "
-              "the Apps Script poster stays the live path")
-        return 3
-    folder = args[0].rstrip("/")
+    folder = upload_ledger.episode_key(args[0])
     video = os.path.join(folder, "final.mp4")
+    if "--dry-run" not in sys.argv and os.environ.get('CONFIRM_POST') != 'yes':
+        raise RuntimeError('post gate not confirmed')
+    missing = [k for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN') if not os.environ.get(k)]
+    if missing and "--dry-run" not in sys.argv:
+        raise RuntimeError('missing ' + ', '.join(missing) + '; no upload attempted')
     if not os.path.exists(video):
         print("FAIL: no %s to upload" % video)
         return 1
@@ -234,17 +235,27 @@ def main():
         print("would upload %s (%.1f MB) as %r" % (video, os.path.getsize(video) / 1e6, title[:60]))
         return 0
     tok = access_token()
+    # Opening a resumable session sends no video bytes. Check API availability first; any
+    # rejection here is not an uncertain upload. Reserve immediately before the first PUT.
     session = start_session(tok, title, desc, os.path.getsize(video))
-    print("resumable session opened for %.1f MB" % (os.path.getsize(video) / 1e6))
-    got = upload(session, video)
-    vid = got.get("id")
-    if not vid:
-        print("FAIL: upload returned no video id: %s" % json.dumps(got)[:300])
-        return 1
-    print("uploaded: %s" % vid)
-    print("https://youtu.be/%s" % vid)
+    previous = upload_ledger.begin(folder)
+    if previous:
+        print('Recovered video already on YouTube: ' + upload_ledger.public_check(previous['video_id']))
+        return 0
+    try:
+        got = upload(session, video)
+    except Exception:
+        # The server may have accepted the last chunk; do not print a session URL or retry
+        # using a new session. The durable intent remains until reconciled.
+        raise RuntimeError('upload outcome unknown; check YouTube Studio before attempting another upload') from None
+    vid = got.get('id')
+    upload_ledger.record(folder, vid)
+    print('https://youtu.be/' + vid, flush=True)
     return 0
 
 
-if __name__ == "__main__":
-    sys.exit(main())
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        sys.exit('FAIL: ' + str(exc))

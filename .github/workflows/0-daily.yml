@@ -57,6 +57,17 @@ jobs:
       skip: ${{ steps.check.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
+      - name: Reconcile durable upload receipts before checking the queue
+        if: inputs.post != 'no'
+        run: |
+          set -euo pipefail
+          git config user.email actions@github.com
+          git config user.name pipeline
+          python3 tools/upload_ledger.py repair
+          git add content/queue.json content/state.json
+          if ! git diff --cached --quiet; then
+            bash tools/persist_git.sh 'queue: reconcile confirmed YouTube upload'
+          fi
       - id: check
         run: |
           set -euo pipefail
@@ -79,7 +90,7 @@ jobs:
 
   daily:
     needs: guard
-    if: needs.guard.outputs.skip != 'yes' || inputs.force == 'yes'
+    if: needs.guard.result == 'success' && (needs.guard.outputs.skip != 'yes' || inputs.force == 'yes')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -236,88 +247,44 @@ jobs:
         id: post
         if: steps.pick.outputs.episode != '' && inputs.post != 'no'
         env:
-          SHORTS_DRIVE_URL: ${{ secrets.SHORTS_DRIVE_URL }}
-          SHORTS_DRIVE_TOKEN: ${{ secrets.SHORTS_DRIVE_TOKEN }}
-          # when these three exist post.py uploads through the YouTube Data API instead of the Apps
-          # Script poster, with a resumable upload; empty secrets leave the live path exactly as it is
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CONFIRM_POST: "yes"
         run: |
-          # GitHub runs every step as `bash -e`, and -e kills the step at the first failure, which
-          # silently defeated the retry loop below and hid post.py's own output. set +e first.
-          set +e
           set -uo pipefail
           echo post > "$RUNNER_TEMP/gate"
           EP="${{ steps.pick.outputs.episode }}"
-          attempt=1
-          max=3
-          # What the poster itself said, kept where the failure step can read it. A step's variable does
-          # not outlive the step; RUNNER_TEMP does. Without this the notification could only name the
-          # step ("gate post failed"), which is not a reason, it is a location.
-          OUT_FILE="$RUNNER_TEMP/post_out.txt"
-          REASON_FILE="$RUNNER_TEMP/post_reason.txt"
-          : > "$OUT_FILE"; : > "$REASON_FILE"
-          while true; do
-            OUT="$(python3 tools/post.py "$EP" 2>&1)"; rc=$?
-            printf '%s\n' "$OUT" > "$OUT_FILE"
-            printf 'post.py said: %s\n' "$OUT"
-            if [ "$rc" -eq 0 ]; then
-              URL="$(printf '%s' "$OUT" | grep -oE 'https://youtu\.be/[A-Za-z0-9_-]+' | head -1 || true)"
-              echo "url=$URL" >> "$GITHUB_OUTPUT"
-              echo "Posted: $URL" >> "$GITHUB_STEP_SUMMARY"
-              python3 tools/notify_line.py --status posted --dir "$EP" --retries $((attempt-1)) || true
-              exit 0
-            fi
-            # The poster's own words, not the step name: its FAIL line if it printed one, otherwise
-            # the last thing it printed, otherwise nothing at all - which the line then says plainly.
-            REASON="$(printf '%s' "$OUT" | grep -oE 'FAIL: .*' | head -1 | sed 's/^FAIL: *//' | cut -c1-200)"
-            if [ -z "$REASON" ]; then
-              REASON="$(printf '%s' "$OUT" | grep -v '^[[:space:]]*$' | tail -1 | cut -c1-200)"
-            fi
-            printf '%s' "$REASON" > "$REASON_FILE"
-            if [ "$attempt" -ge "$max" ]; then
-              if [ -n "$REASON" ]; then
-                python3 tools/notify_line.py --status failed --dir "$EP" \
-                  --reason "${max} tries, ${REASON}" || true
-              else
-                python3 tools/notify_line.py --status failed --dir "$EP" \
-                  --reason "the poster printed nothing on ${max} tries; the run log has the rest" || true
-              fi
-              touch "$RUNNER_TEMP/failed_notified"
-              echo "Post failed after ${max} attempts: ${REASON:-no output}" >> "$GITHUB_STEP_SUMMARY"
-              exit 1
-            fi
-            attempt=$((attempt+1))
-            # the retry line is worth sending only because there is a real wait before it
-            sleep 30
-            python3 tools/notify_line.py --status retry --dir "$EP" --attempt "$attempt" --max "$max" \
-              --reason "${REASON}" || true
-          done
+          python3 -u tools/post.py "$EP" 2>&1 | tee "$RUNNER_TEMP/post_out.txt"
+          # This flag means a durable receipt exists even if a later queue push fails.
+          touch "$RUNNER_TEMP/upload_confirmed"
 
-      - name: Record it in the queue
+
+      - name: Record the confirmed upload in the queue
         if: steps.pick.outputs.episode != '' && inputs.post != 'no'
-        run: |
-          if [ -n "${{ steps.post.outputs.url }}" ]; then
-            python3 tools/queue.py mark-posted "${{ steps.pick.outputs.episode }}" "${{ steps.post.outputs.url }}"
-          else
-            echo "poster returned no link (already posted or queued), recording without a URL"
-            python3 tools/queue.py mark-posted "${{ steps.pick.outputs.episode }}"
-          fi
-          python3 tools/queue.py status >> "$GITHUB_STEP_SUMMARY"
-          python3 tools/day_claim.py release --by "run-${{ github.run_id }}" || true
+        run: python3 tools/upload_ledger.py repair
 
       - name: Keep the episode and the queue in the repo
-        if: always() && steps.pick.outputs.episode != ''
+        if: ${{ always() && !cancelled() && steps.pick.outputs.episode != '' }}
+        id: persist
         run: |
+          set -euo pipefail
           git config user.email "actions@github.com"
           git config user.name "pipeline"
           git add -A content episodes
-          git commit -m "daily: ${{ steps.pick.outputs.episode }}" || echo "nothing to commit"
-          git pull --rebase --autostash || true
-          git push || (sleep 5 && git pull --rebase --autostash && git push) || echo "push skipped"
+          if ! git diff --cached --quiet; then
+            bash tools/persist_git.sh "daily: ${{ steps.pick.outputs.episode }}"
+          fi
+
+      - name: Close the day claim
+        if: steps.post.outcome == 'success' && steps.persist.outcome == 'success'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          EPISODE: ${{ steps.pick.outputs.episode }}
+        run: |
+          python3 tools/day_claim.py release --by "run-$GITHUB_RUN_ID"
+          python3 tools/notify_line.py --status posted --dir "$EPISODE" || true
 
       - uses: actions/upload-artifact@v4
         if: always() && steps.pick.outputs.episode != ''
@@ -329,7 +296,7 @@ jobs:
         # Runs whatever happened, because a failed run is exactly when the log matters. The lines come
         # from the run's own step timings, so nothing has to be instrumented step by step, and the file
         # is committed so it outlives the run's own log.
-        if: always()
+        if: always() && steps.persist.outcome != 'failure'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -353,6 +320,14 @@ jobs:
           GATE="$(cat "$RUNNER_TEMP/gate" 2>/dev/null || echo unknown)"
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           echo "Failed at: $GATE ($EP)" >> "$GITHUB_STEP_SUMMARY"
+          if [ -e "$RUNNER_TEMP/upload_confirmed" ]; then
+            echo 'Video uploaded; queue persistence failed. The durable receipt prevents a duplicate.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -f "$RUNNER_TEMP/post_out.txt" ] && grep -q '^YOUTUBE_UPLOAD_ID=' "$RUNNER_TEMP/post_out.txt"; then
+            echo 'YouTube returned a video ID but receipt persistence failed. Reconcile the ID in the post log; do not upload again.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           # The post step sends its own failure line with the poster's words, so this step must not
           # overwrite it with a second, vaguer one. That is exactly what happened on 11 Dec: the good
           # reason was edited over with "gate post failed" and that is what he ended up reading.
