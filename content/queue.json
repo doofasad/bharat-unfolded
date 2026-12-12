@@ -41,13 +41,15 @@
   },
   {
    "dir": "episodes/06-dhola-sadiya-bridge",
-   "status": "approved",
+   "status": "posted",
    "approved_at": "2026-12-11T16:06:20+05:30",
    "approved_by": "auto: no reply in 5 hours",
    "title": "Bhupen Hazarika Setu: Six Hours to One | Bharat Unfolded #Shorts",
    "note": "approved by silence: he was told at 2026-12-11T11:06:20+05:30 and did not reply within 5 hours",
    "auto_approved_at": "2026-12-11T16:45:41+05:30",
-   "approved_mtime": 1796987740.7884295
+   "approved_mtime": 1796987740.7884295,
+   "posted_at": "2026-12-12T18:03:03+05:30",
+   "video_url": "https://youtu.be/CEc9W5irXzI"
   },
   {
    "dir": "episodes/07-anji-khad-bridge",
