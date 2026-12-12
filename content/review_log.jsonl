@@ -34,3 +34,6 @@
 {"at": "2026-12-12T11:23:48+05:30", "episode": "18-delhi-metro", "attempt": 1, "score": 84, "verdict": "fail", "hard": ["model:drift"], "soft": {"model:spec": 8, "model:flat": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-12T11:23:51+05:30", "episode": "18-delhi-metro", "attempt": 2, "score": 76, "verdict": "fail", "hard": [], "soft": {"model:dry": 8, "model:flat": 8, "model:spec": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-12T11:23:54+05:30", "episode": "18-delhi-metro", "attempt": 3, "score": 84, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"model:spec": 16}, "model": "sarvam-105b"}
+{"at": "2026-12-12T13:46:33+05:30", "episode": "22-mumbai-ahmedabad-hsr", "attempt": 1, "score": 84, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"model:spec": 8, "model:dry": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-12T13:46:35+05:30", "episode": "22-mumbai-ahmedabad-hsr", "attempt": 2, "score": 76, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"model:spec": 16, "model:dry": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-12T13:46:38+05:30", "episode": "22-mumbai-ahmedabad-hsr", "attempt": 3, "score": 76, "verdict": "fail", "hard": [], "soft": {"model:spec": 24}, "model": "sarvam-105b"}

@@ -1,0 +1,143 @@
+{
+ "episode": "22-mumbai-ahmedabad-hsr",
+ "verdict": "fail",
+ "score": 76,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-12T13:46:38+05:30",
+ "script_sha": "24a7f7630682a3c0",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script accurately states the project's parameters but suffers from spec-style lines reciting measurements (speed, tunnel length, cost) without integrating them into the human engineering challenge angle, making it slightly flat."
+ },
+ "deductions": {
+  "model:spec": 24
+ },
+ "flags": [
+  {
+   "line": 3,
+   "kind": "model:spec",
+   "why": "The line exists only to deliver the top speed figure without contextualizing it as a challenge or a human story."
+  },
+  {
+   "line": 5,
+   "kind": "model:spec",
+   "why": "Strings together the 21 km tunnel length as a property without explaining the difficulty or impact on people."
+  },
+  {
+   "line": 7,
+   "kind": "model:spec",
+   "why": "States the total cost figure as a property of the project without connecting it to the challenge or the people involved."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 84,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 8,
+    "model:dry": 8
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 1, 6, and 8 contain unsupported claims, a spec-style technical line, and a dry closing respectively."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The fact states a corridor was proposed with a top speed of 350 km/h, but does not state that no train in India is built for this speed."
+    },
+    {
+     "line": 6,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a technical measurement/challenge regarding friction at high speed without tying it to a human story or outcome."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "The script informs but gives nobody a reason to keep watching: no problem, no obstacle, no surprise, no person affected, no change for people."
+    }
+   ],
+   "script_sha": "4b9658ebab05a768",
+   "at": "2026-12-12T13:46:33+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 76,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 16,
+    "model:dry": 8
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script recites project specifications and costs without establishing the human stakes or the problem of building unprecedented speeds, making it dry and off-angle."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The hook claims the distance is about to completely change, but the facts only state a 650 km corridor was proposed, with no mention of it changing or being built."
+    },
+    {
+     "line": 6,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement/property (21 km) without stating what happened, who was there, or why it mattered."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement/property (₹1.1 lakh crore) without stating what happened, who was there, or why it mattered."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "The script informs but gives nobody a reason to keep watching: no problem, no obstacle, no surprise, no person affected, no change for people."
+    }
+   ],
+   "script_sha": "f20763214a3cc045",
+   "at": "2026-12-12T13:46:35+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 76,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 24
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately states the project's parameters but suffers from spec-style lines reciting measurements (speed, tunnel length, cost) without integrating them into the human engineering challenge angle, making it slightly flat."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the top speed figure without contextualizing it as a challenge or a human story."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "Strings together the 21 km tunnel length as a property without explaining the difficulty or impact on people."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "States the total cost figure as a property of the project without connecting it to the challenge or the people involved."
+    }
+   ],
+   "script_sha": "24a7f7630682a3c0",
+   "at": "2026-12-12T13:46:38+05:30"
+  }
+ ]
+}

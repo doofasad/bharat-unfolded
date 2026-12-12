@@ -1,0 +1,148 @@
+[
+ {
+  "photo": "jre_tec_e5_omiya.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Toshinori baba (CC0)",
+  "overlay": {
+   "type": "title",
+   "main": "बुलेट ट्रेन",
+   "sub": "मुंबई अहमदाबाद"
+  }
+ },
+ {
+  "photo": "mahsr_corridor_india.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Kshitij08 (CC0)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 650.0,
+     "decimals": 0,
+     "unit": "km",
+     "label": ""
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 350.0,
+     "decimals": 0,
+     "unit": "km/h",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "photo": "map_high_speed_line_mumbai_ahmedabad.png",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Pechristener (CC BY-SA 2.0)"
+ },
+ {
+  "photo": "the_prime_minister_shri_narendra_modi_ad.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Prime Minister's Office (GODL-India)"
+ },
+ {
+  "photo": "jre_tec_e5_omiya.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Toshinori baba (CC0)"
+ },
+ {
+  "photo": "mahsr_corridor_india.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Kshitij08 (CC0)"
+ },
+ {
+  "photo": "map_high_speed_line_mumbai_ahmedabad.png",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Pechristener (CC BY-SA 2.0)",
+  "overlay": {
+   "type": "stamp",
+   "text": "गति"
+  }
+ },
+ {
+  "photo": "the_prime_minister_shri_narendra_modi_ad.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Prime Minister's Office (GODL-India)"
+ },
+ {
+  "photo": "jre_tec_e5_omiya.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]
