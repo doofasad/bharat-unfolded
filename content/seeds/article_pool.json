@@ -1,21 +1,15 @@
 {
- "built_at": "2026-12-12T06:06:19+00:00",
+ "built_at": "2026-12-12T06:36:32+00:00",
  "depth": 2,
  "min_refs": 6,
  "categories": 38,
- "seconds": 684.6,
- "count": 792,
+ "seconds": 651.1,
+ "count": 747,
  "articles": [
   {
    "title": "Indira Gandhi International Airport",
    "refs": 391,
    "chars": 44514,
-   "image": true
-  },
-  {
-   "title": "Delhi Metro",
-   "refs": 356,
-   "chars": 76634,
    "image": true
   },
   {
@@ -40,18 +34,6 @@
    "title": "Rajiv Gandhi International Airport",
    "refs": 215,
    "chars": 31478,
-   "image": true
-  },
-  {
-   "title": "Aqua Line (Mumbai Metro)",
-   "refs": 204,
-   "chars": 46688,
-   "image": true
-  },
-  {
-   "title": "Mumbai Trans Harbour Link",
-   "refs": 204,
-   "chars": 45829,
    "image": true
   },
   {
@@ -151,12 +133,6 @@
    "image": true
   },
   {
-   "title": "Red Line (Mumbai Metro)",
-   "refs": 95,
-   "chars": 21200,
-   "image": true
-  },
-  {
    "title": "Group of Monuments at Mahabalipuram",
    "refs": 93,
    "chars": 27341,
@@ -199,21 +175,9 @@
    "image": true
   },
   {
-   "title": "Transport in Delhi",
-   "refs": 79,
-   "chars": 28575,
-   "image": true
-  },
-  {
    "title": "Commonwealth War Graves Commission",
    "refs": 76,
    "chars": 38903,
-   "image": true
-  },
-  {
-   "title": "Delhi–Mumbai Expressway",
-   "refs": 76,
-   "chars": 21624,
    "image": true
   },
   {
@@ -253,21 +217,9 @@
    "image": true
   },
   {
-   "title": "Delhi–Meerut Expressway",
-   "refs": 67,
-   "chars": 11123,
-   "image": true
-  },
-  {
    "title": "Dabolim Airport",
    "refs": 65,
    "chars": 20534,
-   "image": true
-  },
-  {
-   "title": "Mumbai–Nagpur Expressway",
-   "refs": 65,
-   "chars": 20309,
    "image": true
   },
   {
@@ -316,12 +268,6 @@
    "title": "Lokpriya Gopinath Bordoloi International Airport",
    "refs": 61,
    "chars": 10978,
-   "image": true
-  },
-  {
-   "title": "Delhi Transport Corporation",
-   "refs": 60,
-   "chars": 10329,
    "image": true
   },
   {
@@ -421,12 +367,6 @@
    "image": true
   },
   {
-   "title": "Airport Express Line (Delhi Metro)",
-   "refs": 51,
-   "chars": 13535,
-   "image": true
-  },
-  {
    "title": "Dhalbhumgarh Airport",
    "refs": 51,
    "chars": 12827,
@@ -475,12 +415,6 @@
    "image": true
   },
   {
-   "title": "Mumbai–Pune Expressway",
-   "refs": 48,
-   "chars": 16783,
-   "image": true
-  },
-  {
    "title": "Jaipur International Airport",
    "refs": 48,
    "chars": 7641,
@@ -490,12 +424,6 @@
    "title": "Chandigarh Airport",
    "refs": 48,
    "chars": 7228,
-   "image": true
-  },
-  {
-   "title": "Port of Kolkata",
-   "refs": 47,
-   "chars": 18899,
    "image": true
   },
   {
@@ -580,12 +508,6 @@
    "title": "Brihadisvara Temple",
    "refs": 41,
    "chars": 24677,
-   "image": true
-  },
-  {
-   "title": "Western line (Mumbai Suburban Railway)",
-   "refs": 41,
-   "chars": 23738,
    "image": true
   },
   {
@@ -781,12 +703,6 @@
    "image": true
   },
   {
-   "title": "Atal Tunnel",
-   "refs": 34,
-   "chars": 13917,
-   "image": true
-  },
-  {
    "title": "International North–South Transport Corridor",
    "refs": 34,
    "chars": 13651,
@@ -868,12 +784,6 @@
    "title": "Gwalior Fort",
    "refs": 31,
    "chars": 18353,
-   "image": true
-  },
-  {
-   "title": "Magenta Line (Delhi Metro)",
-   "refs": 31,
-   "chars": 13332,
    "image": true
   },
   {
@@ -1018,12 +928,6 @@
    "title": "Surat Metro",
    "refs": 28,
    "chars": 6480,
-   "image": true
-  },
-  {
-   "title": "Delhi–Amritsar–Katra Expressway",
-   "refs": 27,
-   "chars": 16643,
    "image": true
   },
   {
@@ -1207,12 +1111,6 @@
    "image": true
   },
   {
-   "title": "Transport in Kolkata",
-   "refs": 23,
-   "chars": 16410,
-   "image": true
-  },
-  {
    "title": "Bhakra Dam",
    "refs": 23,
    "chars": 12085,
@@ -1333,12 +1231,6 @@
    "image": true
   },
   {
-   "title": "Delhi Suburban Railway",
-   "refs": 21,
-   "chars": 6776,
-   "image": true
-  },
-  {
    "title": "Gaya Airport",
    "refs": 21,
    "chars": 5477,
@@ -1363,12 +1255,6 @@
    "image": true
   },
   {
-   "title": "Orange Line (Kolkata Metro)",
-   "refs": 20,
-   "chars": 12580,
-   "image": true
-  },
-  {
    "title": "Lucknow Junction–Anand Vihar Terminal Double Decker Express",
    "refs": 20,
    "chars": 9987,
@@ -1390,12 +1276,6 @@
    "title": "Maharaja Bir Bikram Airport",
    "refs": 20,
    "chars": 7244,
-   "image": true
-  },
-  {
-   "title": "Mumbai–Chennai line",
-   "refs": 20,
-   "chars": 6636,
    "image": true
   },
   {
@@ -1447,12 +1327,6 @@
    "image": true
   },
   {
-   "title": "Harbour line (Mumbai Suburban Railway)",
-   "refs": 19,
-   "chars": 16090,
-   "image": true
-  },
-  {
    "title": "V. O. Chidambaranar Port",
    "refs": 19,
    "chars": 15311,
@@ -1468,12 +1342,6 @@
    "title": "Eastern Dedicated Freight Corridor",
    "refs": 19,
    "chars": 10808,
-   "image": true
-  },
-  {
-   "title": "Yellow Line (Kolkata Metro)",
-   "refs": 19,
-   "chars": 9845,
    "image": true
   },
   {
@@ -1558,12 +1426,6 @@
    "title": "Akhaura–Agartala line",
    "refs": 19,
    "chars": 4547,
-   "image": true
-  },
-  {
-   "title": "Central line (Mumbai Suburban Railway)",
-   "refs": 18,
-   "chars": 33714,
    "image": true
   },
   {
@@ -1672,12 +1534,6 @@
    "title": "Cochin Port",
    "refs": 17,
    "chars": 12515,
-   "image": true
-  },
-  {
-   "title": "Kolkata Circular Railway",
-   "refs": 17,
-   "chars": 11832,
    "image": true
   },
   {
@@ -1852,24 +1708,6 @@
    "title": "Fort St. George",
    "refs": 16,
    "chars": 13010,
-   "image": true
-  },
-  {
-   "title": "Pink Line (Delhi Metro)",
-   "refs": 16,
-   "chars": 12704,
-   "image": true
-  },
-  {
-   "title": "Blue Line (Delhi Metro)",
-   "refs": 16,
-   "chars": 11492,
-   "image": true
-  },
-  {
-   "title": "Green Line (Delhi Metro)",
-   "refs": 16,
-   "chars": 10508,
    "image": true
   },
   {
@@ -2113,12 +1951,6 @@
    "image": true
   },
   {
-   "title": "Violet Line (Delhi Metro)",
-   "refs": 14,
-   "chars": 10265,
-   "image": true
-  },
-  {
    "title": "Kashmere Gate metro station",
    "refs": 14,
    "chars": 9834,
@@ -2272,12 +2104,6 @@
    "title": "Danapur railway division",
    "refs": 13,
    "chars": 12174,
-   "image": true
-  },
-  {
-   "title": "Port line (Mumbai Suburban Railway)",
-   "refs": 13,
-   "chars": 11108,
    "image": true
   },
   {
@@ -2503,12 +2329,6 @@
    "image": true
   },
   {
-   "title": "Howrah–Nagpur–Mumbai line",
-   "refs": 12,
-   "chars": 6061,
-   "image": true
-  },
-  {
    "title": "Visakhapatnam railway division",
    "refs": 12,
    "chars": 5564,
@@ -2548,12 +2368,6 @@
    "title": "Chandigarh Junction railway station",
    "refs": 12,
    "chars": 4627,
-   "image": true
-  },
-  {
-   "title": "Delhi Gate, Red Fort",
-   "refs": 12,
-   "chars": 4608,
    "image": true
   },
   {
@@ -2773,12 +2587,6 @@
    "image": true
   },
   {
-   "title": "New Delhi – Chennai main line",
-   "refs": 11,
-   "chars": 4882,
-   "image": true
-  },
-  {
    "title": "Attur Fort",
    "refs": 11,
    "chars": 4804,
@@ -2893,12 +2701,6 @@
    "image": true
   },
   {
-   "title": "Delhi Aerocity metro station",
-   "refs": 10,
-   "chars": 6477,
-   "image": true
-  },
-  {
    "title": "Amritsar–Pathankot line",
    "refs": 10,
    "chars": 5873,
@@ -2959,12 +2761,6 @@
    "image": true
   },
   {
-   "title": "Mumbai Port",
-   "refs": 10,
-   "chars": 4656,
-   "image": true
-  },
-  {
    "title": "Chennai–Vladivostok Maritime Corridor",
    "refs": 10,
    "chars": 4633,
@@ -3013,12 +2809,6 @@
    "image": true
   },
   {
-   "title": "Atal Pedestrian Bridge",
-   "refs": 10,
-   "chars": 3839,
-   "image": true
-  },
-  {
    "title": "Sabalgarh Fort",
    "refs": 10,
    "chars": 3821,
@@ -3058,18 +2848,6 @@
    "title": "Khas Mahal (Red Fort)",
    "refs": 10,
    "chars": 3036,
-   "image": true
-  },
-  {
-   "title": "Delhi railway division",
-   "refs": 10,
-   "chars": 2969,
-   "image": true
-  },
-  {
-   "title": "Delhi Ring Railway",
-   "refs": 10,
-   "chars": 2959,
    "image": true
   },
   {
@@ -3160,12 +2938,6 @@
    "title": "Kadamba Transport Corporation",
    "refs": 9,
    "chars": 7879,
-   "image": true
-  },
-  {
-   "title": "Howrah–Prayagraj–Mumbai line",
-   "refs": 9,
-   "chars": 7473,
    "image": true
   },
   {
@@ -3274,12 +3046,6 @@
    "title": "Mahabubnagar–Munirabad railway line",
    "refs": 9,
    "chars": 4870,
-   "image": true
-  },
-  {
-   "title": "New Delhi–Howrah main line",
-   "refs": 9,
-   "chars": 4642,
    "image": true
   },
   {
@@ -3460,12 +3226,6 @@
    "title": "Bhusawal railway division",
    "refs": 8,
    "chars": 8966,
-   "image": true
-  },
-  {
-   "title": "Yellow Line (Delhi Metro)",
-   "refs": 8,
-   "chars": 8246,
    "image": true
   },
   {
@@ -3739,12 +3499,6 @@
    "image": true
   },
   {
-   "title": "New Delhi–Kalka line",
-   "refs": 8,
-   "chars": 3512,
-   "image": true
-  },
-  {
    "title": "Gagron Fort",
    "refs": 8,
    "chars": 3436,
@@ -3898,12 +3652,6 @@
    "title": "Chandil Dam",
    "refs": 7,
    "chars": 6187,
-   "image": true
-  },
-  {
-   "title": "New Delhi metro station",
-   "refs": 7,
-   "chars": 6160,
    "image": true
   },
   {
@@ -4258,12 +4006,6 @@
    "title": "Salem railway division",
    "refs": 6,
    "chars": 9968,
-   "image": true
-  },
-  {
-   "title": "South Eastern line (Kolkata Suburban Railway)",
-   "refs": 6,
-   "chars": 9164,
    "image": true
   },
   {
@@ -4735,12 +4477,6 @@
    "image": true
   },
   {
-   "title": "New Delhi–Jaipur main line",
-   "refs": 6,
-   "chars": 2674,
-   "image": true
-  },
-  {
    "title": "Lakshmi Temple, Khajuraho",
    "refs": 6,
    "chars": 2674,
@@ -4750,12 +4486,6 @@
    "title": "Hatnur Dam",
    "refs": 6,
    "chars": 2514,
-   "image": true
-  },
-  {
-   "title": "Kochi LNG Terminal",
-   "refs": 6,
-   "chars": 2512,
    "image": true
   }
  ]
