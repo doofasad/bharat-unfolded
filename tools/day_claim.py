@@ -121,7 +121,9 @@ def cmd_claim(by):
 
 def cmd_release(by):
     write_claim("posted", by)
-    push_claim("claim: %s finished today's post" % by)
+    if not push_claim("claim: %s finished today's post" % by):
+        print("YouTube upload is confirmed but the day claim could not be pushed", file=sys.stderr)
+        return 4
     print("claim released as posted")
     return 0
 
