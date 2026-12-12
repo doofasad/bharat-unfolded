@@ -1,0 +1,148 @@
+[
+ {
+  "photo": "faridabad_trade_tower_by_fbdone.png",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Allies.111 (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "title",
+   "main": "नोएडा एयरपोर्ट",
+   "sub": "जेवर"
+  }
+ },
+ {
+  "photo": "foundation_stone_nial.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Aakash Singh India (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 12.0,
+     "decimals": 0,
+     "unit": "million",
+     "label": ""
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 30.0,
+     "decimals": 0,
+     "unit": "million",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "photo": "noidaairportlogo.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Noida International Airport Limited (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "prime_minister_of_bharat_shri_narendra_d.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Prime Minister's Office (GODL-India)"
+ },
+ {
+  "photo": "faridabad_trade_tower_by_fbdone.png",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Allies.111 (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "foundation_stone_nial.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Aakash Singh India (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "noidaairportlogo.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Noida International Airport Limited (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "stamp",
+   "text": "हवाई"
+  }
+ },
+ {
+  "photo": "prime_minister_of_bharat_shri_narendra_d.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Prime Minister's Office (GODL-India)"
+ },
+ {
+  "photo": "faridabad_trade_tower_by_fbdone.png",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]

@@ -1,0 +1,152 @@
+{
+ "episode": "31-noida-airport",
+ "verdict": "fail",
+ "score": 74,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-12T20:04:15+05:30",
+ "script_sha": "0c712138e52ddc0b",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script drifts on line 4 with an unsupported geographical claim, becomes flat and spec-like in lines 5 and 6 by reciting capacity numbers without human stakes, and misses the brief's angle in line 8."
+ },
+ "deductions": {
+  "model:spec": 16,
+  "model:off_angle": 10
+ },
+ "flags": [
+  {
+   "line": 4,
+   "kind": "model:unsupported",
+   "why": "Claims the project changed the entire region's geography, which is not supported by the facts."
+  },
+  {
+   "line": 5,
+   "kind": "model:spec",
+   "why": "Strings a capacity figure (12 million) without context of why it matters or who it affects, reading like a spec sheet."
+  },
+  {
+   "line": 6,
+   "kind": "model:spec",
+   "why": "Strings a capacity figure (30 million) without context of why it matters or who it affects, reading like a spec sheet."
+  },
+  {
+   "line": 8,
+   "kind": "model:off_angle",
+   "why": "Delivers a generic economic benefit instead of the brief's angle about providing a brand-new airport to a region that previously had none."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 84,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 8,
+    "model:dry": 8
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens with an unsupported premise about Delhi crowds, recites capacities and a runway measurement as dry specs, and ends without human stakes."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The brief gives no premise about Delhi airport crowds; the facts only mention Noida Airport's capacity, making this a habitual 'used to' claim unsupported by facts."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "This line exists only to deliver a measurement (45 metres width) without context of what happened or why it matters."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "States a generic benefit without any specific problem, obstacle, or person affected to give the audience a reason to keep watching."
+    }
+   ],
+   "script_sha": "e86b5fdd77c1dd62",
+   "at": "2026-12-12T20:04:07+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 84,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 8,
+    "model:dry": 8
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately states the project's capacities but introduces an unsupported premise about prior transport lack, recites a technical spec in isolation, and ends on a generic dry note."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention any prior lack of modern transport in this quiet area."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "Recites a facility detail (lighting for 24-hour ops) as a standalone property without connecting it to a human stake or event."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "A generic statement about development speed with no specific problem, obstacle, or person affected to create stakes."
+    }
+   ],
+   "script_sha": "d780cf685e8a35d0",
+   "at": "2026-12-12T20:04:12+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 74,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 16,
+    "model:off_angle": 10
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script drifts on line 4 with an unsupported geographical claim, becomes flat and spec-like in lines 5 and 6 by reciting capacity numbers without human stakes, and misses the brief's angle in line 8."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "model:unsupported",
+     "why": "Claims the project changed the entire region's geography, which is not supported by the facts."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "Strings a capacity figure (12 million) without context of why it matters or who it affects, reading like a spec sheet."
+    },
+    {
+     "line": 6,
+     "kind": "model:spec",
+     "why": "Strings a capacity figure (30 million) without context of why it matters or who it affects, reading like a spec sheet."
+    },
+    {
+     "line": 8,
+     "kind": "model:off_angle",
+     "why": "Delivers a generic economic benefit instead of the brief's angle about providing a brand-new airport to a region that previously had none."
+    }
+   ],
+   "script_sha": "0c712138e52ddc0b",
+   "at": "2026-12-12T20:04:15+05:30"
+  }
+ ]
+}

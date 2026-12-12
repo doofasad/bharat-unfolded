@@ -1,0 +1,115 @@
+{
+ "scale": 2,
+ "title": "Noida International Airport: The Airport Rising at Jewar | Bharat Unfolded #Shorts",
+ "angle": "A brand-new airport for a region that had none",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "In its first phase, the airport has one runway and one passenger terminal with a capacity of 12 million passengers annually.",
+   "value": "12",
+   "unit": "million",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Noida_International_Airport",
+     "publisher": "Wikipedia",
+     "quote": "In its first phase, the airport has one runway and one passenger terminal with a capacity of 12 million passengers annually."
+    },
+    {
+     "url": "https://aera.adgstaging.in/uploads/mytp/17728588572897.pdf",
+     "publisher": "aera.adgstaging.in",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The airport will increase this capacity to 30 million passengers annually in the upcoming years.",
+   "value": "30",
+   "unit": "million",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Noida_International_Airport",
+     "publisher": "Wikipedia",
+     "quote": "The airport will increase this capacity to 30 million passengers annually in the upcoming years."
+    },
+    {
+     "url": "https://aera.adgstaging.in/uploads/mytp/17728588572897.pdf",
+     "publisher": "aera.adgstaging.in",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "== Facilities == The airport has a runway designated 10/28 measuring 3,900 by 45 metres, supported by an instrument landing system and aeronautical ground...",
+   "value": "45",
+   "unit": "metres",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Noida_International_Airport",
+     "publisher": "Wikipedia",
+     "quote": "== Facilities ==\nThe airport has a runway designated 10/28 measuring 3,900 by 45 metres, supported by an instrument landing system and aeronautical ground lighting for 24-hour operations."
+    },
+    {
+     "url": "https://aera.adgstaging.in/uploads/mytp/17728588572897.pdf",
+     "publisher": "aera.adgstaging.in",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Palwal–Noida International Airport–Khurja Railway (PNAKR line, proposed): a 61 km rail link proposed to connect the airport with Palwal and Khurja.",
+   "value": "61",
+   "unit": "km",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Noida_International_Airport",
+     "publisher": "Wikipedia",
+     "quote": "Palwal–Noida International Airport–Khurja Railway (PNAKR line, proposed): a 61 km rail link proposed to connect the airport with Palwal and Khurja."
+    },
+    {
+     "url": "https://aera.adgstaging.in/uploads/mytp/17728588572897.pdf",
+     "publisher": "aera.adgstaging.in",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "faridabad_trade_tower_by_fbdone.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Faridabad_trade_tower_by_FBDONE.png",
+   "author": "Allies.111",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "foundation_stone_nial.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Foundation_stone_NIAL.jpg",
+   "author": "Aakash Singh India",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "noidaairportlogo.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:NoidaAirportLogo.jpg",
+   "author": "Noida International Airport Limited",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "prime_minister_of_bharat_shri_narendra_d.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat%2C_Shri_Narendra_Damodardas_Modi_at_the_inauguration_ceremony_of_the_Noida_International_Airport%2C_Jewar.jpg",
+   "author": "Prime Minister's Office",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
