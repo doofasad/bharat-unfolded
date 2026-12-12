@@ -786,13 +786,29 @@ def already_covered(title, subjects):
     sig = signature(title)
     if not sig:
         return None
+    df = {}
+    for _label, _other in subjects:
+        for _w in _other:
+            df[_w] = df.get(_w, 0) + 1
     for label, other in subjects:
         if not other:
             continue
         shared = sig & other
         if not shared:
             continue
-        if len(shared) >= max(1, round(0.6 * min(len(sig), len(other)))):
+        # Two shared distinctive words are the bar. One word was enough before, and on 12 Dec 2026
+        # that rejected "Uttarakhand tunnel rescue" as a duplicate of a Kolkata Metro episode, and
+        # "ITO Barrage" as a duplicate of Delhi Metro, purely because a common word appeared in both.
+        # The single exception is a long proper noun that names the subject on its own: every
+        # distinctive word of the existing label appears in the candidate AND that label's only word
+        # is eight characters or more, which is what "Mullaperiyar" against "Mullaperiyar Dam" is.
+        if len(shared) >= 2 and len(shared) >= max(2, round(0.6 * min(len(sig), len(other)))):
+            return label
+        # A one-word subject still counts, but only when that word is rare in the made-list: at most
+        # two labels carry it, which covers an episode's title and its slug. "Chenab" qualifies.
+        # "Delhi" does not, because two different episodes carry it, and matching on it is how a
+        # barrage became a duplicate of a metro.
+        if other <= sig and len(other) == 1 and df.get(next(iter(other)), 0) <= 2:
             return label
     return None
 
