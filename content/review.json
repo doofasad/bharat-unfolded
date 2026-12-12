@@ -131,6 +131,12 @@
    "status": "failed",
    "failed_at": "2026-12-12T17:27:32+05:30",
    "note": "gate review failed"
+  },
+  {
+   "dir": "episodes/30-ins-vikrant",
+   "status": "failed",
+   "failed_at": "2026-12-12T17:55:28+05:30",
+   "note": "gate review failed"
   }
  ]
 }
