@@ -1,0 +1,95 @@
+{
+ "episode": "28-chandrayaan-3",
+ "verdict": "pass",
+ "score": 92,
+ "pass_score": 80,
+ "attempt": 2,
+ "reviewed_at": "2026-12-12T17:02:47+05:30",
+ "script_sha": "4eea255515642a72",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script accurately narrates the Chandrayaan-3 landing and hop experiment, but the final line drifts into a dry specification of the measurement without conveying the stakes or human angle."
+ },
+ "deductions": {
+  "model:spec": 8
+ },
+ "flags": [
+  {
+   "line": 8,
+   "kind": "model:spec",
+   "why": "Strings the measurement (40 cm) together as a specification of the hop without explaining the problem, obstacle, or human impact, making it read like a spec sheet."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 92,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 8
+   },
+   "hard": [
+    "model:unsupported",
+    "model:unsupported",
+    "model:unsupported",
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens with unsupported claims about the lunar south pole being impossible and dark, includes a spec line about the hop's consequence, and ends with an unsupported superlative about India's standing in space science."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The facts do not state that landing on that part of the moon was considered impossible."
+    },
+    {
+     "line": 2,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention that the lunar south pole is always hidden in deep darkness."
+    },
+    {
+     "line": 3,
+     "kind": "model:unsupported",
+     "why": "The facts do not state that space agencies were afraid of this region."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the consequence/measurement of the hop experiment without adding narrative stakes."
+    },
+    {
+     "line": 8,
+     "kind": "model:unsupported",
+     "why": "The facts do not support the superlative claim that this success brought India to the absolute forefront of space science."
+    }
+   ],
+   "script_sha": "7022bf497cab0670",
+   "at": "2026-12-12T17:02:44+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 92,
+   "verdict": "pass",
+   "deductions": {
+    "model:spec": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately narrates the Chandrayaan-3 landing and hop experiment, but the final line drifts into a dry specification of the measurement without conveying the stakes or human angle."
+   },
+   "flags": [
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "Strings the measurement (40 cm) together as a specification of the hop without explaining the problem, obstacle, or human impact, making it read like a spec sheet."
+    }
+   ],
+   "script_sha": "4eea255515642a72",
+   "at": "2026-12-12T17:02:47+05:30"
+  }
+ ]
+}

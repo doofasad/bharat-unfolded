@@ -116,6 +116,15 @@
    "status": "failed",
    "failed_at": "2026-12-12T16:09:45+05:30",
    "note": "gate review failed"
+  },
+  {
+   "dir": "episodes/28-chandrayaan-3",
+   "title": "Chandrayaan-3: The Landing at the Moon's South Pole | Bharat Unfolded #Shorts",
+   "status": "approved",
+   "approved_at": "2026-12-12T17:03:17+05:30",
+   "approved_by": "gates",
+   "note": "queued by the gates: validate, reviewer, sources, photos",
+   "script_sha": "a11e60232cb79f7c"
   }
  ]
 }

@@ -1,0 +1,57 @@
+{
+ "checked_at": "2026-12-12T11:32:53Z",
+ "facts": [
+  {
+   "claim": "Hop experiment Vikram fired its engines for a brief 'hop' on the lunar surface on 3 September, ascending 40 cm (16 in) off the lunar surface and translating 50...",
+   "value": "40",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.isro.gov.in/media%5Fisro/pdf/Missions/LVM3/LVM3M4%5FChandrayaan3%5Fbrochure.pdf",
+     "outcome": "corroborated",
+     "detail": "found: 40, 40 cm"
+    }
+   ]
+  },
+  {
+   "claim": "The first lunar bound apogee raising manoeuvre was executed on 9 October 2023 raising the apogee from 150 km to 5112 km and orbital period from 2.1 hours to 7.2...",
+   "value": "150",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.isro.gov.in/media%5Fisro/pdf/Missions/LVM3/LVM3M4%5FChandrayaan3%5Fbrochure.pdf",
+     "outcome": "corroborated",
+     "detail": "found: 150"
+    }
+   ]
+  },
+  {
+   "claim": "Initial assessments reported relatively low plasma densities above the lunar surface varying from 5 to 30 million electrons/m3.",
+   "value": "30",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
+     "outcome": "corroborated",
+     "detail": "quote not found but figure is: 30, 30 million"
+    },
+    {
+     "url": "https://www.isro.gov.in/media%5Fisro/pdf/Missions/LVM3/LVM3M4%5FChandrayaan3%5Fbrochure.pdf",
+     "outcome": "corroborated",
+     "detail": "found: 30"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}
