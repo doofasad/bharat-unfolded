@@ -42,7 +42,8 @@ SYSTEM = (
     "Line 1 is the hook: one surprising STATEMENT under 60 characters, never a question (never start with "
     "क्या), no numbers unless a fact gives one.\n"
     "Every year, figure and unit is written in digits exactly as the facts give it (2020, 9.02 km, 500 crore). "
-    "Never spell a number out in words.\n"
+    "Never spell a number out in words, and never use a magnitude in words either (सैकड़ों, हज़ारों, "
+    "लाखों, करोड़ों): if no fact gives the figure, leave the number out.\n"
     "Lines 2 and 3 set the scene: what it is, where it is, when it opened.\n"
     "The brief gives an angle: the one surprising or human thing about this subject, and why a stranger "
     "should care. The script exists to deliver that angle, not to tour the subject. If the angle is about "
@@ -144,6 +145,27 @@ def magnitude_in_words(line):
     for phrase in MAGNITUDE_PROPER:
         text = text.replace(phrase, " ")
     return any(w in text for w in MAGNITUDE)
+
+
+VAGUE = re.compile(r"(?<![\u0900-\u097F])(?:सैकड़ों|सैकड़ा|हज़ारों|हजारों|हज़ार|हजार|लाखों|लाख|"
+                    r"करोड़ों|करोड़|अरबों|सौ)(?![\u0900-\u097F])")
+
+
+def strip_vague_magnitude(line):
+    """Drop a magnitude said in words (हज़ारों किसानों -> किसानों) when no fact gives the figure.
+
+    The check is right that 'हज़ारों किसानों' is a claim nothing backs, but the writer reaches for it
+    again and again: three rewrites in a row on seed 31 (Noida airport) kept it and the whole run went
+    red. Removing the vague quantifier keeps the rest of the line, which is what the check wants.
+    """
+    text = line
+    for k, phrase in enumerate(MAGNITUDE_PROPER):
+        text = text.replace(phrase, "\u0001%d\u0001" % k)
+    text = VAGUE.sub("", text)
+    for k, phrase in enumerate(MAGNITUDE_PROPER):
+        text = text.replace("\u0001%d\u0001" % k, phrase)
+    text = re.sub(r"\s{2,}", " ", text).strip()
+    return re.sub(r"\s+([।,;:])", r"\1", text)
 
 
 def source_quote(fact, limit=260):
@@ -532,12 +554,20 @@ def main():
             "fact in more words. Use only the figures listed in the facts, written as digits, and add no new "
             "number, date or name."
         )
-    if bad and lines and all(b.startswith("line 1 is") for b in bad):
-        # the only thing left is a long hook: shorten it instead of losing the draft
-        print("hook was %d characters, shortening it: %s" % (len(lines[0].strip()), lines[0].strip()))
-        lines[0] = shorten_hook(lines[0])
+    repairable = ("line 1 is", "claims a magnitude in words")
+    if bad and lines and all(b.startswith(repairable) for b in bad):
+        # A long hook and a magnitude said in words are both repaired in the line itself, instead of
+        # losing the whole draft to them.
+        if any(b.startswith("line 1 is") for b in bad):
+            print("hook was %d characters, shortening it: %s" % (len(lines[0].strip()), lines[0].strip()))
+            lines[0] = shorten_hook(lines[0])
+            print("hook is now %d characters: %s" % (len(lines[0]), lines[0]))
+        for i, line in enumerate(lines):
+            fixed = strip_vague_magnitude(line)
+            if fixed != line:
+                print("line %d: dropped the word-magnitude: %s" % (i + 1, fixed))
+                lines[i] = fixed
         bad = check_lines(seed, lines)
-        print("hook is now %d characters: %s" % (len(lines[0]), lines[0]))
     if bad:
         for b in bad:
             print("FAIL:", b)
