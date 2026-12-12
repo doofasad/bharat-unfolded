@@ -151,11 +151,10 @@
   {
    "dir": "episodes/32-navi-mumbai-airport",
    "title": "Navi Mumbai Airport: Mumbai's Second Airport | Bharat Unfolded #Shorts",
-   "status": "approved",
-   "approved_at": "2026-12-12T20:05:45+05:30",
-   "approved_by": "gates",
-   "note": "queued by the gates: validate, reviewer, sources, photos",
-   "script_sha": "325c3cdfbafb3b88"
+   "status": "held",
+   "note": "held: Media accuracy: supplied images do not verify the airport. Keep held until exact-project images and licences are verified; no generic substitutes.",
+   "script_sha": "325c3cdfbafb3b88",
+   "held_at": "2026-12-12T21:46:36+05:30"
   },
   {
    "dir": "episodes/33-statue-of-unity",
