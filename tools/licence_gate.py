@@ -43,6 +43,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import commons_media as CM
 import media_policy as MP
+import depiction_policy as DP
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GATE_VERSION = "1.0"
@@ -132,7 +133,7 @@ def append_register(media, records):
             f.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
 
 
-def verify_asset(episode_dir, asset, sleep=0.4):
+def verify_asset(episode_dir, asset, sleep=0.4, depiction_reviews=None):
     """Verify one image and return its record. Never raises for a bad asset: a failure is a record."""
     name = asset["file"]
     sheet = asset["sheet"] or {}
@@ -212,6 +213,12 @@ def verify_asset(episode_dir, asset, sleep=0.4):
     rec["evidence"]["api"] = "commons.wikimedia.org/w/api.php prop=imageinfo iiprop=url|mime|extmetadata"
 
     verdict = MP.decide(ev["licence"], sheet.get("licence"))
+    evidence = (ev['info'] or {}).get('metadata') or {}
+    review = (depiction_reviews or {}).get(rec['integrity']['sha256'])
+    screen, screen_reason = DP.assess(ev['title'], evidence.get('ImageDescription'), review)
+    rec['depiction_review'] = {'decision': screen, 'reason': screen_reason, 'review': review}
+    if screen == MP.REJECTED:
+        return finish(screen, screen_reason)
     for k in ("commercial_allowed", "commercial_term", "derivatives_allowed", "derivatives_term",
               "attribution_required", "attribution_term"):
         rec[k] = verdict[k]
@@ -243,13 +250,16 @@ def verify_asset(episode_dir, asset, sleep=0.4):
             return finish(MP.MANUAL_REVIEW, 'no local file to match to the Commons revision')
         if not CM.matches_bytes(photo_path, (ev['info'] or {}).get('sha1')):
             return finish(MP.MANUAL_REVIEW, 'local file does not match the verified Commons revision')
+    if verdict['decision'] == MP.APPROVED and screen != MP.APPROVED:
+        return finish(screen, screen_reason)
     return finish(verdict["decision"], verdict["reason"])
 
 
 def verify_episode(episode_dir, media, write=True, sleep=0.4, frozen=False):
     records = []
+    visual_reviews = load_json(os.path.join(ROOT, 'content/media/depiction_reviews.json'), {}) or {}
     for asset in assets_used(episode_dir):
-        rec = verify_asset(episode_dir, asset, sleep=sleep)
+        rec = verify_asset(episode_dir, asset, sleep=sleep, depiction_reviews=visual_reviews)
         if frozen:
             rec["frozen"] = True
         records.append(rec)
@@ -310,6 +320,9 @@ def cmd_check(args):
                 continue
             if rec["decision"] != MP.APPROVED:
                 failures.append("%s: %s (%s)" % (name, rec["decision"], rec["reason"]))
+                continue
+            if (rec.get('depiction_review') or {}).get('decision') != MP.APPROVED:
+                failures.append('%s: has no visual depiction clearance' % name)
                 continue
             photo = os.path.join(episode, "photos", name)
             if not os.path.isfile(photo):

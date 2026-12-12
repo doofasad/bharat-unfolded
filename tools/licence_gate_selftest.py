@@ -15,6 +15,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import media_policy as MP
+import depiction_policy as DP
 
 FAILS = []
 
@@ -32,6 +33,11 @@ def decision(licence, sheet=None):
 
 
 def main():
+    check('Modi depiction hard refusal', DP.assess('Shri Narendra Damodardas Modi looks on', '')[0], MP.REJECTED)
+    check('inauguration mention is not a hard refusal', DP.assess('Bridge inaugurated by Narendra Modi', '')[0], MP.MANUAL_REVIEW)
+    check('other named officeholder needs review', DP.assess('Bridge opening', '', {'result':'officeholder','name':'Example Minister'})[0], MP.MANUAL_REVIEW)
+    check('silent source cannot clear photo', DP.assess('Bridge', '')[0], MP.MANUAL_REVIEW)
+    check('positive visual review clears depiction', DP.assess('Bridge', '', {'result':'clear','reviewed_by':'Reviewer','reviewed_at':'2026-12-12'})[0], MP.APPROVED)
     # --- the policy matrix
     check("CC0 approved", decision("CC0"), MP.APPROVED)
     check("CC0 1.0 approved", decision("CC0 1.0"), MP.APPROVED)
@@ -116,6 +122,7 @@ def main():
             for name, dec, digest in (("a.jpg", decision_a, sha_a), ("b.jpg", decision_b, None)):
                 rec = {"asset_key": "commons:" + name, "episode": "episodes/99-selftest",
                        "file": name, "decision": dec, "reason": "test", "licence": "CC0",
+                       "depiction_review": {"decision": MP.APPROVED},
                        "integrity": {"sha256": digest or sha(os.path.join(ep, "photos", name))}}
                 f.write(json.dumps(rec) + "\n")
 
