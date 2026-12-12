@@ -173,11 +173,60 @@ jobs:
           echo photos > "$RUNNER_TEMP/gate"
           python3 tools/fetch_photos.py "${{ steps.pick.outputs.episode }}"
 
+      - name: Media licence gate (fail closed)
+        # Owner policy, 12 Dec 2026. One asset, one record, one decision: an image is approved on its
+        # own Commons page metadata, never as a blanket approval for the episode. Missing, ambiguous
+        # or conflicting evidence goes to a human; an NC or ND licence stops the episode here.
+        if: steps.pick.outputs.episode != ''
+        id: licence
+        run: |
+          set +e
+          EP="${{ steps.pick.outputs.episode }}"
+          python3 tools/licence_gate.py verify "$EP"
+          rc=$?
+          if [ "$rc" -eq 0 ]; then
+            python3 tools/licence_gate.py check "$EP" || rc=2
+          fi
+          python3 tools/licence_gate.py index >/dev/null 2>&1 || true
+          case "$rc" in
+            0) echo "decision=approved" >> "$GITHUB_OUTPUT" ;;
+            2) echo "decision=manual_review" >> "$GITHUB_OUTPUT" ;;
+            *) echo "decision=rejected" >> "$GITHUB_OUTPUT" ;;
+          esac
+          echo "licence gate exit $rc" >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/licence_gate.py show >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          exit 0
+
+      - name: Licence hold (an image needs a human decision)
+        # The episode is held, not queued, and the poster already skips held rows, so the other
+        # approved episodes keep their place and the daily post is not blocked. The one line names
+        # the images, so the decision put to him is a decision and not a blank hold.
+        if: steps.pick.outputs.episode != '' && steps.licence.outputs.decision == 'manual_review'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set +e
+          EP="${{ steps.pick.outputs.episode }}"
+          LINE="$(python3 tools/licence_gate.py line "$EP")"
+          echo "$LINE" >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/review_loop.py hold "$EP" --note "$LINE"
+          python3 tools/notify_line.py --status failed --dir "$EP" --reason "$LINE" || true
+
+      - name: Licence reject (NC or ND, or a licence that cannot be used)
+        if: steps.pick.outputs.episode != '' && steps.licence.outputs.decision == 'rejected'
+        run: |
+          set +e
+          EP="${{ steps.pick.outputs.episode }}"
+          LINE="$(python3 tools/licence_gate.py line "$EP")"
+          echo "$LINE" >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/review_loop.py fail "$EP" --note "$LINE"
+          python3 tools/notify_line.py --status failed --dir "$EP" --reason "$LINE" || true
+
       - name: Queue it and tell him
         # He is not the approver any more (11 Dec 2026: "stop asking me approval then... Just inform
         # me"). A script that cleared every gate above goes straight into the production queue and he
         # is told afterwards. A reply of "hold" still takes it back out before it posts.
-        if: steps.pick.outputs.episode != ''
+        if: steps.pick.outputs.episode != '' && steps.licence.outputs.decision == 'approved'
         id: review
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
