@@ -1,40 +1,24 @@
 {
  "episode": "29-aditya-l1",
- "verdict": "fail",
- "score": 76,
+ "verdict": "pass",
+ "score": 92,
  "pass_score": 80,
- "attempt": 3,
- "reviewed_at": "2026-12-12T17:27:29+05:30",
- "script_sha": "dfa742d649e131c2",
+ "attempt": 5,
+ "reviewed_at": "2026-12-12T20:00:57+05:30",
+ "script_sha": "682157885788a164",
  "owner_override": null,
  "model": {
   "model": "sarvam-105b",
-  "summary": "The script opens with an unsupported premise about going close to the sun, recites measurements in a dry, flat manner in the middle, and fails to deliver the human problem-solving angle of the brief."
+  "summary": "The script accurately follows the facts and brief angle, but line 6 is flagged as dry because it states a challenge without explaining the human obstacle or stakes."
  },
  "deductions": {
-  "model:spec": 16,
   "model:dry": 8
  },
  "flags": [
   {
-   "line": 1,
-   "kind": "model:unsupported",
-   "why": "The brief's angle is about a spacecraft parked to watch the sun without blinking, but this line claims a dream of going close to the sun, which is not supported by the facts."
-  },
-  {
-   "line": 5,
-   "kind": "model:spec",
-   "why": "This line is purely a measurement (44 meters) without connecting it to the challenge or the win, making it a specification sheet style line."
-  },
-  {
    "line": 6,
    "kind": "model:dry",
-   "why": "This line states a challenge but does not mention who faced it, what the obstacle was, or what changed for people, making it dry."
-  },
-  {
-   "line": 7,
-   "kind": "model:spec",
-   "why": "This line is purely a measurement (6 meters) without explaining the human or problem-solving context, reading like a specification."
+   "why": "States a challenge but does not explain the obstacle, person, or surprise to create stakes."
   }
  ],
  "history": [
@@ -164,6 +148,69 @@
    ],
    "script_sha": "dfa742d649e131c2",
    "at": "2026-12-12T17:27:29+05:30"
+  },
+  {
+   "attempt": 4,
+   "score": 74,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 8,
+    "model:dry": 8,
+    "model:off_angle": 10
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens with an unsupported premise, recites measurements in a flat/spec style, and fails to consistently deliver the brief's angle regarding the spacecraft's uninterrupted solar observation."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The brief's angle is a spacecraft parked where it can watch the sun without blinking, but this line claims a dream of going close to the sun, which is an unsupported premise."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the measurement of the 44 meters tall rocket."
+    },
+    {
+     "line": 6,
+     "kind": "model:dry",
+     "why": "States a general challenge without introducing the human element, obstacle, or surprise that the brief's angle requires."
+    },
+    {
+     "line": 8,
+     "kind": "model:off_angle",
+     "why": "Fails to deliver the brief's angle about watching the sun without blinking; instead, it just states it monitors the sun's movements continuously."
+    }
+   ],
+   "script_sha": "dfa742d649e131c2",
+   "at": "2026-12-12T20:00:55+05:30"
+  },
+  {
+   "attempt": 5,
+   "score": 92,
+   "verdict": "pass",
+   "deductions": {
+    "model:dry": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately follows the facts and brief angle, but line 6 is flagged as dry because it states a challenge without explaining the human obstacle or stakes."
+   },
+   "flags": [
+    {
+     "line": 6,
+     "kind": "model:dry",
+     "why": "States a challenge but does not explain the obstacle, person, or surprise to create stakes."
+    }
+   ],
+   "script_sha": "682157885788a164",
+   "at": "2026-12-12T20:00:57+05:30"
   }
  ]
 }

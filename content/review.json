@@ -128,9 +128,13 @@
   },
   {
    "dir": "episodes/29-aditya-l1",
-   "status": "failed",
+   "status": "approved",
    "failed_at": "2026-12-12T17:27:32+05:30",
-   "note": "gate review failed"
+   "note": "queued by the gates: validate, reviewer, sources, photos",
+   "title": "Aditya-L1: India's Sun Watch | Bharat Unfolded #Shorts",
+   "approved_at": "2026-12-12T20:01:24+05:30",
+   "approved_by": "gates",
+   "script_sha": "116712b27964796d"
   },
   {
    "dir": "episodes/30-ins-vikrant",

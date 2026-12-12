@@ -1,0 +1,42 @@
+[
+ {
+  "file": "aditya_l1.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Aditya-L1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Aditya-L1.jpg",
+  "creator": "Indian Space Research Organisation",
+  "licence": "GODL-India",
+  "attribution": "Indian Space Research Organisation (GODL-India), Wikimedia Commons",
+  "downloaded_at": "2026-12-12T14:31:04Z",
+  "sha256": "f8519c770f003d53ef4e86f16029ca592a772220a6765cee57e2d358b25fc348"
+ },
+ {
+  "file": "aditya_l1_black.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Aditya-L1_black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Aditya-L1_black.jpg",
+  "creator": "ISRO",
+  "licence": "GODL-India",
+  "attribution": "ISRO (GODL-India), Wikimedia Commons",
+  "downloaded_at": "2026-12-12T14:31:07Z",
+  "sha256": "f70d21e6871082babc66236371e7b099f96a99786dcedeced26c5f1d13b0387b"
+ },
+ {
+  "file": "aditya_l1_logo.png",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Aditya-L1_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Aditya-L1_logo.png",
+  "creator": "Indian Space Research Organisation",
+  "licence": "GODL-India",
+  "attribution": "Indian Space Research Organisation (GODL-India), Wikimedia Commons",
+  "downloaded_at": "2026-12-12T14:31:20Z",
+  "sha256": "25a88a163e33ba89612cead324532124ac1e51099ea7ce1437a94fbc6737de99"
+ },
+ {
+  "file": "aditya_l1_spacecraft.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Aditya-L1_spacecraft.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Aditya-L1_spacecraft.jpg",
+  "creator": "Indian Space Research Organisation",
+  "licence": "GODL-India",
+  "attribution": "Indian Space Research Organisation (GODL-India), Wikimedia Commons",
+  "downloaded_at": "2026-12-12T14:31:23Z",
+  "sha256": "3c49ff733e4e2757359efb95c18d0b16bd6f5e22ec92732aad3edb9a062a5ee0"
+ }
+]

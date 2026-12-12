@@ -47,3 +47,5 @@
 {"at": "2026-12-12T17:27:25+05:30", "episode": "29-aditya-l1", "attempt": 2, "score": 84, "verdict": "fail", "hard": ["model:unsupported", "model:unsupported"], "soft": {"model:spec": 8, "model:dry": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-12T17:27:29+05:30", "episode": "29-aditya-l1", "attempt": 3, "score": 76, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"model:spec": 16, "model:dry": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-12T17:55:21+05:30", "episode": "30-ins-vikrant", "attempt": 1, "score": 68, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"model:spec": 16, "model:dry": 16}, "model": "sarvam-105b"}
+{"at": "2026-12-12T20:00:55+05:30", "episode": "29-aditya-l1", "attempt": 4, "score": 74, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"model:spec": 8, "model:dry": 8, "model:off_angle": 10}, "model": "sarvam-105b"}
+{"at": "2026-12-12T20:00:57+05:30", "episode": "29-aditya-l1", "attempt": 5, "score": 92, "verdict": "pass", "hard": [], "soft": {"model:dry": 8}, "model": "sarvam-105b"}

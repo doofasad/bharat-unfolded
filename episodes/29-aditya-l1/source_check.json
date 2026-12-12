@@ -1,0 +1,74 @@
+{
+ "checked_at": "2026-12-12T14:31:00Z",
+ "facts": [
+  {
+   "claim": "An experimental budget of ₹3 crore was allocated for the financial year 2016–2017.",
+   "value": "3",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Aditya-L1",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.isro.gov.in/Aditya_L1-MissionDetails.html",
+     "outcome": "corroborated",
+     "detail": "found: 3"
+    }
+   ]
+  },
+  {
+   "claim": "The 44 meters tall rocket considered of four alternating solid fueled and liquid-fueled stages, along with 6 small solid rocket boosters.",
+   "value": "44",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Aditya-L1",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.isro.gov.in/media_isro/pdf/Aditya_L1_Booklet.pdf",
+     "outcome": "corroborated",
+     "detail": "found: 44"
+    }
+   ]
+  },
+  {
+   "claim": "The spacecraft is planned to remain in its present halo orbit for the entire mission duration while being maintained at a stationkeeping Δv of 0.2–4 m/s per year.",
+   "value": "4",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Aditya-L1",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.isro.gov.in/Aditya_L1-MissionDetails.html",
+     "outcome": "corroborated",
+     "detail": "found: 4 m, 4"
+    }
+   ]
+  },
+  {
+   "claim": "In order to reduce the impact of the spacecraft's magnetic field on measurements, the sensors are placed 3 and 6 meters away from the craft.",
+   "value": "6",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Aditya-L1",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.isro.gov.in/Aditya_L1-MissionDetails.html",
+     "outcome": "corroborated",
+     "detail": "found: 6"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}
