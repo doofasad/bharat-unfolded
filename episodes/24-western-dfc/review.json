@@ -1,0 +1,93 @@
+{
+ "episode": "24-western-dfc",
+ "verdict": "fail",
+ "score": 76,
+ "pass_score": 80,
+ "attempt": 1,
+ "reviewed_at": "2026-12-12T14:04:32+05:30",
+ "script_sha": "a42e740ea41c2303",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script opens with an unsupported claim, recites unsupported superlatives and dry measurements, and ends on a generic note without delivering the human angle of double-stacked containers."
+ },
+ "deductions": {
+  "model:spec": 16,
+  "model:dry": 8
+ },
+ "flags": [
+  {
+   "line": 1,
+   "kind": "model:unsupported",
+   "why": "The hook claims heavy containers run across the country without any hindrance, but the facts do not support a claim about uninterrupted travel or a nationwide run."
+  },
+  {
+   "line": 3,
+   "kind": "model:spec",
+   "why": "This line is only a measurement of length with no narrative context or stakes."
+  },
+  {
+   "line": 4,
+   "kind": "model:unsupported",
+   "why": "The fact does not support the claim that it is the world's most unique engineering sample."
+  },
+  {
+   "line": 6,
+   "kind": "model:spec",
+   "why": "This line is only a measurement of width with no narrative context."
+  },
+  {
+   "line": 8,
+   "kind": "model:dry",
+   "why": "This line states a generic positive consequence without specifying the problem, obstacle, or people affected, making it dry."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 76,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 16,
+    "model:dry": 8
+   },
+   "hard": [
+    "model:unsupported",
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens with an unsupported claim, recites unsupported superlatives and dry measurements, and ends on a generic note without delivering the human angle of double-stacked containers."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The hook claims heavy containers run across the country without any hindrance, but the facts do not support a claim about uninterrupted travel or a nationwide run."
+    },
+    {
+     "line": 3,
+     "kind": "model:spec",
+     "why": "This line is only a measurement of length with no narrative context or stakes."
+    },
+    {
+     "line": 4,
+     "kind": "model:unsupported",
+     "why": "The fact does not support the claim that it is the world's most unique engineering sample."
+    },
+    {
+     "line": 6,
+     "kind": "model:spec",
+     "why": "This line is only a measurement of width with no narrative context."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "This line states a generic positive consequence without specifying the problem, obstacle, or people affected, making it dry."
+    }
+   ],
+   "script_sha": "a42e740ea41c2303",
+   "at": "2026-12-12T14:04:32+05:30"
+  }
+ ]
+}

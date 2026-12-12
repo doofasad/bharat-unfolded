@@ -1,0 +1,133 @@
+{
+ "scale": 2,
+ "title": "Western Freight Corridor: Double-Stacked Containers | Bharat Unfolded #Shorts",
+ "angle": "Containers stacked two high, moving across the country on their own tracks",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The Western Dedicated Freight Corridor or Western DFC is a 1,676 mm (5 ft 6 in) freight corridor in India stretching 1,506 km.",
+   "value": "1,676",
+   "unit": "mm",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Western_Dedicated_Freight_Corridor",
+     "publisher": "Wikipedia",
+     "quote": "The Western Dedicated Freight Corridor or Western DFC is a 1,676 mm (5 ft 6 in) freight corridor in India stretching 1,506 km."
+    },
+    {
+     "url": "https://www.pib.gov.in/pressreleasepage.aspx?prid=1686785",
+     "publisher": "PIB",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The Eastern Dedicated Freight Corridor (Eastern DFC) includes a 46 km branch line connecting Khurja in Bulandshahr district on the Eastern DFC with Dadri in...",
+   "value": "46",
+   "unit": "km",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Western_Dedicated_Freight_Corridor",
+     "publisher": "Wikipedia",
+     "quote": "The Eastern Dedicated Freight Corridor (Eastern DFC) includes a 46 km branch line connecting Khurja in Bulandshahr district on the Eastern DFC with Dadri in Gautam Buddha Nagar district on the Western"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1707249",
+     "publisher": "PIB",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The Dadri-Rewari railway line passes through a 1 km tunnel with 14.5 m width and internal height 10.5 m to 12.5 m to carry double-stacked containers.",
+   "value": "1",
+   "unit": "km",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Western_Dedicated_Freight_Corridor",
+     "publisher": "Wikipedia",
+     "quote": "The Dadri-Rewari railway line passes through a 1 km tunnel with 14.5 m width and internal height 10.5 m to 12.5 m to carry double-stacked containers."
+    },
+    {
+     "url": "https://dfccil.com/Home/DynemicPages?MenuId=3",
+     "publisher": "dfccil.com",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Jan 2021: Prime Minister Narendra Modi inaugurated the 306 km route from New Rewari to New Madar and flagged off the world's first flat wagon double-stacked...",
+   "value": "306",
+   "unit": "km",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Western_Dedicated_Freight_Corridor",
+     "publisher": "Wikipedia",
+     "quote": "Jan 2021: Prime Minister Narendra Modi inaugurated the 306 km route from New Rewari to New Madar and flagged off the world's first flat wagon double-stacked container train from New Ateli to New Kisha"
+    },
+    {
+     "url": "https://www.pib.gov.in/pressreleasepage.aspx?prid=1686785",
+     "publisher": "PIB",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Dec 2025: The 30 km stretch from Vaitarna to new kharbao is almost finished with only electrification and signaling work remaining.",
+   "value": "30",
+   "unit": "km",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Western_Dedicated_Freight_Corridor",
+     "publisher": "Wikipedia",
+     "quote": "Dec 2025: The 30 km stretch from Vaitarna to new kharbao is almost finished with only electrification and signaling work remaining."
+    },
+    {
+     "url": "https://dfccil.com/Home/DynemicPages?MenuId=3",
+     "publisher": "dfccil.com",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "a_freight_train_is_running_on_the_wester.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_freight_train_is_running_on_the_Western_Dedicated_Freight_Corridor.jpg",
+   "author": "Dedicated Freight Corridor Corporation of India Limited",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "freight_train.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Freight_Train.jpg",
+   "author": "Saankav",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "the_prime_minister_dr_manmohan_singh_add.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Prime_Minister%2C_Dr._Manmohan_Singh_addressing_the_gathering_at_the_foundation_stone_laying_ceremony_of_Western_Dedicated_Freight_Corridor%2C_in_Mumbai_on_October_05%2C_2006.jpg",
+   "author": "Prime Minister's Office",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "the_prime_minister_dr_manmohan_singh_swi.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Prime_Minister%2C_Dr._Manmohan_Singh_switching_the_button_to_lay_the_foundation_stone_of_Western_Dedicated_Freight_Corridor%2C_in_Mumbai%2C_Maharashtra_on_October_05%2C_2006.jpg",
+   "author": "Prime Minister's Office",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
