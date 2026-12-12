@@ -92,6 +92,12 @@
    "status": "failed",
    "failed_at": "2026-12-12T10:51:20+05:30",
    "note": "gate review failed"
+  },
+  {
+   "dir": "episodes/18-delhi-metro",
+   "status": "failed",
+   "failed_at": "2026-12-12T11:23:57+05:30",
+   "note": "gate review failed"
   }
  ]
 }
