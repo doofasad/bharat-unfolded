@@ -1,0 +1,81 @@
+{
+ "episode": "32-navi-mumbai-airport",
+ "verdict": "pass",
+ "score": 92,
+ "pass_score": 80,
+ "attempt": 2,
+ "reviewed_at": "2026-12-12T20:05:18+05:30",
+ "script_sha": "24aa3030a5f31497",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script accurately presents the facts and the brief's angle, but the final line is dry as it lacks a specific human or economic stake tied to the verified data."
+ },
+ "deductions": {
+  "model:dry": 8
+ },
+ "flags": [
+  {
+   "line": 8,
+   "kind": "model:dry",
+   "why": "The line provides a generic statement about boosting trade and development without any human stake, problem, or specific impact mentioned in the facts."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 76,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 16,
+    "model:dry": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 3 and 7 are flagged as spec for reciting measurements without narrative context, and line 8 is flagged as dry for lacking stakes."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "model:spec",
+     "why": "The line only recites a property (1,160 ha) without any narrative context or human element."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the 300 m measurement as a specification."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "The line states a general benefit (meeting trade needs) but lacks any problem, obstacle, or human impact to create stakes."
+    }
+   ],
+   "script_sha": "96e0992e52d7a387",
+   "at": "2026-12-12T20:05:14+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 92,
+   "verdict": "pass",
+   "deductions": {
+    "model:dry": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately presents the facts and the brief's angle, but the final line is dry as it lacks a specific human or economic stake tied to the verified data."
+   },
+   "flags": [
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "The line provides a generic statement about boosting trade and development without any human stake, problem, or specific impact mentioned in the facts."
+    }
+   ],
+   "script_sha": "24aa3030a5f31497",
+   "at": "2026-12-12T20:05:18+05:30"
+  }
+ ]
+}

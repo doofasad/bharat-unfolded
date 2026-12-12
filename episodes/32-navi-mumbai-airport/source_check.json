@@ -1,0 +1,91 @@
+{
+ "checked_at": "2026-12-12T14:35:20Z",
+ "facts": [
+  {
+   "claim": "After the first phase, the airport's single passenger terminal has a capacity to handle 20 million passengers per annum.",
+   "value": "20",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Navi_Mumbai_International_Airport",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.thehindu.com/business/navi-mumbai-international-airport-begins-flight-operations-opens-new-gateway-to-mmr/article70437230.ece",
+     "outcome": "corroborated",
+     "detail": "found: 20, 20 million"
+    }
+   ]
+  },
+  {
+   "claim": "== Facilities == The airport covers an area of 1,160 ha (4.5 sq mi).",
+   "value": "1,160",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Navi_Mumbai_International_Airport",
+     "outcome": "corroborated",
+     "detail": "quote not found but figure is: 1,160, 1,160 ha"
+    },
+    {
+     "url": "https://www.mid-day.com/mumbai/mumbai-news/article/finally-take-off-day-arrives-as-navi-mumbai-airport-begins-operations-23609194?mumbai-mumbai-news-article-breakingnews=",
+     "outcome": "corroborated",
+     "detail": "found: 1160"
+    }
+   ]
+  },
+  {
+   "claim": "It is equipped with a category II Instrument Landing System with a three-degree glide angle, enabling landings at visibility levels up to 300 m (980 ft).",
+   "value": "300",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Navi_Mumbai_International_Airport",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.thehindu.com/business/navi-mumbai-international-airport-begins-flight-operations-opens-new-gateway-to-mmr/article70437230.ece",
+     "outcome": "corroborated",
+     "detail": "found: 300"
+    }
+   ]
+  },
+  {
+   "claim": "Once complete, the airport will have a handling capacity of 90 million passengers.",
+   "value": "90",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Navi_Mumbai_International_Airport",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.thehindu.com/business/navi-mumbai-international-airport-begins-flight-operations-opens-new-gateway-to-mmr/article70437230.ece",
+     "outcome": "corroborated",
+     "detail": "found: 90"
+    }
+   ]
+  },
+  {
+   "claim": "NMIA is targeting an eventual cargo handling capacity of 3.2 million metric tonnes annually.",
+   "value": "3.2",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Navi_Mumbai_International_Airport",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://indianexpress.com/article/explained/navi-mumbai-airport-routes-features-challenges-10437299/",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}

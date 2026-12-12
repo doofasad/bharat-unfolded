@@ -147,6 +147,15 @@
    "status": "failed",
    "failed_at": "2026-12-12T20:04:17+05:30",
    "note": "gate review failed"
+  },
+  {
+   "dir": "episodes/32-navi-mumbai-airport",
+   "title": "Navi Mumbai Airport: Mumbai's Second Airport | Bharat Unfolded #Shorts",
+   "status": "approved",
+   "approved_at": "2026-12-12T20:05:45+05:30",
+   "approved_by": "gates",
+   "note": "queued by the gates: validate, reviewer, sources, photos",
+   "script_sha": "325c3cdfbafb3b88"
   }
  ]
 }
