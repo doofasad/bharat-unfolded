@@ -81,6 +81,14 @@ def main():
         feedback = notes + ". Also: " + "; ".join(bad) + (
             ". Write exactly nine lines, the hook under 60 characters, the whole script between 450 and "
             "750 characters, every figure exactly as the facts give it.")
+    if bad and lines and all(b.startswith("line 1 is") for b in bad):
+        # The hook is the one check the writer keeps missing, and a rewrite that is otherwise clean was
+        # being thrown away for it (INS Vikrant, 12 Dec 2026: 66 and 68 characters, run went red).
+        # Shorten the hook and keep the script.
+        print("hook was %d characters, shortening it: %s" % (len(lines[0].strip()), lines[0].strip()))
+        lines[0] = de.shorten_hook(lines[0])
+        bad = de.check_lines(seed, lines)
+        print("hook is now %d characters: %s" % (len(lines[0]), lines[0]))
     if bad:
         for b in bad:
             print("FAIL:", b)
