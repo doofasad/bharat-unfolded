@@ -1,0 +1,148 @@
+[
+ {
+  "photo": "aditya_l1.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Indian Space Research Organisation (GODL-India)",
+  "overlay": {
+   "type": "title",
+   "main": "आदित्य एल1",
+   "sub": "सूर्य का अध्ययन"
+  }
+ },
+ {
+  "photo": "aditya_l1_black.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: ISRO (GODL-India)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 3.0,
+     "decimals": 0,
+     "unit": "crore",
+     "label": ""
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 44.0,
+     "decimals": 0,
+     "unit": "meters",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "photo": "aditya_l1_logo.png",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Indian Space Research Organisation (GODL-India)"
+ },
+ {
+  "photo": "aditya_l1_spacecraft.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Indian Space Research Organisation (GODL-India)"
+ },
+ {
+  "photo": "aditya_l1.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Indian Space Research Organisation (GODL-India)"
+ },
+ {
+  "photo": "aditya_l1_black.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: ISRO (GODL-India)"
+ },
+ {
+  "photo": "aditya_l1_logo.png",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Indian Space Research Organisation (GODL-India)",
+  "overlay": {
+   "type": "stamp",
+   "text": "सूरज"
+  }
+ },
+ {
+  "photo": "aditya_l1_spacecraft.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Indian Space Research Organisation (GODL-India)"
+ },
+ {
+  "photo": "aditya_l1.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]

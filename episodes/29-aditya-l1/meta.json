@@ -1,0 +1,115 @@
+{
+ "scale": 2,
+ "title": "Aditya-L1: India's Sun Watch | Bharat Unfolded #Shorts",
+ "angle": "A spacecraft parked where it can watch the sun without blinking",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "An experimental budget of ₹3 crore was allocated for the financial year 2016–2017.",
+   "value": "3",
+   "unit": "crore",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Aditya-L1",
+     "publisher": "Wikipedia",
+     "quote": "An experimental budget of ₹3 crore was allocated for the financial year 2016–2017."
+    },
+    {
+     "url": "https://www.isro.gov.in/Aditya_L1-MissionDetails.html",
+     "publisher": "isro.gov.in",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The 44 meters tall rocket considered of four alternating solid fueled and liquid-fueled stages, along with 6 small solid rocket boosters.",
+   "value": "44",
+   "unit": "meters",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Aditya-L1",
+     "publisher": "Wikipedia",
+     "quote": "The 44 meters tall rocket considered of four alternating solid fueled and liquid-fueled stages, along with 6 small solid rocket boosters."
+    },
+    {
+     "url": "https://www.isro.gov.in/media_isro/pdf/Aditya_L1_Booklet.pdf",
+     "publisher": "isro.gov.in",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The spacecraft is planned to remain in its present halo orbit for the entire mission duration while being maintained at a stationkeeping Δv of 0.2–4 m/s per year.",
+   "value": "4",
+   "unit": "m",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Aditya-L1",
+     "publisher": "Wikipedia",
+     "quote": "The spacecraft is planned to remain in its present halo orbit for the entire mission duration while being maintained at a stationkeeping Δv of 0.2–4 m/s per year."
+    },
+    {
+     "url": "https://www.isro.gov.in/Aditya_L1-MissionDetails.html",
+     "publisher": "isro.gov.in",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "In order to reduce the impact of the spacecraft's magnetic field on measurements, the sensors are placed 3 and 6 meters away from the craft.",
+   "value": "6",
+   "unit": "meters",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Aditya-L1",
+     "publisher": "Wikipedia",
+     "quote": "In order to reduce the impact of the spacecraft's magnetic field on measurements, the sensors are placed 3 and 6 meters away from the craft."
+    },
+    {
+     "url": "https://www.isro.gov.in/Aditya_L1-MissionDetails.html",
+     "publisher": "isro.gov.in",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "aditya_l1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aditya-L1.jpg",
+   "author": "Indian Space Research Organisation",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "aditya_l1_black.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aditya-L1_black.jpg",
+   "author": "ISRO",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "aditya_l1_logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Aditya-L1_logo.png",
+   "author": "Indian Space Research Organisation",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "aditya_l1_spacecraft.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aditya-L1_spacecraft.jpg",
+   "author": "Indian Space Research Organisation",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}

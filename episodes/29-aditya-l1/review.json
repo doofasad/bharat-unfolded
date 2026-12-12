@@ -1,0 +1,169 @@
+{
+ "episode": "29-aditya-l1",
+ "verdict": "fail",
+ "score": 76,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-12T17:27:29+05:30",
+ "script_sha": "dfa742d649e131c2",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script opens with an unsupported premise about going close to the sun, recites measurements in a dry, flat manner in the middle, and fails to deliver the human problem-solving angle of the brief."
+ },
+ "deductions": {
+  "model:spec": 16,
+  "model:dry": 8
+ },
+ "flags": [
+  {
+   "line": 1,
+   "kind": "model:unsupported",
+   "why": "The brief's angle is about a spacecraft parked to watch the sun without blinking, but this line claims a dream of going close to the sun, which is not supported by the facts."
+  },
+  {
+   "line": 5,
+   "kind": "model:spec",
+   "why": "This line is purely a measurement (44 meters) without connecting it to the challenge or the win, making it a specification sheet style line."
+  },
+  {
+   "line": 6,
+   "kind": "model:dry",
+   "why": "This line states a challenge but does not mention who faced it, what the obstacle was, or what changed for people, making it dry."
+  },
+  {
+   "line": 7,
+   "kind": "model:spec",
+   "why": "This line is purely a measurement (6 meters) without explaining the human or problem-solving context, reading like a specification."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 66,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 16,
+    "model:dry": 8,
+    "model:off_angle": 10
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script recites measurements without narrative stakes and opens with an unsupported premise, while failing to deliver the brief's angle about watching the sun without blinking."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The fact does not mention any guard or watcher watching the sun without blinking; it is an unsupported premise."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "The line is entirely a measurement (44 meters) with no narrative context of who built it or why it matters."
+    },
+    {
+     "line": 6,
+     "kind": "model:dry",
+     "why": "It states scientists were cautious but does not explain the problem, obstacle, or human stake to keep the viewer engaged."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver a measurement (6 meters) without explaining the narrative impact."
+    },
+    {
+     "line": 8,
+     "kind": "model:off_angle",
+     "why": "The brief's angle is about the spacecraft parked to watch the sun without blinking, but this line only recites continuous monitoring without delivering the human or surprising element."
+    }
+   ],
+   "script_sha": "267b21ed662dda13",
+   "at": "2026-12-12T17:27:22+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 84,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 8,
+    "model:dry": 8
+   },
+   "hard": [
+    "model:unsupported",
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately states the budget, orbit, and sensor distance, but drifts on the sun's heat and magnetic strength, speculates on scientist caution, and fails to deliver the human angle of continuous unblinking observation."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention the spacecraft being prepared to endure the sun's heat; it only states sensors are placed 3 and 6 meters away."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "The line only recites the 44 meters height of the rocket as a property without connecting it to a problem or human effort."
+    },
+    {
+     "line": 6,
+     "kind": "model:unsupported",
+     "why": "The facts mention reducing the impact of the spacecraft's magnetic field on measurements, but do not state scientists were particularly cautious to protect against the sun's magnetic strength."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "The line states the mission watches the sun continuously, but lacks the problem, obstacle, or human stakes required by the brief's angle."
+    }
+   ],
+   "script_sha": "b1a64022ca8accbb",
+   "at": "2026-12-12T17:27:25+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 76,
+   "verdict": "fail",
+   "deductions": {
+    "model:spec": 16,
+    "model:dry": 8
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens with an unsupported premise about going close to the sun, recites measurements in a dry, flat manner in the middle, and fails to deliver the human problem-solving angle of the brief."
+   },
+   "flags": [
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The brief's angle is about a spacecraft parked to watch the sun without blinking, but this line claims a dream of going close to the sun, which is not supported by the facts."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "This line is purely a measurement (44 meters) without connecting it to the challenge or the win, making it a specification sheet style line."
+    },
+    {
+     "line": 6,
+     "kind": "model:dry",
+     "why": "This line states a challenge but does not mention who faced it, what the obstacle was, or what changed for people, making it dry."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "This line is purely a measurement (6 meters) without explaining the human or problem-solving context, reading like a specification."
+    }
+   ],
+   "script_sha": "dfa742d649e131c2",
+   "at": "2026-12-12T17:27:29+05:30"
+  }
+ ]
+}
