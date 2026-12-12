@@ -52,7 +52,6 @@
   }
  },
  {
-  "photo": "prime_minister_of_bharat_shri_narendra_d.jpg",
   "kb": {
    "z0": 1.02,
    "z1": 1.16,
@@ -61,8 +60,7 @@
    "tx": 0.38,
    "ty": 0.52
   },
-  "dim": 45,
-  "credit": "फ़ोटो: Prime Minister's Office (GODL-India)"
+  "dim": 45
  },
  {
   "photo": "anji_khad_bridge_photo_by_atanu.jpg",
@@ -91,7 +89,6 @@
   "credit": "फ़ोटो: Gopalindians (CC BY-SA 4.0)"
  },
  {
-  "photo": "prime_minister_of_bharat_shri_narendra_d.jpg",
   "kb": {
    "z0": 1.18,
    "z1": 1.02,
@@ -100,8 +97,7 @@
    "tx": 0.62,
    "ty": 0.5
   },
-  "dim": 45,
-  "credit": "फ़ोटो: Prime Minister's Office (GODL-India)"
+  "dim": 45
  },
  {
   "photo": "anji_khad_bridge_photo_by_atanu.jpg",
