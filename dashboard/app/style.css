@@ -101,8 +101,9 @@ footer{color:var(--muted)}
 
 /* The filter row: five equal slots across the full width, centred labels, a real gap between
    them, and a horizontal scroll below 340px instead of a wrap or a clipped edge. */
-/* Chips and the compact sort share one line: the chips take what is left after the sort button. */
-.controls{flex-direction:row;align-items:center;gap:8px}
+/* Chips and the compact sort share one line: the chips take what is left after the sort button,
+   and the button stretches to the bar's full height so the two boxes line up top and bottom. */
+.controls{flex-direction:row;align-items:stretch;gap:8px}
 .controls .filters{
   display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
   gap:6px;padding:4px;width:100%;min-width:0;
@@ -126,8 +127,9 @@ footer{color:var(--muted)}
 }
 
 /* The sort is an icon at the right end of the chips row. Its name carries the current order. */
-.sort{position:relative;flex:0 0 auto}
-.sort-button{display:flex;align-items:center;justify-content:center;width:38px;height:38px;
+.sort{position:relative;flex:0 0 auto;display:flex;align-self:stretch}
+.sort-button{display:flex;align-items:center;justify-content:center;width:46px;height:auto;
+  min-height:0;align-self:stretch;box-sizing:border-box;
   border-radius:9px;background:var(--surface);border:1px solid transparent;color:var(--muted);
   cursor:pointer;padding:0}
 .sort-button:hover{color:var(--text)}
