@@ -471,11 +471,14 @@
   {
    "dir": "episodes/50-mangalyaan",
    "title": "Mangalyaan: Six Months That Became Eight Years | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-09",
     "written": "2026-12-13T17:39:28+05:30"
-   }
+   },
+   "reason": "Reviewer found a claim the facts do not support",
+   "blocked_at": "2026-12-13T17:39:40+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/51-kochi-metro",
