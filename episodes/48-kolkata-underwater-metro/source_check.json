@@ -1,0 +1,74 @@
+{
+ "checked_at": "2026-12-13T12:40:23Z",
+ "facts": [
+  {
+   "claim": "The new underwater Metro cut a commute that took about an hour down to minutes.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://timesofindia.indiatimes.com/city/kolkata/1-hour-to-8-mins-a-fast-and-smooth-under-river-ac-ride-from-howrah-home-to-esplanade-office/articleshow/108514045.cms",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.telegraphindia.com/west-bengal/howrah-to-kolkata-an-underwater-whoosh-metro-promises-change-in-nightmare-commute/cid/2005201",
+     "outcome": "hand_checked",
+     "detail": "HTTP 403; read by Bharat Unfolded automation agent via tool web fetch from the agent environment; the GitHub runner gets HTTP 403, the page opens normally elsewhere. No proxy, no spoofed user agent, no paywall or robots workaround. on 2026-12-13T17:54:00+05:30"
+    }
+   ]
+  },
+  {
+   "claim": "The line runs under the Hooghly between Howrah Maidan and Esplanade.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.thehindu.com/news/national/pm-modi-unveils-multiple-metro-projects-including-kolkata-underwater-corridor/article67919706.ece",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/city/kolkata/1-hour-to-8-mins-a-fast-and-smooth-under-river-ac-ride-from-howrah-home-to-esplanade-office/articleshow/108514045.cms",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "It is India's first underwater Metro service.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.thehindu.com/news/national/pm-modi-unveils-multiple-metro-projects-including-kolkata-underwater-corridor/article67919706.ece",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.hindustantimes.com/cities/kolkata-news/commercial-services-of-country-s-first-underwater-metro-train-commences-101710478536259.html",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "On the first morning, commuters queued for the first ride under the river.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.hindustantimes.com/cities/kolkata-news/commercial-services-of-country-s-first-underwater-metro-train-commences-101710478536259.html",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/city/kolkata/1-hour-to-8-mins-a-fast-and-smooth-under-river-ac-ride-from-howrah-home-to-esplanade-office/articleshow/108514045.cms",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}

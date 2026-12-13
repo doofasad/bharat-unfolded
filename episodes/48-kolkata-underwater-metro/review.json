@@ -1,0 +1,48 @@
+{
+ "episode": "48-kolkata-underwater-metro",
+ "verdict": "pass",
+ "score": 92,
+ "pass_score": 80,
+ "attempt": 1,
+ "reviewed_at": "2026-12-13T18:10:21+05:30",
+ "script_sha": "d083480f4690dc8a",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script is factually accurate but suffers from a dry middle line that lists a benefit without the human stakes, missing the brief's angle about the first ride under the river."
+ },
+ "deductions": {
+  "model:dry": 8
+ },
+ "flags": [
+  {
+   "line": 6,
+   "kind": "model:dry",
+   "why": "The line states daily commuters saved time with this AC ride, but it lacks the human stakes of the first morning queue mentioned in the facts."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 92,
+   "verdict": "pass",
+   "deductions": {
+    "model:dry": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script is factually accurate but suffers from a dry middle line that lists a benefit without the human stakes, missing the brief's angle about the first ride under the river."
+   },
+   "flags": [
+    {
+     "line": 6,
+     "kind": "model:dry",
+     "why": "The line states daily commuters saved time with this AC ride, but it lacks the human stakes of the first morning queue mentioned in the facts."
+    }
+   ],
+   "script_sha": "d083480f4690dc8a",
+   "at": "2026-12-13T18:10:21+05:30"
+  }
+ ]
+}

@@ -458,8 +458,10 @@
    "status": "proposed",
    "stages": {
     "proposed": "2026-12-09",
-    "written": "2026-12-13T18:10:17+05:30"
-   }
+    "written": "2026-12-13T18:10:17+05:30",
+    "reviewed": "2026-12-13T18:11:23+05:30"
+   },
+   "approved_script_sha256": "0ed2d89ee9a5185109bfba99391d7ec2f571a0ea4dded8cbf1fc658564b2f75e"
   },
   {
    "dir": "episodes/49-rani-ki-vav",
