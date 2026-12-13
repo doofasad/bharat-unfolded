@@ -26,6 +26,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -113,7 +114,7 @@ def run_style_cases():
                                     STYLE_TITLE, STYLE_ANGLE)
         except RuntimeError as exc:
             print("FAIL %s: reviewer unavailable: %s" % (name, exc))
-            failures.append(name)
+            failures.append(name + ":rate_limit" if isinstance(exc, reviewer.ReviewRateLimit) else name)
             if isinstance(exc, reviewer.ReviewRateLimit):
                 break
             continue
@@ -154,7 +155,20 @@ def main():
         print("FAIL: GROQ_API_KEY is not set, so the reviewer cannot be verified")
         return 1
     if "--style-only" in sys.argv:
-        return 1 if run_style_cases() else 0
+        trials = 3 if "--three-trials" in sys.argv else 1
+        all_failures = []
+        for trial in range(1, trials + 1):
+            print("STYLE TRIAL %d OF %d" % (trial, trials), flush=True)
+            failed = run_style_cases()
+            all_failures.extend((trial, case) for case in failed)
+            if failed and any(case.endswith(":rate_limit") for case in failed):
+                print("Stopped on rate limit; the remaining trials were not measured.")
+                break
+            if trial < trials:
+                # Separate trial pairs by more than a minute so the test itself does not
+                # create a burst of six requests against the production key.
+                time.sleep(65)
+        return 1 if all_failures else 0
     workdir = tempfile.mkdtemp(prefix="reviewer-selftest-")
     failures = []
     for name in ("completed_in_2020", "winter_premise", "clean"):
