@@ -64,24 +64,6 @@
    ]
   },
   {
-   "claim": "The whole mission was budgeted at about Rs 450 crore, roughly $74 million, a fraction of what other Mars missions cost.",
-   "value": "",
-   "unit": "",
-   "short": "",
-   "sources": [
-    {
-     "url": "https://www.bbc.com/news/science-environment-29341850",
-     "publisher": "BBC News",
-     "quote": "This is a mission that has been budgeted at 4.5bn rupees ($74m), which, by Western standards, is staggeringly cheap."
-    },
-    {
-     "url": "https://www.thehindu.com/opinion/op-ed/a-faster-cheaper-mars-orbiter/article6442854.ece",
-     "publisher": "The Hindu",
-     "quote": "India’s Mangalyaan has cost the country Rs.450 crore or about $70 million"
-    }
-   ]
-  },
-  {
    "claim": "India reached Mars orbit on its first attempt, where other countries had failed.",
    "value": "",
    "unit": "",
@@ -96,6 +78,24 @@
      "url": "https://www.thehindu.com/opinion/op-ed/a-faster-cheaper-mars-orbiter/article6442854.ece",
      "publisher": "The Hindu",
      "quote": "this has been done in its maiden attempt"
+    }
+   ]
+  },
+  {
+   "claim": "After about 300 days coasting through space, the main engine had to fire for 24 minutes to slow the spacecraft into Mars orbit; too little and it would have flown past the planet, too much and it could have crashed.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.thehindu.com/sci-tech/science/Mars-spacecraft-to-be-ordered-into-orbit/article60345086.ece",
+     "publisher": "The Hindu",
+     "quote": "the 440 Newton has to crackle into life that day after hibernation in deep space for about 300 days"
+    },
+    {
+     "url": "https://www.bbc.com/news/world-asia-india-29307123",
+     "publisher": "BBC News",
+     "quote": "if it did not slow down sufficiently, it would have missed being caught by the gravity of Mars and the mission could have been lost in outer space"
     }
    ]
   }
