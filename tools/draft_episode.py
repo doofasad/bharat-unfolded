@@ -165,7 +165,12 @@ def strip_vague_magnitude(line):
     text = line
     for k, phrase in enumerate(MAGNITUDE_PROPER):
         text = text.replace(phrase, "\u0001%d\u0001" % k)
-    text = VAGUE.sub("", text)
+    stripped = VAGUE.sub("", text)
+    if stripped != text:
+        # "हज़ारों साल पुरानी" loses its only number with the quantifier, and "साल पुरानी" on its own is
+        # not Hindi: drop the bare measure word too so the line still reads.
+        stripped = re.sub(r"(साल|सालों|वर्ष|अरसा)\s+(पुरान[ीाे])", r"बहुत \2", stripped)
+    text = stripped
     for k, phrase in enumerate(MAGNITUDE_PROPER):
         text = text.replace("\u0001%d\u0001" % k, phrase)
     text = re.sub(r"\s{2,}", " ", text).strip()
@@ -393,6 +398,16 @@ def parse_lines(text):
     raise SystemExit("FAIL: model reply is not a script. Raw reply:\n" + raw[:1200])
 
 
+def repairable_problem(problem):
+    """A code-check message this file can fix in the line itself, instead of losing the draft.
+
+    The magnitude message starts with the line number ("line 8 claims a magnitude in words"), so it has
+    to be matched on its text, not its start: matching on the start made the repair never fire and two
+    scheduled runs died on a word-magnitude after it was supposed to be handled (12 Dec 2026).
+    """
+    return problem.startswith("line 1 is") or "claims a magnitude in words" in problem
+
+
 def shorten_hook(line, limit=60):
     """Cut a hook to the limit at a clause or word boundary, dropping a particle that would dangle.
 
@@ -558,8 +573,7 @@ def main():
             "fact in more words. Use only the figures listed in the facts, written as digits, and add no new "
             "number, date or name."
         )
-    repairable = ("line 1 is", "claims a magnitude in words")
-    if bad and lines and all(b.startswith(repairable) for b in bad):
+    if bad and lines and all(repairable_problem(b) for b in bad):
         # A long hook and a magnitude said in words are both repaired in the line itself, instead of
         # losing the whole draft to them.
         if any(b.startswith("line 1 is") for b in bad):

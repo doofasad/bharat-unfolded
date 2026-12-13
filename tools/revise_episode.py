@@ -81,8 +81,7 @@ def main():
         feedback = notes + ". Also: " + "; ".join(bad) + (
             ". Write exactly nine lines, the hook under 60 characters, the whole script between 450 and "
             "750 characters, every figure exactly as the facts give it.")
-    repairable = ("line 1 is", "claims a magnitude in words")
-    if bad and lines and all(b.startswith(repairable) for b in bad):
+    if bad and lines and all(de.repairable_problem(b) for b in bad):
         # A long hook and a magnitude said in words were throwing away rewrites that were otherwise
         # clean (INS Vikrant, 12 Dec 2026: 66 and 68 characters, run went red). Repair the line and keep
         # the script.
