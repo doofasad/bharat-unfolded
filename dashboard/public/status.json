@@ -3,7 +3,7 @@
     {
       "slug": "28-chandrayaan-3",
       "title": "Chandrayaan-3: The Landing at the Moon's South Pole",
-      "status": "proposed",
+      "status": "blocked",
       "stages": {
         "proposed": "2026-12-09",
         "written": "2026-12-12T17:03:17+05:30",
@@ -11,7 +11,9 @@
         "voiced": "2026-12-13T20:28:25+05:30",
         "built": null,
         "posted": null
-      }
+      },
+      "reason": "gate frame failed",
+      "blocked_stage": "built"
     },
     {
       "slug": "12-tehri-dam",

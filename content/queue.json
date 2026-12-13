@@ -115,7 +115,7 @@
   },
   {
    "dir": "episodes/28-chandrayaan-3",
-   "status": "proposed",
+   "status": "blocked",
    "approved_at": "2026-12-12T17:03:17+05:30",
    "approved_by": "gates",
    "title": "Chandrayaan-3: The Landing at the Moon's South Pole | Bharat Unfolded #Shorts",
@@ -128,7 +128,10 @@
    "approved_script_sha256": "a327a4bf217c8b18873a133b677c8c0fda9b383829287e0a06cbe43196e174b5",
    "stage_sources": {
     "written": "git 2aa1347d added episodes/28-chandrayaan-3/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
-   }
+   },
+   "reason": "gate frame failed",
+   "blocked_at": "2026-12-13T20:41:18+05:30",
+   "blocked_stage": "built"
   },
   {
    "dir": "episodes/29-aditya-l1",
