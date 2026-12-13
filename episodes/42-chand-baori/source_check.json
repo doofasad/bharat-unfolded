@@ -1,0 +1,74 @@
+{
+ "checked_at": "2026-12-13T08:49:55Z",
+ "facts": [
+  {
+   "claim": "Chand Baori in Abhaneri has about 3,500 steps",
+   "value": "3,500",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chand_Baori",
+     "outcome": "corroborated",
+     "detail": "found: 3,500, 3500, 3,500 steps"
+    },
+    {
+     "url": "https://www.ndtv.com/travel/complete-guide-to-visiting-chand-baori-the-oldest-stepwell-in-india-10463002",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "claim": "The steps run down 13 storeys to the water",
+   "value": "13",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chand_Baori",
+     "outcome": "corroborated",
+     "detail": "found: 13 storeys, 13"
+    },
+    {
+     "url": "https://www.ndtv.com/travel/complete-guide-to-visiting-chand-baori-the-oldest-stepwell-in-india-10463002",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "claim": "It goes about 30 m into the ground, one of the deepest stepwells in India",
+   "value": "30",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chand_Baori",
+     "outcome": "corroborated",
+     "detail": "found: 30, 30 m"
+    },
+    {
+     "url": "https://www.ndtv.com/travel/complete-guide-to-visiting-chand-baori-the-oldest-stepwell-in-india-10463002",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "claim": "It is dated to the 8th-9th century and named after the local ruler Raja Chanda",
+   "value": "8th",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chand_Baori",
+     "outcome": "corroborated",
+     "detail": "found: 8th"
+    },
+    {
+     "url": "https://www.ndtv.com/travel/complete-guide-to-visiting-chand-baori-the-oldest-stepwell-in-india-10463002",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}

@@ -196,6 +196,15 @@
    "status": "failed",
    "failed_at": "2026-12-13T14:05:07+05:30",
    "note": "gate review failed"
+  },
+  {
+   "dir": "episodes/42-chand-baori",
+   "title": "Chand Baori: 3,500 Steps Down | Bharat Unfolded #Shorts",
+   "status": "approved",
+   "approved_at": "2026-12-13T14:20:05+05:30",
+   "approved_by": "gates",
+   "note": "queued by the gates: validate, reviewer, sources, photos",
+   "script_sha": "1efac77729dc9f65"
   }
  ]
 }

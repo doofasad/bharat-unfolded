@@ -1,0 +1,86 @@
+{
+ "episode": "42-chand-baori",
+ "verdict": "pass",
+ "score": 92,
+ "pass_score": 80,
+ "attempt": 2,
+ "reviewed_at": "2026-12-13T14:19:55+05:30",
+ "script_sha": "20d065239fb29a79",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script accurately covers the stepwell's origin, depth, and steps, but line 7 drifts into a dry specification of the 13 storeys."
+ },
+ "deductions": {
+  "model:spec": 8
+ },
+ "flags": [
+  {
+   "line": 7,
+   "kind": "model:spec",
+   "why": "Recites the 13 storeys depth as a property without adding narrative context or human element."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 68,
+   "verdict": "fail",
+   "deductions": {
+    "model:dry": 16,
+    "model:spec": 16
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately lists the facts about Chand Baori's depth and steps but fails to deliver an engaging narrative, resulting in dry and flat/speculative lines."
+   },
+   "flags": [
+    {
+     "line": 5,
+     "kind": "model:dry",
+     "why": "States a fact about the structure but lacks stakes, problem, or human element to keep viewers engaged."
+    },
+    {
+     "line": 6,
+     "kind": "model:spec",
+     "why": "Strings the measurement of 3,500 steps together without contextualizing the difficulty or the win."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "Strings the measurement of 13 storeys together without contextualizing the difficulty or the win."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "Generic praise with no specific problem, obstacle, or human element, making it dry."
+    }
+   ],
+   "script_sha": "b54fae22c14e5af6",
+   "at": "2026-12-13T14:19:52+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 92,
+   "verdict": "pass",
+   "deductions": {
+    "model:spec": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately covers the stepwell's origin, depth, and steps, but line 7 drifts into a dry specification of the 13 storeys."
+   },
+   "flags": [
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "Recites the 13 storeys depth as a property without adding narrative context or human element."
+    }
+   ],
+   "script_sha": "20d065239fb29a79",
+   "at": "2026-12-13T14:19:55+05:30"
+  }
+ ]
+}

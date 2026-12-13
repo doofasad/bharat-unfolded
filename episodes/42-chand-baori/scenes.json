@@ -1,0 +1,148 @@
+[
+ {
+  "photo": "chand_baori_perspective_panorama_july_20.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Chainwit. (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "title",
+   "main": "चंद बावड़ी",
+   "sub": "अभानेरी की सीढ़ियां"
+  }
+ },
+ {
+  "photo": "abaneri_chand_baori_pn_20131018.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Daniel VILLAFRUELA (CC BY-SA 3.0)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 3500.0,
+     "decimals": 0,
+     "unit": "steps",
+     "label": " सीढ़ियां"
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 13.0,
+     "decimals": 0,
+     "unit": "storeys",
+     "label": " मंजिलें"
+    }
+   ]
+  }
+ },
+ {
+  "photo": "chand_baori_stepwell.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: SaiGoutham17 (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "chand_baori_perspective_panorama_july_20.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Chainwit. (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "abaneri_chand_baori_pn_20131018.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Daniel VILLAFRUELA (CC BY-SA 3.0)"
+ },
+ {
+  "photo": "chand_baori_stepwell.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: SaiGoutham17 (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "chand_baori_perspective_panorama_july_20.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Chainwit. (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "stamp",
+   "text": "ज्यामिति"
+  }
+ },
+ {
+  "photo": "abaneri_chand_baori_pn_20131018.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Daniel VILLAFRUELA (CC BY-SA 3.0)"
+ },
+ {
+  "photo": "chand_baori_perspective_panorama_july_20.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]

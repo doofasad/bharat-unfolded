@@ -69,3 +69,5 @@
 {"at": "2026-12-13T14:04:51+05:30", "episode": "41-iron-pillar-delhi", "attempt": 1, "score": 82, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"photo_repeat": 10, "model:spec": 8}, "model": "gemma4"}
 {"at": "2026-12-13T14:04:54+05:30", "episode": "41-iron-pillar-delhi", "attempt": 2, "score": 66, "verdict": "fail", "hard": [], "soft": {"photo_repeat": 10, "model:spec": 16, "model:dry": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-13T14:04:56+05:30", "episode": "41-iron-pillar-delhi", "attempt": 3, "score": 51, "verdict": "fail", "hard": [], "soft": {"dry_script": 15, "photo_repeat": 10, "model:spec": 16, "model:dry": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-13T14:19:52+05:30", "episode": "42-chand-baori", "attempt": 1, "score": 68, "verdict": "fail", "hard": [], "soft": {"model:dry": 16, "model:spec": 16}, "model": "sarvam-105b"}
+{"at": "2026-12-13T14:19:55+05:30", "episode": "42-chand-baori", "attempt": 2, "score": 92, "verdict": "pass", "hard": [], "soft": {"model:spec": 8}, "model": "sarvam-105b"}
