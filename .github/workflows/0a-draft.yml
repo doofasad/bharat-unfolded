@@ -1,9 +1,18 @@
 name: 0a-draft
+
+# Three fires and one guard, spaced so a retry lands after the previous attempt could have finished
+# and in a different GitHub load window (the job's timeout is 40 minutes; a fire 20 minutes after
+# another is a queue entry, not a retry).
+#   09:37 IST (04:07 UTC)  a draft
+#   11:37 IST (06:07 UTC)  the backlog guard: it stops immediately when three or more reviewed
+#                          episodes are already waiting to be posted, and costs one python call
+#   13:07 IST (07:37 UTC)  a draft
+#   15:37 IST (10:07 UTC)  a draft
+# Do not add a second chance 20 minutes after a fire.
 on:
   schedule:
-    - cron: '0 4,9,11,14 * * *'
-    - cron: '20 4,9,11,14 * * *'
-    - cron: '30,50 6 * * *'
+    - cron: '7 4,6,10 * * *'   # 04:07, 06:07 (the guard), 10:07 UTC
+    - cron: '37 7 * * *'       # 07:37 UTC
   workflow_dispatch:
     inputs:
       episode:
@@ -25,13 +34,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 50}
-      - name: Pick a proposed episode with a sourced seed packet
+      - name: Pick a proposed episode (the 06:07 UTC fire is the backlog guard and stops when three or more are waiting)
         id: pick
         env:
           EPISODE: ${{ inputs.episode }}
         run: |
           set -euo pipefail
           if [ -f content/HOLD ]; then exit 0; fi
+          # The guard fire drafts only when the backlog is short. Everything below is gated on
+          # steps.pick.outputs.episode, so leaving it unset is what makes this cheap.
+          if [ "${{ github.event.schedule }}" = "7 6 * * *" ]; then
+            WAITING=$(python3 -c "import json;q=json.load(open('content/queue.json'));print(sum(1 for e in q.get('episodes',[]) if e.get('status') in ('proposed','built') and e.get('stages',{}).get('reviewed')))")
+            echo "reviewed and waiting to post: $WAITING" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$WAITING" -ge 3 ]; then
+              echo "Backlog guard: $WAITING reviewed episodes are waiting; not drafting." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
           python3 tools/seed_from_sheet.py
           rc=0
           args=()

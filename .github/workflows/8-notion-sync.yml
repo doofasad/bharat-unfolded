@@ -1,7 +1,7 @@
 name: 8-notion-timeline
 on:
   schedule:
-    - cron: '12,42 * * * *'
+    - cron: '42 2,6,15 * * *'   # 02:42, 06:42, 15:42 UTC = 08:12, 12:12, 21:12 IST
   workflow_dispatch:
 permissions:
   contents: read
