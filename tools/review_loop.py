@@ -335,6 +335,9 @@ def cmd_approve(a):
             return 1
         e = {"dir": row["dir"], "title": row.get("title", "")}
         r["scripts"].append(e)
+    if e.get("script_sha") != script_sha(e["dir"]) or not e.get("script_sha"):
+        print(f"{e['dir']}: no matching reviewed script; submit the current words again", file=sys.stderr)
+        return 3
     if e.get("status") == "approved" and e.get("approved_at"):
         print(f"{e['dir']} was already approved at {e['approved_at']}; keeping its place in the queue")
     else:
@@ -661,7 +664,11 @@ def cmd_queue(a):
     e["note"] = "queued by the gates: validate, reviewer, sources, photos"
     for k in ("held_at", "review_deadline", "auto_approve_at", "review_hours", "no_alert"):
         e.pop(k, None)
-    e["script_sha"] = script_sha(e["dir"])
+    digest = script_sha(e["dir"])
+    if not digest:
+        print(f"{e['dir']}: cannot queue a missing script", file=sys.stderr)
+        return 3
+    e["script_sha"] = digest
     save_review(r)
     admit(e, "gates")
     q = load_queue()
