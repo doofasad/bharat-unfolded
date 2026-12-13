@@ -44,10 +44,10 @@ const styles = {
   },
   title: {
     margin: 0,
-    fontSize: 19,
-    lineHeight: 1.25,
-    fontWeight: 700,
-    letterSpacing: "-0.012em",
+    fontSize: 22,
+    lineHeight: 1.28,
+    fontWeight: 650,
+    letterSpacing: "-0.02em",
     overflowWrap: "anywhere",
   },
   slug: {
@@ -67,10 +67,10 @@ const styles = {
   item: {
     position: "relative",
     display: "flex",
-    gap: 10,
+    gap: 12,
     alignItems: "flex-start",
     boxSizing: "border-box",
-    minHeight: 44,
+    minHeight: 60,
   },
   band: {
     position: "absolute",
@@ -82,12 +82,13 @@ const styles = {
     backgroundColor: "var(--step-band)",
     zIndex: 0,
   },
+  // A track, not a line: hairline weight, running from under one marker to the next.
   rail: {
     position: "absolute",
-    top: 22,
-    bottom: -2,
-    left: 9,
-    width: 2,
+    top: 26,
+    bottom: -4,
+    left: 10.25,
+    width: 1.5,
     zIndex: 0,
   },
   railDone: {
@@ -100,8 +101,8 @@ const styles = {
     backgroundColor: "var(--step-rail-pending)",
   },
   iconBase: {
-    width: 20,
-    height: 20,
+    width: 22,
+    height: 22,
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
@@ -109,7 +110,7 @@ const styles = {
     position: "relative",
     zIndex: 1,
     boxSizing: "border-box",
-    marginTop: 2,
+    marginTop: 3,
   },
   iconDone: {
     borderRadius: 999,
@@ -129,11 +130,11 @@ const styles = {
   },
   iconFuture: {
     borderRadius: 999,
-    border: "2px solid var(--step-rail-pending)",
+    border: "1.5px solid var(--step-rail-pending)",
     backgroundColor: "transparent",
   },
   markerNumber: {
-    fontSize: 10.5,
+    fontSize: 11,
     lineHeight: 1,
     fontWeight: 650,
     fontVariantNumeric: "tabular-nums",
@@ -161,9 +162,9 @@ const styles = {
     paddingTop: 2,
   },
   stageName: {
-    fontSize: 14,
-    lineHeight: 1.35,
-    fontWeight: 500,
+    fontSize: 15.5,
+    lineHeight: 1.4,
+    fontWeight: 450,
     color: "var(--step-text)",
     overflowWrap: "anywhere",
   },
@@ -172,17 +173,17 @@ const styles = {
     fontWeight: 400,
   },
   stageNameCurrent: {
-    fontWeight: 650,
+    fontWeight: 700,
   },
   time: {
-    marginTop: 1,
+    marginTop: 3,
     overflowWrap: "anywhere",
-    fontSize: 11.5,
+    fontSize: 12.5,
     lineHeight: 1.45,
     color: "var(--step-time)",
   },
   reason: {
-    marginTop: 5,
+    marginTop: 8,
     marginBottom: 2,
     paddingLeft: 9,
     borderLeft: "2px solid var(--step-reason-border)",
@@ -273,12 +274,16 @@ function Stepper({ episode }) {
   const blockedIndex = STAGES.findIndex((stage) => stage.key === episode.blocked_stage);
   const firstMissingIndex = STAGES.findIndex((stage) => !stages[stage.key]);
   const isPosted = episode.status === "posted";
+  // A stage with no timestamp but with later stages that have one was still completed: a review
+  // cannot exist without a script. Its time was never recorded, so it reads as done with a dash
+  // and the current stage is the one after the last recorded stage, not the hole in the middle.
+  const lastRecordedIndex = STAGES.reduce((last, stage, i) => (stages[stage.key] ? i : last), -1);
   const currentIndex =
     isPosted || firstMissingIndex === -1
       ? STAGES.length
       : blockedIndex >= 0
         ? blockedIndex
-        : firstMissingIndex;
+        : Math.max(firstMissingIndex, lastRecordedIndex + 1);
 
   return (
     <div data-status={episode.status} style={styles.root}>
@@ -296,10 +301,9 @@ function Stepper({ episode }) {
 
           let state;
           if (isBlocked && blockedIndex >= 0 && index === blockedIndex) state = "blocked";
-          else if (isPosted || stages[stage.key]) state = "done";
-          // A blocked episode's current stage is the blocked one. Without this, the stage that
-          // would have come next also renders as current, so two stages claim attention at once.
-          else if (index === firstMissingIndex && !isBlocked) state = "current";
+          else if (isPosted || stages[stage.key] || index < currentIndex) state = "done";
+          // A blocked episode's current stage is the blocked one, so nothing else claims current.
+          else if (index === currentIndex && !isBlocked) state = "current";
           else state = "future";
 
           const iconStyle =
@@ -327,14 +331,13 @@ function Stepper({ episode }) {
               }
               style={{
                 ...styles.item,
-                paddingBottom: index === STAGES.length - 1 ? 0 : 20,
+                paddingBottom: index === STAGES.length - 1 ? 0 : 28,
               }}
             >
-              {state === "current" ? <span aria-hidden="true" style={styles.band} /> : null}
-
               {index < STAGES.length - 1 ? (
                 <span
                   aria-hidden="true"
+                  className="step-rail"
                   style={{
                     ...styles.rail,
                     ...(index < currentIndex
@@ -346,7 +349,7 @@ function Stepper({ episode }) {
                 />
               ) : null}
 
-              <span aria-hidden="true" style={iconStyle}>
+              <span aria-hidden="true" className="step-icon" style={iconStyle}>
                 {iconForState(state, index + 1)}
               </span>
 

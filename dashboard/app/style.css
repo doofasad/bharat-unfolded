@@ -86,3 +86,15 @@ footer{color:var(--muted)}
 [data-theme="dark"]{--step-on-accent:#1B1917}
 :root{--step-reason-border:#C7C3BD}
 [data-theme="dark"]{--step-reason-border:#4A4744}
+
+/* Air: one idea per screen. Rounded cards on the tinted page, separated by a soft shadow rather
+   than a border, with more space inside and between them. */
+.episode{background:var(--panel);border:none;border-radius:18px;padding:20px 18px 20px;margin:0 0 16px;
+  box-shadow:0 1px 2px rgba(18,18,18,.04),0 10px 26px rgba(18,18,18,.05)}
+[data-theme="dark"] .episode{box-shadow:0 1px 2px rgba(0,0,0,.30),0 10px 26px rgba(0,0,0,.35)}
+.groups{gap:14px}
+@media(min-width:550px){.episode{padding:24px 22px;border-radius:20px}}
+/* Motion: the track fill and the marker settle rather than snap. Under 200ms, and nothing at all
+   when the reader has asked for less motion. */
+.step-rail,.step-icon{transition:background-color 160ms ease,border-color 160ms ease}
+@media(prefers-reduced-motion:reduce){.step-rail,.step-icon{transition:none}}
