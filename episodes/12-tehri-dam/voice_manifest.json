@@ -1,0 +1,66 @@
+{
+ "settings": {
+  "model": "bulbul:v3",
+  "speaker": "shubh",
+  "language": "hi-IN",
+  "pace": 0.92,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "उत्तराखंड की इन गहरी घाटियों में पानी रोकना आसान नहीं था",
+   "duration": 3.22,
+   "kind": "narration",
+   "sha256": "e5bb647d590a9d758fedf163f2abc591d6ef2426314d85662f6daebcc79639a0"
+  },
+  {
+   "text": "यहाँ ज़मीन कब हिल जाए कोई नहीं जानता, खतरा हर पल रहता है",
+   "duration": 3.962,
+   "kind": "narration",
+   "sha256": "d2a261b2599eb8bd32fe523711cdd9c3b89286611f1e476b1a34bdfee64db088"
+  },
+  {
+   "text": "खतरनाक भूकंप ज़ोन में इस विशाल दीवार को खड़ा करना बड़ी चुनौती थी",
+   "duration": 5.446,
+   "kind": "narration",
+   "sha256": "43cb3afbaa1f914e032ca1728d74e1e8a50410abdeeb6a2cbfd8e4c0d9dd26e5"
+  },
+  {
+   "text": "इंजीनियरों ने इस भारी चट्टानी और मिट्टी की दीवार को यहाँ बनाया",
+   "duration": 3.776,
+   "kind": "narration",
+   "sha256": "9deea5981e12472b77dc5c7fcd0b0b7e6486bc6c1d4102d135ecee9b8dd76460"
+  },
+  {
+   "text": "260.5 m ऊँचाई वाली यह दीवार देश का सबसे ऊँचा बांध है",
+   "duration": 5.724,
+   "kind": "narration",
+   "sha256": "1fc8a017ccf5583de44292984989072ae418661e89976d114d5720614b19c40b"
+  },
+  {
+   "text": "इसकी विशालता और सुरक्षा को संभालना वैज्ञानिकों के लिए बड़ी परीक्षा थी",
+   "duration": 3.969,
+   "kind": "narration",
+   "sha256": "7e3aeaf8be5bc191bb6e62376ccf737494b8320b40ade03914845b19d5cee24b"
+  },
+  {
+   "text": "1,000 MW क्षमता वाला यह प्रोजेक्ट अब बिजली संकट को दूर कर रहा है",
+   "duration": 5.539,
+   "kind": "narration",
+   "sha256": "ecd583cec23a2bd3639c412e83a6a288c06b355bcc96b09db168b9f1e286c143"
+  },
+  {
+   "text": "इस पूरी ऊर्जा व्यवस्था से दूर-दूर के गांवों में रोशनी पहुंचती है",
+   "duration": 6.281,
+   "kind": "narration",
+   "sha256": "b665badd9cb4c079ad84f98214e2531eaf677301ed53c108adcf2ddd8aeb48bd"
+  },
+  {
+   "text": "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।",
+   "duration": 5.168,
+   "kind": "end_card",
+   "audio": "content/assets/outro_closer.wav",
+   "sha256": "5167c6071ef3172bbe1736a8f799c846c6b291247961f637128a64f89292ceca"
+  }
+ ]
+}
