@@ -190,6 +190,12 @@
    "status": "failed",
    "failed_at": "2026-12-13T12:36:04+05:30",
    "note": "gate review failed"
+  },
+  {
+   "dir": "episodes/41-iron-pillar-delhi",
+   "status": "failed",
+   "failed_at": "2026-12-13T14:05:07+05:30",
+   "note": "gate review failed"
   }
  ]
 }
