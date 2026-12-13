@@ -59,6 +59,16 @@ register = Path('docs/seed-register.csv')
 with register.open(encoding='utf-8', newline='') as stream:
     next(stream)
     identities = list(csv.DictReader(stream))
+for row in identities:
+    k = 'episodes/' + row['slug']
+    if k in rows:
+        continue
+    blocked = row.get('state') == 'cut'
+    record = {'dir': k, 'title': row['title'], 'status': 'blocked' if blocked else 'proposed', 'stages': {}}
+    if blocked:
+        record['reason'] = ' '.join((row.get('note') or 'Not selected').split())
+    q['episodes'].append(record)
+save(q)
 with register.open('w', encoding='utf-8', newline='') as stream:
     stream.write('# Bharat Unfolded subject and alias register. Episode state is in content/queue.json.\n')
     writer = csv.DictWriter(stream, fieldnames=['slug', 'title', 'aliases', 'subject_type'], lineterminator='\n', extrasaction='ignore')

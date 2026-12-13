@@ -20,4 +20,6 @@ jobs:
         env:
           NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
           NOTION_PAGE_ID: 4327b83d-09cc-8148-bb96-d39e11ecf932
-        run: python3 tools/timeline_notion.py | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -euo pipefail
+          python3 tools/timeline_notion.py | tee -a "$GITHUB_STEP_SUMMARY"

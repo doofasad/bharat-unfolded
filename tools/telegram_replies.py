@@ -20,12 +20,6 @@ HOLD = os.environ.get("HOLD_PATH", "content/HOLD")
 STATE = os.environ.get("TELEGRAM_STATE_PATH", "content/telegram_state.json")
 CHAT_CACHE = os.environ.get("TELEGRAM_CHAT_PATH", "content/telegram.json")
 
-# The only words that approve an episode. Exact matches after tidying, nothing else.
-APPROVE = ("post it", "approved", "haan", "haan post karo", "हाँ", "ok post")
-# He approves whenever a script reaches him, so replies are read all day. The workflow only runs
-# between 08:00 and midnight IST, which is when he is awake to send them.
-
-
 def now():
     return datetime.now(IST).replace(microsecond=0)
 
@@ -60,28 +54,6 @@ def save(path, obj):
         f.write("\n")
 
 
-def tidy(text):
-    t = str(text or "").strip().lower()
-    t = re.sub(r"[।.,!?\"'`]+", " ", t)
-    return re.sub(r"\s+", " ", t).strip()
-
-
-def verdict(text):
-    """approve, or hold. Nothing in between: an unclear message is a hold."""
-    return "approve" if tidy(text) in APPROVE else "hold"
-
-
-def drop_from_queue(directory):
-    """A script that is not approved is not in the production queue."""
-    if not directory:
-        return
-    q = rl.load_queue()
-    keep = [e for e in q["episodes"] if not rl.same(e, directory) or e.get("status") == "posted"]
-    if len(keep) != len(q["episodes"]):
-        q["episodes"] = keep
-        rl.save_queue(q)
-
-
 def chat_id():
     env = os.environ.get("TELEGRAM_CHAT_ID")
     if env:
@@ -114,14 +86,6 @@ def updates(tok, offset):
     if not data.get("ok"):
         return None, f"getUpdates said: {data.get('description')}"
     return data.get("result") or [], ""
-
-
-def names_in(text, row):
-    """The slug words of an episode that the message actually mentions."""
-    words = [w for w in re.split(r"[-_/ ]+", os.path.basename(row.get("dir", "")).lower())
-             if len(w) > 2 or w.isdigit()]
-    said = tidy(text)
-    return [w for w in words if w in said]
 
 
 def answer_callback(tok, callback_id, text):

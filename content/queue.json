@@ -524,6 +524,37 @@
    "stages": {
     "proposed": "2026-12-13"
    }
+  },
+  {
+   "dir": "episodes/wabi-03-bairabi-sairang",
+   "title": "Bairabi-Sairang: Aizawl's first railway",
+   "status": "proposed",
+   "stages": {}
+  },
+  {
+   "dir": "episodes/wabi-05-chandrayaan-2",
+   "title": "Chandrayaan-2: The orbiter that outlived the crash",
+   "status": "proposed",
+   "stages": {}
+  },
+  {
+   "dir": "episodes/wabi-09-kochi-water-metro",
+   "title": "Kochi Water Metro: The metro with no tracks",
+   "status": "proposed",
+   "stages": {}
+  },
+  {
+   "dir": "episodes/wabi-10-mumbai-pune-expressway",
+   "title": "Mumbai-Pune Expressway: Through the Ghats",
+   "status": "proposed",
+   "stages": {}
+  },
+  {
+   "dir": "episodes/wabi-cut-samruddhi",
+   "title": "Samruddhi Mahamarg",
+   "status": "blocked",
+   "stages": {},
+   "reason": "Cut by Wabi because its Commons category holds only three images. Recorded so it is not re-proposed as new."
   }
  ]
 }

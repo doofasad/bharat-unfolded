@@ -90,5 +90,7 @@ if __name__ == '__main__':
     if '--dry-run' in sys.argv:
         for row in rows:
             print(row['dir'] + '\n' + bar(row))
-    else:
+    elif os.environ.get('TIMELINE_MODE') == 'notion-text':
         sync(rows)
+    else:
+        print('Dashboard awaiting layout choice; no Notion changes made.')
