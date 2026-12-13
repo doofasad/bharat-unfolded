@@ -65,7 +65,7 @@ def main():
     seed = {
         "title": meta.get("title", ""),
         "title_main": meta.get("title", ""),
-        "angle": "",
+        "angle": meta.get("angle") or "",
         "facts": meta.get("facts") or [],
         "photos": meta.get("photos") or [],
     }
