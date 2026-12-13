@@ -1,0 +1,148 @@
+{
+ "note": "Walls found by the 13 Dec sweep. photo_supply = Commons files under CC0 / CC BY / public domain / GODL, counted by category or search. people_fact = candidate unless marked verified.",
+ "subjects": {
+  "46-dholavira-reservoirs": {
+   "wall": "no licensed photo supply",
+   "photo_supply": 3,
+   "people_fact": "candidate: the city's engineers stored every drop of rain; archaeology of the water system",
+   "evidence": [
+    "https://archive.archaeology.org/0011/newsbriefs/aqua.html",
+    "https://frontline.thehindu.com/other/article30180719.ece"
+   ],
+   "detail": "Commons Dholavira category: 20 files, 9 allowed but they are museum figurines, a map and a frog-shaped stone. The site and reservoir photographs are CC BY-SA."
+  },
+  "49-rani-ki-vav": {
+   "wall": "no licensed photo supply",
+   "photo_supply": 3,
+   "people_fact": "candidate: queen Udayamati built it in memory of her husband; the Saraswati silted and buried it",
+   "evidence": [
+    "https://www.incredibleindia.gov.in/en/gujarat/patan/rani-ki-vav",
+    "https://sahapedia.org/the-rani-ki-vav-stepwell-at-patan-gujarat"
+   ],
+   "detail": "Commons search: 50 files, 3 allowed. The rest are CC BY-SA."
+  },
+  "52-kudankulam-nuclear-power-plant": {
+   "wall": "no licensed photo supply",
+   "photo_supply": 0,
+   "people_fact": "candidate: fishermen at Idinthakarai protested the plant for years",
+   "evidence": [
+    "https://frontline.thehindu.com/science-and-technology/article30177242.ece",
+    "https://www.hindustantimes.com/india-news/a-decade-on-kudankulam-nuclear-plant-protesters-say-still-face-ordeal-101654455406226.html"
+   ],
+   "detail": "Commons category: 8 files, none allowed."
+  },
+  "56-ranaghat-krishnanagar-city-lalgola-line": {
+   "wall": "no licensed photo supply",
+   "photo_supply": 2,
+   "people_fact": "candidate: commuters on the line, third-line works",
+   "evidence": [
+    "https://www.millenniumpost.in/",
+    "https://bangla.aajtak.in/"
+   ],
+   "detail": "Commons Lalgola category: 5 files, 2 allowed."
+  },
+  "58-jaitapur-nuclear-power-project": {
+   "wall": "no licensed photo supply",
+   "photo_supply": 0,
+   "people_fact": "candidate: fisherfolk joined the protest against the plant",
+   "evidence": [
+    "https://www.thehindu.com/news/national/fisherfolk-join-the-fight-against-nuclear-plant-in-jaitapur/article3101606.ece",
+    "https://tni.org/en/article/people-vs-nuclear-power-in-jaitapur-maharashtra"
+   ],
+   "detail": "Commons Jaitapur category: 0 files."
+  },
+  "61-uttarakhand-tunnel-rescue": {
+   "wall": "no licensed photo supply",
+   "photo_supply": 0,
+   "people_fact": "VERIFIED: 41 workers trapped 17 days, freed Nov 2023; six rat-hole miners dug the last stretch by hand in two teams of three",
+   "evidence": [
+    "https://www.reuters.com/world/india/rat-miners-rescue-how-trapped-india-tunnel-workers-were-saved-2023-11-28/",
+    "https://apnews.com/article/india-uttarakhand-rescue-41-workers-trapped-tunnel-1067e281a4ceff40b03c498bd0070063"
+   ],
+   "detail": "Commons has no licensed photograph of the Silkyara tunnel or the rescue; news photographs are agency copyright."
+  },
+  "62-chennai-international-airport": {
+   "wall": "no licensed photo supply",
+   "photo_supply": 4,
+   "people_fact": "candidate: passengers, and the airport slipping in the traffic rankings",
+   "evidence": [
+    "https://www.thehindu.com/news/cities/chennai/",
+    "https://www.newindianexpress.com/"
+   ],
+   "detail": "Commons category: 67 files, 4 allowed."
+  },
+  "51-kochi-metro": {
+   "wall": "clearable now",
+   "photo_supply": 14,
+   "people_fact": "candidate: 80 per cent of its staff are women, a first for an Indian metro",
+   "evidence": [
+    "https://kochimetro.org/social-inclusion/",
+    "https://www.onmanorama.com/in-depth/kochi-metro/2017/06/15/special-features-kochi-metro-three-coach-wonder.html"
+   ]
+  },
+  "53-indira-gandhi-international-airport": {
+   "wall": "clearable now",
+   "photo_supply": 43,
+   "people_fact": "candidate: passengers past 100 million a year and what that did to the terminals",
+   "evidence": [
+    "https://www.ndtv.com/india-news/how-delhi-airports-terminals-t1-t2-and-t3-became-hub-for-100-million-passengers-6213710",
+    "https://indianexpress.com/article/cities/delhi/"
+   ]
+  },
+  "54-mullaperiyar-dam": {
+   "wall": "clearable now",
+   "photo_supply": 10,
+   "people_fact": "candidate: Tamil Nadu farmers depend on its water while Kerala fears the dam",
+   "evidence": [
+    "https://www.washingtonpost.com/climate-environment/2025/12/16/flooding-rainfall-india-dam/",
+    "https://www.thehindu.com/elections/tamil-nadu-assembly/politicians-make-promises-on-mullaperiyar-dam-only-during-poll-time-say-cumbum-farmers/article70819453.ece"
+   ]
+  },
+  "57-chhatrapati-shivaji-maharaj-internationa": {
+   "wall": "clearable now",
+   "photo_supply": 16,
+   "people_fact": "candidate: passengers missing flights in the overcrowding at terminal 2",
+   "evidence": [
+    "https://www.hindustantimes.com/cities/mumbai-news/",
+    "https://www.hindustantimes.com/"
+   ]
+  },
+  "59-kempegowda-international-airport": {
+   "wall": "clearable now",
+   "photo_supply": 34,
+   "people_fact": "candidate: farmers from 13 Devanahalli villages protested land acquisition for 1,198 days",
+   "evidence": [
+    "https://www.thehindu.com/news/cities/bangalore/",
+    "https://frontline.thehindu.com/"
+   ]
+  },
+  "60-group-of-monuments-at-mahabalipuram": {
+   "wall": "clearable now",
+   "photo_supply": 20,
+   "people_fact": "candidate: the 2004 tsunami stripped sand and exposed sculptures the sea had taken",
+   "evidence": [
+    "https://www.independent.co.uk/asia/india/mahabalipuram-tsunami-seven-pagodas-ancient-city-b2471678.html",
+    "https://www.downtoearth.org.in/"
+   ]
+  },
+  "55-mars-orbiter-mission": {
+   "wall": "duplicate",
+   "photo_supply": 0,
+   "people_fact": "same subject as 50-mangalyaan, which is parked",
+   "evidence": [
+    "content/seeds/episodes.csv"
+   ],
+   "detail": "Two rows for one subject; keep 50."
+  },
+  "50-mangalyaan": {
+   "wall": "parked, not one of the four walls",
+   "photo_supply": 9,
+   "people_fact": "VERIFIED: four teams, over 500 ISRO scientists worked day and night",
+   "evidence": [
+    "https://frontline.thehindu.com/cover-story/in-mission-mode/article5275957.ece",
+    "https://www.ndtv.com/india-news/the-making-of-mangalyaan-indias-satellite-to-mars-539262"
+   ],
+   "detail": "Sources and photos are fine; the seed's facts are still mostly numbers, so the writer produces a spec sheet. Parked by main's decision."
+  }
+ }
+}
