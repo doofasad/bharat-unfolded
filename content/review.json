@@ -184,6 +184,12 @@
    "status": "failed",
    "failed_at": "2026-12-13T11:56:36+05:30",
    "note": "gate review failed"
+  },
+  {
+   "dir": "episodes/40-kailasa-temple-ellora",
+   "status": "failed",
+   "failed_at": "2026-12-13T12:36:04+05:30",
+   "note": "gate review failed"
   }
  ]
 }
