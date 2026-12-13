@@ -66,3 +66,6 @@
 {"at": "2026-12-13T12:35:45+05:30", "episode": "40-kailasa-temple-ellora", "attempt": 1, "score": 39, "verdict": "fail", "hard": ["spec_sheet"], "soft": {"spec_line": 30, "dry_script": 15, "model:spec": 16}, "model": "gemma4"}
 {"at": "2026-12-13T12:35:50+05:30", "episode": "40-kailasa-temple-ellora", "attempt": 2, "score": 49, "verdict": "fail", "hard": ["spec_sheet", "model:unsupported", "model:unsupported"], "soft": {"spec_line": 20, "dry_script": 15, "model:spec": 16}, "model": "sarvam-105b"}
 {"at": "2026-12-13T12:35:53+05:30", "episode": "40-kailasa-temple-ellora", "attempt": 3, "score": 69, "verdict": "fail", "hard": [], "soft": {"dry_script": 15, "model:spec": 16}, "model": "sarvam-105b"}
+{"at": "2026-12-13T14:04:51+05:30", "episode": "41-iron-pillar-delhi", "attempt": 1, "score": 82, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"photo_repeat": 10, "model:spec": 8}, "model": "gemma4"}
+{"at": "2026-12-13T14:04:54+05:30", "episode": "41-iron-pillar-delhi", "attempt": 2, "score": 66, "verdict": "fail", "hard": [], "soft": {"photo_repeat": 10, "model:spec": 16, "model:dry": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-13T14:04:56+05:30", "episode": "41-iron-pillar-delhi", "attempt": 3, "score": 51, "verdict": "fail", "hard": [], "soft": {"dry_script": 15, "photo_repeat": 10, "model:spec": 16, "model:dry": 8}, "model": "sarvam-105b"}

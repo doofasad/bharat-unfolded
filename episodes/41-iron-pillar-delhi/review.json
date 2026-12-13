@@ -1,0 +1,268 @@
+{
+ "episode": "41-iron-pillar-delhi",
+ "verdict": "fail",
+ "score": 51,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-13T14:04:56+05:30",
+ "script_sha": "a635c3a0d95ac15a",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Lines 5 and 8 are flagged as spec for listing measurements, line 7 is dry for lacking stakes, and the rest are factually supported."
+ },
+ "deductions": {
+  "dry_script": 15,
+  "photo_repeat": 10,
+  "model:spec": 16,
+  "model:dry": 8
+ },
+ "flags": [
+  {
+   "line": 0,
+   "kind": "dry_script",
+   "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+  },
+  {
+   "line": 3,
+   "kind": "photo_repeat",
+   "why": "scene 3 uses iron_pillar_of_delhi.jpg again, 2 scenes after scene 1"
+  },
+  {
+   "line": 4,
+   "kind": "photo_repeat",
+   "why": "scene 4 uses iron_pillar_delhi.jpg again, 2 scenes after scene 2"
+  },
+  {
+   "line": 5,
+   "kind": "photo_repeat",
+   "why": "scene 5 uses iron_pillar_of_delhi.jpg again, 2 scenes after scene 3"
+  },
+  {
+   "line": 6,
+   "kind": "photo_repeat",
+   "why": "scene 6 uses iron_pillar_delhi.jpg again, 2 scenes after scene 4"
+  },
+  {
+   "line": 7,
+   "kind": "photo_repeat",
+   "why": "scene 7 uses iron_pillar_of_delhi.jpg again, 2 scenes after scene 5"
+  },
+  {
+   "line": 8,
+   "kind": "photo_repeat",
+   "why": "scene 8 uses iron_pillar_delhi.jpg again, 2 scenes after scene 6"
+  },
+  {
+   "line": 5,
+   "kind": "model:spec",
+   "why": "Recites the height and weight as pure properties without connecting them to the problem or the win."
+  },
+  {
+   "line": 7,
+   "kind": "model:dry",
+   "why": "Mentions ancient Indian blacksmiths' art but adds no obstacle, problem, or human stake to keep the viewer engaged."
+  },
+  {
+   "line": 8,
+   "kind": "model:spec",
+   "why": "Recites the 1% phosphorus figure as a standalone specification without explaining its effect on the rust problem."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 82,
+   "verdict": "fail",
+   "deductions": {
+    "photo_repeat": 10,
+    "model:spec": 8
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "gemma4",
+    "summary": "The script is factually accurate but contains one unsupported claim about visitors and one specification-heavy line."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses iron_pillar_of_delhi.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses iron_pillar_delhi.jpg again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses iron_pillar_of_delhi.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses iron_pillar_delhi.jpg again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses iron_pillar_of_delhi.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses iron_pillar_delhi.jpg again, 2 scenes after scene 6"
+    },
+    {
+     "line": 3,
+     "kind": "model:unsupported",
+     "why": "No fact mentions scientists or engineers visiting the pillar."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "Line consists entirely of measurements (height and weight)."
+    }
+   ],
+   "script_sha": "80f2835f8aa9d6b9",
+   "at": "2026-12-13T14:04:51+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 66,
+   "verdict": "fail",
+   "deductions": {
+    "photo_repeat": 10,
+    "model:spec": 16,
+    "model:dry": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens well on the angle but drifts into dry, spec-like property recitations in lines 5, 7, and 8 without maintaining narrative stakes."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses iron_pillar_of_delhi.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses iron_pillar_delhi.jpg again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses iron_pillar_of_delhi.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses iron_pillar_delhi.jpg again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses iron_pillar_of_delhi.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses iron_pillar_delhi.jpg again, 2 scenes after scene 6"
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "Recites height and weight as pure properties without narrative context, matching the spec style failure."
+    },
+    {
+     "line": 7,
+     "kind": "model:dry",
+     "why": "Mentions ancient Indian blacksmiths' art but does not explain the obstacle, surprise, or human impact, failing to carry the stakes."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "Recites phosphorus content as a pure measurement without narrative context."
+    }
+   ],
+   "script_sha": "c7bee7e163c19886",
+   "at": "2026-12-13T14:04:54+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 51,
+   "verdict": "fail",
+   "deductions": {
+    "dry_script": 15,
+    "photo_repeat": 10,
+    "model:spec": 16,
+    "model:dry": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 5 and 8 are flagged as spec for listing measurements, line 7 is dry for lacking stakes, and the rest are factually supported."
+   },
+   "flags": [
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    },
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses iron_pillar_of_delhi.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses iron_pillar_delhi.jpg again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses iron_pillar_of_delhi.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses iron_pillar_delhi.jpg again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses iron_pillar_of_delhi.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses iron_pillar_delhi.jpg again, 2 scenes after scene 6"
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "Recites the height and weight as pure properties without connecting them to the problem or the win."
+    },
+    {
+     "line": 7,
+     "kind": "model:dry",
+     "why": "Mentions ancient Indian blacksmiths' art but adds no obstacle, problem, or human stake to keep the viewer engaged."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "Recites the 1% phosphorus figure as a standalone specification without explaining its effect on the rust problem."
+    }
+   ],
+   "script_sha": "a635c3a0d95ac15a",
+   "at": "2026-12-13T14:04:56+05:30"
+  }
+ ]
+}
