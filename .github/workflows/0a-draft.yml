@@ -89,6 +89,7 @@ jobs:
           python3 tools/verify_sources.py "$EP"
           echo photos > "$RUNNER_TEMP/gate"
           python3 tools/fetch_photos.py "$EP"
+          # The accepted rewrite, if any, is what the reviewed SHA binds.
           bash tools/checkpoint.sh "$EP" reviewed
       - name: Record a block after a content failure
         if: failure() && steps.pick.outputs.episode != ''

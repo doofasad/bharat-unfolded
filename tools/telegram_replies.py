@@ -79,7 +79,7 @@ def updates(tok, offset):
         except Exception as e:
             last = str(e)
             if attempt == 1:
-                print(f"getUpdates failed ({last}); retrying once")
+                print("Telegram read failed; retrying once")
                 time.sleep(5)
     else:
         return None, f"getUpdates failed: {last}"

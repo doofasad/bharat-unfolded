@@ -62,7 +62,10 @@ def stage(directory, milestone):
     marks = e.setdefault('stages', {})
     if milestone in ('voiced', 'built') and not marks.get('reviewed'):
         raise ValueError('episode has no completed review')
-    marks.setdefault(milestone, now())
+    if milestone in ('written', 'reviewed'):
+        marks[milestone] = now()
+    else:
+        marks.setdefault(milestone, now())
     if milestone == 'reviewed':
         e['approved_script_sha256'] = digest(directory)
     if milestone == 'built':
