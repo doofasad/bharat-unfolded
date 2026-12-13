@@ -3,7 +3,7 @@
     {
       "slug": "50-mangalyaan",
       "title": "Mangalyaan: Six Months That Became Eight Years",
-      "status": "proposed",
+      "status": "blocked",
       "stages": {
         "proposed": "2026-12-09",
         "written": "2026-12-13T17:32:31+05:30",
@@ -11,7 +11,9 @@
         "voiced": null,
         "built": null,
         "posted": null
-      }
+      },
+      "reason": "A fact rests on fewer than two publishers",
+      "blocked_stage": "reviewed"
     },
     {
       "slug": "45-living-root-bridges",
