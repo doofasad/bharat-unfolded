@@ -88,7 +88,10 @@ jobs:
           echo sources > "$RUNNER_TEMP/gate"
           python3 tools/verify_sources.py "$EP"
           echo photos > "$RUNNER_TEMP/gate"
-          python3 tools/fetch_photos.py "$EP"
+          rc=0
+          python3 tools/fetch_photos.py "$EP" || rc=$?
+          if [ "$rc" -eq 75 ]; then echo infrastructure > "$RUNNER_TEMP/gate"; exit "$rc"; fi
+          [ "$rc" -eq 0 ] || exit "$rc"
           # The accepted rewrite, if any, is what the reviewed SHA binds.
           bash tools/checkpoint.sh "$EP" reviewed
       - name: Record a block after a content failure

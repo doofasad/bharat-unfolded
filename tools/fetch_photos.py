@@ -8,13 +8,17 @@ meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
 out = os.path.join(d, "photos"); os.makedirs(out, exist_ok=True)
 ALLOW = re.compile(r"^(CC0|CC BY|CC BY-SA|Public domain|GODL)", re.I)
 UA = {"User-Agent": "bharat-unfolded-pipeline/1.0"}
+THUMB = 1600  # Wikimedia asks for a listed thumbnail size rather than the full original
+
+
 def api(title):
     q = urllib.parse.urlencode({"action":"query","titles":title,"prop":"imageinfo",
-        "iiprop":"url|extmetadata","iiextmetadatafilter":"LicenseShortName|Artist","format":"json"})
+        "iiprop":"url|extmetadata","iiextmetadatafilter":"LicenseShortName|Artist",
+        "iiurlwidth":THUMB,"format":"json"})
     r = json.load(urllib.request.urlopen(urllib.request.Request("https://commons.wikimedia.org/w/api.php?"+q, headers=UA), timeout=60))
     p = next(iter(r["query"]["pages"].values()))
     ii = p["imageinfo"][0]
-    return ii["url"], ii["extmetadata"]
+    return ii.get("thumburl") or ii["url"], ii["extmetadata"]
 bad = []; rec = []
 for ph in meta["photos"]:
     time.sleep(3)
@@ -35,8 +39,16 @@ for ph in meta["photos"]:
                     f.write(r.read())
                 break
             except urllib.error.HTTPError as e:
-                if e.code == 429 and attempt < 4: time.sleep(10 * (attempt + 1)); continue
-                raise
+                # Commons rate-limits bursts of downloads. Back off, then treat a
+                # persistent refusal as infrastructure, not as a bad photo: the
+                # episode is retried instead of being held for a reason nobody can act on.
+                if e.code in (429, 503) and attempt < 4:
+                    time.sleep(15 * (attempt + 1)); continue
+                print("FAIL: Commons refused %s (HTTP %s); retry the episode" % (ph["file"], e.code), file=sys.stderr)
+                sys.exit(75)
+            except OSError as e:
+                print("FAIL: could not fetch %s (%s); retry the episode" % (ph["file"], type(e).__name__), file=sys.stderr)
+                sys.exit(75)
     sha = hashlib.sha256(open(dest, "rb").read()).hexdigest()
     rec.append({"file": ph["file"], "file_url": url, "commons_page": page, "creator": artist,
         "licence": lic, "attribution": f"{artist} ({lic}), Wikimedia Commons",
