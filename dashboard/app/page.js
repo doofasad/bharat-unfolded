@@ -5,5 +5,5 @@ import ThemeToggle from './theme-toggle';
 function Episode({row}) {
   return <article className="episode"><Stepper episode={row} /></article>;
 }
-export default function Page(){return <main><header><div className="page-tools"><p className="eyebrow"><span/> FUNDA MENTALITY</p><ThemeToggle /></div><h1>Bharat Unfolded</h1><p className="balance">{status.episodes.filter(row=>row.status==='blocked').length} blocked <span aria-hidden="true">·</span> {status.episodes.filter(row=>row.status==='posted').length} posted</p><p>All times IST</p></header>
+export default function Page(){return <main><header><div className="page-tools"><p className="eyebrow"><span/> FUNDA MENTALITY</p><ThemeToggle /></div><h1>Bharat Unfolded</h1><p className="balance">{[['proposed','proposed'],['built','built'],['posted','posted'],['blocked','blocked']].map(([state,label],i)=><span key={state}>{i>0?' · ':''}{status.episodes.filter(row=>row.status===state).length} {label}</span>)}</p><p>All times IST</p></header>
   <View states={status.episodes.map(row=>row.status)}>{status.episodes.map(row=><Episode key={row.slug} row={row}/>)}</View><footer>A dash means the completion time was not recorded.</footer></main>}

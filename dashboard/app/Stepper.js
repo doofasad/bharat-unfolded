@@ -313,7 +313,6 @@ export default function Stepper({ episode }) {
   const currentIndex = isPosted ? STAGES.length : isBlocked && blockedIndex >= 0
     ? blockedIndex : Math.min(STAGES.length - (isBlocked ? 1 : 0), lastDoneIndex + 1);
 
-  const statusLabel = STATUS_LABELS[episode.status] || episode.status;
 
   return (
     <section
@@ -327,9 +326,7 @@ export default function Stepper({ episode }) {
           {episode.slug ? <div style={styles.slug}>{episode.slug}</div> : null}
         </div>
 
-        {statusLabel ? (
-          <div style={statusPillStyle(episode.status)}>{statusLabel}</div>
-        ) : null}
+
       </div>
 
       <ol style={styles.list}>
