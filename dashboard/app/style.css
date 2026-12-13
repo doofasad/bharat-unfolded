@@ -7,3 +7,8 @@
 .groups{display:flex;flex-direction:column;gap:6px}
 .group-head{display:flex;align-items:center;gap:7px;font-size:.71rem;letter-spacing:.1em;text-transform:uppercase;color:var(--quiet);margin:10px 2px 7px;font-weight:700}
 .group-count{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:0 6px;font-size:.68rem;color:var(--muted);letter-spacing:0;font-weight:600}
+.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:0 2px 12px}
+.controls .filters{padding:0;flex:1 1 auto;flex-wrap:wrap}
+.sort{display:flex;align-items:center;gap:5px;font-size:.7rem;color:var(--quiet)}
+.sort select{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:5px 6px;font:inherit;font-size:.72rem;min-height:32px}
+.sort select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}

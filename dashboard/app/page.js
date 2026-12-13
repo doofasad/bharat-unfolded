@@ -10,6 +10,7 @@ const GROUPS = [
 ];
 
 const BEYOND_PROPOSED = ['written', 'reviewed', 'voiced', 'built'];
+const STAGE_ORDER = ['proposed', 'written', 'reviewed', 'voiced', 'built', 'posted'];
 
 function bucket(row) {
   if (row.status === 'blocked') return 'blocked';
@@ -19,17 +20,47 @@ function bucket(row) {
 }
 
 function latestActivity(row) {
-  const stages = row.stages || {};
-  const times = Object.values(stages).filter(Boolean);
+  const times = Object.values(row.stages || {}).filter(Boolean);
   return times.length ? times.sort()[times.length - 1] : '';
+}
+
+function startedCurrentStage(row) {
+  const stages = row.stages || {};
+  const done = STAGE_ORDER.filter((key) => stages[key]);
+  if (row.status === 'posted') return stages.posted || latestActivity(row);
+  if (row.status === 'blocked') {
+    if (row.blocked_stage && stages[row.blocked_stage]) return stages[row.blocked_stage];
+    return latestActivity(row);
+  }
+  const next = STAGE_ORDER.find((key) => !stages[key]);
+  const lastDone = done.filter((key) => key !== 'posted').pop();
+  return (next && stages[next]) || (lastDone && stages[lastDone]) || stages.proposed || '';
+}
+
+const builtAt = Date.parse(new Date().toISOString());
+
+function episodeNumber(slug) {
+  const match = /^(\d+)-/.exec(slug || '');
+  return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+}
+
+function toRow(row) {
+  const started = startedCurrentStage(row);
+  const startedMs = started ? Date.parse(started) : NaN;
+  return {
+    slug: row.slug,
+    title: row.title || row.slug,
+    number: episodeNumber(row.slug),
+    latest: latestActivity(row),
+    stuckMs: Number.isNaN(startedMs) ? 0 : Math.max(0, builtAt - startedMs),
+    episode: row,
+  };
 }
 
 const groups = GROUPS.map(([id, label]) => ({
   id,
   label,
-  rows: status.episodes
-    .filter((row) => bucket(row) === id)
-    .sort((a, b) => latestActivity(b).localeCompare(latestActivity(a))),
+  rows: status.episodes.filter((row) => bucket(row) === id).map(toRow),
 })).filter((group) => group.rows.length > 0);
 
 export default function Page() {
