@@ -170,6 +170,7 @@ def strip_vague_magnitude(line):
         # "हज़ारों साल पुरानी" loses its only number with the quantifier, and "साल पुरानी" on its own is
         # not Hindi: drop the bare measure word too so the line still reads.
         stripped = re.sub(r"(साल|सालों|वर्ष|अरसा)\s+(पुरान[ीाे])", r"बहुत \2", stripped)
+        stripped = re.sub(r"(साल|सालों|वर्ष)\s+(पहले)", r"बहुत \2", stripped)
     text = stripped
     for k, phrase in enumerate(MAGNITUDE_PROPER):
         text = text.replace("\u0001%d\u0001" % k, phrase)
