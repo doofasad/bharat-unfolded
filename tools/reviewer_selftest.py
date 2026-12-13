@@ -101,7 +101,7 @@ def main():
         hard = [f for f in (review.get("flags") or []) if f.get("kind") in ACCURACY]
         score = review.get("score")
         verdict = review.get("verdict")
-        if rc == 2:
+        if rc in (2, 75):
             print("FAIL %-20s the reviewer could not run\n%s" % (name, out[-1500:]))
             failures.append(name)
             continue

@@ -289,6 +289,9 @@ def ask_model(seed, feedback=None):
     try:
         text, usage = call_gemini(*writer_prompt(seed, feedback))
     except urllib.error.HTTPError as e:
+        if e.code == 429:
+            print("FAIL: Gemini writer quota or rate limit hit (HTTP 429); no fallback", file=sys.stderr)
+            raise SystemExit(75) from None
         raise SystemExit("FAIL: writer %s returned HTTP %s; no fallback" % (GEMINI_MODEL, e.code)) from None
     except Exception as e:
         raise SystemExit("FAIL: writer %s unavailable (%s); no fallback" % (GEMINI_MODEL, type(e).__name__)) from None

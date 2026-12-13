@@ -36,7 +36,7 @@ appends one line per review to content/review_log.jsonl so the scores are on the
 Usage: python3 tools/review_episode.py episodes/03-atal-tunnel
 Env:   GROQ_API_KEY      the model pass (without it the run stops with exit 2)
        REVIEW_OFFLINE=1   code checks only, for local work
-Exit:  0 pass (score 80 or more, no hard flag), 1 fail, 2 the reviewer itself could not run
+Exit:  0 pass (score 80 or more, no hard flag), 1 fail, 2 the reviewer itself could not run, 75 Groq rate-limited
 """
 import datetime
 import hashlib
@@ -310,6 +310,10 @@ def parse_reply(text):
     return obj
 
 
+class ReviewRateLimit(RuntimeError):
+    pass
+
+
 def ask(key, facts, lines, title, angle=""):
     facts_text = []
     for fact in facts:
@@ -331,19 +335,29 @@ def ask(key, facts, lines, title, angle=""):
         user += "Brief's angle: %s\n" % angle
     user += ("\nVerified facts:\n%s\n\nNarration lines:\n%s\n\nReview every line now."
              % ("\n".join(facts_text), numbered))
-    body = {"model": REVIEW_MODEL, "temperature": 0.1, "max_completion_tokens": 3000,
+    body = {"model": REVIEW_MODEL, "temperature": 0.1, "max_tokens": 3000,
             "reasoning_effort": "low", "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}
     req = urllib.request.Request(
         "https://api.groq.com/openai/v1/chat/completions",
         data=json.dumps(body).encode(),
-        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json",
+                 "Accept": "application/json", "User-Agent": de.UA},
     )
     try:
         with urllib.request.urlopen(req, timeout=240) as r:
             payload = json.load(r)
     except urllib.error.HTTPError as e:
-        raise RuntimeError("%s: HTTP %s" % (REVIEW_MODEL, e.code)) from None
+        if e.code == 429:
+            raise ReviewRateLimit("Groq reviewer quota or rate limit hit (HTTP 429)") from None
+        # Show only a short identifier from the provider, never headers or free-text bodies.
+        try:
+            error = json.load(e).get("error", {})
+            tag = error.get("code") or error.get("type") or ""
+            tag = tag if isinstance(tag, str) and re.fullmatch(r"[a-zA-Z_]{1,50}", tag) else ""
+        except (ValueError, AttributeError, TypeError):
+            tag = ""
+        raise RuntimeError("%s: HTTP %s%s" % (REVIEW_MODEL, e.code, " (" + tag + ")" if tag else "")) from None
     except Exception as e:
         raise RuntimeError("%s: %s" % (REVIEW_MODEL, type(e).__name__)) from None
     de.log_use("reviewer_chat", REVIEW_MODEL, payload.get("usage"), "groq")
@@ -415,6 +429,9 @@ def main():
             return 2
         try:
             used, obj = ask(key, facts, lines, meta.get("title", ""), meta.get("angle", ""))
+        except ReviewRateLimit as e:
+            print("REVIEWER UNAVAILABLE: %s" % e)
+            return 75
         except RuntimeError as e:
             print("REVIEWER UNAVAILABLE: %s" % e)
             return 2

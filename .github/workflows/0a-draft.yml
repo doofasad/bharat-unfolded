@@ -66,6 +66,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "episode=" >> "$GITHUB_OUTPUT"
+          echo pick > "$RUNNER_TEMP/gate"
           # Hold switch: while content/HOLD exists nothing is built, drafted or posted.
           if [ -f content/HOLD ]; then
             echo "**Held.** content/HOLD is in the repo, so nothing was drafted today." >> "$GITHUB_STEP_SUMMARY"
@@ -94,6 +95,9 @@ jobs:
             if [ "$rc" -eq 4 ]; then
               echo "Nothing to draft: no unused topic seed left in content/topics." >> "$GITHUB_STEP_SUMMARY"
               exit 0
+            elif [ "$rc" -eq 75 ]; then
+              echo gemini_quota > "$RUNNER_TEMP/gate"
+              exit "$rc"
             elif [ "$rc" -ne 0 ]; then
               echo "Drafting failed (exit $rc): the writer or the seed is broken, nothing was written." >> "$GITHUB_STEP_SUMMARY"
               exit "$rc"
@@ -138,6 +142,10 @@ jobs:
               echo "Reviewer passed the script on attempt $attempt." >> "$GITHUB_STEP_SUMMARY"
               break
             fi
+            if [ "$rc" -eq 75 ]; then
+              echo groq_quota > "$RUNNER_TEMP/gate"
+              exit "$rc"
+            fi
             if [ "$rc" -eq 2 ]; then
               echo review_unavailable > "$RUNNER_TEMP/gate"
               if [ "$attempt" -lt 2 ]; then
@@ -153,7 +161,13 @@ jobs:
               exit 1
             fi
             echo "Reviewer did not pass it (attempt $attempt): a hard flag or a score under 80. Rewriting with its notes."
-            if ! python3 tools/revise_episode.py "$EP"; then
+            rewrite_rc=0
+            python3 tools/revise_episode.py "$EP" || rewrite_rc=$?
+            if [ "$rewrite_rc" -eq 75 ]; then
+              echo gemini_quota > "$RUNNER_TEMP/gate"
+              exit "$rewrite_rc"
+            fi
+            if [ "$rewrite_rc" -ne 0 ]; then
               echo "The writer could not produce a clean rewrite. Episode parked, nothing rendered or posted." >> "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
@@ -215,6 +229,23 @@ jobs:
           git pull --rebase --autostash || true
           git push || echo "log push skipped"
 
+      - name: Report provider quota or rate limit
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set -euo pipefail
+          GATE="$(cat "$RUNNER_TEMP/gate" 2>/dev/null || echo unknown)"
+          case "$GATE" in
+            gemini_quota) PROVIDER="Gemini writer" ;;
+            groq_quota) PROVIDER="Groq reviewer" ;;
+            *) exit 0 ;;
+          esac
+          MESSAGE="Bharat Unfolded draft stopped: $PROVIDER hit a quota or rate limit (HTTP 429). This is not a script rejection. Nothing was added to the queue."
+          RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          printf '%s\n\n%s\n' "$MESSAGE" "$RUN" >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n%s\n' "$MESSAGE" "$RUN" | PYTHONPATH=tools python3 -c 'import sys,review_loop; ok, detail = review_loop.telegram(sys.stdin.read().strip()); print("Provider quota alert sent" if ok else "Provider quota alert not delivered"); sys.exit(0 if ok else 1)'
+
       - name: Report a failure
         if: failure() && steps.pick.outputs.episode != ''
         env:
@@ -224,6 +255,7 @@ jobs:
           EP="${{ steps.pick.outputs.episode }}"
           GATE="$(cat "$RUNNER_TEMP/gate" 2>/dev/null || echo unknown)"
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          case "$GATE" in gemini_quota|groq_quota) exit 0 ;; esac
           echo "Failed at: $GATE ($EP)" >> "$GITHUB_STEP_SUMMARY"
           case "$GATE" in
             validate|review|sources|photos)
