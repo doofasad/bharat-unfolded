@@ -3,7 +3,7 @@
     {
       "slug": "12-tehri-dam",
       "title": "Tehri Dam: India's Tallest Dam",
-      "status": "proposed",
+      "status": "blocked",
       "stages": {
         "proposed": "2026-12-09",
         "written": null,
@@ -11,7 +11,9 @@
         "voiced": "2026-12-13T20:03:39+05:30",
         "built": null,
         "posted": null
-      }
+      },
+      "reason": "gate quality failed",
+      "blocked_stage": "built"
     },
     {
       "slug": "05-bogibeel-bridge",
