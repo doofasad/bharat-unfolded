@@ -1,0 +1,140 @@
+[
+ {
+  "photo": "atmospheric_optical_depth_aod_in_the_val.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Kevin Gill from Nashua, NH, United States (CC BY-SA 2.0)",
+  "overlay": {
+   "type": "title",
+   "main": "मंगलयान",
+   "sub": "मंगल की कक्षा में"
+  }
+ },
+ {
+  "photo": "india_as_seen_by_mars_colour_camera_mcc.png",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Indian Space Research Organisation (GODL-India)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 2013.0,
+     "decimals": 0,
+     "unit": "",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "photo": "loading_of_mars_orbiter_mission_spacecra.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Indian Space Research Organisation (GODL-India)"
+ },
+ {
+  "photo": "mars_orbiter_mission_in_cleanroom_1.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Indian Space Research Organisation (GODL-India)"
+ },
+ {
+  "photo": "mars_orbiter_mission_in_cleanroom_2.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Indian Space Research Organisation (GODL-India)"
+ },
+ {
+  "photo": "mars_orbiter_mission_spacecraft.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Indian Space Research Organisation (GODL-India)"
+ },
+ {
+  "photo": "render_of_encapsulated_payload_fairing.png",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Indian Space Research Organisation (GODL-India)",
+  "overlay": {
+   "type": "stamp",
+   "text": "मंगल"
+  }
+ },
+ {
+  "photo": "syrtis_major_mars_orbiter_mission.png",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Justin Cowart (CC BY 2.0)"
+ },
+ {
+  "photo": "atmospheric_optical_depth_aod_in_the_val.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]
