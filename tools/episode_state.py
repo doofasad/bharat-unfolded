@@ -7,6 +7,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import licence_policy
+
 STAGES = ('proposed', 'written', 'reviewed', 'voiced', 'built', 'posted')
 STATES = {'proposed', 'built', 'posted', 'blocked'}
 TRANSITIONS = {'idea': 'proposed', 'pending': 'proposed', 'ready': 'proposed',
@@ -110,15 +113,42 @@ def cli():
         rows.sort(key=lambda e: e['stages']['reviewed'])
         if len(args) > 1:
             rows = [e for e in rows if e['dir'] == key(args[1])]
+        refused = []
         for e in rows:
             try:
                 match = digest(e['dir']) == e.get('approved_script_sha256')
             except OSError:
                 match = False
-            if match:
-                print(e['dir'])
-                return 0
-            block(e['dir'], 'Current script bytes do not match their completed review')
+            if not match:
+                # A block needs a stage: dashboard_status.py refuses to publish a blocked row
+                # without one, and the first such block used to break persist_git.sh instead.
+                block(e['dir'], 'Current script bytes do not match their completed review', 'reviewed')
+                continue
+            # The licence check runs here, before any voice is bought. The stock an episode
+            # already carries is what Gate 4 refuses, and that refusal used to arrive after the
+            # spend (12 Tehri Dam, 13 Dec 2026). A refused episode is blocked with its own reason
+            # rather than skipped quietly, and the next candidate is tried.
+            dirty = licence_policy.block_reason(e['dir'])
+            if dirty:
+                block(e['dir'], dirty, 'voiced')
+                refused.append('%s: %s' % (e['dir'], dirty))
+                continue
+            if refused:
+                note = '\n'.join('Refused before voice: ' + r for r in refused)
+                print(note, file=sys.stderr)
+                summary = os.environ.get('GITHUB_STEP_SUMMARY')
+                if summary:
+                    with open(summary, 'a', encoding='utf-8') as fh:
+                        fh.write('\n' + note + '\n')
+            print(e['dir'])
+            return 0
+        if refused:
+            note = '\n'.join('Refused before voice: ' + r for r in refused)
+            print(note, file=sys.stderr)
+            summary = os.environ.get('GITHUB_STEP_SUMMARY')
+            if summary:
+                with open(summary, 'a', encoding='utf-8') as fh:
+                    fh.write('\n' + note + '\n')
         return 4
     elif cmd == 'propose':
         if find(q, args[1]):

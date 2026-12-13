@@ -1,6 +1,77 @@
-import json, sys, os
-m = json.load(open(os.path.join(sys.argv[1], "meta.json"), encoding="utf-8"))
-out = ["Sources:"] + sorted({(s["publisher"] + ": " + s["url"]) if isinstance(s, dict) else s for f in m["facts"] for s in f["sources"]}) + ["", "Photo credits:"]
-out += [f'{p["author"]} ({p["licence"]}), {p["source"]}' for p in m["photos"]]
-out += [f'Music: "{m["music"]["title"]}" by {m["music"]["author"]} ({m["music"]["licence"]})', "", "#BharatUnfolded #Shorts"]
-print("\n".join(out))
+"""The upload's description: sources, per-photograph attribution, music, hashtags.
+
+The credit line used to name the author and the licence and nothing else: no source page, no
+licence deed, no word about what was changed. A CC BY image asks for the deed and for a note of
+changes, so every photograph now carries its Commons source page, the deed URL for its licence,
+its creator, and the change made to it. The data is in photos_licences.json, which the fetch step
+writes; meta.json is the fallback for episodes fetched before that file existed.
+
+Usage: python3 tools/make_description.py episodes/NN
+"""
+import json
+import os
+import re
+import sys
+
+CHANGE = "cropped, scaled and overlaid with text for a vertical video"
+
+DEED = "https://creativecommons.org/licenses/%s/%s/"
+KINDS = {"": "by", "-nc": "by-nc", "-nd": "by-nd", "-sa": "by-sa"}
+
+
+def deed(licence):
+    """The deed URL for a Creative Commons licence, or '' when there is no URL to stand behind."""
+    text = (licence or "").strip().lower()
+    m = re.match(r"cc by(-nc|-nd|-sa)?\s+(\d\.\d)", text)
+    if m:
+        return DEED % (KINDS[m.group(1) or ""], m.group(2))
+    if text.startswith("cc0"):
+        return "https://creativecommons.org/publicdomain/zero/1.0/"
+    if text.startswith("public domain"):
+        return "https://creativecommons.org/publicdomain/mark/1.0/"
+    return ""
+
+
+def credits(directory, meta):
+    """One line per photograph, richest source first."""
+    path = os.path.join(directory, "photos_licences.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            records = json.load(f)
+        lines = []
+        for rec in sorted(records, key=lambda r: (r.get("file") or "")):
+            name = rec.get("file") or "?"
+            who = rec.get("creator") or "unknown"
+            lic = rec.get("licence") or "unlicensed"
+            page = rec.get("commons_page") or rec.get("file_url") or ""
+            line = "%s: %s (%s)" % (name, who, lic)
+            link = deed(lic)
+            if link:
+                line += ", " + link
+            if page:
+                line += " - source: " + page
+            line += " - " + CHANGE
+            lines.append(line)
+        if lines:
+            return lines
+    return ['%s (%s), %s' % (p["author"], p["licence"], p["source"]) for p in meta.get("photos", [])]
+
+
+def main(argv):
+    if len(argv) != 2:
+        print("usage: make_description.py episodes/NN", file=sys.stderr)
+        return 2
+    directory = argv[1]
+    with open(os.path.join(directory, "meta.json"), encoding="utf-8") as f:
+        meta = json.load(f)
+    sources = sorted({(s["publisher"] + ": " + s["url"]) if isinstance(s, dict) else s
+                      for f in meta["facts"] for s in f["sources"]})
+    out = ["Sources:"] + sources + ["", "Photo credits:"] + credits(directory, meta)
+    out += ['Music: "%s" by %s (%s)' % (meta["music"]["title"], meta["music"]["author"],
+                                       meta["music"]["licence"]), "", "#BharatUnfolded #Shorts"]
+    print("\n".join(out))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

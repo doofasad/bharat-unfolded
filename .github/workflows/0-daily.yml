@@ -153,7 +153,7 @@ jobs:
           echo "episode=" >> "$GITHUB_OUTPUT"
           if ! git diff --quiet -- content/queue.json; then
             git add content/queue.json
-            bash tools/persist_git.sh 'block episodes whose reviewed script changed'
+            bash tools/persist_git.sh 'block episodes the pick refused'
             python3 tools/timeline_notion.py || true
           fi
           echo "$EP"

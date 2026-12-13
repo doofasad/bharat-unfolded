@@ -22,13 +22,14 @@ import os
 import re
 import sys
 
+import licence_policy
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEEDS = os.path.join(ROOT, "content", "seeds")
 TOPICS = os.path.join(ROOT, "content", "topics")
 QUEUE = os.path.join(ROOT, "content", "queue.json")
 XLSX = os.path.join(ROOT, "content", "seeds.xlsx")
 MUSIC = {"title": "Documentary", "author": "AtlasAudio", "licence": "Pixabay Content License"}
-ALLOWED_LICENCE = ("cc0", "cc by", "public domain", "godl")
 SLUG = re.compile(r"^\d{2}-[a-z0-9]+(-[a-z0-9]+)*$")
 CHANGE = ("change_before", "change_after", "change_duration")
 TABLES = {"episodes": "episodes.csv", "facts": "facts.csv", "photos": "photos.csv"}
@@ -143,9 +144,13 @@ def check_episode(row, facts, photos):
             bad.append("%s: photo %s needs its Wikimedia Commons page" % (slug, p.get("file")))
         if not p.get("author"):
             bad.append("%s: photo %s needs an author" % (slug, p.get("file")))
-        if not p.get("licence") or not p["licence"].lower().startswith(ALLOWED_LICENCE):
-            bad.append("%s: photo %s licence must be CC0, CC BY, CC BY-SA, public domain or GODL, got '%s'"
-                       % (slug, p.get("file"), p.get("licence")))
+        # The policy lives in licence_policy.py so intake cannot disagree with the build gate.
+        # This used to be a prefix test, and "CC BY-SA 4.0" starts with "cc by": share-alike
+        # entered here while fetch and quality refused it, and the refusal landed after the spend.
+        why = licence_policy.reason(p.get("licence"))
+        if why:
+            bad.append("%s: photo %s licence %s (allowed: CC0, CC BY, public domain, GODL)"
+                       % (slug, p.get("file"), why))
     return bad
 
 
