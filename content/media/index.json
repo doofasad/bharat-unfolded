@@ -1,0 +1,277 @@
+{
+ "generated_at": "2026-12-13T09:27:25+00:00",
+ "policy": "owner-policy-2026-12-12",
+ "gate_version": "1.0",
+ "counts": {
+  "APPROVED": 2,
+  "MANUAL_REVIEW": 19,
+  "REJECTED": 0
+ },
+ "assets": 21,
+ "episodes": {
+  "episodes/12-tehri-dam": [
+   {
+    "file": "a_protest_message_against_tehri_dam_garh.jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "creator": "LingarajGJ",
+    "decision": "APPROVED",
+    "reason": "licence 'CC BY 2.0' is on the auto-approve list",
+    "sha256": "ce39b0d1f6626d2dd718c57e55e9fab7a47607ce7c14d71f239b3407ca783d42",
+    "source": "https://commons.wikimedia.org/wiki/File:A_protest_message_against_Tehri_dam,_Garhwal,_Uttarakhand.jpg",
+    "verified_at": "2026-12-13T09:26:28+00:00",
+    "frozen": false
+   },
+   {
+    "file": "heart_of_india_tehri_dam.jpg",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "creator": "Sachinbauriyan",
+    "decision": "APPROVED",
+    "reason": "licence 'CC BY 4.0' is on the auto-approve list",
+    "sha256": "2a025aabe7793ad5c64fc2fced156b3d39c7f48f18a5c54b4be636ad065e75f0",
+    "source": "https://commons.wikimedia.org/wiki/File:Heart_of_India_Tehri_dam.jpg",
+    "verified_at": "2026-12-13T09:26:29+00:00",
+    "frozen": false
+   },
+   {
+    "file": "lake_created_by_tehri_dam_on_river_bagir.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "creator": "Goldi.negi",
+    "decision": "MANUAL_REVIEW",
+    "reason": "CC BY-SA is never auto-approved; a named human decides it",
+    "sha256": "5a77620f82ef6fa3fc84ec28b421f7930761ad99a1dbb99e0f3e02ad4f15737d",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_created_By_Tehri_Dam_on_river_Bagirathie.jpg",
+    "verified_at": "2026-12-13T09:26:30+00:00",
+    "frozen": false
+   },
+   {
+    "file": "power_house_of_tehri_dam.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creator": "Haccom",
+    "decision": "MANUAL_REVIEW",
+    "reason": "CC BY-SA is never auto-approved; a named human decides it",
+    "sha256": "225402610ad8f0654abcb6cf4b4aefe2a3a80cb28678c42299402f5b00ecf4ef",
+    "source": "https://commons.wikimedia.org/wiki/File:Power_House_of_Tehri_Dam.jpg",
+    "verified_at": "2026-12-13T09:26:31+00:00",
+    "frozen": false
+   }
+  ],
+  "episodes/28-chandrayaan-3": [
+   {
+    "file": "chandrayaan_3_logo.jpg",
+    "licence": "GODL-India",
+    "licence_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "creator": "Indian Space Research Organisation",
+    "decision": "MANUAL_REVIEW",
+    "reason": "licence 'GODL-India' is not in the auto-approve list (CC0, public domain, CC BY)",
+    "sha256": "6b203ab4ba6435a11075bf9c43e1efa6641e62c9e0ba8337ef8c55f8fe825643",
+    "source": "https://commons.wikimedia.org/wiki/File:Chandrayaan-3_logo.jpg",
+    "verified_at": "2026-12-13T09:26:30+00:00",
+    "frozen": false
+   },
+   {
+    "file": "chandrayaan_3_logo.png",
+    "licence": "GODL-India",
+    "licence_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "creator": "Indian Space Research Organisation",
+    "decision": "MANUAL_REVIEW",
+    "reason": "licence 'GODL-India' is not in the auto-approve list (CC0, public domain, CC BY)",
+    "sha256": "b45ee5b709530131b27f35fd02d2d7da9ae4b8c556199970b49f0bf4ce59d855",
+    "source": "https://commons.wikimedia.org/wiki/File:Chandrayaan-3_logo.png",
+    "verified_at": "2026-12-13T09:26:31+00:00",
+    "frozen": false
+   },
+   {
+    "file": "chandrayaan_3_lvm3_m4_lifting_off_from_s.jpg",
+    "licence": "GODL-India",
+    "licence_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "creator": "Indian Space Research Organisation",
+    "decision": "MANUAL_REVIEW",
+    "reason": "licence 'GODL-India' is not in the auto-approve list (CC0, public domain, CC BY)",
+    "sha256": "ba33185135fe80b9ba66fd9ba38096471abe76c34dcc579cf5943de675e5442f",
+    "source": "https://commons.wikimedia.org/wiki/File:Chandrayaan-3,_LVM3_M4_lifting_off_from_SDSC_SHAR.jpg",
+    "verified_at": "2026-12-13T09:26:28+00:00",
+    "frozen": false
+   },
+   {
+    "file": "chandrayaan_3_pragyan_rover.png",
+    "licence": "GODL-India",
+    "licence_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "creator": "Indian Space Research Organisation",
+    "decision": "MANUAL_REVIEW",
+    "reason": "licence 'GODL-India' is not in the auto-approve list (CC0, public domain, CC BY)",
+    "sha256": "68d399caf50d20c7a268540b877f15ff391ff0fc616eacde19b2b8cdee195770",
+    "source": "https://commons.wikimedia.org/wiki/File:Chandrayaan-3_Pragyan_rover.png",
+    "verified_at": "2026-12-13T09:26:29+00:00",
+    "frozen": false
+   }
+  ],
+  "episodes/29-aditya-l1": [
+   {
+    "file": "aditya_l1.jpg",
+    "licence": "GODL-India",
+    "licence_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "creator": "Indian Space Research Organisation",
+    "decision": "MANUAL_REVIEW",
+    "reason": "licence 'GODL-India' is not in the auto-approve list (CC0, public domain, CC BY)",
+    "sha256": "f8519c770f003d53ef4e86f16029ca592a772220a6765cee57e2d358b25fc348",
+    "source": "https://commons.wikimedia.org/wiki/File:Aditya-L1.jpg",
+    "verified_at": "2026-12-13T09:26:28+00:00",
+    "frozen": false
+   },
+   {
+    "file": "aditya_l1_black.jpg",
+    "licence": "GODL-India",
+    "licence_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "creator": "ISRO",
+    "decision": "MANUAL_REVIEW",
+    "reason": "licence 'GODL-India' is not in the auto-approve list (CC0, public domain, CC BY)",
+    "sha256": "f70d21e6871082babc66236371e7b099f96a99786dcedeced26c5f1d13b0387b",
+    "source": "https://commons.wikimedia.org/wiki/File:Aditya-L1_black.jpg",
+    "verified_at": "2026-12-13T09:26:29+00:00",
+    "frozen": false
+   },
+   {
+    "file": "aditya_l1_logo.png",
+    "licence": "GODL-India",
+    "licence_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "creator": "Indian Space Research Organisation",
+    "decision": "MANUAL_REVIEW",
+    "reason": "licence 'GODL-India' is not in the auto-approve list (CC0, public domain, CC BY)",
+    "sha256": "25a88a163e33ba89612cead324532124ac1e51099ea7ce1437a94fbc6737de99",
+    "source": "https://commons.wikimedia.org/wiki/File:Aditya-L1_logo.png",
+    "verified_at": "2026-12-13T09:26:30+00:00",
+    "frozen": false
+   },
+   {
+    "file": "aditya_l1_spacecraft.jpg",
+    "licence": "GODL-India",
+    "licence_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "creator": "Indian Space Research Organisation",
+    "decision": "MANUAL_REVIEW",
+    "reason": "licence 'GODL-India' is not in the auto-approve list (CC0, public domain, CC BY)",
+    "sha256": "3c49ff733e4e2757359efb95c18d0b16bd6f5e22ec92732aad3edb9a062a5ee0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aditya-L1_spacecraft.jpg",
+    "verified_at": "2026-12-13T09:26:31+00:00",
+    "frozen": false
+   }
+  ],
+  "episodes/37-brihadeeswara-temple": [
+   {
+    "file": "brihadeeswara_temple_thanjavur.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creator": "Jayadev Sai Challa",
+    "decision": "MANUAL_REVIEW",
+    "reason": "CC BY-SA is never auto-approved; a named human decides it",
+    "sha256": "4f43b4bf2d3dc52eacb5bea5964eca878b41899e0decf321e89b82687cbaadb4",
+    "source": "https://commons.wikimedia.org/wiki/File:Brihadeeswara_Temple_-_Thanjavur.jpg",
+    "verified_at": "2026-12-13T09:26:34+00:00",
+    "frozen": false
+   },
+   {
+    "file": "brihadeeswarar_temple_3482.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creator": "Vengolis",
+    "decision": "MANUAL_REVIEW",
+    "reason": "CC BY-SA is never auto-approved; a named human decides it",
+    "sha256": "7e07f56fb09fbfa2c348fe11c4226095236ea8f8ca2fd58b99b28b5837875be4",
+    "source": "https://commons.wikimedia.org/wiki/File:Brihadeeswarar_Temple_3482.jpg",
+    "verified_at": "2026-12-13T09:26:35+00:00",
+    "frozen": false
+   },
+   {
+    "file": "brihadisvara_temple_thanjavur_tamil_nadu.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creator": "Matthew T Rader",
+    "decision": "MANUAL_REVIEW",
+    "reason": "CC BY-SA is never auto-approved; a named human decides it",
+    "sha256": "ff8ed0837a79e41cae7af5eecd25bd6d4e1e5600b74cb3a1975b0ff04082ecaa",
+    "source": "https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple,_Thanjavur,_Tamil_Nadu,_India.jpg",
+    "verified_at": "2026-12-13T09:26:32+00:00",
+    "frozen": false
+   }
+  ],
+  "episodes/38-pir-panjal-tunnel": [
+   {
+    "file": "pir_panjal_rail_tunnel_medium.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creator": "Pragsl",
+    "decision": "MANUAL_REVIEW",
+    "reason": "CC BY-SA is never auto-approved; a named human decides it",
+    "sha256": "e4b2712d93bca0321e48aa4305e60ffde7d205bee325775886b439568fc40008",
+    "source": "https://commons.wikimedia.org/wiki/File:Pir_Panjal_Rail_Tunnel_(Medium).jpg",
+    "verified_at": "2026-12-13T09:26:32+00:00",
+    "frozen": false
+   },
+   {
+    "file": "pir_panjal_railway_tunnel.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creator": "Owais khursheed",
+    "decision": "MANUAL_REVIEW",
+    "reason": "CC BY-SA is never auto-approved; a named human decides it",
+    "sha256": "4f3de5fc10a794559402e0209167c588bf27939b3d3c2929eff0cfad75dbcf0a",
+    "source": "https://commons.wikimedia.org/wiki/File:Pir_panjal_railway_tunnel.jpg",
+    "verified_at": "2026-12-13T09:26:34+00:00",
+    "frozen": false
+   },
+   {
+    "file": "pir_panjal_tunnel.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creator": "Owais khursheed",
+    "decision": "MANUAL_REVIEW",
+    "reason": "CC BY-SA is never auto-approved; a named human decides it",
+    "sha256": "720645edd0edac193dbb8b0ade812ac833a294841707d4e3145f14ab6b477188",
+    "source": "https://commons.wikimedia.org/wiki/File:Pir_panjal_tunnel.jpg",
+    "verified_at": "2026-12-13T09:26:35+00:00",
+    "frozen": false
+   }
+  ],
+  "episodes/42-chand-baori": [
+   {
+    "file": "abaneri_chand_baori_pn_20131018.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "creator": "Daniel VILLAFRUELA",
+    "decision": "MANUAL_REVIEW",
+    "reason": "CC BY-SA is never auto-approved; a named human decides it",
+    "sha256": "2c4484b158aecb8c0809745178c5c78f390217abd8bba18b0954ed24b3edced1",
+    "source": "https://commons.wikimedia.org/wiki/File:Abaneri-Chand_Baori_PN-20131018.jpg",
+    "verified_at": "2026-12-13T09:26:34+00:00",
+    "frozen": false
+   },
+   {
+    "file": "chand_baori_perspective_panorama_july_20.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creator": "Chainwit.",
+    "decision": "MANUAL_REVIEW",
+    "reason": "CC BY-SA is never auto-approved; a named human decides it",
+    "sha256": "77ed4cc1f3ff19970ffeb0f177abf594e89e9cc3f3085d1fb17cf8a7a96e0d6f",
+    "source": "https://commons.wikimedia.org/wiki/File:Chand_Baori_perspective_panorama_(July_2022).jpg",
+    "verified_at": "2026-12-13T09:26:33+00:00",
+    "frozen": false
+   },
+   {
+    "file": "chand_baori_stepwell.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creator": "SaiGoutham17",
+    "decision": "MANUAL_REVIEW",
+    "reason": "CC BY-SA is never auto-approved; a named human decides it",
+    "sha256": "5d43ef1cdab0f2db42c263856f6fb4d201c5ed939f368d77201d7b262fd666ef",
+    "source": "https://commons.wikimedia.org/wiki/File:Chand_baori_stepwell.jpg",
+    "verified_at": "2026-12-13T09:26:35+00:00",
+    "frozen": false
+   }
+  ]
+ }
+}
