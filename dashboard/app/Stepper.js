@@ -295,7 +295,9 @@ function Stepper({ episode }) {
           let state;
           if (isBlocked && blockedIndex >= 0 && index === blockedIndex) state = "blocked";
           else if (isPosted || stages[stage.key]) state = "done";
-          else if (index === firstMissingIndex) state = "current";
+          // A blocked episode's current stage is the blocked one. Without this, the stage that
+          // would have come next also renders as current, so two stages claim attention at once.
+          else if (index === firstMissingIndex && !isBlocked) state = "current";
           else state = "future";
 
           const iconStyle =
