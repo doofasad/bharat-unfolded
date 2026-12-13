@@ -4,13 +4,11 @@
 The sheet is three tables, kept as CSV in content/seeds/ (and mirrored into
 content/seeds.xlsx so it opens in Excel or Google Sheets):
 
-  episodes.csv  slug,status,pillar,title,title_main,title_sub,angle,stamp,added_by,added_on
+  episodes.csv  slug,status_deprecated_use_queue_json,pillar,title,title_main,title_sub,angle,stamp,added_by,added_on
   facts.csv     slug,claim,value,unit,short,src1_url,src1_publisher,src2_url,src2_publisher
   photos.csv    slug,file,commons_page,author,licence
 
-status is "idea" (not runnable yet) or "ready" (runnable). Any row that is ready and
-passes the checks below becomes content/topics/<slug>.json. Rows already used, already
-queued, or already failed are left alone so a rebuild never re-runs an episode.
+Only proposed episodes in content/queue.json compile; the sheet status is ignored.
 
 Usage:
   python3 tools/seed_from_sheet.py                 compile ready rows
@@ -79,22 +77,11 @@ def write_xlsx():
     print("wrote", XLSX)
 
 
-def used_slugs():
-    used = set()
-    if os.path.exists(QUEUE):
-        for entry in json.load(open(QUEUE, encoding="utf-8"))["episodes"]:
-            used.add(os.path.basename(entry["dir"].rstrip("/")))
-    if os.path.isdir(TOPICS):
-        for name in os.listdir(TOPICS):
-            if not name.endswith(".json"):
-                continue
-            try:
-                seed = json.load(open(os.path.join(TOPICS, name), encoding="utf-8"))
-            except json.JSONDecodeError:
-                continue
-            if seed.get("used") or seed.get("slug") in used:
-                used.add(seed.get("slug"))
-    return used
+def eligible_slugs():
+    with open(QUEUE, encoding="utf-8") as f:
+        rows = json.load(f)["episodes"]
+    return {os.path.basename(e["dir"]) for e in rows if e["status"] == "proposed"
+            and not e.get("stages", {}).get("reviewed")}
 
 
 def check_episode(row, facts, photos):
@@ -161,24 +148,25 @@ def main():
         if row.get("slug") in by_slug:
             by_slug[row["slug"]]["photos"].append(row)
 
-    done = used_slugs()
+    eligible = eligible_slugs()
     problems = []
     compiled = 0
     ideas = 0
     for slug, item in sorted(by_slug.items()):
         row = item["row"]
-        status = (row.get("status") or "").lower()
-        if status not in ("ready", "idea"):
-            problems.append("%s: status must be idea or ready, got '%s'" % (slug, row.get("status")))
+        if slug not in eligible:
             continue
-        if status == "idea":
+        existing = os.path.join(TOPICS, slug + ".json")
+        if not item["facts"] and not item["photos"]:
             ideas += 1
-            continue
-        if slug in done:
+            if os.path.isfile(existing):
+                os.remove(existing)
             continue
         bad = check_episode(row, item["facts"], item["photos"])
         if bad:
             problems.extend(bad)
+            if os.path.isfile(existing):
+                os.remove(existing)
             continue
         seed = {
             "slug": slug,
@@ -207,7 +195,6 @@ def main():
                 for p in item["photos"]
             ],
             "music": MUSIC,
-            "used": False,
         }
         os.makedirs(TOPICS, exist_ok=True)
         with open(os.path.join(TOPICS, slug + ".json"), "w", encoding="utf-8") as fh:

@@ -168,18 +168,12 @@ def runway(m):
 
 def counts():
     queue = load(os.path.join(ROOT, "content", "queue.json"), {"episodes": []})
-    review = load(os.path.join(ROOT, "content", "review.json"), {"scripts": []})
-    topics = os.path.join(ROOT, "content", "topics")
-    seeds = 0
-    if os.path.isdir(topics):
-        for name in os.listdir(topics):
-            if name.endswith(".json") and not load(os.path.join(topics, name), {}).get("used"):
-                seeds += 1
-    posted = [e for e in queue.get("episodes", []) if e.get("status") == "posted"]
-    queued = [e for e in queue.get("episodes", []) if e.get("status") == "approved"]
-    queued.sort(key=lambda e: str(e.get("approved_at") or ""))
-    waiting = [e for e in review.get("scripts", []) if e.get("status") == "pending"]
-    return {"seeds": seeds, "waiting": len(waiting), "queued": queued, "posted": len(posted)}
+    rows = queue.get("episodes", [])
+    proposed = [e for e in rows if e.get("status") == "proposed" and not e.get("stages", {}).get("reviewed")]
+    queued = [e for e in rows if e.get("status") in ("proposed", "built") and e.get("stages", {}).get("reviewed")]
+    queued.sort(key=lambda e: e["stages"]["reviewed"])
+    return {"seeds": len(proposed), "waiting": sum(bool(e.get("stages", {}).get("written")) for e in proposed),
+            "queued": queued, "posted": sum(e.get("status") == "posted" for e in rows)}
 
 
 def provider_usage(hours=24):

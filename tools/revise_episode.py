@@ -9,7 +9,7 @@ It also clears the voice and duration artifacts, because the script changed and
 tools/voice.py refuses to reuse audio made for different text.
 
 Usage: python3 tools/revise_episode.py episodes/03-atal-tunnel
-Env:   SARVAM_API_KEY
+Env:   GEMINI_API_KEY
 Exit:  0 a new script that passes the code checks, 1 the writer could not fix it
 """
 import glob
@@ -65,10 +65,9 @@ def main():
     seed = {
         "title": meta.get("title", ""),
         "title_main": meta.get("title", ""),
-        "angle": "",
+        "angle": meta.get("angle") or "",
         "facts": meta.get("facts") or [],
         "photos": meta.get("photos") or [],
-        "model": "sarvam-105b",
     }
 
     lines, bad = None, []

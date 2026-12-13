@@ -115,8 +115,8 @@ def repair():
     """Apply remote receipts to the local queue, preserving the real upload timestamp."""
     from pathlib import Path
     _, records = read()
-    qpath, spath = Path('content/queue.json'), Path('content/state.json')
-    q, state = json.loads(qpath.read_text()), json.loads(spath.read_text())
+    qpath = Path('content/queue.json')
+    q = json.loads(qpath.read_text())
     changed = False
     for ep, record in sorted(records.items(), key=lambda item: item[1].get('uploaded_at', '')):
         vid = record.get('video_id')
@@ -129,14 +129,12 @@ def repair():
         if row is None or (row.get('status') == 'posted' and row.get('video_url') not in ('', url)):
             raise RuntimeError('queue conflicts with upload receipt for ' + ep)
         row.update(status='posted', posted_at=record['uploaded_at'], video_url=url)
-        day = record['uploaded_at'][:10]
-        if day >= (state.get('last_post_date') or ''):
-            state.update(last_post_date=day, last_dir=ep, last_video_url=url)
+        row.setdefault('stages', {})['posted'] = record['uploaded_at']
+        row.pop('reason', None)
         changed = True
         print('Recovered confirmed upload from durable receipt: ' + ep + ' ' + url)
     if changed:
-        for path, value in ((qpath, q), (spath, state)):
-            path.write_text(json.dumps(value, ensure_ascii=False, indent=1)+'\n')
+        qpath.write_text(json.dumps(q, ensure_ascii=False, indent=1)+'\n')
     if any(not r.get('video_id') for r in records.values()):
         raise RuntimeError('upload outcome unknown; reconcile in YouTube Studio, no new upload attempted')
 

@@ -36,7 +36,7 @@ jobs:
           test "$CONFIRM_POST" = yes
           python3 tools/upload_ledger.py check-video "$EPISODE"
           python3 tools/upload_ledger.py repair
-          git add content/queue.json content/state.json
+          git add content/queue.json
           if ! git diff --cached --quiet; then
             bash tools/persist_git.sh 'queue: reconcile confirmed YouTube upload'
           fi

@@ -65,7 +65,7 @@ jobs:
           git config user.email actions@github.com
           git config user.name pipeline
           python3 tools/upload_ledger.py repair
-          git add content/queue.json content/state.json
+          git add content/queue.json
           if ! git diff --cached --quiet; then
             bash tools/persist_git.sh 'queue: reconcile confirmed YouTube upload'
           fi
@@ -97,6 +97,9 @@ jobs:
     if: needs.guard.result == 'success' && (needs.guard.outputs.skip != 'yes' || inputs.force == 'yes')
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      NOTION_PAGE_ID: 4327b83d-09cc-8148-bb96-d39e11ecf932
+      NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -134,34 +137,34 @@ jobs:
           ffprobe -version | head -1
       - run: pip install pillow numpy openpyxl
 
-      - name: Gate 0 - he approved this script
-        # Nothing is built or spent here until the review loop says this episode may post, and the only
-        # thing that puts a script in the queue is his approval. A hold, or an edit to the script after
-        # he approved it, stops the day's post in code, not in a prompt.
+      - name: Gate 0 - completed review still matches the script
+        # Gate results, not a human approval, select the oldest reviewed script.
         id: pick
+        env:
+          REQUESTED_EPISODE: ${{ inputs.episode }}
         run: |
           set +e
-          EP="$(python3 tools/review_loop.py gate ${{ inputs.episode }})"
+          if [ -f content/HOLD ]; then exit 0; fi
+          ARGS=()
+          if [ -n "$REQUESTED_EPISODE" ]; then ARGS+=("$REQUESTED_EPISODE"); fi
+          EP="$(python3 tools/episode_state.py next-build "${ARGS[@]}")"
           rc=$?
           set -e
           echo "episode=" >> "$GITHUB_OUTPUT"
+          if ! git diff --quiet -- content/queue.json; then
+            git add content/queue.json
+            bash tools/persist_git.sh 'block episodes whose reviewed script changed'
+            python3 tools/timeline_notion.py || true
+          fi
           echo "$EP"
           case "$rc" in
             0)
               echo "episode=$EP" >> "$GITHUB_OUTPUT"
               echo "slug=$(basename "$EP")" >> "$GITHUB_OUTPUT"
-              echo "Approved to post: $EP" >> "$GITHUB_STEP_SUMMARY"
+              echo "Reviewed and eligible to build: $EP" >> "$GITHUB_STEP_SUMMARY"
               ;;
-            2)
-              echo "**Not posted.** $EP" >> "$GITHUB_STEP_SUMMARY"
-              echo "Nothing posts until he approves a script. Approval is not tied to this slot: it posts on the next run after he says yes." >> "$GITHUB_STEP_SUMMARY"
-              ;;
-            3)
-              echo "**Held, nothing posts today.** $EP" >> "$GITHUB_STEP_SUMMARY"
-              ;;
-            *)
-              echo "**Nothing to post.** $EP" >> "$GITHUB_STEP_SUMMARY"
-              ;;
+            4) echo 'No eligible reviewed episode.' >> "$GITHUB_STEP_SUMMARY" ;;
+            *) exit "$rc" ;;
           esac
 
       - name: Check the episode files are there
@@ -208,6 +211,7 @@ jobs:
         run: |
           echo voice > "$RUNNER_TEMP/gate"
           python3 tools/voice.py "${{ steps.pick.outputs.episode }}"
+          bash tools/checkpoint.sh "${{ steps.pick.outputs.episode }}" voiced
 
       - name: Render base scenes
         if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
@@ -248,6 +252,10 @@ jobs:
           python3 tools/frame_gate.py "${{ steps.pick.outputs.episode }}"
           rm -f "$RUNNER_TEMP/gate"
 
+      - name: Record a completed build
+        if: steps.pick.outputs.episode != ''
+        run: bash tools/checkpoint.sh "${{ steps.pick.outputs.episode }}" built
+
       - name: Post to YouTube (public at once for this series)
         id: post
         if: steps.pick.outputs.episode != '' && inputs.post != 'no'
@@ -260,6 +268,11 @@ jobs:
           set -uo pipefail
           echo post > "$RUNNER_TEMP/gate"
           EP="${{ steps.pick.outputs.episode }}"
+          set -e
+          git fetch origin main
+          git show origin/main:content/queue.json > "$RUNNER_TEMP/fresh-queue.json"
+          QUEUE_PATH="$RUNNER_TEMP/fresh-queue.json" python3 tools/episode_state.py assert-build "$EP"
+          if git cat-file -e origin/main:content/HOLD 2>/dev/null; then exit 1; fi
           python3 -u tools/post.py "$EP" 2>&1 | tee "$RUNNER_TEMP/post_out.txt"
           # This flag means a durable receipt exists even if a later queue push fails.
           touch "$RUNNER_TEMP/upload_confirmed"
@@ -267,7 +280,12 @@ jobs:
 
       - name: Record the confirmed upload in the queue
         if: steps.pick.outputs.episode != '' && inputs.post != 'no'
-        run: python3 tools/upload_ledger.py repair
+        run: |
+          set -euo pipefail
+          python3 tools/upload_ledger.py repair
+          git add content/queue.json
+          if ! git diff --cached --quiet; then bash tools/persist_git.sh 'queue: record YouTube receipt'; fi
+          python3 tools/timeline_notion.py || true
 
       - name: Keep the episode and the queue in the repo
         if: ${{ always() && !cancelled() && steps.pick.outputs.episode != '' }}
@@ -356,7 +374,9 @@ jobs:
           fi
           # A failed run gives the day back rather than marking it posted, so the next attempt can go
           # immediately instead of waiting out the 90 minute staleness timeout.
-          python3 tools/day_claim.py abandon --by "run-${{ github.run_id }}" || true
+          if [ "${{ inputs.post }}" != "no" ]; then
+            python3 tools/day_claim.py abandon --by "run-${{ github.run_id }}" || true
+          fi
           case "$GATE" in
             validate|review|sources|photos|motion|quality|frame)
               python3 tools/queue.py mark-failed "$EP" "gate $GATE failed"
@@ -364,7 +384,7 @@ jobs:
               git add -A content episodes
               git commit -m "queue: $EP failed at $GATE" || true
               git pull --rebase --autostash || true
-              git push || true
+              git push && python3 tools/timeline_notion.py || true
               ;;
             *)
               echo "Infrastructure step '$GATE' failed. The episode stays queued and retries on the next run."

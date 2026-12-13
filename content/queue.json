@@ -5,21 +5,31 @@
    "title": "Chenab Bridge: India's Highest Railway Bridge | Bharat Unfolded #Shorts",
    "status": "posted",
    "posted_at": "2026-12-08T18:51:00+05:30",
-   "video_url": "https://youtu.be/E9_CdZpxsLY"
+   "video_url": "https://youtu.be/E9_CdZpxsLY",
+   "stages": {
+    "posted": "2026-12-08T18:51:00+05:30"
+   }
   },
   {
    "dir": "episodes/02-pamban-bridge",
    "title": "Pamban Bridge: India's 100-Year Sea Bridge Gets a New Life | Bharat Unfolded #Shorts",
    "status": "posted",
    "posted_at": "2026-12-09T16:56:00+05:30",
-   "video_url": "https://youtu.be/nz68D6oTJoc"
+   "video_url": "https://youtu.be/nz68D6oTJoc",
+   "stages": {
+    "posted": "2026-12-09T16:56:00+05:30"
+   }
   },
   {
    "dir": "episodes/04-mumbai-trans-harbour-link",
    "title": "Atal Setu: India's Longest Sea Bridge | Bharat Unfolded #Shorts",
    "status": "posted",
    "posted_at": "2026-12-10T17:23:19+05:30",
-   "video_url": "https://youtu.be/FvbdGlUrr_I"
+   "video_url": "https://youtu.be/FvbdGlUrr_I",
+   "stages": {
+    "posted": "2026-12-10T17:23:19+05:30",
+    "proposed": "2026-12-09"
+   }
   },
   {
    "dir": "episodes/03-atal-tunnel",
@@ -28,16 +38,23 @@
    "approved_at": "2026-12-10T16:01:00+05:30",
    "approved_by": "owner",
    "posted_at": "2026-12-11T21:04:53+05:30",
-   "video_url": "https://youtu.be/IfICc_LqlIU"
+   "video_url": "https://youtu.be/IfICc_LqlIU",
+   "stages": {
+    "posted": "2026-12-11T21:04:53+05:30",
+    "written": "2026-12-10T16:01:00+05:30",
+    "proposed": "2026-12-09"
+   }
   },
   {
    "dir": "episodes/05-bogibeel-bridge",
-   "status": "held",
+   "status": "blocked",
    "title": "Bogibeel Bridge: Train Below, Road Above | Bharat Unfolded #Shorts",
-   "note": "held for revision: the script was edited after he approved it",
-   "auto_approved_at": "2026-12-11T14:53:42+05:30",
-   "approved_mtime": 1796981022.1314583,
-   "held_at": "2026-12-11T21:56:18+05:30"
+   "held_at": "2026-12-11T21:56:18+05:30",
+   "stages": {
+    "written": "2026-12-11T09:34:54+05:30",
+    "proposed": "2026-12-09"
+   },
+   "reason": "held for revision: the script was edited after he approved it"
   },
   {
    "dir": "episodes/06-dhola-sadiya-bridge",
@@ -45,74 +62,468 @@
    "approved_at": "2026-12-11T16:06:20+05:30",
    "approved_by": "auto: no reply in 5 hours",
    "title": "Bhupen Hazarika Setu: Six Hours to One | Bharat Unfolded #Shorts",
-   "note": "approved by silence: he was told at 2026-12-11T11:06:20+05:30 and did not reply within 5 hours",
-   "auto_approved_at": "2026-12-11T16:45:41+05:30",
-   "approved_mtime": 1796987740.7884295,
    "posted_at": "2026-12-12T18:03:03+05:30",
-   "video_url": "https://youtu.be/CEc9W5irXzI"
+   "video_url": "https://youtu.be/CEc9W5irXzI",
+   "stages": {
+    "posted": "2026-12-12T18:03:03+05:30",
+    "written": "2026-12-11T11:06:19+05:30",
+    "proposed": "2026-12-09"
+   }
   },
   {
    "dir": "episodes/12-tehri-dam",
-   "status": "approved",
+   "status": "proposed",
    "approved_at": "2026-12-11T21:04:07+05:30",
    "approved_by": "gates",
    "title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
-   "note": "queued by the gates: validate, reviewer, sources, photos",
-   "approved_mtime": 1797003198.0143862
+   "stages": {
+    "reviewed": "2026-12-11T21:04:07+05:30",
+    "proposed": "2026-12-09"
+   },
+   "approved_script_sha256": "4dea728cfff7c0ed4b65a73f515f14906a2cf86a31f3f5847b0bdcf326c61245"
   },
   {
    "dir": "episodes/28-chandrayaan-3",
-   "status": "approved",
+   "status": "proposed",
    "approved_at": "2026-12-12T17:03:17+05:30",
    "approved_by": "gates",
    "title": "Chandrayaan-3: The Landing at the Moon's South Pole | Bharat Unfolded #Shorts",
-   "note": "queued by the gates: validate, reviewer, sources, photos",
-   "approved_mtime": 1797075162.2122085
+   "stages": {
+    "reviewed": "2026-12-12T17:03:17+05:30",
+    "proposed": "2026-12-09"
+   },
+   "approved_script_sha256": "a327a4bf217c8b18873a133b677c8c0fda9b383829287e0a06cbe43196e174b5"
   },
   {
    "dir": "episodes/29-aditya-l1",
-   "status": "approved",
+   "status": "proposed",
    "approved_at": "2026-12-12T20:01:24+05:30",
    "approved_by": "gates",
    "title": "Aditya-L1: India's Sun Watch | Bharat Unfolded #Shorts",
-   "note": "queued by the gates: validate, reviewer, sources, photos",
-   "approved_mtime": 1797085848.8210618
+   "stages": {
+    "reviewed": "2026-12-12T20:01:24+05:30",
+    "proposed": "2026-12-09"
+   },
+   "approved_script_sha256": "fe4a3335650d80b8cd9b8a0871b31edffa6d4c65114dd2c57982bffc2e688b32"
   },
   {
    "dir": "episodes/37-brihadeeswara-temple",
-   "status": "approved",
+   "status": "proposed",
    "approved_at": "2026-12-13T10:01:43+05:30",
    "approved_by": "gates",
    "title": "Brihadeeswara Temple: 80 Tonnes on Top | Bharat Unfolded #Shorts",
-   "note": "queued by the gates: validate, reviewer, sources, photos",
-   "approved_mtime": 1797136256.3193119
+   "stages": {
+    "reviewed": "2026-12-13T10:01:43+05:30",
+    "proposed": "2026-12-09"
+   },
+   "approved_script_sha256": "a3d4c55d66e5cdc8da50da546769d9b66f74c959d2f81b7098cbf3302404cb6f"
   },
   {
    "dir": "episodes/38-pir-panjal-tunnel",
-   "status": "approved",
+   "status": "proposed",
    "approved_at": "2026-12-13T11:29:23+05:30",
    "approved_by": "gates",
    "title": "Pir Panjal Railway Tunnel: 11 km Under a Mountain | Bharat Unfolded #Shorts",
-   "note": "queued by the gates: validate, reviewer, sources, photos",
-   "approved_mtime": 1797141537.1430287
+   "stages": {
+    "reviewed": "2026-12-13T11:29:23+05:30",
+    "proposed": "2026-12-09"
+   },
+   "approved_script_sha256": "ebc4883842bdeb7fe148b1f68f22630f5096049a84f38a11f9d06c8641826559"
   },
   {
    "dir": "episodes/42-chand-baori",
-   "status": "approved",
+   "status": "proposed",
    "approved_at": "2026-12-13T14:20:05+05:30",
    "approved_by": "gates",
    "title": "Chand Baori: 3,500 Steps Down | Bharat Unfolded #Shorts",
-   "note": "queued by the gates: validate, reviewer, sources, photos",
-   "approved_mtime": 1797151790.4343464
+   "stages": {
+    "reviewed": "2026-12-13T14:20:05+05:30",
+    "proposed": "2026-12-09"
+   },
+   "approved_script_sha256": "bd4abcc27ce573a67be124067ce23c8b1c35d7ef7de5e633ad8d63470860c137"
   },
   {
    "dir": "episodes/43-pslv-c37-104-satellites",
-   "status": "approved",
+   "status": "proposed",
    "approved_at": "2026-12-13T15:24:44+05:30",
    "approved_by": "gates",
    "title": "PSLV-C37: 104 Satellites on One Rocket | Bharat Unfolded #Shorts",
-   "note": "queued by the gates: validate, reviewer, sources, photos",
-   "approved_mtime": 1797155665.6149044
+   "stages": {
+    "reviewed": "2026-12-13T15:24:44+05:30",
+    "proposed": "2026-12-09"
+   },
+   "approved_script_sha256": "22abf81d1fc4ce80c85da29c06d28c092760e18a84d6af002e5edccd92a3a74f"
+  },
+  {
+   "dir": "episodes/07-anji-khad-bridge",
+   "title": "Anji Khad Bridge: India's First Cable-Stayed Rail Bridge | Bharat Unfolded #Shorts",
+   "status": "blocked",
+   "stages": {
+    "written": "2026-12-11T14:00:29+05:30",
+    "proposed": "2026-12-09"
+   },
+   "reason": "held: Do not publish: remove photo from Modi visit and verify exact-subject replacement and licence before requeue."
+  },
+  {
+   "dir": "episodes/08-signature-bridge",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/09-vizhinjam-port",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/11-mundra-port",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/14-bhakra-nangal",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/15-polavaram",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/18-delhi-metro",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/22-mumbai-ahmedabad-hsr",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/24-western-dfc",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/27-mumbai-coastal-road",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/30-ins-vikrant",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/31-noida-airport",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/32-navi-mumbai-airport",
+   "title": "Navi Mumbai Airport: Mumbai's Second Airport | Bharat Unfolded #Shorts",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "held: Media accuracy: supplied images do not verify the airport. Keep held until exact-project images and licences are verified; no generic substitutes."
+  },
+  {
+   "dir": "episodes/33-statue-of-unity",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/39-bandra-worli-sea-link",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/40-kailasa-temple-ellora",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/41-iron-pillar-delhi",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/44-lonar-crater-lake",
+   "title": "",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2026-12-09"
+   },
+   "reason": "gate review failed"
+  },
+  {
+   "dir": "episodes/10-vadhavan-port",
+   "title": "Vadhavan Port: The Next Giant on the West Coast | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/13-sardar-sarovar-dam",
+   "title": "Sardar Sarovar Dam: Watering a State Through Canals | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/16-kaleshwaram",
+   "title": "Kaleshwaram: Pushing a River Uphill | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/17-kolkata-metro",
+   "title": "Kolkata Metro: India's First, and Now Under a River | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/21-konkan-railway",
+   "title": "Konkan Railway: 741 km Along the Sea | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/23-eastern-dfc",
+   "title": "Eastern Freight Corridor: A Railway Only for Cargo | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/25-sela-tunnel",
+   "title": "Sela Tunnel: Built at 13,000 Feet | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/26-zojila-tunnel",
+   "title": "Zojila Tunnel: The Road That Never Closes | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/45-living-root-bridges",
+   "title": "Living Root Bridges: Bridges That Grow | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/46-dholavira-reservoirs",
+   "title": "Dholavira: A Harappan City Built Around Water | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/47-pfbr-thorium",
+   "title": "PFBR Kalpakkam: India's Fast Breeder Step | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/48-kolkata-underwater-metro",
+   "title": "Kolkata Underwater Metro: A Train Beneath the Hooghly | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/49-rani-ki-vav",
+   "title": "Rani-ki-Vav: A Stepwell Built Like an Inverted Temple | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/50-mangalyaan",
+   "title": "Mangalyaan: Six Months That Became Eight Years | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-09"
+   }
+  },
+  {
+   "dir": "episodes/51-kochi-metro",
+   "title": "Kochi Metro Goes Driverless: A New Era for Commuters | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-10"
+   }
+  },
+  {
+   "dir": "episodes/52-kudankulam-nuclear-power-plant",
+   "title": "Kudankulam Unit‑4 Starts Power Generation, Boosting India's Clean Energy | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-11"
+   }
+  },
+  {
+   "dir": "episodes/53-indira-gandhi-international-airport",
+   "title": "How Delhi's IGI Airport Became India's Green Gateway | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-12"
+   }
+  },
+  {
+   "dir": "episodes/54-mullaperiyar-dam",
+   "title": "How a 130‑year‑old dam threatens millions – record water levels & seismic fears | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-12"
+   }
+  },
+  {
+   "dir": "episodes/55-mars-orbiter-mission",
+   "title": "How India turned a cancelled lunar bus into a Mars orbiter against all odds | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-12"
+   }
+  },
+  {
+   "dir": "episodes/56-ranaghat-krishnanagar-city-lalgola-line",
+   "title": "Rail Revival on the Bengal Frontier | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-12"
+   }
+  },
+  {
+   "dir": "episodes/57-chhatrapati-shivaji-maharaj-internationa",
+   "title": "How Mumbai Airport Overcame Chaos to Handle Millions | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-13"
+   }
+  },
+  {
+   "dir": "episodes/58-jaitapur-nuclear-power-project",
+   "title": "France-India Nuclear Deal Sparks Hope for Coastal Maharashtra | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-13"
+   }
+  },
+  {
+   "dir": "episodes/59-kempegowda-international-airport",
+   "title": "Kempegowda Airport: India's Solar Giant | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-13"
+   }
+  },
+  {
+   "dir": "episodes/60-group-of-monuments-at-mahabalipuram",
+   "title": "Mahabalipuram's Timeless Stone Stories | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-13"
+   }
+  },
+  {
+   "dir": "episodes/61-uttarakhand-tunnel-rescue",
+   "title": "How 41 Trapped Workers Were Saved in a Himalayan Tunnel Collapse | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-13"
+   }
+  },
+  {
+   "dir": "episodes/62-chennai-international-airport",
+   "title": "From First Flight to 22 Million Passengers: Chennai Airport’s Century-Long Journey | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-13"
+   }
   }
  ]
 }

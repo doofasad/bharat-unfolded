@@ -1,24 +1,5 @@
 #!/usr/bin/env python3
-"""Read his Telegram replies and decide the day's episode from them.
-
-The rule, and nothing looser than it: a reply that is an explicit approval approves that script, and
-approving it is the only way it enters the production queue. Anything else that is not approval holds
-it, and his words stay with the script. A message that is ambiguous is a hold, never a post, because
-a wrong hold costs a day and a wrong post cannot be undone.
-
-Several scripts can be waiting at once (content/review.json), each on its own five hour clock. A
-script he never answers joins the production queue by itself when that clock runs out (silence
-approves), so a script the pipeline approved that way is still read here: his next reply can approve
-it again (no change) or hold it, which takes it back out of the queue. Approval is not tied to a slot. A reply that names one (by its slug words, for example "atal" or "tunnel") decides
-that one; a reply that names none applies to the oldest, which is the order they were sent to him. Only messages that arrived after that script went into review count,
-and only from the chat the alerts go to, so an old "haan" can never approve a new script. Each
-update is read once: the offset is kept in content/telegram_state.json.
-
-Usage:
-  telegram_replies.py            read new replies and act
-  telegram_replies.py --dry-run  say what it would do, change nothing
-Env: TELEGRAM_BOT_TOKEN (required), TELEGRAM_CHAT_ID optional, TELEGRAM_CHAT_PATH optional
-"""
+"""Read Telegram commands. Credits and status buttons never approve scripts."""
 import json
 import os
 import re
@@ -29,12 +10,12 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import episode_state as episode_state
 import review_loop as rl          # the queue admission rule lives in one place, not two
 
 IST = timezone(timedelta(hours=5, minutes=30))
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 QUEUE = os.environ.get("QUEUE_PATH", "content/queue.json")
-REVIEW = os.environ.get("REVIEW_PATH", "content/review.json")
 HOLD = os.environ.get("HOLD_PATH", "content/HOLD")
 STATE = os.environ.get("TELEGRAM_STATE_PATH", "content/telegram_state.json")
 CHAT_CACHE = os.environ.get("TELEGRAM_CHAT_PATH", "content/telegram.json")
@@ -213,8 +194,8 @@ def dashboard_tap(tok, cb, verb, slug):
     if verb == "queue":
         answer_callback(tok, cb.get("id"), "Queue")
         q = rl.load_queue()
-        rows = [e for e in q.get("episodes", []) if e.get("status") == "approved"]
-        rows.sort(key=lambda e: str(e.get("approved_at") or ""))
+        rows = [e for e in q.get("episodes", []) if episode_state.eligible(e)]
+        rows.sort(key=lambda e: str(e.get("stages", {}).get("reviewed") or ""))
         lines = ["<b>Queued for production, in post order</b>"]
         for i, e in enumerate(rows, 1):
             lines.append("%d. %s" % (i, os.path.basename(str(e.get("dir", "")).rstrip("/"))))
@@ -225,8 +206,8 @@ def dashboard_tap(tok, cb, verb, slug):
     if verb == "next":
         answer_callback(tok, cb.get("id"), "Next up")
         q = rl.load_queue()
-        rows = [e for e in q.get("episodes", []) if e.get("status") == "approved"]
-        rows.sort(key=lambda e: str(e.get("approved_at") or ""))
+        rows = [e for e in q.get("episodes", []) if episode_state.eligible(e)]
+        rows.sort(key=lambda e: str(e.get("stages", {}).get("reviewed") or ""))
         if rows:
             e = rows[0]
             title = str(e.get("title") or e.get("dir")).split("|")[0].strip()
@@ -276,192 +257,43 @@ def dashboard_tap(tok, cb, verb, slug):
 
 
 def main():
-    dry = "--dry-run" in sys.argv
-    clock = now()
     if os.path.exists(HOLD):
-        print(f"HOLD is set ({HOLD}); replies are not read")
         return 0
-
-    data = load(REVIEW, {"scripts": []})
-    # A script that is waiting or queued but not yet posted is still his to stop: he is told, not
-    # asked, but "hold" is an instruction and it must land. Once it has posted, nothing here touches it.
-    q = rl.load_queue()
-    posted = {str(x.get("dir", "")).rstrip("/") for x in q.get("episodes", [])
-              if x.get("status") == "posted"}
-    rows = [e for e in data.get("scripts", [])
-            if (e.get("status") in ("pending", "approved")
-                and str(e.get("dir", "")).rstrip("/") not in posted)]
     tok = os.environ.get("TELEGRAM_BOT_TOKEN")
-    if not tok:
-        print("TELEGRAM_BOT_TOKEN is not set, so no reply can be read", file=sys.stderr)
-        return 3
     want = chat_id()
-
-    if not rows:
-        # Nothing to decide. A typed "credits" must still be answered without anyone in the loop, so
-        # the updates are read for that word alone and nothing else is acted on.
-        if not want:
-            print("no script is waiting and no chat id is known: nothing to read")
-            return 0
-        state = load(STATE, {})
-        got, err = updates(tok, state.get("offset"))
-        if got is None:
-            print(err, file=sys.stderr)
-            return 3
-        answered = 0
-        for update in got:
-            msg = update.get("message") or {}
-            if str((msg.get("chat") or {}).get("id", "")) != want:
-                continue
-            if str(msg.get("text") or "").strip().lower() in ("credits", "credit", "credit?", "credits?"):
-                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-                import credits_line
-                text = credits_line.full_breakdown()
-                ok, detail = rl.telegram(text, parse_mode="HTML")
-                print(("sent the credit breakdown: " if ok else "could not send the breakdown: ") + detail)
-                answered += 1
-            state["offset"] = max(state.get("offset") or 0, int(update.get("update_id", 0)) + 1)
-        if got:
-            state["last_read_at"] = iso(now())
-            rl.save(state, STATE)
-        if not answered:
-            print("no script is waiting for his approval: nothing to decide, nothing to read")
-        return 0
-    rows.sort(key=lambda e: parse(e.get("submitted_at") or e.get("review_started_at")) or clock)
-    print("in review: " + ", ".join(e.get("dir", "?") for e in rows))
-
-    if not want:
-        print("no chat id known yet: the alert has not been sent from this repo", file=sys.stderr)
+    if not tok or not want:
         return 3
-
     state = load(STATE, {})
-    offset = state.get("offset")
-    got, err = updates(tok, offset)
+    got, err = updates(tok, state.get("offset"))
     if got is None:
         print(err, file=sys.stderr)
         return 3
-    if not got:
-        print("no new messages")
-        return 0
-
-    acted = None
-
-    def apply_decision(target, what, text, sent_at):
-        """The one place a reply or a button tap changes a script: same approval path, same words."""
-        words = f"in Telegram at {iso(sent_at) if sent_at else iso(now())}: {text.strip()[:200]}"
-        if what == "approve" and target.get("status") == "approved":
-            print(f"{target.get('dir')} is already in the production queue; his approval is on record")
-        elif what == "approve":
-            target["status"] = "approved"
-            target["approved_at"] = iso(now())
-            target["approved_by"] = "owner-telegram"
-            target["note"] = "approved " + words
-            for k in ("held_at", "review_deadline"):
-                target.pop(k, None)
-            # the one place a script joins the production queue: his approval
-            rl.admit(target, "owner-telegram")
-            print(f"approved and queued: {target.get('dir')}")
-        else:
-            if target.get("status") == "approved":
-                print(f"{target.get('dir')} was approved by silence; his reply takes it back out")
-            target["status"] = "held"
-            target["note"] = "held " + words
-            target["held_at"] = iso(now())
-            target.pop("review_deadline", None)
-            target.pop("approved_at", None)
-            target.pop("approved_by", None)
-            drop_from_queue(target.get("dir", ""))
-            print(f"held, not queued: {target.get('dir')}")
-
     for update in got:
-        offset = max(offset or 0, int(update.get("update_id", 0)) + 1)
-
-        # A button tap. The button carries the script it belongs to, so a tap never falls back to the
-        # oldest script the way a plain reply does, and the "not before review started" guard is not
-        # needed: he can only tap a message the pipeline sent him about that script.
-        cb = update.get("callback_query")
+        state["offset"] = max(state.get("offset") or 0, int(update.get("update_id", 0)) + 1)
+        if "--dry-run" in sys.argv:
+            continue
+        cb = update.get("callback_query") or {}
+        msg = cb.get("message") if cb else (update.get("message") or {})
+        if str(((msg or {}).get("chat") or {}).get("id", "")) != want:
+            continue
         if cb:
-            cb_data = str(cb.get("data") or "")      # not "data": that name holds the review file
-            cmsg = cb.get("message") or {}
-            cchat = str((cmsg.get("chat") or {}).get("id", ""))
-            if cchat != want:
-                print(f"ignored a button tap from chat {cchat} (the alerts go to {want})")
-                continue
-            verb, _, slug = cb_data.partition(":")
+            verb, _, slug = str(cb.get("data") or "").partition(":")
             if verb in ("credits", "queue", "next", "postnow", "retry", "skip", "logs"):
-                print("dashboard tap: %s -> %s" % (verb, dashboard_tap(tok, cb, verb, slug)))
-                continue
-            named = [e for e in rows
-                     if os.path.basename(str(e.get("dir", "")).rstrip("/")) == slug]
-            if verb not in ("post", "hold") or not named:
-                print(f"ignored a tap {cb_data!r}: no script in review matches it")
-                answer_callback(tok, cb.get("id"), "That script is not in review")
-                continue
-            target = named[0]
-            what = "approve" if verb == "post" else "hold"
-            label = "Post it" if what == "approve" else "Hold"
-            print(f"button tap: {label} -> {target.get('dir')}")
-            if acted:
-                print("already decided on an earlier update in this batch; this one is recorded only")
-                break
-            if dry:
-                print(f"would {'approve' if what == 'approve' else 'hold'} {target.get('dir')}")
+                print(dashboard_tap(tok, cb, verb, slug))
+            elif verb == "hold" and slug:
+                try:
+                    episode_state.block(slug, "Owner held this episode in Telegram")
+                except ValueError:
+                    answer_callback(tok, cb.get("id"), "Episode is no longer eligible to hold")
+                else:
+                    answer_callback(tok, cb.get("id"), "Held")
             else:
-                apply_decision(target, what, "button: " + label, now())
-                answer_callback(tok, cb.get("id"), "Approved" if what == "approve" else "Held")
-            acted = what
-            continue
-
-        msg = update.get("message") or update.get("edited_message") or {}
-        chat = str((msg.get("chat") or {}).get("id", ""))
-        text = msg.get("text") or msg.get("caption") or ""
-        stamp = msg.get("date")
-        if chat != want:
-            print(f"ignored a message from chat {chat} (the alerts go to {want})")
-            continue
-        if not text.strip():
-            print("ignored a message with no text")
-            continue
-        sent_at = datetime.fromtimestamp(stamp, IST) if isinstance(stamp, int) else None
-
-        # which script is he talking about
-        target = rows[0]
-        if len(rows) > 1:
-            named = [e for e in rows if names_in(text, e)]
-            if named:
-                target = named[0]
-                print(f"{len(rows)} scripts in review; the reply names {target.get('dir')}")
-            else:
-                print(f"{len(rows)} scripts in review; the reply does not name one, so it applies to "
-                      f"the oldest, {target.get('dir')}")
-
-        started = parse(target.get("review_started_at")) or clock
-        if sent_at and sent_at < started:
-            print(f"ignored a message from {iso(sent_at)}, before {target.get('dir')} went into review")
-            continue
-        # The name he used to pick the script is removed before the approval words are matched, so
-        # "atal post it" approves the Atal script while the approval phrase itself stays exact.
-        said = tidy(text)
-        for w in names_in(text, target):
-            said = re.sub(r"(?<![^\s])%s(?![^\s])" % re.escape(w), " ", said)
-        said = re.sub(r"\s+", " ", said).strip()
-        what = verdict(said)
-        print(f"reply at {iso(sent_at) if sent_at else '?'}: {what.upper()} -> {target.get('dir')} - "
-              f"{text.strip()[:120]!r}")
-        if acted:
-            print("already decided on an earlier message in this batch; this one is recorded only")
-            break
-        if dry:
-            print(f"would {'approve' if what == 'approve' else 'hold'} {target.get('dir')}")
-            acted = what
-            continue
-        apply_decision(target, what, text, sent_at)
-        acted = what
-    if acted and not dry:
-        save(REVIEW, data)
-    state["offset"] = offset
-    state["last_read_at"] = iso(now())
-    if not dry:
+                answer_callback(tok, cb.get("id"), "No episode approval required")
+        elif str(msg.get("text") or "").strip().lower() in ("credits", "credit", "credit?"):
+            import credits_line
+            rl.telegram(credits_line.full_breakdown(), parse_mode="HTML")
+    if got and "--dry-run" not in sys.argv:
+        state["last_read_at"] = iso(now())
         save(STATE, state)
     return 0
 

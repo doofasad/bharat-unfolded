@@ -3,12 +3,12 @@
 
 The seed carries what has to stay verified: the facts (two sources from two
 publishers each), the licensed Wikimedia photos, the music credit and the title.
-This script asks Sarvam-105B for the nine Hindi narration lines, then refuses any
+This script asks Gemini 3.5 Flash-Lite for the nine Hindi narration lines, then refuses any
 line that carries a figure the seed did not already verify, and writes
 script.json, meta.json and scenes.json into episodes/<slug>/.
 
 Usage: python3 tools/draft_episode.py content/topics/03-atal-tunnel.json
-Env:   SARVAM_API_KEY              Sarvam key (the same one the voice stage uses)
+Env:   GEMINI_API_KEY              Gemini key (only script-writing provider)
        FAKE_LINES=/tmp/lines.json  skip the model and use these lines (local tests)
 """
 import json
@@ -34,61 +34,57 @@ MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "कर�
 # अरब सागर, and the whole 16:00 slot drafted nothing.
 MAGNITUDE_PROPER = ("अरब सागर", "अरब महासागर", "अरब देश", "अरब अमीरात")
 NUM = re.compile(r"\d+(?:[.,]\d+)?")
-SYSTEM = (
-    "You write narration for 'Bharat Unfolded', a Hindi YouTube Short about India's big engineering projects. "
-    "The voice is a calm documentary narrator: short sentences, simple Hindi, common English engineering words in "
-    "Latin script (for example 'vertical lift', 'sensor', 'engineering'). "
-    "Reply with a JSON array of 9 strings and nothing else. No markdown, no numbering, no emojis, no hashtags.\n"
-    "Line 1 is the hook: one surprising STATEMENT under 60 characters, never a question (never start with "
-    "क्या), no numbers unless a fact gives one.\n"
-    "The hook states the brief's angle in the angle's own terms: the problem, surprise or human fact the "
-    "brief names, not a different problem you invent. If the angle is 'a brand-new airport for a region "
-    "that had none', the hook is about that region having no airport, not about crowds at some other "
-    "airport, and not about what used to happen there unless a fact says so.\n"
-    "Every year, figure and unit is written in digits exactly as the facts give it (2020, 9.02 km, 500 crore). "
-    "Never spell a number out in words, and never use a magnitude in words either (सैकड़ों, हज़ारों, "
-    "लाखों, करोड़ों): if no fact gives the figure, leave the number out.\n"
-    "Lines 2 and 3 set the scene: what it is, where it is, when it opened.\n"
-    "The brief gives an angle: the one surprising or human thing about this subject, and why a stranger "
-    "should care. The script exists to deliver that angle, not to tour the subject. If the angle is about "
-    "the people who were cut off, the script is about them, and the engineering is what happened to them.\n"
-    "Lines 4 to 7 are the story, not a specification sheet. Each of those lines says something that "
-    "happened, who it affected, what stood in the way, what surprised people, or why it matters. "
-    "The subject is a piece of engineering, but the script is about people and consequences.\n"
-    "Measurements are not the story. At most ONE line may be built around a measurement, and only "
-    "when that number is the point of the whole video. Never list dimensions, capacity, speed, cost "
-    "or lane counts one after another, and never give a line whose only job is to deliver a figure. "
-    "When a number matters, put it inside a sentence that already means something. Not "
-    "'इस पुल की लंबाई 21.8 km है' but 'समुद्र के ऊपर 21.8 km चलकर, अब सफर पहले से बहुत छोटा है'.\n"
-    "A line a viewer could read off a spec sheet has failed, even when the figure is correct.\n"
-    "The scripts the owner singled out as the best of the five AI sets do five things. Write every script "
-    "that way:\n"
-    "  - Open on the situation, not on the subject. Show what the place was like, or what people had to "
-    "do before this existed, and name the thing a line or two later, once the viewer wants to know.\n"    "  - Give the script an obstacle that fought back: the mountain, the glacier, the wind, the water, the "
-    "rust, the distance. Say what it cost to beat it. A script with nothing in the way is a brochure.\n"
-    "  - A figure is proof of the difficulty or of the win, never a property of the thing: "
-    "'नदी की तलहटी से इसकी ऊँचाई 359 मीटर है, यानी एफिल टॉवर से भी 35 मीटर ज़्यादा' or "
-    "'इन जड़ों को जड़ पकड़ने में 15 से 20 साल लगते हैं'. The same figures as a list of dimensions are dead "
-    "weight.\n"
-    "  - Put people in the middle lines, doing the hard thing: the engineers in the fault zone, the workers "
-    "who cut the rock, the villagers who waited. 'एक भी गलत चोट पूरे मंदिर का संतुलन बिगाड़ सकती थी' is the "
-    "kind of line that keeps a viewer.\n"
-    "  - End on what it means for people, then the closer. Never one more fact.\n"
-    "The hook is that contrast in one statement: what it was before against what it is now. The best of the "
-    "AI sets opened with a question to set that contrast up; the gate forbids a question, so write the same "
-    "contrast as a statement.\n"
-    "Line 8 is the twist or why it matters.\n"
-    "Line 9 must be exactly: " + CLOSER + "\n"
-    "Write words the voice reads correctly: plain Hindi, no long compound words, no unfamiliar "
-    "English words inside a Hindi sentence, and technical terms in the form a Hindi narrator would say. "
-    "Rules: never invent a number, date, name or claim that is not in the facts. Each line under 120 characters. "
-    "Never state a benefit the facts do not give: no time saved ('the journey now takes half the time'), no "
-    "lives made easier, no crowd eased, no money saved, unless a fact gives the before and the after. If the "
-    "facts give no before and after, say what the thing is and what it took to build, not what it improved. "
-    "A line that praises what a project did for people without a fact behind it is rejected. "
-    "Aim for 55 to 75 characters per line so the whole script lands between 500 and 700 characters; short lines are rejected. "
-    "Do not repeat the same sentence shape."
-)
+NO_CHANGE = "NO_SOURCED_CHANGE"
+SYSTEM = f"""Write a Bharat Unfolded short in natural, spoken Hindi. Sound like someone telling a
+friend what changed, not someone reading a translated project sheet. Plain Hindi syntax;
+a familiar technical noun is fine, but never put an English phrase such as “north of Manali”
+inside a Hindi sentence. Use one idea per line. Facts outrank style and the brief's angle.
+
+HARD RULES
+1. The numbered facts and their quoted source text are your only evidence. The title and
+angle are editorial hints, not evidence. Do not reuse a detail from an example unless a
+numbered fact for this episode actually gives it.
+2. Never say or imply a cause, motive, reason or purpose unless a fact explicitly gives that
+link. Two facts appearing together do not show that one caused the other. If the facts do
+not say why, the script does not say why. No invented problem, season, condition, or scene,
+including in the hook. No claims about safety, lives saved, time saved, money saved or an
+economic benefit unless a fact explicitly states that result. Do not turn an estimate into
+actual spending, an inauguration into completion, or a narrower fact into a broader claim.
+3. Build around at least one verified change over time: estimate versus later estimate,
+planned versus built, or before versus after. If there is no documented change, even in the
+source quotes, do not draft. Reply with exactly ["{NO_CHANGE}"] so the workflow can flag the
+seed instead. A date on its own is not a change over time.
+4. Before writing any number, identify its named fact (F1, F2, and so on). It must match
+that fact's quantity, unit, event, actor and time. The numbers for a contrast may come from
+two identified facts. Do not put those labels in the narration. Use digits, at most two
+numbers per line, and never state the same unit or measurement twice in a line. A line
+whose only job is to deliver a number is forbidden. At most one line may be built around a
+measurement, and only when that measurement is the point. Skip figures the story does not
+need. Don't spell out numeric magnitudes or paraphrase them to avoid these rules.
+5. Write a statement as line 1, at most 60 characters, not a question or greeting. Use a
+verified tension or outcome as the hook. Name the subject early. The last spoken line
+lands on a sourced consequence or change; don't recap or tack on another statistic.
+Avoid filler, English syntax and Hindi that sounds translated. Say each line aloud in
+your head before sending it. Use 8 narration lines, each under 120 characters. Aim for 500
+to 700 characters including the fixed line 9, which is an on-screen card, not narration.
+
+WORKED EXAMPLES (Atal Tunnel)
+Bad: रोहतांग दर्रा बर्फ से बंद रहता था, इसलिए यह सुरंग बनाई गई।
+Fixed: अटल टनल से पहाड़ के उस पार का सफर छोटा हो गया।
+Why: the new route is shorter; the supplied facts did not say snow closed the pass or why
+it was built. Use the verified change instead of an invented cause or scene.
+Bad: इस सुरंग की कुल लंबाई 9.02 km लंबी है।
+Fixed: शुरुआत में खर्च कम आँका गया था, फिर अनुमान बढ़ गया।
+Why: the redundant dimension adds no story. The two dated estimates give a real change.
+Bad: ड्रिलिंग 25 km north of Manali के South Portal से शुरू हुई।
+Fixed: खुदाई मनाली के उत्तर में, सुरंग के दक्षिणी मुहाने से शुरू हुई।
+Why: the same sourced action and location, in spoken Hindi, without an unnecessary figure.
+
+Before returning the script, check each hook detail, claim and figure against a named fact;
+delete it if you cannot. Check there is a sourced before and after, every line is worth
+saying, and the last spoken line lands. Return only a JSON array of 9 strings, no notes,
+labels or markdown. Line 9 must be exactly:
+{CLOSER}"""
 
 
 # The end card is text on screen, never narration. This pattern is the single source of truth: the
@@ -243,10 +239,10 @@ def writer_prompt(seed, feedback=None):
     Kept separate from the call so a measurement (tools/burn_probe.py) can send the same words to
     another model and compare like with like.
     """
-    facts = "\n".join(fact_line(f) for f in seed["facts"])
+    facts = "\n".join("F%d %s" % (i, fact_line(f)) for i, f in enumerate(seed["facts"], 1))
     user = (
-        "Topic: %s\nAngle: %s\n\nVerified facts (the only numbers you may use):\n%s\n\n"
-        "Write the 9 lines now as a JSON array of strings."
+        "Topic: %s\nAngle: %s\n\nNumbered verified facts (the only evidence you may use):\n%s\n\n"
+        "Return the 9 lines, or the exact subject flag if no fact gives a change."
         % (seed.get("title_main", ""), seed.get("angle", ""), facts)
     )
     if feedback:
@@ -258,12 +254,12 @@ def writer_prompt(seed, feedback=None):
 
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
-GEMINI_API = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s"
+GEMINI_API = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
 UA = "BharatUnfolded/1.0 (+https://github.com/doofasad/bharat-unfolded)"
 
 
 def call_gemini(system, user, max_tokens=2000):
-    """Gemini drafts the base script. Its set is the owner's style reference (10 Dec 2026)."""
+    """Gemini is the only script writer. Its set is the owner's style reference (10 Dec 2026)."""
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("GEMINI_API_KEY not set")
@@ -271,8 +267,8 @@ def call_gemini(system, user, max_tokens=2000):
             "contents": [{"parts": [{"text": user}]}],
             "generationConfig": {"temperature": 0.5, "maxOutputTokens": max_tokens}}
     req = urllib.request.Request(
-        GEMINI_API % (GEMINI_MODEL, key), data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json", "User-Agent": UA}, method="POST")
+        GEMINI_API % GEMINI_MODEL, data=json.dumps(body).encode(),
+        headers={"x-goog-api-key": key, "Content-Type": "application/json", "User-Agent": UA}, method="POST")
     with urllib.request.urlopen(req, timeout=240) as r:
         p = json.load(r)
     cand = (p.get("candidates") or [{}])[0]
@@ -284,65 +280,26 @@ def ask_model(seed, feedback=None):
     fake = os.environ.get("FAKE_LINES")
     if fake:
         return load(fake)
-    key = os.environ.get("SARVAM_API_KEY")
-    if not key:
-        raise SystemExit("FAIL: SARVAM_API_KEY not set (and FAKE_LINES not given)")
-    _, user = writer_prompt(seed, feedback)
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
-    # sarvam-105b is a reasoning model: its thinking trace counts against max_tokens and can
-    # eat the whole budget, leaving content=null with finish_reason=length. Try the seed's
-    # model with thinking switched off first, then a non-reasoning model, and report every
-    # attempt so a failure says which knob was wrong.
-    # Gemini writes the base script: the owner read the five AI sets and picked its scripts as the
-    # style reference (10 Dec 2026). Sarvam stays behind it as the fallback, then Gemma. Whichever
-    # answers, the same gates run afterwards.
-    problems = []
-    if os.environ.get("GEMINI_API_KEY"):
-        try:
-            text, usage = call_gemini(*writer_prompt(seed, feedback))
-            log_use("writer_chat", GEMINI_MODEL, usage, "gemini")
-            if text and text.strip():
-                print("writer: %s" % GEMINI_MODEL)
-                return parse_lines(text)
-            problems.append("%s: empty reply" % GEMINI_MODEL)
-        except Exception as e:
-            problems.append("%s: %s" % (GEMINI_MODEL, str(e)[:200]))
-    attempts = [
-        {"model": seed.get("model", "sarvam-105b"), "reasoning_effort": "none", "max_tokens": 4000},
-        {"model": "gemma4", "reasoning_effort": None, "max_tokens": 4000},
-    ]
-    for attempt in attempts:
-        body = {"messages": messages, "temperature": 0.5, "max_tokens": attempt["max_tokens"],
-                "model": attempt["model"]}
-        if attempt["reasoning_effort"]:
-            body["reasoning_effort"] = attempt["reasoning_effort"]
-        req = urllib.request.Request(
-            "https://api.sarvam.ai/v2/chat/completions",
-            data=json.dumps(body).encode(),
-            headers={"api-subscription-key": key, "Content-Type": "application/json"},
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=240) as r:
-                payload = json.load(r)
-        except urllib.error.HTTPError as e:
-            detail = e.read().decode("utf-8", "replace")[:400]
-            problems.append("%s (%s): HTTP %s %s" % (attempt["model"], attempt["reasoning_effort"], e.code, detail))
-            continue
-        try:
-            msg = payload["choices"][0]["message"]
-        except (KeyError, IndexError, TypeError):
-            problems.append("%s: no choices[0].message: %s" % (attempt["model"], json.dumps(payload)[:400]))
-            continue
-        log_use("writer_chat", attempt["model"], payload.get("usage"))
-        text = msg.get("content")
-        if text:
-            print("writer: %s (reasoning_effort=%s)" % (attempt["model"], attempt["reasoning_effort"]))
-            return parse_lines(text)
-        problems.append("%s (%s): empty content, finish_reason=%s, reasoning tokens=%s" % (
-            attempt["model"], attempt["reasoning_effort"],
-            payload["choices"][0].get("finish_reason"),
-            (payload.get("usage") or {}).get("completion_tokens_details", {}).get("reasoning_tokens")))
-    raise SystemExit("FAIL: no writer produced a script. " + " | ".join(problems))
+    if not os.environ.get("GEMINI_API_KEY"):
+        raise SystemExit("FAIL: GEMINI_API_KEY not set (and FAKE_LINES not given)")
+    try:
+        text, usage = call_gemini(*writer_prompt(seed, feedback))
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            print("FAIL: Gemini writer quota or rate limit hit (HTTP 429); no fallback", file=sys.stderr)
+            raise SystemExit(75) from None
+        raise SystemExit("FAIL: writer %s returned HTTP %s; no fallback" % (GEMINI_MODEL, e.code)) from None
+    except Exception as e:
+        raise SystemExit("FAIL: writer %s unavailable (%s); no fallback" % (GEMINI_MODEL, type(e).__name__)) from None
+    log_use("writer_chat", GEMINI_MODEL, usage, "gemini")
+    if not (text and text.strip()):
+        raise SystemExit("FAIL: writer %s produced an empty reply; no fallback" % GEMINI_MODEL)
+    print("writer: %s" % GEMINI_MODEL)
+    lines = parse_lines(text)
+    if lines == [NO_CHANGE]:
+        print("Subject held: supplied facts do not document a change over time.", file=sys.stderr)
+        raise SystemExit(76)
+    return lines
 
 
 def parse_lines(text):
@@ -555,7 +512,7 @@ def main():
         return 1
     if "--force" not in sys.argv:
         state = queue_state("episodes/" + slug)
-        if state in ("posted", "approved"):
+        if state in ("posted", "built", "blocked"):
             print("FAIL: %s is %s in the production queue; not redrafting it" % (folder, state))
             return 1
         if os.path.exists(os.path.join(folder, "script.json")):
@@ -611,13 +568,6 @@ def main():
         "music": seed.get("music") or MUSIC,
     })
     write_json(os.path.join(folder, "scenes.json"), build_scenes(seed, lines))
-    seed["used"] = True
-    write_json(seed_path, seed)
-
-    # Nothing is queued here. A script he has not approved is not in production: the draft run sends
-    # it to him and it waits in content/review.json until he says post it. Writing a queue row here
-    # was how scripts used to join the queue silently.
-
     print("drafted episodes/%s (%d lines, %d characters)" % (slug, len(lines), sum(len(x) for x in lines)))
     for line in lines:
         print("  " + line)

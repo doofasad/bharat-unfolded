@@ -37,13 +37,13 @@ jobs:
           TODAY=$(TZ=Asia/Kolkata date +%F)
           CUTOFF=$(date -u -d '90 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
           POSTED=$(python3 -c "import json;q=json.load(open('content/queue.json'));print('yes' if [e for e in q.get('episodes',[]) if str(e.get('posted_at','')).startswith('$TODAY')] else 'no')")
-          # nothing is approved, nothing can post: do not dispatch a run that has nothing to do
-          APPROVED=$(python3 -c "import json;q=json.load(open('content/queue.json'));print(sum(1 for e in q.get('episodes',[]) if e.get('status')=='approved'))")
+          # nothing is eligible, nothing can post: do not dispatch a run that has nothing to do
+          APPROVED=$(python3 -c "import json;q=json.load(open('content/queue.json'));print(sum(1 for e in q.get('episodes',[]) if e.get('status') in ('proposed','built') and e.get('stages',{}).get('reviewed')))")
           RECENT=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow 0-daily.yml --limit 20 --json createdAt --jq "[.[] | select(.createdAt > \"$CUTOFF\")] | length")
           echo "posted=$POSTED" >> "$GITHUB_OUTPUT"
           echo "approved=$APPROVED" >> "$GITHUB_OUTPUT"
           echo "recent=$RECENT" >> "$GITHUB_OUTPUT"
-          { echo "posted today: $POSTED"; echo "approved scripts waiting: $APPROVED"; echo "0-daily runs created since $CUTOFF: $RECENT"; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "posted today: $POSTED"; echo "reviewed episodes eligible: $APPROVED"; echo "0-daily runs created since $CUTOFF: $RECENT"; } >> "$GITHUB_STEP_SUMMARY"
       - name: Dispatch the daily
         if: steps.state.outputs.posted != 'yes' && steps.state.outputs.approved != '0' && steps.state.outputs.recent == '0'
         env:
@@ -62,7 +62,7 @@ jobs:
       - name: Stand down
         if: steps.state.outputs.posted == 'yes' || steps.state.outputs.approved == '0' || steps.state.outputs.recent != '0'
         run: |
-          echo "Nothing to do: today is already posted, nothing is approved, or a daily run is recent." >> "$GITHUB_STEP_SUMMARY"
+          echo "Nothing to do: today is already posted, nothing is eligible, or a daily run is recent." >> "$GITHUB_STEP_SUMMARY"
 
   draft_watch:
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 7 * * *' || github.event.schedule == '15 8 * * *'
@@ -81,7 +81,7 @@ jobs:
           set -euo pipefail
           TODAY=$(TZ=Asia/Kolkata date +%F)
           CUTOFF=$(date -u -d '60 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
-          STATE=$(python3 -c "import json,os;q=json.load(open('content/queue.json'));rv=json.load(open('content/review.json')) if os.path.exists('content/review.json') else {'scripts':[]};p=[e for e in q.get('episodes',[]) if str(e.get('posted_at','')).startswith('$TODAY')];w=[e for e in rv.get('scripts',[]) if e.get('status')=='pending'];print('posted' if p else ('waiting' if w else 'none'))")
+          STATE=$(python3 -c "import json;q=json.load(open('content/queue.json'));p=[e for e in q.get('episodes',[]) if str(e.get('posted_at','')).startswith('$TODAY')];print('posted' if p else 'none')")
           RECENT=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow 0a-draft.yml --limit 20 --json createdAt --jq "[.[] | select(.createdAt > \"$CUTOFF\")] | length")
           echo "state=$STATE" >> "$GITHUB_OUTPUT"
           echo "recent=$RECENT" >> "$GITHUB_OUTPUT"

@@ -1,64 +1,64 @@
-# Bharat Unfolded subject register. Live state is content/queue.json; this file is the subject and alias record, refreshed on request.
-number,slug,title,subject,aliases,subject_type,subtype,state,dedupe,related_to,proposed_in,note,queue_status,video_url
-01,01-chenab-bridge,Chenab Bridge: India's Highest Railway Bridge,Chenab Rail Bridge,"Chenab Bridge; arch bridge over the Chenab at Reasi, J&K",bridge,rail arch bridge,published,unique,,published list (ep 01),"359 m above the river bed, 1,315 m long. Live at youtu.be/E9_CdZpxsLY since 8 Dec 2026.",posted,https://youtu.be/E9_CdZpxsLY
-02,02-pamban-bridge,Pamban Bridge: India's 100-Year Sea Bridge Gets a New Life,Pamban Rail Bridge,"Pamban Bridge; New Pamban Bridge (vertical-lift span, 2024); old Pamban Bridge (1914 rolling-lift span)",bridge,sea rail bridge,published,unique,,published list (ep 02),One episode covering both generations. Live at youtu.be/nz68D6oTJoc since 9 Dec 2026.,posted,https://youtu.be/nz68D6oTJoc
-03,03-atal-tunnel,Atal Tunnel: The Highway That Cuts Through a Himalayan Pass,Atal Tunnel,Rohtang Tunnel (former name),other,road tunnel,published,unique,,published list (ep 03); seed sheet row 03,Live at youtu.be/IfICc_LqlIU since 11 Dec 2026. The seed sheet still marks it ready.,posted,https://youtu.be/IfICc_LqlIU
-04,04-mumbai-trans-harbour-link,Atal Setu: India's Longest Sea Bridge,Atal Setu,Mumbai Trans Harbour Link (MTHL); Sewri-Nhava Sheva Atal Setu,bridge,sea road bridge,published,unique,,published list (ep 04); seed sheet row 04,Live at youtu.be/FvbdGlUrr_I since 10 Dec 2026. Wabi's 13 Dec seed 8 is this same structure with a flamingo angle.,posted,https://youtu.be/FvbdGlUrr_I
-06,06-dhola-sadiya-bridge,Bhupen Hazarika Setu: Six Hours to One,Bhupen Hazarika Setu,Dhola-Sadiya Bridge; Dhola Sadiya Bridge,bridge,river road bridge,published,unique,,published list (ep 06); seed sheet row 06,"9.15 km over the Lohit, Assam to Arunachal. Live at youtu.be/CEc9W5irXzI since 12 Dec 2026. Not the same bridge as Bogibeel.",posted,https://youtu.be/CEc9W5irXzI
-05,05-bogibeel-bridge,"Bogibeel Bridge: Train Below, Road Above",Bogibeel Bridge,Bogibeel Rail-cum-Road Bridge,bridge,rail-cum-road bridge,built-held,unique,,seed sheet row 05; Wabi 13 Dec seed 2,"4.94 km over the Brahmaputra, Dibrugarh to Dhemaji, opened 25 Dec 2018. Built 11 Dec and held the same evening because the script was edited after the owner approved it. Distinct from 06: different river, length and deck.",held,
-12,12-tehri-dam,Tehri Dam: India's Tallest Dam,Tehri Dam,Tehri Hydro Power Complex,dam,rock-fill dam,approved-queued,unique,,seed sheet row 12,"Passed all gates 11 Dec, waiting in the queue.",approved,
-28,28-chandrayaan-3,Chandrayaan-3: The Landing at the Moon's South Pole,Chandrayaan-3,"Chandrayaan-3 (Vikram lander, Pragyan rover)",other,lunar mission,approved-queued,adjacent,W5,seed sheet row 28,"Passed all gates 12 Dec. Adjacent to Wabi's Chandrayaan-2: same programme, different mission, and both stories turn on the landing.",approved,
-29,29-aditya-l1,Aditya-L1: India's Sun Watch,Aditya-L1,Aditya-L1 solar observatory at L1,other,solar mission,approved-queued,unique,,seed sheet row 29,"Passed all gates, waiting in the queue.",approved,
-37,37-brihadeeswara-temple,Brihadeeswara Temple: 80 Tonnes on Top,Brihadeeswarar Temple,"Brihadeeswara Temple; Peruvudaiyar Kovil; Big Temple, Thanjavur",other,heritage,approved-queued,unique,,seed sheet row 37,"Passed all gates, waiting in the queue.",approved,
-38,38-pir-panjal-tunnel,Pir Panjal Railway Tunnel: 11 km Under a Mountain,Pir Panjal Railway Tunnel,Banihal-Qazigund tunnel,rail line,rail tunnel,approved-queued,adjacent,01; 07,seed sheet row 38,"Passed all gates, waiting in the queue. Third subject on the Udhampur-Srinagar-Baramulla line after Chenab (01) and Anji Khad (07).",approved,
-42,42-chand-baori,"Chand Baori: 3,500 Steps Down",Chand Baori,"Chand Baori stepwell, Abhaneri",other,stepwell,approved-queued,unique,,seed sheet row 42,"Passed all gates, waiting in the queue.",approved,
-43,43-pslv-c37-104-satellites,PSLV-C37: 104 Satellites on One Rocket,PSLV-C37,"PSLV-C37, 104 satellites on one launch",launch vehicle,rocket launch,approved-queued,unique,,seed sheet row 43,"Passed all gates, waiting in the queue.",approved,
-07,07-anji-khad-bridge,Anji Khad Bridge: India's First Cable-Stayed Rail Bridge,Anji Khad Bridge,Anji Khad cable-stayed rail bridge,bridge,rail cable-stayed bridge,proposed,adjacent,01; 38,seed sheet row 07,"On the same Udhampur-Srinagar-Baramulla line as Chenab (01). Different structure, same corridor: space the two episodes apart.",,
-08,08-signature-bridge,Signature Bridge: Delhi's Tilted Pylon,Signature Bridge,"Wazirabad Signature Bridge, Delhi",bridge,cable-stayed road bridge,proposed,unique,,seed sheet row 08,,,
-09,09-vizhinjam-port,Vizhinjam Port: India's Deepest Container Port,Vizhinjam International Seaport,Vizhinjam Port; Vizhinjam transshipment deepwater project,port,container port,proposed,unique,,seed sheet row 09; Wabi 13 Dec seed 7,The same port Wabi proposes at rank 7.,,
-10,10-vadhavan-port,Vadhavan Port: The Next Giant on the West Coast,Vadhavan Port,"Vadhvan Port, Palghar",port,container port,proposed,unique,,seed sheet row 10,Idea only: no facts or photos yet.,,
-11,11-mundra-port,Mundra Port: India's Largest Private Port,Mundra Port,Mundra Port and SEZ,port,private port,proposed,unique,,seed sheet row 11,,,
-13,13-sardar-sarovar-dam,Sardar Sarovar Dam: Watering a State Through Canals,Sardar Sarovar Dam,Narmada Dam,dam,gravity dam,proposed,unique,,seed sheet row 13,Idea only.,,
-14,14-bhakra-nangal,Bhakra Dam: The Concrete Giant of the Sutlej,Bhakra Dam,Bhakra-Nangal Dam,dam,gravity dam,proposed,unique,,seed sheet row 14,Bhakra and Nangal are two separate dams; this seed is Bhakra.,,
-15,15-polavaram,Polavaram: The Dam That Will Bend a River,Polavaram Project,Polavaram Irrigation Project; Indira Sagar (Godavari),dam,barrage and canal,proposed,unique,,seed sheet row 15,,,
-16,16-kaleshwaram,Kaleshwaram: Pushing a River Uphill,Kaleshwaram Lift Irrigation Project,Kaleshwaram project,other,lift irrigation,proposed,unique,,seed sheet row 16,Idea only.,,
-17,17-kolkata-metro,"Kolkata Metro: India's First, and Now Under a River",Kolkata Metro,Calcutta Metro,other,metro network,proposed,adjacent,48,seed sheet row 17,"Idea only, and its angle (India's first metro, now under a river) already contains the story that seed 48 tells.",,
-18,18-delhi-metro,Delhi Metro: The Network That Changed a City,Delhi Metro,Delhi Metro Rail Corporation network,other,metro network,proposed,unique,,seed sheet row 18,,,
-21,21-konkan-railway,Konkan Railway: 741 km Along the Sea,Konkan Railway,"Konkan Railway, Roha to Thokur",rail line,coastal railway,proposed,unique,,seed sheet row 21; Wabi 13 Dec seed 1,Idea only in the sheet. Wabi's rank 1 is the same line with a full fact set.,,
-22,22-mumbai-ahmedabad-hsr,Bullet Train: India's First High-Speed Rail Line,Mumbai-Ahmedabad High Speed Rail,MAHSR; Bullet Train project,rail line,high-speed rail,proposed,unique,,seed sheet row 22,,,
-23,23-eastern-dfc,Eastern Freight Corridor: A Railway Only for Cargo,Eastern Dedicated Freight Corridor,EDFC,rail line,freight corridor,proposed,adjacent,24,seed sheet row 23,"Idea only. Sibling corridor to the Western DFC (24), different route and states.",,
-24,24-western-dfc,Western Freight Corridor: Double-Stacked Containers,Western Dedicated Freight Corridor,WDFC,rail line,freight corridor,proposed,adjacent,23,seed sheet row 24,Sibling corridor to the Eastern DFC (23).,,
-25,25-sela-tunnel,"Sela Tunnel: Built at 13,000 Feet",Sela Tunnel,"Sela Tunnel, Arunachal Pradesh",other,road tunnel,proposed,unique,,seed sheet row 25,Idea only.,,
-26,26-zojila-tunnel,Zojila Tunnel: The Road That Never Closes,Zojila Tunnel,"Zojila Tunnel, Ladakh",other,road tunnel,proposed,unique,,seed sheet row 26,Idea only.,,
-27,27-mumbai-coastal-road,Mumbai Coastal Road: A Highway Reclaimed from the Sea,Mumbai Coastal Road,"Coastal Road (South), Mumbai",other,urban road,proposed,adjacent,39,seed sheet row 27,Joins the Bandra-Worli Sea Link (39) at one end: same Mumbai sea-edge road programme.,,
-30,30-ins-vikrant,INS Vikrant: The Carrier India Built,INS Vikrant,IAC-1; indigenous aircraft carrier,other,defence,proposed,unique,,seed sheet row 30,,,
-31,31-noida-airport,Noida International Airport: The Airport Rising at Jewar,Noida International Airport,Jewar Airport; DXN,other,airport,proposed,adjacent,53,seed sheet row 31,"Second airport in the Delhi NCR, which seed 53 already covers.",,
-32,32-navi-mumbai-airport,Navi Mumbai Airport: Mumbai's Second Airport,Navi Mumbai International Airport,Ulwe airport; D. B. Patil International Airport,other,airport,proposed,adjacent,57,seed sheet row 32,Mumbai's second airport; seed 57 covers the first.,,
-33,33-statue-of-unity,Statue of Unity: The World's Tallest Statue,Statue of Unity,"Statue of Unity, Kevadia",other,monument,proposed,unique,,seed sheet row 33,,,
-39,39-bandra-worli-sea-link,Bandra-Worli Sea Link: Mumbai's Bridge Over Open Sea,Bandra-Worli Sea Link,Rajiv Gandhi Sea Link; BWSL,bridge,cable-stayed sea bridge,proposed,adjacent,27,seed sheet row 39,Feeds into the Coastal Road (27).,,
-40,40-kailasa-temple-ellora,Kailasa Temple: A Temple Carved from One Rock,Kailasa Temple,"Kailasanatha Temple, Ellora Cave 16",other,rock-cut heritage,proposed,unique,,seed sheet row 40,,,
-41,41-iron-pillar-delhi,"Iron Pillar of Delhi: 1,600 Years Without Rust",Iron Pillar of Delhi,"Iron Pillar, Mehrauli",other,heritage metallurgy,proposed,unique,,seed sheet row 41,,,
-44,44-lonar-crater-lake,Lonar Crater: A Meteor Lake in Basalt,Lonar Crater Lake,Lonar Sarovar,other,natural feature,proposed,unique,,seed sheet row 44,,,
-45,45-living-root-bridges,Living Root Bridges: Bridges That Grow,Living Root Bridges,"Jingkieng Jri, Meghalaya",bridge,living structure,proposed,unique,,seed sheet row 45,,,
-46,46-dholavira-reservoirs,Dholavira: A Harappan City Built Around Water,Dholavira,"Dholavira, Rann of Kutch",other,heritage water system,proposed,unique,,seed sheet row 46,,,
-47,47-pfbr-thorium,PFBR Kalpakkam: India's Fast Breeder Step,Prototype Fast Breeder Reactor,"PFBR, Kalpakkam",other,nuclear,proposed,unique,,seed sheet row 47,Idea only.,,
-48,48-kolkata-underwater-metro,Kolkata Underwater Metro: A Train Beneath the Hooghly,East-West Metro Hooghly crossing,Kolkata underwater metro; Green Line under-river section; Howrah Maidan-Esplanade,other,metro tunnel,proposed,adjacent,17,seed sheet row 48; Wabi 13 Dec seed 4,The under-river section of the Kolkata Metro network that seed 17 covers. Wabi's rank 4 is the same section.,,
-49,49-rani-ki-vav,Rani-ki-Vav: A Stepwell Built Like an Inverted Temple,Rani ki Vav,"Rani-ki-Vav, Patan",other,stepwell,proposed,unique,,seed sheet row 49,,,
-50,50-mangalyaan,Mangalyaan: Six Months That Became Eight Years,Mars Orbiter Mission,Mangalyaan; Mangalyaan-1; MOM,other,Mars mission,proposed,duplicate,55,seed sheet row 50; Wabi 13 Dec seed 6,Same mission as sheet row 55. Wabi's rank 6 is a third proposal of it.,,
-51,51-kochi-metro,Kochi Metro Goes Driverless: A New Era for Commuters,Kochi Metro,Kochi Metro Rail Limited network,other,metro network,proposed,adjacent,W9,seed sheet row 51,"Different system from the Kochi Water Metro Wabi proposes (W9), same city and parent agency.",,
-52,52-kudankulam-nuclear-power-plant,"Kudankulam Unit‑4 Starts Power Generation, Boosting India's Clean Energy",Kudankulam Nuclear Power Plant,"Kudankulam, Unit 4",other,nuclear,proposed,unique,,seed sheet row 52,,,
-53,53-indira-gandhi-international-airport,How Delhi's IGI Airport Became India's Green Gateway,Indira Gandhi International Airport,"IGI Airport, Delhi; DEL",other,airport,proposed,adjacent,31,seed sheet row 53,Delhi's existing airport; seed 31 is the new one at Jewar.,,
-54,54-mullaperiyar-dam,How a 130‑year‑old dam threatens millions – record water levels & seismic fears,Mullaperiyar Dam,"Mullaperiyar, Periyar river",dam,masonry dam,proposed,unique,,seed sheet row 54,,,
-55,55-mars-orbiter-mission,How India turned a cancelled lunar bus into a Mars orbiter against all odds,Mars Orbiter Mission (second sheet row),Mangalyaan; MOM,other,Mars mission,proposed,duplicate,50,seed sheet row 55,"Duplicate of sheet row 50: same mission, second slug. Retire one of the two.",,
-56,56-ranaghat-krishnanagar-city-lalgola-line,Rail Revival on the Bengal Frontier,Ranaghat-Krishnanagar City-Lalgola line,"Bhagirathi bridge (the seed's own facts, unnamed)",rail line,branch line,proposed,unclear,,seed sheet row 56,"Subject is ambiguous: the sheet title is a railway line, but every fact is about an unnamed bridge inaugurated 2 Mar 2024 and about through services. No source in the sheet names the bridge, so the row is left as its own subject pending a primary source.",,
-57,57-chhatrapati-shivaji-maharaj-internationa,How Mumbai Airport Overcame Chaos to Handle Millions,Chhatrapati Shivaji Maharaj International Airport,"CSMIA, Mumbai; Sahar Airport (former name); BOM",other,airport,proposed,adjacent,32,seed sheet row 57,Slug is truncated in the sheet (...internationa). Adjacent to Navi Mumbai airport (32).,,
-58,58-jaitapur-nuclear-power-project,France-India Nuclear Deal Sparks Hope for Coastal Maharashtra,Jaitapur Nuclear Power Project,"Jaitapur, Ratnagiri",other,nuclear,proposed,unique,,seed sheet row 58,,,
-59,59-kempegowda-international-airport,Kempegowda Airport: India's Solar Giant,Kempegowda International Airport,"BLR; Bengaluru airport, Devanahalli",other,airport,proposed,unique,,seed sheet row 59,,,
-60,60-group-of-monuments-at-mahabalipuram,Mahabalipuram's Timeless Stone Stories,Group of Monuments at Mahabalipuram,Mamallapuram,other,heritage,proposed,unique,,seed sheet row 60,,,
-61,61-uttarakhand-tunnel-rescue,How 41 Trapped Workers Were Saved in a Himalayan Tunnel Collapse,Silkyara tunnel collapse rescue,Uttarkashi tunnel rescue (2023),other,incident,proposed,unique,,seed sheet row 61,"An event, not a structure: there is no structure name to match on, which is why this row cannot be deduped by name.",,
-62,62-chennai-international-airport,From First Flight to 22 Million Passengers: Chennai Airport’s Century-Long Journey,Chennai International Airport,MAA; Meenambakkam,other,airport,proposed,unique,,seed sheet row 62,,,
-W3,wabi-03-bairabi-sairang,Bairabi-Sairang: Aizawl's first railway,Bairabi-Sairang rail line,Aizawl rail link; Bhairabi-Sairang line,rail line,hill railway,proposed,unique,,Wabi 13 Dec seed 3,"Opened 13 Sep 2025, PIB cited in the batch. Not in the seed sheet.",,
-W5,wabi-05-chandrayaan-2,Chandrayaan-2: The orbiter that outlived the crash,Chandrayaan-2,"Chandrayaan-2 (Vikram lander, Pragyan rover)",other,lunar mission,proposed,adjacent,28,Wabi 13 Dec seed 5,Different mission from Chandrayaan-3 (28); both stories turn on the landing.,,
-W9,wabi-09-kochi-water-metro,Kochi Water Metro: The metro with no tracks,Kochi Water Metro,Kochi Water Metro Limited boats,other,water transit,proposed,adjacent,51,Wabi 13 Dec seed 9,"Separate system from Kochi Metro (51): different owner, boats not trains.",,
-W10,wabi-10-mumbai-pune-expressway,Mumbai-Pune Expressway: Through the Ghats,Mumbai-Pune Expressway,Yashwantrao Chavan Expressway (alias not confirmed from a source here),other,expressway,proposed,unique,,Wabi 13 Dec seed 10,Wabi ranks it weakest: its before-and-after travel time rests on a secondary explainer.,,
-WC,wabi-cut-samruddhi,Samruddhi Mahamarg,Samruddhi Mahamarg,Mumbai-Nagpur Expressway,other,expressway,cut,unique,,"Wabi 13 Dec, cut before ranking",Cut by Wabi because its Commons category holds only three images. Recorded so it is not re-proposed as new.,,
+# Bharat Unfolded subject and alias register. Episode state is in content/queue.json.
+slug,title,aliases,subject_type
+01-chenab-bridge,Chenab Bridge: India's Highest Railway Bridge,"Chenab Bridge; arch bridge over the Chenab at Reasi, J&K",bridge
+02-pamban-bridge,Pamban Bridge: India's 100-Year Sea Bridge Gets a New Life,"Pamban Bridge; New Pamban Bridge (vertical-lift span, 2024); old Pamban Bridge (1914 rolling-lift span)",bridge
+03-atal-tunnel,Atal Tunnel: The Highway That Cuts Through a Himalayan Pass,Rohtang Tunnel (former name),other
+04-mumbai-trans-harbour-link,Atal Setu: India's Longest Sea Bridge,Mumbai Trans Harbour Link (MTHL); Sewri-Nhava Sheva Atal Setu,bridge
+06-dhola-sadiya-bridge,Bhupen Hazarika Setu: Six Hours to One,Dhola-Sadiya Bridge; Dhola Sadiya Bridge,bridge
+05-bogibeel-bridge,"Bogibeel Bridge: Train Below, Road Above",Bogibeel Rail-cum-Road Bridge,bridge
+12-tehri-dam,Tehri Dam: India's Tallest Dam,Tehri Hydro Power Complex,dam
+28-chandrayaan-3,Chandrayaan-3: The Landing at the Moon's South Pole,"Chandrayaan-3 (Vikram lander, Pragyan rover)",other
+29-aditya-l1,Aditya-L1: India's Sun Watch,Aditya-L1 solar observatory at L1,other
+37-brihadeeswara-temple,Brihadeeswara Temple: 80 Tonnes on Top,"Brihadeeswara Temple; Peruvudaiyar Kovil; Big Temple, Thanjavur",other
+38-pir-panjal-tunnel,Pir Panjal Railway Tunnel: 11 km Under a Mountain,Banihal-Qazigund tunnel,rail line
+42-chand-baori,"Chand Baori: 3,500 Steps Down","Chand Baori stepwell, Abhaneri",other
+43-pslv-c37-104-satellites,PSLV-C37: 104 Satellites on One Rocket,"PSLV-C37, 104 satellites on one launch",launch vehicle
+07-anji-khad-bridge,Anji Khad Bridge: India's First Cable-Stayed Rail Bridge,Anji Khad cable-stayed rail bridge,bridge
+08-signature-bridge,Signature Bridge: Delhi's Tilted Pylon,"Wazirabad Signature Bridge, Delhi",bridge
+09-vizhinjam-port,Vizhinjam Port: India's Deepest Container Port,Vizhinjam Port; Vizhinjam transshipment deepwater project,port
+10-vadhavan-port,Vadhavan Port: The Next Giant on the West Coast,"Vadhvan Port, Palghar",port
+11-mundra-port,Mundra Port: India's Largest Private Port,Mundra Port and SEZ,port
+13-sardar-sarovar-dam,Sardar Sarovar Dam: Watering a State Through Canals,Narmada Dam,dam
+14-bhakra-nangal,Bhakra Dam: The Concrete Giant of the Sutlej,Bhakra-Nangal Dam,dam
+15-polavaram,Polavaram: The Dam That Will Bend a River,Polavaram Irrigation Project; Indira Sagar (Godavari),dam
+16-kaleshwaram,Kaleshwaram: Pushing a River Uphill,Kaleshwaram project,other
+17-kolkata-metro,"Kolkata Metro: India's First, and Now Under a River",Calcutta Metro,other
+18-delhi-metro,Delhi Metro: The Network That Changed a City,Delhi Metro Rail Corporation network,other
+21-konkan-railway,Konkan Railway: 741 km Along the Sea,"Konkan Railway, Roha to Thokur",rail line
+22-mumbai-ahmedabad-hsr,Bullet Train: India's First High-Speed Rail Line,MAHSR; Bullet Train project,rail line
+23-eastern-dfc,Eastern Freight Corridor: A Railway Only for Cargo,EDFC,rail line
+24-western-dfc,Western Freight Corridor: Double-Stacked Containers,WDFC,rail line
+25-sela-tunnel,"Sela Tunnel: Built at 13,000 Feet","Sela Tunnel, Arunachal Pradesh",other
+26-zojila-tunnel,Zojila Tunnel: The Road That Never Closes,"Zojila Tunnel, Ladakh",other
+27-mumbai-coastal-road,Mumbai Coastal Road: A Highway Reclaimed from the Sea,"Coastal Road (South), Mumbai",other
+30-ins-vikrant,INS Vikrant: The Carrier India Built,IAC-1; indigenous aircraft carrier,other
+31-noida-airport,Noida International Airport: The Airport Rising at Jewar,Jewar Airport; DXN,other
+32-navi-mumbai-airport,Navi Mumbai Airport: Mumbai's Second Airport,Ulwe airport; D. B. Patil International Airport,other
+33-statue-of-unity,Statue of Unity: The World's Tallest Statue,"Statue of Unity, Kevadia",other
+39-bandra-worli-sea-link,Bandra-Worli Sea Link: Mumbai's Bridge Over Open Sea,Rajiv Gandhi Sea Link; BWSL,bridge
+40-kailasa-temple-ellora,Kailasa Temple: A Temple Carved from One Rock,"Kailasanatha Temple, Ellora Cave 16",other
+41-iron-pillar-delhi,"Iron Pillar of Delhi: 1,600 Years Without Rust","Iron Pillar, Mehrauli",other
+44-lonar-crater-lake,Lonar Crater: A Meteor Lake in Basalt,Lonar Sarovar,other
+45-living-root-bridges,Living Root Bridges: Bridges That Grow,"Jingkieng Jri, Meghalaya",bridge
+46-dholavira-reservoirs,Dholavira: A Harappan City Built Around Water,"Dholavira, Rann of Kutch",other
+47-pfbr-thorium,PFBR Kalpakkam: India's Fast Breeder Step,"PFBR, Kalpakkam",other
+48-kolkata-underwater-metro,Kolkata Underwater Metro: A Train Beneath the Hooghly,Kolkata underwater metro; Green Line under-river section; Howrah Maidan-Esplanade,other
+49-rani-ki-vav,Rani-ki-Vav: A Stepwell Built Like an Inverted Temple,"Rani-ki-Vav, Patan",other
+50-mangalyaan,Mangalyaan: Six Months That Became Eight Years,Mangalyaan; Mangalyaan-1; MOM,other
+51-kochi-metro,Kochi Metro Goes Driverless: A New Era for Commuters,Kochi Metro Rail Limited network,other
+52-kudankulam-nuclear-power-plant,"Kudankulam Unit‑4 Starts Power Generation, Boosting India's Clean Energy","Kudankulam, Unit 4",other
+53-indira-gandhi-international-airport,How Delhi's IGI Airport Became India's Green Gateway,"IGI Airport, Delhi; DEL",other
+54-mullaperiyar-dam,How a 130‑year‑old dam threatens millions – record water levels & seismic fears,"Mullaperiyar, Periyar river",dam
+55-mars-orbiter-mission,How India turned a cancelled lunar bus into a Mars orbiter against all odds,Mangalyaan; MOM,other
+56-ranaghat-krishnanagar-city-lalgola-line,Rail Revival on the Bengal Frontier,"Bhagirathi bridge (the seed's own facts, unnamed)",rail line
+57-chhatrapati-shivaji-maharaj-internationa,How Mumbai Airport Overcame Chaos to Handle Millions,"CSMIA, Mumbai; Sahar Airport (former name); BOM",other
+58-jaitapur-nuclear-power-project,France-India Nuclear Deal Sparks Hope for Coastal Maharashtra,"Jaitapur, Ratnagiri",other
+59-kempegowda-international-airport,Kempegowda Airport: India's Solar Giant,"BLR; Bengaluru airport, Devanahalli",other
+60-group-of-monuments-at-mahabalipuram,Mahabalipuram's Timeless Stone Stories,Mamallapuram,other
+61-uttarakhand-tunnel-rescue,How 41 Trapped Workers Were Saved in a Himalayan Tunnel Collapse,Uttarkashi tunnel rescue (2023),other
+62-chennai-international-airport,From First Flight to 22 Million Passengers: Chennai Airport’s Century-Long Journey,MAA; Meenambakkam,other
+wabi-03-bairabi-sairang,Bairabi-Sairang: Aizawl's first railway,Aizawl rail link; Bhairabi-Sairang line,rail line
+wabi-05-chandrayaan-2,Chandrayaan-2: The orbiter that outlived the crash,"Chandrayaan-2 (Vikram lander, Pragyan rover)",other
+wabi-09-kochi-water-metro,Kochi Water Metro: The metro with no tracks,Kochi Water Metro Limited boats,other
+wabi-10-mumbai-pune-expressway,Mumbai-Pune Expressway: Through the Ghats,Yashwantrao Chavan Expressway (alias not confirmed from a source here),other
+wabi-cut-samruddhi,Samruddhi Mahamarg,Mumbai-Nagpur Expressway,other
