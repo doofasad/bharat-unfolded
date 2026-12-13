@@ -33,7 +33,11 @@
     "proposed": "2026-12-09",
     "reviewed": "2026-12-10T17:17:55+05:30",
     "voiced": "2026-12-10T11:48:11Z",
-    "built": "2026-12-10T11:52:38Z"
+    "built": "2026-12-10T11:52:38Z",
+    "written": "2026-12-10T03:04:11+05:30"
+   },
+   "stage_sources": {
+    "written": "git 7942cabd added episodes/04-mumbai-trans-harbour-link/script.json"
    }
   },
   {
@@ -49,7 +53,11 @@
     "proposed": "2026-12-09",
     "reviewed": "2026-12-10T02:44:48+05:30",
     "voiced": "2026-12-09T21:15:31Z",
-    "built": "2026-12-09T21:18:47Z"
+    "built": "2026-12-09T21:18:47Z",
+    "written": "2026-12-10T02:34:00+05:30"
+   },
+   "stage_sources": {
+    "written": "git f0240e1f added episodes/03-atal-tunnel/script.json"
    }
   },
   {
@@ -78,7 +86,11 @@
     "proposed": "2026-12-09",
     "reviewed": "2026-12-11T11:05:50+05:30",
     "voiced": "2026-12-11T16:27:32Z",
-    "built": "2026-12-11T16:51:43Z"
+    "built": "2026-12-11T16:51:43Z",
+    "written": "2026-12-11T11:05:50+05:30"
+   },
+   "stage_sources": {
+    "written": "git dcf550d7 added episodes/06-dhola-sadiya-bridge/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
    }
   },
   {
@@ -90,12 +102,16 @@
    "stages": {
     "reviewed": "2026-12-11T21:04:07+05:30",
     "proposed": "2026-12-09",
-    "voiced": "2026-12-13T20:03:39+05:30"
+    "voiced": "2026-12-13T20:03:39+05:30",
+    "written": "2026-12-11T21:04:07+05:30"
    },
    "approved_script_sha256": "4dea728cfff7c0ed4b65a73f515f14906a2cf86a31f3f5847b0bdcf326c61245",
    "reason": "gate quality failed",
    "blocked_at": "2026-12-13T20:22:46+05:30",
-   "blocked_stage": "built"
+   "blocked_stage": "built",
+   "stage_sources": {
+    "written": "git 445216e4 added episodes/12-tehri-dam/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
+   }
   },
   {
    "dir": "episodes/28-chandrayaan-3",
@@ -105,9 +121,13 @@
    "title": "Chandrayaan-3: The Landing at the Moon's South Pole | Bharat Unfolded #Shorts",
    "stages": {
     "reviewed": "2026-12-12T17:03:17+05:30",
-    "proposed": "2026-12-09"
+    "proposed": "2026-12-09",
+    "written": "2026-12-12T17:03:17+05:30"
    },
-   "approved_script_sha256": "a327a4bf217c8b18873a133b677c8c0fda9b383829287e0a06cbe43196e174b5"
+   "approved_script_sha256": "a327a4bf217c8b18873a133b677c8c0fda9b383829287e0a06cbe43196e174b5",
+   "stage_sources": {
+    "written": "git 2aa1347d added episodes/28-chandrayaan-3/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
+   }
   },
   {
    "dir": "episodes/29-aditya-l1",
@@ -117,9 +137,13 @@
    "title": "Aditya-L1: India's Sun Watch | Bharat Unfolded #Shorts",
    "stages": {
     "reviewed": "2026-12-12T20:01:24+05:30",
-    "proposed": "2026-12-09"
+    "proposed": "2026-12-09",
+    "written": "2026-12-12T17:27:30+05:30"
    },
-   "approved_script_sha256": "fe4a3335650d80b8cd9b8a0871b31edffa6d4c65114dd2c57982bffc2e688b32"
+   "approved_script_sha256": "fe4a3335650d80b8cd9b8a0871b31edffa6d4c65114dd2c57982bffc2e688b32",
+   "stage_sources": {
+    "written": "git 6428dcbe added episodes/29-aditya-l1/script.json"
+   }
   },
   {
    "dir": "episodes/37-brihadeeswara-temple",
@@ -129,9 +153,13 @@
    "title": "Brihadeeswara Temple: 80 Tonnes on Top | Bharat Unfolded #Shorts",
    "stages": {
     "reviewed": "2026-12-13T10:01:43+05:30",
-    "proposed": "2026-12-09"
+    "proposed": "2026-12-09",
+    "written": "2026-12-13T10:01:43+05:30"
    },
-   "approved_script_sha256": "a3d4c55d66e5cdc8da50da546769d9b66f74c959d2f81b7098cbf3302404cb6f"
+   "approved_script_sha256": "a3d4c55d66e5cdc8da50da546769d9b66f74c959d2f81b7098cbf3302404cb6f",
+   "stage_sources": {
+    "written": "git 1d17d29e added episodes/37-brihadeeswara-temple/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
+   }
   },
   {
    "dir": "episodes/38-pir-panjal-tunnel",
@@ -141,9 +169,13 @@
    "title": "Pir Panjal Railway Tunnel: 11 km Under a Mountain | Bharat Unfolded #Shorts",
    "stages": {
     "reviewed": "2026-12-13T11:29:23+05:30",
-    "proposed": "2026-12-09"
+    "proposed": "2026-12-09",
+    "written": "2026-12-13T11:29:23+05:30"
    },
-   "approved_script_sha256": "ebc4883842bdeb7fe148b1f68f22630f5096049a84f38a11f9d06c8641826559"
+   "approved_script_sha256": "ebc4883842bdeb7fe148b1f68f22630f5096049a84f38a11f9d06c8641826559",
+   "stage_sources": {
+    "written": "git 157fe045 added episodes/38-pir-panjal-tunnel/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
+   }
   },
   {
    "dir": "episodes/42-chand-baori",
@@ -153,9 +185,13 @@
    "title": "Chand Baori: 3,500 Steps Down | Bharat Unfolded #Shorts",
    "stages": {
     "reviewed": "2026-12-13T14:20:05+05:30",
-    "proposed": "2026-12-09"
+    "proposed": "2026-12-09",
+    "written": "2026-12-13T14:20:05+05:30"
    },
-   "approved_script_sha256": "bd4abcc27ce573a67be124067ce23c8b1c35d7ef7de5e633ad8d63470860c137"
+   "approved_script_sha256": "bd4abcc27ce573a67be124067ce23c8b1c35d7ef7de5e633ad8d63470860c137",
+   "stage_sources": {
+    "written": "git e17fd140 added episodes/42-chand-baori/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
+   }
   },
   {
    "dir": "episodes/43-pslv-c37-104-satellites",
@@ -165,9 +201,13 @@
    "title": "PSLV-C37: 104 Satellites on One Rocket | Bharat Unfolded #Shorts",
    "stages": {
     "reviewed": "2026-12-13T15:24:44+05:30",
-    "proposed": "2026-12-09"
+    "proposed": "2026-12-09",
+    "written": "2026-12-13T15:24:44+05:30"
    },
-   "approved_script_sha256": "22abf81d1fc4ce80c85da29c06d28c092760e18a84d6af002e5edccd92a3a74f"
+   "approved_script_sha256": "22abf81d1fc4ce80c85da29c06d28c092760e18a84d6af002e5edccd92a3a74f",
+   "stage_sources": {
+    "written": "git dce2f3a7 added episodes/43-pslv-c37-104-satellites/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
+   }
   },
   {
    "dir": "episodes/07-anji-khad-bridge",
