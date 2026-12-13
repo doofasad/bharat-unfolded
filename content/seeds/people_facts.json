@@ -9,17 +9,26 @@
     "https://archive.archaeology.org/0011/newsbriefs/aqua.html",
     "https://frontline.thehindu.com/other/article30180719.ece"
    ],
-   "detail": "Commons Dholavira category: 20 files, 9 allowed but they are museum figurines, a map and a frog-shaped stone. The site and reservoir photographs are CC BY-SA."
+   "detail": "Commons Dholavira category: 20 files, 9 allowed but they are museum figurines, a map and a frog-shaped stone. The site and reservoir photographs are CC BY-SA.",
+   "looked": "Commons category and search, Archaeological Survey of India site. 10 allowed hits, every one a museum figurine or an area map; no reservoir, no site photograph outside CC BY-SA."
   },
   "49-rani-ki-vav": {
-   "wall": "no licensed photo supply",
-   "photo_supply": 3,
+   "wall": "clearable now",
+   "photo_supply": 8,
    "people_fact": "candidate: queen Udayamati built it in memory of her husband; the Saraswati silted and buried it",
    "evidence": [
     "https://www.incredibleindia.gov.in/en/gujarat/patan/rani-ki-vav",
     "https://sahapedia.org/the-rani-ki-vav-stepwell-at-patan-gujarat"
    ],
-   "detail": "Commons search: 50 files, 3 allowed. The rest are CC BY-SA."
+   "detail": "Commons search 'Rani ki Vav Patan stepwell': 8 files on CC0 / CC BY 2.0 / CC BY 4.0, all of the stepwell and its sculpture. Enough for six scenes.",
+   "photos_found": [
+    "GJA25-51-Rani ki vav Sculptures on right at first level down.jpg (CC BY 4.0)",
+    "Gods and damsels, Rani ki vav (15778244724).jpg (CC BY 2.0)",
+    "Sculpture, Rani ki vav (16399794632).jpg (CC BY 2.0)",
+    "Sculptures at Rani ki Vav (16399796362).jpg (CC BY 2.0)",
+    "Sculptures at Rani ki Vav (16400716655).jpg (CC BY 2.0)",
+    "Sculptures in Rani ki vav 03.jpg (CC0)"
+   ]
   },
   "52-kudankulam-nuclear-power-plant": {
    "wall": "no licensed photo supply",
@@ -29,7 +38,8 @@
     "https://frontline.thehindu.com/science-and-technology/article30177242.ece",
     "https://www.hindustantimes.com/india-news/a-decade-on-kudankulam-nuclear-plant-protesters-say-still-face-ordeal-101654455406226.html"
    ],
-   "detail": "Commons category: 8 files, none allowed."
+   "detail": "Commons category: 8 files, none allowed.",
+   "looked": "Commons category (8 files, 0 allowed) and search (5 allowed: an EU PDF, two books, one Modi/Putin/Jayalalithaa video-call photograph which is excluded as political). NPCIL's own Media Gallery states no reuse terms, so not usable."
   },
   "56-ranaghat-krishnanagar-city-lalgola-line": {
    "wall": "no licensed photo supply",
@@ -39,7 +49,8 @@
     "https://www.millenniumpost.in/",
     "https://bangla.aajtak.in/"
    ],
-   "detail": "Commons Lalgola category: 5 files, 2 allowed."
+   "detail": "Commons Lalgola category: 5 files, 2 allowed.",
+   "looked": "Commons Ranaghat, Lalgola and Krishnanagar City. 4 usable station photographs, the rest of the allowed hits are temples and houses. Short of six on-subject."
   },
   "58-jaitapur-nuclear-power-project": {
    "wall": "no licensed photo supply",
@@ -49,7 +60,8 @@
     "https://www.thehindu.com/news/national/fisherfolk-join-the-fight-against-nuclear-plant-in-jaitapur/article3101606.ece",
     "https://tni.org/en/article/people-vs-nuclear-power-in-jaitapur-maharashtra"
    ],
-   "detail": "Commons Jaitapur category: 0 files."
+   "detail": "Commons Jaitapur category: 0 files.",
+   "looked": "Commons category (0 files) and search (3 allowed: a minister's press conference, a nuclear icon SVG, an EU PDF). Nothing of the site."
   },
   "61-uttarakhand-tunnel-rescue": {
    "wall": "no licensed photo supply",
@@ -59,7 +71,8 @@
     "https://www.reuters.com/world/india/rat-miners-rescue-how-trapped-india-tunnel-workers-were-saved-2023-11-28/",
     "https://apnews.com/article/india-uttarakhand-rescue-41-workers-trapped-tunnel-1067e281a4ceff40b03c498bd0070063"
    ],
-   "detail": "Commons has no licensed photograph of the Silkyara tunnel or the rescue; news photographs are agency copyright."
+   "detail": "Commons has no licensed photograph of the Silkyara tunnel or the rescue; news photographs are agency copyright.",
+   "looked": "Commons searches for Silkyara and the rescue (0 allowed). NHAI site states no reuse terms. News photographs are agency copyright."
   },
   "62-chennai-international-airport": {
    "wall": "no licensed photo supply",
@@ -69,7 +82,8 @@
     "https://www.thehindu.com/news/cities/chennai/",
     "https://www.newindianexpress.com/"
    ],
-   "detail": "Commons category: 67 files, 4 allowed."
+   "detail": "Commons category: 67 files, 4 allowed.",
+   "looked": "Commons category (67 files, 4 allowed) and search (3 usable: terminal exterior CC BY 2.5, cargo terminal CC BY 3.0, Nataraja statue CC BY 3.0). Three of six."
   },
   "51-kochi-metro": {
    "wall": "clearable now",
