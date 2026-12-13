@@ -1,0 +1,66 @@
+{
+ "settings": {
+  "model": "bulbul:v3",
+  "speaker": "shubh",
+  "language": "hi-IN",
+  "pace": 0.92,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "चाँद के उस हिस्से में उतरना सबसे कठिन था।",
+   "duration": 2.665,
+   "kind": "narration",
+   "sha256": "de3105df012bc769188cb8ddc59bb7f1b3d954f991868022f5484956460e38da"
+  },
+  {
+   "text": "वहाँ का दक्षिण ध्रुव दुनिया भर के लिए पहेली था।",
+   "duration": 2.57,
+   "kind": "narration",
+   "sha256": "0bb841c0c0228570f3a2863c3ed18bf4cc2d7a10d39bd6ec99a732eb5550dd48"
+  },
+  {
+   "text": "वैज्ञानिकों ने इस चुनौती को स्वीकार किया।",
+   "duration": 2.094,
+   "kind": "narration",
+   "sha256": "8640ec7b46ff4e9e2b7db3ec2f05916f6abe46a85cf729a40a5e1909efc03508"
+  },
+  {
+   "text": "भारतीय वैज्ञानिकों ने वहाँ तक पहुँचने की ठान ली थी।",
+   "duration": 2.941,
+   "kind": "narration",
+   "sha256": "1c629fc56190679637a95f24561669ab2cfa4e29c3b712fe05df24754122e11f"
+  },
+  {
+   "text": "विक्रम लैंडर ने चंद्रमा की सतह पर नया इतिहास रचा।",
+   "duration": 3.034,
+   "kind": "narration",
+   "sha256": "5358da7bb8197cee5f68fd0efa4dac6bc71971273b88dfd688034ca78911db0f"
+  },
+  {
+   "text": "इंजनों की मदद से उसने 3 सितंबर को एक हॉप प्रयोग किया।",
+   "duration": 3.684,
+   "kind": "narration",
+   "sha256": "d4aab13a356c0982acc80d206ac932b1d5e077e3507877d78765086e31195b4d"
+  },
+  {
+   "text": "इस प्रयोग में वह 40 cm ऊपर उठकर थोड़ा आगे बढ़ा।",
+   "duration": 3.32,
+   "kind": "narration",
+   "sha256": "6429f8f1bfd03efd87de57ba642a99d2db156bb091abced07ced1582ef4b6e8a"
+  },
+  {
+   "text": "इस छोटी सी छलांग ने बड़े अंतरिक्ष अभियानों की राह खोली।",
+   "duration": 3.591,
+   "kind": "narration",
+   "sha256": "539b6c5820b93149dc16f015bbb4cea4b7aee05c5bc991f44ab9e33494724c89"
+  },
+  {
+   "text": "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।",
+   "duration": 5.168,
+   "kind": "end_card",
+   "audio": "content/assets/outro_closer.wav",
+   "sha256": "5167c6071ef3172bbe1736a8f799c846c6b291247961f637128a64f89292ceca"
+  }
+ ]
+}

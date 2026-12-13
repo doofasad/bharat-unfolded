@@ -1,6 +1,19 @@
 {
   "episodes": [
     {
+      "slug": "28-chandrayaan-3",
+      "title": "Chandrayaan-3: The Landing at the Moon's South Pole",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-12T17:03:17+05:30",
+        "reviewed": "2026-12-12T17:03:17+05:30",
+        "voiced": "2026-12-13T20:28:25+05:30",
+        "built": null,
+        "posted": null
+      }
+    },
+    {
       "slug": "12-tehri-dam",
       "title": "Tehri Dam: India's Tallest Dam",
       "status": "blocked",
@@ -374,19 +387,6 @@
       },
       "reason": "Claim about earlier warship purchases has no source",
       "blocked_stage": "reviewed"
-    },
-    {
-      "slug": "28-chandrayaan-3",
-      "title": "Chandrayaan-3: The Landing at the Moon's South Pole",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": "2026-12-12T17:03:17+05:30",
-        "reviewed": "2026-12-12T17:03:17+05:30",
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
     },
     {
       "slug": "27-mumbai-coastal-road",
