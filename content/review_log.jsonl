@@ -63,3 +63,6 @@
 {"at": "2026-12-13T11:56:19+05:30", "episode": "39-bandra-worli-sea-link", "attempt": 1, "score": 90, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"photo_repeat": 10}, "model": "sarvam-105b"}
 {"at": "2026-12-13T11:56:22+05:30", "episode": "39-bandra-worli-sea-link", "attempt": 2, "score": 82, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"photo_repeat": 10, "model:spec": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-13T11:56:25+05:30", "episode": "39-bandra-worli-sea-link", "attempt": 3, "score": 74, "verdict": "fail", "hard": ["model:unsupported"], "soft": {"photo_repeat": 10, "model:dry": 8, "model:spec": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-13T12:35:45+05:30", "episode": "40-kailasa-temple-ellora", "attempt": 1, "score": 39, "verdict": "fail", "hard": ["spec_sheet"], "soft": {"spec_line": 30, "dry_script": 15, "model:spec": 16}, "model": "gemma4"}
+{"at": "2026-12-13T12:35:50+05:30", "episode": "40-kailasa-temple-ellora", "attempt": 2, "score": 49, "verdict": "fail", "hard": ["spec_sheet", "model:unsupported", "model:unsupported"], "soft": {"spec_line": 20, "dry_script": 15, "model:spec": 16}, "model": "sarvam-105b"}
+{"at": "2026-12-13T12:35:53+05:30", "episode": "40-kailasa-temple-ellora", "attempt": 3, "score": 69, "verdict": "fail", "hard": [], "soft": {"dry_script": 15, "model:spec": 16}, "model": "sarvam-105b"}

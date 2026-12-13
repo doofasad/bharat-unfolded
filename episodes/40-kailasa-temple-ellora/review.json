@@ -1,0 +1,194 @@
+{
+ "episode": "40-kailasa-temple-ellora",
+ "verdict": "fail",
+ "score": 69,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-13T12:35:53+05:30",
+ "script_sha": "1629b43be625b3fe",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script successfully establishes the brief's angle of carving downward from the top in the first half, but the final two lines drift into dry specifications of measurements without human context or stakes."
+ },
+ "deductions": {
+  "dry_script": 15,
+  "model:spec": 16
+ },
+ "flags": [
+  {
+   "line": 0,
+   "kind": "dry_script",
+   "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+  },
+  {
+   "line": 7,
+   "kind": "model:spec",
+   "why": "Recites measurements (82 m, 46 m) without context of who did it or why it matters, functioning as a spec sheet line."
+  },
+  {
+   "line": 8,
+   "kind": "model:spec",
+   "why": "Recites the 32.6 m measurement without context of the people or the challenge, functioning as a spec sheet line."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 39,
+   "verdict": "fail",
+   "deductions": {
+    "spec_line": 30,
+    "dry_script": 15,
+    "model:spec": 16
+   },
+   "hard": [
+    "spec_sheet"
+   ],
+   "model": {
+    "model": "gemma4",
+    "summary": "The script is factually accurate and follows the angle, but the final two lines are specification-heavy."
+   },
+   "flags": [
+    {
+     "line": 2,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: एलोरा की गुफाओं में 34 अद्भुत स्थल मौजूद हैं"
+    },
+    {
+     "line": 3,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इनमें से Cave 16 एक ऐसा विशाल आश्चर्य है"
+    },
+    {
+     "line": 7,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इस courtyard का माप 82 m लंबा और 46 m चौड़ा है"
+    },
+    {
+     "line": 8,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इसकी ऊँचाई courtyard के तल से 32.6 m ऊंची है"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 4 measurement-only line(s) including a run of them"
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line consists entirely of measurements (length and width)."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "The line consists entirely of a measurement (height)."
+    }
+   ],
+   "script_sha": "ca70bbd8f1fe0244",
+   "at": "2026-12-13T12:35:45+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 49,
+   "verdict": "fail",
+   "deductions": {
+    "spec_line": 20,
+    "dry_script": 15,
+    "model:spec": 16
+   },
+   "hard": [
+    "spec_sheet",
+    "model:unsupported",
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 3 and 6 introduce unsupported claims, while lines 7 and 8 are dry specification sheets of measurements."
+   },
+   "flags": [
+    {
+     "line": 2,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: एलोरा की गुफाओं में 34 अद्भुत स्थल मौजूद हैं"
+    },
+    {
+     "line": 3,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इनमें से Cave 16 एक ऐसा विशाल आश्चर्य है"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 2 measurement-only line(s) including a run of them"
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    },
+    {
+     "line": 3,
+     "kind": "model:unsupported",
+     "why": "The fact states it is Cave 16, but does not support the superlative 'विशाल आश्चर्य' (huge wonder)."
+    },
+    {
+     "line": 6,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention the absence of mortar or bricks; this is an unsupported claim."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line strings together measurements (82 m by 46 m) without explaining what happened, who it affected, or why it matters."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "The line strings together a measurement (32.6 m) without explaining what happened, who it affected, or why it matters."
+    }
+   ],
+   "script_sha": "9d5124c4274136b8",
+   "at": "2026-12-13T12:35:50+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 69,
+   "verdict": "fail",
+   "deductions": {
+    "dry_script": 15,
+    "model:spec": 16
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script successfully establishes the brief's angle of carving downward from the top in the first half, but the final two lines drift into dry specifications of measurements without human context or stakes."
+   },
+   "flags": [
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "Recites measurements (82 m, 46 m) without context of who did it or why it matters, functioning as a spec sheet line."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "Recites the 32.6 m measurement without context of the people or the challenge, functioning as a spec sheet line."
+    }
+   ],
+   "script_sha": "1629b43be625b3fe",
+   "at": "2026-12-13T12:35:53+05:30"
+  }
+ ]
+}

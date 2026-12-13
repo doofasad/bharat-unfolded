@@ -1,0 +1,90 @@
+{
+ "scale": 2,
+ "title": "Kailasa Temple: A Temple Carved from One Rock | Bharat Unfolded #Shorts",
+ "angle": "Carvers started at the top of a basalt hill and cut downward into a temple",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The top of the Kailasa temple stands 32.6 m above the courtyard cut around it",
+   "value": "32.6",
+   "unit": "m",
+   "short": "ऊंचाई",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://artincontext.org/kailasa-temple-at-ellora/",
+     "publisher": "Art in Context",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Its courtyard measures 82 m by 46 m",
+   "value": "82",
+   "unit": "m",
+   "short": "आंगन",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://artincontext.org/kailasa-temple-at-ellora/",
+     "publisher": "Art in Context",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It is Cave 16, the largest of the 34 cave temples at Ellora",
+   "value": "34",
+   "unit": "",
+   "short": "गुफाएं",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://whc.unesco.org/en/list/243/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "ellora_cave_16_kailasa_temple.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ellora_Cave_16_Kailasa_Temple.jpg",
+   "author": "Shishirdasika",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "ellora_caves_india_kailasa_temple.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ellora_Caves%2C_India%2C_Kailasa_Temple.jpg",
+   "author": "Vyacheslav Argenberg",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "kailasa_ellora.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kailasa_Ellora.jpg",
+   "author": "Shishirdasika",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
