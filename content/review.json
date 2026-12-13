@@ -205,6 +205,15 @@
    "approved_by": "gates",
    "note": "queued by the gates: validate, reviewer, sources, photos",
    "script_sha": "1efac77729dc9f65"
+  },
+  {
+   "dir": "episodes/43-pslv-c37-104-satellites",
+   "title": "PSLV-C37: 104 Satellites on One Rocket | Bharat Unfolded #Shorts",
+   "status": "approved",
+   "approved_at": "2026-12-13T15:24:44+05:30",
+   "approved_by": "gates",
+   "note": "queued by the gates: validate, reviewer, sources, photos",
+   "script_sha": "5f071b28c1faa2ce"
   }
  ]
 }

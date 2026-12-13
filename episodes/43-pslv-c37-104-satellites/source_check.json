@@ -1,0 +1,74 @@
+{
+ "checked_at": "2026-12-13T09:54:38Z",
+ "facts": [
+  {
+   "claim": "On 15 February 2017 PSLV-C37 launched 104 satellites in a single flight",
+   "value": "104",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.isro.gov.in/SuccessfullyLaunches104.html",
+     "outcome": "corroborated",
+     "detail": "found: 104"
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/ISRO-launches-104-satellites-in-one-go-creates-history/article17305373.ece",
+     "outcome": "corroborated",
+     "detail": "found: 104"
+    }
+   ]
+  },
+  {
+   "claim": "The main satellite, Cartosat-2 series, weighed 714 kg",
+   "value": "714",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.thehindu.com/news/national/ISRO-launches-104-satellites-in-one-go-creates-history/article17305373.ece",
+     "outcome": "corroborated",
+     "detail": "found: 714 kg, 714"
+    },
+    {
+     "url": "https://indianexpress.com/article/india/isro-successfully-launches-104-satellites-breaks-russias-record-4525879/",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "claim": "The total weight of all 104 satellites on board was 1,378 kg",
+   "value": "1,378",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.isro.gov.in/SuccessfullyLaunches104.html",
+     "outcome": "corroborated",
+     "detail": "found: 1378"
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/ISRO-launches-104-satellites-in-one-go-creates-history/article17305373.ece",
+     "outcome": "corroborated",
+     "detail": "found: 1,378, 1,378 kg"
+    }
+   ]
+  },
+  {
+   "claim": "96 of the co-passenger satellites were from the United States",
+   "value": "96",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.isro.gov.in/SuccessfullyLaunches104.html",
+     "outcome": "corroborated",
+     "detail": "found: 96"
+    },
+    {
+     "url": "https://indianexpress.com/article/india/isro-successfully-launches-104-satellites-breaks-russias-record-4525879/",
+     "outcome": "blocked",
+     "detail": "HTTP 403"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}

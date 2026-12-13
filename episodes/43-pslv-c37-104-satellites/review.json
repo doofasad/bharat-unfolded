@@ -1,0 +1,300 @@
+{
+ "episode": "43-pslv-c37-104-satellites",
+ "verdict": "pass",
+ "score": 82,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-13T15:24:35+05:30",
+ "script_sha": "e66d3bb40d33de5b",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script accurately recites the verified facts but fails to deliver the brief's human or surprising angle, making the final line dry."
+ },
+ "deductions": {
+  "photo_repeat": 10,
+  "model:dry": 8
+ },
+ "flags": [
+  {
+   "line": 3,
+   "kind": "photo_repeat",
+   "why": "scene 3 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 1"
+  },
+  {
+   "line": 4,
+   "kind": "photo_repeat",
+   "why": "scene 4 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 2"
+  },
+  {
+   "line": 5,
+   "kind": "photo_repeat",
+   "why": "scene 5 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 3"
+  },
+  {
+   "line": 6,
+   "kind": "photo_repeat",
+   "why": "scene 6 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 4"
+  },
+  {
+   "line": 7,
+   "kind": "photo_repeat",
+   "why": "scene 7 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 5"
+  },
+  {
+   "line": 8,
+   "kind": "photo_repeat",
+   "why": "scene 8 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 6"
+  },
+  {
+   "line": 8,
+   "kind": "model:dry",
+   "why": "Lists a technical achievement (precise trajectory) without explaining the difficulty, the people involved, or the stakes of the brief's angle."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 28,
+   "verdict": "fail",
+   "deductions": {
+    "spec_line": 30,
+    "photo_repeat": 10,
+    "model:spec": 24,
+    "model:dry": 8
+   },
+   "hard": [
+    "spec_sheet",
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 1, 4, 5, 6, and 7 introduce unsupported premises or act as dry specification sheets, while line 8 is dry because it misses the brief's angle of the single-sequence release."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इस एक सिंगल फ्लाइट में कुल 104 satellites छोड़े गए"
+    },
+    {
+     "line": 5,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इनमें मुख्य सैटेलाइट Cartosat-2 series का वजन 714 kg था"
+    },
+    {
+     "line": 6,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: सभी 104 satellites का कुल वजन 1,378 kg दर्ज किया गया"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 3 measurement-only line(s) including a run of them"
+    },
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 6"
+    },
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The brief's angle is about 104 satellites on one rocket; this line claims it was previously impossible to send so many satellites in one flight, which is an unsupported premise."
+    },
+    {
+     "line": 4,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the measurement of 104 satellites released in a single flight, acting as a specification sheet."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the measurement of 714 kg for the main satellite's weight."
+    },
+    {
+     "line": 6,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the measurement of 1,378 kg for the total weight."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the measurement of 96 co-passenger satellites from the US."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "The line states that placing so many payloads in the designated orbit was a challenge, but it lacks the human element, the specific obstacle, or the surprise of the brief's angle (releasing them in a single sequence)."
+    }
+   ],
+   "script_sha": "1c1868e429064341",
+   "at": "2026-12-13T15:24:27+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 36,
+   "verdict": "fail",
+   "deductions": {
+    "spec_line": 30,
+    "photo_repeat": 10,
+    "model:spec": 16,
+    "model:dry": 8
+   },
+   "hard": [
+    "spec_sheet"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately narrates the PSLV-C37 mission details but drops into dry, spec-like lines when reciting total weight and the number of US satellites, and ends on a dry note without delivering the brief's angle of a single sequence release."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: वैज्ञानिकों ने एक ही उड़ान में कुल 104 satellites छोड़े"
+    },
+    {
+     "line": 5,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इस अभियान में मुख्य सैटेलाइट Cartosat-2 series शामिल था"
+    },
+    {
+     "line": 6,
+     "kind": "spec_line",
+     "why": "this line only delivers a measurement: इन सभी 104 satellites का कुल वजन 1,378 kg था"
+    },
+    {
+     "line": 0,
+     "kind": "spec_sheet",
+     "why": "the script reads as a specification sheet: 3 measurement-only line(s) including a run of them"
+    },
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 6"
+    },
+    {
+     "line": 6,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the total weight measurement of 1,378 kg without context on why it matters."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the count of 96 satellites from the US without context on why it matters."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "States the payload was delivered safely but gives no problem, obstacle, or human impact to create stakes."
+    }
+   ],
+   "script_sha": "f16a35cf6b605a74",
+   "at": "2026-12-13T15:24:32+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 82,
+   "verdict": "pass",
+   "deductions": {
+    "photo_repeat": 10,
+    "model:dry": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately recites the verified facts but fails to deliver the brief's human or surprising angle, making the final line dry."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 6"
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "Lists a technical achievement (precise trajectory) without explaining the difficulty, the people involved, or the stakes of the brief's angle."
+    }
+   ],
+   "script_sha": "e66d3bb40d33de5b",
+   "at": "2026-12-13T15:24:35+05:30"
+  }
+ ]
+}
