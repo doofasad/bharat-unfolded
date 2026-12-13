@@ -33,3 +33,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "final-${{ inputs.episode }}", path: "episodes/${{ inputs.episode }}/final.mp4"}
+      # The dashboard reads the queue, so a stage that is not stamped is invisible there.
+      - name: Record the built stage
+        if: success()
+        run: |
+          python3 tools/episode_state.py stage "episodes/${{ inputs.episode }}" built
+          git add content/queue.json
+          bash tools/persist_git.sh "built: ${{ inputs.episode }}"
