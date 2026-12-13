@@ -1,0 +1,127 @@
+[
+ {
+  "photo": "nongriat_living_root_bridges_2.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Arshiya Urveeja Bose (CC BY 2.0)",
+  "overlay": {
+   "type": "title",
+   "main": "जीवित जड़ों के पुल",
+   "sub": "मेघालय"
+  }
+ },
+ {
+  "photo": "a_double_decker_living_bridge_in_meghala.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Vinayak Hegde (CC BY 2.0)"
+ },
+ {
+  "photo": "nongriat_living_root_bridges_2.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Arshiya Urveeja Bose (CC BY 2.0)"
+ },
+ {
+  "photo": "a_double_decker_living_bridge_in_meghala.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Vinayak Hegde (CC BY 2.0)"
+ },
+ {
+  "photo": "nongriat_living_root_bridges_2.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Arshiya Urveeja Bose (CC BY 2.0)"
+ },
+ {
+  "photo": "a_double_decker_living_bridge_in_meghala.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Vinayak Hegde (CC BY 2.0)"
+ },
+ {
+  "photo": "nongriat_living_root_bridges_2.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Arshiya Urveeja Bose (CC BY 2.0)",
+  "overlay": {
+   "type": "stamp",
+   "text": "प्रकृति"
+  }
+ },
+ {
+  "photo": "a_double_decker_living_bridge_in_meghala.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Vinayak Hegde (CC BY 2.0)"
+ },
+ {
+  "photo": "nongriat_living_root_bridges_2.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]

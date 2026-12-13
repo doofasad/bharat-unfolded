@@ -1,6 +1,19 @@
 {
   "episodes": [
     {
+      "slug": "45-living-root-bridges",
+      "title": "Living Root Bridges: Bridges That Grow",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-13T17:11:11+05:30",
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
       "slug": "44-lonar-crater-lake",
       "title": "Lonar Crater: A Meteor Lake in Basalt",
       "status": "blocked",
@@ -678,19 +691,6 @@
     {
       "slug": "26-zojila-tunnel",
       "title": "Zojila Tunnel: The Road That Never Closes",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "45-living-root-bridges",
-      "title": "Living Root Bridges: Bridges That Grow",
       "status": "proposed",
       "stages": {
         "proposed": "2026-12-09",

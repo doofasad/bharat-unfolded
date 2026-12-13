@@ -1,0 +1,106 @@
+{
+ "scale": 2,
+ "title": "Living Root Bridges: Bridges That Grow | Bharat Unfolded #Shorts",
+ "angle": "Khasi builders guide hanging roots across the river; over decades the living roots take over from the temporary framework",
+ "change_over_time": {
+  "before": "A sapling grows into a tree on one bank, and its aerial roots initially hang down. Builders guide the roots across a temporary bamboo framework.",
+  "after": "The roots reach and take hold on the far bank; they thicken and join into a firm living footbridge that takes over from the temporary framework.",
+  "duration": "Decades. The Meghalaya Biodiversity Board says often 15 to 25 years to develop into a firm bridge; not an exact build time for Nongriat."
+ },
+ "format": "E",
+ "facts": [
+  {
+   "claim": "Builders guide the aerial roots of the living rubber fig across a temporary framework, commonly bamboo.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6706416/",
+     "publisher": "Scientific Reports",
+     "quote": "aerial roots (referred to herein also as"
+    },
+    {
+     "url": "https://megbiodiversity.nic.in/living-root-bridges",
+     "publisher": "Meghalaya Biodiversity Board",
+     "quote": "grow horizontally through the tunnels of hollowed betel nut trunks or bamboos"
+    }
+   ]
+  },
+  {
+   "claim": "Over decades the roots take over as a firm living bridge. The Meghalaya Biodiversity Board puts typical firm-bridge development at 15 to 25 years.",
+   "value": "15 to 25",
+   "unit": "years",
+   "short": "जड़ों का पुल",
+   "sources": [
+    {
+     "url": "https://megbiodiversity.nic.in/living-root-bridges",
+     "publisher": "Meghalaya Biodiversity Board",
+     "quote": "often around 15 to 25 years"
+    },
+    {
+     "url": "https://www.bbc.com/future/article/20211117-how-indias-living-bridges-could-transform-architecture",
+     "publisher": "BBC Future",
+     "quote": "Building these bridges takes decades of work."
+    }
+   ]
+  },
+  {
+   "claim": "Some existing bridges are believed to be more than a century old. Residents estimate an old Nongriat bridge at about 200 years in the study; there is no precise construction date.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6706416/",
+     "publisher": "Scientific Reports",
+     "quote": "is estimated to be ca. 200 years old"
+    },
+    {
+     "url": "https://whc.unesco.org/en/tentativelists/6606/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": "these community-based structures have withstood extreme rainfall related disaster events for centuries"
+    }
+   ]
+  },
+  {
+   "claim": "Nongriat has a double-decker living-root bridge, with one crossing above another.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.csmonitor.com/World/Asia-South-Central/2022/0608/Indigenous-ingenuity-India-s-living-bridges-inspire-architects",
+     "publisher": "Christian Science Monitor",
+     "quote": "the double-decker bridge in Nongriat village"
+    },
+    {
+     "url": "https://www.bbc.com/future/article/20211117-how-indias-living-bridges-could-transform-architecture",
+     "publisher": "BBC Future",
+     "quote": "creating a second bridge over the first"
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "nongriat_living_root_bridges_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Living_root_bridges,_Nongriat_village,_Meghalaya2.jpg",
+   "author": "Arshiya Urveeja Bose",
+   "licence": "CC BY 2.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "a_double_decker_living_bridge_in_meghala.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_double_decker_living_bridge_in_Meghalaya,_December_2011.jpg",
+   "author": "Vinayak Hegde",
+   "licence": "CC BY 2.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
