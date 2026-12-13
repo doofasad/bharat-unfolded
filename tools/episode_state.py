@@ -47,6 +47,19 @@ def find(q, directory):
     return next((row for row in q['episodes'] if row['dir'] == key(directory)), None)
 
 
+def post_hold(directory):
+    """The reason this episode's post is held, or None. Same file tools/post.py refuses on."""
+    path = Path('content/post-hold.json')
+    if not path.is_file():
+        return None
+    try:
+        rows = json.loads(path.read_text(encoding='utf-8')).get('episodes', {})
+    except ValueError:
+        return None
+    slug = Path(directory).name
+    return rows.get(slug) or rows.get('episodes/' + slug)
+
+
 def digest(directory):
     return hashlib.sha256((Path(key(directory)) / 'script.json').read_bytes()).hexdigest()
 
@@ -111,6 +124,16 @@ def cli():
     elif cmd == 'next-build':
         rows = [e for e in q['episodes'] if eligible(e)]
         rows.sort(key=lambda e: e['stages']['reviewed'])
+        # content/next-episode pins the next build to one slug, for the times a particular episode
+        # has to go out tonight rather than whichever is oldest. It only reorders the pick: every
+        # gate still runs, and a pinned row that is not eligible, clean, unheld or SHA-matching is
+        # ignored rather than forced.
+        pin = Path('content/next-episode')
+        if pin.is_file():
+            wanted = pin.read_text(encoding='utf-8').strip()
+            if wanted:
+                rows.sort(key=lambda e: 0 if e['dir'] == key(wanted) else 1)
+
         if len(args) > 1:
             rows = [e for e in rows if e['dir'] == key(args[1])]
         refused = []
@@ -128,6 +151,12 @@ def cli():
             # already carries is what Gate 4 refuses, and that refusal used to arrive after the
             # spend (12 Tehri Dam, 13 Dec 2026). A refused episode is blocked with its own reason
             # rather than skipped quietly, and the next candidate is tried.
+            held = post_hold(e['dir'])
+            if held:
+                # A post hold is a decision about this episode's images or its owner's answer, so
+                # building it would spend a voice and a render to arrive at a refused post.
+                refused.append('%s: post held (%s)' % (e['dir'], held))
+                continue
             dirty = licence_policy.block_reason(e['dir'])
             if dirty:
                 block(e['dir'], dirty, 'voiced')
