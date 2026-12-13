@@ -80,3 +80,4 @@
 {"at": "2026-12-13T17:17:57+05:30", "episode": "45-living-root-bridges", "attempt": 1, "score": 76, "verdict": "fail", "hard": [], "soft": {"model:dry": 8, "model:spec": 8, "model:flat": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-13T17:18:00+05:30", "episode": "45-living-root-bridges", "attempt": 2, "score": 92, "verdict": "pass", "hard": [], "soft": {"model:dry": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-13T18:10:21+05:30", "episode": "48-kolkata-underwater-metro", "attempt": 1, "score": 92, "verdict": "pass", "hard": [], "soft": {"model:dry": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-13T18:19:58+05:30", "episode": "49-rani-ki-vav", "attempt": 1, "score": 84, "verdict": "pass", "hard": [], "soft": {"model:spec": 16}, "model": "sarvam-105b"}

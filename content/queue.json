@@ -469,8 +469,10 @@
    "status": "proposed",
    "stages": {
     "proposed": "2026-12-09",
-    "written": "2026-12-13T18:19:55+05:30"
-   }
+    "written": "2026-12-13T18:19:55+05:30",
+    "reviewed": "2026-12-13T18:20:52+05:30"
+   },
+   "approved_script_sha256": "e91d806e2ab4b55be1e633c1539efbc54d5fbcbdc4f9d1aa3a6263f9b400e124"
   },
   {
    "dir": "episodes/50-mangalyaan",

@@ -1,0 +1,58 @@
+{
+ "episode": "49-rani-ki-vav",
+ "verdict": "pass",
+ "score": 84,
+ "pass_score": 80,
+ "attempt": 1,
+ "reviewed_at": "2026-12-13T18:19:58+05:30",
+ "script_sha": "e130806f68d8e1d2",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script is factually accurate but suffers from a flat middle section where lines 2 and 4 recite structural properties without narrative stakes, making it read like a specification sheet."
+ },
+ "deductions": {
+  "model:spec": 16
+ },
+ "flags": [
+  {
+   "line": 2,
+   "kind": "model:spec",
+   "why": "The line exists only to deliver the measurement of seven levels without connecting it to a problem, a person, or a narrative stake."
+  },
+  {
+   "line": 4,
+   "kind": "model:spec",
+   "why": "The line lists a property (hundreds of sculptures on stairs and walls) without narrative context, acting as a specification sheet entry."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 84,
+   "verdict": "pass",
+   "deductions": {
+    "model:spec": 16
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script is factually accurate but suffers from a flat middle section where lines 2 and 4 recite structural properties without narrative stakes, making it read like a specification sheet."
+   },
+   "flags": [
+    {
+     "line": 2,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the measurement of seven levels without connecting it to a problem, a person, or a narrative stake."
+    },
+    {
+     "line": 4,
+     "kind": "model:spec",
+     "why": "The line lists a property (hundreds of sculptures on stairs and walls) without narrative context, acting as a specification sheet entry."
+    }
+   ],
+   "script_sha": "e130806f68d8e1d2",
+   "at": "2026-12-13T18:19:58+05:30"
+  }
+ ]
+}

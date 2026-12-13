@@ -1,0 +1,125 @@
+{
+ "checked_at": "2026-12-13T12:50:04Z",
+ "facts": [
+  {
+   "claim": "Rani-ki-Vav in Patan, Gujarat has seven levels of stairs",
+   "value": "seven",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://whc.unesco.org/en/list/922/",
+     "outcome": "corroborated",
+     "detail": "found: seven"
+    },
+    {
+     "url": "https://www.cyark.org/projects/rani-ki-vav/in-depth",
+     "outcome": "corroborated",
+     "detail": "found: seven"
+    }
+   ]
+  },
+  {
+   "claim": "It carries more than 500 principal sculptures and over 1,000 minor ones",
+   "value": "500",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://whc.unesco.org/en/list/922/",
+     "outcome": "corroborated",
+     "detail": "found: 500"
+    },
+    {
+     "url": "https://www.cyark.org/projects/rani-ki-vav/in-depth",
+     "outcome": "corroborated",
+     "detail": "found: 500"
+    }
+   ]
+  },
+  {
+   "claim": "It was built in the 11th century as a memorial",
+   "value": "11th",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://whc.unesco.org/en/list/922/",
+     "outcome": "corroborated",
+     "detail": "found: 11th"
+    },
+    {
+     "url": "https://patan.nic.in/tourist-place/rani-ki-vav-patan/",
+     "outcome": "corroborated",
+     "detail": "found: 11th"
+    }
+   ]
+  },
+  {
+   "claim": "It was built in the 11th century as a memorial to a king.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://whc.unesco.org/en/list/922/",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.incredibleindia.gov.in/en/gujarat/patan/rani-ki-vav",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "The Saraswati changed course, flooded the stepwell and buried it for centuries.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.thehindu.com/features/kids/queen-of-wells/article6245357.ece",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.livehistoryindia.com/story/monuments/ran-ki-vav",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "It descends seven levels and carries hundreds of sculptures.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://whc.unesco.org/en/list/922/",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://gtbooking.gujarattourism.com/north-zone/patan/rani-ki-vav.html",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "The Archaeological Survey of India cleared the silt and restored it in the 1980s.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.thehindu.com/features/kids/queen-of-wells/article6245357.ece",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.livehistoryindia.com/story/monuments/ran-ki-vav",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}
