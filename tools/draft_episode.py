@@ -245,6 +245,11 @@ def writer_prompt(seed, feedback=None):
         "Return the 9 lines, or the exact subject flag if no fact gives a change."
         % (seed.get("title_main", ""), seed.get("angle", ""), facts)
     )
+    change = seed.get("change_over_time") or {}
+    if change:
+        user += ("\n\nSourced change to build around (check against the numbered facts): "
+                 "Before: %s After: %s Elapsed: %s" %
+                 (change.get("before", ""), change.get("after", ""), change.get("duration", "")))
     if feedback:
         user += (
             "\n\nThe previous draft failed these checks: %s\nRewrite all nine lines and fix every point. "
@@ -562,6 +567,7 @@ def main():
         "title": seed["title"],
         # the brief's angle travels with the episode so the reviewer can check the script delivers it
         "angle": seed.get("angle", ""),
+        "change_over_time": seed.get("change_over_time", {}),
         "format": seed.get("format", "E"),
         "facts": seed["facts"],
         "photos": seed["photos"],

@@ -30,6 +30,7 @@ XLSX = os.path.join(ROOT, "content", "seeds.xlsx")
 MUSIC = {"title": "Documentary", "author": "AtlasAudio", "licence": "Pixabay Content License"}
 ALLOWED_LICENCE = ("cc0", "cc by", "public domain", "godl")
 SLUG = re.compile(r"^\d{2}-[a-z0-9]+(-[a-z0-9]+)*$")
+CHANGE = ("change_before", "change_after", "change_duration")
 TABLES = {"episodes": "episodes.csv", "facts": "facts.csv", "photos": "photos.csv"}
 
 
@@ -92,6 +93,9 @@ def check_episode(row, facts, photos):
     for key in ("title", "title_main", "pillar", "angle"):
         if not row.get(key):
             bad.append("%s: missing %s" % (slug, key))
+    for key in CHANGE:
+        if not row.get(key):
+            bad.append("%s: missing required %s" % (slug, key))
     if len(facts) < 3:
         bad.append("%s: needs at least 3 facts, has %d" % (slug, len(facts)))
     if len(photos) < 2:
@@ -174,6 +178,7 @@ def main():
             "title_main": row["title_main"],
             "title_sub": row.get("title_sub", ""),
             "angle": row["angle"],
+            "change_over_time": {k.removeprefix("change_"): row[k] for k in CHANGE},
             "stamp": row.get("stamp", ""),
             "format": "E",
             "facts": [

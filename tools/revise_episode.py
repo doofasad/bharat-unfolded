@@ -66,6 +66,7 @@ def main():
         "title": meta.get("title", ""),
         "title_main": meta.get("title", ""),
         "angle": meta.get("angle") or "",
+        "change_over_time": meta.get("change_over_time") or {},
         "facts": meta.get("facts") or [],
         "photos": meta.get("photos") or [],
     }

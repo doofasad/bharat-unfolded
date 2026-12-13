@@ -1,6 +1,6 @@
 # Bharat Unfolded - seed template for any AI
 
-Paste everything below the line into ChatGPT, Claude or Gemini, add the topic you want, and
+Give everything below the line to Wabi, add the topic you want, and
 you get rows in the exact shape the sheet needs. The same checks run on every row, so a row
 written by another AI is treated exactly like one written by hand.
 
@@ -19,15 +19,19 @@ For the topic I give you, produce three CSV blocks with exactly these headers.
 
 **1. episodes** (one row)
 ```
-slug,status,pillar,title,title_main,title_sub,angle,stamp,added_by,added_on
+slug,status_deprecated_use_queue_json,pillar,title,title_main,title_sub,angle,stamp,added_by,added_on,change_before,change_after,change_duration
 ```
 - `slug`: NN-kebab-case, for example `03-atal-tunnel`
-- `status`: always `ready`
+- `status_deprecated_use_queue_json`: leave blank. Episode state is recorded in the queue.
 - `pillar`: one of bridge, railway, tunnel, metro, dam, port, space, defence, water
 - `title`: English, under 90 characters, ends with `| Bharat Unfolded #Shorts`
 - `title_main`: the project name in Hindi (Devanagari)
 - `title_sub`: three or four Hindi words placing it (state, river, range)
-- `angle`: one English sentence on why this project is surprising
+- `angle`: one English sentence on the documented change that makes this worth watching.
+- `change_before`: the sourced starting condition or documented earlier state.
+- `change_after`: the later outcome, different from the starting condition, and sourced.
+- `change_duration`: sourced elapsed time or range. If using dates, state both, name their events, and explain the interval. A lone date or measurement is not a change.
+- Each of those three fields must be supported by the facts and their two independent sources. If any is unsupported or unavailable, do not emit a proposed seed row. Put it in the blocked candidate list with one short reason. Do not invent an interval or submit measurements in its place.
 - `stamp`: one Hindi word to print as a stamp on screen (for example चुनौती), or leave empty
 - `added_by`: your model name; `added_on`: today's date
 
@@ -36,7 +40,7 @@ slug,status,pillar,title,title_main,title_sub,angle,stamp,added_by,added_on
 slug,claim,value,unit,short,src1_url,src1_publisher,src1_quote,src2_url,src2_publisher,src2_quote
 ```
 Rules, all enforced by an automated gate:
-- Each fact is one verifiable statement with a figure where possible: length, height, cost, date, speed, capacity.
+- Each fact is one verifiable statement. Lead with the starting condition, what people did, and the outcome; add a figure only when it proves the change.
 - `value` is the figure exactly as it appears in the sources (`9.02`, `2020`, `2.08`). Leave it empty only for facts with no figure.
 - `unit` is the unit with a leading space (` km`, ` m`, ` kmph`, ` crore`), or empty.
 - `short` is a two or three word Hindi label for the on-screen counter, or empty.
@@ -79,7 +83,7 @@ slug,file,commons_page,author,licence,subject
 ## Worked example (a real episode, already published)
 
 ```
-slug,status,pillar,title,title_main,title_sub,angle,stamp,added_by,added_on
+slug,status_deprecated_use_queue_json,pillar,title,title_main,title_sub,angle,stamp,added_by,added_on,change_before,change_after,change_duration
 02-pamban-bridge,ready,bridge,Pamban Bridge: India's 100-Year Sea Bridge Gets a New Life | Bharat Unfolded #Shorts,पंबन ब्रिज,रामेश्वरम का समुद्री पुल,Two generations of engineering stand over the same sea,चुनौती,human,2026-12-08
 ```
 
