@@ -466,10 +466,13 @@
   {
    "dir": "episodes/49-rani-ki-vav",
    "title": "Rani-ki-Vav: A Stepwell Built Like an Inverted Temple | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
-   }
+   },
+   "reason": "Seed does not document a change over time",
+   "blocked_at": "2026-12-13T18:17:36+05:30",
+   "blocked_stage": "written"
   },
   {
    "dir": "episodes/50-mangalyaan",

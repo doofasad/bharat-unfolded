@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "slug": "49-rani-ki-vav",
+      "title": "Rani-ki-Vav: A Stepwell Built Like an Inverted Temple",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed does not document a change over time",
+      "blocked_stage": "written"
+    },
+    {
       "slug": "48-kolkata-underwater-metro",
       "title": "Kolkata Underwater Metro: A Train Beneath the Hooghly",
       "status": "proposed",
@@ -745,19 +760,6 @@
     {
       "slug": "47-pfbr-thorium",
       "title": "PFBR Kalpakkam: India's Fast Breeder Step",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "49-rani-ki-vav",
-      "title": "Rani-ki-Vav: A Stepwell Built Like an Inverted Temple",
       "status": "proposed",
       "stages": {
         "proposed": "2026-12-09",
