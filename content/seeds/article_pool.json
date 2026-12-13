@@ -1,39 +1,15 @@
 {
- "built_at": "2026-12-12T06:36:32+00:00",
+ "built_at": "2026-12-13T04:42:22+00:00",
  "depth": 2,
  "min_refs": 6,
  "categories": 38,
- "seconds": 651.1,
- "count": 747,
+ "seconds": 669.3,
+ "count": 674,
  "articles": [
-  {
-   "title": "Indira Gandhi International Airport",
-   "refs": 391,
-   "chars": 44514,
-   "image": true
-  },
-  {
-   "title": "Chhatrapati Shivaji Maharaj International Airport",
-   "refs": 337,
-   "chars": 51191,
-   "image": true
-  },
-  {
-   "title": "Kempegowda International Airport",
-   "refs": 306,
-   "chars": 41654,
-   "image": true
-  },
   {
    "title": "Chennai International Airport",
    "refs": 235,
    "chars": 34790,
-   "image": true
-  },
-  {
-   "title": "Rajiv Gandhi International Airport",
-   "refs": 215,
-   "chars": 31478,
    "image": true
   },
   {
@@ -43,33 +19,15 @@
    "image": true
   },
   {
+   "title": "Cochin International Airport",
+   "refs": 192,
+   "chars": 33888,
+   "image": true
+  },
+  {
    "title": "Netaji Subhas Chandra Bose International Airport",
    "refs": 191,
    "chars": 34659,
-   "image": true
-  },
-  {
-   "title": "Cochin International Airport",
-   "refs": 191,
-   "chars": 33714,
-   "image": true
-  },
-  {
-   "title": "Transport in India",
-   "refs": 172,
-   "chars": 46593,
-   "image": true
-  },
-  {
-   "title": "Urban rail transit in India",
-   "refs": 167,
-   "chars": 65988,
-   "image": true
-  },
-  {
-   "title": "Mars Orbiter Mission",
-   "refs": 157,
-   "chars": 33941,
    "image": true
   },
   {
@@ -82,24 +40,6 @@
    "title": "Swachh Bharat Mission",
    "refs": 146,
    "chars": 30022,
-   "image": true
-  },
-  {
-   "title": "Expressways of India",
-   "refs": 140,
-   "chars": 41857,
-   "image": true
-  },
-  {
-   "title": "Future of rail transport in India",
-   "refs": 135,
-   "chars": 20351,
-   "image": true
-  },
-  {
-   "title": "Power sector in Andhra Pradesh",
-   "refs": 131,
-   "chars": 49518,
    "image": true
   },
   {
@@ -127,27 +67,9 @@
    "image": true
   },
   {
-   "title": "Golden Temple",
-   "refs": 96,
-   "chars": 35133,
-   "image": true
-  },
-  {
-   "title": "Group of Monuments at Mahabalipuram",
-   "refs": 93,
-   "chars": 27341,
-   "image": true
-  },
-  {
    "title": "Tiruchirappalli International Airport",
    "refs": 91,
    "chars": 15976,
-   "image": true
-  },
-  {
-   "title": "Solar power in Gujarat",
-   "refs": 90,
-   "chars": 55210,
    "image": true
   },
   {
@@ -160,12 +82,6 @@
    "title": "Adani Ports & SEZ",
    "refs": 86,
    "chars": 12858,
-   "image": true
-  },
-  {
-   "title": "Mullaperiyar Dam",
-   "refs": 83,
-   "chars": 20422,
    "image": true
   },
   {
@@ -223,6 +139,12 @@
    "image": true
   },
   {
+   "title": "Agra Fort",
+   "refs": 64,
+   "chars": 20235,
+   "image": true
+  },
+  {
    "title": "Calicut International Airport",
    "refs": 63,
    "chars": 12933,
@@ -247,21 +169,9 @@
    "image": true
   },
   {
-   "title": "Agra Fort",
-   "refs": 61,
-   "chars": 20235,
-   "image": true
-  },
-  {
    "title": "Biju Patnaik Airport",
    "refs": 61,
    "chars": 19265,
-   "image": true
-  },
-  {
-   "title": "Ranaghat–Krishnanagar City–Lalgola line",
-   "refs": 61,
-   "chars": 14231,
    "image": true
   },
   {
@@ -280,12 +190,6 @@
    "title": "Lunar Polar Exploration Mission",
    "refs": 59,
    "chars": 9104,
-   "image": true
-  },
-  {
-   "title": "Jaitapur Nuclear Power Project",
-   "refs": 58,
-   "chars": 15671,
    "image": true
   },
   {
@@ -313,21 +217,15 @@
    "image": true
   },
   {
-   "title": "Konark Sun Temple",
-   "refs": 55,
-   "chars": 25469,
+   "title": "Sri Guru Ram Das Ji International Airport",
+   "refs": 54,
+   "chars": 13036,
    "image": true
   },
   {
    "title": "Bhoj Metro",
    "refs": 54,
-   "chars": 14184,
-   "image": true
-  },
-  {
-   "title": "Sri Guru Ram Das Ji International Airport",
-   "refs": 54,
-   "chars": 13036,
+   "chars": 12996,
    "image": true
   },
   {
@@ -373,24 +271,6 @@
    "image": true
   },
   {
-   "title": "Mahabodhi Temple",
-   "refs": 50,
-   "chars": 26080,
-   "image": true
-  },
-  {
-   "title": "Uttarakhand tunnel rescue",
-   "refs": 50,
-   "chars": 9651,
-   "image": true
-  },
-  {
-   "title": "Transport in Andhra Pradesh",
-   "refs": 50,
-   "chars": 7128,
-   "image": true
-  },
-  {
    "title": "Thiruvananthapuram–Nagercoil–Kanyakumari line",
    "refs": 49,
    "chars": 14243,
@@ -429,7 +309,7 @@
   {
    "title": "HAL Airport",
    "refs": 47,
-   "chars": 13467,
+   "chars": 13470,
    "image": true
   },
   {
@@ -475,12 +355,6 @@
    "image": true
   },
   {
-   "title": "Somnath Temple",
-   "refs": 43,
-   "chars": 40310,
-   "image": true
-  },
-  {
    "title": "Port Blair",
    "refs": 43,
    "chars": 11003,
@@ -502,12 +376,6 @@
    "title": "South Asia Satellite",
    "refs": 42,
    "chars": 9056,
-   "image": true
-  },
-  {
-   "title": "Brihadisvara Temple",
-   "refs": 41,
-   "chars": 24677,
    "image": true
   },
   {
@@ -547,12 +415,6 @@
    "image": true
   },
   {
-   "title": "Ramappa Temple",
-   "refs": 39,
-   "chars": 26829,
-   "image": true
-  },
-  {
    "title": "Ganga Expressway",
    "refs": 39,
    "chars": 11126,
@@ -568,12 +430,6 @@
    "title": "Coimbatore Suburban Railway",
    "refs": 39,
    "chars": 6516,
-   "image": true
-  },
-  {
-   "title": "Ranganathaswamy Temple, Srirangam",
-   "refs": 38,
-   "chars": 35220,
    "image": true
   },
   {
@@ -595,12 +451,6 @@
    "image": true
   },
   {
-   "title": "Transport in Tamil Nadu",
-   "refs": 38,
-   "chars": 9254,
-   "image": true
-  },
-  {
    "title": "Jammu Airport",
    "refs": 38,
    "chars": 5406,
@@ -610,12 +460,6 @@
    "title": "Ministry of Railways (India)",
    "refs": 37,
    "chars": 22919,
-   "image": true
-  },
-  {
-   "title": "Dedicated freight corridors in India",
-   "refs": 37,
-   "chars": 13214,
    "image": true
   },
   {
@@ -637,12 +481,6 @@
    "image": true
   },
   {
-   "title": "Forts in India",
-   "refs": 36,
-   "chars": 10829,
-   "image": true
-  },
-  {
    "title": "Devi Ahilya Bai Holkar Airport",
    "refs": 36,
    "chars": 10428,
@@ -658,12 +496,6 @@
    "title": "Coimbatore International Airport",
    "refs": 36,
    "chars": 8538,
-   "image": true
-  },
-  {
-   "title": "Lotus Temple",
-   "refs": 36,
-   "chars": 8460,
    "image": true
   },
   {
@@ -730,12 +562,6 @@
    "title": "Darjeeling Himalayan Railway",
    "refs": 33,
    "chars": 19859,
-   "image": true
-  },
-  {
-   "title": "Mountain railways of India",
-   "refs": 33,
-   "chars": 7951,
    "image": true
   },
   {
@@ -843,7 +669,7 @@
   {
    "title": "Rajahmundry Airport",
    "refs": 30,
-   "chars": 7190,
+   "chars": 7184,
    "image": true
   },
   {
@@ -898,12 +724,6 @@
    "title": "Veer Savarkar International Airport",
    "refs": 29,
    "chars": 5215,
-   "image": true
-  },
-  {
-   "title": "Brihadisvara Temple, Gangaikonda Cholapuram",
-   "refs": 28,
-   "chars": 17534,
    "image": true
   },
   {
@@ -973,33 +793,15 @@
    "image": true
   },
   {
-   "title": "Pushpagiri Temple Complex",
-   "refs": 26,
-   "chars": 20740,
-   "image": true
-  },
-  {
    "title": "Bijapur Fort",
    "refs": 26,
    "chars": 13550,
    "image": true
   },
   {
-   "title": "Transport between India and Bangladesh",
-   "refs": 26,
-   "chars": 12727,
-   "image": true
-  },
-  {
    "title": "Hill Forts of Rajasthan",
    "refs": 26,
    "chars": 10990,
-   "image": true
-  },
-  {
-   "title": "Sun Temple, Modhera",
-   "refs": 26,
-   "chars": 8023,
    "image": true
   },
   {
@@ -1018,12 +820,6 @@
    "title": "Dehradun Airport",
    "refs": 26,
    "chars": 7250,
-   "image": true
-  },
-  {
-   "title": "Kalika Mata Temple, Pavagadh",
-   "refs": 26,
-   "chars": 7008,
    "image": true
   },
   {
@@ -1060,12 +856,6 @@
    "title": "Bhuj Airport",
    "refs": 25,
    "chars": 5304,
-   "image": true
-  },
-  {
-   "title": "Irrigation in India",
-   "refs": 24,
-   "chars": 10683,
    "image": true
   },
   {
@@ -1213,18 +1003,6 @@
    "image": true
   },
   {
-   "title": "Thangjing Temple, Moirang",
-   "refs": 21,
-   "chars": 7983,
-   "image": true
-  },
-  {
-   "title": "National Geological Monuments of India",
-   "refs": 21,
-   "chars": 7516,
-   "image": true
-  },
-  {
    "title": "Kothapalli–Manoharabad line",
    "refs": 21,
    "chars": 6865,
@@ -1246,12 +1024,6 @@
    "title": "Bareilly Airport",
    "refs": 21,
    "chars": 4847,
-   "image": true
-  },
-  {
-   "title": "Chennakeshava Temple, Somanathapura",
-   "refs": 20,
-   "chars": 17541,
    "image": true
   },
   {
@@ -1309,12 +1081,6 @@
    "image": true
   },
   {
-   "title": "Hoysaleswara Temple",
-   "refs": 19,
-   "chars": 29786,
-   "image": true
-  },
-  {
    "title": "Muzaffarpur Junction railway station",
    "refs": 19,
    "chars": 17004,
@@ -1336,6 +1102,12 @@
    "title": "Salimgarh Fort",
    "refs": 19,
    "chars": 13546,
+   "image": true
+  },
+  {
+   "title": "Fort St. George",
+   "refs": 19,
+   "chars": 13104,
    "image": true
   },
   {
@@ -1513,18 +1285,6 @@
    "image": true
   },
   {
-   "title": "Khajuraho Group of Monuments",
-   "refs": 17,
-   "chars": 23638,
-   "image": true
-  },
-  {
-   "title": "Airavatesvara Temple",
-   "refs": 17,
-   "chars": 15061,
-   "image": true
-  },
-  {
    "title": "St. Thomas Mount railway station",
    "refs": 17,
    "chars": 14645,
@@ -1570,12 +1330,6 @@
    "title": "Kangra Fort",
    "refs": 17,
    "chars": 8160,
-   "image": true
-  },
-  {
-   "title": "Sirpur Group of Monuments",
-   "refs": 17,
-   "chars": 7996,
    "image": true
   },
   {
@@ -1705,36 +1459,6 @@
    "image": true
   },
   {
-   "title": "Fort St. George",
-   "refs": 16,
-   "chars": 13010,
-   "image": true
-  },
-  {
-   "title": "Indira Gandhi Canal",
-   "refs": 16,
-   "chars": 9084,
-   "image": true
-  },
-  {
-   "title": "Martand Sun Temple",
-   "refs": 16,
-   "chars": 7916,
-   "image": true
-  },
-  {
-   "title": "Bairat Temple",
-   "refs": 16,
-   "chars": 7571,
-   "image": true
-  },
-  {
-   "title": "Transport between India and Pakistan",
-   "refs": 16,
-   "chars": 5855,
-   "image": true
-  },
-  {
    "title": "Corjuem Fort",
    "refs": 16,
    "chars": 5797,
@@ -1831,12 +1555,6 @@
    "image": true
   },
   {
-   "title": "Chennakeshava Temple, Belur",
-   "refs": 15,
-   "chars": 19179,
-   "image": true
-  },
-  {
    "title": "Raipur–Visakhapatnam Expressway",
    "refs": 15,
    "chars": 18865,
@@ -1924,12 +1642,6 @@
    "title": "Wazirabad barrage",
    "refs": 15,
    "chars": 2985,
-   "image": true
-  },
-  {
-   "title": "List of forts in India",
-   "refs": 14,
-   "chars": 23553,
    "image": true
   },
   {
@@ -2041,12 +1753,6 @@
    "image": true
   },
   {
-   "title": "Irrigation tank",
-   "refs": 14,
-   "chars": 4458,
-   "image": true
-  },
-  {
    "title": "Narnaul Airport",
    "refs": 14,
    "chars": 4295,
@@ -2119,12 +1825,6 @@
    "image": true
   },
   {
-   "title": "Transport in Bihar",
-   "refs": 13,
-   "chars": 7183,
-   "image": true
-  },
-  {
    "title": "Bellary Fort",
    "refs": 13,
    "chars": 7028,
@@ -2146,12 +1846,6 @@
    "title": "Diu Fortress",
    "refs": 13,
    "chars": 6237,
-   "image": true
-  },
-  {
-   "title": "Bengaluru India Temple",
-   "refs": 13,
-   "chars": 6235,
    "image": true
   },
   {
@@ -2272,12 +1966,6 @@
    "title": "Mayur Vihar-I metro station",
    "refs": 12,
    "chars": 9350,
-   "image": true
-  },
-  {
-   "title": "Great Living Chola Temples",
-   "refs": 12,
-   "chars": 8654,
    "image": true
   },
   {
@@ -2503,12 +2191,6 @@
    "image": true
   },
   {
-   "title": "Chhatrapati Shivaji Maharaj Museum of Indian History",
-   "refs": 11,
-   "chars": 7492,
-   "image": true
-  },
-  {
    "title": "Dum Dum Junction railway station",
    "refs": 11,
    "chars": 7419,
@@ -2725,12 +2407,6 @@
    "image": true
   },
   {
-   "title": "Sasbahu Temple, Gwalior",
-   "refs": 10,
-   "chars": 5147,
-   "image": true
-  },
-  {
    "title": "Pandoh Dam",
    "refs": 10,
    "chars": 5137,
@@ -2782,12 +2458,6 @@
    "title": "Bardhaman–Katwa line",
    "refs": 10,
    "chars": 4102,
-   "image": true
-  },
-  {
-   "title": "Roda Group of Temples",
-   "refs": 10,
-   "chars": 4038,
    "image": true
   },
   {
@@ -2889,7 +2559,7 @@
   {
    "title": "Farakka Barrage",
    "refs": 9,
-   "chars": 19526,
+   "chars": 19512,
    "image": true
   },
   {
@@ -3025,18 +2695,6 @@
    "image": true
   },
   {
-   "title": "Chaturbhuj Temple, Gwalior",
-   "refs": 9,
-   "chars": 5321,
-   "image": true
-  },
-  {
-   "title": "Temple tank",
-   "refs": 9,
-   "chars": 5005,
-   "image": true
-  },
-  {
    "title": "Jalandhar–Shri Mata Vaishno Devi Katra railway line",
    "refs": 9,
    "chars": 4904,
@@ -3075,7 +2733,7 @@
   {
    "title": "Old Godavari Bridge",
    "refs": 9,
-   "chars": 4209,
+   "chars": 4203,
    "image": true
   },
   {
@@ -3181,12 +2839,6 @@
    "image": true
   },
   {
-   "title": "Gangeshwar Mahadev Temple",
-   "refs": 9,
-   "chars": 2973,
-   "image": true
-  },
-  {
    "title": "Jindal Vijayanagar Airport",
    "refs": 9,
    "chars": 2969,
@@ -3289,21 +2941,9 @@
    "image": true
   },
   {
-   "title": "Chhatrapati Shivaji Maharaj International Airport - T2 metro station",
-   "refs": 8,
-   "chars": 6560,
-   "image": true
-  },
-  {
    "title": "Sampige line",
    "refs": 8,
    "chars": 6508,
-   "image": true
-  },
-  {
-   "title": "Kalkaji Mandir metro station",
-   "refs": 8,
-   "chars": 6448,
    "image": true
   },
   {
@@ -3379,18 +3019,6 @@
    "image": true
   },
   {
-   "title": "Mission Over Mars",
-   "refs": 8,
-   "chars": 5348,
-   "image": true
-  },
-  {
-   "title": "Transport in West Bengal",
-   "refs": 8,
-   "chars": 5321,
-   "image": true
-  },
-  {
    "title": "Harangi Dam",
    "refs": 8,
    "chars": 5247,
@@ -3448,18 +3076,6 @@
    "title": "Parban Dam Project",
    "refs": 8,
    "chars": 4148,
-   "image": true
-  },
-  {
-   "title": "Thiruvallam Sree Parasurama Temple",
-   "refs": 8,
-   "chars": 4058,
-   "image": true
-  },
-  {
-   "title": "Galteshwar Temple",
-   "refs": 8,
-   "chars": 4026,
    "image": true
   },
   {
@@ -3577,12 +3193,6 @@
    "image": true
   },
   {
-   "title": "Shree Govindajee Temple",
-   "refs": 7,
-   "chars": 10273,
-   "image": true
-  },
-  {
    "title": "Ratlam railway division",
    "refs": 7,
    "chars": 10075,
@@ -3693,25 +3303,13 @@
   {
    "title": "Godavari Arch Bridge",
    "refs": 7,
-   "chars": 5269,
+   "chars": 5263,
    "image": true
   },
   {
    "title": "Ayub Bridge",
    "refs": 7,
    "chars": 5174,
-   "image": true
-  },
-  {
-   "title": "Javari Temple, Khajuraho",
-   "refs": 7,
-   "chars": 5154,
-   "image": true
-  },
-  {
-   "title": "Thiruvanchikulam Temple",
-   "refs": 7,
-   "chars": 5051,
    "image": true
   },
   {
@@ -3907,12 +3505,6 @@
    "image": true
   },
   {
-   "title": "Shankaragaurishvara Temple",
-   "refs": 7,
-   "chars": 2989,
-   "image": true
-  },
-  {
    "title": "Firozpur railway division",
    "refs": 7,
    "chars": 2968,
@@ -4057,12 +3649,6 @@
    "image": true
   },
   {
-   "title": "Yaganti temple",
-   "refs": 6,
-   "chars": 6203,
-   "image": true
-  },
-  {
    "title": "Marthanda Varma Bridge",
    "refs": 6,
    "chars": 6095,
@@ -4087,12 +3673,6 @@
    "image": true
   },
   {
-   "title": "Duladeo Temple",
-   "refs": 6,
-   "chars": 5778,
-   "image": true
-  },
-  {
    "title": "Girawali Observatory",
    "refs": 6,
    "chars": 5629,
@@ -4102,12 +3682,6 @@
    "title": "East Coast Railway zone",
    "refs": 6,
    "chars": 5537,
-   "image": true
-  },
-  {
-   "title": "Kempegowda International Airport halt railway station",
-   "refs": 6,
-   "chars": 5482,
    "image": true
   },
   {
@@ -4282,12 +3856,6 @@
    "title": "Almatti Dam",
    "refs": 6,
    "chars": 4107,
-   "image": true
-  },
-  {
-   "title": "Parshuram Temple, Chiplun",
-   "refs": 6,
-   "chars": 4049,
    "image": true
   },
   {
@@ -4474,12 +4042,6 @@
    "title": "Udagamandalam railway station",
    "refs": 6,
    "chars": 2696,
-   "image": true
-  },
-  {
-   "title": "Lakshmi Temple, Khajuraho",
-   "refs": 6,
-   "chars": 2674,
    "image": true
   },
   {
