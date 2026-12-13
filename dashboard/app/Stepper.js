@@ -116,10 +116,12 @@ const styles = {
     backgroundColor: "var(--step-done)",
     color: "var(--step-icon-white)",
   },
+  // The current stage is a filled accent circle carrying its number, the way the reference
+  // screenshots do it. Blocked is the same accent but a square, and it keeps its reason line,
+  // so the two never read as the same state.
   iconCurrent: {
     borderRadius: 999,
-    border: "2px solid var(--step-current-border)",
-    backgroundColor: "transparent",
+    backgroundColor: "var(--step-accent)",
   },
   iconBlocked: {
     borderRadius: 3,
@@ -250,7 +252,7 @@ function iconForState(state, number) {
     <span
       style={{
         ...styles.markerNumber,
-        color: state === "current" ? "var(--step-text)" : "var(--step-muted)",
+        color: state === "current" ? "var(--step-on-accent)" : "var(--step-muted)",
       }}
       aria-hidden="true"
     >
