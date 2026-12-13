@@ -242,14 +242,19 @@ jobs:
       - name: Gate 4 - quality
         if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
         run: |
+          set -o pipefail
           echo quality > "$RUNNER_TEMP/gate"
-          python3 tools/quality_gate.py "${{ steps.pick.outputs.episode }}"
+          # The gate's own words are kept: mark-failed records them, so a blocked card names the
+          # fault instead of the gate's name. Tehri Dam read "gate quality failed" while the gate
+          # had said which two photographs were share-alike.
+          python3 tools/quality_gate.py "${{ steps.pick.outputs.episode }}" 2>&1 | tee "$RUNNER_TEMP/gate_out.txt"
 
       - name: Gate 5 - frame level
         if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
         run: |
+          set -o pipefail
           echo frame > "$RUNNER_TEMP/gate"
-          python3 tools/frame_gate.py "${{ steps.pick.outputs.episode }}"
+          python3 tools/frame_gate.py "${{ steps.pick.outputs.episode }}" 2>&1 | tee "$RUNNER_TEMP/gate_out.txt"
           rm -f "$RUNNER_TEMP/gate"
 
       - name: Record a completed build
@@ -379,7 +384,10 @@ jobs:
           fi
           case "$GATE" in
             validate|review|sources|photos|motion|quality|frame)
-              python3 tools/queue.py mark-failed "$EP" "gate $GATE failed"
+              # One clause from the gate itself, not its name. Falls back to the gate's name only
+              # when the gate printed nothing usable.
+              WHY="$(python3 tools/gate_reason.py "$RUNNER_TEMP/gate_out.txt" "$GATE")"
+              python3 tools/queue.py mark-failed "$EP" "$WHY"
               git config user.email "actions@github.com"; git config user.name "pipeline"
               git add -A content episodes
               bash tools/persist_git.sh "queue: $EP failed at $GATE" || exit 1

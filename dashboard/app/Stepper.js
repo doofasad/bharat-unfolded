@@ -340,10 +340,11 @@ function Stepper({ episode }) {
                   className="step-rail"
                   style={{
                     ...styles.rail,
-                    ...(index < currentIndex
-                      ? isPosted
-                        ? styles.railComplete
-                        : styles.railDone
+                    // The accent is one short segment entering the current marker and nothing
+                    // else. Colouring every completed segment painted five orange lines down a
+                    // card and the colour pointed at nothing; the track behind it is hairline.
+                    ...(index === currentIndex - 1
+                      ? styles.railDone
                       : styles.railPending),
                   }}
                 />
