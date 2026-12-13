@@ -9,13 +9,6 @@ const STAGES = [
   { key: "posted", label: "Posted" },
 ];
 
-const STATUS_LABELS = {
-  proposed: "Proposed",
-  built: "Built",
-  posted: "Posted",
-  blocked: "Blocked",
-};
-
 const timeFormatter = new Intl.DateTimeFormat("en-IN", {
   timeZone: "Asia/Kolkata",
   day: "2-digit",
@@ -35,19 +28,16 @@ const styles = {
       'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
   },
   header: {
-    display: "flex",
-    alignItems: "flex-start",
-    justifyContent: "space-between",
-    gap: 12,
-    marginBottom: 18,
+    marginBottom: 10,
   },
   titleBlock: {
     minWidth: 0,
   },
   title: {
-    fontSize: 17,
-    lineHeight: 1.3,
+    fontSize: 19,
+    lineHeight: 1.25,
     fontWeight: 700,
+    letterSpacing: "-0.012em",
     overflowWrap: "anywhere",
   },
   slug: {
@@ -59,19 +49,6 @@ const styles = {
       'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
     overflowWrap: "anywhere",
   },
-  statusPill: {
-    flexShrink: 0,
-    fontSize: 11,
-    lineHeight: 1.2,
-    fontWeight: 700,
-    letterSpacing: "0.02em",
-    padding: "4px 8px",
-    borderRadius: 999,
-    border: "1px solid var(--step-pill-border)",
-    backgroundColor: "var(--step-pill-bg)",
-    color: "var(--step-pill-ink)",
-    whiteSpace: "nowrap",
-  },
   list: {
     listStyle: "none",
     margin: 0,
@@ -80,27 +57,38 @@ const styles = {
   item: {
     position: "relative",
     display: "flex",
-    gap: 12,
+    gap: 10,
+    alignItems: "flex-start",
     boxSizing: "border-box",
+    minHeight: 44,
+  },
+  band: {
+    position: "absolute",
+    left: -8,
+    right: -8,
+    top: -3,
+    bottom: -3,
+    borderRadius: 8,
+    backgroundColor: "var(--step-band)",
+    zIndex: 0,
   },
   rail: {
     position: "absolute",
-    top: 30,
-    bottom: 0,
-    left: 13,
+    top: 22,
+    bottom: -2,
+    left: 9,
     width: 2,
-    borderRadius: 999,
+    zIndex: 0,
   },
   railDone: {
-    backgroundColor: "var(--step-rail-done)",
+    backgroundColor: "var(--step-done)",
   },
   railPending: {
     backgroundColor: "var(--step-rail-pending)",
   },
   iconBase: {
-    width: 28,
-    height: 28,
-    borderRadius: 999,
+    width: 20,
+    height: 20,
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
@@ -108,108 +96,76 @@ const styles = {
     position: "relative",
     zIndex: 1,
     boxSizing: "border-box",
+    marginTop: 2,
   },
   iconDone: {
+    borderRadius: 999,
     backgroundColor: "var(--step-done)",
-    border: "2px solid var(--step-done)",
     color: "var(--step-icon-white)",
   },
   iconCurrent: {
-    backgroundColor: "var(--step-icon-surface)",
-    border: "2px solid var(--step-current)",
+    borderRadius: 999,
+    border: "2px solid var(--step-done)",
+    backgroundColor: "transparent",
   },
   iconBlocked: {
+    borderRadius: 3,
     backgroundColor: "var(--step-blocked)",
-    border: "2px solid var(--step-blocked)",
-    color: "var(--step-icon-white)",
   },
   iconFuture: {
-    backgroundColor: "var(--step-icon-surface)",
-    border: "2px solid var(--step-pill-border)",
+    borderRadius: 999,
+    border: "2px solid var(--step-rail-pending)",
+    backgroundColor: "transparent",
   },
   currentDot: {
-    width: 9,
-    height: 9,
+    width: 8,
+    height: 8,
     borderRadius: 999,
-    backgroundColor: "var(--step-current)",
+    backgroundColor: "var(--step-done)",
     display: "block",
-  },
-  futureDot: {
-    width: 7,
-    height: 7,
-    borderRadius: 999,
-    border: "2px solid var(--step-pill-border)",
-    backgroundColor: "var(--step-icon-surface)",
-    boxSizing: "border-box",
-    display: "block",
-  },
-  blockedMark: {
-    fontSize: 15,
-    lineHeight: 1,
-    fontWeight: 800,
   },
   body: {
     flex: 1,
     minWidth: 0,
-    paddingTop: 2,
+    position: "relative",
+    zIndex: 1,
   },
   row: {
     display: "flex",
-    alignItems: "center",
+    alignItems: "baseline",
     justifyContent: "space-between",
     gap: 10,
+    minHeight: 22,
+    paddingTop: 2,
   },
   stageName: {
     fontSize: 14,
     lineHeight: 1.35,
-    fontWeight: 600,
+    fontWeight: 500,
     color: "var(--step-text)",
     overflowWrap: "anywhere",
   },
   stageNameFuture: {
     color: "var(--step-muted)",
-    fontWeight: 500,
+    fontWeight: 400,
   },
-  statePill: {
-    flexShrink: 0,
-    fontSize: 10,
-    lineHeight: 1.2,
-    fontWeight: 700,
-    letterSpacing: "0.04em",
-    textTransform: "uppercase",
-    padding: "3px 7px",
-    borderRadius: 999,
-    border: "1px solid var(--step-pill-border)",
-    backgroundColor: "var(--step-pill-bg)",
-    color: "var(--step-muted)",
-    whiteSpace: "nowrap",
-  },
-  statePillCurrent: {
-    borderColor: "var(--step-current-border)",
-    backgroundColor: "var(--step-current-bg)",
-    color: "var(--step-current-text)",
-  },
-  statePillBlocked: {
-    borderColor: "var(--step-reason-border)",
-    backgroundColor: "var(--step-reason-bg)",
-    color: "var(--step-blocked-text)",
+  stageNameCurrent: {
+    fontWeight: 650,
   },
   time: {
-    marginTop: 2,
-    fontSize: 12,
+    marginTop: 1,
+    fontSize: 11.5,
     lineHeight: 1.45,
     color: "var(--step-time)",
   },
   reason: {
-    marginTop: 6,
+    marginTop: 5,
+    marginBottom: 2,
+    paddingLeft: 9,
+    borderLeft: "2px solid var(--step-blocked)",
     fontSize: 12.5,
     lineHeight: 1.45,
     color: "var(--step-reason-text)",
-    backgroundColor: "var(--step-reason-bg)",
-    border: "1px solid var(--step-reason-border)",
-    borderLeft: "3px solid var(--step-blocked)",
-    borderRadius: 8,
-    padding: "8px 10px",
     overflowWrap: "anywhere",
   },
   srOnly: {
@@ -240,47 +196,16 @@ function formatTime(value) {
     .replace(/\b(am|pm)\b/i, (match) => match.toUpperCase());
 }
 
-function statusPillStyle(status) {
-  if (status === "blocked") {
-    return {
-      ...styles.statusPill,
-      borderColor: "var(--step-reason-border)",
-      backgroundColor: "var(--step-reason-bg)",
-      color: "var(--step-blocked-text)",
-    };
-  }
-
-  if (status === "posted") {
-    return {
-      ...styles.statusPill,
-      borderColor: "var(--step-done-border)",
-      backgroundColor: "var(--step-done-bg)",
-      color: "var(--step-done-text)",
-    };
-  }
-
-  if (status === "built") {
-    return {
-      ...styles.statusPill,
-      borderColor: "var(--step-current-border)",
-      backgroundColor: "var(--step-current-bg)",
-      color: "var(--step-current-text)",
-    };
-  }
-
-  return styles.statusPill;
-}
-
 function iconForState(state) {
   if (state === "done") {
     return (
       <svg
-        width="14"
-        height="14"
+        width="11"
+        height="11"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="3"
+        strokeWidth="3.4"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -290,15 +215,11 @@ function iconForState(state) {
     );
   }
 
-  if (state === "blocked") {
-    return <span style={styles.blockedMark}>!</span>;
-  }
-
   if (state === "current") {
     return <span style={styles.currentDot} />;
   }
 
-  return <span style={styles.futureDot} />;
+  return null;
 }
 
 export default function Stepper({ episode }) {
@@ -313,7 +234,6 @@ export default function Stepper({ episode }) {
   const currentIndex = isPosted ? STAGES.length : isBlocked && blockedIndex >= 0
     ? blockedIndex : Math.min(STAGES.length - (isBlocked ? 1 : 0), lastDoneIndex + 1);
 
-
   return (
     <section
       aria-label={episode.title || episode.slug}
@@ -325,8 +245,6 @@ export default function Stepper({ episode }) {
           <div style={styles.title}>{episode.title || episode.slug}</div>
           {episode.slug ? <div style={styles.slug}>{episode.slug}</div> : null}
         </div>
-
-
       </div>
 
       <ol style={styles.list}>
@@ -354,12 +272,11 @@ export default function Stepper({ episode }) {
                   ? { ...styles.iconBase, ...styles.iconCurrent }
                   : { ...styles.iconBase, ...styles.iconFuture };
 
-          const statePillStyle =
-            state === "blocked"
-              ? { ...styles.statePill, ...styles.statePillBlocked }
-              : state === "current"
-                ? { ...styles.statePill, ...styles.statePillCurrent }
-                : styles.statePill;
+          const nameStyle = {
+            ...styles.stageName,
+            ...(state === "future" ? styles.stageNameFuture : null),
+            ...(state === "current" || state === "blocked" ? styles.stageNameCurrent : null),
+          };
 
           return (
             <li
@@ -371,17 +288,17 @@ export default function Stepper({ episode }) {
               }
               style={{
                 ...styles.item,
-                paddingBottom: index === STAGES.length - 1 ? 0 : 16,
+                paddingBottom: index === STAGES.length - 1 ? 0 : 20,
               }}
             >
+              {state === "current" ? <span aria-hidden="true" style={styles.band} /> : null}
+
               {index < STAGES.length - 1 ? (
                 <span
                   aria-hidden="true"
                   style={{
                     ...styles.rail,
-                    ...(state === "done"
-                      ? styles.railDone
-                      : styles.railPending),
+                    ...(state === "done" ? styles.railDone : styles.railPending),
                   }}
                 />
               ) : null}
@@ -392,19 +309,10 @@ export default function Stepper({ episode }) {
 
               <div style={styles.body}>
                 <div style={styles.row}>
-                  <span
-                    style={{
-                      ...styles.stageName,
-                      ...(state === "future" ? styles.stageNameFuture : null),
-                    }}
-                  >
+                  <span style={nameStyle}>
                     <span style={styles.srOnly}>{state}: </span>
                     {stage.label}
                   </span>
-
-                  {state !== "done" ? (
-                    <span style={statePillStyle}>{state}</span>
-                  ) : null}
                 </div>
 
                 {formattedTime ? (
