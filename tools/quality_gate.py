@@ -42,6 +42,27 @@ for sc in SC:
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import banned_media as BM
 
+# A credit line must name the creator of the photograph on that scene, and must not name a
+# banned figure. 48 shipped a hook crediting "Narendra Modi (CC BY 3.0)" over Chinakpradhan's
+# photograph: the photo was swapped in scenes.json and its credit was not, so every viewer read
+# a political figure's name on the first frame of the video.
+_lic = {}
+_lp = os.path.join(d, "photos_licences.json")
+if os.path.exists(_lp):
+    for r in json.load(open(_lp, encoding="utf-8")):
+        _lic[r["file"]] = r
+for i, sc in enumerate(SC):
+    if not sc.get("photo"):
+        continue
+    cred = sc.get("credit") or ""
+    rec = _lic.get(sc["photo"])
+    if rec and cred and rec.get("creator") and rec["creator"].split()[0].lower() not in cred.lower():
+        bad.append("scene %d credit does not name the photographer of %s (credit says %r, photo is by %s)"
+                   % (i, sc["photo"], cred, rec["creator"]))
+    fig = BM.banned_text_hit(cred)
+    if fig:
+        bad.append("scene %d credit names %s" % (i, fig.title()))
+
 BAN = BM.load()
 if BAN.get("files"):
     from PIL import Image

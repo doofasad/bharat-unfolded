@@ -39,4 +39,4 @@ jobs:
         run: |
           python3 tools/episode_state.py stage "episodes/${{ inputs.episode }}" built
           git add content/queue.json
-          bash tools/persist_git.sh "built: ${{ inputs.episode }}"
+          bash tools/persist_git.sh "built: ${{ inputs.episode }}" || echo "nothing new to commit"
