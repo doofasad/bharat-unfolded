@@ -1,0 +1,57 @@
+"""Locks the licence policy against the bug that cost a render: "CC BY-SA" passing as "CC BY".
+
+The seed gate tested a prefix, so share-alike entered at intake while the build gate refused it and
+the refusal arrived after voice and render. These cases fail if that ever comes back, and they fail
+if a block reason stops being one clause, because dashboard_status.py will not publish a blocked row
+whose reason holds more than one period or runs past 160 characters.
+"""
+import json
+import os
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import licence_policy as L
+
+CASES = [
+    ("CC BY-SA 4.0", False), ("cc by-sa 2.0", False), ("CC BY-SA 3.0", False),
+    ("CC BY 4.0", True), ("cc by 2.0", True), ("CC0", True), ("CC0 1.0", True),
+    ("Public domain", True), ("GODL-India", True),
+    ("CC BY-NC 4.0", False), ("CC BY-ND 4.0", False), ("", False), (None, False),
+    ("All rights reserved", False),
+]
+
+fails = []
+
+
+def check(name, ok, detail=""):
+    print(("PASS " if ok else "FAIL ") + name + (("  " + detail) if detail and not ok else ""))
+    if not ok:
+        fails.append(name)
+
+
+for licence, allowed in CASES:
+    why = L.reason(licence)
+    check("%r is %s" % (licence, "allowed" if allowed else "refused"),
+          (why is None) == allowed, "reason=%r" % why)
+
+with tempfile.TemporaryDirectory() as d:
+    json.dump([{"file": "a.jpg", "licence": "CC BY 4.0"},
+               {"file": "b.jpg", "licence": "CC0"},
+               {"file": "c.jpg", "licence": "CC BY-SA 4.0"}],
+              open(os.path.join(d, "photos_licences.json"), "w"))
+    check("a mixed set reports only the refused photograph", len(L.problems(d)) == 1,
+          repr(L.problems(d)))
+    reason = L.block_reason(d)
+    check("the block reason is one clause", reason is not None and reason.count(".") <= 1
+          and len(reason) <= 160, repr(reason))
+
+    json.dump([{"file": "a.jpg", "licence": "CC BY 4.0"}],
+              open(os.path.join(d, "photos_licences.json"), "w"))
+    check("a clean set gives no reason", L.block_reason(d) is None, repr(L.block_reason(d)))
+
+    os.remove(os.path.join(d, "photos_licences.json"))
+    check("no licence file is not a refusal", L.block_reason(d) is None)
+
+print("\n%d checks, %d failed" % (len(CASES) + 4, len(fails)))
+sys.exit(1 if fails else 0)
