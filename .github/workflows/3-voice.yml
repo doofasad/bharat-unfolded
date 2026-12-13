@@ -3,7 +3,6 @@ on:
   workflow_dispatch:
     inputs:
       episode: {description: "Episode folder", default: "01-chenab-bridge"}
-      approved: {description: "Type YES: script approved by owner", default: "no"}
       force: {description: "Type YES to regenerate existing audio (owner only)", default: "no"}
 jobs:
   voice:
@@ -11,8 +10,11 @@ jobs:
     permissions: {contents: write}
     steps:
       - uses: actions/checkout@v4
-      - name: Approval gate
-        run: test "${{ inputs.approved }}" = "YES"
+      # The owner removed per-episode approval on 13 Dec 2026 ("Don't need my approval..
+      # just inform me at each step clearly"), so the reviewed stamp is the gate: the
+      # episode must have passed review and its script must still match the bytes reviewed.
+      - name: Reviewed-script gate
+        run: python3 tools/episode_state.py assert-build "episodes/${{ inputs.episode }}"
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Install ffmpeg
