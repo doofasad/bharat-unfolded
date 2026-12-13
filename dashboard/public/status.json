@@ -269,7 +269,7 @@
       "status": "posted",
       "stages": {
         "proposed": "2026-12-09",
-        "written": "2026-12-11T11:06:19+05:30",
+        "written": null,
         "reviewed": "2026-12-11T11:05:50+05:30",
         "voiced": "2026-12-11T16:27:32Z",
         "built": "2026-12-11T16:51:43Z",
@@ -467,7 +467,7 @@
       "status": "posted",
       "stages": {
         "proposed": "2026-12-09",
-        "written": "2026-12-10T16:01:00+05:30",
+        "written": null,
         "reviewed": "2026-12-10T02:44:48+05:30",
         "voiced": "2026-12-09T21:15:31Z",
         "built": "2026-12-09T21:18:47Z",
