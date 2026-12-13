@@ -1,0 +1,82 @@
+{
+ "episode": "38-pir-panjal-tunnel",
+ "verdict": "pass",
+ "score": 84,
+ "pass_score": 80,
+ "attempt": 2,
+ "reviewed_at": "2026-12-13T11:29:01+05:30",
+ "script_sha": "5a4f3b2cc46a1106",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Lines 6 and 8 are flagged for spec and dry styles respectively, while the rest align with the verified facts and the brief's angle."
+ },
+ "deductions": {
+  "model:spec": 8,
+  "model:dry": 8
+ },
+ "flags": [
+  {
+   "line": 6,
+   "kind": "model:spec",
+   "why": "Reads as a specification sheet line providing only the elevation measurement without narrative context."
+  },
+  {
+   "line": 8,
+   "kind": "model:dry",
+   "why": "States the commissioning date and effect but lacks the human stakes or surprise element to keep viewers engaged."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 100,
+   "verdict": "fail",
+   "deductions": {},
+   "hard": [
+    "model:drift"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens with the Himalayan obstacle, names the tunnel, and states its measurements and impact, though line 3 introduces an unsupported superlative."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "model:drift",
+     "why": "The fact states the length is 11.215 km, but does not explicitly call it the longest railway tunnel in India; this adds an unsupported superlative claim."
+    }
+   ],
+   "script_sha": "2c72b5ea8ffa46dc",
+   "at": "2026-12-13T11:28:59+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 84,
+   "verdict": "pass",
+   "deductions": {
+    "model:spec": 8,
+    "model:dry": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 6 and 8 are flagged for spec and dry styles respectively, while the rest align with the verified facts and the brief's angle."
+   },
+   "flags": [
+    {
+     "line": 6,
+     "kind": "model:spec",
+     "why": "Reads as a specification sheet line providing only the elevation measurement without narrative context."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "States the commissioning date and effect but lacks the human stakes or surprise element to keep viewers engaged."
+    }
+   ],
+   "script_sha": "5a4f3b2cc46a1106",
+   "at": "2026-12-13T11:29:01+05:30"
+  }
+ ]
+}

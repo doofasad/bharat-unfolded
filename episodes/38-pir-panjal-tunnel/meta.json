@@ -1,0 +1,108 @@
+{
+ "scale": 2,
+ "title": "Pir Panjal Railway Tunnel: 11 km Under a Mountain | Bharat Unfolded #Shorts",
+ "angle": "India's longest railway tunnel was bored straight under a Himalayan pass",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The Pir Panjal railway tunnel between Banihal and Qazigund is 11.215 km long",
+   "value": "11.215",
+   "unit": "km",
+   "short": "लंबाई",
+   "sources": [
+    {
+     "url": "https://tunnellingjournal.com/6070/",
+     "publisher": "The Tunnelling Journal",
+     "quote": ""
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Banihal%E2%80%93Qazigund_Railway_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The tunnel runs at an average elevation of 1,760 m, about 440 m below the old Jawahar road tunnel",
+   "value": "1,760",
+   "unit": "m",
+   "short": "ऊंचाई",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Banihal%E2%80%93Qazigund_Railway_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://tunnellingjournal.com/6070/",
+     "publisher": "The Tunnelling Journal",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It was commissioned on 26 June 2013",
+   "value": "26 June 2013",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Banihal%E2%80%93Qazigund_Railway_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/world-asia-india-23061219",
+     "publisher": "BBC News",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The tunnel bore is 8.4 m wide and 7.39 m high",
+   "value": "8.4",
+   "unit": "m",
+   "short": "चौड़ाई",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Banihal%E2%80%93Qazigund_Railway_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://tunnellingjournal.com/6070/",
+     "publisher": "The Tunnelling Journal",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "pir_panjal_rail_tunnel_medium.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pir_Panjal_Rail_Tunnel_%28Medium%29.jpg",
+   "author": "Pragsl",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "pir_panjal_railway_tunnel.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pir_panjal_railway_tunnel.jpg",
+   "author": "Owais khursheed",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "pir_panjal_tunnel.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pir_panjal_tunnel.jpg",
+   "author": "Owais khursheed",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}

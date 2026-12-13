@@ -58,3 +58,5 @@
 {"at": "2026-12-13T10:00:58+05:30", "episode": "37-brihadeeswara-temple", "attempt": 1, "score": 61, "verdict": "fail", "hard": [], "soft": {"dry_script": 15, "model:flat": 8, "model:dry": 16}, "model": "sarvam-105b"}
 {"at": "2026-12-13T10:01:06+05:30", "episode": "37-brihadeeswara-temple", "attempt": 2, "score": 100, "verdict": "fail", "hard": ["model:drift", "model:unsupported", "model:unsupported", "model:unsupported"], "soft": {}, "model": "sarvam-105b"}
 {"at": "2026-12-13T10:01:15+05:30", "episode": "37-brihadeeswara-temple", "attempt": 3, "score": 84, "verdict": "pass", "hard": [], "soft": {"model:spec": 8, "model:dry": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-13T11:28:59+05:30", "episode": "38-pir-panjal-tunnel", "attempt": 1, "score": 100, "verdict": "fail", "hard": ["model:drift"], "soft": {}, "model": "sarvam-105b"}
+{"at": "2026-12-13T11:29:01+05:30", "episode": "38-pir-panjal-tunnel", "attempt": 2, "score": 84, "verdict": "pass", "hard": [], "soft": {"model:spec": 8, "model:dry": 8}, "model": "sarvam-105b"}

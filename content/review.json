@@ -169,6 +169,15 @@
    "approved_by": "gates",
    "note": "queued by the gates: validate, reviewer, sources, photos",
    "script_sha": "7094d67203226e94"
+  },
+  {
+   "dir": "episodes/38-pir-panjal-tunnel",
+   "title": "Pir Panjal Railway Tunnel: 11 km Under a Mountain | Bharat Unfolded #Shorts",
+   "status": "approved",
+   "approved_at": "2026-12-13T11:29:23+05:30",
+   "approved_by": "gates",
+   "note": "queued by the gates: validate, reviewer, sources, photos",
+   "script_sha": "c83532cae6ea86a5"
   }
  ]
 }
