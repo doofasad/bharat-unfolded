@@ -150,3 +150,11 @@ footer{color:var(--muted)}
 .balance{letter-spacing:-.008em}
 .balance span{padding:0}
 .balance .balance-sep{color:var(--faint);margin:0 4px;letter-spacing:0}
+
+/* A tap on the filter strip, the sort button or a card used to flash the browser's blue tap
+   highlight. None of them is a link or a text selection target, so the flash goes away. */
+.filters,.filters button,.sort,.sort-button,.episode,.sort-menu,.sort-menu button{
+  -webkit-tap-highlight-color:transparent;
+}
+.filters button,.sort-button{-webkit-user-select:none;user-select:none}
+.filters,.sort{-webkit-user-select:none;user-select:none}

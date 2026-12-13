@@ -85,8 +85,10 @@ const styles = {
   // A track, not a line: hairline weight, running from under one marker to the next.
   rail: {
     position: "absolute",
-    top: 26,
-    bottom: -4,
+    // From this marker's centre to the next marker's centre, so consecutive segments meet
+    // exactly at each circle and the track reads as one continuous line behind them.
+    top: 14,
+    bottom: -14,
     left: 10.25,
     width: 1.5,
     zIndex: 0,
@@ -131,7 +133,9 @@ const styles = {
   iconFuture: {
     borderRadius: 999,
     border: "1.5px solid var(--step-rail-pending)",
-    backgroundColor: "transparent",
+    // Opaque, because the track now runs behind the markers: a hollow marker would show the
+    // line straight through its middle.
+    backgroundColor: "var(--panel)",
   },
   markerNumber: {
     fontSize: 11,
@@ -340,12 +344,17 @@ function Stepper({ episode }) {
                   className="step-rail"
                   style={{
                     ...styles.rail,
-                    // The accent is one short segment entering the current marker and nothing
-                    // else. Colouring every completed segment painted five orange lines down a
-                    // card and the colour pointed at nothing; the track behind it is hairline.
+                    // One accent, on the segment entering the current marker, and nothing else.
+                    // Behind it the track is the done colour wherever the stage above it is done,
+                    // and hairline only ahead of the current stage. On a finished episode the
+                    // whole track is the done colour: there the line is proof, not a path ahead.
                     ...(index === currentIndex - 1
                       ? styles.railDone
-                      : styles.railPending),
+                      : isPosted
+                        ? styles.railComplete
+                        : state === "done"
+                          ? styles.railDone
+                          : styles.railPending),
                   }}
                 />
               ) : null}
