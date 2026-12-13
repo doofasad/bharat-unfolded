@@ -83,6 +83,9 @@ const styles = {
   railDone: {
     backgroundColor: "var(--step-rail-done)",
   },
+  railComplete: {
+    backgroundColor: "var(--step-done)",
+  },
   railPending: {
     backgroundColor: "var(--step-rail-pending)",
   },
@@ -116,6 +119,13 @@ const styles = {
     borderRadius: 999,
     border: "2px solid var(--step-rail-pending)",
     backgroundColor: "transparent",
+  },
+  markerNumber: {
+    fontSize: 10.5,
+    lineHeight: 1,
+    fontWeight: 650,
+    fontVariantNumeric: "tabular-nums",
+    letterSpacing: 0,
   },
   currentDot: {
     width: 8,
@@ -162,7 +172,7 @@ const styles = {
     marginTop: 5,
     marginBottom: 2,
     paddingLeft: 9,
-    borderLeft: "2px solid var(--step-blocked)",
+    borderLeft: "2px solid var(--step-reason-border)",
     fontSize: 12.5,
     lineHeight: 1.45,
     color: "var(--step-reason-text)",
@@ -196,7 +206,7 @@ function formatTime(value) {
     .replace(/\b(am|pm)\b/i, (match) => match.toUpperCase());
 }
 
-function iconForState(state) {
+function iconForState(state, number) {
   if (state === "done") {
     return (
       <svg
@@ -215,11 +225,25 @@ function iconForState(state) {
     );
   }
 
-  if (state === "current") {
-    return <span style={styles.currentDot} />;
+  if (state === "blocked") {
+    return (
+      <span style={{ ...styles.markerNumber, color: "var(--step-on-accent)" }} aria-hidden="true">
+        {number}
+      </span>
+    );
   }
 
-  return null;
+  return (
+    <span
+      style={{
+        ...styles.markerNumber,
+        color: state === "current" ? "var(--step-text)" : "var(--step-muted)",
+      }}
+      aria-hidden="true"
+    >
+      {number}
+    </span>
+  );
 }
 
 export default function Stepper({ episode }) {
@@ -298,13 +322,17 @@ export default function Stepper({ episode }) {
                   aria-hidden="true"
                   style={{
                     ...styles.rail,
-                    ...(state === "done" ? styles.railDone : styles.railPending),
+                    ...(index < currentIndex
+                      ? isPosted
+                        ? styles.railComplete
+                        : styles.railDone
+                      : styles.railPending),
                   }}
                 />
               ) : null}
 
               <span aria-hidden="true" style={iconStyle}>
-                {iconForState(state)}
+                {iconForState(state, index + 1)}
               </span>
 
               <div style={styles.body}>

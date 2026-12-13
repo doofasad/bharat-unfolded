@@ -80,3 +80,9 @@ footer{color:var(--faint)}
 .theme-toggle{background:var(--panel);border:1px solid var(--ring);color:var(--body);box-shadow:none}
 .theme-toggle:hover,.sort select:hover{border-color:var(--faint)}
 .balance,.balance span{color:var(--text)}
+:root{--step-rail-done:#FF6200;--step-reason-border:#C7C3BD}
+[data-theme="dark"]{--step-rail-done:#FF790A;--step-reason-border:#4A4744}
+:root{--step-on-accent:#121212}
+[data-theme="dark"]{--step-on-accent:#1B1917}
+:root{--step-reason-border:#C7C3BD}
+[data-theme="dark"]{--step-reason-border:#4A4744}
