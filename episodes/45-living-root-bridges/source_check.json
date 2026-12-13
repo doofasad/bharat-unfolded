@@ -1,0 +1,91 @@
+{
+ "checked_at": "2026-12-13T11:48:08Z",
+ "facts": [
+  {
+   "claim": "Builders guide the aerial roots of the living rubber fig across a temporary framework, commonly bamboo.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6706416/",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://megbiodiversity.nic.in/living-root-bridges",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "Over decades the roots take over as a firm living bridge. The Meghalaya Biodiversity Board puts typical firm-bridge development at 15 to 25 years.",
+   "value": "15 to 25",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://megbiodiversity.nic.in/living-root-bridges",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.bbc.com/future/article/20211117-how-indias-living-bridges-could-transform-architecture",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "Some existing bridges are believed to be more than a century old. Residents estimate an old Nongriat bridge at about 200 years in the study; there is no precise construction date.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6706416/",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://whc.unesco.org/en/tentativelists/6606/",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "Nongriat has a double-decker living-root bridge, with one crossing above another.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.csmonitor.com/World/Asia-South-Central/2022/0608/Indigenous-ingenuity-India-s-living-bridges-inspire-architects",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.bbc.com/future/article/20211117-how-indias-living-bridges-could-transform-architecture",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "Every monsoon, rain-swollen rivers, flash floods and landslides cut villages in the Khasi hills off, and the living root bridges are how people cross.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.smithsonianmag.com/travel/in-one-of-the-wettest-places-on-the-planet-indigenous-people-build-bridges-and-ladders-out-of-living-tree-roots-180988405/",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.npr.org/sections/goatsandsoda/2020/08/01/892983791/photos-living-tree-bridges-in-a-land-of-clouds",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}

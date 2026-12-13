@@ -77,3 +77,5 @@
 {"at": "2026-12-13T15:54:36+05:30", "episode": "44-lonar-crater-lake", "attempt": 1, "score": 66, "verdict": "fail", "hard": ["model:unsupported", "model:unsupported"], "soft": {"photo_repeat": 10, "model:spec": 16, "model:dry": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-13T15:54:40+05:30", "episode": "44-lonar-crater-lake", "attempt": 2, "score": 51, "verdict": "fail", "hard": [], "soft": {"dry_script": 15, "photo_repeat": 10, "model:spec": 16, "model:dry": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-13T15:54:43+05:30", "episode": "44-lonar-crater-lake", "attempt": 3, "score": 41, "verdict": "fail", "hard": [], "soft": {"dry_script": 15, "photo_repeat": 10, "model:spec": 16, "model:dry": 8, "model:off_angle": 10}, "model": "sarvam-105b"}
+{"at": "2026-12-13T17:17:57+05:30", "episode": "45-living-root-bridges", "attempt": 1, "score": 76, "verdict": "fail", "hard": [], "soft": {"model:dry": 8, "model:spec": 8, "model:flat": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-13T17:18:00+05:30", "episode": "45-living-root-bridges", "attempt": 2, "score": 92, "verdict": "pass", "hard": [], "soft": {"model:dry": 8}, "model": "sarvam-105b"}

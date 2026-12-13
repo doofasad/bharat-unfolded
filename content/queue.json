@@ -431,8 +431,10 @@
    "status": "proposed",
    "stages": {
     "proposed": "2026-12-09",
-    "written": "2026-12-13T17:17:54+05:30"
-   }
+    "written": "2026-12-13T17:17:54+05:30",
+    "reviewed": "2026-12-13T17:18:37+05:30"
+   },
+   "approved_script_sha256": "550960017a1bc09fbeff25b80db50b76b3f55d8b9b7c1d0991e34fd1f82ccfb9"
   },
   {
    "dir": "episodes/46-dholavira-reservoirs",

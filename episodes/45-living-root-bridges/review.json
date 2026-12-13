@@ -1,0 +1,82 @@
+{
+ "episode": "45-living-root-bridges",
+ "verdict": "pass",
+ "score": 92,
+ "pass_score": 80,
+ "attempt": 2,
+ "reviewed_at": "2026-12-13T17:18:00+05:30",
+ "script_sha": "875dd49a27a94ccd",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script accurately narrates the construction process of living root bridges but becomes dry in the final line by omitting the human stakes and the monsoon isolation problem."
+ },
+ "deductions": {
+  "model:dry": 8
+ },
+ "flags": [
+  {
+   "line": 8,
+   "kind": "model:dry",
+   "why": "The line merely summarizes years of effort resulting in the bridge being ready without stating the problem of isolation or the human struggle, making it dry."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 76,
+   "verdict": "fail",
+   "deductions": {
+    "model:dry": 8,
+    "model:spec": 8,
+    "model:flat": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately describes the construction of living root bridges but becomes dry and flat in its middle and closing lines by listing properties and durations without conveying the human stakes or the monsoon problem."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "model:dry",
+     "why": "The line merely states the function of the temporary framework without conveying the problem of monsoons or the stakes for the villagers."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line exists only to deliver the 15 to 25 year measurement as a specification of bridge development time."
+    },
+    {
+     "line": 8,
+     "kind": "model:flat",
+     "why": "The line recites the property of the bridge being fully ready after years of labor instead of focusing on the human effort or the problem it solves."
+    }
+   ],
+   "script_sha": "26d251c44142e1ac",
+   "at": "2026-12-13T17:17:57+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 92,
+   "verdict": "pass",
+   "deductions": {
+    "model:dry": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately narrates the construction process of living root bridges but becomes dry in the final line by omitting the human stakes and the monsoon isolation problem."
+   },
+   "flags": [
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "The line merely summarizes years of effort resulting in the bridge being ready without stating the problem of isolation or the human struggle, making it dry."
+    }
+   ],
+   "script_sha": "875dd49a27a94ccd",
+   "at": "2026-12-13T17:18:00+05:30"
+  }
+ ]
+}
