@@ -53,4 +53,38 @@ with tempfile.TemporaryDirectory() as merge_dir, patch.dict(os.environ, {'QUEUE_
     assert after['episodes'][0]['status'] == 'built', 'this run lost its own change'
     assert after['episodes'][1]['status'] == 'blocked', 'this run reverted another run'
 
+# upload_ledger.repair runs in 0-daily's guard job and writes the queue too. Same rule: a receipt it
+# applies must not carry away another run's block, and a receipt must never be lost.
+import upload_ledger
+with tempfile.TemporaryDirectory() as receipt_dir, patch.dict(os.environ, {'QUEUE_PATH': receipt_dir + '/queue.json'}):
+    receipt_path = os.environ['QUEUE_PATH']
+    pathlib.Path(receipt_path).write_text(json.dumps({'episodes': [
+        {'dir': 'episodes/a', 'status': 'proposed', 'stages': {}},
+        {'dir': 'episodes/b', 'status': 'proposed', 'stages': {}}]}))
+    real_read = s.read
+    seen = {'n': 0}
+
+    def read_then_other_run_writes():
+        snapshot = real_read()
+        if seen['n'] == 0:
+            disk = json.loads(pathlib.Path(receipt_path).read_text())
+            disk['episodes'][1]['status'] = 'blocked'
+            disk['episodes'][1]['reason'] = 'another run'
+            pathlib.Path(receipt_path).write_text(json.dumps(disk))
+        seen['n'] += 1
+        return snapshot
+
+    upload_ledger.read = lambda: ('refs/heads/bharat-upload-ledger',
+                                  {'episodes/a': {'video_id': 'abcdefghijk',
+                                                  'uploaded_at': '2026-12-13T21:00:00+05:30'}})
+    s.read = read_then_other_run_writes
+    try:
+        upload_ledger.repair()
+    finally:
+        s.read = real_read
+    after_receipt = json.loads(pathlib.Path(receipt_path).read_text())
+    assert after_receipt['episodes'][0]['status'] == 'posted', 'the receipt was not applied'
+    assert after_receipt['episodes'][0]['video_url'] == 'https://youtu.be/abcdefghijk'
+    assert after_receipt['episodes'][1]['status'] == 'blocked', 'the receipt write carried away another run'
+
 print('PASS: state snapshots, approval bytes, transitions, reason preservation, compact six-stage progress bar')

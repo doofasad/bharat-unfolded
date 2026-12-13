@@ -132,7 +132,13 @@ def cmd_abandon(by):
     """Give the day back after a failure, so the next attempt can start at once instead of waiting out
     the 90 minute staleness timeout. This is not the same as release: nothing was posted."""
     write_claim("free", by)
-    push_claim("claim: %s gave today's claim back after a failure" % by)
+    if not push_claim("claim: %s gave today's claim back after a failure" % by):
+        # A lost abandon is not fatal: claim_state() ignores a claim older than the staleness window,
+        # so the next fire can still take the day. But it costs up to that window, and it used to be
+        # silent, so say so and exit like release does.
+        print("the day claim could not be pushed; the next fire waits out the %d minute staleness window"
+              % STALE_MINUTES, file=sys.stderr)
+        return 4
     print("claim abandoned as free; the day can be claimed again now")
     return 0
 

@@ -7,6 +7,7 @@ resumable session URLs or video bytes are stored in the ledger.
 import datetime as dt
 import json
 import os
+import sys
 import re
 import subprocess
 import urllib.parse
@@ -115,8 +116,14 @@ def repair():
     """Apply remote receipts to the local queue, preserving the real upload timestamp."""
     from pathlib import Path
     _, records = read()
-    qpath = Path('content/queue.json')
-    q = json.loads(qpath.read_text())
+    # Read and write through episode_state, whose save() re-reads the queue at the moment of writing
+    # and takes only the rows this repair changed. repair() runs in 0-daily's guard job, which every
+    # post run passes through while other workflows are writing the queue: a whole-file write here
+    # could drop another run's block, and in the worst case a posted_at, which means a duplicate
+    # upload.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import episode_state
+    q = episode_state.read()
     changed = False
     for ep, record in sorted(records.items(), key=lambda item: item[1].get('uploaded_at', '')):
         vid = record.get('video_id')
@@ -135,7 +142,7 @@ def repair():
         changed = True
         print('Recovered confirmed upload from durable receipt: ' + ep + ' ' + url)
     if changed:
-        qpath.write_text(json.dumps(q, ensure_ascii=False, indent=1)+'\n')
+        episode_state.save(q)
     if any(not r.get('video_id') for r in records.values()):
         raise RuntimeError('upload outcome unknown; reconcile in YouTube Studio, no new upload attempted')
 
