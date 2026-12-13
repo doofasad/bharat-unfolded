@@ -82,6 +82,10 @@ SYSTEM = (
     "Write words the voice reads correctly: plain Hindi, no long compound words, no unfamiliar "
     "English words inside a Hindi sentence, and technical terms in the form a Hindi narrator would say. "
     "Rules: never invent a number, date, name or claim that is not in the facts. Each line under 120 characters. "
+    "Never state a benefit the facts do not give: no time saved ('the journey now takes half the time'), no "
+    "lives made easier, no crowd eased, no money saved, unless a fact gives the before and the after. If the "
+    "facts give no before and after, say what the thing is and what it took to build, not what it improved. "
+    "A line that praises what a project did for people without a fact behind it is rejected. "
     "Aim for 55 to 75 characters per line so the whole script lands between 500 and 700 characters; short lines are rejected. "
     "Do not repeat the same sentence shape."
 )
