@@ -11,7 +11,15 @@ const SORTS = [
 ];
 
 const SORT_KEY = 'bharat-sort';
-const SHORT = { blocked: 'Blocked', active: 'Progress', proposed: 'Proposed', posted: 'Posted' };
+// The order he gave, and his words for each group. A group with no rows is left out, so the row
+// never offers a filter that shows nothing.
+const FILTERS = [
+  ['all', 'All'],
+  ['posted', 'Posted'],
+  ['active', 'Progress'],
+  ['proposed', 'Ideas'],
+  ['blocked', 'Held'],
+];
 
 // The age of a stage is measured when the page renders, not when it was built.
 const stuckMs = (row) => {
@@ -61,9 +69,8 @@ export default function View({ groups }) {
     <>
       <div className="controls">
         <nav className="filters" aria-label="Timeline filter">
-          <button type="button" aria-pressed={bucket === 'all'} onClick={() => setBucket('all')} aria-label="All episodes">All</button>
-          {groups.map((group) => (
-            <button key={group.id} type="button" aria-pressed={bucket === group.id} onClick={() => setBucket(group.id)} aria-label={`${group.label} episodes`}>{SHORT[group.id] || group.label}</button>
+          {FILTERS.filter(([id]) => id === 'all' || groups.some((group) => group.id === id)).map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={bucket === id} onClick={() => setBucket(id)} aria-label={`${label} episodes`}>{label}</button>
           ))}
         </nav>
         <label className="sort">

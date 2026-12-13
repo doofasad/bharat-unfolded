@@ -2,11 +2,14 @@ import status from '../public/status.json';
 import View from './view';
 import ThemeToggle from './theme-toggle';
 
+// His order and his words: All, Posted, Progress, Ideas, Held. The bucket ids and the status
+// values behind them are unchanged; only the words the page shows are. The group heading and the
+// balance line read from the same labels so nothing on the page calls a group by two names.
 const GROUPS = [
-  ['blocked', 'Blocked'],
-  ['active', 'In progress'],
-  ['proposed', 'Proposed'],
   ['posted', 'Posted'],
+  ['active', 'In progress'],
+  ['proposed', 'Ideas'],
+  ['blocked', 'Held'],
 ];
 
 const BEYOND_PROPOSED = ['written', 'reviewed', 'voiced', 'built'];
