@@ -10,8 +10,16 @@ Per source the outcome is:
   corroborated  the page loaded and contains the figure or the quote
   missing       the page loaded but the figure or quote is not in it
   blocked       the page refused or timed out, so it proves nothing either way
+  hand_checked  the page refuses this machine, and a person or agent read it elsewhere and
+                recorded the exact quote in content/seeds/hand_checked_sources.json
 
-Exit 1 unless every fact is corroborated by at least one source.
+A fact passes when at least one of its sources was corroborated by this checker AND every
+other source is either corroborated or hand-checked with its quote. A hand-checked entry
+can never be the only evidence: two hand-checked sources and nothing readable fails, so a
+publisher refusing this machine is recorded honestly instead of being read as a bad fact,
+and the record cannot become a way around the two-publisher rule.
+
+Exit 1 unless every fact passes.
 Writes episodes/NN-slug/source_check.json with what was found where.
 
 Usage: python3 tools/verify_sources.py episodes/NN-slug [--timeout 25] [--allow-blocked]
@@ -79,11 +87,32 @@ def needles(fact):
     return {squeeze(x) for x in out if x}
 
 
-def check_source(source, fact, timeout):
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HAND_CHECKED = os.path.join(ROOT, "content", "seeds", "hand_checked_sources.json")
+
+
+def hand_checked(slug):
+    """Sources a person or agent read elsewhere, keyed by episode slug, quote included."""
+    if not os.path.exists(HAND_CHECKED):
+        return {}
+    try:
+        with open(HAND_CHECKED, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    return {entry["url"]: entry for entry in data.get(slug, []) if entry.get("url") and entry.get("quote")}
+
+
+def check_source(source, fact, timeout, hand=None):
     url = source["url"] if isinstance(source, dict) else source
     quote = source.get("quote", "") if isinstance(source, dict) else ""
     state, body = fetch(url, timeout)
     if state != "ok":
+        entry = (hand or {}).get(url)
+        if entry:
+            return {"url": url, "outcome": "hand_checked",
+                    "detail": "%s; read by %s via %s on %s" % (body, entry.get("confirmed_by", "?"),
+                                                               entry.get("route", "?"), entry.get("confirmed_at", "?"))}
         return {"url": url, "outcome": state, "detail": body}
     page = squeeze(text_of(body))
     if quote:
@@ -110,14 +139,26 @@ def main():
         timeout = int(sys.argv[sys.argv.index("--timeout") + 1])
     allow_blocked = "--allow-blocked" in sys.argv
     meta = json.load(open(os.path.join(folder, "meta.json"), encoding="utf-8"))
+    slug = os.path.basename(os.path.normpath(folder))
+    hand = hand_checked(slug)
 
     results = []
     failed = 0
     for fact in meta["facts"]:
-        checks = [check_source(s, fact, timeout) for s in fact["sources"]]
+        checks = [check_source(s, fact, timeout, hand) for s in fact["sources"]]
         corroborated = [c for c in checks if c["outcome"] == "corroborated"]
-        status = "corroborated" if corroborated else ("blocked" if all(c["outcome"] in ("blocked", "dead") for c in checks) else "missing")
-        if not corroborated and not (allow_blocked and status == "blocked"):
+        unresolved = [c for c in checks if c["outcome"] not in ("corroborated", "hand_checked")]
+        if corroborated and not unresolved:
+            status = "corroborated"
+        elif corroborated:
+            status = "missing"
+        elif any(c["outcome"] == "hand_checked" for c in checks):
+            status = "unverified"   # hand-checked only: the record cannot stand alone
+        elif all(c["outcome"] in ("blocked", "dead") for c in checks):
+            status = "blocked"
+        else:
+            status = "missing"
+        if status != "corroborated" and not (allow_blocked and status == "blocked"):
             failed += 1
         results.append({"claim": fact["claim"], "value": fact.get("value", ""), "status": status, "checks": checks})
         print("%-12s %s" % (status.upper(), fact["claim"][:80]))
