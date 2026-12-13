@@ -160,6 +160,15 @@
    "status": "failed",
    "failed_at": "2026-12-12T20:30:52+05:30",
    "note": "gate review failed"
+  },
+  {
+   "dir": "episodes/37-brihadeeswara-temple",
+   "title": "Brihadeeswara Temple: 80 Tonnes on Top | Bharat Unfolded #Shorts",
+   "status": "approved",
+   "approved_at": "2026-12-13T10:01:43+05:30",
+   "approved_by": "gates",
+   "note": "queued by the gates: validate, reviewer, sources, photos",
+   "script_sha": "7094d67203226e94"
   }
  ]
 }

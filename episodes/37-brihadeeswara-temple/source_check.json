@@ -1,0 +1,74 @@
+{
+ "checked_at": "2026-12-13T04:31:23Z",
+ "facts": [
+  {
+   "claim": "The Brihadisvara temple at Thanjavur was built by Raja Raja Chola I between 1003 and 1010",
+   "value": "1003",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://asi.nic.in/pages/WorldHeritageCholaTemples",
+     "outcome": "missing",
+     "detail": "figure not found"
+    },
+    {
+     "url": "https://whc.unesco.org/en/list/250/",
+     "outcome": "corroborated",
+     "detail": "found: 1003"
+    }
+   ]
+  },
+  {
+   "claim": "Its octagonal sikhara rests on a single granite block weighing 80 tons",
+   "value": "80",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://whc.unesco.org/en/list/250/video",
+     "outcome": "missing",
+     "detail": "figure not found"
+    },
+    {
+     "url": "https://asi.nic.in/pages/WorldHeritageCholaTemples",
+     "outcome": "corroborated",
+     "detail": "found: 80, 80 tons"
+    }
+   ]
+  },
+  {
+   "claim": "It was inscribed on the UNESCO World Heritage List in 1987",
+   "value": "1987",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://asi.nic.in/pages/WorldHeritageCholaTemples",
+     "outcome": "corroborated",
+     "detail": "found: 1987"
+    },
+    {
+     "url": "https://whc.unesco.org/en/list/250/",
+     "outcome": "corroborated",
+     "detail": "found: 1987"
+    }
+   ]
+  },
+  {
+   "claim": "Its pyramidal vimana has 13 storeys",
+   "value": "13",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://whc.unesco.org/en/list/250/video",
+     "outcome": "corroborated",
+     "detail": "found: 13"
+    },
+    {
+     "url": "https://asi.nic.in/pages/WorldHeritageCholaTemples",
+     "outcome": "missing",
+     "detail": "figure not found"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}

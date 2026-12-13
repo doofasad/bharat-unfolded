@@ -1,0 +1,139 @@
+{
+ "episode": "37-brihadeeswara-temple",
+ "verdict": "pass",
+ "score": 84,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-13T10:01:15+05:30",
+ "script_sha": "6c5e77368a9a0bfe",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script is mostly accurate but contains a dry generic praise line, a spec line listing storeys, and misses the human angle of how the 80-tonne stone was lifted."
+ },
+ "deductions": {
+  "model:spec": 8,
+  "model:dry": 8
+ },
+ "flags": [
+  {
+   "line": 4,
+   "kind": "model:spec",
+   "why": "The line lists the number of storeys (13) as a property of the structure, fitting the spec style verdict."
+  },
+  {
+   "line": 5,
+   "kind": "model:dry",
+   "why": "The line is a generic praise about the architecture's grandeur and does not establish a problem, obstacle, or human stake."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 61,
+   "verdict": "fail",
+   "deductions": {
+    "dry_script": 15,
+    "model:flat": 8,
+    "model:dry": 16
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately reports the facts but becomes flat in line 4 by listing a property, and dry in lines 6 and 7 because it fails to establish human stakes or a surprising element regarding the 80-tonne stone."
+   },
+   "flags": [
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    },
+    {
+     "line": 4,
+     "kind": "model:flat",
+     "why": "The line lists a property (13 storeys) instead of advancing the story of how the 80-tonne stone was lifted, which is the required angle."
+    },
+    {
+     "line": 6,
+     "kind": "model:dry",
+     "why": "The line states moving the stone was a big challenge, but it does not specify who faced this obstacle or what the stakes were for the workers."
+    },
+    {
+     "line": 7,
+     "kind": "model:dry",
+     "why": "The line notes the method is still a mystery, but it lacks a human element, a surprising detail, or a reason why the viewer should care."
+    }
+   ],
+   "script_sha": "280526310af35905",
+   "at": "2026-12-13T10:00:58+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 100,
+   "verdict": "fail",
+   "deductions": {},
+   "hard": [
+    "model:drift",
+    "model:unsupported",
+    "model:unsupported",
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 4, 6, and 7 introduce unsupported details about the timeline, the inclined plane, and the fatal nature of the work, while line 3 slightly drifts on the construction dates."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "model:drift",
+     "why": "The fact states the construction was between 1003 and 1010, but the line says it was completed between 1003 and 1010 without the 'between' qualifier, slightly altering the exact timeline phrasing."
+    },
+    {
+     "line": 4,
+     "kind": "model:unsupported",
+     "why": "The fact does not mention '600 years ago' or the specific phrase 'without modern machines'; this specific time frame and detail are unsupported."
+    },
+    {
+     "line": 6,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention a 6-kilometer-long inclined plane being built."
+    },
+    {
+     "line": 7,
+     "kind": "model:unsupported",
+     "why": "The facts do not mention animals, or that pulling the stones was a fatal engineering challenge."
+    }
+   ],
+   "script_sha": "49a7b3a0d9b9e652",
+   "at": "2026-12-13T10:01:06+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 84,
+   "verdict": "pass",
+   "deductions": {
+    "model:spec": 8,
+    "model:dry": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script is mostly accurate but contains a dry generic praise line, a spec line listing storeys, and misses the human angle of how the 80-tonne stone was lifted."
+   },
+   "flags": [
+    {
+     "line": 4,
+     "kind": "model:spec",
+     "why": "The line lists the number of storeys (13) as a property of the structure, fitting the spec style verdict."
+    },
+    {
+     "line": 5,
+     "kind": "model:dry",
+     "why": "The line is a generic praise about the architecture's grandeur and does not establish a problem, obstacle, or human stake."
+    }
+   ],
+   "script_sha": "6c5e77368a9a0bfe",
+   "at": "2026-12-13T10:01:15+05:30"
+  }
+ ]
+}

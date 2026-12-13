@@ -1,0 +1,108 @@
+{
+ "scale": 2,
+ "title": "Brihadeeswara Temple: 80 Tonnes on Top | Bharat Unfolded #Shorts",
+ "angle": "A granite tower capped by a single stone of about 80 tonnes",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The Brihadisvara temple at Thanjavur was built by Raja Raja Chola I between 1003 and 1010",
+   "value": "1003",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://asi.nic.in/pages/WorldHeritageCholaTemples",
+     "publisher": "Archaeological Survey of India",
+     "quote": ""
+    },
+    {
+     "url": "https://whc.unesco.org/en/list/250/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Its octagonal sikhara rests on a single granite block weighing 80 tons",
+   "value": "80",
+   "unit": "tons",
+   "short": "पत्थर",
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/en/list/250/video",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": ""
+    },
+    {
+     "url": "https://asi.nic.in/pages/WorldHeritageCholaTemples",
+     "publisher": "Archaeological Survey of India",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It was inscribed on the UNESCO World Heritage List in 1987",
+   "value": "1987",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://asi.nic.in/pages/WorldHeritageCholaTemples",
+     "publisher": "Archaeological Survey of India",
+     "quote": ""
+    },
+    {
+     "url": "https://whc.unesco.org/en/list/250/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Its pyramidal vimana has 13 storeys",
+   "value": "13",
+   "unit": "",
+   "short": "मंजिलें",
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/en/list/250/video",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": ""
+    },
+    {
+     "url": "https://asi.nic.in/pages/WorldHeritageCholaTemples",
+     "publisher": "Archaeological Survey of India",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "brihadisvara_temple_thanjavur_tamil_nadu.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple%2C_Thanjavur%2C_Tamil_Nadu%2C_India.jpg",
+   "author": "Matthew T Rader",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "brihadeeswara_temple_thanjavur.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Brihadeeswara_Temple_-_Thanjavur.jpg",
+   "author": "Jayadev Sai Challa",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "brihadeeswarar_temple_3482.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Brihadeeswarar_Temple_3482.jpg",
+   "author": "Vengolis",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}

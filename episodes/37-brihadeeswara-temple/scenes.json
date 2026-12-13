@@ -1,0 +1,148 @@
+[
+ {
+  "photo": "brihadisvara_temple_thanjavur_tamil_nadu.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Matthew T Rader (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "title",
+   "main": "बृहदीश्वर मंदिर",
+   "sub": "तंजावुर"
+  }
+ },
+ {
+  "photo": "brihadeeswara_temple_thanjavur.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Jayadev Sai Challa (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 1003.0,
+     "decimals": 0,
+     "unit": "",
+     "label": ""
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 80.0,
+     "decimals": 0,
+     "unit": "tons",
+     "label": " पत्थर"
+    }
+   ]
+  }
+ },
+ {
+  "photo": "brihadeeswarar_temple_3482.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Vengolis (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "brihadisvara_temple_thanjavur_tamil_nadu.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Matthew T Rader (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "brihadeeswara_temple_thanjavur.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Jayadev Sai Challa (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "brihadeeswarar_temple_3482.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Vengolis (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "brihadisvara_temple_thanjavur_tamil_nadu.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Matthew T Rader (CC BY-SA 4.0)",
+  "overlay": {
+   "type": "stamp",
+   "text": "इतिहास"
+  }
+ },
+ {
+  "photo": "brihadeeswara_temple_thanjavur.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Jayadev Sai Challa (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "brihadisvara_temple_thanjavur_tamil_nadu.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]
