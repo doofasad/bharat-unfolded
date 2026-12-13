@@ -73,12 +73,14 @@ def stage(directory, milestone):
     save(q)
 
 
-def block(directory, reason):
+def block(directory, reason, stage=None):
     q = read()
     e = find(q, directory)
     if not e or e['status'] == 'posted':
         raise ValueError('cannot block a missing or posted episode')
     e.update(status='blocked', reason=' '.join(reason.split()), blocked_at=now())
+    if stage in STAGES:
+        e['blocked_stage'] = stage
     save(q)
 
 
@@ -89,7 +91,7 @@ def cli():
     if cmd == 'stage':
         stage(args[1], args[2])
     elif cmd == 'block':
-        block(args[1], args[2])
+        block(args[1], args[2], args[3] if len(args) > 3 else None)
     elif cmd == 'next-draft':
         rows = [e for e in q['episodes'] if e['status'] == 'proposed' and not e.get('stages', {}).get('reviewed')]
         if len(args) > 1:

@@ -131,6 +131,7 @@ def repair():
         row.update(status='posted', posted_at=record['uploaded_at'], video_url=url)
         row.setdefault('stages', {})['posted'] = record['uploaded_at']
         row.pop('reason', None)
+        row.pop('blocked_stage', None)
         changed = True
         print('Recovered confirmed upload from durable receipt: ' + ep + ' ' + url)
     if changed:

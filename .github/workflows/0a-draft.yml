@@ -109,7 +109,9 @@ jobs:
               exit 0 ;;
             *) printf '%s\n' "Draft infrastructure stopped at $GATE; eligible for retry" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
           esac
-          python3 tools/episode_state.py block "$EP" "$REASON"
+          STOP=reviewed
+          if [ "$GATE" = subject_facts ]; then STOP=written; fi
+          python3 tools/episode_state.py block "$EP" "$REASON" "$STOP"
           git add content/queue.json
           bash tools/persist_git.sh "blocked: $EP at $GATE"
           python3 tools/notify_line.py --status failed --dir "$EP" --reason "$REASON"

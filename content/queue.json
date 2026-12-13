@@ -54,7 +54,8 @@
     "written": "2026-12-11T09:34:54+05:30",
     "proposed": "2026-12-09"
    },
-   "reason": "held for revision: the script was edited after he approved it"
+   "reason": "held for revision: the script was edited after he approved it",
+   "blocked_at": "2026-12-11T21:56:18+05:30"
   },
   {
    "dir": "episodes/06-dhola-sadiya-bridge",
@@ -162,106 +163,129 @@
     "written": "2026-12-11T14:00:29+05:30",
     "proposed": "2026-12-09"
    },
-   "reason": "held: Do not publish: remove photo from Modi visit and verify exact-subject replacement and licence before requeue."
+   "reason": "held: Do not publish: remove photo from Modi visit and verify exact-subject replacement and licence before requeue.",
+   "blocked_at": "2026-12-12T21:47:14+05:30"
   },
   {
    "dir": "episodes/08-signature-bridge",
-   "title": "",
+   "title": "Signature Bridge: Delhi's Tilted Pylon | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-11T16:10:46+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/09-vizhinjam-port",
-   "title": "",
+   "title": "Vizhinjam Port: India's Deepest Container Port | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-11T17:44:53+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/11-mundra-port",
-   "title": "",
+   "title": "Mundra Port: India's Largest Private Port | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-11T18:16:29+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/14-bhakra-nangal",
-   "title": "",
+   "title": "Bhakra Dam: The Concrete Giant of the Sutlej | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-11T21:24:23+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/15-polavaram",
-   "title": "",
+   "title": "Polavaram: The Dam That Will Bend a River | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-12T10:51:20+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/18-delhi-metro",
-   "title": "",
+   "title": "Delhi Metro: The Network That Changed a City | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-12T11:23:57+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/22-mumbai-ahmedabad-hsr",
-   "title": "",
+   "title": "Bullet Train: India's First High-Speed Rail Line | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-12T13:46:41+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/24-western-dfc",
-   "title": "",
+   "title": "Western Freight Corridor: Double-Stacked Containers | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-12T14:04:38+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/27-mumbai-coastal-road",
-   "title": "",
+   "title": "Mumbai Coastal Road: A Highway Reclaimed from the Sea | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-12T16:09:45+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/30-ins-vikrant",
-   "title": "",
+   "title": "INS Vikrant: The Carrier India Built | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-12T17:55:28+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/31-noida-airport",
-   "title": "",
+   "title": "Noida International Airport: The Airport Rising at Jewar | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-12T20:04:17+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/32-navi-mumbai-airport",
@@ -270,52 +294,63 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "held: Media accuracy: supplied images do not verify the airport. Keep held until exact-project images and licences are verified; no generic substitutes."
+   "reason": "held: Media accuracy: supplied images do not verify the airport. Keep held until exact-project images and licences are verified; no generic substitutes.",
+   "blocked_at": "2026-12-12T21:46:36+05:30"
   },
   {
    "dir": "episodes/33-statue-of-unity",
-   "title": "",
+   "title": "Statue of Unity: The World's Tallest Statue | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-12T20:30:52+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/39-bandra-worli-sea-link",
-   "title": "",
+   "title": "Bandra-Worli Sea Link: Mumbai's Bridge Over Open Sea | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-13T11:56:36+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/40-kailasa-temple-ellora",
-   "title": "",
+   "title": "Kailasa Temple: A Temple Carved from One Rock | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-13T12:36:04+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/41-iron-pillar-delhi",
-   "title": "",
+   "title": "Iron Pillar of Delhi: 1,600 Years Without Rust | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-13T14:05:07+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/44-lonar-crater-lake",
-   "title": "",
+   "title": "Lonar Crater: A Meteor Lake in Basalt | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "gate review failed"
+   "reason": "gate review failed",
+   "blocked_at": "2026-12-13T15:54:54+05:30",
+   "blocked_stage": "reviewed"
   },
   {
    "dir": "episodes/10-vadhavan-port",

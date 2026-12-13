@@ -382,9 +382,7 @@ jobs:
               python3 tools/queue.py mark-failed "$EP" "gate $GATE failed"
               git config user.email "actions@github.com"; git config user.name "pipeline"
               git add -A content episodes
-              git commit -m "queue: $EP failed at $GATE" || true
-              git pull --rebase --autostash || true
-              git push && python3 tools/timeline_notion.py || true
+              bash tools/persist_git.sh "queue: $EP failed at $GATE" || exit 1
               ;;
             *)
               echo "Infrastructure step '$GATE' failed. The episode stays queued and retries on the next run."
