@@ -15,13 +15,27 @@ def api(title):
     q = urllib.parse.urlencode({"action":"query","titles":title,"prop":"imageinfo",
         "iiprop":"url|extmetadata","iiextmetadatafilter":"LicenseShortName|Artist",
         "iiurlwidth":THUMB,"format":"json"})
-    r = json.load(urllib.request.urlopen(urllib.request.Request("https://commons.wikimedia.org/w/api.php?"+q, headers=UA), timeout=60))
+    # Commons rate-limits the query API as well as the downloads. Back off, then treat a
+    # persistent refusal as infrastructure so the episode is retried instead of held.
+    for attempt in range(5):
+        try:
+            r = json.load(urllib.request.urlopen(
+                urllib.request.Request("https://commons.wikimedia.org/w/api.php?"+q, headers=UA), timeout=60))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503) and attempt < 4:
+                time.sleep(15 * (attempt + 1)); continue
+            print("FAIL: Commons API refused %s (HTTP %s); retry the episode" % (title, e.code), file=sys.stderr)
+            sys.exit(75)
+        except OSError as e:
+            print("FAIL: Commons API unreachable (%s); retry the episode" % type(e).__name__, file=sys.stderr)
+            sys.exit(75)
     p = next(iter(r["query"]["pages"].values()))
     ii = p["imageinfo"][0]
     return ii.get("thumburl") or ii["url"], ii["extmetadata"]
 bad = []; rec = []
 for ph in meta["photos"]:
-    time.sleep(3)
+    time.sleep(5)
     page = ph.get("page")
     if not page: bad.append(f"{ph['file']}: no Commons page"); continue
     title = page.split("/wiki/")[-1]
