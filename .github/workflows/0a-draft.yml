@@ -62,8 +62,7 @@ jobs:
       - name: Pick the episode
         id: pick
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # the base writer
-          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}   # the fallback writer
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # the only writer
         run: |
           set -euo pipefail
           echo "episode=" >> "$GITHUB_OUTPUT"
@@ -126,7 +125,7 @@ jobs:
         if: steps.pick.outputs.episode != ''
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # the rewrite is drafted by the same writer
-          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           set -uo pipefail
           echo review > "$RUNNER_TEMP/gate"

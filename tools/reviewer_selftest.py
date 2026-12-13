@@ -18,7 +18,7 @@ claim back. Exit 2 (the reviewer could not run) counts as a failure of the test.
 Run this before trusting a change to the reviewer, the prompt or the hard-flag list.
 
 Usage: python3 tools/reviewer_selftest.py
-Env:   SARVAM_API_KEY
+Env:   GROQ_API_KEY
 """
 import json
 import os
@@ -91,8 +91,8 @@ def run_case(name, lines, workdir):
 
 
 def main():
-    if not os.environ.get("SARVAM_API_KEY"):
-        print("FAIL: SARVAM_API_KEY is not set, so the reviewer cannot be verified")
+    if not os.environ.get("GROQ_API_KEY"):
+        print("FAIL: GROQ_API_KEY is not set, so the reviewer cannot be verified")
         return 1
     workdir = tempfile.mkdtemp(prefix="reviewer-selftest-")
     failures = []

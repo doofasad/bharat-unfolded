@@ -11,7 +11,7 @@ Nothing is published here. The winner is written as script.json and scenes.json 
 writer writes them, and every later gate (facts, reviewer, sources, render) still runs on top.
 
 Usage:  duel_script.py <episode-dir> [--dry-run] [--providers=groq,gemini]
-Env:    GROQ_API_KEY, GEMINI_API_KEY, SARVAM_API_KEY (for the reviewer)
+Env:    GROQ_API_KEY, GEMINI_API_KEY
 Exit:   0 winner written (or dry-run with a winner), 1 no usable draft, 2 a provider or the reviewer
         could not run
 """
@@ -133,7 +133,7 @@ def score_draft(seed, lines, title):
     """The series reviewer scores this draft. Returns score, hard flags, all flags."""
     scenes = D.build_scenes(seed, lines)
     flags = R.code_checks(lines, seed["facts"], scenes, (title,))
-    used, obj = R.ask(os.environ["SARVAM_API_KEY"], seed["facts"], lines, title)
+    used, obj = R.ask(os.environ["GROQ_API_KEY"], seed["facts"], lines, title)
     for item in obj.get("lines") or []:
         if not isinstance(item, dict):
             continue
@@ -151,8 +151,8 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dry = "--dry-run" in sys.argv
     # The base writer is Gemini: the owner read the five AI sets and picked its scripts as the style
-    # reference (10 Dec 2026). Groq is the second opinion, not a second draft: it reads the Gemini
-    # draft and names every claim the facts do not back. The series reviewer (Sarvam) has the final
+    # reference (10 Dec 2026). Groq is an opinion independent of the writer, not a second draft: it reads the Gemini
+    # draft and names every claim the facts do not back. The series reviewer uses the same Groq model and has the final
     # say. One draft, one cross-review, one review.
     provs = ["gemini"]
     cross_provs = ["groq"]

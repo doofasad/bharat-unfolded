@@ -3,12 +3,12 @@
 
 The seed carries what has to stay verified: the facts (two sources from two
 publishers each), the licensed Wikimedia photos, the music credit and the title.
-This script asks Sarvam-105B for the nine Hindi narration lines, then refuses any
+This script asks Gemini 3.5 Flash-Lite for the nine Hindi narration lines, then refuses any
 line that carries a figure the seed did not already verify, and writes
 script.json, meta.json and scenes.json into episodes/<slug>/.
 
 Usage: python3 tools/draft_episode.py content/topics/03-atal-tunnel.json
-Env:   SARVAM_API_KEY              Sarvam key (the same one the voice stage uses)
+Env:   GEMINI_API_KEY              Gemini key (only script-writing provider)
        FAKE_LINES=/tmp/lines.json  skip the model and use these lines (local tests)
 """
 import json
@@ -258,12 +258,12 @@ def writer_prompt(seed, feedback=None):
 
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
-GEMINI_API = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s"
+GEMINI_API = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
 UA = "BharatUnfolded/1.0 (+https://github.com/doofasad/bharat-unfolded)"
 
 
 def call_gemini(system, user, max_tokens=2000):
-    """Gemini drafts the base script. Its set is the owner's style reference (10 Dec 2026)."""
+    """Gemini is the only script writer. Its set is the owner's style reference (10 Dec 2026)."""
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("GEMINI_API_KEY not set")
@@ -271,8 +271,8 @@ def call_gemini(system, user, max_tokens=2000):
             "contents": [{"parts": [{"text": user}]}],
             "generationConfig": {"temperature": 0.5, "maxOutputTokens": max_tokens}}
     req = urllib.request.Request(
-        GEMINI_API % (GEMINI_MODEL, key), data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json", "User-Agent": UA}, method="POST")
+        GEMINI_API % GEMINI_MODEL, data=json.dumps(body).encode(),
+        headers={"x-goog-api-key": key, "Content-Type": "application/json", "User-Agent": UA}, method="POST")
     with urllib.request.urlopen(req, timeout=240) as r:
         p = json.load(r)
     cand = (p.get("candidates") or [{}])[0]
@@ -284,65 +284,19 @@ def ask_model(seed, feedback=None):
     fake = os.environ.get("FAKE_LINES")
     if fake:
         return load(fake)
-    key = os.environ.get("SARVAM_API_KEY")
-    if not key:
-        raise SystemExit("FAIL: SARVAM_API_KEY not set (and FAKE_LINES not given)")
-    _, user = writer_prompt(seed, feedback)
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
-    # sarvam-105b is a reasoning model: its thinking trace counts against max_tokens and can
-    # eat the whole budget, leaving content=null with finish_reason=length. Try the seed's
-    # model with thinking switched off first, then a non-reasoning model, and report every
-    # attempt so a failure says which knob was wrong.
-    # Gemini writes the base script: the owner read the five AI sets and picked its scripts as the
-    # style reference (10 Dec 2026). Sarvam stays behind it as the fallback, then Gemma. Whichever
-    # answers, the same gates run afterwards.
-    problems = []
-    if os.environ.get("GEMINI_API_KEY"):
-        try:
-            text, usage = call_gemini(*writer_prompt(seed, feedback))
-            log_use("writer_chat", GEMINI_MODEL, usage, "gemini")
-            if text and text.strip():
-                print("writer: %s" % GEMINI_MODEL)
-                return parse_lines(text)
-            problems.append("%s: empty reply" % GEMINI_MODEL)
-        except Exception as e:
-            problems.append("%s: %s" % (GEMINI_MODEL, str(e)[:200]))
-    attempts = [
-        {"model": seed.get("model", "sarvam-105b"), "reasoning_effort": "none", "max_tokens": 4000},
-        {"model": "gemma4", "reasoning_effort": None, "max_tokens": 4000},
-    ]
-    for attempt in attempts:
-        body = {"messages": messages, "temperature": 0.5, "max_tokens": attempt["max_tokens"],
-                "model": attempt["model"]}
-        if attempt["reasoning_effort"]:
-            body["reasoning_effort"] = attempt["reasoning_effort"]
-        req = urllib.request.Request(
-            "https://api.sarvam.ai/v2/chat/completions",
-            data=json.dumps(body).encode(),
-            headers={"api-subscription-key": key, "Content-Type": "application/json"},
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=240) as r:
-                payload = json.load(r)
-        except urllib.error.HTTPError as e:
-            detail = e.read().decode("utf-8", "replace")[:400]
-            problems.append("%s (%s): HTTP %s %s" % (attempt["model"], attempt["reasoning_effort"], e.code, detail))
-            continue
-        try:
-            msg = payload["choices"][0]["message"]
-        except (KeyError, IndexError, TypeError):
-            problems.append("%s: no choices[0].message: %s" % (attempt["model"], json.dumps(payload)[:400]))
-            continue
-        log_use("writer_chat", attempt["model"], payload.get("usage"))
-        text = msg.get("content")
-        if text:
-            print("writer: %s (reasoning_effort=%s)" % (attempt["model"], attempt["reasoning_effort"]))
-            return parse_lines(text)
-        problems.append("%s (%s): empty content, finish_reason=%s, reasoning tokens=%s" % (
-            attempt["model"], attempt["reasoning_effort"],
-            payload["choices"][0].get("finish_reason"),
-            (payload.get("usage") or {}).get("completion_tokens_details", {}).get("reasoning_tokens")))
-    raise SystemExit("FAIL: no writer produced a script. " + " | ".join(problems))
+    if not os.environ.get("GEMINI_API_KEY"):
+        raise SystemExit("FAIL: GEMINI_API_KEY not set (and FAKE_LINES not given)")
+    try:
+        text, usage = call_gemini(*writer_prompt(seed, feedback))
+    except urllib.error.HTTPError as e:
+        raise SystemExit("FAIL: writer %s returned HTTP %s; no fallback" % (GEMINI_MODEL, e.code)) from None
+    except Exception as e:
+        raise SystemExit("FAIL: writer %s unavailable (%s); no fallback" % (GEMINI_MODEL, type(e).__name__)) from None
+    log_use("writer_chat", GEMINI_MODEL, usage, "gemini")
+    if not (text and text.strip()):
+        raise SystemExit("FAIL: writer %s produced an empty reply; no fallback" % GEMINI_MODEL)
+    print("writer: %s" % GEMINI_MODEL)
+    return parse_lines(text)
 
 
 def parse_lines(text):

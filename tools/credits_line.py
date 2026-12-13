@@ -128,12 +128,7 @@ def money():
 
 
 def episode_cost():
-    """What one episode costs, measured rather than averaged over quiet days.
-
-    A posted episode is one voice (its own narration characters, at Rs 3 per 1,000) plus the paid
-    reviewer calls behind the drafts that fed the queue. The voice figure is taken from the scripts
-    the pipeline actually has, so it tracks the 450 to 750 character bar instead of a guess.
-    """
+    """Estimate Sarvam voice burn from existing script lengths, not text-provider quotas."""
     chars = []
     eps = os.path.join(ROOT, "episodes")
     if os.path.isdir(eps):
@@ -147,14 +142,7 @@ def episode_cost():
                 chars.append(sum(len(str(x)) for x in lines[:-1]))
     voice_chars = (sum(chars) / len(chars)) if chars else 600
     voice = voice_chars / 1000.0 * PER_1K_CHARS
-    reviewer = []
-    for row in usage_rows():
-        if row.get("kind") == "reviewer_chat":
-            c, _ = cost(row)
-            if c > 0:
-                reviewer.append(c)
-    per_review = (sum(reviewer[-10:]) / len(reviewer[-10:])) if reviewer else 0.03
-    return voice + 5 * per_review, voice_chars, per_review
+    return voice, voice_chars, 0.0  # independent Groq review does not spend Sarvam credits
 
 
 def runway(m):
@@ -202,19 +190,17 @@ def provider_lines(m, hours=24):
     """One line per provider that is actually in use, in the unit that provider bills in.
 
     Sarvam bills rupees from a prepaid pack, so it shows the balance and the runway in episodes.
-    Groq and Gemini are free tiers with a daily token cap, so they show tokens used against the cap
-    and no balance, because there is no balance to show.
+    Groq and Gemini show measured token usage, not a verified account limit or billing tier.
     """
     used = provider_usage(hours)
     lines = []
-    sarv = used.get("sarvam", {"calls": 0, "tokens": 0})
     days, episodes = runway(m)
     lines.append("Sarvam · %.2f credits · about %s episodes" % (
         m["left"], ("%d" % episodes) if episodes else "?"))
     if "gemini" in used:
-        lines.append("Gemini · free tier · %s tokens today · no balance" % "{:,}".format(used["gemini"]["tokens"]))
+        lines.append("Gemini · %s tokens in the last 24 hours" % "{:,}".format(used["gemini"]["tokens"]))
     if "groq" in used:
-        lines.append("Groq · free tier · %s of 200,000 tokens today" % "{:,}".format(used["groq"]["tokens"]))
+        lines.append("Groq · %s tokens in the last 24 hours" % "{:,}".format(used["groq"]["tokens"]))
     return lines
 
 
@@ -229,24 +215,24 @@ def full_breakdown():
     lines.append("<b>Sarvam</b> · %.2f credits left (prepaid, 1 credit = 1 rupee)" % m["left"])
     lines.append("  read from his %s figure minus Rs %.2f billed since" % (
         (m["as_of"].strftime("%d %b %H:%M") if m["as_of"] else "anchor"), m["spent_since"]))
-    lines.append("  used by: 0a-draft (reviewer, fallback writer), 0-daily (voice), 7-script-duel, 3-voice, 9-reviewer-selftest, 6-grow-seeds fallback")
-    lines.append("  burn: about Rs 0.03 a draft for the reviewer, about Rs 1.47 an episode for the voice")
+    lines.append("  used by: 0-daily (voice), 3-voice, separate 6-grow-seeds fallback")
+    lines.append("  burn: about Rs 1.47 an episode for the voice, plus any separate seed fallback")
     lines.append("  runway: about %s episodes" % (("%d" % episodes) if episodes else "?"))
     lines.append("  expiry: %s" % ("none recorded; the anchor note says credits do not expire, unverified on Sarvam's side"
                                    if not anchor.get("expires_on") else anchor.get("expires_on")))
-    lines.append("  if it runs out: no voice and no reviewer, so no episode can be finished")
+    lines.append("  if it runs out: no new voice can be made; script writing and review use other providers")
     lines.append("")
-    lines.append("<b>Groq</b> · free tier, 200,000 tokens and 1,000 requests a day")
-    lines.append("  used by: 6-grow-seeds (the panel), 7-script-duel (cross-review), 9-burn-probe")
+    lines.append("<b>Groq</b> · usage and limits are shared with the seed panel")
+    lines.append("  used by: 0a-draft (review), 6-grow-seeds (panel), 7-script-duel, reviewer self-test and burn probe")
     lines.append("  today: %s tokens, %d calls" % ("{:,}".format(used.get("groq", {}).get("tokens", 0)),
                                                    used.get("groq", {}).get("calls", 0)))
-    lines.append("  if it runs out: the seed factory yields less and the cross-review disappears")
+    lines.append("  if it runs out: the reviewer stops new drafts from queuing; the seed factory can also yield less")
     lines.append("")
-    lines.append("<b>Gemini</b> · free tier, no balance")
+    lines.append("<b>Gemini</b> · script writing and seed usage")
     lines.append("  used by: 0a-draft (the writer), 6-grow-seeds, 7-script-duel, 9-burn-probe")
     lines.append("  today: %s tokens, %d calls" % ("{:,}".format(used.get("gemini", {}).get("tokens", 0)),
                                                    used.get("gemini", {}).get("calls", 0)))
-    lines.append("  if it runs out: the writer falls back to Sarvam and drafting starts costing money")
+    lines.append("  if it runs out: new script drafts and rewrites stop; there is no fallback writer")
     lines.append("")
     lines.append("<b>YouTube upload</b> · the Apps Script poster in his Google account")
     lines.append("  quota is not visible to me; default is 10,000 units a day and one upload is about 1,600")

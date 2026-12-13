@@ -1,0 +1,69 @@
+name: 9-gemini-writer-proof
+on:
+  push:
+    branches: [gemini-script-writer]
+permissions:
+  contents: read
+jobs:
+  hindi-comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare a frozen Sarvam script with a Gemini-only draft on the same facts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/tools
+        run: |
+          set -euo pipefail
+          BASE=944e95801b49d6e90524f68f33e84972cbb39a84
+          git show "$BASE:content/topics/03-atal-tunnel.json" > "$RUNNER_TEMP/seed.json"
+          git show "$BASE:episodes/03-atal-tunnel/meta.json" > "$RUNNER_TEMP/old-meta.json"
+          git show "$BASE:episodes/03-atal-tunnel/script.json" > "$RUNNER_TEMP/sarvam.json"
+          cd "$RUNNER_TEMP"
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import draft_episode as d
+
+          assert not os.environ.get("SARVAM_API_KEY")
+          assert not os.environ.get("FAKE_LINES")
+          seed, meta, sarvam = (d.load(p) for p in ("seed.json", "old-meta.json", "sarvam.json"))
+          assert seed["facts"] == meta["facts"]
+          seed["angle"] = meta.get("angle", "")
+          d.ROOT = os.getcwd()
+          sys.argv = ["draft_episode.py", "seed.json"]
+          rc = d.main()
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              print("# Atal Tunnel Hindi proof (no voice or upload)", file=f)
+              print("Same historical facts and angle, current writer prompt. Sarvam baseline is from run 48406785485.", file=f)
+              if rc == 0:
+                  gemini = d.load("episodes/03-atal-tunnel/script.json")
+                  print("| Sarvam 105B (existing) | Gemini 3.5 Flash-Lite |\n| --- | --- |", file=f)
+                  from itertools import zip_longest
+                  for a, b in zip_longest(sarvam, gemini, fillvalue=""):
+                      print(f"| {a.replace(chr(124), '&#124;')} | {b.replace(chr(124), '&#124;')} |", file=f)
+              else:
+                  print("Gemini failed the normal writer gate. See logs.", file=f)
+          if os.path.exists("content/usage.jsonl"):
+              with open("content/usage.jsonl") as f:
+                  for line in f:
+                      use = json.loads(line)["usage"]
+                      print("Gemini token counts:", {k: v for k, v in use.items() if k.endswith("TokenCount")})
+          sys.exit(rc)
+          PY
+  reviewer-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test Groq reviewer against established bad and clean fixtures
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 tools/reviewer_selftest.py

@@ -34,7 +34,7 @@ Writes episodes/<slug>/review.json with the score and every attempt in its histo
 appends one line per review to content/review_log.jsonl so the scores are on the record.
 
 Usage: python3 tools/review_episode.py episodes/03-atal-tunnel
-Env:   SARVAM_API_KEY      the model pass (without it the run stops with exit 2)
+Env:   GROQ_API_KEY      the model pass (without it the run stops with exit 2)
        REVIEW_OFFLINE=1   code checks only, for local work
 Exit:  0 pass (score 80 or more, no hard flag), 1 fail, 2 the reviewer itself could not run
 """
@@ -54,6 +54,8 @@ import draft_episode as de  # the closer and the writer's own limits, kept in on
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 LOG = os.path.join(ROOT, "content", "review_log.jsonl")
 PASS_SCORE = 80
+REVIEW_MODEL = "openai/gpt-oss-120b"
+REVIEW_VERDICTS = {"ok", "drift", "unsupported", "spec", "dry", "off_angle", "flat", "language", "pronunciation"}
 NUM = re.compile(r"\d+(?:[.,]\d+)?")
 LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z'\u2019\-]*(?:\s+[A-Za-z][A-Za-z'\u2019\-]*)*")
 FUNCTION_WORDS = {
@@ -177,7 +179,7 @@ SYSTEM = (
     "five makes the journey easier), and a general statement that a thing is in a state or a region "
     "that a fact already places it in. Flag only a factual assertion the facts do not support: a number, "
     "a date, a name, a superlative (first, longest, biggest), a cause, or a premise the facts never give.\n"
-    "The closing call-to-action line is series boilerplate and is not sent to you.\n"
+    "The closing call-to-action line is series boilerplate and is not sent to you. Return exactly one verdict for every numbered line, including lines that are ok.\n"
     "Reply with JSON and nothing else, no markdown:\n"
     '{"lines":[{"n":1,"verdict":"ok","why":"short reason"}],"summary":"one sentence"}'
 )
@@ -321,54 +323,57 @@ def ask(key, facts, lines, title, angle=""):
             line += "  [" + src + (": " + quote if quote else "") + "]"
         facts_text.append(line.rstrip())
     # the fixed series closer is boilerplate, not a claim about the topic: never review it
-    numbered = "\n".join("%d. %s" % (i, l) for i, l in enumerate(lines, 1)
-                         if not (i == len(lines) and l.strip() == de.CLOSER))
+    narration = [(i, l) for i, l in enumerate(lines, 1)
+                 if not (i == len(lines) and l.strip() == de.CLOSER)]
+    numbered = "\n".join("%d. %s" % pair for pair in narration)
     user = ("Episode: %s\n" % title)
     if angle:
         user += "Brief's angle: %s\n" % angle
     user += ("\nVerified facts:\n%s\n\nNarration lines:\n%s\n\nReview every line now."
              % ("\n".join(facts_text), numbered))
-    attempts = [
-        {"model": "sarvam-105b", "reasoning_effort": "none", "max_tokens": 3000},
-        {"model": "gemma4", "reasoning_effort": None, "max_tokens": 3000},
-    ]
-    problems = []
-    for attempt in attempts:
-        body = {"model": attempt["model"], "temperature": 0.1, "max_tokens": attempt["max_tokens"],
-                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}
-        if attempt["reasoning_effort"]:
-            body["reasoning_effort"] = attempt["reasoning_effort"]
-        req = urllib.request.Request(
-            "https://api.sarvam.ai/v2/chat/completions",
-            data=json.dumps(body).encode(),
-            headers={"api-subscription-key": key, "Content-Type": "application/json"},
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=240) as r:
-                payload = json.load(r)
-        except urllib.error.HTTPError as e:
-            problems.append("%s: HTTP %s %s" % (attempt["model"], e.code,
-                                                e.read().decode("utf-8", "replace")[:300]))
-            continue
-        except Exception as e:
-            problems.append("%s: %s" % (attempt["model"], e))
-            continue
-        try:
-            text = payload["choices"][0]["message"].get("content")
-        except (KeyError, IndexError, TypeError):
-            problems.append("%s: no choices[0].message: %s" % (attempt["model"], json.dumps(payload)[:300]))
-            continue
-        de.log_use("reviewer_chat", attempt["model"], payload.get("usage"))
-        if text:
-            obj = parse_reply(text)
-            if obj:
-                print("reviewer: %s" % attempt["model"])
-                return attempt["model"], obj
-            problems.append("%s: reply was not the JSON asked for: %s" % (attempt["model"], text[:300]))
-        else:
-            problems.append("%s: empty content, finish_reason=%s"
-                            % (attempt["model"], payload["choices"][0].get("finish_reason")))
-    raise RuntimeError("; ".join(problems))
+    body = {"model": REVIEW_MODEL, "temperature": 0.1, "max_completion_tokens": 3000,
+            "reasoning_effort": "low", "response_format": {"type": "json_object"},
+            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}
+    req = urllib.request.Request(
+        "https://api.groq.com/openai/v1/chat/completions",
+        data=json.dumps(body).encode(),
+        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=240) as r:
+            payload = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("%s: HTTP %s" % (REVIEW_MODEL, e.code)) from None
+    except Exception as e:
+        raise RuntimeError("%s: %s" % (REVIEW_MODEL, type(e).__name__)) from None
+    de.log_use("reviewer_chat", REVIEW_MODEL, payload.get("usage"), "groq")
+    try:
+        choice = payload["choices"][0]
+        text = choice["message"].get("content")
+        obj = parse_reply(text) if isinstance(text, str) else None
+    except (KeyError, IndexError, TypeError, AttributeError):
+        raise RuntimeError("%s: missing completion" % REVIEW_MODEL) from None
+    if choice.get("finish_reason") != "stop" or not complete_review(obj, [i for i, _ in narration]):
+        raise RuntimeError("%s: incomplete or invalid line verdicts" % REVIEW_MODEL)
+    print("reviewer: %s" % REVIEW_MODEL)
+    return REVIEW_MODEL, obj
+
+
+def complete_review(obj, expected):
+    if not obj or not isinstance(obj.get("summary"), str):
+        return False
+    seen = []
+    for item in obj["lines"]:
+        if not isinstance(item, dict):
+            return False
+        n = str(item.get("n", item.get("line", ""))).strip()
+        verdict = str(item.get("verdict", "")).strip().lower()
+        if not re.fullmatch(r"[0-9]+", n) or verdict not in REVIEW_VERDICTS:
+            return False
+        if not isinstance(item.get("why"), str) or (verdict != "ok" and not item["why"].strip()):
+            return False
+        seen.append(int(n))
+    return sorted(seen) == expected
 
 
 def main():
@@ -404,9 +409,9 @@ def main():
     if owner_ok:
         model = {"model": None, "summary": "owner accepted this script as written; model pass skipped"}
     elif os.environ.get("REVIEW_OFFLINE") != "1":
-        key = os.environ.get("SARVAM_API_KEY")
+        key = os.environ.get("GROQ_API_KEY")
         if not key:
-            print("REVIEWER UNAVAILABLE: SARVAM_API_KEY is not set")
+            print("REVIEWER UNAVAILABLE: GROQ_API_KEY is not set")
             return 2
         try:
             used, obj = ask(key, facts, lines, meta.get("title", ""), meta.get("angle", ""))

@@ -6,9 +6,7 @@ name: 9-burn-probe
 # stays out of the real review log, and the token counts come from the providers' own usage fields.
 # The numbers it prints are the answer to "what does five drafts a day cost in tokens and rupees".
 #
-# It makes four real calls: the paid writer (Sarvam 105B) the daily run uses today, the free Gemini
-# base the duel uses, the Groq cross-review of that draft, and the Sarvam reviewer. Expect a few
-# rupees of credits, no more.
+# One Gemini writer call and one Groq review. No voice or upload.
 
 on:
   workflow_dispatch:
@@ -40,7 +38,6 @@ jobs:
         with: {python-version: "3.12"}
       - name: Measure
         env:
-          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
