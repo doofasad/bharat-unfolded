@@ -1,0 +1,83 @@
+{
+ "scale": 2,
+ "title": "Bandra-Worli Sea Link: Mumbai's Bridge Over Open Sea | Bharat Unfolded #Shorts",
+ "angle": "India's first cable-stayed bridge built out in open sea",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The Bandra-Worli Sea Link is 5.6 km long and carries eight lanes",
+   "value": "5.6",
+   "unit": "km",
+   "short": "लंबाई",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bandra%E2%80%93Worli_Sea_Link",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.bridgeweb.com/Indias-Bandra-Worli-link-opens/1749",
+     "publisher": "Bridge Design & Engineering",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The first four of its eight lanes opened on 30 June 2009",
+   "value": "2009",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bandra%E2%80%93Worli_Sea_Link",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.ndtv.com/india-news/how-the-mumbai-sea-link-was-built-397025",
+     "publisher": "NDTV",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Its largest pylon towers are 128 m high",
+   "value": "128",
+   "unit": "m",
+   "short": "पाइलॉन",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bandra%E2%80%93Worli_Sea_Link",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.engineersireland.ie/Resources/Engineers-TV/unique-engineering-behind-the-bandra-worli-sea-link-bridge",
+     "publisher": "Engineers Ireland",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "bandra_worli_sea_link_mumbai.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bandra_Worli_Sea_Link_Mumbai.jpg",
+   "author": "Lakun.patra",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "bandra_worli_sealink.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bandra_Worli_Sealink.jpg",
+   "author": "Swaminathan from Gurgaon, India",
+   "licence": "CC BY 2.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}

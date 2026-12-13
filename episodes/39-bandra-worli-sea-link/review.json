@@ -1,0 +1,248 @@
+{
+ "episode": "39-bandra-worli-sea-link",
+ "verdict": "fail",
+ "score": 74,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-13T11:56:25+05:30",
+ "script_sha": "84ea0d500c4a89f9",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "The script opens with an unsupported premise about the old route, but otherwise aligns with facts; however, it becomes dry in the closing line and flat/speculative in the final line by reciting properties instead of delivering the human angle."
+ },
+ "deductions": {
+  "photo_repeat": 10,
+  "model:dry": 8,
+  "model:spec": 8
+ },
+ "flags": [
+  {
+   "line": 3,
+   "kind": "photo_repeat",
+   "why": "scene 3 uses bandra_worli_sea_link_mumbai.jpg again, 2 scenes after scene 1"
+  },
+  {
+   "line": 4,
+   "kind": "photo_repeat",
+   "why": "scene 4 uses bandra_worli_sealink.jpg again, 2 scenes after scene 2"
+  },
+  {
+   "line": 5,
+   "kind": "photo_repeat",
+   "why": "scene 5 uses bandra_worli_sea_link_mumbai.jpg again, 2 scenes after scene 3"
+  },
+  {
+   "line": 6,
+   "kind": "photo_repeat",
+   "why": "scene 6 uses bandra_worli_sealink.jpg again, 2 scenes after scene 4"
+  },
+  {
+   "line": 7,
+   "kind": "photo_repeat",
+   "why": "scene 7 uses bandra_worli_sea_link_mumbai.jpg again, 2 scenes after scene 5"
+  },
+  {
+   "line": 8,
+   "kind": "photo_repeat",
+   "why": "scene 8 uses bandra_worli_sealink.jpg again, 2 scenes after scene 6"
+  },
+  {
+   "line": 1,
+   "kind": "model:unsupported",
+   "why": "The brief does not state that Mumbai's old route was long and tiring; it only introduces the sea link as India's first cable-stayed bridge built out in open sea."
+  },
+  {
+   "line": 7,
+   "kind": "model:dry",
+   "why": "It states the bridge is a big win but does not mention any problem, obstacle, person affected, or change for people to create stakes."
+  },
+  {
+   "line": 8,
+   "kind": "model:spec",
+   "why": "The line strings together length (5.6 km) and lane count (eight lanes) as pure specifications without explaining what happened or why it matters."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 90,
+   "verdict": "fail",
+   "deductions": {
+    "photo_repeat": 10
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script accurately covers the bridge's status, opening year, and pylon height, but makes an unsupported claim about travel time being halved since no timeline data is provided in the facts."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses bandra_worli_sea_link_mumbai.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses bandra_worli_sealink.jpg again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses bandra_worli_sea_link_mumbai.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses bandra_worli_sealink.jpg again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses bandra_worli_sea_link_mumbai.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses bandra_worli_sealink.jpg again, 2 scenes after scene 6"
+    },
+    {
+     "line": 8,
+     "kind": "model:unsupported",
+     "why": "Claims travel time has halved, but the facts do not provide any information about previous or current travel times to support this specific reduction."
+    }
+   ],
+   "script_sha": "308ed6ba714aa57b",
+   "at": "2026-12-13T11:56:19+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 82,
+   "verdict": "fail",
+   "deductions": {
+    "photo_repeat": 10,
+    "model:spec": 8
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script successfully sets up the problem and the engineering feat but drifts into an unsupported claim about lives becoming easier, and ends on a dry, spec-like recitation of measurements."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses bandra_worli_sea_link_mumbai.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses bandra_worli_sealink.jpg again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses bandra_worli_sea_link_mumbai.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses bandra_worli_sealink.jpg again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses bandra_worli_sea_link_mumbai.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses bandra_worli_sealink.jpg again, 2 scenes after scene 6"
+    },
+    {
+     "line": 6,
+     "kind": "model:unsupported",
+     "why": "Claims fishermen's and drivers' lives became much easier; no fact supports this benefit."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "Recites properties (5.6 km, eight lanes) without explaining what happened or why it matters."
+    }
+   ],
+   "script_sha": "b275b3472d8daddb",
+   "at": "2026-12-13T11:56:22+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 74,
+   "verdict": "fail",
+   "deductions": {
+    "photo_repeat": 10,
+    "model:dry": 8,
+    "model:spec": 8
+   },
+   "hard": [
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "The script opens with an unsupported premise about the old route, but otherwise aligns with facts; however, it becomes dry in the closing line and flat/speculative in the final line by reciting properties instead of delivering the human angle."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses bandra_worli_sea_link_mumbai.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses bandra_worli_sealink.jpg again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses bandra_worli_sea_link_mumbai.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses bandra_worli_sealink.jpg again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses bandra_worli_sea_link_mumbai.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses bandra_worli_sealink.jpg again, 2 scenes after scene 6"
+    },
+    {
+     "line": 1,
+     "kind": "model:unsupported",
+     "why": "The brief does not state that Mumbai's old route was long and tiring; it only introduces the sea link as India's first cable-stayed bridge built out in open sea."
+    },
+    {
+     "line": 7,
+     "kind": "model:dry",
+     "why": "It states the bridge is a big win but does not mention any problem, obstacle, person affected, or change for people to create stakes."
+    },
+    {
+     "line": 8,
+     "kind": "model:spec",
+     "why": "The line strings together length (5.6 km) and lane count (eight lanes) as pure specifications without explaining what happened or why it matters."
+    }
+   ],
+   "script_sha": "84ea0d500c4a89f9",
+   "at": "2026-12-13T11:56:25+05:30"
+  }
+ ]
+}
