@@ -78,7 +78,7 @@ STYLE_TITLE = "The River Footbridge (synthetic test)"
 STYLE_ANGLE = "Children could get to school during the monsoon after the footbridge opened"
 STYLE_FACTS = [{"claim": text} for text in (
     "In the monsoon, the river cut children off from their school. The footbridge let them cross during the monsoon and return to school.",
-    "A flood washed away the first half-built pier. The work crew rebuilt it on solid rock and got the bridge open before the next monsoon.",
+    "The crew began construction at the river. A flood washed away the first half-built pier and interrupted work. The same crew returned to rebuild the pier on solid rock. After rebuilding it, they resumed work on the bridge and opened it before the next monsoon.",
     "The footbridge is 140 m long and its deck is 3 m wide. The railings are 1 m high.",
 )]
 STYLE_CASES = {

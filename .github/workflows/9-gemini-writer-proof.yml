@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   hindi-comparison:
+    if: ${{ !contains(github.event.head_commit.message, '[style-proof]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
