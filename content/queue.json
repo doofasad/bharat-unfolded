@@ -61,8 +61,9 @@
     "written": "2026-12-11T09:34:54+05:30",
     "proposed": "2026-12-09"
    },
-   "reason": "Script changed after approval and no longer matches its reviewed hash",
-   "blocked_at": "2026-12-11T21:56:18+05:30"
+   "reason": "Seed does not document a change over time",
+   "blocked_at": "2026-12-13T18:55:31+05:30",
+   "blocked_stage": "written"
   },
   {
    "dir": "episodes/06-dhola-sadiya-bridge",
