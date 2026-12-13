@@ -6,10 +6,10 @@ import ThemeToggle from './theme-toggle';
 // values behind them are unchanged; only the words the page shows are. The group heading and the
 // balance line read from the same labels so nothing on the page calls a group by two names.
 const GROUPS = [
-  ['posted', 'Posted'],
-  ['active', 'In progress'],
-  ['proposed', 'Ideas'],
-  ['blocked', 'Held'],
+  ['posted', 'Posted', 'posted'],
+  ['active', 'In progress', 'progress'],
+  ['proposed', 'Ideas', 'ideas'],
+  ['blocked', 'Held', 'held'],
 ];
 
 const BEYOND_PROPOSED = ['written', 'reviewed', 'voiced', 'built'];
@@ -72,9 +72,12 @@ function toRow(row) {
 // inside the module and taking the whole route down.
 const EPISODES = Array.isArray(status && status.episodes) ? status.episodes : [];
 
-const allGroups = GROUPS.map(([id, label]) => ({
+// The heading keeps the full word ("In progress"); the balance line under the title uses the
+// short one so it stays on a single line at 390. Both are his words, not a second vocabulary.
+const allGroups = GROUPS.map(([id, label, countLabel]) => ({
   id,
   label,
+  countLabel: countLabel || label.toLowerCase(),
   rows: EPISODES.filter((row) => bucket(row) === id).map(toRow),
 }));
 
@@ -91,7 +94,10 @@ export default function Page() {
         <h1>Bharat Unfolded</h1>
         <p className="balance">
           {allGroups.map((group, i) => (
-            <span key={group.id}>{i > 0 ? ' · ' : ''}{group.rows.length} {group.label.toLowerCase()}</span>
+            <span key={group.id}>
+              {i > 0 ? <span className="balance-sep" aria-hidden="true">·</span> : null}
+              {group.rows.length} {group.countLabel}
+            </span>
           ))}
         </p>
         <p>All times IST</p>

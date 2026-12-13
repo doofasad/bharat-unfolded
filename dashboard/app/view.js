@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Stepper from './Stepper';
 
 const SORTS = [
@@ -54,6 +54,37 @@ export default function View({ groups }) {
     }
   }, []);
 
+  const [sortOpen, setSortOpen] = useState(false);
+  const sortWrap = useRef(null);
+  const sortButton = useRef(null);
+
+  useEffect(() => {
+    if (!sortOpen) return undefined;
+    // A tap anywhere else closes the menu; Escape closes it and puts focus back on the button,
+    // which is where a keyboard user expects to be after dismissing a menu.
+    const onDown = (event) => {
+      if (sortWrap.current && !sortWrap.current.contains(event.target)) setSortOpen(false);
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, [sortOpen]);
+
+  const closeSort = () => {
+    setSortOpen(false);
+    if (sortButton.current) sortButton.current.focus();
+  };
+
+  const moveSortFocus = (event) => {
+    if (event.key === 'Escape') { setSortOpen(false); return; }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    const items = [...(sortWrap.current ? sortWrap.current.querySelectorAll('[role=menuitem]') : [])];
+    if (!items.length) return;
+    const at = items.indexOf(document.activeElement);
+    const next = event.key === 'ArrowDown' ? (at + 1) % items.length : (at - 1 + items.length) % items.length;
+    items[at < 0 ? 0 : next].focus();
+  };
+
   const chooseSort = (next) => {
     setSort(next);
     try {
@@ -64,6 +95,7 @@ export default function View({ groups }) {
   };
 
   const shown = bucket === 'all' ? groups : groups.filter((group) => group.id === bucket);
+  const current = SORTS.find(([id]) => id === sort) || SORTS[0];
 
   return (
     <>
@@ -73,12 +105,49 @@ export default function View({ groups }) {
             <button key={id} type="button" aria-pressed={bucket === id} onClick={() => setBucket(id)} aria-label={`${label} episodes`}>{label}</button>
           ))}
         </nav>
-        <label className="sort">
-          <span className="sort-label">Sort</span>
-          <select value={sort} onChange={(event) => chooseSort(event.target.value)} aria-label="Sort within each group">
-            {SORTS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-          </select>
-        </label>
+        <div className="sort" ref={sortWrap} onKeyDown={moveSortFocus}>
+          <button
+            type="button"
+            className="sort-button"
+            ref={sortButton}
+            aria-haspopup="menu"
+            aria-expanded={sortOpen}
+            // The text label is gone to fit beside five chips, so the name carries the order.
+            aria-label={`Sort order: ${current[1]}`}
+            title={`Sort order: ${current[1]}`}
+            onClick={() => setSortOpen((open) => !open)}
+            onKeyDown={(event) => {
+              if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                event.preventDefault();
+                setSortOpen(true);
+              }
+            }}
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <path d="M7 4v16M7 4 4 7M7 4l3 3" />
+              <path d="M17 20V4M17 20l-3-3M17 20l3-3" />
+            </svg>
+          </button>
+          {sortOpen ? (
+            <ul className="sort-menu" role="menu" aria-label={`Sort order: ${current[1]}`}>
+              {SORTS.map(([id, label]) => (
+                <li key={id} role="none">
+                  <button
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={id === sort}
+                    onClick={() => { chooseSort(id); closeSort(); }}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Escape') { event.stopPropagation(); closeSort(); }
+                    }}
+                  >
+                    {label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </div>
       <div className="groups">
         {shown.map((group) => (
