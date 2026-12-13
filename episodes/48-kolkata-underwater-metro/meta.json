@@ -28,24 +28,6 @@
    ]
   },
   {
-   "claim": "The under-river stretch is about 520 metres and the train crosses it in 45 seconds.",
-   "value": "",
-   "unit": "",
-   "short": "",
-   "sources": [
-    {
-     "url": "https://www.deccanherald.com/india/west-bengal/india-to-get-its-first-underwater-metro-tunnel-in-kolkata-today-6-things-to-know-2923975",
-     "publisher": "Deccan Herald",
-     "quote": "trains traverse the 520-metre stretch in just 45 seconds"
-    },
-    {
-     "url": "https://zeenews.india.com/railways/pm-modi-to-inaugurate-indias-first-underwater-metro-in-kolkata-today-all-you-want-to-know-2727752.html",
-     "publisher": "Zee News",
-     "quote": "a travel time of just 45 seconds to traverse the 520-meter stretch under the river"
-    }
-   ]
-  },
-  {
    "claim": "The line runs under the Hooghly between Howrah Maidan and Esplanade.",
    "value": "",
    "unit": "",
@@ -70,14 +52,14 @@
    "short": "",
    "sources": [
     {
-     "url": "https://www.ndtv.com/kolkata-news/indias-frst-underwater-metro-service-opens-for-public-in-kolkata-5242279",
-     "publisher": "NDTV",
-     "quote": "underwater metro service in Kolkata opens for public"
-    },
-    {
      "url": "https://www.thehindu.com/news/national/pm-modi-unveils-multiple-metro-projects-including-kolkata-underwater-corridor/article67919706.ece",
      "publisher": "The Hindu",
      "quote": "first underwater transportation tunnel"
+    },
+    {
+     "url": "https://www.hindustantimes.com/cities/kolkata-news/commercial-services-of-country-s-first-underwater-metro-train-commences-101710478536259.html",
+     "publisher": "Hindustan Times",
+     "quote": "first underwater metro train commences"
     }
    ]
   },
@@ -88,14 +70,32 @@
    "short": "",
    "sources": [
     {
-     "url": "https://www.ndtv.com/kolkata-news/indias-frst-underwater-metro-service-opens-for-public-in-kolkata-5242279",
-     "publisher": "NDTV",
-     "quote": "commuters seen queueing up for the first ride"
+     "url": "https://www.hindustantimes.com/cities/kolkata-news/commercial-services-of-country-s-first-underwater-metro-train-commences-101710478536259.html",
+     "publisher": "Hindustan Times",
+     "quote": "Hundreds of commuters thronged the stations in the early morning"
     },
     {
      "url": "https://timesofindia.indiatimes.com/city/kolkata/1-hour-to-8-mins-a-fast-and-smooth-under-river-ac-ride-from-howrah-home-to-esplanade-office/articleshow/108514045.cms",
      "publisher": "Times of India",
      "quote": "Residents eagerly await the inaugural ride"
+    }
+   ]
+  },
+  {
+   "claim": "The train crosses the under-river stretch in about 45 seconds.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.deccanherald.com/india/west-bengal/india-to-get-its-first-underwater-metro-tunnel-in-kolkata-today-6-things-to-know-2923975",
+     "publisher": "Deccan Herald",
+     "quote": "520-metre stretch in just 45 seconds"
+    },
+    {
+     "url": "https://zeenews.india.com/railways/pm-modi-to-inaugurate-indias-first-underwater-metro-in-kolkata-today-all-you-want-to-know-2727752.html",
+     "publisher": "Zee News",
+     "quote": "45 seconds to traverse the 520-meter stretch"
     }
    ]
   }
