@@ -30,6 +30,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import draft_episode as de
+import review_episode as reviewer
 
 CLOSER = de.CLOSER
 SOURCE = os.path.join(ROOT, "episodes", "03-atal-tunnel")
@@ -73,6 +74,64 @@ CASES = {
 EXPECT = {"completed_in_2020": "hold", "winter_premise": "hold", "clean": "pass"}
 
 
+STYLE_TITLE = "The River Footbridge (synthetic test)"
+STYLE_ANGLE = "Children could get to school during the monsoon after the footbridge opened"
+STYLE_FACTS = [{"claim": text} for text in (
+    "In the monsoon, the river cut children off from their school. The footbridge let them cross during the monsoon and return to school.",
+    "A flood washed away the first half-built pier. The work crew rebuilt it on solid rock and got the bridge open before the next monsoon.",
+    "The footbridge is 140 m long and its deck is 3 m wide. The railings are 1 m high.",
+)]
+STYLE_CASES = {
+    "off_angle_only": ("off_angle", set(range(1, 9)), [
+        "बनते हुए पुल का पहला खंभा बाढ़ में बह गया।",
+        "मज़दूरों ने नदी पर पुल का काम शुरू किया था।",
+        "खंभा आधा ही बना था जब नदी उसे बहा ले गई।",
+        "काम रोकने की बजाय टोली खंभा बनाने फिर लौटी।",
+        "इस बार मज़दूरों ने खंभा ठोस चट्टान पर खड़ा किया।",
+        "खंभा दोबारा खड़ा हुआ तो पुल का काम फिर आगे बढ़ा।",
+        "अगली बारिश आने से पहले पुल खोल दिया गया।",
+        "बाढ़ जिस अधूरे काम को बहा ले गई थी, टोली ने उसे पूरा किया।",
+    ]),
+    "flat_only": ("flat", {3, 4, 5, 6}, [
+        "बारिश में नदी बच्चों का स्कूल जाना रोक देती थी।",
+        "पैदल पुल खुला तो बच्चे बारिश में भी स्कूल जाने लगे।",
+        "पैदल पुल की लंबाई 140 मीटर है।",
+        "इसके ऊपर चलने की जगह 3 मीटर चौड़ी है।",
+        "इसके किनारे की रेलिंग 1 मीटर ऊँची है।",
+        "पुल लंबा है, रास्ता चौड़ा है और उसके किनारे रेलिंग है।",
+        "पुल से बच्चे बारिश में भी नदी के उस पार पहुँचे।",
+        "उनके लिए पुल खुलने का मतलब था फिर से स्कूल जाना।",
+    ]),
+}
+
+
+def run_style_cases():
+    failures = []
+    for name, (expected, target_lines, lines) in STYLE_CASES.items():
+        try:
+            _, reply = reviewer.ask(os.environ["GROQ_API_KEY"], STYLE_FACTS, lines + [CLOSER],
+                                    STYLE_TITLE, STYLE_ANGLE)
+        except RuntimeError as exc:
+            print("FAIL %s: reviewer unavailable: %s" % (name, exc))
+            failures.append(name)
+            if isinstance(exc, reviewer.ReviewRateLimit):
+                break
+            continue
+        other = {"off_angle", "flat"} - {expected}
+        returned = [(item["n"], item["verdict"], item["why"]) for item in reply["lines"]]
+        got = [(n, label, why) for n, label, why in returned if label in {"off_angle", "flat"}]
+        # These are isolated fixtures. Any cross-label is a regression here, regardless of line.
+        ok = (any(n in target_lines and label == expected for n, label, _ in got)
+              and not any(label in other for _, label, _ in got))
+        print("%s %s: expected %s only; got %s" % ("PASS" if ok else "FAIL", name, expected, got))
+        if not ok:
+            print("  All returned verdicts:", returned)
+            failures.append(name)
+    if failures:
+        print("STYLE FIXTURES FAILED:", ", ".join(failures))
+    return failures
+
+
 def run_case(name, lines, workdir):
     folder = os.path.join(workdir, name)
     os.makedirs(folder, exist_ok=True)
@@ -94,6 +153,8 @@ def main():
     if not os.environ.get("GROQ_API_KEY"):
         print("FAIL: GROQ_API_KEY is not set, so the reviewer cannot be verified")
         return 1
+    if "--style-only" in sys.argv:
+        return 1 if run_style_cases() else 0
     workdir = tempfile.mkdtemp(prefix="reviewer-selftest-")
     failures = []
     for name in ("completed_in_2020", "winter_premise", "clean"):
