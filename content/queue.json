@@ -506,15 +506,18 @@
   {
    "dir": "episodes/48-kolkata-underwater-metro",
    "title": "Kolkata Underwater Metro: A Train Beneath the Hooghly | Bharat Unfolded #Shorts",
-   "status": "built",
+   "status": "posted",
    "stages": {
     "proposed": "2026-12-09",
     "written": "2026-12-13T18:10:17+05:30",
     "reviewed": "2026-12-13T18:11:23+05:30",
     "voiced": "2026-12-13T18:40:50+05:30",
-    "built": "2026-12-13T18:40:50+05:30"
+    "built": "2026-12-13T18:40:50+05:30",
+    "posted": "2026-12-13T22:25:24+05:30"
    },
-   "approved_script_sha256": "0ed2d89ee9a5185109bfba99391d7ec2f571a0ea4dded8cbf1fc658564b2f75e"
+   "approved_script_sha256": "0ed2d89ee9a5185109bfba99391d7ec2f571a0ea4dded8cbf1fc658564b2f75e",
+   "posted_at": "2026-12-13T22:25:24+05:30",
+   "video_url": "https://youtu.be/RdgcR1WJptc"
   },
   {
    "dir": "episodes/49-rani-ki-vav",
