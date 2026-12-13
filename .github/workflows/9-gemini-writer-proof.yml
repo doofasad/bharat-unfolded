@@ -35,6 +35,7 @@ jobs:
           seed, meta, sarvam = (d.load(p) for p in ("seed.json", "old-meta.json", "sarvam.json"))
           assert seed["facts"] == meta["facts"]
           seed["angle"] = meta.get("angle", "")
+          d.write_json(os.path.abspath("seed.json"), seed)
           d.ROOT = os.getcwd()
           sys.argv = ["draft_episode.py", os.path.abspath("seed.json")]
           rc = d.main()
