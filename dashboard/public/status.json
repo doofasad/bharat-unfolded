@@ -3,17 +3,15 @@
     {
       "slug": "48-kolkata-underwater-metro",
       "title": "Kolkata Underwater Metro: A Train Beneath the Hooghly",
-      "status": "blocked",
+      "status": "proposed",
       "stages": {
         "proposed": "2026-12-09",
-        "written": "2026-12-13T17:47:59+05:30",
+        "written": "2026-12-13T17:54:37+05:30",
         "reviewed": null,
         "voiced": null,
         "built": null,
         "posted": null
-      },
-      "reason": "Seed does not document a change over time",
-      "blocked_stage": "written"
+      }
     },
     {
       "slug": "50-mangalyaan",

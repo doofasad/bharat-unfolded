@@ -64,6 +64,60 @@
    ]
   },
   {
+   "claim": "The line runs under the Hooghly between Howrah Maidan and Esplanade.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.thehindu.com/news/national/pm-modi-unveils-multiple-metro-projects-including-kolkata-underwater-corridor/article67919706.ece",
+     "publisher": "The Hindu",
+     "quote": "passes below the mighty Hooghly river"
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/city/kolkata/1-hour-to-8-mins-a-fast-and-smooth-under-river-ac-ride-from-howrah-home-to-esplanade-office/articleshow/108514045.cms",
+     "publisher": "Times of India",
+     "quote": "Howrah Maidan"
+    }
+   ]
+  },
+  {
+   "claim": "It is India's first underwater Metro service.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.ndtv.com/kolkata-news/indias-frst-underwater-metro-service-opens-for-public-in-kolkata-5242279",
+     "publisher": "NDTV",
+     "quote": "First Underwater Metro Service Opens For Public"
+    },
+    {
+     "url": "https://www.thehindu.com/news/national/pm-modi-unveils-multiple-metro-projects-including-kolkata-underwater-corridor/article67919706.ece",
+     "publisher": "The Hindu",
+     "quote": "first underwater transportation tunnel"
+    }
+   ]
+  },
+  {
+   "claim": "On the first morning, commuters queued for the first ride under the river.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.ndtv.com/kolkata-news/indias-frst-underwater-metro-service-opens-for-public-in-kolkata-5242279",
+     "publisher": "NDTV",
+     "quote": "commuters seen queueing up for the first ride"
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/city/kolkata/1-hour-to-8-mins-a-fast-and-smooth-under-river-ac-ride-from-howrah-home-to-esplanade-office/articleshow/108514045.cms",
+     "publisher": "Times of India",
+     "quote": "Residents eagerly await the inaugural ride"
+    }
+   ]
+  },
+  {
    "claim": "The new underwater Metro cut a commute that took about an hour down to minutes.",
    "value": "",
    "unit": "",
@@ -82,38 +136,20 @@
    ]
   },
   {
-   "claim": "It is India's first underwater Metro, running under the Hooghly river.",
+   "claim": "The under-river stretch is about 520 metres and the train crosses it in 45 seconds.",
    "value": "",
    "unit": "",
    "short": "",
    "sources": [
     {
-     "url": "https://www.telegraphindia.com/west-bengal/howrah-to-kolkata-an-underwater-whoosh-metro-promises-change-in-nightmare-commute/cid/2005201",
-     "publisher": "The Telegraph",
-     "quote": "first underwater Metro promises to change the nightmare commute"
+     "url": "https://www.deccanherald.com/india/west-bengal/india-to-get-its-first-underwater-metro-tunnel-in-kolkata-today-6-things-to-know-2923975",
+     "publisher": "Deccan Herald",
+     "quote": "trains traverse the 520-metre stretch in just 45 seconds"
     },
     {
-     "url": "https://indianexpress.com/article/cities/kolkata/india-first-underwater-metro-ride-opens-for-public-9216650/",
-     "publisher": "The Indian Express",
-     "quote": "first underground Metro chugs under Hooghly"
-    }
-   ]
-  },
-  {
-   "claim": "On the first morning, hundreds of passengers turned out to ride under the river.",
-   "value": "",
-   "unit": "",
-   "short": "",
-   "sources": [
-    {
-     "url": "https://indianexpress.com/article/cities/kolkata/india-first-underwater-metro-ride-opens-for-public-9216650/",
-     "publisher": "The Indian Express",
-     "quote": "Hundreds of passengers availed the commercial service"
-    },
-    {
-     "url": "https://timesofindia.indiatimes.com/city/kolkata/1-hour-to-8-mins-a-fast-and-smooth-under-river-ac-ride-from-howrah-home-to-esplanade-office/articleshow/108514045.cms",
-     "publisher": "Times of India",
-     "quote": "Residents eagerly await the inaugural ride"
+     "url": "https://zeenews.india.com/railways/pm-modi-to-inaugurate-indias-first-underwater-metro-in-kolkata-today-all-you-want-to-know-2727752.html",
+     "publisher": "Zee News",
+     "quote": "a travel time of just 45 seconds to traverse the 520-meter stretch under the river"
     }
    ]
   }
