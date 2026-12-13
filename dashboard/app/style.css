@@ -33,3 +33,50 @@ h1{font-size:clamp(1.4rem,6vw,1.85rem);letter-spacing:-.03em;margin:2px 0 2px;li
 .controls .filters button{flex:0 0 auto;font-size:.68rem;padding:5px 7px}
 .sort{align-self:flex-start;gap:0}
 .sort select{font-size:.7rem;padding:4px 6px;min-height:30px}
+
+/* Palette: warm neutrals, one accent. Colour and surface only. */
+:root{
+  color-scheme:light;
+  --bg:#FDFDFD;--panel:#FFFFFF;--surface:#F2F0EC;--ring:rgba(18,18,18,.10);
+  --border:#ECE9E4;--text:#121212;--body:#575655;--muted:#68625F;--quiet:#68625F;--faint:#A09F9E;
+  --accent:#FF6200;--focus:#121212;
+  --step-text:#121212;--step-muted:#68625F;--step-time:#68625F;
+  --step-band:#F2F0EC;
+  --step-done:#121212;--step-rail-done:#C7C3BD;--step-rail-pending:#E3DFD9;
+  --step-icon-white:#FFFFFF;--step-icon-surface:#FFFFFF;
+  --step-accent:#FF6200;--step-blocked:#FF6200;
+  --step-reason-text:#575655;--step-reason-border:#FF6200;--step-reason-bg:transparent;
+  --step-current-border:#A09F9E;--step-current-text:#121212;--step-current-bg:#F2F0EC;
+  --step-pill-border:#ECE9E4;--step-pill-bg:transparent;--step-pill-ink:#575655;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1B1917;--panel:#292827;--surface:#302E2C;--ring:rgba(255,255,255,.10);
+  --border:#3A3835;--text:#F2F0EC;--body:#D6D5D4;--muted:#A09F9E;--quiet:#A09F9E;--faint:#8A8785;
+  --accent:#FF790A;--focus:#F2F0EC;
+  --step-text:#F2F0EC;--step-muted:#A09F9E;--step-time:#A09F9E;
+  --step-band:#302E2C;
+  --step-done:#D6D5D4;--step-rail-done:#6E6A66;--step-rail-pending:#3E3B38;
+  --step-icon-white:#1B1917;--step-icon-surface:#292827;
+  --step-accent:#FF790A;--step-blocked:#FF790A;
+  --step-reason-text:#D6D5D4;--step-reason-border:#FF790A;--step-reason-bg:transparent;
+  --step-current-border:#6E6A66;--step-current-text:#F2F0EC;--step-current-bg:#302E2C;
+  --step-pill-border:#3A3835;--step-pill-bg:transparent;--step-pill-ink:#D6D5D4;
+}
+body{background:var(--bg);color:var(--text)}
+h1,.balance{color:var(--text)}
+header>p:last-child{color:var(--faint)}
+.balance span{color:var(--faint)}
+.eyebrow{color:var(--muted)}
+.eyebrow span{background:var(--faint)}
+.episode{background:var(--panel);border:1px solid var(--ring);box-shadow:none}
+footer{color:var(--faint)}
+.group-head{color:var(--faint)}
+.group-count{color:var(--faint);background:none;border:none}
+.controls .filters{background:var(--surface);border-radius:9px;padding:3px;gap:3px;border:none;box-shadow:none}
+.filters button{background:transparent;border:1px solid transparent;color:var(--muted);box-shadow:none}
+.filters button[aria-pressed=true]{background:var(--panel);border-color:var(--ring);color:var(--text);font-weight:600}
+.sort select{background:var(--panel);border:1px solid var(--ring);color:var(--body);box-shadow:none}
+.theme-toggle{background:var(--panel);border:1px solid var(--ring);color:var(--body);box-shadow:none}
+.theme-toggle:hover,.sort select:hover{border-color:var(--faint)}
+.balance,.balance span{color:var(--text)}

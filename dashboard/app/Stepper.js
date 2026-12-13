@@ -81,7 +81,7 @@ const styles = {
     zIndex: 0,
   },
   railDone: {
-    backgroundColor: "var(--step-done)",
+    backgroundColor: "var(--step-rail-done)",
   },
   railPending: {
     backgroundColor: "var(--step-rail-pending)",
@@ -105,7 +105,7 @@ const styles = {
   },
   iconCurrent: {
     borderRadius: 999,
-    border: "2px solid var(--step-done)",
+    border: "2px solid var(--step-current-border)",
     backgroundColor: "transparent",
   },
   iconBlocked: {
@@ -121,7 +121,7 @@ const styles = {
     width: 8,
     height: 8,
     borderRadius: 999,
-    backgroundColor: "var(--step-done)",
+    backgroundColor: "var(--step-accent)",
     display: "block",
   },
   body: {
