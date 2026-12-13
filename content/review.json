@@ -178,6 +178,12 @@
    "approved_by": "gates",
    "note": "queued by the gates: validate, reviewer, sources, photos",
    "script_sha": "c83532cae6ea86a5"
+  },
+  {
+   "dir": "episodes/39-bandra-worli-sea-link",
+   "status": "failed",
+   "failed_at": "2026-12-13T11:56:36+05:30",
+   "note": "gate review failed"
   }
  ]
 }
