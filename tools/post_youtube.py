@@ -21,6 +21,7 @@ scope and whether the refresh token carries a Testing expiry. Never the token or
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -91,8 +92,22 @@ def start_session(tok, title, desc, size):
     return location
 
 
+def accepted_offset(headers, sent, end):
+    """The server's cumulative inclusive Range decides the next byte, never the local chunk."""
+    value = headers.get("Range")
+    if value is None:
+        return sent  # no acknowledgement: retry the same offset, do not skip forward
+    match = re.fullmatch(r"bytes=0-([0-9]+)", value.strip())
+    if not match:
+        raise RuntimeError("invalid upload acknowledgement range")
+    next_offset = int(match.group(1)) + 1
+    if not sent <= next_offset <= end + 1:
+        raise RuntimeError("upload acknowledgement regressed or exceeded the chunk")
+    return next_offset
+
+
 def upload(session, path, tries=4):
-    """PUT the file in chunks. A 308 means 'still going, send the rest from this byte'."""
+    """Send the acknowledged remainder of the same resumable session; bound zero progress."""
     size = os.path.getsize(path)
     sent = 0
     with open(path, "rb") as f:
@@ -106,29 +121,35 @@ def upload(session, path, tries=4):
                     "Content-Range": "bytes %d-%d/%d" % (sent, end, size),
                     "Content-Type": "video/mp4",
                 })
+                headers = None
                 try:
                     with urllib.request.urlopen(req, timeout=600) as r:
                         if r.status in (200, 201):
                             return json.load(r)
                         if r.status == 308:
-                            break
+                            headers = r.headers
+                        else:
+                            raise RuntimeError("unexpected upload status %d" % r.status)
                 except urllib.error.HTTPError as e:
                     if e.code == 308:
-                        rng = e.headers.get("Range")
-                        if rng and "-" in rng:
-                            sent = int(rng.split("-")[1]) + 1
+                        headers = e.headers
+                    elif attempt == tries:
+                        raise RuntimeError("upload failed at byte %d: HTTP %s" % (sent, e.code)) from None
+                    else:
+                        print("chunk failed (HTTP %s), retrying in %ds" % (e.code, 5 * attempt))
+                except (OSError, TimeoutError) as e:
+                    if attempt == tries:
+                        raise RuntimeError("chunk transport failed at byte %d (%s)" %
+                                           (sent, type(e).__name__)) from None
+                if headers is not None:
+                    next_offset = accepted_offset(headers, sent, end)
+                    if next_offset > sent:
+                        sent = next_offset
                         break
-                    detail = e.read().decode("utf-8", "replace")[:400]
-                    if attempt == tries:
-                        raise RuntimeError("upload failed at byte %d: HTTP %s %s" % (sent, e.code, detail))
-                    print("chunk failed (HTTP %s), retrying in %ds" % (e.code, 5 * attempt))
+                if attempt < tries:
                     time.sleep(5 * attempt)
-                except Exception as e:
-                    if attempt == tries:
-                        raise RuntimeError("upload failed at byte %d: %s" % (sent, str(e)[:200]))
-                    print("chunk transport failed (%s), retrying same session in %ds" % (type(e).__name__, 5 * attempt))
-                    time.sleep(5 * attempt)
-            sent = end + 1
+            else:
+                raise RuntimeError("upload made no confirmed progress at byte %d" % sent)
     raise RuntimeError("upload finished without a video id")
 
 

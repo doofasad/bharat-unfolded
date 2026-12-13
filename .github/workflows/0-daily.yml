@@ -79,7 +79,10 @@ jobs:
           # The claim is taken here, in the one job every layer passes through, and it is a git push:
           # two runs starting in the same minute both call claim, one push lands, the loser's push is
           # rejected, it re-reads the file and stands down. Reading the queue is not a claim.
-          if [ "$SKIPVAL" = "no" ]; then
+          if [ "${{ inputs.post }}" = "no" ]; then
+            # Build-only runs send no video. Never take or release someone else's post claim.
+            echo "**Build only.** No post claim was taken." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$SKIPVAL" = "no" ]; then
             if python3 tools/day_claim.py claim --by "run-$GITHUB_RUN_ID"; then
               echo "**Claimed today's post.** run-$GITHUB_RUN_ID holds it." >> "$GITHUB_STEP_SUMMARY"
             else

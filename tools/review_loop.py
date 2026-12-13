@@ -143,8 +143,37 @@ def script_sha(directory):
         return hashlib.sha1(f.read()).hexdigest()[:16]
 
 
+def script_sha256(directory):
+    import hashlib
+    try:
+        with open(os.path.join(directory or "", "script.json"), "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()
+    except OSError:
+        return None
+
+
+def approval_matches(e):
+    directory = e.get("dir", "")
+    current = script_sha256(directory)
+    if not current:
+        return False
+    if "approved_script_sha256" in e:
+        return e["approved_script_sha256"] == current
+    # Legacy approvals already record a script digest in the separate review row. Accept
+    # only the same actual approval event, not a newly computed digest on a queued file.
+    old = find(load_review(), directory)
+    return bool(e.get("approved_at") and e.get("approved_by") and old
+                and old.get("status") == "approved"
+                and old.get("approved_at") == e["approved_at"]
+                and old.get("approved_by") == e["approved_by"]
+                and old.get("script_sha") and old["script_sha"] == script_sha(directory))
+
+
 def admit(e, by, words=None):
     """Put a script in the production queue. This is called from exactly one place: his approval."""
+    digest = script_sha256(e["dir"])
+    if not digest:
+        raise ValueError("cannot approve a missing script")
     q = load_queue()
     row = find(q, e["dir"])
     if row is None:
@@ -162,9 +191,8 @@ def admit(e, by, words=None):
         row["auto_approved_at"] = e.get("auto_approved_at")
     for k in ("held_at", "failed_at", "review_deadline"):
         row.pop(k, None)
-    meta = os.path.join(row["dir"], "meta.json")
-    if os.path.exists(meta):
-        row["approved_mtime"] = os.path.getmtime(meta)
+    row["approved_script_sha256"] = digest
+    row.pop("approved_mtime", None)
     save_queue(q)
     return row
 
@@ -226,6 +254,9 @@ def cmd_expire(a):
             continue
         if not due:
             skipped.append((name, "no alert on record"))
+            continue
+        if not e.get("script_sha") or e["script_sha"] != script_sha(e.get("dir")):
+            skipped.append((name, "current script does not match the notified draft"))
             continue
         if now() < due:
             waiting.append((name, round((due - now()).total_seconds() / 3600, 1)))
@@ -304,6 +335,9 @@ def cmd_approve(a):
             return 1
         e = {"dir": row["dir"], "title": row.get("title", "")}
         r["scripts"].append(e)
+    if e.get("script_sha") != script_sha(e["dir"]) or not e.get("script_sha"):
+        print(f"{e['dir']}: no matching reviewed script; submit the current words again", file=sys.stderr)
+        return 3
     if e.get("status") == "approved" and e.get("approved_at"):
         print(f"{e['dir']} was already approved at {e['approved_at']}; keeping its place in the queue")
     else:
@@ -362,22 +396,8 @@ def cmd_fail(a):
 
 
 def edited_after_approval(e):
-    """He approved a script. If the script changed after that, the approval was for other words and
-    the episode must not post on it."""
-    approved_mtime = e.get("approved_mtime")
-    if approved_mtime is None:
-        return False
-    meta = os.path.join(e.get("dir", ""), "meta.json")
-    if not os.path.exists(meta):
-        return False
-    try:
-        with open(meta, encoding="utf-8") as f:
-            m = json.load(f)
-    except (OSError, ValueError):
-        return False
-    if not m.get("owner_edited"):
-        return False
-    return os.path.getmtime(meta) > float(approved_mtime) + 1
+    """Missing or mismatched evidence cannot approve an episode's current script."""
+    return not approval_matches(e)
 
 
 def cmd_gate(a):
@@ -417,7 +437,7 @@ def cmd_gate(a):
                 print(e["dir"])
                 return 0
             e["status"] = "held"
-            e["note"] = "held for revision: the script was edited after he approved it"
+            e["note"] = "held: current script does not match its recorded approval"
             e["held_at"] = iso(now())
             e.pop("approved_at", None)
             e.pop("approved_by", None)
@@ -429,7 +449,7 @@ def cmd_gate(a):
                 s["note"] = e["note"]
                 s["held_at"] = e["held_at"]
                 save_review(r)
-            print(f"{e['dir']}: the script changed after he approved it, so it is held and set aside; "
+            print(f"{e['dir']}: the current script has no matching approval hash, so it is held and set aside; "
                   f"taking the next approved episode", file=sys.stderr)
         print("ten approved scripts were all held in one sweep; stopping rather than looping")
         return 3
@@ -439,7 +459,7 @@ def cmd_gate(a):
         return 4
     if edited_after_approval(e):
         e["status"] = "held"
-        e["note"] = "held for revision: the script was edited after he approved it"
+        e["note"] = "held: current script does not match its recorded approval"
         e["held_at"] = iso(now())
         e.pop("approved_at", None)
         e.pop("approved_by", None)
@@ -451,7 +471,7 @@ def cmd_gate(a):
             s["note"] = e["note"]
             s["held_at"] = e["held_at"]
             save_review(r)
-        print(f"{e['dir']}: the script changed after he approved it, so it is held, not posted")
+        print(f"{e['dir']}: the current script has no matching approval hash, so it is held, not posted")
         return 3
     if e.get("status") == "approved":
         print(e["dir"])
@@ -644,7 +664,11 @@ def cmd_queue(a):
     e["note"] = "queued by the gates: validate, reviewer, sources, photos"
     for k in ("held_at", "review_deadline", "auto_approve_at", "review_hours", "no_alert"):
         e.pop(k, None)
-    e["script_sha"] = script_sha(e["dir"])
+    digest = script_sha(e["dir"])
+    if not digest:
+        print(f"{e['dir']}: cannot queue a missing script", file=sys.stderr)
+        return 3
+    e["script_sha"] = digest
     save_review(r)
     admit(e, "gates")
     q = load_queue()
