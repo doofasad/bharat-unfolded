@@ -335,8 +335,20 @@ def ask(key, facts, lines, title, angle=""):
         user += "Brief's angle: %s\n" % angle
     user += ("\nVerified facts:\n%s\n\nNarration lines:\n%s\n\nReview every line now."
              % ("\n".join(facts_text), numbered))
+    # Force the exact verdict shape. The local completeness check below also checks that
+    # every actual line appears once, regardless of what the provider validates.
+    item = {"type": "object", "properties": {
+        "n": {"type": "integer", "enum": [i for i, _ in narration]},
+        "verdict": {"type": "string", "enum": sorted(REVIEW_VERDICTS)},
+        "why": {"type": "string"}},
+        "required": ["n", "verdict", "why"], "additionalProperties": False}
+    schema = {"type": "object", "properties": {
+        "lines": {"type": "array", "items": item}, "summary": {"type": "string"}},
+        "required": ["lines", "summary"], "additionalProperties": False}
+    response_format = {"type": "json_schema", "json_schema": {
+        "name": "episode_review", "strict": True, "schema": schema}}
     body = {"model": REVIEW_MODEL, "temperature": 0.1, "max_tokens": 3000,
-            "reasoning_effort": "low", "response_format": {"type": "json_object"},
+            "reasoning_effort": "low", "response_format": response_format,
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}
     req = urllib.request.Request(
         "https://api.groq.com/openai/v1/chat/completions",
@@ -367,8 +379,12 @@ def ask(key, facts, lines, title, angle=""):
         obj = parse_reply(text) if isinstance(text, str) else None
     except (KeyError, IndexError, TypeError, AttributeError):
         raise RuntimeError("%s: missing completion" % REVIEW_MODEL) from None
-    if choice.get("finish_reason") != "stop" or not complete_review(obj, [i for i, _ in narration]):
-        raise RuntimeError("%s: incomplete or invalid line verdicts" % REVIEW_MODEL)
+    finish = choice.get("finish_reason")
+    if finish != "stop" or not complete_review(obj, [i for i, _ in narration]):
+        count = len(obj["lines"]) if obj else 0
+        finish = finish if finish in ("stop", "length", "content_filter") else "other"
+        raise RuntimeError("%s: invalid line verdicts (%s, %d of %d rows)" %
+                           (REVIEW_MODEL, finish, count, len(narration)))
     print("reviewer: %s" % REVIEW_MODEL)
     return REVIEW_MODEL, obj
 

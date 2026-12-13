@@ -36,7 +36,7 @@ jobs:
           assert seed["facts"] == meta["facts"]
           seed["angle"] = meta.get("angle", "")
           d.ROOT = os.getcwd()
-          sys.argv = ["draft_episode.py", "seed.json"]
+          sys.argv = ["draft_episode.py", os.path.abspath("seed.json")]
           rc = d.main()
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
               print("# Atal Tunnel Hindi proof (no voice or upload)", file=f)
