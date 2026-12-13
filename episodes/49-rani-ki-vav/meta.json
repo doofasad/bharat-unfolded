@@ -1,0 +1,209 @@
+{
+ "scale": 2,
+ "title": "Rani-ki-Vav: A Stepwell Built Like an Inverted Temple | Bharat Unfolded #Shorts",
+ "angle": "A stepwell that goes seven levels down, carved like a temple",
+ "change_over_time": {
+  "before": "The Saraswati flowed past Patan and the stepwell reached down to the water.",
+  "after": "The river changed course, flooded the stepwell and buried it; in the 1980s the Archaeological Survey of India cleared the silt and restored it.",
+  "duration": "Buried for about nine centuries, then six years of restoration."
+ },
+ "format": "E",
+ "facts": [
+  {
+   "claim": "Rani-ki-Vav in Patan, Gujarat has seven levels of stairs",
+   "value": "seven",
+   "unit": "",
+   "short": "स्तर",
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/en/list/922/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": ""
+    },
+    {
+     "url": "https://www.cyark.org/projects/rani-ki-vav/in-depth",
+     "publisher": "CyArk",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It carries more than 500 principal sculptures and over 1,000 minor ones",
+   "value": "500",
+   "unit": "",
+   "short": "मूर्तियां",
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/en/list/922/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": ""
+    },
+    {
+     "url": "https://www.cyark.org/projects/rani-ki-vav/in-depth",
+     "publisher": "CyArk",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It was built in the 11th century as a memorial",
+   "value": "11th",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/en/list/922/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": ""
+    },
+    {
+     "url": "https://patan.nic.in/tourist-place/rani-ki-vav-patan/",
+     "publisher": "Patan District",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It was built in the 11th century as a memorial to a king.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/en/list/922/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": "initially built as a memorial to a king in the 11th century AD"
+    },
+    {
+     "url": "https://www.incredibleindia.gov.in/en/gujarat/patan/rani-ki-vav",
+     "publisher": "Incredible India",
+     "quote": "in memory of her husband, King Bhimdev I"
+    }
+   ]
+  },
+  {
+   "claim": "The Saraswati changed course, flooded the stepwell and buried it for centuries.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.thehindu.com/features/kids/queen-of-wells/article6245357.ece",
+     "publisher": "The Hindu",
+     "quote": "the river changed its course, it flooded the vav and buried it"
+    },
+    {
+     "url": "https://www.livehistoryindia.com/story/monuments/ran-ki-vav",
+     "publisher": "Live History India",
+     "quote": "survived only because it was buried under the ground for centuries"
+    }
+   ]
+  },
+  {
+   "claim": "It descends seven levels and carries hundreds of sculptures.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/en/list/922/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": "divided into seven levels of stairs with sculptural panels"
+    },
+    {
+     "url": "https://gtbooking.gujarattourism.com/north-zone/patan/rani-ki-vav.html",
+     "publisher": "Gujarat Tourism",
+     "quote": "more than 800 sculptures"
+    }
+   ]
+  },
+  {
+   "claim": "The Archaeological Survey of India cleared the silt and restored it in the 1980s.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.thehindu.com/features/kids/queen-of-wells/article6245357.ece",
+     "publisher": "The Hindu",
+     "quote": "The restoration began in 1982 and was completed in 1988."
+    },
+    {
+     "url": "https://www.livehistoryindia.com/story/monuments/ran-ki-vav",
+     "publisher": "Live History India",
+     "quote": "It was brought to light only in the 1980s when the Archaeological Survey of India excavated it"
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "rani_ki_vav_patan_wlm22_02891.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rani_Ki_Vav_Patan_WLM22-02891.jpg",
+   "author": "Schwiki",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "rani_ki_vav_patan_wlm22_02879.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rani_Ki_Vav_patan_WLM22-02879.jpg",
+   "author": "Schwiki",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "rani_ki_vav_queen_s_stepwell_patan_gujar.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rani_ki_Vav_%28Queen%27s_stepwell%29%2C_Patan%2C_Gujarat.jpg",
+   "author": "Taru23",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "rani_ki_vav_sculptures_first_level.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:GJA25-51-Rani_ki_vav_Sculptures_on_right_at_first_level_down.jpg",
+   "author": "VasuVR",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "rani_ki_vav_gods_and_damsels.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Gods_and_damsels,_Rani_ki_vav_(15778244724).jpg",
+   "author": "Nagarjun Kandukuru",
+   "licence": "CC BY 2.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "rani_ki_vav_sculpture.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sculpture,_Rani_ki_vav_(16399794632).jpg",
+   "author": "Nagarjun Kandukuru",
+   "licence": "CC BY 2.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "rani_ki_vav_sculptures_a.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sculptures_at_Rani_ki_Vav_(16399796362).jpg",
+   "author": "Nagarjun Kandukuru",
+   "licence": "CC BY 2.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "rani_ki_vav_sculptures_b.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sculptures_at_Rani_ki_Vav_(16400716655).jpg",
+   "author": "Nagarjun Kandukuru",
+   "licence": "CC BY 2.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "rani_ki_vav_sculptures_03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sculptures_in_Rani_ki_vav_03.jpg",
+   "author": "Bernard Gagnon",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
