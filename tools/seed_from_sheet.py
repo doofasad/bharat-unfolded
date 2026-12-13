@@ -43,7 +43,8 @@ STAKE = re.compile(
     r"flood|floods|monsoon|landslide|landslides|storm|storms|drought|cut off|stranded|blocked|"
     r"closed for|detour|delay|delays|shortage|risk|risks|threat|threatened|lost|killed|injured|"
     r"died|evacuated|rescued|relief|hours instead|days instead|instead of|so that|allowed them|"
-    r"could not|no longer|struggle|struggled)\b", re.I)
+    r"could not|no longer|struggle|struggled|cost|costs|budget|budgeted|cheap|cheaper|afford|"
+    r"expensive|crore|first attempt|maiden attempt|failed|failure|despite|no other|only country)\b", re.I)
 ADMIN = re.compile(r"\b(unesco|world heritage|inaugurat|rank|ranked|tallest|largest|longest|"
                    r"40th|listed|listing|award)\b", re.I)
 

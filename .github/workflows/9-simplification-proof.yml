@@ -14,6 +14,7 @@ jobs:
       - run: |
           set -euo pipefail
           python3 tools/episode_state_selftest.py
+          python3 tools/seed_gate_selftest.py
           python3 tools/upload_resume_selftest.py
           python3 tools/upload_ledger_selftest.py
           python3 tools/licence_gate.py show

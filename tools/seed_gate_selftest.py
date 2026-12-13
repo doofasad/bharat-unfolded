@@ -60,6 +60,19 @@ measurements = [fact("The bridge is 1.2 km long."), fact("The deck is 12 metres 
 cases.append(("measurements only are refused", ROW, measurements, photos(6),
               ["no fact carries a stake for people"]))
 
+# 6. Money and odds against are stakes too: a cost figure or a first attempt is not
+#    an administrative fact, and a seed built on one can carry a story.
+cost = [fact("The whole mission was budgeted at about Rs 450 crore, a fraction of other Mars missions."),
+        fact("India reached Mars orbit on its first attempt, where other countries had failed."),
+        fact("The spacecraft carried five instruments.")]
+cases.append(("a cost and a first attempt are stakes", ROW, cost, photos(6), []))
+
+# 7. A superlative listing is administrative, not a stake.
+listing = [fact("It is the tallest dam in India."), fact("It is the 40th World Heritage Site."),
+           fact("It was inaugurated in 2006.")]
+cases.append(("a superlative listing is refused", ROW, listing, photos(6),
+              ["no fact carries a stake for people"]))
+
 fail = 0
 for name, row, facts, pics, expected in cases:
     bad = seed.check_episode(row, facts, pics)
