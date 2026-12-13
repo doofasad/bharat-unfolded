@@ -428,14 +428,11 @@
   {
    "dir": "episodes/45-living-root-bridges",
    "title": "Living Root Bridges: Bridges That Grow | Bharat Unfolded #Shorts",
-   "status": "blocked",
+   "status": "proposed",
    "stages": {
     "proposed": "2026-12-09",
     "written": "2026-12-13T17:13:24+05:30"
-   },
-   "reason": "No licensed photo matched the episode",
-   "blocked_at": "2026-12-13T17:16:08+05:30",
-   "blocked_stage": "reviewed"
+   }
   },
   {
    "dir": "episodes/46-dholavira-reservoirs",
