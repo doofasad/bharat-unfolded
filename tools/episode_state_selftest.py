@@ -35,4 +35,22 @@ with tempfile.TemporaryDirectory() as scratch, patch.dict(os.environ, {'QUEUE_PA
             assert s.cli() == 4
     finally:
         os.chdir(root)
+# A run working from a stale copy must not revert another run's row. 13 Dec 2026: 48's block was
+# reverted seven times by later "stage: written" commits that rewrote the whole file.
+with tempfile.TemporaryDirectory() as merge_dir, patch.dict(os.environ, {'QUEUE_PATH': merge_dir + '/queue.json'}):
+    merge_path = os.environ['QUEUE_PATH']
+    pathlib.Path(merge_path).write_text(json.dumps({'episodes': [
+        {'dir': 'episodes/a', 'status': 'proposed', 'stages': {}},
+        {'dir': 'episodes/b', 'status': 'proposed', 'stages': {}}]}))
+    stale = s.read()
+    disk = json.loads(pathlib.Path(merge_path).read_text())
+    disk['episodes'][1]['status'] = 'blocked'
+    disk['episodes'][1]['reason'] = 'another run'
+    pathlib.Path(merge_path).write_text(json.dumps(disk))
+    stale['episodes'][0]['status'] = 'built'
+    s.save(stale)
+    after = json.loads(pathlib.Path(merge_path).read_text())
+    assert after['episodes'][0]['status'] == 'built', 'this run lost its own change'
+    assert after['episodes'][1]['status'] == 'blocked', 'this run reverted another run'
+
 print('PASS: state snapshots, approval bytes, transitions, reason preservation, compact six-stage progress bar')

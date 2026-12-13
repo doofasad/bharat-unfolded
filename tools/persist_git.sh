@@ -6,5 +6,10 @@ if ! git diff --cached --quiet -- content/queue.json && [ -f tools/dashboard_sta
   git add dashboard/public/status.json
 fi
 git -c user.name=doofasad -c user.email=dafasad1@gmail.com commit -m "$1"
-git pull --rebase --autostash origin main
-git push origin HEAD:main
+# A race here used to cost the commit: the rebase conflicted, set -e killed the job, and a block
+# that had already been decided never reached main. One retry, and the second failure still fails.
+if ! git pull --rebase --autostash origin main; then
+  git rebase --abort 2>/dev/null || true
+  git pull --rebase --autostash origin main
+fi
+git push origin HEAD:main || { sleep 3; git pull --rebase --autostash origin main && git push origin HEAD:main; }

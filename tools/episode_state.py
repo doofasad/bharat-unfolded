@@ -25,12 +25,50 @@ def path():
     return Path(os.environ.get('QUEUE_PATH', 'content/queue.json'))
 
 
+# The queue is written whole, by several runs that may hold a copy minutes old. A run that writes
+# its own stale copy silently reverts whatever another run changed in between: on 13 Dec 2026 that
+# was 48's block, reverted seven times in a row by later "stage: written" commits. The snapshot
+# below is what read() handed out, so save() can tell which rows this process actually touched.
+_SNAPSHOT = {'rows': None, 'path': None}
+
+
 def read():
-    return json.loads(path().read_text(encoding='utf-8'))
+    q = json.loads(path().read_text(encoding='utf-8'))
+    _SNAPSHOT['rows'] = {e['dir']: json.dumps(e, sort_keys=True) for e in q.get('episodes', [])}
+    _SNAPSHOT['path'] = str(path())
+    return q
 
 
 def save(q):
+    """Write the queue, merging only the rows this process changed.
+
+    Every other row keeps whatever is on disk at the moment of writing, so a run working from a
+    stale checkout can no longer revert another run's block, receipt or posted_at.
+    """
     dest = path()
+    fresh = None
+    if _SNAPSHOT['rows'] is not None and _SNAPSHOT['path'] == str(dest):
+        try:
+            fresh = json.loads(dest.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            fresh = None
+    if fresh is not None and isinstance(fresh.get('episodes'), list):
+        before = _SNAPSHOT['rows']
+        mine = {e['dir']: e for e in q.get('episodes', [])}
+
+        def changed(row):
+            return json.dumps(row, sort_keys=True) != before.get(row['dir'])
+
+        merged, seen = [], set()
+        for row in fresh['episodes']:
+            keep = mine.get(row.get('dir'))
+            merged.append(keep if keep is not None and changed(keep) else row)
+            seen.add(row.get('dir'))
+        for d, row in mine.items():
+            if d not in seen and changed(row):
+                merged.append(row)
+        fresh['episodes'] = merged
+        q = fresh
     temp = dest.with_suffix('.tmp')
     temp.write_text(json.dumps(q, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     temp.replace(dest)
