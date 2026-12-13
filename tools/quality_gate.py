@@ -1,7 +1,9 @@
 """Stage 4d: final quality gate on episodes/NN/final.mp4.
 Checks: the size the episode's scale asks for (2160x3840 at scale 2, else 1080x1920); audio/video durations match; total == sum(durs), which already ends with the end card;
 the end card segment is the cached outro, byte for byte; no missing photos/audio; no black frames (scene midpoints);
-subtitle and credit boxes inside safe margins (renderer constants)."""
+subtitle and credit boxes inside safe margins (renderer constants); and no scene uses a
+photograph of a political figure - the owner's rule is that none appears in any video. That check
+runs on the built file's frames and on every photograph the build consumed, against content/media/banned_media.json."""
 import hashlib, json, os, subprocess, sys
 # spec.py lives with the renderer; the gate reads the same size the renderer used
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "render"))
@@ -31,6 +33,47 @@ if SC and SC[-1].get("end_card"):
         if h(card) != h(outro): bad.append("end card audio is not the cached outro")
 for sc in SC:
     if sc.get("photo") and not os.path.exists(os.path.join(d, "photos", sc["photo"])): bad.append(f"missing photo {sc['photo']}")
+# The owner's rule: no political figure in any frame. This is the last gate before a file is
+# allowed to exist, and it looks at the built file, not the storyboard: on 48 a storyboard that
+# was already clean still rendered the removed photograph, because the renderer follows
+# scenes.json and a stale segment kept the old frame. Two passes, both against
+# content/media/banned_media.json: (a) every photograph the build consumed, and (b) frames
+# sampled three times per segment plus the last frame of the file.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import banned_media as BM
+
+BAN = BM.load()
+if BAN.get("files"):
+    from PIL import Image
+    photo_dir = os.path.join(d, "photos")
+    if os.path.isdir(photo_dir):
+        for name in sorted(os.listdir(photo_dir)):
+            pth = os.path.join(photo_dir, name)
+            if not os.path.isfile(pth):
+                continue
+            try:
+                im = Image.open(pth)
+            except Exception:
+                continue
+            for rec in BAN["files"]:
+                if BM.best_corr(im, rec.get("fingerprints", [])) >= BM.MATCH_CORR:
+                    bad.append("photograph used by the build is banned: %s (%s)" % (name, rec.get("reason", "")))
+    starts_q, acc = [], 0.0
+    for dur in D:
+        starts_q.append(acc); acc += dur
+    samples = [st + D[i] * frac for i, st in enumerate(starts_q) for frac in (0.1, 0.5, 0.9)]
+    samples.append(max(0.0, vd - 0.2))
+    for t in samples:
+        frame = "/tmp/qg_ban.png"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "%.2f" % t, "-i", f, "-frames:v", "1", frame], check=False)
+        if not os.path.exists(frame):
+            continue
+        im = Image.open(frame)
+        for rec in BAN["files"]:
+            if BM.best_corr(im, rec.get("fingerprints", [])) >= BM.MATCH_CORR:
+                bad.append("frame at %.1fs contains a banned photograph: %s (%s)" % (t, rec.get("name"), rec.get("reason", "")))
+        os.remove(frame)
+
 for i in range(len(D)):
     if not os.path.exists(os.path.join(d, "audio", f"seg{i}.wav")): bad.append(f"missing audio seg{i}")
 starts = [0.0]
