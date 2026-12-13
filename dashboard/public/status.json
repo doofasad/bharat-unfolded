@@ -1,6 +1,19 @@
 {
   "episodes": [
     {
+      "slug": "48-kolkata-underwater-metro",
+      "title": "Kolkata Underwater Metro: A Train Beneath the Hooghly",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-13T17:47:59+05:30",
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
       "slug": "50-mangalyaan",
       "title": "Mangalyaan: Six Months That Became Eight Years",
       "status": "blocked",
@@ -12,7 +25,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Reviewer found a claim the facts do not support",
+      "reason": "Script recites measurements because no fact in the seed carries a human stake",
       "blocked_stage": "reviewed"
     },
     {
@@ -732,19 +745,6 @@
     {
       "slug": "47-pfbr-thorium",
       "title": "PFBR Kalpakkam: India's Fast Breeder Step",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "48-kolkata-underwater-metro",
-      "title": "Kolkata Underwater Metro: A Train Beneath the Hooghly",
       "status": "proposed",
       "stages": {
         "proposed": "2026-12-09",

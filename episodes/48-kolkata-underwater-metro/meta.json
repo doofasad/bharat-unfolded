@@ -1,0 +1,205 @@
+{
+ "scale": 2,
+ "title": "Kolkata Underwater Metro: A Train Beneath the Hooghly | Bharat Unfolded #Shorts",
+ "angle": "India's first metro tunnel that runs under a river",
+ "change_over_time": {
+  "before": "Commuters crossing from Howrah to Esplanade spent about an hour on the journey.",
+  "after": "The underwater Metro makes the same crossing in minutes, under the Hooghly.",
+  "duration": "The Howrah Maidan to Esplanade section opened for commercial service in March 2024."
+ },
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The underwater stretch of the East-West Metro beneath the Hooghly is about 520 m long",
+   "value": "520",
+   "unit": "m",
+   "short": "पानी के नीचे",
+   "sources": [
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2014821&lang=2&reg=3",
+     "publisher": "PIB",
+     "quote": ""
+    },
+    {
+     "url": "https://indianexpress.com/article/what-is/what-is-howrah-maidan-esplanade-metro-section-kolkata-pm-modi-9196998/",
+     "publisher": "Indian Express",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Passenger services on the Howrah Maidan-Esplanade section began on 15 March 2024",
+   "value": "2024",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1993595&lang=2&reg=48",
+     "publisher": "PIB",
+     "quote": ""
+    },
+    {
+     "url": "https://indianexpress.com/article/cities/kolkata/india-first-underwater-metro-ride-opens-for-public-9216650/",
+     "publisher": "Indian Express",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Howrah Metro station lies about 30 m below ground",
+   "value": "30",
+   "unit": "m",
+   "short": "गहराई",
+   "sources": [
+    {
+     "url": "https://indianexpress.com/article/what-is/what-is-howrah-maidan-esplanade-metro-section-kolkata-pm-modi-9196998/",
+     "publisher": "Indian Express",
+     "quote": ""
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2014821&lang=2&reg=3",
+     "publisher": "PIB",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The new underwater Metro cut a commute that took about an hour down to minutes.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://timesofindia.indiatimes.com/city/kolkata/1-hour-to-8-mins-a-fast-and-smooth-under-river-ac-ride-from-howrah-home-to-esplanade-office/articleshow/108514045.cms",
+     "publisher": "Times of India",
+     "quote": "1 hour grind to 8 mins air-conditioned ride"
+    },
+    {
+     "url": "https://www.telegraphindia.com/west-bengal/howrah-to-kolkata-an-underwater-whoosh-metro-promises-change-in-nightmare-commute/cid/2005201",
+     "publisher": "The Telegraph",
+     "quote": "Howrah station to Dalhousie in two minutes"
+    }
+   ]
+  },
+  {
+   "claim": "It is India's first underwater Metro, running under the Hooghly river.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.telegraphindia.com/west-bengal/howrah-to-kolkata-an-underwater-whoosh-metro-promises-change-in-nightmare-commute/cid/2005201",
+     "publisher": "The Telegraph",
+     "quote": "first underwater Metro promises to change the nightmare commute"
+    },
+    {
+     "url": "https://indianexpress.com/article/cities/kolkata/india-first-underwater-metro-ride-opens-for-public-9216650/",
+     "publisher": "The Indian Express",
+     "quote": "first underground Metro chugs under Hooghly"
+    }
+   ]
+  },
+  {
+   "claim": "On the first morning, hundreds of passengers turned out to ride under the river.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://indianexpress.com/article/cities/kolkata/india-first-underwater-metro-ride-opens-for-public-9216650/",
+     "publisher": "The Indian Express",
+     "quote": "Hundreds of passengers availed the commercial service"
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/city/kolkata/1-hour-to-8-mins-a-fast-and-smooth-under-river-ac-ride-from-howrah-home-to-esplanade-office/articleshow/108514045.cms",
+     "publisher": "Times of India",
+     "quote": "Residents eagerly await the inaugural ride"
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "east_west_underwater_metro_tunnel_as_see.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:East_West_underwater_metro_tunnel_as_seen_in_Narendra_Modi%27s_video.jpg",
+   "author": "Narendra Modi",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "east_west_metro_kolkata.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:East_West_Metro_Kolkata.jpg",
+   "author": "Tarunsamanta",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "east_west_metro_kolkata15.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:East_West_Metro_Kolkata15.jpg",
+   "author": "Tarunsamanta",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "howrah_metro_crowd.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_crowd_of_passengers_wait_for_the_next_Esplanade_train_in_Howrah_metro_station.jpg",
+   "author": "Projjalm",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "howrah_metro_ticket_counters.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:An_array_of_crowded_ticket_counters_at_Howrah_metro_station.jpg",
+   "author": "Projjalm",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "howrah_metro_mezzanine.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Howrah_metro_station_mezzanine_near_an_array_of_ticket_counters.jpg",
+   "author": "Projjalm",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "howrah_metro_station_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Howrah_metro_station_2.jpg",
+   "author": "ArnabSaha",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "howrah_metro_gates.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Howrah_metro_gates_A_and_C.jpg",
+   "author": "Rupturestriker",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "howrah_metro_pics_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Howrah_metro_station_pics_01.jpg",
+   "author": "Chinakpradhan",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "howrah_metro_pics_03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Howrah_metro_station_pics_03.jpg",
+   "author": "Chinakpradhan",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "howrah_metro_platform_mirror.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_safety_convex_mirror_at_the_Esplanade_end_of_Howrah_metro_station%27s_platform_1B.jpg",
+   "author": "Projjalm",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
