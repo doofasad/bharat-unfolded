@@ -3,17 +3,15 @@
     {
       "slug": "45-living-root-bridges",
       "title": "Living Root Bridges: Bridges That Grow",
-      "status": "blocked",
+      "status": "proposed",
       "stages": {
         "proposed": "2026-12-09",
-        "written": "2026-12-13T17:11:11+05:30",
+        "written": "2026-12-13T17:13:24+05:30",
         "reviewed": null,
         "voiced": null,
         "built": null,
         "posted": null
-      },
-      "reason": "Reviewer found a claim the facts do not support",
-      "blocked_stage": "reviewed"
+      }
     },
     {
       "slug": "44-lonar-crater-lake",

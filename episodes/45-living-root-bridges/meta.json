@@ -80,6 +80,24 @@
      "quote": "creating a second bridge over the first"
     }
    ]
+  },
+  {
+   "claim": "Every monsoon, rain-swollen rivers, flash floods and landslides cut villages in the Khasi hills off, and the living root bridges are how people cross.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.smithsonianmag.com/travel/in-one-of-the-wettest-places-on-the-planet-indigenous-people-build-bridges-and-ladders-out-of-living-tree-roots-180988405/",
+     "publisher": "Smithsonian Magazine",
+     "quote": "When the juggernaut of monsoons rolls in, usually in June and July, raging rivers, flash floods and frequent landslides upend everyday life."
+    },
+    {
+     "url": "https://www.npr.org/sections/goatsandsoda/2020/08/01/892983791/photos-living-tree-bridges-in-a-land-of-clouds",
+     "publisher": "NPR",
+     "quote": "In the Indian state of Meghalaya, one of the wettest places on Earth, villagers are separated by rivers and valleys. To stay connected, they coax tree roots to grow together into living bridges."
+    }
+   ]
   }
  ],
  "photos": [
@@ -95,6 +113,55 @@
    "page": "https://commons.wikimedia.org/wiki/File:A_double_decker_living_bridge_in_Meghalaya,_December_2011.jpg",
    "author": "Vinayak Hegde",
    "licence": "CC BY 2.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "double_decker_root_bridge_nongriat.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Double_Decker_Root_Bridge,_Nongriat.jpg",
+   "author": "Wann Majaw",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "umkar_living_root_bridge.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Umkar_Living_Root_Bridge.jpg",
+   "author": "Wann Majaw",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "myor_root_bridge.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Myor_Root_Bridge.jpg",
+   "author": "Wann Majaw",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "the_living_root_bridge_meghalaya.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Living_Root_Bridge,_Meghalaya.jpg",
+   "author": "Ashutoshco2",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "the_living_root_bridge_east_khasi.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Living_Root_Bridge,_Meghalaya._East_Khasi_hill.jpg",
+   "author": "Ashutoshco2",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "nongriat_living_root_bridges_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Living_root_bridges,_Nongriat_village,_Meghalaya.jpg",
+   "author": "Arshiya Urveeja Bose",
+   "licence": "CC BY 2.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "ficus_elastica_tree.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ficus_elastica_53131042.jpg",
+   "author": "Subhadra Devi",
+   "licence": "CC BY 4.0",
    "source": "Wikimedia Commons"
   }
  ],
