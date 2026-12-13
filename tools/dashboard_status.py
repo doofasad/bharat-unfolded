@@ -9,7 +9,7 @@ for e in read()['episodes']:
     times = {stage: e.get('stages', {}).get(stage) for stage in STAGES}
     for value in times.values():
         if value:
-            datetime.fromisoformat(value)
+            datetime.fromisoformat(value.replace('Z','+00:00'))
     out = {'slug':e['dir'].split('/')[-1], 'title':(e.get('title') or '').split('|')[0].strip(),
            'status':e['status'], 'stages':times}
     if e['status'] == 'blocked':
