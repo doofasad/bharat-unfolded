@@ -11,6 +11,7 @@ const SORTS = [
 ];
 
 const SORT_KEY = 'bharat-sort';
+const SHORT = { blocked: 'Blocked', active: 'Progress', proposed: 'Proposed', posted: 'Posted' };
 
 const COMPARE = {
   newest: (a, b) => b.latest.localeCompare(a.latest),
@@ -48,9 +49,9 @@ export default function View({ groups }) {
     <>
       <div className="controls">
         <nav className="filters" aria-label="Timeline filter">
-          <button type="button" aria-pressed={bucket === 'all'} onClick={() => setBucket('all')}>All episodes</button>
+          <button type="button" aria-pressed={bucket === 'all'} onClick={() => setBucket('all')} aria-label="All episodes">All</button>
           {groups.map((group) => (
-            <button key={group.id} type="button" aria-pressed={bucket === group.id} onClick={() => setBucket(group.id)}>{group.label}</button>
+            <button key={group.id} type="button" aria-pressed={bucket === group.id} onClick={() => setBucket(group.id)} aria-label={`${group.label} episodes`}>{SHORT[group.id] || group.label}</button>
           ))}
         </nav>
         <label className="sort">
