@@ -1,5 +1,7 @@
 // dashboard/app/Stepper.js
 
+import { memo } from "react";
+
 const STAGES = [
   { key: "proposed", label: "Proposed" },
   { key: "written", label: "Written" },
@@ -8,6 +10,13 @@ const STAGES = [
   { key: "built", label: "Built" },
   { key: "posted", label: "Posted" },
 ];
+
+const dateOnlyFormatter = new Intl.DateTimeFormat("en-IN", {
+  timeZone: "Asia/Kolkata",
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+});
 
 const timeFormatter = new Intl.DateTimeFormat("en-IN", {
   timeZone: "Asia/Kolkata",
@@ -34,6 +43,7 @@ const styles = {
     minWidth: 0,
   },
   title: {
+    margin: 0,
     fontSize: 19,
     lineHeight: 1.25,
     fontWeight: 700,
@@ -164,6 +174,7 @@ const styles = {
   },
   time: {
     marginTop: 1,
+    overflowWrap: "anywhere",
     fontSize: 11.5,
     lineHeight: 1.45,
     color: "var(--step-time)",
@@ -191,19 +202,21 @@ const styles = {
   },
 };
 
+// One bad timestamp must not be able to take the list down: Intl.format throws RangeError on an
+// invalid date, and there is no error boundary above this. An unreadable value renders as no
+// time at all, which is the same thing the page shows for a time that was never recorded.
 function formatTime(value) {
-  if (!value) return null;
+  if (typeof value !== "string" || !value) return null;
 
   if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    return new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", year: "numeric" })
-      .format(new Date(value + "T00:00:00+05:30"));
+    const date = new Date(`${value}T00:00:00+05:30`);
+    return Number.isNaN(date.getTime()) ? null : dateOnlyFormatter.format(date);
   }
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
 
-  return timeFormatter
-    .format(date)
-    .replace(/\b(am|pm)\b/i, (match) => match.toUpperCase());
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? null
+    : timeFormatter.format(date).replace(/\b(am|pm)\b/i, (match) => match.toUpperCase());
 }
 
 function iconForState(state, number) {
@@ -246,27 +259,30 @@ function iconForState(state, number) {
   );
 }
 
-export default function Stepper({ episode }) {
+function Stepper({ episode }) {
   if (!episode) return null;
 
   const stages = episode.stages || {};
   const isBlocked = episode.status === "blocked";
 
-  const lastDoneIndex = STAGES.reduce((last, stage, i) => stages[stage.key] ? i : last, -1);
+  // A stage is done because it has a timestamp (or the episode is posted), never because of its
+  // position. Deriving state from an index fabricated completion for gaps and erased it after a
+  // stale blocked_stage; anomalous data now looks anomalous instead of being papered over.
   const blockedIndex = STAGES.findIndex((stage) => stage.key === episode.blocked_stage);
+  const firstMissingIndex = STAGES.findIndex((stage) => !stages[stage.key]);
   const isPosted = episode.status === "posted";
-  const currentIndex = isPosted ? STAGES.length : isBlocked && blockedIndex >= 0
-    ? blockedIndex : Math.min(STAGES.length - (isBlocked ? 1 : 0), lastDoneIndex + 1);
+  const currentIndex =
+    isPosted || firstMissingIndex === -1
+      ? STAGES.length
+      : blockedIndex >= 0
+        ? blockedIndex
+        : firstMissingIndex;
 
   return (
-    <section
-      aria-label={episode.title || episode.slug}
-      data-status={episode.status}
-      style={styles.root}
-    >
+    <div data-status={episode.status} style={styles.root}>
       <div style={styles.header}>
         <div style={styles.titleBlock}>
-          <div style={styles.title}>{episode.title || episode.slug}</div>
+          <h3 style={styles.title}>{episode.title || episode.slug}</h3>
           {episode.slug ? <div style={styles.slug}>{episode.slug}</div> : null}
         </div>
       </div>
@@ -277,15 +293,10 @@ export default function Stepper({ episode }) {
           const formattedTime = formatTime(value);
 
           let state;
-          if (isBlocked && index === currentIndex) {
-            state = "blocked";
-          } else if (isPosted || (index < currentIndex && (index <= lastDoneIndex || (isBlocked && blockedIndex >= 0)))) {
-            state = "done";
-          } else if (index === currentIndex) {
-            state = "current";
-          } else {
-            state = "future";
-          }
+          if (isBlocked && blockedIndex >= 0 && index === blockedIndex) state = "blocked";
+          else if (isPosted || stages[stage.key]) state = "done";
+          else if (index === firstMissingIndex) state = "current";
+          else state = "future";
 
           const iconStyle =
             state === "done"
@@ -357,6 +368,8 @@ export default function Stepper({ episode }) {
           );
         })}
       </ol>
-    </section>
+    </div>
   );
 }
+
+export default memo(Stepper);

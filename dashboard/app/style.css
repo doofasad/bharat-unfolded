@@ -65,14 +65,14 @@ h1{font-size:clamp(1.4rem,6vw,1.85rem);letter-spacing:-.03em;margin:2px 0 2px;li
 }
 body{background:var(--bg);color:var(--text)}
 h1,.balance{color:var(--text)}
-header>p:last-child{color:var(--faint)}
+header>p:last-child{color:var(--muted)}
 .balance span{color:var(--faint)}
 .eyebrow{color:var(--muted)}
 .eyebrow span{background:var(--faint)}
 .episode{background:var(--panel);border:1px solid var(--ring);box-shadow:none}
-footer{color:var(--faint)}
-.group-head{color:var(--faint)}
-.group-count{color:var(--faint);background:none;border:none}
+footer{color:var(--muted)}
+.group-head{color:var(--muted)}
+.group-count{color:var(--muted);background:none;border:none}
 .controls .filters{background:var(--surface);border-radius:9px;padding:3px;gap:3px;border:none;box-shadow:none}
 .filters button{background:transparent;border:1px solid transparent;color:var(--muted);box-shadow:none}
 .filters button[aria-pressed=true]{background:var(--panel);border-color:var(--ring);color:var(--text);font-weight:600}

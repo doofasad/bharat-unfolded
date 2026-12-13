@@ -20,8 +20,15 @@ function bucket(row) {
 }
 
 function latestActivity(row) {
-  const times = Object.values(row.stages || {}).filter(Boolean);
-  return times.length ? times.sort()[times.length - 1] : '';
+  // Chronological, not lexicographic: "2026-12-13T01:00:00+05:30" sorts above
+  // "2026-12-12T20:00:00Z" as text but is the earlier instant. Only the six stage keys count.
+  const times = STAGE_ORDER.map((key) => (row.stages || {})[key])
+    .filter(Boolean)
+    .map((value) => Date.parse(value))
+    .filter((ms) => !Number.isNaN(ms));
+  if (!times.length) return '';
+  const latest = new Date(Math.max(...times)).toISOString();
+  return latest;
 }
 
 function startedCurrentStage(row) {
@@ -37,7 +44,7 @@ function startedCurrentStage(row) {
   return (next && stages[next]) || (lastDone && stages[lastDone]) || stages.proposed || '';
 }
 
-const builtAt = Date.parse(new Date().toISOString());
+
 
 function episodeNumber(slug) {
   const match = /^(\d+)-/.exec(slug || '');
@@ -45,22 +52,27 @@ function episodeNumber(slug) {
 }
 
 function toRow(row) {
-  const started = startedCurrentStage(row);
-  const startedMs = started ? Date.parse(started) : NaN;
+  // The start of the current stage travels as a timestamp; the age is computed in the browser
+  // when the page renders. Computing it here froze every "stuck for N days" at build time, so a
+  // long-lived deploy drifted further from the truth the longer it lived.
   return {
     slug: row.slug,
     title: row.title || row.slug,
     number: episodeNumber(row.slug),
     latest: latestActivity(row),
-    stuckMs: Number.isNaN(startedMs) ? 0 : Math.max(0, builtAt - startedMs),
+    started: startedCurrentStage(row) || '',
     episode: row,
   };
 }
 
+// A status file that is missing, null or not a list renders an empty page instead of throwing
+// inside the module and taking the whole route down.
+const EPISODES = Array.isArray(status && status.episodes) ? status.episodes : [];
+
 const allGroups = GROUPS.map(([id, label]) => ({
   id,
   label,
-  rows: status.episodes.filter((row) => bucket(row) === id).map(toRow),
+  rows: EPISODES.filter((row) => bucket(row) === id).map(toRow),
 }));
 
 const groups = allGroups.filter((group) => group.rows.length > 0);

@@ -174,7 +174,8 @@
     "proposed": "2026-12-09"
    },
    "reason": "Photo came from the Modi visit, not the bridge, with no verified replacement",
-   "blocked_at": "2026-12-12T21:47:14+05:30"
+   "blocked_at": "2026-12-12T21:47:14+05:30",
+   "blocked_stage": "written"
   },
   {
    "dir": "episodes/08-signature-bridge",
@@ -305,7 +306,8 @@
     "proposed": "2026-12-09"
    },
    "reason": "Supplied images do not show the airport",
-   "blocked_at": "2026-12-12T21:46:36+05:30"
+   "blocked_at": "2026-12-12T21:46:36+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/33-statue-of-unity",
@@ -615,7 +617,8 @@
    "title": "Samruddhi Mahamarg",
    "status": "blocked",
    "stages": {},
-   "reason": "Commons category holds only three images"
+   "reason": "Commons category holds only three images",
+   "blocked_stage": "proposed"
   }
  ]
 }

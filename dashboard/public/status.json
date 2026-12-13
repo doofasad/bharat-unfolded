@@ -272,7 +272,7 @@
         "posted": null
       },
       "reason": "Photo came from the Modi visit, not the bridge, with no verified replacement",
-      "blocked_stage": null
+      "blocked_stage": "written"
     },
     {
       "slug": "32-navi-mumbai-airport",
@@ -287,7 +287,7 @@
         "posted": null
       },
       "reason": "Supplied images do not show the airport",
-      "blocked_stage": null
+      "blocked_stage": "proposed"
     },
     {
       "slug": "33-statue-of-unity",
@@ -846,7 +846,7 @@
         "posted": null
       },
       "reason": "Commons category holds only three images",
-      "blocked_stage": null
+      "blocked_stage": "proposed"
     }
   ]
 }

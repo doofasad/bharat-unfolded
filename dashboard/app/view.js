@@ -13,13 +13,25 @@ const SORTS = [
 const SORT_KEY = 'bharat-sort';
 const SHORT = { blocked: 'Blocked', active: 'Progress', proposed: 'Proposed', posted: 'Posted' };
 
-const COMPARE = {
-  newest: (a, b) => b.latest.localeCompare(a.latest),
-  oldest: (a, b) => a.latest.localeCompare(b.latest),
-  number: (a, b) => a.number - b.number,
-  title: (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }),
-  stuck: (a, b) => b.stuckMs - a.stuckMs,
+// The age of a stage is measured when the page renders, not when it was built.
+const stuckMs = (row) => {
+  const started = Date.parse(row.started || '');
+  return Number.isNaN(started) ? 0 : Math.max(0, Date.now() - started);
 };
+
+const text = (value) => (typeof value === 'string' ? value : '');
+
+const COMPARE = {
+  newest: (a, b) => text(b.latest).localeCompare(text(a.latest)),
+  oldest: (a, b) => text(a.latest).localeCompare(text(b.latest)),
+  number: (a, b) => a.number - b.number,
+  title: (a, b) => text(a.title).localeCompare(text(b.title), 'en', { sensitivity: 'base' }),
+  stuck: (a, b) => stuckMs(b) - stuckMs(a),
+};
+
+// A stored value like "toString" or "__proto__" resolves through Object.prototype; only the
+// keys this component defines are accepted.
+const isSort = (value) => SORTS.some(([id]) => id === value);
 
 export default function View({ groups }) {
   const [bucket, setBucket] = useState('all');
@@ -28,7 +40,7 @@ export default function View({ groups }) {
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(SORT_KEY);
-      if (stored && COMPARE[stored]) setSort(stored);
+      if (stored && isSort(stored)) setSort(stored);
     } catch (error) {
       /* storage can be unavailable; the default order still applies */
     }
