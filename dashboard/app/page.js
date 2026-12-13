@@ -57,11 +57,13 @@ function toRow(row) {
   };
 }
 
-const groups = GROUPS.map(([id, label]) => ({
+const allGroups = GROUPS.map(([id, label]) => ({
   id,
   label,
   rows: status.episodes.filter((row) => bucket(row) === id).map(toRow),
-})).filter((group) => group.rows.length > 0);
+}));
+
+const groups = allGroups.filter((group) => group.rows.length > 0);
 
 export default function Page() {
   return (
@@ -73,8 +75,8 @@ export default function Page() {
         </div>
         <h1>Bharat Unfolded</h1>
         <p className="balance">
-          {[['proposed', 'proposed'], ['built', 'built'], ['posted', 'posted'], ['blocked', 'blocked']].map(([state, label], i) => (
-            <span key={state}>{i > 0 ? ' · ' : ''}{status.episodes.filter((row) => row.status === state).length} {label}</span>
+          {allGroups.map((group, i) => (
+            <span key={group.id}>{i > 0 ? ' · ' : ''}{group.rows.length} {group.label.toLowerCase()}</span>
           ))}
         </p>
         <p>All times IST</p>

@@ -61,7 +61,7 @@
     "written": "2026-12-11T09:34:54+05:30",
     "proposed": "2026-12-09"
    },
-   "reason": "held for revision: the script was edited after he approved it",
+   "reason": "Script changed after approval and no longer matches its reviewed hash",
    "blocked_at": "2026-12-11T21:56:18+05:30"
   },
   {
@@ -172,7 +172,7 @@
     "written": "2026-12-11T14:00:29+05:30",
     "proposed": "2026-12-09"
    },
-   "reason": "held: Do not publish: remove photo from Modi visit and verify exact-subject replacement and licence before requeue.",
+   "reason": "Photo came from the Modi visit, not the bridge, with no verified replacement",
    "blocked_at": "2026-12-12T21:47:14+05:30"
   },
   {
@@ -182,7 +182,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: unsupported claim about earlier Yamuna crossings",
+   "reason": "Claim about earlier Yamuna crossings has no source",
    "blocked_at": "2026-12-11T16:10:46+05:30",
    "blocked_stage": "reviewed"
   },
@@ -193,7 +193,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: unsupported claim about the seawall fighting the sea",
+   "reason": "Claim that the seawall fights the sea has no source",
    "blocked_at": "2026-12-11T17:44:53+05:30",
    "blocked_stage": "reviewed"
   },
@@ -204,7 +204,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: cargo rank used to claim the port is largest",
+   "reason": "Cargo rank was used to call it the largest port",
    "blocked_at": "2026-12-11T18:16:29+05:30",
    "blocked_stage": "reviewed"
   },
@@ -215,7 +215,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: unsupported claim that the reservoir is visible from space",
+   "reason": "Claim that the reservoir is visible from space has no source",
    "blocked_at": "2026-12-11T21:24:23+05:30",
    "blocked_stage": "reviewed"
   },
@@ -226,7 +226,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: repeated photos and too much measurement-led narration",
+   "reason": "Repeated photos and narration led by measurements",
    "blocked_at": "2026-12-12T10:51:20+05:30",
    "blocked_stage": "reviewed"
   },
@@ -237,7 +237,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: unsupported description of underground construction",
+   "reason": "Description of underground construction has no source",
    "blocked_at": "2026-12-12T11:23:57+05:30",
    "blocked_stage": "reviewed"
   },
@@ -248,7 +248,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: speed, tunnel length and cost listed without a story",
+   "reason": "Speed, tunnel length and cost listed without a story",
    "blocked_at": "2026-12-12T13:46:41+05:30",
    "blocked_stage": "reviewed"
   },
@@ -259,7 +259,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: unsupported claim of uninterrupted freight travel",
+   "reason": "Claim of uninterrupted freight travel has no source",
    "blocked_at": "2026-12-12T14:04:38+05:30",
    "blocked_stage": "reviewed"
   },
@@ -270,7 +270,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: measurements listed without showing the stakes",
+   "reason": "Measurements listed without the stakes",
    "blocked_at": "2026-12-12T16:09:45+05:30",
    "blocked_stage": "reviewed"
   },
@@ -281,7 +281,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: unsupported claim about earlier warship purchases",
+   "reason": "Claim about earlier warship purchases has no source",
    "blocked_at": "2026-12-12T17:55:28+05:30",
    "blocked_stage": "reviewed"
   },
@@ -292,7 +292,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: unsupported claim that the airport changed the region’s geography",
+   "reason": "Claim that the airport changed the region's geography has no source",
    "blocked_at": "2026-12-12T20:04:17+05:30",
    "blocked_stage": "reviewed"
   },
@@ -303,7 +303,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "held: Media accuracy: supplied images do not verify the airport. Keep held until exact-project images and licences are verified; no generic substitutes.",
+   "reason": "Supplied images do not show the airport",
    "blocked_at": "2026-12-12T21:46:36+05:30"
   },
   {
@@ -313,7 +313,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: script misstates how the hillock was prepared",
+   "reason": "Script misstates how the hillock was prepared",
    "blocked_at": "2026-12-12T20:30:52+05:30",
    "blocked_stage": "reviewed"
   },
@@ -324,7 +324,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: unsupported description of the old Mumbai route",
+   "reason": "Description of the old Mumbai route has no source",
    "blocked_at": "2026-12-13T11:56:36+05:30",
    "blocked_stage": "reviewed"
   },
@@ -335,7 +335,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: dimensions dominate; no obstacle or human stakes",
+   "reason": "Dimensions dominate and there are no human stakes",
    "blocked_at": "2026-12-13T12:36:04+05:30",
    "blocked_stage": "reviewed"
   },
@@ -346,7 +346,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: no human stakes and repeated photos",
+   "reason": "No human stakes and repeated photos",
    "blocked_at": "2026-12-13T14:05:07+05:30",
    "blocked_stage": "reviewed"
   },
@@ -357,7 +357,7 @@
    "stages": {
     "proposed": "2026-12-09"
    },
-   "reason": "Rejected: no human stakes and repeated photos",
+   "reason": "No human stakes and repeated photos",
    "blocked_at": "2026-12-13T15:54:54+05:30",
    "blocked_stage": "reviewed"
   },
@@ -598,7 +598,7 @@
    "title": "Samruddhi Mahamarg",
    "status": "blocked",
    "stages": {},
-   "reason": "Cut by Wabi because its Commons category holds only three images. Recorded so it is not re-proposed as new."
+   "reason": "Commons category holds only three images"
   }
  ]
 }

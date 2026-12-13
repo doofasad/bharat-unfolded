@@ -12,7 +12,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: no human stakes and repeated photos",
+      "reason": "No human stakes and repeated photos",
       "blocked_stage": "reviewed"
     },
     {
@@ -53,7 +53,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: no human stakes and repeated photos",
+      "reason": "No human stakes and repeated photos",
       "blocked_stage": "reviewed"
     },
     {
@@ -68,7 +68,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: dimensions dominate; no obstacle or human stakes",
+      "reason": "Dimensions dominate and there are no human stakes",
       "blocked_stage": "reviewed"
     },
     {
@@ -83,7 +83,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: unsupported description of the old Mumbai route",
+      "reason": "Description of the old Mumbai route has no source",
       "blocked_stage": "reviewed"
     },
     {
@@ -202,7 +202,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "held: Do not publish: remove photo from Modi visit and verify exact-subject replacement and licence before requeue.",
+      "reason": "Photo came from the Modi visit, not the bridge, with no verified replacement",
       "blocked_stage": null
     },
     {
@@ -217,7 +217,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "held: Media accuracy: supplied images do not verify the airport. Keep held until exact-project images and licences are verified; no generic substitutes.",
+      "reason": "Supplied images do not show the airport",
       "blocked_stage": null
     },
     {
@@ -232,7 +232,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: script misstates how the hillock was prepared",
+      "reason": "Script misstates how the hillock was prepared",
       "blocked_stage": "reviewed"
     },
     {
@@ -247,7 +247,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: unsupported claim that the airport changed the region’s geography",
+      "reason": "Claim that the airport changed the region's geography has no source",
       "blocked_stage": "reviewed"
     },
     {
@@ -288,7 +288,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: unsupported claim about earlier warship purchases",
+      "reason": "Claim about earlier warship purchases has no source",
       "blocked_stage": "reviewed"
     },
     {
@@ -316,7 +316,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: measurements listed without showing the stakes",
+      "reason": "Measurements listed without the stakes",
       "blocked_stage": "reviewed"
     },
     {
@@ -331,7 +331,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: unsupported claim of uninterrupted freight travel",
+      "reason": "Claim of uninterrupted freight travel has no source",
       "blocked_stage": "reviewed"
     },
     {
@@ -346,7 +346,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: speed, tunnel length and cost listed without a story",
+      "reason": "Speed, tunnel length and cost listed without a story",
       "blocked_stage": "reviewed"
     },
     {
@@ -361,7 +361,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: unsupported description of underground construction",
+      "reason": "Description of underground construction has no source",
       "blocked_stage": "reviewed"
     },
     {
@@ -376,7 +376,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: repeated photos and too much measurement-led narration",
+      "reason": "Repeated photos and narration led by measurements",
       "blocked_stage": "reviewed"
     },
     {
@@ -443,7 +443,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "held for revision: the script was edited after he approved it",
+      "reason": "Script changed after approval and no longer matches its reviewed hash",
       "blocked_stage": null
     },
     {
@@ -458,7 +458,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: unsupported claim that the reservoir is visible from space",
+      "reason": "Claim that the reservoir is visible from space has no source",
       "blocked_stage": "reviewed"
     },
     {
@@ -499,7 +499,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: cargo rank used to claim the port is largest",
+      "reason": "Cargo rank was used to call it the largest port",
       "blocked_stage": "reviewed"
     },
     {
@@ -514,7 +514,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: unsupported claim about the seawall fighting the sea",
+      "reason": "Claim that the seawall fights the sea has no source",
       "blocked_stage": "reviewed"
     },
     {
@@ -529,7 +529,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Rejected: unsupported claim about earlier Yamuna crossings",
+      "reason": "Claim about earlier Yamuna crossings has no source",
       "blocked_stage": "reviewed"
     },
     {
@@ -843,7 +843,7 @@
         "built": null,
         "posted": null
       },
-      "reason": "Cut by Wabi because its Commons category holds only three images. Recorded so it is not re-proposed as new.",
+      "reason": "Commons category holds only three images",
       "blocked_stage": null
     }
   ]
