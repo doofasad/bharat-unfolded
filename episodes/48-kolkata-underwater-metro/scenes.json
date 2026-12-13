@@ -18,7 +18,7 @@
   }
  },
  {
-  "photo": "east_west_metro_kolkata.jpg",
+  "photo": "howrah_metro_pics_03.jpg",
   "kb": {
    "z0": 1.18,
    "z1": 1.02,
@@ -28,10 +28,10 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "फ़ोटो: Tarunsamanta (CC BY-SA 4.0)"
+  "credit": "फ़ोटो: Chinakpradhan (CC0)"
  },
  {
-  "photo": "east_west_metro_kolkata15.jpg",
+  "photo": "howrah_metro_platform_mirror.jpg",
   "kb": {
    "z0": 1.02,
    "z1": 1.16,
@@ -41,7 +41,7 @@
    "ty": 0.52
   },
   "dim": 45,
-  "credit": "फ़ोटो: Tarunsamanta (CC BY-SA 4.0)"
+  "credit": "फ़ोटो: Projjalm (CC0)"
  },
  {
   "photo": "howrah_metro_crowd.jpg",
@@ -113,7 +113,7 @@
   "credit": "फ़ोटो: Rupturestriker (CC0)"
  },
  {
-  "photo": "east_west_metro_kolkata15.jpg",
+  "photo": "howrah_metro_pics_03.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.08,
@@ -122,6 +122,7 @@
    "tx": 0.5,
    "ty": 0.45
   },
-  "end_card": true
+  "end_card": true,
+  "credit": "फ़ोटो: Chinakpradhan (CC0)"
  }
 ]

@@ -51,6 +51,11 @@ _lp = os.path.join(d, "photos_licences.json")
 if os.path.exists(_lp):
     for r in json.load(open(_lp, encoding="utf-8")):
         _lic[r["file"]] = r
+_ALLOW_LIC = __import__("re").compile(r"^(CC0|CC BY(?!-SA)|Public domain|GODL)", __import__("re").I)
+for name, rec in _lic.items():
+    if not _ALLOW_LIC.match(rec.get("licence") or ""):
+        bad.append("photograph %s is %s, which is not on the allowed licence list"
+                   % (name, rec.get("licence") or "unlicensed"))
 for i, sc in enumerate(SC):
     if not sc.get("photo"):
         continue
