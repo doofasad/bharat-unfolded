@@ -100,7 +100,10 @@ jobs:
           set -euo pipefail
           GATE=$(cat "$RUNNER_TEMP/gate" 2>/dev/null || echo infrastructure)
           case "$GATE" in
-            validate|review|sources|photos) REASON="Failed $GATE gate" ;;
+            validate) REASON='Script broke a format or length rule' ;;
+            review) REASON='Reviewer found a claim the facts do not support' ;;
+            sources) REASON='A fact rests on fewer than two publishers' ;;
+            photos) REASON='No licensed photo matched the episode' ;;
             subject_facts) REASON='Seed does not document a change over time' ;;
             gemini_quota)
               REASON='Gemini writer hit a quota or rate limit (HTTP 429); not a script rejection'

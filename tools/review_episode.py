@@ -182,6 +182,10 @@ SYSTEM = (
     "that a fact already places it in. Flag only a factual assertion the facts do not support: a number, "
     "a date, a name, a superlative (first, longest, biggest), a cause, or a premise the facts never give.\n"
     "The closing call-to-action line is series boilerplate and is not sent to you.\n"
+    "Write each why as one clause that names the fault: what the line claims that the facts do not "
+    "support, or which style failure it is and where it shows. It is read on a phone by the owner "
+    "deciding whether the subject is salvageable, so no prefix (Rejected:, Held:, Line 3:), no "
+    "instruction or advice to a person, and no second sentence.\n"
     "Reply with JSON and nothing else, no markdown:\n"
     '{"lines":[{"n":1,"verdict":"ok","why":"short reason"}],"summary":"one sentence"}'
 )
