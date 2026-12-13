@@ -223,7 +223,7 @@ def full_breakdown():
     lines.append("<b>Sarvam</b> · %.2f credits left (prepaid, 1 credit = 1 rupee)" % m["left"])
     lines.append("  read from his %s figure minus Rs %.2f billed since" % (
         (m["as_of"].strftime("%d %b %H:%M") if m["as_of"] else "anchor"), m["spent_since"]))
-    lines.append("  used by: 0a-draft (reviewer, fallback writer), 0-daily (voice), 7-script-duel, 3-voice, 9-reviewer-selftest, 6-grow-seeds fallback")
+    lines.append("  used by: 0a-draft (reviewer), 0-daily (voice), 7-script-duel, 3-voice, reviewer self-test")
     lines.append("  burn: about Rs 0.03 a draft for the reviewer, about Rs 1.47 an episode for the voice")
     lines.append("  runway: about %s episodes" % (("%d" % episodes) if episodes else "?"))
     lines.append("  expiry: %s" % ("none recorded; the anchor note says credits do not expire, unverified on Sarvam's side"
@@ -231,18 +231,18 @@ def full_breakdown():
     lines.append("  if it runs out: no voice and no reviewer, so no episode can be finished")
     lines.append("")
     lines.append("<b>Groq</b> · free tier, 200,000 tokens and 1,000 requests a day")
-    lines.append("  used by: 6-grow-seeds (the panel), 7-script-duel (cross-review), 9-burn-probe")
+    lines.append("  used by: 7-script-duel (cross-review), 9-burn-probe")
     lines.append("  today: %s tokens, %d calls" % ("{:,}".format(used.get("groq", {}).get("tokens", 0)),
                                                    used.get("groq", {}).get("calls", 0)))
-    lines.append("  if it runs out: the seed factory yields less and the cross-review disappears")
+    lines.append("  if it runs out: the optional cross-review stops")
     lines.append("")
     lines.append("<b>Gemini</b> · free tier, no balance")
-    lines.append("  used by: 0a-draft (the writer), 6-grow-seeds, 7-script-duel, 9-burn-probe")
+    lines.append("  used by: 0a-draft (the writer), 7-script-duel, 9-burn-probe")
     lines.append("  today: %s tokens, %d calls" % ("{:,}".format(used.get("gemini", {}).get("tokens", 0)),
                                                    used.get("gemini", {}).get("calls", 0)))
-    lines.append("  if it runs out: the writer falls back to Sarvam and drafting starts costing money")
+    lines.append("  if it runs out: drafting stops; there is no fallback writer")
     lines.append("")
-    lines.append("<b>YouTube upload</b> · the Apps Script poster in his Google account")
+    lines.append("<b>YouTube upload</b> · the resumable uploader with a duplicate protection ledger")
     lines.append("  quota is not visible to me; default is 10,000 units a day and one upload is about 1,600")
     lines.append("  if it runs out: the poster refuses the upload and the post fails")
     lines.append("")
