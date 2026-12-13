@@ -32,6 +32,20 @@ ALLOWED_LICENCE = ("cc0", "cc by", "public domain", "godl")
 SLUG = re.compile(r"^\d{2}-[a-z0-9]+(-[a-z0-9]+)*$")
 CHANGE = ("change_before", "change_after", "change_duration")
 TABLES = {"episodes": "episodes.csv", "facts": "facts.csv", "photos": "photos.csv"}
+GATE_REPORT = os.path.join(SEEDS, "gate_report.json")
+MIN_PHOTOS = 6
+# A fact carries a stake when it names people, an obstacle or a consequence for them.
+# Administrative facts (a listing, an inauguration, a rank) and bare measurements do not.
+STAKE = re.compile(
+    r"\b(villager|villagers|people|family|families|farmer|farmers|worker|workers|builder|builders|"
+    r"resident|residents|commuter|commuters|passenger|passengers|student|students|patient|patients|"
+    r"soldier|soldiers|traveller|travellers|traveler|travelers|fisher|fishers|fishermen|crew|"
+    r"flood|floods|monsoon|landslide|landslides|storm|storms|drought|cut off|stranded|blocked|"
+    r"closed for|detour|delay|delays|shortage|risk|risks|threat|threatened|lost|killed|injured|"
+    r"died|evacuated|rescued|relief|hours instead|days instead|instead of|so that|allowed them|"
+    r"could not|no longer|struggle|struggled)\b", re.I)
+ADMIN = re.compile(r"\b(unesco|world heritage|inaugurat|rank|ranked|tallest|largest|longest|"
+                   r"40th|listed|listing|award)\b", re.I)
 
 
 def read_csv(name):
@@ -98,8 +112,12 @@ def check_episode(row, facts, photos):
             bad.append("%s: missing required %s" % (slug, key))
     if len(facts) < 3:
         bad.append("%s: needs at least 3 facts, has %d" % (slug, len(facts)))
-    if len(photos) < 2:
-        bad.append("%s: needs at least 2 photos, has %d" % (slug, len(photos)))
+    if len(photos) < MIN_PHOTOS:
+        bad.append("%s: needs at least %d photos so scenes do not repeat, has %d"
+                   % (slug, MIN_PHOTOS, len(photos)))
+    if facts and not any(STAKE.search(f.get("claim", "")) and not ADMIN.search(f.get("claim", ""))
+                         for f in facts):
+        bad.append("%s: no fact carries a stake for people, only measurements or administrative facts" % slug)
     for f in facts:
         if not f.get("claim"):
             bad.append("%s: a fact row has no claim" % slug)
@@ -211,6 +229,21 @@ def main():
     print("compiled %d ready seed(s), %d idea row(s), %d problem(s)" % (compiled, ideas, len(problems)))
     for p in problems:
         print("PROBLEM:", p)
+    # One-clause reasons per refused subject, so a subject that cannot be built stays
+    # visible with the reason it was refused instead of quietly going missing.
+    refused = {}
+    for p in problems:
+        slug, _, why = p.partition(": ")
+        refused.setdefault(slug, []).append(why)
+    try:
+        os.makedirs(SEEDS, exist_ok=True)
+        with open(GATE_REPORT, "w", encoding="utf-8") as fh:
+            json.dump(refused, fh, ensure_ascii=False, indent=1, sort_keys=True)
+            fh.write("\n")
+        if refused:
+            print("refused %d subject(s); reasons in content/seeds/gate_report.json" % len(refused))
+    except OSError as e:
+        print("could not write the gate report (%s); the problems above are the record" % type(e).__name__)
     if problems and strict:
         return 1
     return 0
