@@ -98,6 +98,10 @@ jobs:
             elif [ "$rc" -eq 75 ]; then
               echo gemini_quota > "$RUNNER_TEMP/gate"
               exit "$rc"
+            elif [ "$rc" -eq 76 ]; then
+              echo "Subject held: the next seed does not document a change over time. Add a sourced before-and-after or replace the seed. Nothing was drafted or queued." >> "$GITHUB_STEP_SUMMARY"
+              echo subject_facts > "$RUNNER_TEMP/gate"
+              exit "$rc"
             elif [ "$rc" -ne 0 ]; then
               echo "Drafting failed (exit $rc): the writer or the seed is broken, nothing was written." >> "$GITHUB_STEP_SUMMARY"
               exit "$rc"
@@ -165,6 +169,11 @@ jobs:
             python3 tools/revise_episode.py "$EP" || rewrite_rc=$?
             if [ "$rewrite_rc" -eq 75 ]; then
               echo gemini_quota > "$RUNNER_TEMP/gate"
+              exit "$rewrite_rc"
+            fi
+            if [ "$rewrite_rc" -eq 76 ]; then
+              echo "Subject held: a rewrite found no documented change over time. Add a sourced before-and-after or replace the seed. Nothing was queued." >> "$GITHUB_STEP_SUMMARY"
+              echo subject_facts > "$RUNNER_TEMP/gate"
               exit "$rewrite_rc"
             fi
             if [ "$rewrite_rc" -ne 0 ]; then
