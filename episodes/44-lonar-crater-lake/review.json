@@ -1,0 +1,303 @@
+{
+ "episode": "44-lonar-crater-lake",
+ "verdict": "fail",
+ "score": 41,
+ "pass_score": 80,
+ "attempt": 3,
+ "reviewed_at": "2026-12-13T15:54:43+05:30",
+ "script_sha": "49469d76b28b1444",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Lines 4 and 5 are flagged as spec for being pure measurements, line 7 is dry for lacking stakes, and line 8 is off_angle for missing the brief's focus on the meteorite impact creating the lake."
+ },
+ "deductions": {
+  "dry_script": 15,
+  "photo_repeat": 10,
+  "model:spec": 16,
+  "model:dry": 8,
+  "model:off_angle": 10
+ },
+ "flags": [
+  {
+   "line": 0,
+   "kind": "dry_script",
+   "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+  },
+  {
+   "line": 3,
+   "kind": "photo_repeat",
+   "why": "scene 3 uses lonar_crater_seen_from_above.jpg again, 2 scenes after scene 1"
+  },
+  {
+   "line": 4,
+   "kind": "photo_repeat",
+   "why": "scene 4 uses temple_complex_at_lonar_crater_3.jpg again, 2 scenes after scene 2"
+  },
+  {
+   "line": 5,
+   "kind": "photo_repeat",
+   "why": "scene 5 uses lonar_crater_seen_from_above.jpg again, 2 scenes after scene 3"
+  },
+  {
+   "line": 6,
+   "kind": "photo_repeat",
+   "why": "scene 6 uses temple_complex_at_lonar_crater_3.jpg again, 2 scenes after scene 4"
+  },
+  {
+   "line": 7,
+   "kind": "photo_repeat",
+   "why": "scene 7 uses lonar_crater_seen_from_above.jpg again, 2 scenes after scene 5"
+  },
+  {
+   "line": 8,
+   "kind": "photo_repeat",
+   "why": "scene 8 uses temple_complex_at_lonar_crater_3.jpg again, 2 scenes after scene 6"
+  },
+  {
+   "line": 4,
+   "kind": "model:spec",
+   "why": "The line is entirely a measurement (1.8 km diameter) without stating what happened, who was affected, or why it matters."
+  },
+  {
+   "line": 5,
+   "kind": "model:spec",
+   "why": "The line is entirely a measurement (150 m depth) without stating what happened, who was affected, or why it matters."
+  },
+  {
+   "line": 7,
+   "kind": "model:dry",
+   "why": "States the lake is a subject of deep curiosity for scientists and researchers, but lacks any problem, obstacle, surprise, or human impact to keep the viewer engaged."
+  },
+  {
+   "line": 8,
+   "kind": "model:off_angle",
+   "why": "The brief's angle is about the meteorite hit leaving a round salt lake; this line focuses on the lake holding space history, missing the angle of the impact and the basalt."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 66,
+   "verdict": "fail",
+   "deductions": {
+    "photo_repeat": 10,
+    "model:spec": 16,
+    "model:dry": 8
+   },
+   "hard": [
+    "model:unsupported",
+    "model:unsupported"
+   ],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 3 and 4 are flagged as spec for reciting measurements without context, line 5 is unsupported as it adds an unverified cause, line 6 is unsupported for adding a 'puzzle' claim, and line 8 is dry for lacking stakes."
+   },
+   "flags": [
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses lonar_crater_seen_from_above.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses temple_complex_at_lonar_crater_3.jpg again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses lonar_crater_seen_from_above.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses temple_complex_at_lonar_crater_3.jpg again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses lonar_crater_seen_from_above.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses temple_complex_at_lonar_crater_3.jpg again, 2 scenes after scene 6"
+    },
+    {
+     "line": 3,
+     "kind": "model:spec",
+     "why": "Recites a measurement (1.8 km) without connecting it to a problem, event, or human impact."
+    },
+    {
+     "line": 4,
+     "kind": "model:spec",
+     "why": "Recites a measurement (150 m) without connecting it to a problem, event, or human impact."
+    },
+    {
+     "line": 5,
+     "kind": "model:unsupported",
+     "why": "Claims heavy pressure and heat completely changed the rocks, but the facts only mention it is a basalt crater and do not support this specific cause or effect."
+    },
+    {
+     "line": 6,
+     "kind": "model:unsupported",
+     "why": "Claims it is still a big puzzle to the science world, which is not supported by the provided facts."
+    },
+    {
+     "line": 8,
+     "kind": "model:dry",
+     "why": "States a general concluding fact without conveying the human stakes or the brief's angle of the meteorite's legacy."
+    }
+   ],
+   "script_sha": "2696f339f912eb81",
+   "at": "2026-12-13T15:54:36+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 51,
+   "verdict": "fail",
+   "deductions": {
+    "dry_script": 15,
+    "photo_repeat": 10,
+    "model:spec": 16,
+    "model:dry": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 4 and 5 are flagged as spec for reciting pure measurements, line 7 is flagged as dry for lacking stakes, and the rest are factually supported."
+   },
+   "flags": [
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    },
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses lonar_crater_seen_from_above.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses temple_complex_at_lonar_crater_3.jpg again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses lonar_crater_seen_from_above.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses temple_complex_at_lonar_crater_3.jpg again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses lonar_crater_seen_from_above.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses temple_complex_at_lonar_crater_3.jpg again, 2 scenes after scene 6"
+    },
+    {
+     "line": 4,
+     "kind": "model:spec",
+     "why": "The line consists entirely of a measurement (1.8 km diameter) without contextualizing the event or its impact."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "The line consists entirely of a measurement (150 m depth) without contextualizing the event or its impact."
+    },
+    {
+     "line": 7,
+     "kind": "model:dry",
+     "why": "States it is a subject of curiosity for scientists but lacks any problem, obstacle, or human stake to keep the viewer engaged."
+    }
+   ],
+   "script_sha": "bf66dbe91c8f9e81",
+   "at": "2026-12-13T15:54:40+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 41,
+   "verdict": "fail",
+   "deductions": {
+    "dry_script": 15,
+    "photo_repeat": 10,
+    "model:spec": 16,
+    "model:dry": 8,
+    "model:off_angle": 10
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Lines 4 and 5 are flagged as spec for being pure measurements, line 7 is dry for lacking stakes, and line 8 is off_angle for missing the brief's focus on the meteorite impact creating the lake."
+   },
+   "flags": [
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    },
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses lonar_crater_seen_from_above.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses temple_complex_at_lonar_crater_3.jpg again, 2 scenes after scene 2"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses lonar_crater_seen_from_above.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses temple_complex_at_lonar_crater_3.jpg again, 2 scenes after scene 4"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses lonar_crater_seen_from_above.jpg again, 2 scenes after scene 5"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses temple_complex_at_lonar_crater_3.jpg again, 2 scenes after scene 6"
+    },
+    {
+     "line": 4,
+     "kind": "model:spec",
+     "why": "The line is entirely a measurement (1.8 km diameter) without stating what happened, who was affected, or why it matters."
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "The line is entirely a measurement (150 m depth) without stating what happened, who was affected, or why it matters."
+    },
+    {
+     "line": 7,
+     "kind": "model:dry",
+     "why": "States the lake is a subject of deep curiosity for scientists and researchers, but lacks any problem, obstacle, surprise, or human impact to keep the viewer engaged."
+    },
+    {
+     "line": 8,
+     "kind": "model:off_angle",
+     "why": "The brief's angle is about the meteorite hit leaving a round salt lake; this line focuses on the lake holding space history, missing the angle of the impact and the basalt."
+    }
+   ],
+   "script_sha": "49469d76b28b1444",
+   "at": "2026-12-13T15:54:43+05:30"
+  }
+ ]
+}
