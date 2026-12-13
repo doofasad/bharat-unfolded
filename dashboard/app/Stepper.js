@@ -228,6 +228,10 @@ const styles = {
 function formatTime(value) {
   if (!value) return null;
 
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", year: "numeric" })
+      .format(new Date(value + "T00:00:00+05:30"));
+  }
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
 
@@ -336,7 +340,7 @@ export default function Stepper({ episode }) {
           let state;
           if (isBlocked && index === currentIndex) {
             state = "blocked";
-          } else if (isPosted || (index <= lastDoneIndex && index < currentIndex)) {
+          } else if (isPosted || (index < currentIndex && (index <= lastDoneIndex || (isBlocked && blockedIndex >= 0)))) {
             state = "done";
           } else if (index === currentIndex) {
             state = "current";
