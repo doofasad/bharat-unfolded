@@ -167,5 +167,18 @@
   ],
   "parked": true,
   "seed_sha": ""
+ },
+ "63-sundarbans-delta": {
+  "attempts": 1,
+  "first": "2026-12-14T10:59:02+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:59:02+05:30",
+    "gate": "review",
+    "reason": "Reviewer found a claim the facts do not support"
+   }
+  ],
+  "parked": false,
+  "seed_sha": "9124abea8564f9e5c8490f8e97d39ecb4998bb33cc1707120ad5142a68b1302b"
  }
 }
