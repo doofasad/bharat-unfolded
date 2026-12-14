@@ -151,6 +151,10 @@ jobs:
           # A seed refusal (fewer than two publishers, no licensed photo set, no documented change)
           # parks at once, because the next attempt would read the same sheet and refuse the same
           # way. Three of either parks it, blocked in the queue exactly as before.
+          # Count on the remote copy, not this checkout's: two runs failing the same subject at
+          # the same time otherwise both start from attempt one and the park never arrives.
+          git fetch -q origin main || true
+          git checkout origin/main -- content/refusals.json 2>/dev/null || true
           RESULT=$(python3 tools/refusals.py record --slug "$(basename "$EP")" --gate "$GATE" --reason "$REASON")
           printf '%s\n' "$RESULT" | tee -a "$GITHUB_STEP_SUMMARY"
           if printf '%s' "$RESULT" | grep -q '^parked'; then
