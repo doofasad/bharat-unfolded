@@ -96,7 +96,7 @@ def caption(img,I,t):
     sp=D[I]-0.3; tot=max(1,len(wins)); step=sp/tot
     idx=min(len(wins)-1, int(max(0.0,t)/step))
     cur=wins[idx]
-    f=F(34*K); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
+    f=F(60*K); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
     def lay(words):
         ws=[tmp.textlength(x,font=f) for x in words]; sw=tmp.textlength(" ",font=f)
         return ws, sw, sum(ws)+sw*(len(words)-1)
@@ -143,13 +143,19 @@ enc=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb
 n=int(round(dur*FPS))
 for fr in range(n):
     t=fr/FPS; p=fr/max(n-1,1)
-    if sc.get("end_card"):
-        im=kb(im0,p,1.0,1.1,k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA").filter(ImageFilter.GaussianBlur(px(6)))
-        im=dim(im,150); dd=ImageDraw.Draw(im); f=F(88*K)
-        t1="BHARAT UNFOLDED"; w=dd.textlength(t1,font=f); dd.text(((W-w)/2,px(800)),t1,font=f,fill=(255,170,0,255))
-        f=F(72*K); t2="Follow for more"; w=dd.textlength(t2,font=f); dd.text(((W-w)/2,px(980)),t2,font=f,fill=(255,255,255,255))
+    if False:  # the title card and the follow ask are gone from this channel
+        pass
     else:
-        im=kb(im0,p,k["z0"],k["z1"],k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA")
+        # A still may not hold longer than three seconds: inside a long scene the move is re-cut
+        # every 3s from the next preset, so the picture changes even when the photo does not.
+        seg=int(t//3)
+        _ALT=[{"z0":1.12,"z1":1.12,"fx":0.25,"fy":0.5,"tx":0.75,"ty":0.5},
+              {"z0":1.00,"z1":1.12,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.5}]
+        pres=_ALT[(seg-1) % 2]
+        if seg:
+            im=kb(im0,p,pres["z0"],pres["z1"],pres["fx"],pres["fy"],pres["tx"],pres["ty"]).convert("RGBA")
+        else:
+            im=kb(im0,p,k["z0"],k["z1"],k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA")
         if sc.get("sepia"):
             g=ImageOps.colorize(im.convert("L"),"#241a10","#f2e3c2").convert("RGBA")
             im=Image.blend(im,g,sc["sepia"])
@@ -157,11 +163,8 @@ for fr in range(n):
         else:
             im=ImageEnhance.Contrast(im).enhance(1.2)
         im=dim(im,sc.get("dim",40))
-    if not sc.get("end_card"):               # the end card carries its own words, not a caption
-        im=caption(im,I,t)
-    a=1.0
-    if I==0: a=min(1,t/0.2)
-    if I==len(SC)-1: a=min(1,max(0,(dur-t)/0.5))
+    im=caption(im,I,t)
+    a=1.0                     # no fade from black: frame one at 0.0s is the picture
     arr=np.asarray(im.convert("RGB"))
     if a<1: arr=(arr*a).astype(np.uint8)
     enc.stdin.write(arr.tobytes())

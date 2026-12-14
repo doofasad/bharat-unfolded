@@ -524,12 +524,11 @@ def build_scenes(seed, lines):
             overlay = {"type": "counters", "items": items}
         if overlay is None and pos == len(keep) - 2 and seed.get("stamp"):
             overlay = {"type": "stamp", "text": seed["stamp"]}
-        if overlay:
-            scene["overlay"] = overlay
+        # One text layer only: the caption. No top title box, no mid-frame counter card, no stamp.
+        overlay = None
         scenes.append(scene)
-    scenes.append({"photo": photos[0]["file"],
-                   "kb": {"z0": 1.0, "z1": 1.08, "fx": 0.5, "fy": 0.45, "tx": 0.5, "ty": 0.45},
-                   "end_card": True})
+    # No end card and no follow ask: the video ends on the last story shot. The closer line is
+    # gone from the video and from the audio, so nothing in the file asks anyone to follow.
     return scenes
 
 

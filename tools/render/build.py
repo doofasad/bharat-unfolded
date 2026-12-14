@@ -11,9 +11,19 @@ B = os.path.join(d, "build")
 D = json.load(open(os.path.join(d, "durs.json")))
 SC = json.load(open(os.path.join(d, "scenes.json"), encoding="utf-8"))
 ov = set(json.load(open(os.path.join(B, "overlays.json")))) if os.path.exists(os.path.join(B, "overlays.json")) else set()
+# No end card, no closing question, no follow ask: the card scene is not in the video at all,
+# and its cached outro audio is not in the mix. D is trimmed to the scenes that survive.
+KEEP = [i for i, sc in enumerate(SC) if not sc.get("end_card")]
+if len(KEEP) != len(SC):
+    print("end card dropped:", len(SC) - len(KEEP), "scene(s) removed")
+    SC = [SC[i] for i in KEEP]
+    D = [D[i] for i in KEEP]
+    ov = set(i for i in ov if i in KEEP)
+    for j, i in enumerate(KEEP):
+        pass
 n = len(SC)
 lst = os.path.join(B, "list.txt")
-open(lst, "w").write("".join(f"file 'base{i}.mp4'\n" for i in range(n)))
+open(lst, "w").write("".join(f"file 'base{i}.mp4'\n" for i in KEEP))
 subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",lst,"-c","copy",os.path.join(B,"base_all.mp4")], check=True)
 starts = [0.0]
 for x in D[:-1]: starts.append(starts[-1] + x)
@@ -32,7 +42,7 @@ _P,_C=SP.x264(SP.scale_of(_M), _M.get("crf"))
 cmd += ["-filter_complex", ";".join(fc), "-map", last, "-c:v","libx264","-preset",_P,"-crf",str(_C),"-pix_fmt","yuv420p", os.path.join(B,"comp.mp4")] if fc else ["-c","copy", os.path.join(B,"comp.mp4")]
 subprocess.run(cmd, check=True)
 voice = os.path.join(B, "voice.wav")
-parts = [os.path.abspath(os.path.join(d, "audio", f"seg{i}.wav")) for i in range(len(D))]   # every segment, the end card included
+parts = [os.path.abspath(os.path.join(d, "audio", f"seg{i}.wav")) for i in KEEP]   # every segment, the end card included
 vl = os.path.join(B, "vlist.txt"); open(vl, "w").write("".join(f"file '{p}'\n" for p in parts))
 subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",vl,"-c","copy",voice.replace(".wav","_raw.wav")], check=True)
 subprocess.run(["ffmpeg","-y","-v","error","-i",voice.replace(".wav","_raw.wav"),"-af","apad","-t",str(sum(D)),voice], check=True)
