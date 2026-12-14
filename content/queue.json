@@ -188,7 +188,7 @@
   },
   {
    "dir": "episodes/42-chand-baori",
-   "status": "built",
+   "status": "posted",
    "approved_at": "2026-12-13T14:20:05+05:30",
    "approved_by": "gates",
    "title": "Chand Baori: 3,500 Steps Down | Bharat Unfolded #Shorts",
@@ -197,12 +197,15 @@
     "proposed": "2026-12-09",
     "written": "2026-12-13T14:20:05+05:30",
     "voiced": "2026-12-14T20:26:31+05:30",
-    "built": "2026-12-14T20:31:35+05:30"
+    "built": "2026-12-14T20:31:35+05:30",
+    "posted": "2026-12-14T20:31:43+05:30"
    },
    "approved_script_sha256": "bd4abcc27ce573a67be124067ce23c8b1c35d7ef7de5e633ad8d63470860c137",
    "stage_sources": {
     "written": "git e17fd140 added episodes/42-chand-baori/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
-   }
+   },
+   "posted_at": "2026-12-14T20:31:43+05:30",
+   "video_url": "https://youtu.be/FRwgWxFtff8"
   },
   {
    "dir": "episodes/43-pslv-c37-104-satellites",
