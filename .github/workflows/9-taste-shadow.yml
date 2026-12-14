@@ -1,0 +1,61 @@
+name: 9-taste-shadow
+
+# Runs the taste-brief generator and critic on one seed, and commits what they produced.
+# It touches no episode, no queue row and no video: the output is content/variants/<slug>.json and
+# content/verdicts/<slug>.json, so the two verdicts can be read side by side before the critic is
+# allowed to refuse work.
+
+on:
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "Seed file, e.g. content/topics/37-brihadeeswara-temple.json"
+        required: true
+      n:
+        description: "How many variants"
+        default: "2"
+      provider:
+        description: "groq or gemini, for the generator"
+        default: "groq"
+      critic_provider:
+        description: "groq or gemini, for the critic (a different model from the generator)"
+        default: "gemini"
+      episode:
+        description: "Optional episode folder, to log the old reviewer's verdict beside the critic"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Generate variants and score them
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SEED: ${{ inputs.seed }}
+          N: ${{ inputs.n }}
+          PROVIDER: ${{ inputs.provider }}
+          CRITIC_PROVIDER: ${{ inputs.critic_provider }}
+          EP: ${{ inputs.episode }}
+        run: |
+          set -euo pipefail
+          SLUG="$(basename "$SEED" .json)"
+          python3 tools/taste_generator.py "$SEED" --n "$N" --provider "$PROVIDER"
+          EPARG=""
+          [ -n "$EP" ] && EPARG="--episode $EP"
+          python3 tools/taste_critic.py "content/variants/$SLUG.json" --seed "$SEED" --provider "$CRITIC_PROVIDER" $EPARG
+      - name: Keep the variants and the verdicts
+        run: |
+          set -euo pipefail
+          git config user.name doofasad
+          git config user.email dafasad1@gmail.com
+          git add content/variants content/verdicts || true
+          git diff --cached --quiet || git commit -m "taste shadow: variants and verdicts for $(basename "$SEED" .json)"
+          bash tools/push_retry.sh
