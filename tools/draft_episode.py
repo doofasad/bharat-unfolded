@@ -40,6 +40,23 @@ friend what changed, not someone reading a translated project sheet. Plain Hindi
 a familiar technical noun is fine, but never put an English phrase such as “north of Manali”
 inside a Hindi sentence. Use one idea per line. Facts outrank style and the brief's angle.
 
+THE BRIEF, IN THIS ORDER (the owner's bar: a short that is worth replaying and worth sending on)
+E1. The video loops. The last spoken line hands back to the first, so replay is the natural next
+move. Design the loop first: decide the question or the wrong thing the video opens on, and write
+every line to arrive back at it. A script that ends anywhere else is a draft.
+E2. The first frame is a question, or something already wrong. Never a title card, never a label,
+never "X is a bridge in Y". If line 1 could sit on a slide, it is wrong.
+E3. Exactly one repeatable fact: short enough that a viewer can say it out loud to someone else.
+If it needs two sentences to carry, it is two videos.
+E4. A person, a loss or a consequence inside the first eight seconds, which is line 1 and line 2.
+Choose the person before the fact, so the fact arrives as something that happened to someone and
+never as a measurement. The people doing the work are not background.
+E5. A visual change every two seconds. Every line has to give the scene plan at least two distinct
+pictures or moves: a place, a face, a thing breaking, a before and an after. A line that cannot be
+shown is a line to cut.
+E6. The last spoken line asks a question with a real answer, and it is the same question the first
+line opened on. The comments should fill with answers, not praise.
+
 HARD RULES
 1. The numbered facts and their quoted source text are your only evidence. The title and
 angle are editorial hints, not evidence. Do not reuse a detail from an example unless a
@@ -61,9 +78,10 @@ numbers per line, and never state the same unit or measurement twice in a line. 
 whose only job is to deliver a number is forbidden. At most one line may be built around a
 measurement, and only when that measurement is the point. Skip figures the story does not
 need. Don't spell out numeric magnitudes or paraphrase them to avoid these rules.
-5. Write a statement as line 1, at most 60 characters, not a question or greeting. Use a
-verified tension or outcome as the hook. Name the subject early. The last spoken line
-lands on a sourced consequence or change; don't recap or tack on another statistic.
+5. Line 1 is the question or the wrong thing (E2), at most 60 characters, and it names the
+subject or the person. It is not a greeting and not a title. The last spoken line is the closing
+question (E6) that returns to line 1, and it must be answerable from the facts; do not recap and do
+not tack on another statistic.
 Avoid filler, English syntax and Hindi that sounds translated. Say each line aloud in
 your head before sending it. Use 8 narration lines, each under 120 characters. Aim for 500
 to 700 characters including the fixed line 9, which is an on-screen card, not narration.

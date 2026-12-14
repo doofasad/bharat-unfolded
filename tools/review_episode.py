@@ -62,7 +62,11 @@ FUNCTION_WORDS = {
 }
 MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "करोड़", "अरब")
 HARD = ("structure", "unsupported_number", "vague_magnitude", "model:drift", "model:unsupported",
-        "spec_sheet")
+        "spec_sheet",
+        # The owner's bar, 14 Dec 2026: a short that is worth replaying and worth sending on. These
+        # are not style preferences to score; a script that breaks one is not this channel's video.
+        "model:no_loop", "model:no_opening", "model:no_closing_question", "model:stake_late",
+        "model:many_facts", "model:static")
 # A script that reads as a specification sheet is the failure this series keeps hitting: length, width,
 # capacity, speed, cost, one line after another. One number inside a sentence that says what happened,
 # who it affected or why it matters is fine. Two measurement-only lines cost 20 points; three, or two in
@@ -140,6 +144,19 @@ SYSTEM = (
     "  language    the line mixes English grammar into a Hindi sentence in a way a Hindi narrator "
     "would not say it. Single English nouns this series uses (sensor, engineering, vertical lift) "
     "are fine.\n"
+    "  no_loop     the script ends somewhere else. The last spoken line must hand back to the first, "
+    "so the natural next move is a replay; a closing line that recaps, sums up or lands on a new fact "
+    "breaks the loop. Flag it once, on the last spoken line.\n"
+    "  no_opening  the first line is a label, a title card or a neutral statement of what the thing is, "
+    "rather than a question or something already wrong. Flag it once, on line 1.\n"
+    "  no_closing_question the last spoken line is not a question with a real answer. A statement, a "
+    "recap or a rhetorical question nobody can answer fails this. Flag it once, on the last spoken line.\n"
+    "  stake_late nobody is affected in the first two lines: no person, no loss, no consequence until "
+    "later, or never. The person has to arrive before the fact. Flag it once, on line 2.\n"
+    "  many_facts  the script carries more than one memorable fact. One short fact a viewer can repeat "
+    "out loud is the target; two compete and neither survives. Flag it once, on the second fact.\n"
+    "  static      a line the scene plan cannot illustrate with a change every couple of seconds: pure "
+    "abstraction, a summary, or a sentence with nothing to show. Flag it once, on the first such line.\n"
     "  pronunciation the line will be read aloud by a Hindi text-to-speech voice: flag a name, an "
     "unusual transliteration, a long compound word, or an English word sitting inside a Hindi "
     "sentence that the voice is likely to garble. Plain Hindi words and the series' usual English "
@@ -246,6 +263,25 @@ def code_checks(lines, facts, scenes, titles):
     if lines and len(lines[0].strip()) > 60:
         flag(1, "structure", "hook is %d characters, the limit is 60: %s"
              % (len(lines[0].strip()), lines[0].strip()))
+    # The owner's six engagement rules, checked here where they can be checked without a model:
+    # the opening, the closing question, and the loop that ties them together. The other three
+    # (one fact, stake early, a picture every two seconds) need judgement and are in the rubric.
+    spoken = de.narration_indices(lines)
+    if spoken:
+        first, last = lines[spoken[0]].strip(), lines[spoken[-1]].strip()
+        wrong = ("बंद", "टूट", "गिर", "डूब", "खत्म", "रुक", "नहीं", "समस्या", "खतरा", "बचा", "खो")
+        if not first.endswith("?") and not any(w in first for w in wrong):
+            flag(1, "no_opening", "line 1 is neither a question nor something already wrong: %s" % first)
+        if "?" not in last:
+            flag(len(lines), "no_closing_question",
+                 "the last spoken line is not a question with a real answer: %s" % last)
+        else:
+            def words(t):
+                return {w for w in re.split(r"[\s,।.?!\"\u201c\u201d()]+", t.lower()) if len(w) >= 4}
+            shared = words(first) & words(last)
+            if not shared:
+                flag(len(lines), "no_loop",
+                     "the closing question does not hand back to the opening, so nothing loops")
     total = sum(len(x) for x in lines)
     if not 450 <= total <= 750:
         flag(0, "structure", "script is %d characters, the gate needs 450 to 750" % total)
