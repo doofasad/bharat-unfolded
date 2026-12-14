@@ -15,9 +15,13 @@ BASE_W, BASE_H, FPS = 1080, 1920, 30
 DEFAULT_SCALE = 1
 
 
+# His decision, 14 Dec 2026: "No 4k". This channel renders 1080x1920 and nothing else, so the
+# 4K pass is gone from the pipeline rather than left as one key away: 32 of 36 episodes carried
+# "scale": 2 and every one of those paid for a 4K render nobody asked to watch. The bitrate is
+# untouched - the saving comes from resolution, not from heavier compression.
 def scale_of(meta):
     try:
-        k = int((meta or {}).get("scale", DEFAULT_SCALE))
+        k = DEFAULT_SCALE   # 4K is off the pipeline; meta.json can no longer switch it on
     except (TypeError, ValueError):
         k = DEFAULT_SCALE
     return k if k in (1, 2, 3) else DEFAULT_SCALE
