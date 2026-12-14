@@ -1,3 +1,4 @@
 {"seed": "37-brihadeeswara-temple.json", "critic_decision": "REGENERATE", "critic_best": null, "old_reviewer": {"verdict": "pass", "score": 84}}
 {"seed": "37-brihadeeswara-temple.json", "critic_decision": "REGENERATE", "critic_best": null, "old_reviewer": {"verdict": "pass", "score": 84}}
 {"seed": "37-brihadeeswara-temple.json", "critic_decision": "REGENERATE", "critic_best": null, "old_reviewer": {"verdict": "pass", "score": 84}}
+{"seed": "37-brihadeeswara-temple", "critic_decision": "REGENERATE", "critic_best": 23, "hard_fails": 0, "old_reviewer": {"verdict": "pass", "score": 84}}
