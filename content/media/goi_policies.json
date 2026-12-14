@@ -1,0 +1,38 @@
+{
+ "_note": "Government of India bodies whose own published policy permits reproduction of their material. The build gate admits the class only for a body listed here with kind permissive, and only when the photograph carries the same policy URL. Read each body's page; never infer permission from a general copyright notice.",
+ "bodies": {
+  "ISRO": {
+   "kind": "permissive",
+   "policy_url": "https://www.isro.gov.in/ISRO_EN/Copyright_Policy.html",
+   "read_on": "2026-12-14",
+   "conditions": "Material may be reproduced free of charge in any format or media without specific permission, provided it is reproduced accurately, not used in a derogatory manner or in a misleading context, and the source is prominently acknowledged. Material identified as a third party's copyright is excluded.",
+   "credit_style": "ISRO"
+  },
+  "NHAI": {
+   "kind": "permissive",
+   "policy_url": "https://skillbridge.nhai.gov.in/copyrightpolicy",
+   "read_on": "2026-12-14",
+   "conditions": "Material may be reproduced free of charge in any format or media without specific permission, provided it is reproduced accurately, not used in a derogatory manner or in a misleading context, and the source is prominently acknowledged. Third-party material excluded.",
+   "credit_style": "NHAI",
+   "scope_note": "Read on the NHAI Skill Bridge portal. A photograph from another NHAI host needs that host's own policy page cited before it is covered."
+  },
+  "DFCCIL": {
+   "kind": "permission-required",
+   "policy_url": "https://dfccil.com/Home/DynemicPages?MenuId=151",
+   "read_on": "2026-12-14",
+   "conditions": "Reproduction is free of charge only after taking permission by sending a mail to DFCCIL. Not covered without that written permission."
+  },
+  "NPCIL": {
+   "kind": "refused",
+   "policy_url": "https://npcil.nic.in/content/461_2_NPCILContentPolicy.aspx",
+   "read_on": "2026-12-14",
+   "conditions": "Copyright and all intellectual property rights in material on the site are NPCIL's, and no part of the site is to be copied and placed elsewhere."
+  },
+  "ASI": {
+   "kind": "refused",
+   "policy_url": "https://asi.nic.in/pages/Copyright-Policy/",
+   "read_on": "2026-12-14",
+   "conditions": "The contents of the website may not be reproduced partially or fully without due permission from the Archaeological Survey of India."
+  }
+ }
+}

@@ -53,5 +53,39 @@ with tempfile.TemporaryDirectory() as d:
     os.remove(os.path.join(d, "photos_licences.json"))
     check("no licence file is not a refusal", L.block_reason(d) is None)
 
-print("\n%d checks, %d failed" % (len(CASES) + 4, len(fails)))
+# The government policy class is admitted on provenance, never on the licence string alone.
+GOI = L.GOI_CLASS
+ISRO_URL = "https://www.isro.gov.in/ISRO_EN/Copyright_Policy.html"
+check("the class string alone proves nothing", L.reason(GOI) is not None, repr(L.reason(GOI)))
+check("a full ISRO record is allowed",
+      L.record_reason({"file": "a.jpg", "licence": GOI, "publisher": "ISRO",
+                       "policy_url": ISRO_URL}) is None)
+check("an ISRO record without the policy URL is refused",
+      L.record_reason({"file": "a.jpg", "licence": GOI, "publisher": "ISRO"}) is not None)
+check("an ISRO record without the body is refused",
+      L.record_reason({"file": "a.jpg", "licence": GOI, "policy_url": ISRO_URL}) is not None)
+check("an unregistered body is refused",
+      L.record_reason({"file": "a.jpg", "licence": GOI, "publisher": "Some Ministry",
+                       "policy_url": ISRO_URL}) is not None)
+check("a policy URL that is not the one on file is refused",
+      L.record_reason({"file": "a.jpg", "licence": GOI, "publisher": "ISRO",
+                       "policy_url": "https://www.isro.gov.in/Website_Policy.html"}) is not None)
+for body, why in (("DFCCIL", "needs written permission"), ("NPCIL", "refuses reproduction"),
+                  ("ASI", "refuses reproduction")):
+    row = L.bodies()[body]
+    check("%s is not covered (%s)" % (body, why),
+          L.record_reason({"file": "a.jpg", "licence": GOI, "publisher": body,
+                           "policy_url": row["policy_url"]}) is not None)
+check("the credit names the body and the policy page",
+      L.credit({"licence": GOI, "publisher": "ISRO", "policy_url": ISRO_URL}).startswith("ISRO ("),
+      L.credit({"licence": GOI, "publisher": "ISRO", "policy_url": ISRO_URL}))
+with tempfile.TemporaryDirectory() as d:
+    json.dump([{"file": "a.jpg", "licence": GOI, "publisher": "ISRO", "policy_url": ISRO_URL},
+               {"file": "b.jpg", "licence": GOI, "publisher": "ASI",
+                "policy_url": L.bodies()["ASI"]["policy_url"]}],
+              open(os.path.join(d, "photos_licences.json"), "w"))
+    check("a set mixing a covered body with ASI reports only ASI", len(L.problems(d)) == 1,
+          repr(L.problems(d)))
+
+print("\n%d checks, %d failed" % (len(CASES) + 4 + 12, len(fails)))
 sys.exit(1 if fails else 0)

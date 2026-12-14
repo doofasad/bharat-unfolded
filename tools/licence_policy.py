@@ -6,8 +6,15 @@ fetch and quality gates refused share-alike. An episode could therefore be revie
 rendered on stock the build gate would refuse, and the refusal arrived after the spend: 12 Tehri
 Dam, 13 December 2026, two CC BY-SA photographs refused at Gate 4 after voice and render.
 
-Allowed: CC0, CC BY (never CC BY-SA), Public domain, GODL.
+Allowed: CC0, CC BY (never CC BY-SA), Public domain, GODL, and the Government of India website
+policy class - free reproduction with attribution - for a body whose own published policy says so.
 Refused: share-alike, non-commercial, no-derivatives, unrecognised or missing.
+
+The government class is not a licence string that stands on its own. It is admitted only when the
+photograph's record names the publishing body and the policy URL, the body is listed in
+content/media/goi_policies.json as permissive, and the URL matches the one read there. A body that
+requires written permission (DFCCIL) or refuses reproduction (NPCIL, ASI) is refused by name. A
+general copyright notice is never permission.
 
 The regex here is the same one fetch_photos.py and quality_gate.py already enforce, so a licence
 this file passes is a licence the build gate passes. Change the policy here and every caller
@@ -15,6 +22,7 @@ moves with it.
 
 Usage:
   python3 tools/licence_policy.py episodes/12-tehri-dam    # exit 3 when any photograph is refused
+  python3 tools/licence_policy.py --bodies                 # the government bodies read so far
 """
 import json
 import os
@@ -22,6 +30,10 @@ import re
 import sys
 
 ALLOW = re.compile(r"^(CC0|CC BY(?!-SA)|Public domain|GODL)", re.I)
+GOI_CLASS = "Government of India website policy"
+GOI = re.compile(r"^(government of india website policy|goi-website-policy)", re.I)
+POLICIES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "content", "media", "goi_policies.json")
 SHARE_ALIKE = re.compile(r"-SA\b|share.?alike", re.I)
 NON_FREE = re.compile(r"-NC\b|-ND\b|non.?commercial|no.?deriv", re.I)
 
@@ -35,9 +47,63 @@ def reason(licence):
         return "%s is share-alike" % text
     if NON_FREE.search(text):
         return "%s forbids commercial use or changes" % text
+    if GOI.match(text):
+        # The string alone proves nothing: the body and the policy URL are the permission.
+        return "the government policy class needs its publishing body and policy URL recorded"
     if ALLOW.match(text):
         return None
     return "%s is not on the allowed licence list" % text
+
+
+def bodies():
+    """Every government body whose policy has been read, keyed by the name a record must carry."""
+    try:
+        with open(POLICIES, encoding="utf-8") as f:
+            return json.load(f).get("bodies", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def record_reason(rec):
+    """One clause saying why this photograph is refused, or None.
+
+    Everything a licence claim needs is checked here: the licence itself, and for the government
+    class the body, its registry entry and the policy URL the record cites.
+    """
+    licence = rec.get("licence")
+    why = reason(licence)
+    if not why:
+        return None
+    if not GOI.match((licence or "").strip()):
+        return why
+    body = (rec.get("publisher") or "").strip()
+    url = (rec.get("policy_url") or "").strip()
+    known = bodies()
+    if not body:
+        return "the government policy class needs the publishing body named"
+    match = None
+    for name, row in known.items():
+        if body.lower() == name.lower() or body.lower().startswith(name.lower() + " ") or body.lower() == row.get("credit_style", "").lower():
+            match = (name, row)
+            break
+    if not match:
+        return "%s has no policy on file, so its photographs are not covered" % body
+    name, row = match
+    if row.get("kind") != "permissive":
+        return "%s does not permit reproduction (%s)" % (name, row.get("kind"))
+    if not url:
+        return "%s photographs need the policy URL recorded" % name
+    if url.rstrip("/") != (row.get("policy_url") or "").rstrip("/"):
+        return "%s photographs must cite the policy page that was read for it" % name
+    return None
+
+
+def credit(rec):
+    """The attribution this record requires, for a credit line that names who owns the material."""
+    if GOI.match((rec.get("licence") or "").strip()):
+        return "%s (%s, %s)" % (rec.get("publisher") or "Government of India", GOI_CLASS,
+                                rec.get("policy_url") or "")
+    return "%s (%s)" % (rec.get("creator") or rec.get("author") or rec.get("file") or "?", rec.get("licence") or "unlicensed")
 
 
 def records(directory):
@@ -52,7 +118,7 @@ def problems(directory):
     """[(file, reason)] for every photograph the build gate will refuse."""
     out = []
     for rec in records(directory):
-        why = reason(rec.get("licence"))
+        why = record_reason(rec)
         if why:
             out.append((rec.get("file") or "?", why))
     return out
@@ -72,6 +138,10 @@ def block_reason(directory):
 
 
 def main(argv):
+    if "--bodies" in argv or "-b" in argv:
+        for name, row in sorted(bodies().items()):
+            print("%-10s %-20s %s" % (name, row.get("kind"), row.get("policy_url")))
+        return 0
     if len(argv) != 2:
         print(__doc__.strip().splitlines()[-1].strip())
         return 2

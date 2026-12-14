@@ -32,6 +32,21 @@ def deed(licence):
     return ""
 
 
+# A government policy permits reproduction that is accurate and not misleading. A vertical crop is
+# framing, not a change to what the photograph shows, but the line says exactly what was done so the
+# claim is checkable.
+GOI_CHANGE = "cropped to vertical framing, no other change"
+
+
+def goi_credit(rec):
+    """A government-policy photograph must name the body and point at the policy page: that is the
+    acknowledgement its permission depends on. licence_policy owns the wording."""
+    import sys as _sys
+    _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import licence_policy as _LP
+    return _LP.credit(rec)
+
+
 def credits(directory, meta):
     """One line per photograph, richest source first."""
     path = os.path.join(directory, "photos_licences.json")
@@ -43,14 +58,19 @@ def credits(directory, meta):
             name = rec.get("file") or "?"
             who = rec.get("creator") or "unknown"
             lic = rec.get("licence") or "unlicensed"
-            page = rec.get("commons_page") or rec.get("file_url") or ""
-            line = "%s: %s (%s)" % (name, who, lic)
+            page = rec.get("commons_page") or rec.get("file_url") or rec.get("policy_url") or ""
+            if lic.strip().lower().startswith("government of india website policy"):
+                # The body's policy asks for the source to be acknowledged prominently: the body is
+                # named here and the policy page is the source link.
+                line = "%s: %s" % (name, goi_credit(rec))
+            else:
+                line = "%s: %s (%s)" % (name, who, lic)
             link = deed(lic)
             if link:
                 line += ", " + link
             if page:
                 line += " - source: " + page
-            line += " - " + CHANGE
+            line += " - " + (GOI_CHANGE if lic.strip().lower().startswith("government of india website policy") else CHANGE)
             lines.append(line)
         if lines:
             return lines

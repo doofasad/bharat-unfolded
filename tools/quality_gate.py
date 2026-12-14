@@ -47,15 +47,15 @@ import banned_media as BM
 # photograph: the photo was swapped in scenes.json and its credit was not, so every viewer read
 # a political figure's name on the first frame of the video.
 _lic = {}
+import licence_policy as _LP
 _lp = os.path.join(d, "photos_licences.json")
 if os.path.exists(_lp):
     for r in json.load(open(_lp, encoding="utf-8")):
         _lic[r["file"]] = r
-_ALLOW_LIC = __import__("re").compile(r"^(CC0|CC BY(?!-SA)|Public domain|GODL)", __import__("re").I)
 for name, rec in _lic.items():
-    if not _ALLOW_LIC.match(rec.get("licence") or ""):
-        bad.append("photograph %s is %s, which is not on the allowed licence list"
-                   % (name, rec.get("licence") or "unlicensed"))
+    _why = _LP.record_reason(rec)
+    if _why:
+        bad.append("photograph %s is refused: %s" % (name, _why))
 for i, sc in enumerate(SC):
     if not sc.get("photo"):
         continue
