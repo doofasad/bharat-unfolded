@@ -89,9 +89,11 @@ jobs:
           POSTED=$(python3 -c "import json;q=json.load(open('content/queue.json'));print('yes' if [e for e in q.get('episodes',[]) if str(e.get('posted_at','')).startswith('$TODAY')] else 'no')")
           # nothing is eligible, nothing can post: do not dispatch a run that has nothing to do
           APPROVED=$(python3 -c "import json;q=json.load(open('content/queue.json'));print(sum(1 for e in q.get('episodes',[]) if e.get('status') in ('proposed','built') and e.get('stages',{}).get('reviewed')))")
-          # A run that died at the pick leaves no trace in the queue. That is the case the old
-          # "a run was created recently" test counted as work, and it cost 13 Dec its post.
-          WORK=$(python3 -c "import json;q=json.load(open('content/queue.json'));print(sum(1 for e in q.get('episodes',[]) if any(str(v).startswith('$TODAY') for v in (e.get('stages') or {}).values()) or str(e.get('blocked_at','')).startswith('$TODAY')))")
+          # Only a post counts as the day's work. Counting any queue touch was wrong: on 14 Dec 2026 a
+          # build-only run stamped an episode at 13:19, the 18:32 post fire was dropped, and this
+          # watchdog then stood down because the queue showed work done today. The day was lost
+          # silently. A run that dies at the pick takes no claim, so the claim is the real guard.
+          WORK=0
           INFLIGHT=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow 0-daily.yml --limit 20 --json status --jq '[.[] | select(.status == "in_progress" or .status == "queued")] | length')
           echo "posted=$POSTED" >> "$GITHUB_OUTPUT"
           echo "approved=$APPROVED" >> "$GITHUB_OUTPUT"
