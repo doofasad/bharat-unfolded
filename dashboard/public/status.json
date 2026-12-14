@@ -1,6 +1,201 @@
 {
   "episodes": [
     {
+      "slug": "46-dholavira-reservoirs",
+      "title": "Dholavira: A Harappan City Built Around Water",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "51-kochi-metro",
+      "title": "Kochi Metro Goes Driverless: A New Era for Commuters",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-10",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "52-kudankulam-nuclear-power-plant",
+      "title": "Kudankulam Unit‑4 Starts Power Generation, Boosting India's Clean Energy",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-11",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "53-indira-gandhi-international-airport",
+      "title": "How Delhi's IGI Airport Became India's Green Gateway",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-12",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "54-mullaperiyar-dam",
+      "title": "How a 130‑year‑old dam threatens millions – record water levels & seismic fears",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-12",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "55-mars-orbiter-mission",
+      "title": "How India turned a cancelled lunar bus into a Mars orbiter against all odds",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-12",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "56-ranaghat-krishnanagar-city-lalgola-line",
+      "title": "Rail Revival on the Bengal Frontier",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-12",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "57-chhatrapati-shivaji-maharaj-internationa",
+      "title": "How Mumbai Airport Overcame Chaos to Handle Millions",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-13",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "58-jaitapur-nuclear-power-project",
+      "title": "France-India Nuclear Deal Sparks Hope for Coastal Maharashtra",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-13",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: needs at least 6 photographs, has 4",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "59-kempegowda-international-airport",
+      "title": "Kempegowda Airport: India's Solar Giant",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-13",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "60-group-of-monuments-at-mahabalipuram",
+      "title": "Mahabalipuram's Timeless Stone Stories",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-13",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "61-uttarakhand-tunnel-rescue",
+      "title": "How 41 Trapped Workers Were Saved in a Himalayan Tunnel Collapse",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-13",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "62-chennai-international-airport",
+      "title": "From First Flight to 22 Million Passengers: Chennai Airport’s Century-Long Journey",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-13",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
+      "blocked_stage": "proposed"
+    },
+    {
       "slug": "48-kolkata-underwater-metro",
       "title": "Kolkata Underwater Metro: A Train Beneath the Hooghly",
       "status": "posted",
@@ -212,84 +407,6 @@
       }
     },
     {
-      "slug": "57-chhatrapati-shivaji-maharaj-internationa",
-      "title": "How Mumbai Airport Overcame Chaos to Handle Millions",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-13",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "58-jaitapur-nuclear-power-project",
-      "title": "France-India Nuclear Deal Sparks Hope for Coastal Maharashtra",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-13",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "59-kempegowda-international-airport",
-      "title": "Kempegowda Airport: India's Solar Giant",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-13",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "60-group-of-monuments-at-mahabalipuram",
-      "title": "Mahabalipuram's Timeless Stone Stories",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-13",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "61-uttarakhand-tunnel-rescue",
-      "title": "How 41 Trapped Workers Were Saved in a Himalayan Tunnel Collapse",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-13",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "62-chennai-international-airport",
-      "title": "From First Flight to 22 Million Passengers: Chennai Airport’s Century-Long Journey",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-13",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
       "slug": "07-anji-khad-bridge",
       "title": "Anji Khad Bridge: India's First Cable-Stayed Rail Bridge",
       "status": "blocked",
@@ -466,58 +583,6 @@
       "blocked_stage": "reviewed"
     },
     {
-      "slug": "53-indira-gandhi-international-airport",
-      "title": "How Delhi's IGI Airport Became India's Green Gateway",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-12",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "54-mullaperiyar-dam",
-      "title": "How a 130‑year‑old dam threatens millions – record water levels & seismic fears",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-12",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "55-mars-orbiter-mission",
-      "title": "How India turned a cancelled lunar bus into a Mars orbiter against all odds",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-12",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "56-ranaghat-krishnanagar-city-lalgola-line",
-      "title": "Rail Revival on the Bengal Frontier",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-12",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
       "slug": "14-bhakra-nangal",
       "title": "Bhakra Dam: The Concrete Giant of the Sutlej",
       "status": "blocked",
@@ -591,19 +656,6 @@
       "blocked_stage": "reviewed"
     },
     {
-      "slug": "52-kudankulam-nuclear-power-plant",
-      "title": "Kudankulam Unit‑4 Starts Power Generation, Boosting India's Clean Energy",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-11",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
       "slug": "04-mumbai-trans-harbour-link",
       "title": "Atal Setu: India's Longest Sea Bridge",
       "status": "posted",
@@ -614,19 +666,6 @@
         "voiced": "2026-12-10T11:48:11Z",
         "built": "2026-12-10T11:52:38Z",
         "posted": "2026-12-10T17:23:19+05:30"
-      }
-    },
-    {
-      "slug": "51-kochi-metro",
-      "title": "Kochi Metro Goes Driverless: A New Era for Commuters",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-10",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
       }
     },
     {
@@ -736,19 +775,6 @@
     {
       "slug": "26-zojila-tunnel",
       "title": "Zojila Tunnel: The Road That Never Closes",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "46-dholavira-reservoirs",
-      "title": "Dholavira: A Harappan City Built Around Water",
       "status": "proposed",
       "stages": {
         "proposed": "2026-12-09",

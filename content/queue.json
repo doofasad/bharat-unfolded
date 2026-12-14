@@ -490,10 +490,13 @@
   {
    "dir": "episodes/46-dholavira-reservoirs",
    "title": "Dholavira: A Harappan City Built Around Water | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
-   }
+   },
+   "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
+   "blocked_at": "2026-12-14T10:39:14+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/47-pfbr-thorium",
@@ -546,98 +549,134 @@
   {
    "dir": "episodes/51-kochi-metro",
    "title": "Kochi Metro Goes Driverless: A New Era for Commuters | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-10"
-   }
+   },
+   "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
+   "blocked_at": "2026-12-14T10:39:14+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/52-kudankulam-nuclear-power-plant",
    "title": "Kudankulam Unit‑4 Starts Power Generation, Boosting India's Clean Energy | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-11"
-   }
+   },
+   "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
+   "blocked_at": "2026-12-14T10:39:14+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/53-indira-gandhi-international-airport",
    "title": "How Delhi's IGI Airport Became India's Green Gateway | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-12"
-   }
+   },
+   "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
+   "blocked_at": "2026-12-14T10:39:14+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/54-mullaperiyar-dam",
    "title": "How a 130‑year‑old dam threatens millions – record water levels & seismic fears | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-12"
-   }
+   },
+   "reason": "Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
+   "blocked_at": "2026-12-14T10:39:14+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/55-mars-orbiter-mission",
    "title": "How India turned a cancelled lunar bus into a Mars orbiter against all odds | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-12"
-   }
+   },
+   "reason": "Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
+   "blocked_at": "2026-12-14T10:39:14+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/56-ranaghat-krishnanagar-city-lalgola-line",
    "title": "Rail Revival on the Bengal Frontier | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-12"
-   }
+   },
+   "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
+   "blocked_at": "2026-12-14T10:39:14+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/57-chhatrapati-shivaji-maharaj-internationa",
    "title": "How Mumbai Airport Overcame Chaos to Handle Millions | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-13"
-   }
+   },
+   "reason": "Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
+   "blocked_at": "2026-12-14T10:39:14+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/58-jaitapur-nuclear-power-project",
    "title": "France-India Nuclear Deal Sparks Hope for Coastal Maharashtra | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-13"
-   }
+   },
+   "reason": "Seed cannot compile: needs at least 6 photographs, has 4",
+   "blocked_at": "2026-12-14T10:39:14+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/59-kempegowda-international-airport",
    "title": "Kempegowda Airport: India's Solar Giant | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-13"
-   }
+   },
+   "reason": "Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
+   "blocked_at": "2026-12-14T10:39:14+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/60-group-of-monuments-at-mahabalipuram",
    "title": "Mahabalipuram's Timeless Stone Stories | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-13"
-   }
+   },
+   "reason": "Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
+   "blocked_at": "2026-12-14T10:39:14+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/61-uttarakhand-tunnel-rescue",
    "title": "How 41 Trapped Workers Were Saved in a Himalayan Tunnel Collapse | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-13"
-   }
+   },
+   "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
+   "blocked_at": "2026-12-14T10:39:14+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/62-chennai-international-airport",
    "title": "From First Flight to 22 Million Passengers: Chennai Airport’s Century-Long Journey | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-13"
-   }
+   },
+   "reason": "Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
+   "blocked_at": "2026-12-14T10:39:14+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/wabi-03-bairabi-sairang",

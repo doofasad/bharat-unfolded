@@ -1,0 +1,171 @@
+{
+ "46-dholavira-reservoirs": {
+  "attempts": 1,
+  "first": "2026-12-14T10:39:14+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:39:14+05:30",
+    "gate": "seed",
+    "reason": "needs at least 6 photographs, has 3"
+   }
+  ],
+  "parked": true,
+  "seed_sha": ""
+ },
+ "51-kochi-metro": {
+  "attempts": 1,
+  "first": "2026-12-14T10:39:14+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:39:14+05:30",
+    "gate": "seed",
+    "reason": "needs at least 6 photographs, has 3"
+   }
+  ],
+  "parked": true,
+  "seed_sha": ""
+ },
+ "52-kudankulam-nuclear-power-plant": {
+  "attempts": 1,
+  "first": "2026-12-14T10:39:14+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:39:14+05:30",
+    "gate": "seed",
+    "reason": "needs at least 6 photographs, has 3"
+   }
+  ],
+  "parked": true,
+  "seed_sha": ""
+ },
+ "53-indira-gandhi-international-airport": {
+  "attempts": 1,
+  "first": "2026-12-14T10:39:14+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:39:14+05:30",
+    "gate": "seed",
+    "reason": "needs at least 6 photographs, has 3"
+   }
+  ],
+  "parked": true,
+  "seed_sha": ""
+ },
+ "54-mullaperiyar-dam": {
+  "attempts": 1,
+  "first": "2026-12-14T10:39:14+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:39:14+05:30",
+    "gate": "seed",
+    "reason": "1 of 3 photographs are share-alike, which the build gate refuses"
+   }
+  ],
+  "parked": true,
+  "seed_sha": ""
+ },
+ "55-mars-orbiter-mission": {
+  "attempts": 1,
+  "first": "2026-12-14T10:39:14+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:39:14+05:30",
+    "gate": "seed",
+    "reason": "1 of 3 photographs are share-alike, which the build gate refuses"
+   }
+  ],
+  "parked": true,
+  "seed_sha": ""
+ },
+ "56-ranaghat-krishnanagar-city-lalgola-line": {
+  "attempts": 1,
+  "first": "2026-12-14T10:39:14+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:39:14+05:30",
+    "gate": "seed",
+    "reason": "needs at least 6 photographs, has 3"
+   }
+  ],
+  "parked": true,
+  "seed_sha": ""
+ },
+ "57-chhatrapati-shivaji-maharaj-internationa": {
+  "attempts": 1,
+  "first": "2026-12-14T10:39:14+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:39:14+05:30",
+    "gate": "seed",
+    "reason": "2 of 3 photographs are share-alike, which the build gate refuses"
+   }
+  ],
+  "parked": true,
+  "seed_sha": ""
+ },
+ "58-jaitapur-nuclear-power-project": {
+  "attempts": 1,
+  "first": "2026-12-14T10:39:14+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:39:14+05:30",
+    "gate": "seed",
+    "reason": "needs at least 6 photographs, has 4"
+   }
+  ],
+  "parked": true,
+  "seed_sha": ""
+ },
+ "59-kempegowda-international-airport": {
+  "attempts": 1,
+  "first": "2026-12-14T10:39:14+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:39:14+05:30",
+    "gate": "seed",
+    "reason": "2 of 3 photographs are share-alike, which the build gate refuses"
+   }
+  ],
+  "parked": true,
+  "seed_sha": ""
+ },
+ "60-group-of-monuments-at-mahabalipuram": {
+  "attempts": 1,
+  "first": "2026-12-14T10:39:14+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:39:14+05:30",
+    "gate": "seed",
+    "reason": "1 of 3 photographs are share-alike, which the build gate refuses"
+   }
+  ],
+  "parked": true,
+  "seed_sha": ""
+ },
+ "61-uttarakhand-tunnel-rescue": {
+  "attempts": 1,
+  "first": "2026-12-14T10:39:14+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:39:14+05:30",
+    "gate": "seed",
+    "reason": "needs at least 6 photographs, has 3"
+   }
+  ],
+  "parked": true,
+  "seed_sha": ""
+ },
+ "62-chennai-international-airport": {
+  "attempts": 1,
+  "first": "2026-12-14T10:39:14+05:30",
+  "history": [
+   {
+    "at": "2026-12-14T10:39:14+05:30",
+    "gate": "seed",
+    "reason": "2 of 3 photographs are share-alike, which the build gate refuses"
+   }
+  ],
+  "parked": true,
+  "seed_sha": ""
+ }
+}
