@@ -75,6 +75,28 @@ def chunks(text):
     assert all(isinstance(c,list) for c in out), "caption chunks must be word lists, not strings - drawing chars singly breaks raqm Devanagari shaping (dotted circles)"
     return out
 YEL=(255,225,0,255)
+# A chunk may not begin with a word that binds to the word before it. "में शामिल हुआ" on screen is
+# the fragment the owner objected to on 14 Dec 2026: the postposition had been cut from the noun it
+# belongs to. Three words stays the ceiling; a chunk may be shorter, and may run one word long, so
+# that every chunk is something a person could say in one breath.
+BIND_LEFT = {"का", "की", "के", "को", "में", "से", "पर", "ने", "तक", "और", "या", "कि", "जो", "ही", "भी"}
+
+
+def chunks(words, ceil=3):
+    wins, i = [], 0
+    while i < len(words):
+        wins.append(words[i:i + ceil])
+        i += ceil
+    for k in range(1, len(wins)):
+        while wins[k] and wins[k][0] in BIND_LEFT:
+            wins[k - 1].append(wins[k].pop(0))
+    wins = [w for w in wins if w]
+    if len(wins) > 1 and len(wins[-1]) == 1:
+        wins[-2] += wins[-1]
+        wins.pop()
+    return wins
+
+
 def caption(img,I,t):
     """Condensed captions: two or three words at a time, the phrase that carries the point.
 
@@ -86,13 +108,7 @@ def caption(img,I,t):
     if not S[I]: return img
     words=[w for w in S[I].split() if w]
     if not words: return img
-    wins=[]
-    i=0
-    while i < len(words):
-        take = words[i:i+3]
-        if len(take)==1 and wins: wins[-1]=wins[-1]+take      # never a lone word on screen
-        else: wins.append(take)
-        i+=3
+    wins=chunks(words)
     sp=D[I]-0.3; tot=max(1,len(wins)); step=sp/tot
     idx=min(len(wins)-1, int(max(0.0,t)/step))
     cur=wins[idx]

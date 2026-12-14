@@ -39,6 +39,23 @@ TENSION = [
 PROBLEM = ["समस्या", "चुनौती", "problem", "challenge", "no road", "नहीं था", "नहीं थी", "कैसे"]
 
 
+# A word that binds to the one before it. If a three-word rhythm would start a caption chunk with
+# one of these, the line is written so that the screen breaks mid-phrase, which is what the owner
+# objected to on 14 Dec 2026. The renderer repairs it by pulling the word back; the writer should
+# not need the repair, so this is reported as a warning on the script.
+BIND_LEFT = {"का", "की", "के", "को", "में", "से", "पर", "ने", "तक", "और", "या", "कि", "जो", "ही", "भी"}
+
+
+def phrase_breaks(lines):
+    out = []
+    for n, line in enumerate(lines, 1):
+        words = [w for w in line.split() if w]
+        for i in range(3, len(words), 3):
+            if words[i] in BIND_LEFT:
+                out.append((n, " ".join(words[i - 2:i + 2])))
+    return out
+
+
 def _load(d):
     def j(name):
         p = os.path.join(d, name)
@@ -107,6 +124,9 @@ def main(d):
     lw = {w for w in re.findall(r"\w{4,}", last.lower())}
     if not (fw & lw):
         warns.append("last line shares no word with the first: the video does not loop")
+
+    for n, around in phrase_breaks(lines):
+        warns.append("line %d breaks mid-phrase at %r: three-word chunks do not land" % (n, around))
 
     print("taste check: %d warning(s)" % len(warns))
     for w in warns:
