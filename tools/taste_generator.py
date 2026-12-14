@@ -137,7 +137,8 @@ def json_from_model(text):
         try:
             return json.loads(repaired)
         except ValueError as exc:
-        raise ValueError("model reply is not valid JSON (%s); it was probably cut off: %r" % (exc, body[-120:]))
+            raise ValueError("model reply is not valid JSON (%s); it was probably cut off: %r"
+                             % (exc, body[-120:]))
 
 
 def generate(seed, n, provider="groq"):
