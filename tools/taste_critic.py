@@ -1,0 +1,155 @@
+"""The taste-brief critic: hard fails first, then eight scores, then a ranking.
+
+Owner's PART 2 prompt, wired to this repository. It runs beside the current reviewer, never instead
+of it: the reviewer's verdict is read and logged next to the critic's, so the two can be compared
+before the critic is allowed to refuse work.
+
+The hard fails that need no model are computed here, not asked of the model, because a model will
+happily pass a number it cannot see is unsourced:
+  - a number in a beat that is not in the verified facts, or not cited by that beat
+  - a banned hype phrase
+  - political framing or leader worship
+  - over the target length by more than 10%
+The model is asked only for what needs judgement: the eight criteria and the swipe risk.
+
+Run: python3 tools/taste_critic.py content/variants/<seed>.json --seed content/topics/<seed>.json
+     python3 tools/taste_critic.py <variants> --seed <seed> --dry-run     # hard fails only
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import duel_script as DS
+import taste_check as TC
+import taste_generator as TG
+
+CRITERIA = ["hook", "human_anchor", "tension", "tangible_number", "pacing", "visual_match", "voice", "ending_loop"]
+PASS_MARK = 28          # out of 40 on the eight criteria, from the brief
+
+SYSTEM = """You are a ruthless editor for a YouTube Shorts channel about how India was built after Independence. You judge scripts the way a viewer deciding whether to swipe would. You do not flatter. A 4 means genuinely good; a 5 is rare.
+
+Score each variant 1-5 on these eight criteria, with a one-line reason for every score:
+hook, human_anchor, tension, tangible_number, pacing, visual_match, voice, ending_loop.
+Then name the single second where the viewer is most likely to leave and why.
+Return JSON only, no prose, no code fences:
+{"scores":[{"variant_id":1,"criteria":{"hook":{"score":4,"why":"..."},"human_anchor":{"score":3,"why":"..."},"tension":{"score":2,"why":"..."},"tangible_number":{"score":4,"why":"..."},"pacing":{"score":3,"why":"..."},"visual_match":{"score":4,"why":"..."},"voice":{"score":3,"why":"..."},"ending_loop":{"score":2,"why":"..."}},"swipe_risk":{"second":14,"reason":"..."}}],
+ "ranking":[2,1],"top_variant_edits":["...","...","..."],"decision":"SHIP|REVISE|REGENERATE","shared_weakness":"... or null"}"""
+
+
+def hard_fails(variant, facts, seconds=40):
+    """The refusals that need no judgement."""
+    out = []
+    words_total = 0
+    for b in variant.get("beats") or []:
+        text = str(b.get("narration") or "")
+        words_total += len(text.split())
+        low = text.lower()
+        for w in TC.BANNED:
+            if w in low:
+                out.append("banned phrase %r in %r" % (w, text[:40]))
+        for w in TC.POLITICAL:
+            if w in low:
+                out.append("political framing %r in %r" % (w, text[:40]))
+        cited = b.get("fact_ids_used") or []
+        for num in re.findall(r"\d+", text):
+            if not cited:
+                out.append("number %s with no cited fact in %r" % (num, text[:40]))
+                continue
+            ok = False
+            for fid in cited:
+                try:
+                    f = facts[int(fid[1:]) - 1]
+                except (ValueError, IndexError):
+                    continue
+                hay = (str(f.get("value", "")) + " " + str(f.get("claim", "")))
+                if re.search(r"(?<!\d)" + re.escape(num) + r"(?!\d)", hay):
+                    ok = True
+            if not ok:
+                out.append("number %s not in the cited facts (%s) in %r" % (num, ",".join(cited), text[:40]))
+    spoken = words_total / 2.4          # about 2.4 spoken words a second at this pace
+    if spoken > seconds * 1.1:
+        out.append("%.0fs of narration for a %ds target, over by more than 10%%" % (spoken, seconds))
+    return out
+
+
+def review(variants, facts, provider="gemini", seconds=40):
+    surviving, fails = [], []
+    for v in variants.get("variants") or []:
+        f = hard_fails(v, facts, seconds)
+        if f:
+            fails.append({"variant_id": v.get("id"), "reasons": f})
+        else:
+            surviving.append(v)
+    verdict = {"hard_fails": fails, "scores": [], "ranking": [], "decision": "REGENERATE",
+               "shared_weakness": None}
+    if not surviving:
+        verdict["shared_weakness"] = "every variant broke a hard fail; the writer is inventing facts or hyping"
+        return verdict
+    prompt = ("VERIFIED FACTS:\n%s\n\nVARIANTS:\n%s\n\nScore them now as the JSON object described."
+              % (TG.facts_block({"facts": facts}), json.dumps(surviving, ensure_ascii=False)))
+    text = DS.PROVIDERS[provider](SYSTEM, prompt).strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-z]*\n?|```$", "", text).strip()
+    got = json.loads(text)
+    for row in got.get("scores") or []:
+        total = sum(int((row.get("criteria", {}).get(c) or {}).get("score", 0)) for c in CRITERIA)
+        row["total"] = total
+    got["scores"].sort(key=lambda r: r.get("total", 0), reverse=True)
+    got["ranking"] = [r["variant_id"] for r in got["scores"]]
+    best = got["scores"][0]["total"] if got["scores"] else 0
+    got["decision"] = "SHIP" if best >= PASS_MARK else "REGENERATE"
+    got["hard_fails"] = fails
+    got["best_total"] = best
+    got["pass_mark"] = PASS_MARK
+    return got
+
+
+def old_reviewer_verdict(d):
+    """The verdict the current reviewer already wrote for this episode, if there is one."""
+    for name in ("review.json", "review_result.json"):
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            obj = json.load(open(p, encoding="utf-8"))
+            return {k: obj.get(k) for k in ("verdict", "score", "total", "passed", "reasons") if k in obj}
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("variants")
+    ap.add_argument("--seed", required=True)
+    ap.add_argument("--provider", default="gemini", choices=sorted(DS.PROVIDERS))
+    ap.add_argument("--episode", default="", help="episode folder, to log the old reviewer beside this")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    seed = json.load(open(a.seed, encoding="utf-8"))
+    variants = json.load(open(a.variants, encoding="utf-8"))
+    facts = seed.get("facts") or []
+    if a.dry_run:
+        for v in variants.get("variants") or []:
+            f = hard_fails(v, facts)
+            print("variant %s: %s" % (v.get("id"), "clean" if not f else "; ".join(f)))
+        return 0
+    verdict = review(variants, facts, a.provider)
+    old = old_reviewer_verdict(a.episode) if a.episode else None
+    out = {"seed": os.path.basename(a.seed), "critic": verdict, "old_reviewer": old}
+    path = os.path.join("content", "verdicts", os.path.basename(a.variants))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(os.path.join("content", "verdicts", "log.jsonl"), "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"seed": out["seed"], "critic_decision": verdict.get("decision"),
+                             "critic_best": verdict.get("best_total"),
+                             "old_reviewer": old}, ensure_ascii=False) + "\n")
+    print("critic: %s (best %s of %d, pass mark %d), %d hard fail(s)"
+          % (verdict.get("decision"), verdict.get("best_total"), len(CRITERIA) * 5, PASS_MARK,
+             len(verdict.get("hard_fails") or [])))
+    print("old reviewer: %s" % (old,))
+    print("wrote %s" % path)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

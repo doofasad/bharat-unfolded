@@ -123,6 +123,27 @@ jobs:
           [ "$rc" -eq 0 ] || exit "$rc"
           # The accepted rewrite, if any, is what the reviewed SHA binds.
           bash tools/checkpoint.sh "$EP" reviewed
+      - name: Shadow run: taste generator and critic beside the reviewer
+        # The owner asked for the old reviewer and the new critic to run side by side for the next
+        # few episodes and both verdicts logged, so the places they disagree are visible before the
+        # critic is allowed to refuse work. It writes variants.json and verdicts.json and never
+        # changes the episode or the queue: continue-on-error, no checkpoint, no block.
+        if: steps.pick.outputs.episode != ''
+        continue-on-error: true
+        env:
+          EP: ${{ steps.pick.outputs.episode }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set +e
+          SLUG="$(basename "$EP")"
+          SEED="content/topics/$SLUG.json"
+          [ -f "$SEED" ] || { echo "no seed for $SLUG; shadow run skipped"; exit 0; }
+          python3 tools/taste_generator.py "$SEED" --n 2 --provider groq || { echo "generator unavailable"; exit 0; }
+          python3 tools/taste_critic.py "content/variants/$SLUG.json" --seed "$SEED" --episode "$EP" || { echo "critic unavailable"; exit 0; }
+          echo "shadow verdicts:" >> "$GITHUB_STEP_SUMMARY"
+          tail -1 content/verdicts/log.jsonl >> "$GITHUB_STEP_SUMMARY" || true
+
       - name: Record a block after a content failure
         if: failure() && steps.pick.outputs.episode != ''
         env:
