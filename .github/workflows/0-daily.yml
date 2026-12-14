@@ -261,6 +261,14 @@ jobs:
         continue-on-error: true
         run: python3 tools/visual_match.py "${{ steps.pick.outputs.episode }}"
 
+      - name: Fact check (warning only)
+        # Every number in the script must trace to a verified fact with a source. It runs beside
+        # the reviewer, not instead of it, and ships as a warning until it has been checked against
+        # real episodes: a gate that refuses sourced facts is worse than no gate.
+        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
+        continue-on-error: true
+        run: python3 tools/fact_check.py "${{ steps.pick.outputs.episode }}"
+
       - name: Record a completed build
         if: steps.pick.outputs.episode != ''
         run: bash tools/checkpoint.sh "${{ steps.pick.outputs.episode }}" built
