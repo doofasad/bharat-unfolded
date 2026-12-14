@@ -84,10 +84,13 @@ jobs:
         run: |
           set -euo pipefail
           cat "$RUNNER_TEMP"/rc/*.txt
-          WON=$(grep -c ' 0$' "$RUNNER_TEMP"/rc/*.txt || true)
+          # grep -h: one count across both files. -c prints a count per file, and the first run of
+          # this proof failed on its own arithmetic ("race-a.txt:1 race-b.txt:0") while the race
+          # itself had gone exactly as it should: race-a won, race-b stood down.
+          WON=$(grep -h ' 0$' "$RUNNER_TEMP"/rc/*.txt | wc -l)
           echo "claims won: $WON"
           test "$WON" = "1" || { echo "FAIL: $WON runs won the day, wanted exactly 1"; exit 1; }
-          WINNER=$(grep ' 0$' "$RUNNER_TEMP"/rc/*.txt | awk '{print $1}')
+          WINNER=$(grep -h ' 0$' "$RUNNER_TEMP"/rc/*.txt | awk '{print $1}')
           git fetch -q origin main
           BY=$(git show origin/main:content/day-claim.json | python3 -c 'import json,sys;print(json.load(sys.stdin)["by"])')
           echo "remote claim names: $BY"
