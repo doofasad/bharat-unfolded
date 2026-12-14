@@ -166,3 +166,22 @@ The shelf is the clearing list minus everything already in the queue, and it is 
 `python3 tools/slate_health.py`. When it falls below five unbuilt subjects the pipeline says so, and
 that is the moment to refill the slate rather than discover it empty at a pick. A subject that fails
 the writer or the reviewer is parked with the reason on its card, not replaced by a quieter one.
+
+## Where the counts come from, and the reviewer's table
+
+Two kinds of number sit in `docs/slate.csv` and they are not equally strong.
+
+A row marked "Commons API, 14 Dec" was verified file by file against the Commons API on 14 Dec 2026:
+the licence read from the file's own metadata, a 900px minimum width, no share-alike, no photograph
+naming a political figure. Those counts are what the pipeline can rely on.
+
+An unmarked row came from a title-match search of Commons, which is a floor in one direction and a
+ceiling in the other: it misses files whose titles do not carry the subject name, and it counts files
+that merely mention it. Koyna Dam is the cautionary case. The title search gave it 23 photographs;
+the category sweep of Category:Koyna Dam found 20 files, of which exactly one was allowed and wide
+enough. The outside reviewer's "too thin" was right and my number was wrong, so the slate now says 1.
+
+The reviewer's three tables are otherwise clean on the one thing that costs a channel: across 156
+photograph rows there was not a single licence that disagreed with Commons, no share-alike, and no
+missing file. Eleven rows were dropped for being under 900px wide, which is this pipeline's rule and
+not a licence fault.
