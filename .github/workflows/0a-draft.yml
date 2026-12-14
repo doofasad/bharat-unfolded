@@ -78,8 +78,16 @@ jobs:
         run: |
           set -euo pipefail
           echo writer > "$RUNNER_TEMP/gate"
+          SEED="content/topics/${EP##*/}.json"
+          # A pick can name an episode whose seed packet is gone by the time this step runs (the
+          # sheet moved under it). That is nothing to write, not a failed run: on 14 Dec 2026 it
+          # turned a scheduled fire into a red build after two seconds.
+          if [ ! -f "$SEED" ]; then
+            echo "No seed packet for $EP; nothing to write this run." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           rc=0
-          python3 tools/draft_episode.py "content/topics/${EP##*/}.json" || rc=$?
+          python3 tools/draft_episode.py "$SEED" || rc=$?
           case "$rc" in
             75) echo gemini_quota > "$RUNNER_TEMP/gate"; exit "$rc" ;;
             76) echo subject_facts > "$RUNNER_TEMP/gate"; exit "$rc" ;;
