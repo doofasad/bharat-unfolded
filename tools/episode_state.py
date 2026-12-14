@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import licence_policy
+import photo_supply
 
 STAGES = ('proposed', 'written', 'reviewed', 'voiced', 'built', 'posted')
 STATES = {'proposed', 'built', 'posted', 'blocked'}
@@ -220,6 +221,11 @@ def cli():
     elif cmd == 'propose':
         if find(q, args[1]):
             raise ValueError('episode already in queue')
+        # A story arrives with the photographs to build it, or it does not arrive. 26 proposed rows
+        # that can never compile is what the old rule produced.
+        _ok, _problems = photo_supply.clears(key(args[1]).split('/')[-1])
+        if not _ok:
+            raise ValueError('not proposed, its photograph set cannot build: ' + '; '.join(_problems))
         q['episodes'].append({'dir': key(args[1]), 'title': args[2], 'status': 'proposed',
                               'stages': {'proposed': now()}})
         save(q)

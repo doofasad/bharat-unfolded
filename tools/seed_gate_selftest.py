@@ -47,7 +47,7 @@ cases.append(("administrative facts only are refused", ROW, admin, photos(6),
               ["no fact carries a stake for people"]))
 
 # 3. Too few photos: refused, because scenes would repeat.
-cases.append(("five photos are refused", ROW, STAKE_FACTS, photos(5), ["needs at least 6 photos"]))
+cases.append(("five photos are refused", ROW, STAKE_FACTS, photos(5), ["needs at least 6 photographs"]))
 
 # 4. No change over time: refused.
 row_no_change = dict(ROW, change_after="")

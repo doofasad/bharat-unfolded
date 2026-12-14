@@ -23,6 +23,7 @@ import re
 import sys
 
 import licence_policy
+import photo_supply
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEEDS = os.path.join(ROOT, "content", "seeds")
@@ -114,9 +115,11 @@ def check_episode(row, facts, photos):
             bad.append("%s: missing required %s" % (slug, key))
     if len(facts) < 3:
         bad.append("%s: needs at least 3 facts, has %d" % (slug, len(facts)))
-    if len(photos) < MIN_PHOTOS:
-        bad.append("%s: needs at least %d photos so scenes do not repeat, has %d"
-                   % (slug, MIN_PHOTOS, len(photos)))
+    # The photograph set is judged in one place, photo_supply.py, so the compile gate and the
+    # propose gate cannot disagree about whether a story can ever be built.
+    _ok, _problems, _flags = photo_supply.assess(photos)
+    for _why in _problems:
+        bad.append("%s: %s" % (slug, _why))
     if facts and not any(STAKE.search(f.get("claim", "")) and not ADMIN.search(f.get("claim", ""))
                          for f in facts):
         bad.append("%s: no fact carries a stake for people, only measurements or administrative facts" % slug)
@@ -144,13 +147,7 @@ def check_episode(row, facts, photos):
             bad.append("%s: photo %s needs its Wikimedia Commons page" % (slug, p.get("file")))
         if not p.get("author"):
             bad.append("%s: photo %s needs an author" % (slug, p.get("file")))
-        # The policy lives in licence_policy.py so intake cannot disagree with the build gate.
-        # This used to be a prefix test, and "CC BY-SA 4.0" starts with "cc by": share-alike
-        # entered here while fetch and quality refused it, and the refusal landed after the spend.
-        why = licence_policy.reason(p.get("licence"))
-        if why:
-            bad.append("%s: photo %s licence %s (allowed: CC0, CC BY, public domain, GODL)"
-                       % (slug, p.get("file"), why))
+        # The licence itself is judged in photo_supply.assess above, with the rest of the set.
     return bad
 
 
