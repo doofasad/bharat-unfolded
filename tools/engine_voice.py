@@ -64,7 +64,13 @@ def main():
         print("FAIL: SARVAM_API_KEY is not set; the channel voice cannot be made", file=sys.stderr)
         return 1
     episode = json.load(open(path, encoding="utf-8"))
-    cards = episode.get("script") or []
+    script = episode.get("script") or []
+    # The engine splits any line longer than six words into three-word cards before it voices them, so
+    # the wav files have to be made from the same split or the build looks for audio that was never
+    # made. Card 4 of this episode is seven words and became two cards on the first attempt.
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine"))
+    import bharat_engine
+    cards = bharat_engine.cards_from_script(script)
     if not cards:
         print("FAIL: the episode has no cards to voice", file=sys.stderr)
         return 1
@@ -88,7 +94,7 @@ def main():
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-filter:a", "atempo=0.92", dest], check=True)
         os.remove(raw)
         print("voiced card %d (%d chars) -> %s" % (i, len(card), dest))
-    print("voice ready in %s: %d card(s)" % (out, len(cards)))
+    print("voice ready in %s: %d card(s) from %d script line(s)" % (out, len(cards), len(script)))
     return 0
 
 
