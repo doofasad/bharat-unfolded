@@ -54,8 +54,10 @@ never as a measurement. The people doing the work are not background.
 E5. A visual change every two seconds. Every line has to give the scene plan at least two distinct
 pictures or moves: a place, a face, a thing breaking, a before and an after. A line that cannot be
 shown is a line to cut.
-E6. The last spoken line asks a question with a real answer, and it is the same question the first
-line opened on. The comments should fill with answers, not praise.
+E6. There is no closing question and no sign-off. The question lives in the opening two seconds and
+nowhere else. The last spoken line ends on the same beat the video opened on, so the final silent
+frame can match the first frame exactly and the replay is seamless. Do not summarise and do not
+address the viewer at the end.
 
 HARD RULES
 1. The numbered facts and their quoted source text are your only evidence. The title and
@@ -79,12 +81,12 @@ whose only job is to deliver a number is forbidden. At most one line may be buil
 measurement, and only when that measurement is the point. Skip figures the story does not
 need. Don't spell out numeric magnitudes or paraphrase them to avoid these rules.
 5. Line 1 is the question or the wrong thing (E2), at most 60 characters, and it names the
-subject or the person. It is not a greeting and not a title. The last spoken line is the closing
-question (E6) that returns to line 1, and it must be answerable from the facts; do not recap and do
-not tack on another statistic.
+subject or the person. It is not a greeting and not a title. The last spoken line returns to the
+opening beat and stops there (E6): no closing question, no "follow for more", no summary, and no
+tenth line.
 Avoid filler, English syntax and Hindi that sounds translated. Say each line aloud in
-your head before sending it. Use 8 narration lines, each under 120 characters. Aim for 500
-to 700 characters including the fixed line 9, which is an on-screen card, not narration.
+your head before sending it. Use 8 narration lines, each under 120 characters, and nothing else.
+Aim for 500 to 700 characters in total.
 
 WORKED EXAMPLES (Atal Tunnel)
 Bad: रोहतांग दर्रा बर्फ से बंद रहता था, इसलिए यह सुरंग बनाई गई।
@@ -100,9 +102,8 @@ Why: the same sourced action and location, in spoken Hindi, without an unnecessa
 
 Before returning the script, check each hook detail, claim and figure against a named fact;
 delete it if you cannot. Check there is a sourced before and after, every line is worth
-saying, and the last spoken line lands. Return only a JSON array of 9 strings, no notes,
-labels or markdown. Line 9 must be exactly:
-{CLOSER}"""
+saying, and the last spoken line lands. Return only a JSON array of 8 strings, no notes,
+labels or markdown, and no end card."""
 
 
 # The end card is text on screen, never narration. This pattern is the single source of truth: the

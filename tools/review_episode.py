@@ -65,7 +65,7 @@ HARD = ("structure", "unsupported_number", "vague_magnitude", "model:drift", "mo
         "spec_sheet",
         # The owner's bar, 14 Dec 2026: a short that is worth replaying and worth sending on. These
         # are not style preferences to score; a script that breaks one is not this channel's video.
-        "model:no_loop", "model:no_opening", "model:no_closing_question", "model:stake_late",
+        "model:no_loop", "model:no_opening", "model:stake_late",
         "model:many_facts", "model:static")
 # A script that reads as a specification sheet is the failure this series keeps hitting: length, width,
 # capacity, speed, cost, one line after another. One number inside a sentence that says what happened,
@@ -149,8 +149,9 @@ SYSTEM = (
     "breaks the loop. Flag it once, on the last spoken line.\n"
     "  no_opening  the first line is a label, a title card or a neutral statement of what the thing is, "
     "rather than a question or something already wrong. Flag it once, on line 1.\n"
-    "  no_closing_question the last spoken line is not a question with a real answer. A statement, a "
-    "recap or a rhetorical question nobody can answer fails this. Flag it once, on the last spoken line.\n"
+    "  no_end_card a sign-off, a follow request or an outro card survives in the script: this channel "
+    "ends on the story and lets the frame loop, so a closing line that addresses the viewer fails. "
+    "Flag it once, on that line.\n"
     "  stake_late nobody is affected in the first two lines: no person, no loss, no consequence until "
     "later, or never. The person has to arrive before the fact. Flag it once, on line 2.\n"
     "  many_facts  the script carries more than one memorable fact. One short fact a viewer can repeat "
@@ -258,8 +259,8 @@ def code_checks(lines, facts, scenes, titles):
 
     if not 9 <= len(lines) <= 10:
         flag(0, "structure", "needs 9 lines (10 if the closer sits alone), got %d" % len(lines))
-    if lines and lines[-1].strip() != de.CLOSER:
-        flag(len(lines), "structure", "the last line is not the series closer")
+    if lines and de.flat(lines[-1]) == de.flat(de.CLOSER):
+        flag(len(lines), "no_end_card", "the script still ends on the series sign-off")
     if lines and len(lines[0].strip()) > 60:
         flag(1, "structure", "hook is %d characters, the limit is 60: %s"
              % (len(lines[0].strip()), lines[0].strip()))
@@ -273,8 +274,7 @@ def code_checks(lines, facts, scenes, titles):
         if not first.endswith("?") and not any(w in first for w in wrong):
             flag(1, "no_opening", "line 1 is neither a question nor something already wrong: %s" % first)
         if "?" not in last:
-            flag(len(lines), "no_closing_question",
-                 "the last spoken line is not a question with a real answer: %s" % last)
+            flag(len(lines), "no_loop", "the closing line does not return to the opening beat: %s" % last)
         else:
             def words(t):
                 return {w for w in re.split(r"[\s,।.?!\"\u201c\u201d()]+", t.lower()) if len(w) >= 4}
