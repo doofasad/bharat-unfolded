@@ -586,10 +586,13 @@ def check_lines(seed, lines):
         bad.append("line 1 is %d characters, the hook limit is 60: %s" % (len(lines[0].strip()), lines[0].strip()))
     if lines:
         first = lines[0].strip()
-        if first.startswith("\u0915\u094d\u092f\u093e") or any(w in first for w in (
-                "\u0907\u0938 \u0935\u0940\u0921\u093f\u092f\u094b \u092e\u0947\u0902",
-                "\u0906\u091c \u0939\u092e", "\u0928\u092e\u0938\u094d\u0915\u093e\u0930")):
-            bad.append("line 1 must not open with a question or a greeting: %s" % first)
+        # The brief asks for a question on line 1 (E2: "the first frame is a question, or something
+        # already wrong"), and this check used to refuse exactly that. What is refused is a greeting,
+        # a label or a title: those are the shapes that make line 1 a slide instead of a hook.
+        if any(w in first for w in ("\u0907\u0938 \u0935\u0940\u0921\u093f\u092f\u094b \u092e\u0947\u0902",
+                                    "\u0906\u091c \u0939\u092e", "\u0928\u092e\u0938\u094d\u0915\u093e\u0930",
+                                    "\u0938\u094d\u0935\u093e\u0917\u0924")):
+            bad.append("line 1 must not open with a greeting or a label: %s" % first)
     allowed = allowed_numbers(seed)
     for i, line in enumerate(lines):
         for m in NUM.findall(line):
