@@ -41,7 +41,7 @@ from datetime import datetime, timedelta, timezone
 IST = timezone(timedelta(hours=5, minutes=30))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-MAX_ATTEMPTS = 3
+MAX_ATTEMPTS = 2   # one retry after a refusal, then the subject parks: grinding costs more than it yields
 RETRYABLE = ("validate", "review", "writer")
 SEED_GATES = ("sources", "photos", "subject_facts", "seed")
 

@@ -102,7 +102,19 @@ Why: the same sourced action and location, in spoken Hindi, without an unnecessa
 
 Before returning the script, check each hook detail, claim and figure against a named fact;
 delete it if you cannot. Check there is a sourced before and after, every line is worth
-saying, and the last spoken line lands. Return only a JSON array of 8 strings, no notes,
+saying, and the last spoken line lands. 
+
+WORKED EXAMPLE THAT PASSED (score 100/100, episode 04-mumbai-trans-harbour-link). Copy its shape, not its words:
+यह भारत का सबसे लंबा समुद्री पुल है।
+अटल सेतु को मुंबई ट्रांस हार्बर लिंक भी कहते हैं।
+यह पुल मुंबई को नवी मुंबई से सीधे जोड़ता है।
+इस बड़े engineering प्रोजेक्ट का काम अप्रैल 2018 में शुरू हुआ।
+इस पुल की कुल लंबाई 21.8 km है।
+इसमें से 16.5 km हिस्सा खुले समुद्र के ऊपर है।
+यह पुल 27 metres चौड़ा है और इसमें छह lanes हैं।
+इस प्रोजेक्ट को जापान की संस्था JICA का funding मिला।
+
+Return only a JSON array of 8 strings, no notes,
 labels or markdown, and no end card."""
 
 
@@ -250,6 +262,27 @@ def allowed_numbers(seed):
     for extra in seed.get("allowed_numbers", []):
         allowed.add(norm(extra))
     return allowed
+
+
+
+def precheck(seed):
+    """Free checks before any model call: a seed that cannot produce a passing script is refused here,
+    so no Gemini call and no review is spent on it. The same judgements the gates make, made early."""
+    import seed_from_sheet as S
+    problems = []
+    facts = seed.get("facts") or []
+    if len(facts) < 3:
+        problems.append("fewer than three facts")
+    people = [f for f in facts
+              if S.STAKE.search(f.get("claim", "")) and not S.ADMIN.search(f.get("claim", ""))]
+    if len(people) < 2:
+        problems.append("fewer than two facts about people, labour, cost or consequence")
+    if len(facts) - len(people) > 1:
+        problems.append("more than one bare measurement")
+    change = seed.get("change_over_time") or {}
+    if not change.get("before") or not change.get("after"):
+        problems.append("no documented change over time")
+    return problems
 
 
 def writer_prompt(seed, feedback=None):
@@ -534,6 +567,12 @@ def main():
     if os.path.exists(os.path.join(folder, "audio")):
         print("FAIL: %s already has audio; a voice is made once and never regenerated" % folder)
         return 1
+    # Before any model call: a seed that cannot produce a passing script is refused here, for free.
+    # His instruction, 14 Dec 2026: no API spend on a script that was never going to pass.
+    problems = precheck(seed)
+    if problems:
+        print("PRECHECK: not drafting, the seed cannot pass: " + "; ".join(problems))
+        return 77
     if "--force" not in sys.argv:
         state = queue_state("episodes/" + slug)
         if state in ("posted", "built", "blocked"):

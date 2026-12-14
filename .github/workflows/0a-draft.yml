@@ -83,6 +83,7 @@ jobs:
           case "$rc" in
             75) echo gemini_quota > "$RUNNER_TEMP/gate"; exit "$rc" ;;
             76) echo subject_facts > "$RUNNER_TEMP/gate"; exit "$rc" ;;
+            77) echo precheck > "$RUNNER_TEMP/gate"; exit "$rc" ;;
             0) ;;
             *) exit "$rc" ;;
           esac
@@ -136,6 +137,10 @@ jobs:
             sources) REASON='A fact rests on fewer than two publishers' ;;
             photos) REASON='No licensed photo matched the episode' ;;
             subject_facts) REASON='Seed does not document a change over time' ;;
+            precheck)
+              # The seed failed the free structural check before any model call, so nothing was spent.
+              REASON='Seed cannot pass the gates: fewer than two facts about people, or more than one bare measurement'
+              STOP=written ;;;
             gemini_quota)
               REASON='Gemini writer hit a quota or rate limit (HTTP 429); not a script rejection'
               printf '%s\n' "$REASON" >> "$GITHUB_STEP_SUMMARY"
