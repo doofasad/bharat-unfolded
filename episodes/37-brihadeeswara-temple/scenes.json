@@ -1,6 +1,6 @@
 [
  {
-  "photo": "brihadisvara_temple_thanjavur_tamil_nadu.jpg",
+  "photo": "nandi_in_tanjore.png",
   "kb": {
    "z0": 1.0,
    "z1": 1.18,
@@ -10,7 +10,7 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "फ़ोटो: Matthew T Rader (CC BY-SA 4.0)",
+  "credit": "फ़ोटो: University of Edinburgh (CC BY 3.0)",
   "overlay": {
    "type": "title",
    "main": "बृहदीश्वर मंदिर",
@@ -18,7 +18,7 @@
   }
  },
  {
-  "photo": "brihadeeswara_temple_thanjavur.jpg",
+  "photo": "brihadeeswara_temple_thanjavur.png",
   "kb": {
    "z0": 1.18,
    "z1": 1.02,
@@ -28,7 +28,7 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "फ़ोटो: Jayadev Sai Challa (CC BY-SA 4.0)",
+  "credit": "फ़ोटो: University of Edinburgh (CC BY 3.0)",
   "overlay": {
    "type": "counters",
    "items": [
@@ -52,7 +52,7 @@
   }
  },
  {
-  "photo": "brihadeeswarar_temple_3482.jpg",
+  "photo": "where_stone_speaks_history_the_timeless_carvings_of_brihadis.jpg",
   "kb": {
    "z0": 1.02,
    "z1": 1.16,
@@ -62,10 +62,10 @@
    "ty": 0.52
   },
   "dim": 45,
-  "credit": "फ़ोटो: Vengolis (CC BY-SA 4.0)"
+  "credit": "फ़ोटो: Thamil.exe (CC0)"
  },
  {
-  "photo": "brihadisvara_temple_thanjavur_tamil_nadu.jpg",
+  "photo": "brihadeeswara_temple_thanjavur.png",
   "kb": {
    "z0": 1.14,
    "z1": 1.02,
@@ -75,10 +75,10 @@
    "ty": 0.56
   },
   "dim": 45,
-  "credit": "फ़ोटो: Matthew T Rader (CC BY-SA 4.0)"
+  "credit": "फ़ोटो: University of Edinburgh (CC BY 3.0)"
  },
  {
-  "photo": "brihadeeswara_temple_thanjavur.jpg",
+  "photo": "where_stone_speaks_history_the_timeless_carvings_of_brihadis.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.18,
@@ -88,10 +88,10 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "फ़ोटो: Jayadev Sai Challa (CC BY-SA 4.0)"
+  "credit": "फ़ोटो: Thamil.exe (CC0)"
  },
  {
-  "photo": "brihadeeswarar_temple_3482.jpg",
+  "photo": "1010_ce_brihadishwara_shiva_temple_courtyard_built_by_rajara.jpg",
   "kb": {
    "z0": 1.18,
    "z1": 1.02,
@@ -101,10 +101,10 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "फ़ोटो: Vengolis (CC BY-SA 4.0)"
+  "credit": "फ़ोटो: Richard Mortel from Riyadh, Saudi Arabia (CC BY 2.0)"
  },
  {
-  "photo": "brihadisvara_temple_thanjavur_tamil_nadu.jpg",
+  "photo": "where_stone_speaks_history_the_timeless_carvings_of_brihadis.jpg",
   "kb": {
    "z0": 1.02,
    "z1": 1.16,
@@ -114,14 +114,14 @@
    "ty": 0.52
   },
   "dim": 45,
-  "credit": "फ़ोटो: Matthew T Rader (CC BY-SA 4.0)",
+  "credit": "फ़ोटो: Thamil.exe (CC0)",
   "overlay": {
    "type": "stamp",
    "text": "इतिहास"
   }
  },
  {
-  "photo": "brihadeeswara_temple_thanjavur.jpg",
+  "photo": "1010_ce_brihadishwara_shiva_temple_courtyard_built_by_rajara.jpg",
   "kb": {
    "z0": 1.14,
    "z1": 1.02,
@@ -131,10 +131,10 @@
    "ty": 0.56
   },
   "dim": 45,
-  "credit": "फ़ोटो: Jayadev Sai Challa (CC BY-SA 4.0)"
+  "credit": "फ़ोटो: Richard Mortel from Riyadh, Saudi Arabia (CC BY 2.0)"
  },
  {
-  "photo": "brihadisvara_temple_thanjavur_tamil_nadu.jpg",
+  "photo": "1010_ce_brihadishwara_shiva_temple_courtyard_built_by_rajara.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.08,
@@ -143,6 +143,7 @@
    "tx": 0.5,
    "ty": 0.45
   },
-  "end_card": true
+  "end_card": true,
+  "credit": "फ़ोटो: Richard Mortel from Riyadh, Saudi Arabia (CC BY 2.0)"
  }
 ]

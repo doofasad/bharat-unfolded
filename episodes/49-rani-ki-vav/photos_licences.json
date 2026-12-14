@@ -1,35 +1,5 @@
 [
  {
-  "file": "rani_ki_vav_patan_wlm22_02891.jpg",
-  "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Rani_Ki_Vav_Patan_WLM22-02891.jpg/1920px-Rani_Ki_Vav_Patan_WLM22-02891.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "commons_page": "https://commons.wikimedia.org/wiki/File:Rani_Ki_Vav_Patan_WLM22-02891.jpg",
-  "creator": "Schwiki",
-  "licence": "CC BY-SA 4.0",
-  "attribution": "Schwiki (CC BY-SA 4.0), Wikimedia Commons",
-  "downloaded_at": "2026-12-13T12:50:10Z",
-  "sha256": "2e4f57949e50586f96fa2af1a94f2122311dedbdf45f748da466fcae760492b7"
- },
- {
-  "file": "rani_ki_vav_patan_wlm22_02879.jpg",
-  "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Rani_Ki_Vav_patan_WLM22-02879.jpg/1920px-Rani_Ki_Vav_patan_WLM22-02879.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "commons_page": "https://commons.wikimedia.org/wiki/File:Rani_Ki_Vav_patan_WLM22-02879.jpg",
-  "creator": "Schwiki",
-  "licence": "CC BY-SA 4.0",
-  "attribution": "Schwiki (CC BY-SA 4.0), Wikimedia Commons",
-  "downloaded_at": "2026-12-13T12:50:15Z",
-  "sha256": "08c452f7deb1ac8e6f292eda5b47e8ca9e6617314aebb8062acbb17070d13908"
- },
- {
-  "file": "rani_ki_vav_queen_s_stepwell_patan_gujar.jpg",
-  "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Rani_ki_Vav_%28Queen%27s_stepwell%29%2C_Patan%2C_Gujarat.jpg/1920px-Rani_ki_Vav_%28Queen%27s_stepwell%29%2C_Patan%2C_Gujarat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "commons_page": "https://commons.wikimedia.org/wiki/File:Rani_ki_Vav_%28Queen%27s_stepwell%29%2C_Patan%2C_Gujarat.jpg",
-  "creator": "Taru23",
-  "licence": "CC BY-SA 4.0",
-  "attribution": "Taru23 (CC BY-SA 4.0), Wikimedia Commons",
-  "downloaded_at": "2026-12-13T12:50:20Z",
-  "sha256": "f159345a0480bbc832e584064dbcb1af518f3f1cee3ce5b1324858823ff3126e"
- },
- {
   "file": "rani_ki_vav_sculptures_first_level.jpg",
   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/GJA25-51-Rani_ki_vav_Sculptures_on_right_at_first_level_down.jpg/1920px-GJA25-51-Rani_ki_vav_Sculptures_on_right_at_first_level_down.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "commons_page": "https://commons.wikimedia.org/wiki/File:GJA25-51-Rani_ki_vav_Sculptures_on_right_at_first_level_down.jpg",
@@ -88,5 +58,38 @@
   "attribution": "Bernard Gagnon (CC0), Wikimedia Commons",
   "downloaded_at": "2026-12-13T12:50:52Z",
   "sha256": "2aa69355f265dfff5b7e69554ed94dd8b679e5fd45a7cec2e86e0c161148d465"
+ },
+ {
+  "file": "india_rani_ki_vav_magnificient_stepwell_39311611660.jpg",
+  "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/India-Rani_Ki_Vav-Magnificient_stepwell_%2839311611660%29.jpg/1920px-India-Rani_Ki_Vav-Magnificient_stepwell_%2839311611660%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:India-Rani_Ki_Vav-Magnificient_stepwell_(39311611660).jpg",
+  "creator": "Güldem Üstün from Istanbul, TURKEY",
+  "licence": "CC BY 2.0",
+  "attribution": "Güldem Üstün from Istanbul, TURKEY (CC BY 2.0), Wikimedia Commons",
+  "source": "Wikimedia Commons",
+  "downloaded_at": "2026-12-14T10:55:00+05:30",
+  "sha256": "390d91b50c1f07d7be4f836234abc3699253569cf46545d43fd055248989ec2f"
+ },
+ {
+  "file": "a_view_of_rani_ki_vav.jpg",
+  "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/A_view_of_Rani_Ki_Vav.jpg/1920px-A_view_of_Rani_Ki_Vav.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:A_view_of_Rani_Ki_Vav.jpg",
+  "creator": "xiquinhosilva",
+  "licence": "CC BY 2.0",
+  "attribution": "xiquinhosilva (CC BY 2.0), Wikimedia Commons",
+  "source": "Wikimedia Commons",
+  "downloaded_at": "2026-12-14T10:55:00+05:30",
+  "sha256": "597b473f842b90037f2e5e80cef1a8d88fa3dc653c926798a93af0e16d260130"
+ },
+ {
+  "file": "gja25_72_rani_ki_vav_top_view_of_the_last_chamber_which_is_t.jpg",
+  "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/GJA25-72-Rani_ki_vav_top_view_of_the_last_chamber_which_is_the_well.jpg/1920px-GJA25-72-Rani_ki_vav_top_view_of_the_last_chamber_which_is_the_well.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:GJA25-72-Rani_ki_vav_top_view_of_the_last_chamber_which_is_the_well.jpg",
+  "creator": "VasuVR",
+  "licence": "CC BY 4.0",
+  "attribution": "VasuVR (CC BY 4.0), Wikimedia Commons",
+  "source": "Wikimedia Commons",
+  "downloaded_at": "2026-12-14T10:55:00+05:30",
+  "sha256": "369eae3a5cea3538b34c8f79c21941666d4a72ba72f8cbaa780f028f476e11f9"
  }
 ]
