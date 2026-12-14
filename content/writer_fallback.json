@@ -1,0 +1,12 @@
+{
+ "approved": true,
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "approved_at": "2026-12-15T02:29:09+05:30",
+ "proved_by": "9-fallback-writer-loop run 49390864466 and 49390868760",
+ "why": "Given the identical brief and facts that episode 45-living-root-bridges was written from, Groq wrote a nine line script that passed the reviewer on its first review, 541 characters, a question hook, a real change over time and a loop back to the opening. Sarvam's version also passed but reads like a report (it attributes to the Biodiversity Board and invents 'a man'), which is not the channel's voice. Gemini stays first; this is the fallback when Gemini's quota is gone.",
+ "chain": [
+  "gemini",
+  "groq"
+ ]
+}
