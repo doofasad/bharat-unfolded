@@ -1,0 +1,148 @@
+"""The taste-brief generator: N variants as JSON, from verified facts only.
+
+This is the owner's PART 1 prompt, wired to this repository's facts and to the schema the rest of
+the pipeline can parse. It does not replace the current writer: it runs beside it and writes
+variants.json, so the critic can score variants and both verdicts can be logged before anything
+switches over.
+
+Every beat carries the visual it expects, so visual_match.py can judge the two-second rule, and
+fact_ids_used, so fact_check.py can trace every number to a fact.
+
+Run: python3 tools/taste_generator.py content/topics/37-brihadeeswara-temple.json --n 3
+     python3 tools/taste_generator.py <seed> --dry-run        # prompt only, no model call
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import duel_script as DS
+
+SYSTEM = """You are the head writer of a YouTube Shorts channel about how India was built after Independence: dams, bridges, railways, ports, canals, power plants, highways, cooperatives, and the people behind them.
+
+Return JSON only, no prose, no code fences.
+
+What "good" means on this channel: stories of human stakes, not specifications. A viewer should finish feeling "I didn't know that, and I'll never look at this the same way." The tone is calm, specific and quietly awed. Pride comes from the facts, never from slogans.
+
+Story rules
+1. HOOK: the first line opens on the impossible, the human, or the contradiction. Never the name of the structure plus a superlative. Never "Did you know" or "Have you ever wondered".
+2. ONE ANCHOR: one person, one problem, or one decision. Do not tour the whole project.
+3. TENSION: at least one real cost, obstacle, failure, delay, dispute or tradeoff.
+4. TANGIBLE NUMBER: pick ONE number and make it physical. Never stack more than two numbers in a row.
+5. PAYOFF before 80% of the runtime.
+6. ENDING: the last line reframes or answers the opening line so the video loops. No sign-off, no follow ask, no moral.
+7. One idea per video.
+
+Language rules
+- Short sentences, spoken rhythm, at most about 14 words each.
+- Concrete nouns and verbs over adjectives.
+- BANNED: unbelievable, mind-blowing, incredible, shocking, game-changer, "little did they know", "but that's not all", "you won't believe", "marvel of engineering", "testament to".
+- No political party names, no leader worship, no us-versus-them framing. Credit engineers, workers, villagers and officials by name only if the facts name them.
+
+Visual rules
+- Every beat needs a visual that literally matches the line: a specific photograph, map, diagram, before/after or person. Name what is on screen, never "generic India" or "the project".
+- No shot may hold longer than three seconds without a visible change.
+- On-screen text is at most four words, and each caption must be a phrase a person could say in one breath.
+
+Output format: a single JSON object with key "variants", an array of {{n}} objects:
+{"id":1,"hook_type":"impossible|human|contradiction|before_after|stakes","anchor":"...","tension":"...",
+ "tangible_number":{"raw":"...","framed_as":"...","source_fact_id":"..."},
+ "beats":[{"t_start":0.0,"t_end":2.5,"narration":"...","visual":"...",
+           "visual_source":"archival|map|diagram|before_after|footage|generated",
+           "on_screen_text":"... or null","fact_ids_used":["f1"]}],
+ "loop_note":"..."}
+Make the variants meaningfully different in hook type and anchor, not reworded."""
+
+
+def facts_block(seed):
+    rows = []
+    for i, f in enumerate(seed.get("facts") or [], 1):
+        pubs = ", ".join(sorted({(s.get("publisher") or s.get("url") or "") for s in (f.get("sources") or [])}))
+        rows.append("f%d: %s%s  [sources: %s]"
+                    % (i, f.get("claim", ""),
+                       (" = " + str(f.get("value")) + " " + (f.get("unit") or "")).rstrip() if f.get("value") else "",
+                       pubs or "none"))
+    return "\n".join(rows)
+
+
+def user_prompt(seed, n, seconds=40):
+    return ("TOPIC: %s\nANGLE: %s\n\nVERIFIED FACTS (use ONLY these; do not add any figure, date or name not listed here):\n%s\n\n"
+            "TARGET LENGTH: %d seconds (about %d words of narration).\nNUMBER OF VARIANTS: %d\n\n"
+            "Write the variants now as the JSON object described."
+            % (seed.get("title_main") or seed.get("title", ""), seed.get("angle", ""),
+               facts_block(seed), seconds, int(seconds * 2.4), n))
+
+
+BEAT_KEYS = ("t_start", "t_end", "narration", "visual", "visual_source", "on_screen_text", "fact_ids_used")
+
+
+def validate(obj, facts):
+    """Every rule that can be checked without a model. Returns a list of faults."""
+    faults = []
+    if not isinstance(obj, dict) or not isinstance(obj.get("variants"), list):
+        return ["no variants array"]
+    ids = {"f%d" % i for i in range(1, len(facts) + 1)}
+    for v in obj["variants"]:
+        vid = v.get("id", "?")
+        for key in ("hook_type", "anchor", "tension", "tangible_number", "beats", "loop_note"):
+            if not v.get(key):
+                faults.append("variant %s: missing %s" % (vid, key))
+        beats = v.get("beats") or []
+        if len(beats) < 5:
+            faults.append("variant %s: %d beats, too few for a 30-40s story" % (vid, len(beats)))
+        for b in beats:
+            for key in BEAT_KEYS:
+                if key not in b:
+                    faults.append("variant %s: beat missing %s" % (vid, key))
+            if not str(b.get("visual") or "").strip():
+                faults.append("variant %s: empty visual on the beat %r" % (vid, str(b.get("narration"))[:40]))
+            for fid in b.get("fact_ids_used") or []:
+                if fid not in ids:
+                    faults.append("variant %s: beat cites %s, which is not a verified fact" % (vid, fid))
+            if not b.get("fact_ids_used"):
+                faults.append("variant %s: beat cites no fact (%r)" % (vid, str(b.get("narration"))[:40]))
+        dur = (beats[-1].get("t_end", 0) - beats[0].get("t_start", 0)) if beats else 0
+        if dur and not (20 <= dur <= 70):
+            faults.append("variant %s: %.0fs long" % (vid, dur))
+    return faults
+
+
+def generate(seed, n, provider="groq"):
+    call = DS.PROVIDERS[provider]
+    text = call(SYSTEM.replace("{{n}}", str(n)), user_prompt(seed, n))
+    text = text.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-z]*\n?|```$", "", text).strip()
+    obj = json.loads(text)
+    return obj
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("seed")
+    ap.add_argument("--n", type=int, default=3)
+    ap.add_argument("--provider", default="groq", choices=sorted(DS.PROVIDERS))
+    ap.add_argument("--out", default="")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    seed = json.load(open(a.seed, encoding="utf-8"))
+    if a.dry_run:
+        print(SYSTEM.replace("{{n}}", str(a.n)))
+        print("---")
+        print(user_prompt(seed, a.n))
+        return 0
+    obj = generate(seed, a.n, a.provider)
+    faults = validate(obj, seed.get("facts") or [])
+    out = a.out or os.path.join("content", "variants", os.path.basename(a.seed))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    json.dump(obj, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("wrote %s (%d variants)" % (out, len(obj.get("variants") or [])))
+    for f in faults:
+        print("FAULT " + f)
+    return 1 if faults else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
