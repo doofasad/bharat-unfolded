@@ -17,16 +17,48 @@ Usage:
 """
 import json, math, os, subprocess, sys, tempfile, shutil
 
+def _bin(name, fallbacks):
+    found = shutil.which(name)
+    if found:
+        return found
+    for f in fallbacks:
+        if os.path.exists(f):
+            return f
+    return name
+
+
+FFMPEG = _bin("ffmpeg", ["/opt/instinct/media/bin/ffmpeg", "/usr/local/bin/ffmpeg"])
+FFPROBE = _bin("ffprobe", ["/opt/instinct/media/bin/ffprobe", "/usr/local/bin/ffprobe"])
+
 W, H, FPS = 1080, 1920, 30
 MAX_CARD = 2.5          # seconds a visual may hold
 TARGET = (40.0, 62.0)   # the series runs 45 to 60 s; a 15 s cut is a different product
-FONT = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
-# The runner has no Noto Devanagari at the system path and PIL fails with "cannot open resource".
-# The repo carries the same face in assets/fonts; use it rather than failing the build. The engine is
-# a copy of the owner's file, so this stays a two-line addition and nothing else is changed.
-if not os.path.exists(FONT):
-    FONT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                        "assets", "fonts", "NotoSansDevanagari-Bold.ttf")
+FONT_CANDIDATES = [
+    "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSansDevanagari-SemiBold.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Medium.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSansDevanagariUI-Bold.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSansDevanagariUI-Regular.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+]
+
+
+def font_path():
+    """The first Devanagari font this box actually has. A missing Noto Bold must not stop a build."""
+    for f in FONT_CANDIDATES:
+        if os.path.exists(f):
+            return f
+    try:
+        import subprocess
+        out = subprocess.run(["fc-match", "-f", "%{file}", "sans:lang=hi"],
+                             capture_output=True, text=True).stdout.strip()
+        if out and os.path.exists(out):
+            return out
+    except Exception:
+        pass
+    raise SystemExit("no Devanagari font found; install fonts-noto-devanagari")
 CAP_PX = 112             # caption size on a 1080 wide frame
 CAP_Y = 0.63            # caption band centre, as a fraction of height
 
@@ -68,20 +100,20 @@ def synth_cards(cards, workdir, audio_dir=None, tempo=0.95):
             src = next((s for s in src if os.path.exists(s)), None)
             if not src:
                 raise SystemExit("missing audio for card %d in %s" % (i, audio_dir))
-            sh('ffmpeg -y -v error -i "%s" -ar 24000 -ac 1 "%s"' % (src, raw))
+            sh(FFMPEG + ' -y -v error -i "%s" -ar 24000 -ac 1 "%s"' % (src, raw))
         else:
             gTTS(c, lang="hi").save(raw)
         p = os.path.join(workdir, "c%02d.wav" % i)
-        sh('ffmpeg -y -v error -i "%s" -filter:a atempo=%.3f -ar 24000 -ac 1 "%s"' % (raw, tempo, p))
+        sh(FFMPEG + ' -y -v error -i "%s" -filter:a atempo=%.3f -ar 24000 -ac 1 "%s"' % (raw, tempo, p))
         paths.append(p)
-        durs.append(float(sh('ffprobe -v error -show_entries format=duration -of csv=p=0 "%s"' % p).strip()))
+        durs.append(float(sh(FFPROBE + ' -v error -show_entries format=duration -of csv=p=0 "%s"' % p).strip()))
     return paths, durs
 
 
 def join_audio(paths, durs, workdir, gap=0.10):
     """Concat cards with a short breath between. Returns the joined wav and each card's window."""
     sil = os.path.join(workdir, "gap.wav")
-    sh('ffmpeg -y -v error -f lavfi -i anullsrc=r=24000:cl=mono -t %.3f "%s"' % (gap, sil))
+    sh(FFMPEG + ' -y -v error -f lavfi -i anullsrc=r=24000:cl=mono -t %.3f "%s"' % (gap, sil))
     parts, t = [], 0.0
     windows = []
     for p, d in zip(paths, durs):
@@ -93,7 +125,7 @@ def join_audio(paths, durs, workdir, gap=0.10):
         for p in parts:
             f.write("file '%s'\n" % p)
     out = os.path.join(workdir, "voice.wav")
-    sh('ffmpeg -y -v error -f concat -safe 0 -i "%s" -ar 24000 -ac 1 "%s"' % (lst, out))
+    sh(FFMPEG + ' -y -v error -f concat -safe 0 -i "%s" -ar 24000 -ac 1 "%s"' % (lst, out))
     return out, windows, t
 
 
@@ -104,7 +136,7 @@ def make_caption(text, path):
     d = ImageDraw.Draw(img)
     chosen = None
     for size in (CAP_PX, 100, 92, 84, 76):
-        font = ImageFont.truetype(FONT, size)
+        font = ImageFont.truetype(font_path(), size)
         words, lines, cur = text.split(), [], ""
         for w in words:
             trial = (cur + " " + w).strip()
@@ -118,7 +150,7 @@ def make_caption(text, path):
             chosen = (size, font, lines)
             break
     if chosen is None:
-        size, font, lines = CAP_PX, ImageFont.truetype(FONT, CAP_PX), [text]
+        size, font, lines = CAP_PX, ImageFont.truetype(font_path(), CAP_PX), [text]
         chosen = (size, font, lines)
     size, font, lines = chosen
     lh = int(size * 1.32)
@@ -169,7 +201,7 @@ def prescale(photo, workdir):
     h = hashlib.sha1(os.path.abspath(photo).encode()).hexdigest()[:10]
     out = os.path.join(workdir, "src_%s.jpg" % h)
     if not os.path.exists(out):
-        sh('ffmpeg -y -v error -i "%s" -vf "scale=2400:2400:force_original_aspect_ratio=decrease" -q:v 2 "%s"'
+        sh(FFMPEG + ' -y -v error -i "%s" -vf "scale=2400:2400:force_original_aspect_ratio=decrease" -q:v 2 "%s"'
            % (photo, out))
     return out
 
@@ -197,10 +229,10 @@ def render_shot(shot, out, workdir, cap=None):
     zp = ("zoompan=z='%s':x='%s':y='%s':d=%d:s=%dx%d:fps=%d" % (z, x, y, frames, W, H, FPS))
     if cap:
         fc = "[0:v]%s[bg];[bg][1:v]overlay=0:0,format=yuv420p[v]" % zp
-        cmd = ('ffmpeg -y -v error -loop 1 -i "%s" -loop 1 -i "%s" -filter_complex "%s" -map "[v]" '
+        cmd = (FFMPEG + ' -y -v error -loop 1 -i "%s" -loop 1 -i "%s" -filter_complex "%s" -map "[v]" '
                '-t %.3f -r %d -c:v libx264 -preset ultrafast -crf 18 "%s"') % (pre, cap, fc, dur, FPS, out + ".tmp.mp4")
     else:
-        cmd = ('ffmpeg -y -v error -loop 1 -i "%s" -vf "%s,format=yuv420p" -t %.3f -r %d '
+        cmd = (FFMPEG + ' -y -v error -loop 1 -i "%s" -vf "%s,format=yuv420p" -t %.3f -r %d '
                '-c:v libx264 -preset ultrafast -crf 18 "%s"') % (pre, zp, dur, FPS, out + ".tmp.mp4")
     sh(cmd)
     os.replace(out + ".tmp.mp4", out)
@@ -212,9 +244,10 @@ def render(episode, workdir):
     vdir = episode.get("audio_dir") or os.path.join(os.path.dirname(os.path.abspath(out_path)), ".voice")
     os.makedirs(vdir, exist_ok=True)
     have = all(os.path.exists(os.path.join(vdir, "c%02d.wav" % i)) for i in range(len(cards)))
+    real_voice = bool(episode.get("audio_dir"))
     if have:
         paths = [os.path.join(vdir, "c%02d.wav" % i) for i in range(len(cards))]
-        durs = [float(sh('ffprobe -v error -show_entries format=duration -of csv=p=0 "%s"' % p).strip())
+        durs = [float(sh(FFPROBE + ' -v error -show_entries format=duration -of csv=p=0 "%s"' % p).strip())
                 for p in paths]
     else:
         paths, durs = synth_cards(cards, vdir)
@@ -237,17 +270,18 @@ def render(episode, workdir):
         for i in range(len(shots)):
             f.write("file '%s'\n" % os.path.join(workdir, "s%02d.mp4" % i))
     base = os.path.join(workdir, "base.mp4")
-    sh('ffmpeg -y -v error -f concat -safe 0 -i "%s" -c copy "%s"' % (lst, base))
-    sh('ffmpeg -y -v error -i "%s" -i "%s" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 128k '
+    sh(FFMPEG + ' -y -v error -f concat -safe 0 -i "%s" -c copy "%s"' % (lst, base))
+    sh(FFMPEG + ' -y -v error -i "%s" -i "%s" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 128k '
        '-shortest -movflags +faststart "%s"' % (base, voice, out_path))
-    return {"cards": cards, "shots": shots, "windows": windows, "total": total, "out": out_path}
+    return {"cards": cards, "shots": shots, "windows": windows, "total": total, "out": out_path,
+            "voice_source": "audio_dir" if real_voice else "test_voice"}
 
 
 # ---------------------------------------------------------------- gates
 def frames_of(video, workdir, fps=12, scale="180:320"):
     d = os.path.join(workdir, "frames")
     shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
-    sh('ffmpeg -y -v error -i "%s" -vf scale=%s -r %d "%s/%%04d.png"' % (video, scale, fps, d))
+    sh(FFMPEG + ' -y -v error -i "%s" -vf scale=%s -r %d "%s/%%04d.png"' % (video, scale, fps, d))
     return d, fps
 
 
@@ -279,6 +313,7 @@ def gate(video, workdir, voice_factor=1.0):
     target = TARGET
     res["duration_s"] = round(dur, 1)
     res["est_seconds"] = round(dur * voice_factor, 1)
+    res["voice_factor_applied"] = voice_factor
     res["pass"] = (res["first_frame_luma"] >= 40 and black == 0
                    and target[0] <= dur * voice_factor <= target[1]
                    and res["motion_first_second"] >= 3
@@ -316,11 +351,7 @@ def main(argv):
         work = ep.get("build_dir") or os.path.join(os.path.dirname(os.path.abspath(argv[2])), ".build")
         os.makedirs(work, exist_ok=True)
         info = render(ep, work)
-        # voice_factor projects a placeholder render onto the real voice. When the build used the
-        # real voice (audio_dir with the Sarvam files), the measured duration IS the real duration and
-        # multiplying it again counts the same correction twice: a 54.1 s cut of a 40 to 62 s target
-        # was failed as 37.9 s on 15 Dec 2026. Judge what was measured.
-        factor = 1.0 if ep.get("audio_dir") else ep.get("voice_factor", 1.0)
+        factor = ep.get("voice_factor", 1.0) if info["voice_source"] == "test_voice" else 1.0
         g = gate(ep["out"], work, factor)
         info.pop("shots")
         print(json.dumps({"episode": argv[2], "render": info, "gate": g}, indent=1, ensure_ascii=False))
