@@ -67,7 +67,11 @@ def main():
                           "narration": lines[n] if n < len(lines) else "",
                           "visual": scenes[i].get("visual") or "the photograph on screen",
                           "visual_source": "archival", "on_screen_text": None,
-                          "fact_ids_used": scenes[i].get("fact_ids_used") or ["f1"]})
+                          # The shipped script was written from the whole fact set, so every
+                          # verified fact is citable for it. Naming one would fail it for a fact it
+                          # was entitled to use, which is an artefact of the comparison, not a fault.
+                          "fact_ids_used": scenes[i].get("fact_ids_used") or
+                                           ["f%d" % k for k in range(1, len(facts) + 1)]})
             t += dur
         obj = {"variants": [{"id": 0, "hook_type": "as_shipped", "anchor": seed.get("angle", ""),
                              "tension": "", "tangible_number": {"raw": ""}, "beats": beats,
