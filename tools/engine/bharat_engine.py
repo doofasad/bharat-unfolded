@@ -20,6 +20,11 @@ import json, math, os, subprocess, sys, tempfile, shutil
 W, H, FPS = 1080, 1920, 30
 MAX_CARD = 2.5          # seconds a visual may hold
 FONT = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
+# The runner has no Noto Devanagari in that path, and PIL fails with "cannot open resource" when the
+# font is missing. The repo carries the same face in assets/fonts, so use that instead of failing.
+if not os.path.exists(FONT):
+    FONT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                        "assets", "fonts", "NotoSansDevanagari-Bold.ttf")
 CAP_PX = 112             # caption size on a 1080 wide frame
 CAP_Y = 0.63            # caption band centre, as a fraction of height
 
