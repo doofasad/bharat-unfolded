@@ -1,0 +1,36 @@
+{
+ "seed": "42-chand-baori",
+ "critic": {
+  "hard_fails": [
+   {
+    "variant_id": 1,
+    "reasons": [
+     "line 4: 'कीं' looks like a misspelling of कथं/कलं/किं ('इंजीनियरों ने पत्थर की सुदृढ़ रचना से दीवारे')",
+     "line 5: 'यहाँ' looks like a misspelling of आहाँ/इहाँ/ईहाँ ('हर साल गर्मी में लोग यहाँ आते हैं, क्योंकि न')",
+     "line 6: 'बावजूद' is not a Hindi word ('इतनी गहराई के बावजूद जल स्तर कभी‑कभी दो मीटर')",
+     "line 7: 'वीं' looks like a misspelling of घीं/दीं/वयं ('यह 8वीं‑9वीं सदी की कृति है, राजा चंदा के ना')",
+     "line 7: 'वीं' looks like a misspelling of घीं/दीं/वयं ('यह 8वीं‑9वीं सदी की कृति है, राजा चंदा के ना')",
+     "line 8: 'सीढ़ियाँ' looks like a misspelling of सीढ़ियां ('तो नीचे उतरते ही वही सवाल दोहराता है— कैसे 3')"
+    ]
+   },
+   {
+    "variant_id": 2,
+    "reasons": [
+     "line 5: 'यहाँ' looks like a misspelling of आहाँ/इहाँ/ईहाँ ('हर कदम पर ठंडा पानी मिलता, इसलिए गर्मियों मे')",
+     "line 6: 'बवेर' looks like a misspelling of पवेर/बखेर/बटेर ('बवेर का निर्माण 8वीं‑9वीं सदी में राजा चंदा ')",
+     "line 6: 'वीं' looks like a misspelling of घीं/दीं/वयं ('बवेर का निर्माण 8वीं‑9वीं सदी में राजा चंदा ')",
+     "line 6: 'वीं' looks like a misspelling of घीं/दीं/वयं ('बवेर का निर्माण 8वीं‑9वीं सदी में राजा चंदा ')"
+    ]
+   }
+  ],
+  "scores": [],
+  "ranking": [],
+  "decision": "REGENERATE",
+  "shared_weakness": "every variant broke a hard fail; the writer is inventing facts or hyping",
+  "pass_mark": 28
+ },
+ "old_reviewer": {
+  "verdict": "pass",
+  "score": 92
+ }
+}
