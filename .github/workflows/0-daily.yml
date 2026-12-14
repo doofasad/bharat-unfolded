@@ -253,6 +253,14 @@ jobs:
           python3 tools/frame_gate.py "${{ steps.pick.outputs.episode }}" 2>&1 | tee "$RUNNER_TEMP/gate_out.txt"
           rm -f "$RUNNER_TEMP/gate"
 
+      - name: Visual match (warning only)
+        # The owner's taste brief: every narration beat needs a visual cue within 2 seconds that
+        # matches the line. It ships as a warning first, so what it would reject is logged against
+        # real episodes before it is allowed to block one.
+        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
+        continue-on-error: true
+        run: python3 tools/visual_match.py "${{ steps.pick.outputs.episode }}"
+
       - name: Record a completed build
         if: steps.pick.outputs.episode != ''
         run: bash tools/checkpoint.sh "${{ steps.pick.outputs.episode }}" built
