@@ -217,6 +217,12 @@ def cli():
             # spend (12 Tehri Dam, 13 Dec 2026). A refused episode is blocked with its own reason
             # rather than skipped quietly, and the next candidate is tried.
             held = post_hold(e['dir'])
+            # A manual build-only dispatch (post=no, force=yes) may build a held episode: the hold
+            # is about publishing, and reviewing a rebuild is how a hold gets lifted. Scheduled
+            # runs never set this, so nothing that could post gains a way around a hold.
+            if held and os.environ.get("ALLOW_HELD") == "1":
+                print('%s: post held (%s), building anyway for review' % (e['dir'], held), file=sys.stderr)
+                held = None
             if held:
                 # A post hold is a decision about this episode's images or its owner's answer, so
                 # building it would spend a voice and a render to arrive at a refused post.

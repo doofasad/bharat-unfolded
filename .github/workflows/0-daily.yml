@@ -138,6 +138,9 @@ jobs:
         id: pick
         env:
           REQUESTED_EPISODE: ${{ inputs.episode }}
+          # A manual build-only dispatch may build a post-held episode so a rebuild can be
+          # reviewed. Nothing that can publish gets this.
+          ALLOW_HELD: ${{ (inputs.post == 'no' && inputs.force == 'yes') && '1' || '0' }}
         run: |
           set +e
           if [ -f content/HOLD ]; then exit 0; fi
