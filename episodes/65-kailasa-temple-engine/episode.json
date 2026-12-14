@@ -1,0 +1,105 @@
+{
+ "slug": "kailasa-temple",
+ "title": "Kailasa Temple: Carved From One Rock | Bharat Unfolded #Shorts",
+ "why_watch": "A temple that was never built. It was cut out of a mountain from the top down, and frame one shows it standing inside the pit it was carved from, so the question lands before a word is spoken.",
+ "facts_checked": true,
+ "target_seconds": [
+  45,
+  60
+ ],
+ "facts": [
+  "vertical excavation, carved top-down from a single rock (Wikipedia citing Michell; LiveHistory India)",
+  "8th century, Rashtrakuta king Krishna I, 756-773 (Wikipedia)",
+  "Cave 16 of 34 caves at Ellora, spread over 2 km of basalt cliff (UNESCO)",
+  "32.6 m above the courtyard (Wikipedia citing Michell)",
+  "courtyard 82 x 46 m (Wikipedia citing UNESCO periodic report)",
+  "three-storeyed arcades, elephants carved at the base, Ramayana and Mahabharata panels, Ravana shaking Kailasa (Wikipedia)",
+  "Dhavalikar's estimate: 250 labourers, about 5.5 years (Wikipedia citing Dhavalikar 1982) - attributed as an estimate in the script",
+  "Ellora is a UNESCO World Heritage site (UNESCO)",
+  "Ellora caves span A.D. 600-1000 and include Buddhist, Hindu and Jain monuments (UNESCO)",
+  "temple dedicated to Shiva, Nandi mandapa in front (Wikipedia)",
+  "Ravana shaking Kailasa relief is considered one of the finest pieces of Indian art (Wikipedia citing Dhavalikar)"
+ ],
+ "script": [
+  "यह मंदिर बनाया नहीं गया।",
+  "पहाड़ से काटा गया।",
+  "एक ही चट्टान से।",
+  "ऊपर से नीचे।",
+  "पहले छत, फिर दीवारें।",
+  "आठवीं सदी में।",
+  "राष्ट्रकूट राजा कृष्ण ने बनवाया।",
+  "यह एलोरा की गुफा 16 है।",
+  "एलोरा में 34 गुफाएँ हैं।",
+  "बौद्ध, हिंदू और जैन।",
+  "ये गुफाएँ 600 से 1000 ईस्वी की हैं।",
+  "पत्थर बेसाल्ट है।",
+  "मंदिर 32.6 मीटर ऊँचा है।",
+  "आँगन 82 गुणा 46 मीटर।",
+  "चारों ओर तीन मंजिला गलियारे।",
+  "यह शिव को समर्पित है।",
+  "सामने नंदी बैल बैठा है।",
+  "नीचे हाथी मंदिर उठाए दिखते हैं।",
+  "दीवारों पर रामायण और महाभारत।",
+  "रावण कैलाश पर्वत उठाता हुआ।",
+  "रावण की मूर्ति सबसे प्रसिद्ध है।",
+  "गलियारों में देवताओं की मूर्तियाँ।",
+  "कोई मशीन नहीं थी।",
+  "इतिहासकारों का अनुमान: 250 मजदूर।",
+  "और लगभग साढ़े पाँच साल।",
+  "आज यह विश्व धरोहर है।",
+  "पत्थर के अंदर छुपा एक मंदिर।"
+ ],
+ "photos": [
+  {
+   "path": "photos/Kailasa_temple_overview__Ellora.jpg",
+   "author": "Ms Sarah Welch",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kailasa_temple_overview,_Ellora.jpg"
+  },
+  {
+   "path": "photos/Ellora_Cave_16_Kailasa_Temple.jpg",
+   "author": "Shishirdasika",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ellora_Cave_16_Kailasa_Temple.jpg"
+  },
+  {
+   "path": "photos/Kailasa_Ellora.jpg",
+   "author": "Shishirdasika",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kailasa_Ellora.jpg"
+  },
+  {
+   "path": "photos/Courtyard_and_Mahabharata_Reliefs_at_the_Kailasa_Temple__Ellora_01.jpg",
+   "author": "Rohit Sharma",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Courtyard_and_Mahabharata_Reliefs_at_the_Kailasa_Temple,_Ellora_01.jpg"
+  },
+  {
+   "path": "photos/Ellora_Caves__India__Majestic_Kailasa_Temple.jpg",
+   "author": "Vyacheslav Argenberg",
+   "licence": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ellora_Caves,_India,_Majestic_Kailasa_Temple.jpg"
+  },
+  {
+   "path": "photos/Ellora_Caves__India__Kailasa_Temple.jpg",
+   "author": "Vyacheslav Argenberg",
+   "licence": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ellora_Caves,_India,_Kailasa_Temple.jpg"
+  },
+  {
+   "path": "photos/Kailasa_Temple__Ellora__Aurangabad__Maharashtra__India_2018.jpg",
+   "author": "WISDOMurali",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kailasa_Temple,_Ellora,_Aurangabad,_Maharashtra,_India_(2018).jpg"
+  },
+  {
+   "path": "photos/Ellora_Caves__India__Kailasanatha_Temple_2.jpg",
+   "author": "Vyacheslav Argenberg",
+   "licence": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ellora_Caves,_India,_Kailasanatha_Temple_2.jpg"
+  }
+ ],
+ "out": "kailasa-temple.mp4",
+ "voice_factor": 0.7,
+ "audio_dir": "voice"
+}

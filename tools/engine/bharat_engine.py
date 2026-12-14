@@ -19,12 +19,8 @@ import json, math, os, subprocess, sys, tempfile, shutil
 
 W, H, FPS = 1080, 1920, 30
 MAX_CARD = 2.5          # seconds a visual may hold
+TARGET = (40.0, 62.0)   # the series runs 45 to 60 s; a 15 s cut is a different product
 FONT = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
-# The runner has no Noto Devanagari in that path, and PIL fails with "cannot open resource" when the
-# font is missing. The repo carries the same face in assets/fonts, so use that instead of failing.
-if not os.path.exists(FONT):
-    FONT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                        "assets", "fonts", "NotoSansDevanagari-Bold.ttf")
 CAP_PX = 112             # caption size on a 1080 wide frame
 CAP_Y = 0.63            # caption band centre, as a fraction of height
 
@@ -160,15 +156,26 @@ def plan_shots(cards, photos, windows):
     return shots
 
 
-def render_shot(shot, out, workdir):
-    d, dur = shot["dur"], shot["dur"]
+def prescale(photo, workdir):
+    """One decode per photograph, not one per shot: the source JPEGs are 5000 px wide and decoding
+    them forty times is what made a long episode take two minutes."""
+    import hashlib
+    h = hashlib.sha1(os.path.abspath(photo).encode()).hexdigest()[:10]
+    out = os.path.join(workdir, "src_%s.jpg" % h)
+    if not os.path.exists(out):
+        sh('ffmpeg -y -v error -i "%s" -vf "scale=2400:2400:force_original_aspect_ratio=decrease" -q:v 2 "%s"'
+           % (photo, out))
+    return out
+
+
+def render_shot(shot, out, workdir, cap=None):
+    dur = shot["dur"]
     cx, cy, zoom = shot["crop"]
-    src = shot["photo"]
-    # pre-scale so the 9:16 crop is 2160x3840, then zoompan for motion
-    pre = os.path.join(workdir, "pre_%s" % os.path.basename(out).replace(".mp4", ".png"))
-    sh(('ffmpeg -y -v error -i "%s" -vf "scale=1620:2880:force_original_aspect_ratio=increase,'
-        'crop=1620:2880:(iw-1620)*%.3f:(ih-2880)*%.3f" "%s"') % (src, cx, cy, pre))
-    frames = max(2, int(round(d * FPS)))
+    src = prescale(shot["photo"], workdir)
+    pre = os.path.join(workdir, "pre_%s.png" % os.path.basename(out).replace(".mp4", ""))
+    sh(('ffmpeg -y -v error -i "%s" -vf "scale=1350:2400:force_original_aspect_ratio=increase,'
+        'crop=1350:2400:(iw-1350)*%.3f:(ih-2400)*%.3f" "%s"') % (src, cx, cy, pre))
+    frames = max(2, int(round(dur * FPS)))
     if shot["motion"] == "in":
         z = "1+0.12*on/%d" % (frames - 1)
         x, y = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
@@ -181,45 +188,53 @@ def render_shot(shot, out, workdir):
     else:
         z = "1.10"
         x, y = "(iw-iw/zoom)*on/%d" % (frames - 1), "ih/2-(ih/zoom/2)"
-    sh(('ffmpeg -y -v error -loop 1 -i "%s" -vf "zoompan=z=\'%s\':x=\'%s\':y=\'%s\':d=%d:s=%dx%d:fps=%d,'
-        'format=yuv420p" -t %.3f -r %d -c:v libx264 -preset veryfast -crf 18 "%s"')
-       % (pre, z, x, y, frames, W, H, FPS, dur, FPS, out))
+    zp = ("zoompan=z='%s':x='%s':y='%s':d=%d:s=%dx%d:fps=%d" % (z, x, y, frames, W, H, FPS))
+    if cap:
+        fc = "[0:v]%s[bg];[bg][1:v]overlay=0:0,format=yuv420p[v]" % zp
+        cmd = ('ffmpeg -y -v error -loop 1 -i "%s" -loop 1 -i "%s" -filter_complex "%s" -map "[v]" '
+               '-t %.3f -r %d -c:v libx264 -preset ultrafast -crf 18 "%s"') % (pre, cap, fc, dur, FPS, out + ".tmp.mp4")
+    else:
+        cmd = ('ffmpeg -y -v error -loop 1 -i "%s" -vf "%s,format=yuv420p" -t %.3f -r %d '
+               '-c:v libx264 -preset ultrafast -crf 18 "%s"') % (pre, zp, dur, FPS, out + ".tmp.mp4")
+    sh(cmd)
+    os.replace(out + ".tmp.mp4", out)
 
 
 def render(episode, workdir):
     cards = cards_from_script(episode["script"])
-    paths, durs = synth_cards(cards, workdir, episode.get("audio_dir"))
+    out_path = episode["out"]
+    vdir = episode.get("audio_dir") or os.path.join(os.path.dirname(os.path.abspath(out_path)), ".voice")
+    os.makedirs(vdir, exist_ok=True)
+    have = all(os.path.exists(os.path.join(vdir, "c%02d.wav" % i)) for i in range(len(cards)))
+    if have:
+        paths = [os.path.join(vdir, "c%02d.wav" % i) for i in range(len(cards))]
+        durs = [float(sh('ffprobe -v error -show_entries format=duration -of csv=p=0 "%s"' % p).strip())
+                for p in paths]
+    else:
+        paths, durs = synth_cards(cards, vdir)
     voice, windows, total = join_audio(paths, durs, workdir)
     photos = [p["path"] for p in episode["photos"]]
     shots = plan_shots(cards, photos, windows)
-    for i, s in enumerate(shots):
-        render_shot(s, os.path.join(workdir, "s%02d.mp4" % i), workdir)
+    caps = {}
+    for i, c in enumerate(cards):
+        p = os.path.join(workdir, "cap%02d.png" % i)
+        make_caption(c, p)
+        caps[c] = p
+    jobs = [(s, os.path.join(workdir, "s%02d.mp4" % i), workdir, caps[s["card"]])
+            for i, s in enumerate(shots)]
+    for j in jobs:
+        if os.path.exists(j[1]) and os.path.getsize(j[1]) > 10000:
+            continue
+        render_shot(*j)
     lst = os.path.join(workdir, "shots.txt")
     with open(lst, "w") as f:
         for i in range(len(shots)):
             f.write("file '%s'\n" % os.path.join(workdir, "s%02d.mp4" % i))
     base = os.path.join(workdir, "base.mp4")
     sh('ffmpeg -y -v error -f concat -safe 0 -i "%s" -c copy "%s"' % (lst, base))
-
-    caps = []
-    for i, (c, (s, e)) in enumerate(zip(cards, windows)):
-        p = os.path.join(workdir, "cap%02d.png" % i)
-        make_caption(c, p)
-        caps.append((p, s, e))
-    filt, last = [], "[0:v]"
-    for i, (p, s, e) in enumerate(caps):
-        nxt = "[v%d]" % i
-        filt.append("%s[%d:v]overlay=0:0:enable='between(t,%.3f,%.3f)'%s" % (last, i + 2, s, e + 0.10, nxt))
-        last = nxt
-    cmd = ["ffmpeg", "-y", "-v", "error", "-i", base, "-i", voice]
-    for p, _, _ in caps:
-        cmd += ["-i", p]
-    out = episode["out"]
-    cmd += ["-filter_complex", ";".join(filt), "-map", last, "-map", "1:a", "-shortest",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
-            "-movflags", "+faststart", out]
-    sh(" ".join('"%s"' % c if (" " in c or ";" in c or "[" in c or "=" in c) else c for c in cmd))
-    return {"cards": cards, "shots": shots, "windows": windows, "total": total, "out": out}
+    sh('ffmpeg -y -v error -i "%s" -i "%s" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 128k '
+       '-shortest -movflags +faststart "%s"' % (base, voice, out_path))
+    return {"cards": cards, "shots": shots, "windows": windows, "total": total, "out": out_path}
 
 
 # ---------------------------------------------------------------- gates
@@ -230,7 +245,7 @@ def frames_of(video, workdir, fps=12, scale="180:320"):
     return d, fps
 
 
-def gate(video, workdir):
+def gate(video, workdir, voice_factor=1.0):
     from PIL import Image, ImageChops, ImageStat
     d, fps = frames_of(video, workdir)
     files = sorted(os.listdir(d))
@@ -255,7 +270,11 @@ def gate(video, workdir):
         "longest_static_run_s": round(best / fps, 2),
         "loop_similarity": round(loop, 3),
     }
+    target = TARGET
+    res["duration_s"] = round(dur, 1)
+    res["est_seconds"] = round(dur * voice_factor, 1)
     res["pass"] = (res["first_frame_luma"] >= 40 and black == 0
+                   and target[0] <= dur * voice_factor <= target[1]
                    and res["motion_first_second"] >= 3
                    and res["seconds_per_cut"] <= MAX_CARD + 0.15
                    and res["longest_static_run_s"] <= 0.5
@@ -288,9 +307,10 @@ def main(argv):
         if not os.path.isabs(ep["out"]):
             ep["out"] = os.path.join(base, ep["out"])
         screen(ep)
-        work = tempfile.mkdtemp(prefix="be_")
+        work = ep.get("build_dir") or os.path.join(os.path.dirname(os.path.abspath(argv[2])), ".build")
+        os.makedirs(work, exist_ok=True)
         info = render(ep, work)
-        g = gate(ep["out"], work)
+        g = gate(ep["out"], work, ep.get("voice_factor", 1.0))
         info.pop("shots")
         print(json.dumps({"episode": argv[2], "render": info, "gate": g}, indent=1, ensure_ascii=False))
         return 0 if g["pass"] else 1

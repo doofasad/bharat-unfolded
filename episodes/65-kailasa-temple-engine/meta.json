@@ -1,0 +1,66 @@
+{
+ "title": "Kailasa Temple: Carved From One Rock | Bharat Unfolded #Shorts",
+ "title_main": "कैलास मंदिर",
+ "title_sub": "एलोरा",
+ "angle": "A temple that was never built: it was cut out of a basalt hill from the top down, and the courtyard it stands in is the hole the rock came from",
+ "facts": [
+  {
+   "claim": "The Kailasa temple was carved top-down out of a single rock, a vertical excavation rather than a structure built up from the ground",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora",
+     "publisher": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "claim": "It was built in the 8th century under the Rashtrakuta king Krishna I, and is Cave 16 of the 34 caves at Ellora",
+   "value": "16",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora",
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Ellora_Caves",
+     "publisher": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "claim": "Ellora is a UNESCO World Heritage site, and its caves span about AD 600 to 1000 across Buddhist, Hindu and Jain monuments",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ellora_Caves",
+     "publisher": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "claim": "Historians estimate about 250 labourers and roughly 5.5 years for the excavation, presented in the script as an estimate and not as fact",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora",
+     "publisher": "Wikipedia"
+    }
+   ]
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "engine": "bharat_engine.py, rendered from twenty-seven cards and eight photographs"
+}
