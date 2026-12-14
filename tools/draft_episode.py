@@ -19,6 +19,7 @@ import os
 import re
 import sys
 import urllib.error
+import time
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -375,12 +376,21 @@ def call_groq(system, user, max_tokens=2000):
                              system, user, max_tokens)
 
 
-def call_sarvam(system, user, max_tokens=2000):
+def call_sarvam(system, user, max_tokens=3000):
     key = os.environ.get("SARVAM_API_KEY")
     if not key:
         raise RuntimeError("SARVAM_API_KEY not set")
-    return call_openai_style(SARVAM_CHAT, key, SARVAM_MODEL, {"api-subscription-key": key},
-                             system, user, max_tokens)
+    # reasoning_effort none and 3000 tokens, because that is what the reviewer's Sarvam call uses and
+    # it works. Without them the model spent the budget reasoning and answered with null content.
+    body = {"model": SARVAM_MODEL, "temperature": 0.5, "max_tokens": max_tokens,
+            "reasoning_effort": "none",
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    req = urllib.request.Request(SARVAM_CHAT, data=json.dumps(body).encode(),
+                                 headers={"api-subscription-key": key, "Content-Type": "application/json",
+                                          "User-Agent": UA}, method="POST")
+    with urllib.request.urlopen(req, timeout=240) as r:
+        p = json.load(r)
+    return (((p.get("choices") or [{}])[0].get("message") or {}).get("content") or ""), (p.get("usage") or {})
 
 
 FALLBACKS = {"groq": (GROQ_MODEL, call_groq), "sarvam": (SARVAM_MODEL, call_sarvam)}
@@ -431,9 +441,32 @@ def ask_model(seed, feedback=None):
         try:
             text, usage = fn(*writer_prompt(seed, feedback))
         except urllib.error.HTTPError as e:
-            problems.append("%s:%s HTTP %s" % (provider, model, e.code))
-            print("writer %s hit HTTP %s; trying the next writer" % (provider, e.code), file=sys.stderr)
-            continue
+            if e.code in (429, 503):
+                # A per-minute token limit is a wait, not a reason to lose the episode: Groq allows
+                # 8k tokens a minute and one draft with its feedback crosses that on the retry.
+                waited = 0
+                for pause in (20, 40, 60):
+                    print("writer %s is rate limited (HTTP %s); waiting %ds" % (provider, e.code, pause),
+                          file=sys.stderr)
+                    time.sleep(pause)
+                    waited += pause
+                    try:
+                        text, usage = fn(*writer_prompt(seed, feedback))
+                        break
+                    except urllib.error.HTTPError as again:
+                        if again.code not in (429, 503):
+                            problems.append("%s:%s HTTP %s" % (provider, model, again.code))
+                            text = None
+                            break
+                        text = None
+                else:
+                    problems.append("%s:%s HTTP %s after %ds" % (provider, model, e.code, waited))
+            else:
+                problems.append("%s:%s HTTP %s" % (provider, model, e.code))
+                print("writer %s hit HTTP %s; trying the next writer" % (provider, e.code), file=sys.stderr)
+                continue
+            if not text:
+                continue
         except Exception as e:
             problems.append("%s:%s %s" % (provider, model, type(e).__name__))
             print("writer %s unavailable (%s); trying the next writer" % (provider, type(e).__name__),
