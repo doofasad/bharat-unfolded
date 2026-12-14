@@ -170,8 +170,14 @@ def load(path):
         return json.load(f)
 
 
+DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+
+
 def norm(text):
-    return re.sub(r"[,\s]", "", str(text))
+    # A writer may give a figure in Devanagari digits (१५) where the fact carries ASCII (15). It is
+    # the same number, so it is compared as the same number: the check is about whether the fact
+    # carries the figure, not about which glyph the writer typed.
+    return re.sub(r"[,\s]", "", str(text).translate(DEVANAGARI_DIGITS))
 
 
 def magnitude_in_words(line):
@@ -558,16 +564,24 @@ def writer_of(seed):
 
 def check_lines(seed, lines):
     bad = []
-    want = (GENERATOR_LINES, GENERATOR_LINES) if writer_of(seed) == "taste-generator" else OLD_LINES
+    generator = writer_of(seed) == "taste-generator"
+    # The closer goes on before the line count is checked. It used to go on after, so a writer that
+    # returned the eight narration lines the prompt asks for was rejected for having eight lines and
+    # then had the closer appended anyway: no writer could ever pass that order.
+    if lines and not generator:
+        if lines[-1] == CLOSER:
+            pass
+        elif CLOSER in lines:
+            lines.remove(CLOSER)
+            lines.append(CLOSER)
+        else:
+            lines.append(CLOSER)
+    want = (GENERATOR_LINES, GENERATOR_LINES) if generator else OLD_LINES
     if not want[0] <= len(lines) <= want[1]:
         if want[0] == want[1]:
             bad.append("a generator script needs exactly %d lines (no sign-off), got %d" % (want[0], len(lines)))
         else:
             bad.append("needs 9 lines (10 if the closer sits on its own line), got %d" % len(lines))
-    if lines and lines[-1] != CLOSER and writer_of(seed) != "taste-generator":
-        if CLOSER in lines:
-            lines.remove(CLOSER)
-        lines.append(CLOSER)
     if lines and len(lines[0].strip()) > 60:
         bad.append("line 1 is %d characters, the hook limit is 60: %s" % (len(lines[0].strip()), lines[0].strip()))
     if lines:
