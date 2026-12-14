@@ -42,6 +42,7 @@ def main():
     ap.add_argument("--n", type=int, default=2)
     ap.add_argument("--provider", default="groq")
     ap.add_argument("--critic_provider", default="gemini")
+    ap.add_argument("--beats", type=int, default=8)
     ap.add_argument("--episode", default="")
     a = ap.parse_args()
 
@@ -49,7 +50,7 @@ def main():
     facts = seed.get("facts") or []
     slug = os.path.basename(a.seed)[:-5]
 
-    obj = G.generate(seed, a.n, a.provider)
+    obj = G.generate(seed, a.n, a.provider, beats=a.beats)
     faults = G.validate(obj, facts)
     if faults:
         print("generator faults: %s" % "; ".join(faults[:4]))

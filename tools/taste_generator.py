@@ -72,13 +72,17 @@ def facts_block(seed):
     return "\n".join(rows)
 
 
-def user_prompt(seed, n, seconds=40):
+def user_prompt(seed, n, seconds=55, beats=8):
     return ("TOPIC: %s\nANGLE: %s\n\nVERIFIED FACTS (use ONLY these; do not add any figure, date or name not listed here):\n%s\n\n"
-            "TARGET LENGTH: %d seconds (about %d words of narration).\nNUMBER OF VARIANTS: %d\n\n"
+            "TARGET LENGTH: %d seconds (about %d words of narration).\n"
+            "BEATS: exactly %d, one per spoken line, the last one closing the loop. No sign-off line.\n"
+            "NUMBER OF VARIANTS: %d\n\n"
             "Write the variants now as the JSON object described."
             % (seed.get("title_main") or seed.get("title", ""), seed.get("angle", ""),
-               facts_block(seed), seconds, int(seconds * 2.4), n))
+               facts_block(seed), seconds, int(seconds * 2.4), beats, n))
 
+
+EXPECT_BEATS = 8         # one beat per spoken line: the ninth line of the old shape was a sign-off
 
 BEAT_KEYS = ("t_start", "t_end", "narration", "visual", "visual_source", "on_screen_text", "fact_ids_used")
 
@@ -97,6 +101,9 @@ def validate(obj, facts):
         beats = v.get("beats") or []
         if len(beats) < 5:
             faults.append("variant %s: %d beats, too few for a 30-40s story" % (vid, len(beats)))
+        if len(beats) != EXPECT_BEATS:
+            faults.append("variant %s: %d beats, the plan needs %d (one per spoken line)"
+                          % (vid, len(beats), EXPECT_BEATS))
         for b in beats:
             for key in BEAT_KEYS:
                 if key not in b:
@@ -171,9 +178,9 @@ def _close_inner_quotes(body):
     return "".join(out)
 
 
-def generate(seed, n, provider="groq"):
+def generate(seed, n, provider="groq", beats=8):
     call = DS.PROVIDERS[provider]
-    text = call(SYSTEM.replace("{{n}}", str(n)), user_prompt(seed, n))
+    text = call(SYSTEM.replace("{{n}}", str(n)), user_prompt(seed, n, beats=beats))
     return json_from_model(text)
 
 
@@ -183,15 +190,16 @@ def main():
     ap.add_argument("--n", type=int, default=3)
     ap.add_argument("--provider", default="groq", choices=sorted(DS.PROVIDERS))
     ap.add_argument("--out", default="")
+    ap.add_argument("--beats", type=int, default=8, help="one beat per spoken line")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     seed = json.load(open(a.seed, encoding="utf-8"))
     if a.dry_run:
         print(SYSTEM.replace("{{n}}", str(a.n)))
         print("---")
-        print(user_prompt(seed, a.n))
+        print(user_prompt(seed, a.n, beats=a.beats))
         return 0
-    obj = generate(seed, a.n, a.provider)
+    obj = generate(seed, a.n, a.provider, beats=a.beats)
     faults = validate(obj, seed.get("facts") or [])
     out = a.out or os.path.join("content", "variants", os.path.basename(a.seed))
     os.makedirs(os.path.dirname(out), exist_ok=True)

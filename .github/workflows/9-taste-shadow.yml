@@ -14,6 +14,9 @@ on:
       n:
         description: "How many variants"
         default: "2"
+      beats:
+        description: "Beats per variant, one per spoken line"
+        default: "8"
       provider:
         description: "groq or gemini, for the generator"
         default: "groq"
@@ -41,12 +44,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SEED: ${{ inputs.seed }}
           N: ${{ inputs.n }}
+          BEATS: ${{ inputs.beats }}
           PROVIDER: ${{ inputs.provider }}
           CRITIC_PROVIDER: ${{ inputs.critic_provider }}
           EP: ${{ inputs.episode }}
         run: |
           set -uo pipefail
-          python3 tools/taste_shadow.py "$SEED" --n "$N" --provider "$PROVIDER" --critic_provider "$CRITIC_PROVIDER" ${EP:+--episode "$EP"}
+          python3 tools/taste_shadow.py "$SEED" --n "$N" --beats "$BEATS" --provider "$PROVIDER" --critic_provider "$CRITIC_PROVIDER" ${EP:+--episode "$EP"}
       - name: Keep the variants and the verdicts
         run: |
           set -euo pipefail
