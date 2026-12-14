@@ -3,7 +3,7 @@
     {
       "slug": "63-sundarbans-delta",
       "title": "Sundarbans: The Delta That Builds and Loses Its Own Land",
-      "status": "proposed",
+      "status": "blocked",
       "stages": {
         "proposed": "2026-12-14T10:56:42+05:30",
         "written": "2026-12-14T11:04:53+05:30",
@@ -11,7 +11,9 @@
         "voiced": null,
         "built": null,
         "posted": null
-      }
+      },
+      "reason": "Refused after five runs and three seed versions: the writer recites the numbers, and the reviewer scores it 60 to 76 for a spec sheet",
+      "blocked_stage": "written"
     },
     {
       "slug": "46-dholavira-reservoirs",
