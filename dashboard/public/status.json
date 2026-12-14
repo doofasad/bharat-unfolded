@@ -1,6 +1,19 @@
 {
   "episodes": [
     {
+      "slug": "42-chand-baori",
+      "title": "Chand Baori: 3,500 Steps Down",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-13T14:20:05+05:30",
+        "reviewed": "2026-12-13T14:20:05+05:30",
+        "voiced": "2026-12-14T20:26:31+05:30",
+        "built": null,
+        "posted": null
+      }
+    },
+    {
       "slug": "38-pir-panjal-tunnel",
       "title": "Pir Panjal Railway Tunnel: 11 km Under a Mountain",
       "status": "blocked",
@@ -360,19 +373,6 @@
         "proposed": "2026-12-09",
         "written": "2026-12-13T15:24:44+05:30",
         "reviewed": "2026-12-13T15:24:44+05:30",
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "42-chand-baori",
-      "title": "Chand Baori: 3,500 Steps Down",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": "2026-12-13T14:20:05+05:30",
-        "reviewed": "2026-12-13T14:20:05+05:30",
         "voiced": null,
         "built": null,
         "posted": null

@@ -1,0 +1,66 @@
+{
+ "settings": {
+  "model": "bulbul:v3",
+  "speaker": "shubh",
+  "language": "hi-IN",
+  "pace": 0.92,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "रेगिस्तान में ज़मीन के भीतर एक उल्टा पिरामिड छुपा है।",
+   "duration": 3.034,
+   "kind": "narration",
+   "sha256": "00271b21ed450827c29a8b4dd420061f83925cd74998e17de6cebe2aeeba6042"
+  },
+  {
+   "text": "राजस्थान के आभानेरी गाँव में बनी है ऐतिहासिक चंद बावड़ी।",
+   "duration": 4.518,
+   "kind": "narration",
+   "sha256": "3b35ad3adcb87ebffd3dab3ac2e7273fabd1739200f221fca5cddd0f9a6b80b2"
+  },
+  {
+   "text": "इसकी शुरुआत 8th सदी में राजा चंडा ने कराई थी।",
+   "duration": 3.045,
+   "kind": "narration",
+   "sha256": "8d744dc11b98201ecb94bf015cc32ab9e2ce99e324519d429e25b00d4d83d9f7"
+  },
+  {
+   "text": "इस रेगिस्तानी ज़मीन में पानी तलाशना सबसे बड़ा चैलेंज था।",
+   "duration": 3.397,
+   "kind": "narration",
+   "sha256": "e09429d8f77a688e6091c152296c0df0fe18dd804eda4afb1a05c5576125e6bf"
+  },
+  {
+   "text": "मजदूरों ने चिलचिलाती धूप में इस कठिन गहराई को काटा।",
+   "duration": 3.22,
+   "kind": "narration",
+   "sha256": "a578e946466f7bcc193c2f27719263462668eb7dd1a8787c7c0bd8ba58d54b94"
+  },
+  {
+   "text": "इंजीनियर्स ने पानी तक पहुँचने के लिए 3,500 स्टेप्स बुने।",
+   "duration": 4.613,
+   "kind": "narration",
+   "sha256": "64431ec56f0f8104d62f07596774b0d53b1d43e878633fe1dbc9adb1bee7fa65"
+  },
+  {
+   "text": "यह जटिल जाल ज़मीन के नीचे 13 storeys तक उतरता है।",
+   "duration": 3.41,
+   "kind": "narration",
+   "sha256": "ea41fafb0db853bdf8b4701598669f945e17dd86a85e60c63f9bbd4880a50e08"
+  },
+  {
+   "text": "यह 30 m गहरा ढाँचा आज भी सबको हैरान करता है।",
+   "duration": 3.043,
+   "kind": "narration",
+   "sha256": "78023a4eb8986a998357c89c3fa69a068c3877d716bd8f9a6637fce79f79affb"
+  },
+  {
+   "text": "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।",
+   "duration": 5.168,
+   "kind": "end_card",
+   "audio": "content/assets/outro_closer.wav",
+   "sha256": "5167c6071ef3172bbe1736a8f799c846c6b291247961f637128a64f89292ceca"
+  }
+ ]
+}
