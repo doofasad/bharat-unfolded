@@ -354,8 +354,11 @@ def call_openai_style(url, key, model, headers_extra, system, user, max_tokens=2
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
     with urllib.request.urlopen(req, timeout=240) as r:
         p = json.load(r)
-    text = ((p.get("choices") or [{}])[0].get("message") or {}).get("content", "")
-    return text, (p.get("usage") or {})
+    text = ((p.get("choices") or [{}])[0].get("message") or {}).get("content")
+    # A provider can answer with a null content (a refusal, a filter, a truncated reply). parse_lines
+    # then dies on None.strip(), which is what happened to Sarvam on 15 Dec 2026: an empty reply is a
+    # provider that did not answer, so it must look like one and let the chain move on.
+    return (text or ""), (p.get("usage") or {})
 
 
 def call_groq(system, user, max_tokens=2000):

@@ -1,0 +1,81 @@
+name: 9-fallback-writer-loop
+
+# The fallback writer, run through the whole draft-and-review loop the pipeline actually uses.
+#
+# A single generation proves what a writer does once. What matters is whether the loop converges: the
+# writer's own retry with feedback, then the reviewer's verdict, then up to three revisions. This runs
+# that loop in a throwaway copy of the repo, with WRITER_PROVIDER forcing the candidate, and prints the
+# final script, the reviewer's verdict and the score. Nothing in the repo changes.
+#
+# This is the proof a fallback has to pass before content/writer_fallback.json approves it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "which writer to prove (groq or sarvam)"
+        default: "groq"
+      seed:
+        description: "seed to draft from"
+        default: "content/topics/45-living-root-bridges.json"
+
+permissions:
+  contents: read
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Draft and review in a throwaway copy
+        env:
+          WRITER_PROVIDER: ${{ inputs.provider }}
+          SEED: ${{ inputs.seed }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/proof"
+          cp -r . "$RUNNER_TEMP/repo"
+          cd "$RUNNER_TEMP/repo"
+          SLUG=$(python3 -c "import json,os;print(json.load(open(os.environ['SEED']))['slug'])")
+          EP="episodes/$SLUG"
+          echo "=== draft with $WRITER_PROVIDER" | tee "$RUNNER_TEMP/proof/loop.txt"
+          python3 tools/draft_episode.py "$SEED" --force 2>&1 | tee -a "$RUNNER_TEMP/proof/loop.txt"
+          echo | tee -a "$RUNNER_TEMP/proof/loop.txt"
+          echo "=== review and revise, the same loop 0a-draft runs" | tee -a "$RUNNER_TEMP/proof/loop.txt"
+          for attempt in 1 2 3; do
+            rc=0
+            python3 tools/review_episode.py "$EP" 2>&1 | tee -a "$RUNNER_TEMP/proof/loop.txt" || rc=$?
+            if [ "$rc" -eq 0 ]; then echo "passed on review attempt $attempt" | tee -a "$RUNNER_TEMP/proof/loop.txt"; break; fi
+            if [ "$rc" -eq 2 ]; then echo "reviewer unavailable" | tee -a "$RUNNER_TEMP/proof/loop.txt"; break; fi
+            if [ "$attempt" -eq 3 ]; then echo "still failing after 3 reviews" | tee -a "$RUNNER_TEMP/proof/loop.txt"; break; fi
+            python3 tools/revise_episode.py "$EP" 2>&1 | tee -a "$RUNNER_TEMP/proof/loop.txt" || break
+          done
+          echo | tee -a "$RUNNER_TEMP/proof/loop.txt"
+          echo "=== the script it ended with" | tee -a "$RUNNER_TEMP/proof/loop.txt"
+          python3 - "$EP" <<'PY' 2>&1 | tee -a "$RUNNER_TEMP/proof/loop.txt"
+          import json, sys
+          ep = sys.argv[1]
+          lines = json.load(open(ep + "/script.json", encoding="utf-8"))
+          for i, line in enumerate(lines, 1):
+              print("%2d %s" % (i, line))
+          print("total characters: %d" % sum(len(x) for x in lines))
+          try:
+              r = json.load(open(ep + "/review.json", encoding="utf-8"))
+              print("verdict: %s, score: %s, hard: %s" % (r.get("verdict"), r.get("score"), r.get("hard")))
+          except OSError:
+              print("no review.json")
+          PY
+          cp "$EP/script.json" "$RUNNER_TEMP/proof/script.json" 2>/dev/null || true
+          cp "$EP/review.json" "$RUNNER_TEMP/proof/review.json" 2>/dev/null || true
+          sed -n '1,200p' "$RUNNER_TEMP/proof/loop.txt" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: writer-loop-${{ inputs.provider }}
+          path: "${{ runner.temp }}/proof"
