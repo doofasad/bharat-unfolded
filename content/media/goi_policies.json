@@ -33,6 +33,13 @@
    "policy_url": "https://asi.nic.in/pages/Copyright-Policy/",
    "read_on": "2026-12-14",
    "conditions": "The contents of the website may not be reproduced partially or fully without due permission from the Archaeological Survey of India."
+  },
+  "Indian Railways": {
+   "kind": "permissive",
+   "policy_url": "https://indianrailways.gov.in/footer/copyright-policy",
+   "read_on": "2026-12-14",
+   "conditions": "Material may be reproduced free of charge in any format or media without requiring specific permission, provided it is reproduced accurately, not used in a derogatory manner or in a misleading context, and the source is prominently acknowledged. Third-party material excluded.",
+   "credit_style": "Indian Railways"
   }
  }
 }
