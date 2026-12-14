@@ -272,6 +272,13 @@ jobs:
         continue-on-error: true
         run: python3 tools/fact_check.py "${{ steps.pick.outputs.episode }}"
 
+      - name: Taste check (warning only)
+        # Banned hype, political framing, and the story shape from the owner's taste brief. It ships
+        # as a warning and runs beside the reviewer, never in place of it.
+        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
+        continue-on-error: true
+        run: python3 tools/taste_check.py "${{ steps.pick.outputs.episode }}"
+
       - name: Record a completed build
         if: steps.pick.outputs.episode != ''
         run: bash tools/checkpoint.sh "${{ steps.pick.outputs.episode }}" built
