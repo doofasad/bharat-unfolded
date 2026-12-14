@@ -33,13 +33,29 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Install ffmpeg and pillow
+        # apt first, but never more than four minutes of it: the mirrors have hung long enough to burn
+        # a whole run, and on 15 Dec 2026 they simply did not deliver ffmpeg and the build died on a
+        # step that has nothing to do with the episode. The static build is the same fallback 0-daily
+        # uses.
         run: |
           set -euo pipefail
           export DEBIAN_FRONTEND=noninteractive
-          if ! command -v ffmpeg >/dev/null; then
-            (timeout 90 sudo apt-get -o Acquire::Retries=1 update -qq && timeout 150 sudo apt-get install -y -qq ffmpeg) || true
+          if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then
+            ffmpeg -version | head -1
+          else
+            (timeout 90 sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 update -qq &&
+             timeout 150 sudo apt-get install -y -qq ffmpeg) || echo "apt did not deliver ffmpeg in time"
           fi
-          command -v ffmpeg >/dev/null || { echo "no ffmpeg" >&2; exit 1; }
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            echo "falling back to the static build from the BtbN release"
+            mkdir -p "$RUNNER_TEMP/ff"
+            curl -fsSL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/ff.tar.xz" \
+              https://github.com/BtbN/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-linux64-gpl.tar.xz
+            tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$RUNNER_TEMP/ff" --strip-components=1
+            sudo install -m 0755 "$RUNNER_TEMP/ff/bin/ffmpeg" "$RUNNER_TEMP/ff/bin/ffprobe" /usr/local/bin/
+          fi
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
           pip install -q pillow gTTS   # gTTS is imported even when the Sarvam audio is supplied
 
       - name: Voice the cards with Sarvam at 0.92x
