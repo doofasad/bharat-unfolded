@@ -33,6 +33,8 @@ STOP = {"है", "हैं", "था", "थी", "थे", "और", "का",
 
 DICT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                          "content", "assets", "hi_IN.dic.gz")
+AFF_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "content", "assets", "hi_IN.aff.gz")
 SUFFIXES = ["ोंने", "ेगा", "ेंगे", "ाएँ", "ियाँ", "ियों", "ाओं", "ों", "ें", "ता", "ती", "ते", "ने",
             "को", "में", "से", "का", "की", "के", "ो", "ौ", "ी", "ीं", "े", "ै", "ा", "ि", "ु", "ू"]
 _WORDS = None
@@ -59,11 +61,70 @@ def dictionary():
     return _WORDS
 
 
+_FLAGS = None
+_RULES = None
+
+
+def _load():
+    """The dictionary's words with their flags, and its affix rules.
+
+    Shipping the .dic alone was the cause of the false refusals on 14 Dec 2026: Hindi inflections
+    are produced by hunspell affix rules, not listed in the word list. "छोटे" is not in the .dic,
+    because the .dic holds "छोटा" with the flag whose rule turns ा into े. Refusing छोटे, कितनी,
+    सीढ़ियाँ, कीं and उठाएंगे was the dictionary being used without its own rules, not the words
+    being wrong.
+    """
+    global _FLAGS, _RULES
+    if _FLAGS is not None:
+        return
+    import gzip
+    _FLAGS, _RULES = {}, {"SFX": [], "PFX": []}
+    if os.path.exists(DICT_PATH):
+        with gzip.open(DICT_PATH, "rt", encoding="utf-8") as fh:
+            next(fh, None)
+            for line in fh:
+                raw = line.strip()
+                if not raw:
+                    continue
+                word, _, flags = raw.partition("/")
+                word = word.split("\t")[0].strip()
+                if word:
+                    _FLAGS[word] = flags.strip()
+    if os.path.exists(AFF_PATH):
+        with gzip.open(AFF_PATH, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                parts = line.strip().split()
+                if len(parts) < 5 or parts[0] not in ("SFX", "PFX"):
+                    continue
+                kind, flag, strip, add, cond = parts[0], parts[1], parts[2], parts[3], parts[4]
+                if strip in ("Y", "N") or add in ("Y", "N"):
+                    continue                       # the block header, not a rule
+                _RULES[kind].append((flag, "" if strip == "0" else strip,
+                                     "" if add == "0" else add, cond))
+
+
+def affix_ok(word):
+    _load()
+    for flag, strip, add, cond in _RULES["SFX"]:
+        if not add or not word.endswith(add):
+            continue
+        stem = word[:-len(add)] + strip
+        if stem in _FLAGS and flag in _FLAGS[stem] and (cond == "." or stem.endswith(cond)):
+            return True
+    for flag, strip, add, cond in _RULES["PFX"]:
+        if not add or not word.startswith(add):
+            continue
+        stem = strip + word[len(add):]
+        if stem in _FLAGS and flag in _FLAGS[stem] and (cond == "." or stem.startswith(cond)):
+            return True
+    return False
+
+
 def in_dictionary(word):
     words = dictionary()
     if not words:
         return True                      # no dictionary on disk: never block on this
-    if word in words:
+    if word in words or affix_ok(word):
         return True
     for suf in SUFFIXES:
         if word.endswith(suf) and len(word) > len(suf) + 1 and word[:-len(suf)] in words:
