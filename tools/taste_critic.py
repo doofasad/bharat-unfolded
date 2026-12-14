@@ -90,10 +90,8 @@ def review(variants, facts, provider="gemini", seconds=40):
         return verdict
     prompt = ("VERIFIED FACTS:\n%s\n\nVARIANTS:\n%s\n\nScore them now as the JSON object described."
               % (TG.facts_block({"facts": facts}), json.dumps(surviving, ensure_ascii=False)))
-    text = DS.PROVIDERS[provider](SYSTEM, prompt).strip()
-    if text.startswith("```"):
-        text = re.sub(r"^```[a-z]*\n?|```$", "", text).strip()
-    got = json.loads(text)
+    text = DS.PROVIDERS[provider](SYSTEM, prompt)
+    got = TG.json_from_model(text)
     for row in got.get("scores") or []:
         total = sum(int((row.get("criteria", {}).get(c) or {}).get("score", 0)) for c in CRITERIA)
         row["total"] = total

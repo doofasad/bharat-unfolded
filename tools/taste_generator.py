@@ -112,14 +112,31 @@ def validate(obj, facts):
     return faults
 
 
+def json_from_model(text):
+    """Read JSON out of a model reply, or say plainly that it was not JSON.
+
+    Gemini truncated a variant list mid-object at 2,000 tokens on 14 Dec 2026, and the critic died
+    with a decoder traceback instead of a verdict. Cutting to the outermost braces fixes a reply
+    wrapped in prose; a truncated reply still has to be reported, never guessed at.
+    """
+    t = (text or "").strip()
+    if t.startswith("```"):
+        t = re.sub(r"^```[a-z]*\n?", "", t)
+        t = re.sub(r"```$", "", t).strip()
+    i, j = t.find("{"), t.rfind("}")
+    if i == -1 or j == -1 or j <= i:
+        raise ValueError("model reply is not JSON: %r" % t[:160])
+    body = t[i:j + 1]
+    try:
+        return json.loads(body)
+    except ValueError as exc:
+        raise ValueError("model reply is not valid JSON (%s); it was probably cut off: %r" % (exc, body[-120:]))
+
+
 def generate(seed, n, provider="groq"):
     call = DS.PROVIDERS[provider]
     text = call(SYSTEM.replace("{{n}}", str(n)), user_prompt(seed, n))
-    text = text.strip()
-    if text.startswith("```"):
-        text = re.sub(r"^```[a-z]*\n?|```$", "", text).strip()
-    obj = json.loads(text)
-    return obj
+    return json_from_model(text)
 
 
 def main():

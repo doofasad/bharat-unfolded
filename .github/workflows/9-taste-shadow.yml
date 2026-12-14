@@ -62,6 +62,6 @@ jobs:
           set -euo pipefail
           git config user.name doofasad
           git config user.email dafasad1@gmail.com
-          git add content/variants content/verdicts || true
+          git add -A content/variants content/verdicts 2>/dev/null || true
           git diff --cached --quiet || git commit -m "taste shadow: variants and verdicts for $(basename "$SEED" .json)"
           bash tools/push_retry.sh

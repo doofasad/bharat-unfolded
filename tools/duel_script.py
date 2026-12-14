@@ -81,7 +81,7 @@ def call_gemini(system, user):
            % (GEMINI_MODEL, key))
     p = post_json(url, {"systemInstruction": {"parts": [{"text": system}]},
                         "contents": [{"parts": [{"text": user}]}],
-                        "generationConfig": {"temperature": 0.5, "maxOutputTokens": 2000}},
+                        "generationConfig": {"temperature": 0.5, "maxOutputTokens": 4096}},
                   {"Content-Type": "application/json"})
     cand = (p.get("candidates") or [{}])[0]
     text = "".join(x.get("text", "") for x in (cand.get("content") or {}).get("parts") or [])
