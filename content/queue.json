@@ -709,6 +709,14 @@
    "stages": {},
    "reason": "Commons category holds only three images",
    "blocked_stage": "proposed"
+  },
+  {
+   "dir": "episodes/63-sundarbans-delta",
+   "title": "Sundarbans: The Delta That Builds and Loses Its Own Land",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-14T10:56:42+05:30"
+   }
   }
  ]
 }
