@@ -10,13 +10,31 @@
   "sha256": "fb6f75c92f07ec1eeb7ebea9faa98598120aff141141e55886bf89a06ba1442c"
  },
  {
-  "file": "polar_satellite_launch_vehicle.png",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Polar_Satellite_Launch_Vehicle.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "commons_page": "https://commons.wikimedia.org/wiki/File:Polar_Satellite_Launch_Vehicle.png",
-  "creator": "Asirbachan",
-  "licence": "CC BY-SA 4.0",
-  "attribution": "Asirbachan (CC BY-SA 4.0), Wikimedia Commons",
-  "downloaded_at": "2026-12-13T09:54:44Z",
-  "sha256": "de66ea3a5e416438ff592d5811fab55af41c244ff5a80743aa55bb24239ebca8"
+  "file": "isro_pslv_c37_core_stage_on_launch_pedestal.jpg",
+  "file_url": "https://www.isro.gov.in/media_isro/image/media/Missions/PSLV/more/PSLVC37/8corestageofpslv-c37integratedontolaunchpedestal.jpg.webp",
+  "commons_page": "",
+  "creator": "ISRO",
+  "licence": "Government of India website policy",
+  "publisher": "ISRO",
+  "policy_url": "https://www.isro.gov.in/ISRO_EN/Copyright_Policy.html",
+  "attribution": "ISRO (Government of India website policy, https://www.isro.gov.in/ISRO_EN/Copyright_Policy.html)",
+  "description": "PSLV-C37 core stage integrated on the launch pedestal",
+  "source": "ISRO",
+  "downloaded_at": "2026-12-14T10:50:00+05:30",
+  "sha256": "8d36512823d86f75f721ab36f9f04042a66f51127b9858a32e2fa41fbd0a60c7"
+ },
+ {
+  "file": "isro_pslv_c37_heat_shield_closed_over_104_satellites.jpg",
+  "file_url": "https://www.isro.gov.in/media_isro/image/media/Missions/PSLV/more/PSLVC37/pslv-c37heat-shieldisbeingclosedwithallthe104satellitesinside.jpg.webp",
+  "commons_page": "",
+  "creator": "ISRO",
+  "licence": "Government of India website policy",
+  "publisher": "ISRO",
+  "policy_url": "https://www.isro.gov.in/ISRO_EN/Copyright_Policy.html",
+  "attribution": "ISRO (Government of India website policy, https://www.isro.gov.in/ISRO_EN/Copyright_Policy.html)",
+  "description": "PSLV-C37 heat shield closed with all 104 satellites inside",
+  "source": "ISRO",
+  "downloaded_at": "2026-12-14T10:50:00+05:30",
+  "sha256": "a352b755cf8815c5f6a232d43af77df118e2d072be495ffde1b3f242e82ae4ea"
  }
 ]
