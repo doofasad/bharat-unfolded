@@ -3,25 +3,74 @@
  "critic": {
   "hard_fails": [
    {
-    "variant_id": 1,
-    "reasons": [
-     "line 3: 'सिखर' looks like a misspelling of चिखर/निखर/बिखर ('शिखर का आधार एक अष्टकोणीय सिखर है, जो इस एक ')",
-     "line 6: 'विमाना' looks like a misspelling of विमानन/विमानम/सिमाना ('विमाना में 13 मंज़िलें हैं, जो इस एक ब्लॉक क')"
-    ]
-   },
-   {
     "variant_id": 2,
     "reasons": [
-     "line 4: 'उन्होंने' is not a Hindi word ('लकड़ी के रोलर और रस्सी से उन्होंने इसे धीरे‑')",
-     "line 6: 'विमाना' looks like a misspelling of विमानन/विमानम/सिमाना ('विमाना के 13 स्तर इस एक ब्लॉक को सहारा देते ')"
+     "line 1: 'उठाएंगे' is not a Hindi word (\"एक कारीगर ने कहा, 'इतना भारी, कैसे उठाएंगे?'\")"
     ]
    }
   ],
-  "scores": [],
-  "ranking": [],
+  "scores": [
+   {
+    "variant_id": 1,
+    "criteria": {
+     "hook": {
+      "score": 3,
+      "why": "The hook is a bit generic and overused for historical monuments."
+     },
+     "human_anchor": {
+      "score": 2,
+      "why": "Lacks a personal human element; focuses only on the stone and Raja Raja Chola."
+     },
+     "tension": {
+      "score": 3,
+      "why": "The 80-ton stone creation creates some stakes, but narration drags."
+     },
+     "tangible_number": {
+      "score": 4,
+      "why": "Good use of the 80 tons and 13 storeys numbers."
+     },
+     "pacing": {
+      "score": 2,
+      "why": "Too slow for a short; 55 seconds is too long and drags in the middle."
+     },
+     "visual_match": {
+      "score": 3,
+      "why": "Visuals match the facts well with diagrams and footage."
+     },
+     "voice": {
+      "score": 3,
+      "why": "Standard documentary tone, lacks a ruthless hooky punch."
+     },
+     "ending_loop": {
+      "score": 3,
+      "why": "Decent loop attempt tying impossibility to stability."
+     }
+    },
+    "total": 23,
+    "swipe_risk": {
+     "second": 12,
+     "reason": "Listing dates and kings kills the momentum early before the visual payoff."
+    }
+   }
+  ],
+  "ranking": [
+   1
+  ],
   "decision": "REGENERATE",
-  "shared_weakness": "every variant broke a hard fail; the writer is inventing facts or hyping",
-  "pass_mark": 28
+  "shared_weakness": null,
+  "pass_mark": 28,
+  "best_total": 23,
+  "lines_skipped": 0,
+  "criteria_seen": [
+   "ending_loop",
+   "hook",
+   "human_anchor",
+   "pacing",
+   "tangible_number",
+   "tension",
+   "visual_match",
+   "voice"
+  ]
  },
  "old_reviewer": {
   "verdict": "pass",
