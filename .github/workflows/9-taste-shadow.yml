@@ -45,12 +45,18 @@ jobs:
           CRITIC_PROVIDER: ${{ inputs.critic_provider }}
           EP: ${{ inputs.episode }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           SLUG="$(basename "$SEED" .json)"
-          python3 tools/taste_generator.py "$SEED" --n "$N" --provider "$PROVIDER"
-          EPARG=""
-          [ -n "$EP" ] && EPARG="--episode $EP"
-          python3 tools/taste_critic.py "content/variants/$SLUG.json" --seed "$SEED" --provider "$CRITIC_PROVIDER" $EPARG
+          rc=0
+          python3 tools/taste_generator.py "$SEED" --n "$N" --provider "$PROVIDER" || rc=$?
+          # The critic still runs on what came back, so a schema fault and a verdict arrive together
+          # rather than one hiding the other.
+          if [ -f "content/variants/$SLUG.json" ]; then
+            EPARG=""
+            [ -n "$EP" ] && EPARG="--episode $EP"
+            python3 tools/taste_critic.py "content/variants/$SLUG.json" --seed "$SEED" --provider "$CRITIC_PROVIDER" $EPARG || true
+          fi
+          exit "$rc"
       - name: Keep the variants and the verdicts
         run: |
           set -euo pipefail

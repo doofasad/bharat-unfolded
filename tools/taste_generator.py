@@ -36,6 +36,7 @@ Story rules
 7. One idea per video.
 
 Language rules
+- Narration is Hindi, in Devanagari, as the channel speaks it. A technical noun may stay in English where the series already does that (engineering, UNESCO, granite), but the sentence around it is Hindi. On-screen text is Hindi.
 - Short sentences, spoken rhythm, at most about 14 words each.
 - Concrete nouns and verbs over adjectives.
 - BANNED: unbelievable, mind-blowing, incredible, shocking, game-changer, "little did they know", "but that's not all", "you won't believe", "marvel of engineering", "testament to".
@@ -45,6 +46,8 @@ Visual rules
 - Every beat needs a visual that literally matches the line: a specific photograph, map, diagram, before/after or person. Name what is on screen, never "generic India" or "the project".
 - No shot may hold longer than three seconds without a visible change.
 - On-screen text is at most four words, and each caption must be a phrase a person could say in one breath.
+
+Every beat must cite at least one fact id from the list, in fact_ids_used. A beat that states no fact still cites the fact it rests on. A beat that cites nothing is rejected.
 
 Output format: a single JSON object with key "variants", an array of {{n}} objects:
 {"id":1,"hook_type":"impossible|human|contradiction|before_after|stakes","anchor":"...","tension":"...",
