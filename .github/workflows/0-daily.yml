@@ -38,6 +38,9 @@ on:
       artifact_name:
         description: "proof only: look for this artifact name instead of final-<slug>"
         default: ""
+      window_override:
+        description: "yes = post outside the 18:00-21:30 IST window. Only the owner's word to publish before he wakes sets this, and a dispatch must pass it by hand."
+        default: "no"
 
 permissions:
   contents: write
@@ -301,6 +304,11 @@ jobs:
         run: |
           set -euo pipefail
           HHMM=$(TZ=Asia/Kolkata date +%H%M)
+          if [ "${{ inputs.window_override }}" = "yes" ]; then
+            echo "open=yes" >> "$GITHUB_OUTPUT"
+            echo "**Outside the window by explicit instruction ($HHMM IST).** window_override=yes was passed by hand." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [ "$HHMM" -ge 1800 ] && [ "$HHMM" -le 2130 ]; then
             echo "open=yes" >> "$GITHUB_OUTPUT"
             echo "inside the posting window ($HHMM IST)" >> "$GITHUB_STEP_SUMMARY"
