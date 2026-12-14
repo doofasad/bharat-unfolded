@@ -17,6 +17,9 @@ on:
       beats:
         description: "Beats per variant, one per spoken line"
         default: "8"
+      voice:
+        description: "yes = voice the best variant for measured timings (costs Sarvam credits)"
+        default: "yes"
       provider:
         description: "groq or gemini, for the generator"
         default: "groq"
@@ -55,6 +58,7 @@ jobs:
           set -uo pipefail
           python3 tools/taste_shadow.py "$SEED" --n "$N" --beats "$BEATS" --provider "$PROVIDER" --critic_provider "$CRITIC_PROVIDER" ${EP:+--episode "$EP"}
       - name: Voice the best variant, so the timings are measured
+        if: inputs.voice == 'yes' 
         # A stated timeline is an assumption. The owner will judge a comparison, so the numbers in
         # it have to come from the channel's own voice.
         env:
