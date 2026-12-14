@@ -731,6 +731,20 @@
    "reason": "Seed does not document a change over time",
    "blocked_at": "2026-12-14T17:28:11+05:30",
    "blocked_stage": "written"
+  },
+  {
+   "dir": "episodes/64-living-root-bridges-engine",
+   "title": "Living Root Bridges: Bridges That Grow | Bharat Unfolded #Shorts",
+   "status": "posted",
+   "stages": {
+    "written": "2026-12-15T02:36:00+05:30",
+    "reviewed": "2026-12-15T02:36:00+05:30",
+    "voiced": "2026-12-15T02:44:00+05:30",
+    "built": "2026-12-15T02:44:30+05:30",
+    "posted": "2026-12-15T02:44:55+05:30"
+   },
+   "posted_at": "2026-12-15T02:44:55+05:30",
+   "video_url": "https://youtu.be/Vo6SYxFpBrk"
   }
  ]
 }
