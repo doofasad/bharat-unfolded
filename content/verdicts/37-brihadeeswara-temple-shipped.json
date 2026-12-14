@@ -1,0 +1,23 @@
+{
+ "seed": "37-brihadeeswara-temple",
+ "critic_on_shipped_script": {
+  "hard_fails": [
+   {
+    "variant_id": 0,
+    "reasons": [
+     "banned phrase 'कमाल' in 'बिना आधुनिक तकनीक के इतने भारी पत्थर को '",
+     "number 1987 not in the cited facts (f2) in 'अपनी अनूठी engineering के कारण यह 1987 म'"
+    ]
+   }
+  ],
+  "scores": [],
+  "ranking": [],
+  "decision": "REGENERATE",
+  "shared_weakness": "every variant broke a hard fail; the writer is inventing facts or hyping",
+  "pass_mark": 28
+ },
+ "old_reviewer": {
+  "verdict": "pass",
+  "score": 84
+ }
+}
