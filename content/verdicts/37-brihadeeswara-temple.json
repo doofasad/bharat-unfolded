@@ -1,112 +1,27 @@
 {
  "seed": "37-brihadeeswara-temple",
  "critic": {
-  "hard_fails": [],
-  "scores": [
+  "hard_fails": [
    {
     "variant_id": 1,
-    "criteria": {
-     "hook": {
-      "score": 3,
-      "why": "Decent impossible hook about a single stone, but phrasing is a bit flat."
-     },
-     "human_anchor": {
-      "score": 2,
-      "why": "The human element is weak; focuses mostly on the stone itself."
-     },
-     "tension": {
-      "score": 3,
-      "why": "Mild tension regarding tower tilting, but dragged out over too many beats."
-     },
-     "tangible_number": {
-      "score": 4,
-      "why": "Good use of 80 tons and 1003-1010 timeline."
-     },
-     "pacing": {
-      "score": 2,
-      "why": "55 seconds is too long for this content; drags in the middle."
-     },
-     "visual_match": {
-      "score": 3,
-      "why": "Visual cues are specific enough but rely on generic archival and diagrams."
-     },
-     "voice": {
-      "score": 3,
-      "why": "Standard encyclopedic tone, lacks a ruthless or gripping edge."
-     },
-     "ending_loop": {
-      "score": 3,
-      "why": "Decent loop back to the first sentence, but feels predictable."
-     }
-    },
-    "total": 23,
-    "swipe_risk": {
-     "second": 14,
-     "reason": "The pacing drops significantly after the initial weight reveal, risking early swipes."
-    }
+    "reasons": [
+     "line 3: 'सिखर' looks like a misspelling of चिखर/निखर/बिखर ('शिखर का आधार एक अष्टकोणीय सिखर है, जो इस एक ')",
+     "line 6: 'विमाना' looks like a misspelling of विमानन/विमानम/सिमाना ('विमाना में 13 मंज़िलें हैं, जो इस एक ब्लॉक क')"
+    ]
    },
    {
     "variant_id": 2,
-    "criteria": {
-     "hook": {
-      "score": 2,
-      "why": "Human hook about a single artisan feels slow for a short."
-     },
-     "human_anchor": {
-      "score": 3,
-      "why": "Attempts to ground the narrative through an artisan's eyes."
-     },
-     "tension": {
-      "score": 2,
-      "why": "Rain stopping construction is a very cliché and weak tension point."
-     },
-     "tangible_number": {
-      "score": 4,
-      "why": "Includes 80 tons, 1003-1010, and 13 storeys clearly."
-     },
-     "pacing": {
-      "score": 2,
-      "why": "Way too slow, 55 seconds tests the viewer's patience."
-     },
-     "visual_match": {
-      "score": 3,
-      "why": "Visuals match the narration but lack punch."
-     },
-     "voice": {
-      "score": 3,
-      "why": "Tone is educational rather than gripping."
-     },
-     "ending_loop": {
-      "score": 3,
-      "why": "Loops back to the artisan opening successfully."
-     }
-    },
-    "total": 22,
-    "swipe_risk": {
-     "second": 10,
-     "reason": "The human anchor intro feels too slow and academic, inviting an immediate swipe."
-    }
+    "reasons": [
+     "line 4: 'उन्होंने' is not a Hindi word ('लकड़ी के रोलर और रस्सी से उन्होंने इसे धीरे‑')",
+     "line 6: 'विमाना' looks like a misspelling of विमानन/विमानम/सिमाना ('विमाना के 13 स्तर इस एक ब्लॉक को सहारा देते ')"
+    ]
    }
   ],
-  "ranking": [
-   1,
-   2
-  ],
+  "scores": [],
+  "ranking": [],
   "decision": "REGENERATE",
-  "shared_weakness": null,
-  "pass_mark": 28,
-  "best_total": 23,
-  "lines_skipped": 0,
-  "criteria_seen": [
-   "ending_loop",
-   "hook",
-   "human_anchor",
-   "pacing",
-   "tangible_number",
-   "tension",
-   "visual_match",
-   "voice"
-  ]
+  "shared_weakness": "every variant broke a hard fail; the writer is inventing facts or hyping",
+  "pass_mark": 28
  },
  "old_reviewer": {
   "verdict": "pass",
