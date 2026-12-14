@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - name: Generate variants and score them
+      - name: Generate, refuse, repair once, score
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -46,17 +46,7 @@ jobs:
           EP: ${{ inputs.episode }}
         run: |
           set -uo pipefail
-          SLUG="$(basename "$SEED" .json)"
-          rc=0
-          python3 tools/taste_generator.py "$SEED" --n "$N" --provider "$PROVIDER" || rc=$?
-          # The critic still runs on what came back, so a schema fault and a verdict arrive together
-          # rather than one hiding the other.
-          if [ -f "content/variants/$SLUG.json" ]; then
-            EPARG=""
-            [ -n "$EP" ] && EPARG="--episode $EP"
-            python3 tools/taste_critic.py "content/variants/$SLUG.json" --seed "$SEED" --provider "$CRITIC_PROVIDER" $EPARG || true
-          fi
-          exit "$rc"
+          python3 tools/taste_shadow.py "$SEED" --n "$N" --provider "$PROVIDER" --critic_provider "$CRITIC_PROVIDER" ${EP:+--episode "$EP"}
       - name: Keep the variants and the verdicts
         run: |
           set -euo pipefail
