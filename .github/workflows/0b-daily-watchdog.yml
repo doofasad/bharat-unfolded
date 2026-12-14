@@ -14,16 +14,22 @@ name: 0b-daily watchdog
 #   is it wanted?  for the post: nothing posted today, something reviewed and eligible, day claim
 #                  free. For the draft: nothing drafted or blocked today.
 #
-# Fires, each an hour or more from its neighbour and from the workflow it watches:
+# Fires, each a few minutes after one of 0-daily's five fires, on a different workflow so a drop in
+# one schedule is not a drop in the other:
 #   10:52 IST (05:22 UTC)  draft watch, 75 minutes after the 09:37 draft fire
-#   18:52 IST (13:22 UTC)  post watch, 20 minutes after the 18:32 post fire
-#   20:52 IST (15:22 UTC)  post watch, 20 minutes after the 20:32 post fire
+#   18:40 IST (13:10 UTC)  post watch, 30 minutes after the 18:10 post fire
+#   19:25 IST (13:55 UTC)  post watch, 30 minutes after the 18:55 post fire
+#   20:10 IST (14:40 UTC)  post watch, 30 minutes after the 19:40 post fire
+#   20:55 IST (15:25 UTC)  post watch, 30 minutes after the 20:25 post fire
 #   22:12 IST (16:42 UTC)  post watch, the last chance before the day is lost
 
 on:
   schedule:
-    - cron: '22 5 * * *'       # 05:22 UTC = 10:52 IST
-    - cron: '22 13,15 * * *'   # 13:22 and 15:22 UTC = 18:52 and 20:52 IST
+    - cron: '22 5 * * *'       # 05:22 UTC = 10:52 IST, the draft watch
+    - cron: '10 13 * * *'      # 13:10 UTC = 18:40 IST
+    - cron: '55 13 * * *'      # 13:55 UTC = 19:25 IST
+    - cron: '40 14 * * *'      # 14:40 UTC = 20:10 IST
+    - cron: '25 15 * * *'      # 15:25 UTC = 20:55 IST
     - cron: '42 16 * * *'      # 16:42 UTC = 22:12 IST
   workflow_dispatch:
     # A manual run has to say which watch it is. Without this both jobs would run on one tap, and a
@@ -36,7 +42,7 @@ on:
         default: post
 
 permissions:
-  contents: read
+  contents: write   # the slot health record is committed, so a missed fire is visible without a log
   actions: write
 
 jobs:
@@ -74,7 +80,7 @@ jobs:
         run: echo "A draft already happened today, or one is running. Nothing to do." >> "$GITHUB_STEP_SUMMARY"
 
   watch:
-    if: (github.event_name == 'workflow_dispatch' && inputs.job == 'post') || github.event.schedule == '22 13,15 * * *' || github.event.schedule == '42 16 * * *'
+    if: (github.event_name == 'workflow_dispatch' && inputs.job == 'post') || (github.event_name == 'schedule' && github.event.schedule != '22 5 * * *')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -120,3 +126,14 @@ jobs:
         if: steps.state.outputs.posted == 'yes' || steps.state.outputs.approved == '0' || steps.state.outputs.work != '0' || steps.state.outputs.inflight != '0'
         run: |
           echo "Nothing to do: today is posted, nothing is eligible, a run is in flight, or an episode was already touched today." >> "$GITHUB_STEP_SUMMARY"
+      - name: Record which fires ran, and say so when one was missed
+        # The answer to "was a slot missed, and did the day still go out" belongs in the repo and in
+        # one line of his chat, not in a run log. This writes content/schedule_health.json from the
+        # fires 0-daily declares and the runs GitHub actually created, and sends one line the first
+        # time it sees a missed fire either recovered or lost. Never fails the watch.
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 tools/slot_health.py record --notify

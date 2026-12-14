@@ -1,0 +1,102 @@
+name: 9-day-claim-race
+
+# The proof that more post fires cannot mean two videos on the channel.
+#
+# 0-daily now has five fires instead of two. Every one of them starts the same guard job, and the only
+# thing that decides which of them may post is the day claim in content/day-claim.json: the claim is
+# taken by a git push, so two runs starting in the same second both try, one push lands, and the loser
+# re-reads the file and stands down. This workflow races two real runs against the real remote to show
+# that, rather than asserting it in a comment. The upload ledger is the second belt and has its own
+# proof (9-upload-ledger-proof).
+#
+# It never runs inside the posting window, because a claim taken here would be a claim the evening's
+# own run could not take, and it always gives the day back at the end.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Slot health fixtures
+        run: python3 tools/slot_health_selftest.py
+      - name: Day claim race, against a throwaway remote
+        run: bash tools/day_claim_race_test.sh
+
+  race:
+    needs: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        who: [race-a, race-b]
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - name: Refuse to run inside the posting window
+        run: |
+          HHMM=$(TZ=Asia/Kolkata date +%H%M)
+          echo "clock $HHMM IST"
+          if [ "$HHMM" -ge 1750 ] && [ "$HHMM" -le 2140 ]; then
+            echo "Refusing: the evening's own run needs this claim." >&2
+            exit 1
+          fi
+      - name: Claim at the same instant as the sibling
+        id: claim
+        run: |
+          set +e
+          git config user.email actions@github.com
+          git config user.name pipeline
+          # Both jobs wait for the same minute boundary so the two pushes really do race. The
+          # scheduler starting them a second apart is exactly what the lock has to survive anyway.
+          while [ "$(date +%S)" -ne 0 ]; do sleep 0.2; done
+          out=$(python3 tools/day_claim.py claim --by "${{ matrix.who }}" 2>&1); rc=$?
+          printf '%s\n' "$out"
+          echo "rc=$rc" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/rc"
+          printf '%s %s\n' "${{ matrix.who }}" "$rc" > "$RUNNER_TEMP/rc/${{ matrix.who }}.txt"
+          exit 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: claim-${{ matrix.who }}
+          path: "${{ runner.temp }}/rc/${{ matrix.who }}.txt"
+
+  verdict:
+    needs: race
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: claim-*
+          path: "${{ runner.temp }}/rc"
+          merge-multiple: true
+      - name: Exactly one claim may win
+        run: |
+          set -euo pipefail
+          cat "$RUNNER_TEMP"/rc/*.txt
+          WON=$(grep -c ' 0$' "$RUNNER_TEMP"/rc/*.txt || true)
+          echo "claims won: $WON"
+          test "$WON" = "1" || { echo "FAIL: $WON runs won the day, wanted exactly 1"; exit 1; }
+          WINNER=$(grep ' 0$' "$RUNNER_TEMP"/rc/*.txt | awk '{print $1}')
+          git fetch -q origin main
+          BY=$(git show origin/main:content/day-claim.json | python3 -c 'import json,sys;print(json.load(sys.stdin)["by"])')
+          echo "remote claim names: $BY"
+          test "$BY" = "$WINNER" || { echo "FAIL: remote says $BY, the winner was $WINNER"; exit 1; }
+          echo "**One claim, one post.** $WINNER held the day; the other run stood down." >> "$GITHUB_STEP_SUMMARY"
+      - name: Give the day back
+        if: always()
+        run: |
+          set +e
+          git config user.email actions@github.com
+          git config user.name pipeline
+          python3 tools/day_claim.py abandon --by "race-proof"

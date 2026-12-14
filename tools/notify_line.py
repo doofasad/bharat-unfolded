@@ -45,7 +45,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 MAX_REASON = 100
 SERIES = "Bharat Unfolded"
 ICON = {"posted": "\u2705", "failed": "\u274c", "queued": "\u23f3", "miss": "\u26a0\ufe0f",
-        "retry": "\U0001f501"}
+        "retry": "\U0001f501", "recovered": "\u26a0\ufe0f"}
 
 
 def now():
@@ -116,6 +116,12 @@ def line_for(status, directory, reason, attempt, maximum, retries, posts_on):
     if status == "miss":
         return "%s \u00b7 %s \u00b7 %s no post went out, %s" % (SERIES, day, icon,
                                                                 short_reason(reason) or "no run was created")
+    if status == "recovered":
+        # A missed fire that the day survived is not the same event as a lost day, and 14 Dec 2026
+        # was the first kind: the 18:32 fire never ran and the 20:32 fire posted it. Saying "no post
+        # went out" there would be false, so the line says what was missed and what still went out.
+        return "%s \u00b7 %s \u00b7 %s %s" % (SERIES, day, icon,
+                                               short_reason(reason) or "a fire was missed, the day went out")
     raise SystemExit("unknown status %r" % status)
 
 

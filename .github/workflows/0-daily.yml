@@ -1,17 +1,26 @@
 name: 0-daily
 
-# The post run for Bharat Unfolded: 18:32 and 20:32 IST.
+# The post run for Bharat Unfolded: five fires between 18:10 and 20:50 IST.
 # The draft, its gates and the review request happen in 0a-draft. This run posts only a script the
 # gates passed: it takes the oldest reviewed episode, voices it, renders it, runs the build gates and
 # posts public to Funda Mentality. Nothing is published if any gate fails or if nothing is eligible.
 #
-# Two fires, two hours apart, because the job's timeout is 45 minutes: a fire inside the previous
-# attempt's window is a queue entry rather than a second chance, and two fires inside one GitHub load
-# window get dropped together. They cannot double post: the guard job takes the day claim by pushing
-# content/day-claim.json, so only one run can hold the day.
+# Five fires, spread 35 to 45 minutes apart, none of them on :00, :15 or :30. Two fires two hours
+# apart was not enough: on 14 Dec 2026 the 13:02 UTC fire produced no run at all and the 15:02 fire
+# arrived seven minutes early and did the work. GitHub drops fires and delivers others early or late,
+# and the drops cluster in the load windows around the quarter hours, so the minutes here are odd on
+# purpose and the spacing is wide enough that a dropped fire is covered by its sibling rather than by
+# the same drop. The 45 minute job timeout does not stack runs: concurrency holds one running and one
+# pending, and a third fire replaces the pending one. They cannot double post, because the guard job
+# takes the day claim by pushing content/day-claim.json and the upload ledger refuses a second
+# upload for the day, so more fires add chances to start and none to publish twice.
 on:
   schedule:
-    - cron: '2 13,15 * * *'    # 13:02 and 15:02 UTC = 18:32 and 20:32 IST
+    - cron: '40 12 * * *'      # 12:40 UTC = 18:10 IST
+    - cron: '25 13 * * *'      # 13:25 UTC = 18:55 IST
+    - cron: '10 14 * * *'      # 14:10 UTC = 19:40 IST
+    - cron: '55 14 * * *'      # 14:55 UTC = 20:25 IST
+    - cron: '20 15 * * *'      # 15:20 UTC = 20:50 IST
   workflow_dispatch:
     inputs:
       episode:

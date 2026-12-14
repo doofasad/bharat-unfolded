@@ -88,8 +88,12 @@ def push_claim(message):
     r = git("push")
     if r.returncode == 0:
         return True
-    # someone pushed first: bring the remote in and look again
-    git("pull", "--rebase", "--autostash")
+    # someone pushed first: bring the remote in and look again. The rebase conflicts by
+    # construction (both commits rewrite the same file), so abort it rather than leave the runner in
+    # a rebase state; this run has already lost and the next command must still be able to read.
+    if git("pull", "--rebase", "--autostash").returncode != 0:
+        git("rebase", "--abort")
+        git("fetch", "-q", "origin", "main")
     return False
 
 
@@ -114,8 +118,19 @@ def cmd_claim(by):
     if push_claim("claim: %s starts today's post (%s)" % (by, now().strftime("%Y-%m-%d %H:%M"))):
         print("claim won: %s" % by)
         return 0
+    # Read the winner from the remote, not from this working tree: this run's own file says it holds
+    # the claim, which is exactly what is not true.
     held = claim_state()
-    print("claim lost: %s" % ("another run holds it (%s)" % held.get("by") if held else "push did not land"))
+    remote = git("show", "origin/main:content/day-claim.json")
+    if remote.returncode == 0:
+        try:
+            row = json.loads(remote.stdout)
+            if row.get("by") and row.get("by") != by:
+                held = row
+        except ValueError:
+            pass
+    print("claim lost: %s" % ("another run holds it (%s at %s)" % (held.get("by"), held.get("at"))
+                              if held else "push did not land"))
     return 3
 
 

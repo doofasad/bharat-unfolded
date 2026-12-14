@@ -1,14 +1,23 @@
 name: 0c-watchdog-nudge
 
-# The watchdog is only a backstop if its own schedule fires, and on 14 Dec 2026 it did not: GitHub
-# dropped 0b's 18:52 and 20:52 fires, and the 18:32 post fire as well, so the evening had no run at
-# all. This is the second route. It runs on a different workflow, every half hour through the day,
-# and dispatches the watchdog when the watchdog has not run recently. It also takes a manual
-# dispatch, so the replies workflow can nudge it too.
+# The third route to the day's post, and the only one that does not depend on another workflow's own
+# schedule having fired.
+#
+# On 14 Dec 2026 GitHub dropped 0b's 18:52 and 20:52 fires and 0-daily's 18:32 fire as well, so the
+# evening had no run from either schedule and the day was saved only because the 20:32 fire happened
+# to arrive. A backstop that is itself only a cron is a backstop that can be dropped with the thing it
+# watches, so this workflow does not nudge a heartbeat any more: inside the posting window it reads
+# the repository and, if the day is unposted, the claim is free, nothing is in flight and something is
+# eligible, it dispatches 0-daily itself. Outside the window it can only ever ask for a draft, so a
+# test or a stray tap can never publish.
+#
+# Its fires are every half hour through the window and four times through the working day, which is
+# fewer scheduled fires than the old 29-a-day version and concentrated where they matter.
 
 on:
   schedule:
-    - cron: '8,38 3-17 * * *'   # every half hour, 03:08 to 17:38 UTC = 08:38 to 23:08 IST
+    - cron: '17 4,6,8,10 * * *'   # 09:47, 11:47, 13:47, 15:47 IST: the draft's backstop
+    - cron: '22,52 12-15 * * *'   # 17:52 to 21:22 IST every half hour: the window's backstop
   workflow_dispatch:
     inputs:
       dry_run:
@@ -16,7 +25,7 @@ on:
         default: "yes"
 
 permissions:
-  contents: read
+  contents: write   # the slot health record is committed here too, so a dropped 0b fire is still visible
   actions: write
 
 jobs:
@@ -24,41 +33,78 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Dispatch the watchdog if it has gone quiet
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+
+      - name: Decide from the repository what the evening still needs
+        id: decide
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set +e
+          python3 tools/slot_health.py dispatch-check
+          rc=$?
+          hhmm=$(TZ=Asia/Kolkata date +%H%M)
+          { echo "dispatch-check exit $rc"; echo "clock $hhmm IST"; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$hhmm" -ge 1800 ] && [ "$hhmm" -le 2130 ]; then
+            if [ "$rc" -eq 0 ]; then echo "dispatch=post" >> "$GITHUB_OUTPUT";
+            else echo "dispatch=none" >> "$GITHUB_OUTPUT"; fi
+          else
+            # Outside the window the only thing this may ask for is a draft.
+            echo "dispatch=draft" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Dispatch the post
+        if: steps.decide.outputs.dispatch == 'post'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           set -euo pipefail
-          api="https://api.github.com/repos/$REPO/actions"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" != "no" ]; then
+            echo "dry run: the evening is unposted and free to claim, but nothing is dispatched." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh workflow run 0-daily.yml --repo "$GITHUB_REPOSITORY" --ref main
+          echo "Dispatched 0-daily: today is unposted, the claim is free, nothing is in flight." >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/notify_line.py --status miss --reason "no post by this hour, dispatching the poster" || true
+
+      - name: Dispatch the watchdog's draft watch
+        if: steps.decide.outputs.dispatch == 'draft'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" != "no" ]; then
+            echo "dry run: would ask the watchdog for a draft watch; nothing dispatched." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -f content/HOLD ]; then echo "content/HOLD is set; not drafting." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY/actions"
           last=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "$api/workflows/0b-daily-watchdog.yml/runs?per_page=1" \
                  | python3 -c "import json,sys; r=json.load(sys.stdin)['workflow_runs']; print(r[0]['created_at'] if r else '')")
           now=$(date -u +%s)
-          if [ -n "$last" ]; then
-            then_s=$(date -u -d "$last" +%s)
-            age_h=$(( (now - then_s) / 3600 ))
-          else
-            age_h=999
-          fi
-          # The post job is asked for only inside the evening window, in IST. A test, or a nudge at
-          # any other hour, can only ever ask for a draft: a connection test must not be able to
-          # publish an episode.
-          hhmm=$(TZ=Asia/Kolkata date +%H%M)
-          if [ "$hhmm" -ge 1800 ] && [ "$hhmm" -le 2130 ]; then job=post; else job=draft; fi
-          echo "watchdog last run: ${last:-never} (${age_h}h ago); would ask for: $job (${hhmm} IST)"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" != "no" ]; then
-            echo "dry run: nothing dispatched. A real fire passes dry_run=no." >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$last" ]; then age_m=$(( (now - $(date -u -d "$last" +%s)) / 60 )); else age_m=99999; fi
+          echo "watchdog last run: ${last:-never} (${age_m}m ago)"
+          # Forty minutes, not three hours: a dropped watchdog fire must be replaced within the hour
+          # that matters, and a watchdog that already ran has its own guards against a second draft.
+          if [ "$age_m" -lt 40 ]; then
+            echo "the watchdog has run within forty minutes; nothing to nudge." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          if [ "$age_h" -lt 3 ]; then
-            echo "watchdog has run within three hours; nothing to nudge." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          echo "watchdog has not run for ${age_h}h; dispatching it now as '$job'." >> "$GITHUB_STEP_SUMMARY"
           code=$(curl -s -o /tmp/out.json -w '%{http_code}' -X POST \
             -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "$api/workflows/0b-daily-watchdog.yml/dispatches" \
-            -d "{\"ref\":\"main\",\"inputs\":{\"job\":\"$job\"}}")
+            -d '{"ref":"main","inputs":{"job":"draft"}}')
           echo "dispatch HTTP $code"
           cat /tmp/out.json || true
           test "$code" = "204"
+
+      - name: Record which fires ran, and say so when one was missed
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/slot_health.py record
