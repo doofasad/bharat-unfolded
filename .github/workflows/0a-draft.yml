@@ -140,7 +140,7 @@ jobs:
             precheck)
               # The seed failed the free structural check before any model call, so nothing was spent.
               REASON='Seed cannot pass the gates: fewer than two facts about people, or more than one bare measurement'
-              STOP=written ;;;
+              STOP=written ;;
             gemini_quota)
               REASON='Gemini writer hit a quota or rate limit (HTTP 429); not a script rejection'
               printf '%s\n' "$REASON" >> "$GITHUB_STEP_SUMMARY"
