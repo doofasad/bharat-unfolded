@@ -66,6 +66,17 @@ def in_dictionary(word):
     return False
 
 
+def seed_allowlist(seed):
+    """Proper nouns a subject may use, taken from its own seed's Hindi fields and facts."""
+    allowed = set()
+    for key in ("title", "title_main", "title_sub", "angle", "stamp"):
+        allowed |= {w.rstrip("।,") for w in DEV.findall(str(seed.get(key) or ""))}
+    for f in seed.get("facts") or []:
+        allowed |= {w.rstrip("।,") for w in DEV.findall(str(f.get("claim") or ""))}
+        allowed |= {w.rstrip("।,") for w in DEV.findall(str(f.get("short") or ""))}
+    return allowed
+
+
 def allowlist(d):
     """Proper nouns the subject is allowed to use: its own approved script and its seed's Hindi."""
     allowed = set()

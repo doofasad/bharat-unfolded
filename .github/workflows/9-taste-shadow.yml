@@ -51,6 +51,17 @@ jobs:
         run: |
           set -uo pipefail
           python3 tools/taste_shadow.py "$SEED" --n "$N" --beats "$BEATS" --provider "$PROVIDER" --critic_provider "$CRITIC_PROVIDER" ${EP:+--episode "$EP"}
+      - name: Voice the best variant, so the timings are measured
+        # A stated timeline is an assumption. The owner will judge a comparison, so the numbers in
+        # it have to come from the channel's own voice.
+        env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          SEED: ${{ inputs.seed }}
+        run: |
+          set -uo pipefail
+          SLUG="$(basename "$SEED" .json)"
+          python3 tools/voice_variant.py "content/variants/$SLUG.json" || echo "voicing skipped"
+
       - name: Keep the variants and the verdicts
         run: |
           set -euo pipefail

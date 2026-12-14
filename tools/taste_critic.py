@@ -23,6 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import duel_script as DS
+import spell_check as SC
 import taste_check as TC
 import taste_generator as TG
 
@@ -45,9 +46,14 @@ After every variant has all eight, one line for the swipe risk:
 Never use a double quote inside a string value; if you must quote a word, use single quotes."""
 
 
-def hard_fails(variant, facts, seconds=TARGET_SECONDS):
+def hard_fails(variant, facts, seconds=TARGET_SECONDS, allowed=None):
     """The refusals that need no judgement."""
     out = []
+    # Spelling: a misspelt word or a name retyped from memory would publish in his own language.
+    # "सिखर" for "शिखर" is exactly what this catches, and neither the reviewer nor the eight
+    # criteria look at it.
+    spell = SC.check_lines([b.get("narration", "") for b in variant.get("beats") or []], "", None, allowed)
+    out.extend(spell)
     words_total = 0
     for b in variant.get("beats") or []:
         text = str(b.get("narration") or "")
@@ -81,10 +87,11 @@ def hard_fails(variant, facts, seconds=TARGET_SECONDS):
     return out
 
 
-def review(variants, facts, provider="gemini", seconds=TARGET_SECONDS):
+def review(variants, facts, provider="gemini", seconds=TARGET_SECONDS, seed=None):
     surviving, fails = [], []
+    allowed = SC.seed_allowlist(seed or {"facts": facts})
     for v in variants.get("variants") or []:
-        f = hard_fails(v, facts, seconds)
+        f = hard_fails(v, facts, seconds, allowed)
         if f:
             fails.append({"variant_id": v.get("id"), "reasons": f})
         else:
@@ -164,7 +171,7 @@ def main():
             f = hard_fails(v, facts)
             print("variant %s: %s" % (v.get("id"), "clean" if not f else "; ".join(f)))
         return 0
-    verdict = review(variants, facts, a.provider)
+    verdict = review(variants, facts, a.provider, seed=seed)
     old = old_reviewer_verdict(a.episode) if a.episode else None
     out = {"seed": os.path.basename(a.seed), "critic": verdict, "old_reviewer": old}
     path = os.path.join("content", "verdicts", os.path.basename(a.variants))

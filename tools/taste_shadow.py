@@ -82,7 +82,7 @@ def main():
     json.dump(obj, open(vpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("wrote %s (%d variants)" % (vpath, len(obj.get("variants") or [])))
 
-    verdict = C.review(obj, facts, a.critic_provider)
+    verdict = C.review(obj, facts, a.critic_provider, seed=seed)
     old = C.old_reviewer_verdict(a.episode) if a.episode else None
     out = {"seed": slug, "critic": verdict, "old_reviewer": old}
     dpath = os.path.join("content", "verdicts", slug + ".json")
