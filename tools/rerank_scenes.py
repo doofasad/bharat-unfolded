@@ -18,6 +18,9 @@ def main(d):
     scenes_path = os.path.join(d, "scenes.json")
     photo_dir = os.path.join(d, "photos")
     scenes = json.load(open(scenes_path, encoding="utf-8"))
+    meta_path = os.path.join(d, "meta.json")
+    meta = json.load(open(meta_path, encoding="utf-8")) if os.path.exists(meta_path) else {}
+    by_file = {p["file"]: p for p in (meta.get("photos") or [])}
     used = [s["photo"] for s in scenes if s.get("photo") and not s.get("end_card")]
     if not used:
         print("no photograph scenes in", scenes_path)
@@ -40,6 +43,11 @@ def main(d):
             continue
         s["photo"] = order[pos % len(order)]
         pos += 1
+        # The credit travels with the picture. Swapping the photo and leaving the old credit line
+        # names the wrong photographer, which the quality gate refuses and rightly so.
+        src = by_file.get(s["photo"])
+        if src:
+            s["credit"] = "फ़ोटो: %s (%s)" % (src.get("author", ""), src.get("licence", ""))
         c = crop.get(s["photo"])
         if c:
             s["crop"] = c
