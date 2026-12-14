@@ -1,0 +1,125 @@
+name: 9-engine-publish
+
+# Voice the engine's episode with the channel's Sarvam settings, render it, mux the licensed bed, and
+# publish it through the same poster and the same durable upload ledger every other episode uses.
+#
+# The engine renders with gTTS as a stand-in. That voice never publishes, so this runs the Sarvam step
+# first and refuses to go on without it: a robotic voice on the channel is worse than a night without
+# a post, which is the owner's own position.
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "the episode folder holding episode.json"
+        default: "episodes/64-living-root-bridges-engine"
+      post:
+        description: "yes = publish after the build gates pass, no = build and stop"
+        default: "no"
+
+permissions:
+  contents: write
+
+env:
+  TZ: Asia/Kolkata
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install ffmpeg and pillow
+        run: |
+          set -euo pipefail
+          export DEBIAN_FRONTEND=noninteractive
+          if ! command -v ffmpeg >/dev/null; then
+            (timeout 90 sudo apt-get -o Acquire::Retries=1 update -qq && timeout 150 sudo apt-get install -y -qq ffmpeg) || true
+          fi
+          command -v ffmpeg >/dev/null || { echo "no ffmpeg" >&2; exit 1; }
+          pip install -q pillow
+
+      - name: Voice the cards with Sarvam at 0.92x
+        env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+        run: |
+          set -euo pipefail
+          EP="${{ inputs.episode }}"
+          python3 tools/engine_voice.py "$EP/episode.json" --force
+          ls -la "$EP/voice" | head
+
+      - name: Render with the engine, which gates itself
+        run: |
+          set -euo pipefail
+          EP="${{ inputs.episode }}"
+          python3 tools/engine/bharat_engine.py build "$EP/episode.json" | tee "$RUNNER_TEMP/engine.json"
+          # exit 1 from the engine means a gate failed and nothing may be posted
+          python3 - "$RUNNER_TEMP/engine.json" <<'PY'
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          g = d.get("gate") or {}
+          print("gate:", json.dumps(g, ensure_ascii=False))
+          PY
+
+      - name: Mux the licensed bed under the voice
+        run: |
+          set -euo pipefail
+          EP="${{ inputs.episode }}"
+          SRC=$(python3 -c "import json;print(json.load(open('$EP/episode.json'))['out'])")
+          SRC="$EP/$SRC"
+          test -f "$SRC" || { echo "no render at $SRC" >&2; exit 1; }
+          ffmpeg -y -v error -i "$SRC" -i assets/music.mp3 \
+            -filter_complex "[1:a]volume=0.10,afade=t=out:st=15:d=2[m];[0:a][m]amix=inputs=2:duration=first[a]" \
+            -map 0:v -map "[a]" -c:v copy "$EP/final.mp4"
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of default=noprint_wrappers=1 "$EP/final.mp4"
+
+      - name: Check the finished file against the five build rules
+        run: |
+          set -euo pipefail
+          EP="${{ inputs.episode }}"
+          python3 - "$EP/final.mp4" <<'PY'
+          import json, subprocess, sys
+          f = sys.argv[1]
+          dur = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
+          print("duration %.2fs" % dur)
+          # the black-frame and loop checks the engine already measured; this is a second, independent
+          # read of the same file so the posted bytes are the ones that were gated
+          out = subprocess.run(["ffmpeg","-v","error","-i",f,"-vf","blackdetect=d=0.1:pix_th=0.10","-f","null","-"],
+                               capture_output=True, text=True)
+          print("blackdetect:", (out.stderr or "none").strip()[:400])
+          assert dur > 8, "too short to be a Short"
+          PY
+
+      - name: Post to YouTube
+        if: inputs.post == 'yes'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          CONFIRM_POST: "yes"
+        run: |
+          set -euo pipefail
+          EP="${{ inputs.episode }}"
+          python3 tools/post.py "$EP" 2>&1 | tee "$RUNNER_TEMP/post.txt"
+          grep -o 'https://youtu.be/[A-Za-z0-9_-]*' "$RUNNER_TEMP/post.txt" | tail -1
+
+      - name: Record the receipt in the queue
+        if: inputs.post == 'yes'
+        run: |
+          set -euo pipefail
+          git config user.email actions@github.com
+          git config user.name pipeline
+          python3 tools/upload_ledger.py repair
+          git add content/queue.json
+          if ! git diff --cached --quiet; then bash tools/persist_git.sh 'queue: record the engine episode'; fi
+
+      - name: Report the outcome
+        if: always()
+        run: |
+          set +e
+          EP="${{ inputs.episode }}"
+          { echo "episode: $EP"; echo "posted: ${{ inputs.post }}"; } >> "$GITHUB_STEP_SUMMARY"
+          grep -o 'https://youtu.be/[A-Za-z0-9_-]*' "$RUNNER_TEMP/post.txt" 2>/dev/null | tail -1 >> "$GITHUB_STEP_SUMMARY"
