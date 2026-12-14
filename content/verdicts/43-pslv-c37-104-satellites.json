@@ -1,0 +1,31 @@
+{
+ "seed": "43-pslv-c37-104-satellites",
+ "critic": {
+  "hard_fails": [
+   {
+    "variant_id": 1,
+    "reasons": [
+     "line 2: 'छोटे' looks like a misspelling of छोटा/छोटू ('उड़ान का लक्ष्य था 104 छोटे उपग्रहों को क्रम')",
+     "line 4: 'सभी' looks like a misspelling of कभी/जभी/तभी ('बाकी सभी उपग्रहों का कुल वजन 1,378\\u202fकिलोग्राम')",
+     "line 7: 'छोटी' looks like a misspelling of चोटी/छपटी/छोटा ('एक छोटी गड़बड़ी से सभी कक्षाओं में टकराव हो ')",
+     "line 7: 'सभी' looks like a misspelling of कभी/जभी/तभी ('एक छोटी गड़बड़ी से सभी कक्षाओं में टकराव हो ')"
+    ]
+   },
+   {
+    "variant_id": 2,
+    "reasons": [
+     "line 6: 'छोटी' looks like a misspelling of चोटी/छपटी/छोटा ('एक छोटी गड़बड़ी से कक्षा‑टकराव और मिशन विफलत')"
+    ]
+   }
+  ],
+  "scores": [],
+  "ranking": [],
+  "decision": "REGENERATE",
+  "shared_weakness": "every variant broke a hard fail; the writer is inventing facts or hyping",
+  "pass_mark": 28
+ },
+ "old_reviewer": {
+  "verdict": "pass",
+  "score": 82
+ }
+}

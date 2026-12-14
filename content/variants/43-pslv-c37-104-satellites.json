@@ -1,0 +1,208 @@
+{
+ "variants": [
+  {
+   "id": 1,
+   "hook_type": "impossible",
+   "anchor": "PSLV‑C37 ने एक ही उड़ान में 104 उपग्रहों को एक साथ भेजा",
+   "tension": "एक ही क्षण में इतने छोटे पेलोड को अलग‑अलग कक्षा में डालना पहले कभी नहीं हुआ था",
+   "tangible_number": {
+    "raw": "104",
+    "framed_as": "उड़ान में छोड़े गये उपग्रहों की गिनती",
+    "source_fact_id": "f1"
+   },
+   "beats": [
+    {
+     "t_start": 0.0,
+     "t_end": 6.5,
+     "narration": "एक रॉकेट ने एक साथ सौ से भी अधिक उपग्रहों को आकाश में छोड़ा।",
+     "visual": "PSLV‑C37 लॉन्च का आर्काइव फुटेज, लिफ्ट‑ऑफ के क्षण",
+     "visual_source": "archival",
+     "on_screen_text": "एक साथ 104",
+     "fact_ids_used": [
+      "f1"
+     ]
+    },
+    {
+     "t_start": 6.5,
+     "t_end": 13.0,
+     "narration": "उड़ान का लक्ष्य था 104 छोटे उपग्रहों को क्रमिक रूप से छोड़ना।",
+     "visual": "डायग्राम, उपग्रहों के क्रमिक रिलीज़ का टाइमलाइन",
+     "visual_source": "diagram",
+     "on_screen_text": "क्रमिक रिलीज़",
+     "fact_ids_used": [
+      "f1"
+     ]
+    },
+    {
+     "t_start": 13.0,
+     "t_end": 19.5,
+     "narration": "मुख्य उपग्रह, Cartosat‑2, का वजन 714 किलोग्राम था।",
+     "visual": "Cartosat‑2 का रेंडर, वजन अंकित",
+     "visual_source": "generated",
+     "on_screen_text": "714 kg",
+     "fact_ids_used": [
+      "f2"
+     ]
+    },
+    {
+     "t_start": 19.5,
+     "t_end": 26.0,
+     "narration": "बाकी सभी उपग्रहों का कुल वजन 1,378 किलोग्राम था।",
+     "visual": "सभी उपग्रहों की समूह छवि, कुल वजन का टेक्स्ट",
+     "visual_source": "generated",
+     "on_screen_text": "1,378 kg",
+     "fact_ids_used": [
+      "f3"
+     ]
+    },
+    {
+     "t_start": 26.0,
+     "t_end": 32.5,
+     "narration": "उनमें से 96 उपग्रह संयुक्त राज्य कंपनियों के थे।",
+     "visual": "संयुक्त राज्य कंपनियों के लोगो, उपग्रहों की सूची",
+     "visual_source": "map",
+     "on_screen_text": "96 US",
+     "fact_ids_used": [
+      "f4"
+     ]
+    },
+    {
+     "t_start": 32.5,
+     "t_end": 39.0,
+     "narration": "रिलीज़ को सटीक टाइमिंग से नियंत्रित करना पड़ा।",
+     "visual": "लॉन्च कंट्रोल स्क्रीन, टाइमर दिखाते हुए",
+     "visual_source": "footage",
+     "on_screen_text": null,
+     "fact_ids_used": [
+      "f1"
+     ]
+    },
+    {
+     "t_start": 39.0,
+     "t_end": 45.5,
+     "narration": "एक छोटी गड़बड़ी से सभी कक्षाओं में टकराव हो सकता था।",
+     "visual": "सिमुलेशन, संभावित टकराव पथ",
+     "visual_source": "generated",
+     "on_screen_text": "टकराव जोखिम",
+     "fact_ids_used": [
+      "f1"
+     ]
+    },
+    {
+     "t_start": 45.5,
+     "t_end": 55.0,
+     "narration": "और इस तरह, एक ही रॉकेट ने 104 उपग्रहों को आकाश में बिखेर दिया—असंभव को संभव बनाते हुए।",
+     "visual": "PSLV‑C37 के बाद आकाश में चमकते उपग्रहों का एनीमेशन",
+     "visual_source": "animation",
+     "on_screen_text": null,
+     "fact_ids_used": [
+      "f1"
+     ]
+    }
+   ],
+   "loop_note": "पहले वाक्य की 'एक रॉकेट ने एक साथ सौ से भी अधिक उपग्रहों को आकाश में छोड़ा' को फिर से याद दिलाता है"
+  },
+  {
+   "id": 2,
+   "hook_type": "human",
+   "anchor": "इंजीनियर्स ने 104 उपग्रहों की एक साथ रिलीज़ को 10 मिनट में सटीक योजना बनाई",
+   "tension": "इतनी बड़ी संख्या को बिना टकराव के अलग‑अलग कक्षा में डालना तकनीकी चुनौती थी",
+   "tangible_number": {
+    "raw": "1,378 kg",
+    "framed_as": "सभी उपग्रहों का कुल वजन",
+    "source_fact_id": "f3"
+   },
+   "beats": [
+    {
+     "t_start": 0.0,
+     "t_end": 6.5,
+     "narration": "इंजीनियर्स ने एक ही मिशन में 104 उपग्रहों को भेजने का लक्ष्य रखा।",
+     "visual": "ISRO नियंत्रण कक्ष का आर्काइव फोटो, इंजीनियर्स काम करते हुए",
+     "visual_source": "archival",
+     "on_screen_text": "104 उपग्रह",
+     "fact_ids_used": [
+      "f1"
+     ]
+    },
+    {
+     "t_start": 6.5,
+     "t_end": 13.0,
+     "narration": "मुख्य उपग्रह Cartosat‑2 का वजन 714 किलोग्राम था।",
+     "visual": "Cartosat‑2 का रेंडर, वजन अंकित",
+     "visual_source": "generated",
+     "on_screen_text": "714 kg",
+     "fact_ids_used": [
+      "f2"
+     ]
+    },
+    {
+     "t_start": 13.0,
+     "t_end": 19.5,
+     "narration": "बाकी उपग्रहों का कुल वजन 1,378 किलोग्राम था।",
+     "visual": "सभी उपग्रहों का समूह चित्र, वजन दिखाते हुए",
+     "visual_source": "generated",
+     "on_screen_text": "1,378 kg",
+     "fact_ids_used": [
+      "f3"
+     ]
+    },
+    {
+     "t_start": 19.5,
+     "t_end": 26.0,
+     "narration": "उनमें से 96 उपग्रह संयुक्त राज्य कंपनियों के थे, जो अंतर्राष्ट्रीय सहयोग दर्शाते हैं।",
+     "visual": "संयुक्त राज्य कंपनियों के लोगो, उपग्रहों की सूची",
+     "visual_source": "map",
+     "on_screen_text": "96 US",
+     "fact_ids_used": [
+      "f4"
+     ]
+    },
+    {
+     "t_start": 26.0,
+     "t_end": 32.5,
+     "narration": "रिलीज़ को सटीक टाइमिंग से नियंत्रित करना पड़ा।",
+     "visual": "कंट्रोल पैनल पर टाइमर, गिनती दिखाते हुए",
+     "visual_source": "footage",
+     "on_screen_text": null,
+     "fact_ids_used": [
+      "f1"
+     ]
+    },
+    {
+     "t_start": 32.5,
+     "t_end": 39.0,
+     "narration": "एक छोटी गड़बड़ी से कक्षा‑टकराव और मिशन विफलता हो सकती थी।",
+     "visual": "सिमुलेशन, संभावित टकराव पथ दिखाते हुए",
+     "visual_source": "generated",
+     "on_screen_text": "टकराव जोखिम",
+     "fact_ids_used": [
+      "f1"
+     ]
+    },
+    {
+     "t_start": 39.0,
+     "t_end": 45.5,
+     "narration": "पर टीम ने प्रत्येक उपग्रह की गति और दिशा को सटीक रूप से गणना की।",
+     "visual": "इंजीनियरों की गणना शीट, ग्राफ़िकल प्लॉट",
+     "visual_source": "diagram",
+     "on_screen_text": "सटीक गणना",
+     "fact_ids_used": [
+      "f1"
+     ]
+    },
+    {
+     "t_start": 45.5,
+     "t_end": 55.0,
+     "narration": "और इस तरह, 104 उपग्रह एक ही रॉकेट से, बिना टकराव के, आकाश में बिखर गए।",
+     "visual": "PSLV‑C37 के बाद उपग्रहों के कक्षा में फैलाव का एनीमेशन",
+     "visual_source": "animation",
+     "on_screen_text": null,
+     "fact_ids_used": [
+      "f1"
+     ]
+    }
+   ],
+   "loop_note": "पहले वाक्य की 'एक ही मिशन में 104 उपग्रहों को भेजने' को अंत में दोहराया गया"
+  }
+ ]
+}
