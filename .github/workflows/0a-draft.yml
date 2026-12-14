@@ -123,7 +123,7 @@ jobs:
           [ "$rc" -eq 0 ] || exit "$rc"
           # The accepted rewrite, if any, is what the reviewed SHA binds.
           bash tools/checkpoint.sh "$EP" reviewed
-      - name: Shadow run: taste generator and critic beside the reviewer
+      - name: Shadow run of the taste generator and critic beside the reviewer
         # The owner asked for the old reviewer and the new critic to run side by side for the next
         # few episodes and both verdicts logged, so the places they disagree are visible before the
         # critic is allowed to refuse work. It writes variants.json and verdicts.json and never
