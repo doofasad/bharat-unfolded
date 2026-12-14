@@ -3,13 +3,13 @@
     {
       "slug": "42-chand-baori",
       "title": "Chand Baori: 3,500 Steps Down",
-      "status": "proposed",
+      "status": "built",
       "stages": {
         "proposed": "2026-12-09",
         "written": "2026-12-13T14:20:05+05:30",
         "reviewed": "2026-12-13T14:20:05+05:30",
         "voiced": "2026-12-14T20:26:31+05:30",
-        "built": null,
+        "built": "2026-12-14T20:31:35+05:30",
         "posted": null
       }
     },
