@@ -109,15 +109,15 @@ def caption(img,I,t):
             if t1<=W-px(160) and t2<=W-px(160) and (best is None or abs(t1-t2)<best[0]): best=(abs(t1-t2),k)
         if best: lines=[cur[:best[1]],cur[best[1]:]]
     lws=[lay(l)[2] for l in lines]
-    bw=min(max(lws)+px(56),W-px(60)); x0=(W-bw)/2; y=px(1262); bh=px(72) if len(lines)==1 else px(132)
+    bw=min(max(lws)+px(56),W-px(60)); x0=(W-bw)/2; y=px(1262); bh=px(84) if len(lines)==1 else px(160)
     # No band behind the words: a soft shadow instead, so the photograph stays visible.
     ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov)
     for li,l in enumerate(lines):
         ws,sw,_=lay(l); x=(W-lws[li])/2
         for wd,w in zip(l,ws):
             key=any(k in wd for k in KEY)
-            dd.text((x+px(2),y+px(11)+li*px(46)+px(2)),wd,font=f,fill=(0,0,0,150))
-            dd.text((x,y+px(11)+li*px(46)),wd,font=f,fill=((255,255,255,255) if key else YEL)); x+=w+sw
+            dd.text((x+px(2),y+px(8)+li*px(74)+px(2)),wd,font=f,fill=(0,0,0,150))
+            dd.text((x,y+px(8)+li*px(74)),wd,font=f,fill=((255,255,255,255) if key else YEL)); x+=w+sw
     return Image.alpha_composite(img.convert("RGBA"),ov)
 def credit(img,text):
     if not text: return img
