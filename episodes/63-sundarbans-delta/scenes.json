@@ -39,14 +39,6 @@
      "decimals": 1,
      "unit": "square kilometres",
      "label": " आधा द्वीप"
-    },
-    {
-     "y": 580,
-     "t": 2.4,
-     "target": 3500.0,
-     "decimals": 0,
-     "unit": "km",
-     "label": " बांध"
     }
    ]
   }
