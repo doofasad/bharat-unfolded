@@ -15,7 +15,13 @@
    "type": "title",
    "main": "बृहदीश्वर मंदिर",
    "sub": "तंजावुर"
-  }
+  },
+  "visual": "उपर से दिखता बृहदीश्वर मंदिर, सिखर पर एक बड़ा ग्रेनाइट ब्लॉक",
+  "visual_source": "archival",
+  "fact_ids_used": [
+   "f2"
+  ],
+  "beat_narration": "एक ही पत्थर, जो पूरे टॉवर को उठाता है, वह है बृहदीश्वर मंदिर की सिखर पर।"
  },
  {
   "photo": "1010_ce_brihadishwara_shiva_temple_courtyard_built_by_rajara.jpg",
@@ -49,7 +55,13 @@
      "label": " पत्थर"
     }
    ]
-  }
+  },
+  "visual": "ब्लॉक के करीब का क्लोज‑अप, वजन दर्शाने के लिये तुलनात्मक वस्तु (जैसे ट्रेन) के साथ",
+  "visual_source": "generated",
+  "fact_ids_used": [
+   "f2"
+  ],
+  "beat_narration": "यह ब्लॉक 80‑टन का है, जो आज भी अपने मूल स्थान पर खड़ा है।"
  },
  {
   "photo": "nandi_in_tanjore.png",
@@ -68,7 +80,13 @@
    0.2333,
    0.1792,
    0.2167
-  ]
+  ],
+  "visual": "पुराने शिलालेख की फोटो, जिसमें वर्ष 1003‑1010 लिखा है",
+  "visual_source": "archival",
+  "fact_ids_used": [
+   "f1"
+  ],
+  "beat_narration": "रज राज चोल ने इसे 1003 से 1010 के बीच बनवाया, जब चोल साम्राज्य शिखर पर था।"
  },
  {
   "photo": "brihadeeswara_temple_thanjavur.png",
@@ -87,7 +105,13 @@
    0.2958,
    0.1875,
    0.2083
-  ]
+  ],
+  "visual": "डायग्राम, सिखर के अष्टकोणीय साइड और 13 स्टोर्स दिखाते हुए",
+  "visual_source": "diagram",
+  "fact_ids_used": [
+   "f4"
+  ],
+  "beat_narration": "सिखर का अष्टकोणीय आकार, 13 मंजिलों वाले पिरामिड जैसा दिखता है।"
  },
  {
   "photo": "where_stone_speaks_history_the_timeless_carvings_of_brihadis.jpg",
@@ -100,7 +124,13 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "फ़ोटो: Thamil.exe (CC0)"
+  "credit": "फ़ोटो: Thamil.exe (CC0)",
+  "visual": "काम करते कारीगरों की रेखाचित्र, ब्लॉक को लेवलिंग करते हुए",
+  "visual_source": "generated",
+  "fact_ids_used": [
+   "f2"
+  ],
+  "beat_narration": "कुशल कारीगरों को ब्लॉक को ठीक‑ठीक केंद्र में रखना था, नहीं तो टॉवर झुकेगा।"
  },
  {
   "photo": "1010_ce_brihadishwara_shiva_temple_courtyard_built_by_rajara.jpg",
@@ -113,7 +143,13 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "फ़ोटो: Richard Mortel from Riyadh, Saudi Arabia (CC BY 2.0)"
+  "credit": "फ़ोटो: Richard Mortel from Riyadh, Saudi Arabia (CC BY 2.0)",
+  "visual": "निर्माण क्रम की पहले‑और‑बाद की तस्वीरें, गिरते ब्लॉक की कलात्मक प्रस्तुति",
+  "visual_source": "before_after",
+  "fact_ids_used": [
+   "f2"
+  ],
+  "beat_narration": "भारी ब्लॉक को ऊपर उठाने में कई महीने लगे, और कई बार गिरने का खतरा रहा।"
  },
  {
   "photo": "nandi_in_tanjore.png",
@@ -136,7 +172,13 @@
    0.2333,
    0.1792,
    0.2167
-  ]
+  ],
+  "visual": "UNESCO प्रमाणपत्र की फोटो, वर्ष 1987 के साथ",
+  "visual_source": "archival",
+  "fact_ids_used": [
+   "f3"
+  ],
+  "beat_narration": "आज यह मंदिर 1987 में यूनेस्को विश्व धरोहर सूची में शामिल है।"
  },
  {
   "photo": "brihadeeswara_temple_thanjavur.png",
@@ -155,7 +197,13 @@
    0.2958,
    0.1875,
    0.2083
-  ]
+  ],
+  "visual": "वर्तमान में सिखर का शॉट, ब्लॉक पर धूप पड़ती हुई",
+  "visual_source": "footage",
+  "fact_ids_used": [
+   "f2"
+  ],
+  "beat_narration": "और वही एक ही 80‑टन का पत्थर, वही असंभव को संभव बनाता है।"
  },
  {
   "photo": "1010_ce_brihadishwara_shiva_temple_courtyard_built_by_rajara.jpg",
