@@ -13,7 +13,13 @@ never fired) is a different event from a failure (something broke), and a queued
   11 Dec · Atal Tunnel · posted 6:04pm, after 1 retry
 
 Retries: a retry line is sent when the wait before it is 20 seconds or more, which is the pipeline's
-retry gap. An attempt that succeeds a second after the first failed one sends nothing, because there
+retry gap.
+
+Dedupe: content/notify_state.json remembers the message this episode owns today, so a later event
+edits that message instead of adding a line. content/notify_log.jsonl is the committed record of
+every send attempt, and it backs the state up: a line with the same status for the same episode
+today that already went out is not sent again, and if the state was lost the message id is read back
+from the log and edited rather than a second line posted. An attempt that succeeds a second after the first failed one sends nothing, because there
 was no delay for him to care about.
 
 Usage:
@@ -27,6 +33,7 @@ Env: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (or the chat the bot already knows)
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 
@@ -197,6 +204,79 @@ def remember(directory, detail):
     _save_state(state)
 
 
+NOTIFY_LOG = os.path.join(ROOT, "content", "notify_log.jsonl")
+
+
+def _log(status, directory, text, ok, detail):
+    """One line per send attempt, committed. The state file remembers the message id so a later
+    event edits the same message; the log is the record that the line went out at all. On 14 Dec
+    2026 the state was written after the last persist of the run, so it never reached main: the next
+    failure found no message to edit and posted a second line into his chat. The log is the fallback
+    that makes the second line impossible even when the state was lost."""
+    slug = os.path.basename(str(directory).rstrip("/")) if directory else ""
+    m = re.search(r"message (\d+)", str(detail or ""))
+    c = re.search(r"chat (-?\d+)", str(detail or ""))
+    row = {"at": now().isoformat(), "date": now().strftime("%Y-%m-%d"), "status": status,
+           "slug": slug, "ok": bool(ok), "detail": str(detail or "")[:200],
+           "message_id": int(m.group(1)) if m else None,
+           "chat": c.group(1) if c else (os.environ.get("TELEGRAM_CHAT_ID") or None),
+           "text": text}
+    try:
+        os.makedirs(os.path.dirname(NOTIFY_LOG), exist_ok=True)
+        with open(NOTIFY_LOG, "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except OSError as e:
+        print("notify log not written: %s" % str(e)[:120], file=sys.stderr)
+
+
+def _log_rows():
+    try:
+        with open(NOTIFY_LOG, encoding="utf-8") as f:
+            return [json.loads(line) for line in f if line.strip()]
+    except (OSError, ValueError):
+        return []
+
+
+def owner_from_log(directory):
+    """Today's line for this episode, read back from the committed log."""
+    if not directory:
+        return None
+    slug = os.path.basename(str(directory).rstrip("/"))
+    today = now().strftime("%Y-%m-%d")
+    for row in reversed(_log_rows()):
+        if row.get("slug") == slug and row.get("date") == today and row.get("ok") and row.get("message_id"):
+            return {"chat": row.get("chat") or "", "message_id": row["message_id"], "date": today}
+    return None
+
+
+def already_sent(status, directory):
+    """A line with this status for this episode today that already went out."""
+    if not directory:
+        return None
+    slug = os.path.basename(str(directory).rstrip("/"))
+    today = now().strftime("%Y-%m-%d")
+    for row in reversed(_log_rows()):
+        if (row.get("slug") == slug and row.get("date") == today
+                and row.get("status") == status and row.get("ok")):
+            return row
+    return None
+
+
+def _commit(why):
+    """The state and the log are only a dedupe if they survive the run that wrote them."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    try:
+        subprocess.run(["git", "add", "content/notify_state.json", "content/notify_log.jsonl"],
+                       cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
+        if r.returncode == 0:
+            return
+        subprocess.run(["bash", "tools/persist_git.sh", why], cwd=ROOT, capture_output=True, text=True)
+    except OSError as e:
+        print("notify state not committed: %s" % str(e)[:120], file=sys.stderr)
+
+
 def owner_message(directory):
     """The message this episode already owns today, or None."""
     if not directory:
@@ -236,7 +316,13 @@ def main():
         return 0
     directory = arg("--dir")
     markup = keyboard_for(status, directory)
-    owned = owner_message(directory)
+    sent = already_sent(status, directory)
+    if sent:
+        print("not sent: the same %s line for %s already went out today (message %s)" % (
+            status, os.path.basename(str(directory).rstrip("/")), sent.get("message_id")),
+            file=sys.stderr)
+        return 0
+    owned = owner_message(directory) or owner_from_log(directory)
     if owned and owned.get("message_id"):
         # the episode already has a message today: edit it instead of adding another line
         ok = rl.edit_message(os.environ.get("TELEGRAM_BOT_TOKEN"), owned.get("chat"), owned["message_id"],
@@ -248,6 +334,8 @@ def main():
         ok, detail = rl.telegram(text, reply_markup=markup)
     if ok:
         remember(directory, detail)
+    _log(status, directory, text, ok, detail)
+    _commit("notify: %s %s" % (status, os.path.basename(str(directory).rstrip("/")) if directory else "-"))
     if not ok:
         print("line not sent: " + detail, file=sys.stderr)
         return 3
