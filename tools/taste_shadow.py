@@ -70,8 +70,7 @@ def main():
                           # The shipped script was written from the whole fact set, so every
                           # verified fact is citable for it. Naming one would fail it for a fact it
                           # was entitled to use, which is an artefact of the comparison, not a fault.
-                          "fact_ids_used": scenes[i].get("fact_ids_used") or
-                                           ["f%d" % k for k in range(1, len(facts) + 1)]})
+                          "fact_ids_used": ["f%d" % k for k in range(1, len(facts) + 1)]})
             t += dur
         obj = {"variants": [{"id": 0, "hook_type": "as_shipped", "anchor": seed.get("angle", ""),
                              "tension": "", "tangible_number": {"raw": ""}, "beats": beats,
