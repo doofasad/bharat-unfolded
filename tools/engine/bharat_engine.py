@@ -316,7 +316,12 @@ def main(argv):
         work = ep.get("build_dir") or os.path.join(os.path.dirname(os.path.abspath(argv[2])), ".build")
         os.makedirs(work, exist_ok=True)
         info = render(ep, work)
-        g = gate(ep["out"], work, ep.get("voice_factor", 1.0))
+        # voice_factor projects a placeholder render onto the real voice. When the build used the
+        # real voice (audio_dir with the Sarvam files), the measured duration IS the real duration and
+        # multiplying it again counts the same correction twice: a 54.1 s cut of a 40 to 62 s target
+        # was failed as 37.9 s on 15 Dec 2026. Judge what was measured.
+        factor = 1.0 if ep.get("audio_dir") else ep.get("voice_factor", 1.0)
+        g = gate(ep["out"], work, factor)
         info.pop("shots")
         print(json.dumps({"episode": argv[2], "render": info, "gate": g}, indent=1, ensure_ascii=False))
         return 0 if g["pass"] else 1
