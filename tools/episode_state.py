@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import licence_policy
 import photo_supply
+import refusals
 
 STAGES = ('proposed', 'written', 'reviewed', 'voiced', 'built', 'posted')
 STATES = {'proposed', 'built', 'posted', 'blocked'}
@@ -149,12 +150,37 @@ def cli():
         block(args[1], args[2], args[3] if len(args) > 3 else None)
     elif cmd == 'next-draft':
         rows = [e for e in q['episodes'] if e['status'] == 'proposed' and not e.get('stages', {}).get('reviewed')]
-        if len(args) > 1:
+        named = len(args) > 1
+        if named:
             rows = [e for e in rows if e['dir'] == key(args[1])]
+        skipped = []
         for e in rows:
-            if (Path('content/topics') / (Path(e['dir']).name + '.json')).is_file():
-                print(e['dir'])
-                return 0
+            if not (Path('content/topics') / (Path(e['dir']).name + '.json')).is_file():
+                continue
+            slug = Path(e['dir']).name
+            # A subject parked by tools/refusals.py has been refused three times by the writer, or
+            # once by its own seed. Drafting it again buys the same refusal and spends a Gemini call
+            # to get it. Naming one explicitly (a manual dispatch) overrides the park: that is a
+            # person asking for this subject, not a cron working down a list.
+            if not named and refusals.is_parked(slug):
+                skipped.append('%s: parked after %d refusal(s)' % (e['dir'], refusals.attempts(slug)))
+                continue
+            if skipped:
+                note = '\n'.join('Skipped: ' + s for s in skipped)
+                print(note, file=sys.stderr)
+                summary = os.environ.get('GITHUB_STEP_SUMMARY')
+                if summary:
+                    with open(summary, 'a', encoding='utf-8') as fh:
+                        fh.write('\n' + note + '\n')
+            print(e['dir'])
+            return 0
+        if skipped:
+            note = '\n'.join('Skipped: ' + s for s in skipped)
+            print(note, file=sys.stderr)
+            summary = os.environ.get('GITHUB_STEP_SUMMARY')
+            if summary:
+                with open(summary, 'a', encoding='utf-8') as fh:
+                    fh.write('\n' + note + '\n')
         return 4
     elif cmd == 'assert-build':
         e = find(q, args[1])

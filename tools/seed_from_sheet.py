@@ -76,6 +76,49 @@ def read_xlsx():
     return out
 
 
+# One clause, not the whole list. A blocked card says why in one line, and the first clause in the
+# compiler's list is rarely the one that matters: a row with no pillar and a share-alike photo set
+# is blocked by the licence, not by the pillar.
+CLAUSE_ORDER = ("share-alike", "photograph", "licence", "publisher", "stake", "pillar", "change_")
+
+
+def one_clause(whys):
+    uniq = list(dict.fromkeys(str(w).strip() for w in whys if str(w).strip()))
+    if not uniq:
+        return "the sheet row is incomplete"
+    for needle in CLAUSE_ORDER:
+        for why in uniq:
+            if needle in why.lower():
+                return why if len(why) <= 140 else why[:140].rsplit(" ", 1)[0].rstrip(",.;:") + "..."
+    return uniq[0][:140]
+
+
+def park_refused(refused):
+    """A proposed subject the sheet cannot compile is blocked with its own clause, once.
+
+    It stays on the queue and on the dashboard with the reason it cannot build, and
+    tools/refusals.py parks it so no later pick spends a Gemini call on it. Correcting the sheet
+    changes the seed, and the park lifts by itself.
+    """
+    if not refused:
+        return
+    import episode_state
+    import refusals
+    try:
+        q = episode_state.read()
+    except (OSError, ValueError):
+        return
+    for slug, whys in sorted(refused.items()):
+        row = next((e for e in q['episodes'] if e['dir'] == 'episodes/' + slug), None)
+        if not row or row.get('status') != 'proposed':
+            continue
+        why = one_clause(whys)
+        if not refusals.is_parked(slug):
+            refusals.record(slug, 'seed', why)
+        episode_state.block('episodes/' + slug, 'Seed cannot compile: ' + why, 'proposed')
+        print("blocked %s: %s" % (slug, why))
+
+
 def write_xlsx():
     from openpyxl import Workbook
     wb = Workbook()
@@ -247,6 +290,7 @@ def main():
             print("refused %d subject(s); reasons in content/seeds/gate_report.json" % len(refused))
     except OSError as e:
         print("could not write the gate report (%s); the problems above are the record" % type(e).__name__)
+    park_refused(refused)
     if problems and strict:
         return 1
     return 0
