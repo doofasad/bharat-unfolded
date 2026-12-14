@@ -20,6 +20,9 @@ on:
       voice:
         description: "yes = voice the best variant for measured timings (costs Sarvam credits)"
         default: "yes"
+      mode:
+        description: "generate = write variants and score them; shipped = score the episode's current script"
+        default: "generate"
       provider:
         description: "groq or gemini, for the generator"
         default: "groq"
@@ -56,7 +59,11 @@ jobs:
           EP: ${{ inputs.episode }}
         run: |
           set -uo pipefail
-          python3 tools/taste_shadow.py "$SEED" --n "$N" --beats "$BEATS" --provider "$PROVIDER" --critic_provider "$CRITIC_PROVIDER" ${EP:+--episode "$EP"}
+          if [ "${{ inputs.mode }}" = "shipped" ]; then
+            python3 tools/taste_shadow.py "$SEED" --score-existing --critic_provider "$CRITIC_PROVIDER" ${EP:+--episode "$EP"}
+          else
+            python3 tools/taste_shadow.py "$SEED" --n "$N" --beats "$BEATS" --provider "$PROVIDER" --critic_provider "$CRITIC_PROVIDER" ${EP:+--episode "$EP"}
+          fi
       - name: Voice the best variant, so the timings are measured
         if: inputs.voice == 'yes' 
         # A stated timeline is an assumption. The owner will judge a comparison, so the numbers in

@@ -177,14 +177,20 @@ def _two_edits_apart(a, b):
 
 def check_lines(lines, facts, own=None, allowed=None, refused=None):
     allowed = allowed or set()
+    # A word the channel has already published in a reviewed script is a word it uses, whatever the
+    # dictionary says. "छोटे", "सभी" and "यहाँ" are correct Hindi that LibreOffice's list lacks; on
+    # 14 Dec 2026 the gate refused them on four generated scripts in a row.
+    published = corpus()
     refused = refused if refused is not None else []
     faults = []
     for n, line in enumerate(lines, 1):
-        for raw in DEV.findall(line):
+        # A Devanagari fragment glued to a digit is an ordinal ending ("8वीं"), not a word.
+        line_no_ordinals = re.sub(r"\d+([\u0900-\u097F]+)", " ", line)
+        for raw in DEV.findall(line_no_ordinals):
             word = raw.rstrip("।,")
             if len(word) < 2 or word in STOP or word in allowed:
                 continue
-            if in_dictionary(word):
+            if in_dictionary(word) or word in published:
                 continue
             near = sorted(w for w in (dictionary() | allowed)
                           if len(w) == len(word) and one_edit_apart(word, w))

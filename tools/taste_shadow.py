@@ -44,11 +44,47 @@ def main():
     ap.add_argument("--critic_provider", default="gemini")
     ap.add_argument("--beats", type=int, default=8)
     ap.add_argument("--episode", default="")
+    ap.add_argument("--score-existing", action="store_true",
+                    help="score the episode's shipped script with the critic, for a like-for-like comparison")
     a = ap.parse_args()
 
     seed = json.load(open(a.seed, encoding="utf-8"))
     facts = seed.get("facts") or []
     slug = os.path.basename(a.seed)[:-5]
+
+    if a.score_existing:
+        # The question the owner will ask: is the bar reachable at all? Score the script that is
+        # already shipped, by the same critic, and the answer stops being a matter of opinion.
+        d = a.episode or os.path.join("episodes", slug)
+        lines = json.load(open(os.path.join(d, "script.json"), encoding="utf-8"))
+        durs = json.load(open(os.path.join(d, "durs.json")))
+        scenes = json.load(open(os.path.join(d, "scenes.json"), encoding="utf-8"))
+        used = [i for i, sc in enumerate(scenes) if not sc.get("end_card")]
+        beats, t = [], 0.0
+        for n, i in enumerate(used):
+            dur = durs[i]
+            beats.append({"t_start": round(t, 2), "t_end": round(t + dur, 2),
+                          "narration": lines[n] if n < len(lines) else "",
+                          "visual": scenes[i].get("visual") or "the photograph on screen",
+                          "visual_source": "archival", "on_screen_text": None,
+                          "fact_ids_used": scenes[i].get("fact_ids_used") or ["f1"]})
+            t += dur
+        obj = {"variants": [{"id": 0, "hook_type": "as_shipped", "anchor": seed.get("angle", ""),
+                             "tension": "", "tangible_number": {"raw": ""}, "beats": beats,
+                             "loop_note": ""}]}
+        verdict = C.review(obj, facts, a.critic_provider, seed=seed)
+        out = {"seed": slug, "critic_on_shipped_script": verdict,
+               "old_reviewer": C.old_reviewer_verdict(d)}
+        path = os.path.join("content", "verdicts", slug + "-shipped.json")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("critic on the shipped script: %s (best %s of 40, bar %s), %d hard fail(s)"
+              % (verdict.get("decision"), verdict.get("best_total"), verdict.get("pass_mark"),
+                 len(verdict.get("hard_fails") or [])))
+        for f in (verdict.get("hard_fails") or [])[:3]:
+            print("  refused:", "; ".join(f["reasons"])[:150])
+        print("old reviewer:", C.old_reviewer_verdict(d))
+        return 0
 
     obj = G.generate(seed, a.n, a.provider, beats=a.beats)
     faults = G.validate(obj, facts)
