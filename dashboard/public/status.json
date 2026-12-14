@@ -3,7 +3,7 @@
     {
       "slug": "37-brihadeeswara-temple",
       "title": "Brihadeeswara Temple: 80 Tonnes on Top",
-      "status": "built",
+      "status": "blocked",
       "stages": {
         "proposed": "2026-12-09",
         "written": "2026-12-13T10:01:43+05:30",
@@ -11,7 +11,9 @@
         "voiced": "2026-12-14T13:15:11+05:30",
         "built": "2026-12-14T13:19:44+05:30",
         "posted": null
-      }
+      },
+      "reason": "scene 0 credit does not name the photographer of a photograph (credit says 'फ़ोटो: University of Edinburgh (CC BY 3.0)', photo is by Thamil",
+      "blocked_stage": "built"
     },
     {
       "slug": "63-sundarbans-delta",
