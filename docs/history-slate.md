@@ -82,3 +82,18 @@ holds the official photographs, refuses reproduction. Dholavira and the Iron Pil
 three. So the ancient section of the slate has to lean on rock-cut and temple engineering, where
 Mahabalipuram, Ellora and Thanjavur clear comfortably, and the stepwells and tanks wait for a
 category sweep or for his call on share-alike.
+
+## The official-site route, for the subjects Commons cannot supply
+
+ISRO and Indian Railways are permissive under the government class, so their own photographs are
+usable with the body named and the policy page cited. ISRO's site is fetchable: mission gallery pages
+sit at /ISRO_EN/mission_<MISSION>_Gallery.html and their images under /media_isro/image/media/, so a
+fetcher can walk a mission gallery, download the photographs, and record publisher ISRO with
+https://www.isro.gov.in/ISRO_EN/Copyright_Policy.html on each. Indian Railways photographs need the
+same treatment against https://indianrailways.gov.in/footer/copyright-policy.
+
+Subjects this route reaches: PSLV-C37, Mangalyaan, Mars Orbiter, Chandrayaan-2 on the ISRO side;
+Pir Panjal tunnel, Konkan Railway, the Ranaghat line and Bairabi-Sairang on the Railways side. Six
+usable photographs per subject on those sites is not yet verified, and no fetcher exists for a
+non-Commons source: that is the next piece of work, and until it exists the count of subjects
+buildable through this route is zero.
