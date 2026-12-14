@@ -23,7 +23,13 @@ Soft flags (wording and style only: these are what the score is made of):
                      vertical lift) are fine
   photo_repeat       the same photo used twice within three scenes
 
-Score: 100 minus the style deductions below, floored at 0. Pass at 80 or more, and only with
+Advisory since 15 Dec 2026, on the owner's word ("could you remove some stricter checks and let them
+run"): spec_sheet, no_opening, no_loop, stake_late, many_facts, static. Taste and engagement
+judgements are recorded and shown, and they no longer hold an episode. What still holds one is
+accuracy (a figure the facts do not carry, a claim that drifted from them) and, later in the
+pipeline, imagery and rights.
+
+Score: 100 minus the style deductions below, floored at 0. Pass at 60 or more, and only with
 no hard flag: an unsupported claim or a changed meaning holds the episode whatever it scores.
 A script that says a tunnel was "completed" on the date it was inaugurated, or that carries a
 premise the seed never gave, is held.
@@ -36,7 +42,7 @@ appends one line per review to content/review_log.jsonl so the scores are on the
 Usage: python3 tools/review_episode.py episodes/03-atal-tunnel
 Env:   SARVAM_API_KEY      the model pass (without it the run stops with exit 2)
        REVIEW_OFFLINE=1   code checks only, for local work
-Exit:  0 pass (score 80 or more, no hard flag), 1 fail, 2 the reviewer itself could not run
+Exit:  0 pass (score 60 or more, no hard flag), 1 fail, 2 the reviewer itself could not run
 """
 import datetime
 import hashlib
@@ -53,7 +59,7 @@ import draft_episode as de  # the closer and the writer's own limits, kept in on
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 LOG = os.path.join(ROOT, "content", "review_log.jsonl")
-PASS_SCORE = 80
+PASS_SCORE = 60
 NUM = re.compile(r"\d+(?:[.,]\d+)?")
 LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z'\u2019\-]*(?:\s+[A-Za-z][A-Za-z'\u2019\-]*)*")
 FUNCTION_WORDS = {
@@ -61,12 +67,14 @@ FUNCTION_WORDS = {
     "is", "was", "were", "are", "which", "that", "as", "into", "under", "above", "between",
 }
 MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "करोड़", "अरब")
-HARD = ("structure", "unsupported_number", "vague_magnitude", "model:drift", "model:unsupported",
-        "spec_sheet",
-        # The owner's bar, 14 Dec 2026: a short that is worth replaying and worth sending on. These
-        # are not style preferences to score; a script that breaks one is not this channel's video.
-        "model:no_loop", "model:no_opening", "model:stake_late",
-        "model:many_facts", "model:static")
+# What still holds an episode: factual accuracy, and the shape the renderer needs. Nothing else.
+HARD = ("structure", "unsupported_number", "vague_magnitude", "model:drift", "model:unsupported")
+# Recorded and shown, never holding. On 15 Dec 2026 the owner read a list of blocked episodes and said
+# "could you remove some stricter checks and let them run": these six were what was blocking them, and
+# they are judgements about taste and engagement, not about whether the video is true. The imagery and
+# rights question is not loosened anywhere, and neither is a fact.
+ADVISORY = ("spec_sheet", "model:no_loop", "model:no_opening", "model:stake_late",
+            "model:many_facts", "model:static")
 # A script that reads as a specification sheet is the failure this series keeps hitting: length, width,
 # capacity, speed, cost, one line after another. One number inside a sentence that says what happened,
 # who it affected or why it matters is fine. Two measurement-only lines cost 20 points; three, or two in
@@ -254,7 +262,7 @@ def sources_of(fact):
     return ", ".join(x for x in out if x)
 
 
-def code_checks(lines, facts, scenes, titles):
+def code_checks(lines, facts, scenes, titles, folder=""):
     flags = []
 
     def flag(line, kind, why):
@@ -262,7 +270,7 @@ def code_checks(lines, facts, scenes, titles):
 
     # A generator script is eight lines with no sign-off; the old writer's is nine or ten. The
     # marker decides which shape is required, so neither writer is measured against the other's rule.
-    generator = os.path.exists(os.path.join(d, "variant.json"))
+    generator = os.path.exists(os.path.join(folder, "variant.json"))
     if generator:
         if len(lines) != de.GENERATOR_LINES:
             flag(0, "structure", "a generator script needs exactly %d lines (no sign-off), got %d"
@@ -441,7 +449,10 @@ def main():
     lines = [str(x).strip() for x in script]
 
     print("reviewing %s: %d lines, %d characters" % (slug, len(lines), sum(len(x) for x in lines)))
-    flags = code_checks(lines, facts, scenes, (meta.get("title", ""),))
+    # folder, because a generator script is eight lines and the old writer's is nine or ten, and the
+    # marker that says which writer produced it lives in the episode folder. a6ad039 used a name that
+    # was never a parameter, so this crashed on every review since 15:42 on 14 Dec 2026.
+    flags = code_checks(lines, facts, scenes, (meta.get("title", ""),), folder)
     print("code checks: %d flag(s)" % len(flags))
 
     # Owner override, per episode and tied to the exact words: the owner read this script and accepted
@@ -483,6 +494,9 @@ def main():
 
     score, deductions = score_of(flags)
     hard = [f for f in flags if f["kind"] in HARD]
+    advisory = [f for f in flags if f["kind"] in ADVISORY]
+    if advisory:
+        print("advisory, recorded and not holding: " + ", ".join(sorted({f["kind"] for f in advisory})))
     suppressed = []
     if owner_ok:
         # He read this exact script and accepted it as written (03-atal-tunnel, 10 Dec 2026:

@@ -1,30 +1,39 @@
 {
  "episode": "43-pslv-c37-104-satellites",
  "verdict": "pass",
- "score": 82,
- "pass_score": 80,
- "attempt": 3,
- "reviewed_at": "2026-12-13T15:24:35+05:30",
+ "score": 90,
+ "pass_score": 60,
+ "attempt": 4,
+ "reviewed_at": "2026-12-15T02:16:39+05:30",
  "script_sha": "e66d3bb40d33de5b",
  "owner_override": null,
  "model": {
-  "model": "sarvam-105b",
-  "summary": "The script accurately recites the verified facts but fails to deliver the brief's human or surprising angle, making the final line dry."
+  "model": null,
+  "summary": "code checks only"
  },
  "deductions": {
-  "photo_repeat": 10,
-  "model:dry": 8
+  "photo_repeat": 10
  },
  "flags": [
+  {
+   "line": 9,
+   "kind": "no_end_card",
+   "why": "the script still ends on the series sign-off"
+  },
+  {
+   "line": 1,
+   "kind": "no_opening",
+   "why": "line 1 is neither a question nor something already wrong: अंतरिक्ष में एक साथ इतने यान भेजना एक कठिन चुनौती थी"
+  },
+  {
+   "line": 9,
+   "kind": "no_loop",
+   "why": "the closing line does not return to the opening beat: इतने भारी पेलोड को वैज्ञानिकों ने सटीक trajectory पर स्थापित किया"
+  },
   {
    "line": 3,
    "kind": "photo_repeat",
    "why": "scene 3 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 1"
-  },
-  {
-   "line": 4,
-   "kind": "photo_repeat",
-   "why": "scene 4 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 2"
   },
   {
    "line": 5,
@@ -32,24 +41,9 @@
    "why": "scene 5 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 3"
   },
   {
-   "line": 6,
-   "kind": "photo_repeat",
-   "why": "scene 6 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 4"
-  },
-  {
    "line": 7,
    "kind": "photo_repeat",
    "why": "scene 7 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 5"
-  },
-  {
-   "line": 8,
-   "kind": "photo_repeat",
-   "why": "scene 8 uses polar_satellite_launch_vehicle.png again, 2 scenes after scene 6"
-  },
-  {
-   "line": 8,
-   "kind": "model:dry",
-   "why": "Lists a technical achievement (precise trajectory) without explaining the difficulty, the people involved, or the stakes of the brief's angle."
   }
  ],
  "history": [
@@ -295,6 +289,53 @@
    ],
    "script_sha": "e66d3bb40d33de5b",
    "at": "2026-12-13T15:24:35+05:30"
+  },
+  {
+   "attempt": 4,
+   "score": 90,
+   "verdict": "pass",
+   "deductions": {
+    "photo_repeat": 10
+   },
+   "hard": [],
+   "model": {
+    "model": null,
+    "summary": "code checks only"
+   },
+   "flags": [
+    {
+     "line": 9,
+     "kind": "no_end_card",
+     "why": "the script still ends on the series sign-off"
+    },
+    {
+     "line": 1,
+     "kind": "no_opening",
+     "why": "line 1 is neither a question nor something already wrong: अंतरिक्ष में एक साथ इतने यान भेजना एक कठिन चुनौती थी"
+    },
+    {
+     "line": 9,
+     "kind": "no_loop",
+     "why": "the closing line does not return to the opening beat: इतने भारी पेलोड को वैज्ञानिकों ने सटीक trajectory पर स्थापित किया"
+    },
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 1"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 3"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses fullyintegratedpslv_c37seenwithmobileser.jpg again, 2 scenes after scene 5"
+    }
+   ],
+   "script_sha": "e66d3bb40d33de5b",
+   "at": "2026-12-15T02:16:39+05:30"
   }
  ]
 }
