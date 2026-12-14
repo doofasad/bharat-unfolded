@@ -34,7 +34,7 @@ SYSTEM = """You are a ruthless editor for a YouTube Shorts channel about how Ind
 Score each variant 1-5 on these eight criteria, with a one-line reason for every score:
 hook, human_anchor, tension, tangible_number, pacing, visual_match, voice, ending_loop.
 Then name the single second where the viewer is most likely to leave and why.
-Return JSON only, no prose, no code fences:
+Return JSON only, no prose, no code fences. Never use a double quote inside a string value: if you must quote a word, use single quotes.
 {"scores":[{"variant_id":1,"criteria":{"hook":{"score":4,"why":"..."},"human_anchor":{"score":3,"why":"..."},"tension":{"score":2,"why":"..."},"tangible_number":{"score":4,"why":"..."},"pacing":{"score":3,"why":"..."},"visual_match":{"score":4,"why":"..."},"voice":{"score":3,"why":"..."},"ending_loop":{"score":2,"why":"..."}},"swipe_risk":{"second":14,"reason":"..."}}],
  "ranking":[2,1],"top_variant_edits":["...","...","..."],"decision":"SHIP|REVISE|REGENERATE","shared_weakness":"... or null"}"""
 

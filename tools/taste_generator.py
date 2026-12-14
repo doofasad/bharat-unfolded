@@ -127,9 +127,16 @@ def json_from_model(text):
     if i == -1 or j == -1 or j <= i:
         raise ValueError("model reply is not JSON: %r" % t[:160])
     body = t[i:j + 1]
+    body = body.replace("\u201c", "'").replace("\u201d", "'").replace("\u2018", "'").replace("\u2019", "'")
     try:
         return json.loads(body)
-    except ValueError as exc:
+    except ValueError:
+        # A model will quote a word inside a why-string ("the word "shocking"") and that breaks the
+        # object. Quote marks between two word characters are inside a value, so make them single.
+        repaired = re.sub(r'(?<=\w)"(?=\w)', "'", body)
+        try:
+            return json.loads(repaired)
+        except ValueError as exc:
         raise ValueError("model reply is not valid JSON (%s); it was probably cut off: %r" % (exc, body[-120:]))
 
 
