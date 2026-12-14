@@ -541,3 +541,4 @@
 {"kind": "tts", "provider": "sarvam", "model": "bulbul:v3", "chars": 47, "at": "2026-12-13T20:28:23+05:30"}
 {"kind": "tts", "provider": "sarvam", "model": "bulbul:v3", "chars": 55, "at": "2026-12-13T20:28:25+05:30"}
 {"kind": "writer_chat", "provider": "gemini", "model": "gemini-3.5-flash-lite", "usage": {"promptTokenCount": 1259, "candidatesTokenCount": 197, "totalTokenCount": 1456, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 1259}], "serviceTier": "standard"}, "at": "2026-12-14T10:57:48+05:30"}
+{"kind": "writer_chat", "provider": "gemini", "model": "gemini-3.5-flash-lite", "usage": {"promptTokenCount": 1186, "candidatesTokenCount": 186, "totalTokenCount": 1372, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 1186}], "serviceTier": "standard"}, "at": "2026-12-14T10:58:52+05:30"}

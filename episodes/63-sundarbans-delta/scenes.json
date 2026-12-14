@@ -35,10 +35,10 @@
     {
      "y": 320,
      "t": 0.8,
-     "target": 133010.0,
-     "decimals": 0,
-     "unit": "hectares",
-     "label": " सुंदरबन"
+     "target": 3.6,
+     "decimals": 1,
+     "unit": "square kilometres",
+     "label": " आधा द्वीप"
     },
     {
      "y": 580,
