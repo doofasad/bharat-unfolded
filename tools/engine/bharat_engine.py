@@ -21,6 +21,12 @@ W, H, FPS = 1080, 1920, 30
 MAX_CARD = 2.5          # seconds a visual may hold
 TARGET = (40.0, 62.0)   # the series runs 45 to 60 s; a 15 s cut is a different product
 FONT = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
+# The runner has no Noto Devanagari at the system path and PIL fails with "cannot open resource".
+# The repo carries the same face in assets/fonts; use it rather than failing the build. The engine is
+# a copy of the owner's file, so this stays a two-line addition and nothing else is changed.
+if not os.path.exists(FONT):
+    FONT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                        "assets", "fonts", "NotoSansDevanagari-Bold.ttf")
 CAP_PX = 112             # caption size on a 1080 wide frame
 CAP_Y = 0.63            # caption band centre, as a fraction of height
 
