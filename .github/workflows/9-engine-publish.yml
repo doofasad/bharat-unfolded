@@ -40,7 +40,7 @@ jobs:
             (timeout 90 sudo apt-get -o Acquire::Retries=1 update -qq && timeout 150 sudo apt-get install -y -qq ffmpeg) || true
           fi
           command -v ffmpeg >/dev/null || { echo "no ffmpeg" >&2; exit 1; }
-          pip install -q pillow
+          pip install -q pillow gTTS   # gTTS is imported even when the Sarvam audio is supplied
 
       - name: Voice the cards with Sarvam at 0.92x
         env:
