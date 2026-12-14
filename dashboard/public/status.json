@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "slug": "38-pir-panjal-tunnel",
+      "title": "Pir Panjal Railway Tunnel: 11 km Under a Mountain",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-13T11:29:23+05:30",
+        "reviewed": "2026-12-13T11:29:23+05:30",
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "3 of 3 photographs fail the licence policy: CC BY-SA 4.0 is share-alike",
+      "blocked_stage": "voiced"
+    },
+    {
       "slug": "63-sundarbans-delta",
       "title": "Sundarbans: The Delta That Builds and Loses Its Own Land",
       "status": "blocked",
@@ -407,19 +422,6 @@
       },
       "reason": "Description of the old Mumbai route has no source",
       "blocked_stage": "reviewed"
-    },
-    {
-      "slug": "38-pir-panjal-tunnel",
-      "title": "Pir Panjal Railway Tunnel: 11 km Under a Mountain",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": "2026-12-13T11:29:23+05:30",
-        "reviewed": "2026-12-13T11:29:23+05:30",
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
     },
     {
       "slug": "07-anji-khad-bridge",
