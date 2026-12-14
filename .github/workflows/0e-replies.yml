@@ -38,6 +38,31 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/telegram_replies.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Nudge the watchdog if it has gone quiet
+        # The second route, in the workflow that has actually been firing. On 14 Dec 2026 GitHub
+        # dropped the post fire and both watchdog fires, so a backstop on its own schedule is not
+        # enough; this one rides a workflow that runs hourly anyway.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          api="https://api.github.com/repos/$REPO/actions"
+          last=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "$api/workflows/0b-daily-watchdog.yml/runs?per_page=1"                  | python3 -c "import json,sys; r=json.load(sys.stdin)['workflow_runs']; print(r[0]['created_at'] if r else '')")
+          if [ -z "$last" ]; then age_h=999; else age_h=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 3600 )); fi
+          hour=$(date -u +%H)
+          if [ "$hour" -ge 13 ]; then job=post; else job=draft; fi
+          echo "watchdog last run: ${last:-never} (${age_h}h ago)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$age_h" -lt 3 ]; then
+            echo "within three hours; no nudge." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" "$api/workflows/0b-daily-watchdog.yml/dispatches" \
+            -d "{\"ref\":\"main\",\"inputs\":{\"job\":\"$job\"}}")
+          echo "nudged the watchdog as '$job': HTTP $code" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Keep the review file, the queue and the read offset in the repo
         run: |
           set -euo pipefail
