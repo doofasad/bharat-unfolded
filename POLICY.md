@@ -34,3 +34,4 @@ separate lines and none of them moved.
 - A gate is not lowered to make one episode pass. If a topic is genuinely wrong it stays rejected.
 - Nothing publishes without the owner's say-so until the loop has proved itself, except the daily
   slot the pipeline is trusted to fill.
+43 stays eligible: if the engine episode cannot be built in time, tomorrow's 18:10 fire posts it as the fallback.
