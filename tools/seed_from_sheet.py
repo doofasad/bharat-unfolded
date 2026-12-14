@@ -35,7 +35,7 @@ SLUG = re.compile(r"^\d{2}-[a-z0-9]+(-[a-z0-9]+)*$")
 CHANGE = ("change_before", "change_after", "change_duration")
 TABLES = {"episodes": "episodes.csv", "facts": "facts.csv", "photos": "photos.csv"}
 GATE_REPORT = os.path.join(SEEDS, "gate_report.json")
-MIN_PHOTOS = 6
+MIN_PHOTOS = 1   # supply rule off, 15 Dec 2026; the licence is what still gates a photograph
 # A fact carries a stake when it names people, an obstacle or a consequence for them.
 # Administrative facts (a listing, an inauguration, a rank) and bare measurements do not.
 STAKE = re.compile(

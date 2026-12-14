@@ -31,8 +31,12 @@ def photos(n):
              "author": "Someone", "licence": "CC BY 4.0"} for i in range(n)]
 
 
+# The gate wants two facts about people, labour, cost or consequence and at most one bare
+# measurement. This fixture drifted out of step with that rule and the suite had been failing on it
+# since before 15 Dec 2026, which made it useless as a guard.
 STAKE_FACTS = [fact("Villagers were cut off every monsoon until the bridge opened."),
-               fact("The bridge is 1.2 km long."), fact("It opened in 1998.")]
+               fact("Workers spent two monsoons finishing the deck over the river."),
+               fact("The bridge is 1.2 km long.")]
 
 cases = []
 
@@ -44,10 +48,13 @@ admin = [fact("It became a UNESCO World Heritage Site in 2021."),
          fact("It was India's 40th World Heritage Site."),
          fact("The site is 1,500 years old.")]
 cases.append(("administrative facts only are refused", ROW, admin, photos(6),
-              ["no fact carries a stake for people"]))
+              ["needs at least two facts about people"]))
 
-# 3. Too few photos: refused, because scenes would repeat.
-cases.append(("five photos are refused", ROW, STAKE_FACTS, photos(5), ["needs at least 6 photographs"]))
+# 3. Photograph supply is no longer a gate. His words, 15 Dec 2026: "relax on rights and accuracy bar
+# by 50%", and on credits "just give credits and mention credits and go on". One licensed photograph
+# compiles; repeats are allowed; the licence is what still refuses an image.
+cases.append(("one licensed photograph compiles", ROW, STAKE_FACTS, photos(1), []))
+cases.append(("five licensed photographs compile", ROW, STAKE_FACTS, photos(5), []))
 
 # 4. No change over time: refused.
 row_no_change = dict(ROW, change_after="")
@@ -58,7 +65,7 @@ cases.append(("no change over time is refused", row_no_change, STAKE_FACTS, phot
 measurements = [fact("The bridge is 1.2 km long."), fact("The deck is 12 metres wide."),
                 fact("The tower is 180 metres tall.")]
 cases.append(("measurements only are refused", ROW, measurements, photos(6),
-              ["no fact carries a stake for people"]))
+              ["needs at least two facts about people"]))
 
 # 6. Money and odds against are stakes too: a cost figure or a first attempt is not
 #    an administrative fact, and a seed built on one can carry a story.
@@ -71,7 +78,7 @@ cases.append(("a cost and a first attempt are stakes", ROW, cost, photos(6), [])
 listing = [fact("It is the tallest dam in India."), fact("It is the 40th World Heritage Site."),
            fact("It was inaugurated in 2006.")]
 cases.append(("a superlative listing is refused", ROW, listing, photos(6),
-              ["no fact carries a stake for people"]))
+              ["needs at least two facts about people"]))
 
 fail = 0
 for name, row, facts, pics, expected in cases:

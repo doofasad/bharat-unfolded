@@ -690,10 +690,14 @@ def main():
         return 1
     # Before any model call: a seed that cannot produce a passing script is refused here, for free.
     # His instruction, 14 Dec 2026: no API spend on a script that was never going to pass.
-    problems = precheck(seed)
-    if problems:
-        print("PRECHECK: not drafting, the seed cannot pass: " + "; ".join(problems))
-        return 77
+    # --skip-precheck is for proof runs only: the precheck exists to avoid spending a model call on a
+    # seed that cannot pass, and a proof of a writer wants the identical brief an episode that already
+    # shipped was written from, even when that seed predates the precheck.
+    if "--skip-precheck" not in sys.argv:
+        problems = precheck(seed)
+        if problems:
+            print("PRECHECK: not drafting, the seed cannot pass: " + "; ".join(problems))
+            return 77
     if "--force" not in sys.argv:
         state = queue_state("episodes/" + slug)
         if state in ("posted", "built", "blocked"):

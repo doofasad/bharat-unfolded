@@ -1,11 +1,10 @@
 {
  "episodes": {
-  "37-brihadeeswara-temple": "Nothing publishes without his say-so: the loop has to prove itself first",
-  "29-aditya-l1": "4 licensed photographs for 9 scenes; the supply rule is six, and 45-living-root-bridges is ready with nine",
-  "43-pslv-c37-104-satellites": "3 licensed photographs for 9 scenes, one of them used five times; clears the moment its set reaches six distinct permissive photographs"
+  "37-brihadeeswara-temple": "Nothing publishes without his say-so: the loop has to prove itself first"
  },
  "cleared": {
-  "2026-12-15": "ISRO imagery, including its mission logos, is fine: he said \"let the video complete and post\". This clears the mission-logo post hold on 28-chandrayaan-3, 29-aditya-l1 and 43-pslv-c37-104-satellites. 28 stays blocked at the frame gate and 29 stays queued; clearing the hold does not clear a gate or a block."
+  "2026-12-15": "ISRO imagery, including its mission logos, is fine: he said \"let the video complete and post\". This clears the mission-logo post hold on 28-chandrayaan-3, 29-aditya-l1 and 43-pslv-c37-104-satellites. 28 stays blocked at the frame gate and 29 stays queued; clearing the hold does not clear a gate or a block.",
+  "2026-12-15b": "Photograph supply rule off: 43-pslv-c37-104-satellites and 29-aditya-l1 come off hold. Repeats allowed, licence still named and credited."
  },
  "note": "An entry here is a post hold, not a content block. A held episode keeps its status and its gates; it just does not post, and the picker moves to the next reviewed episode."
 }

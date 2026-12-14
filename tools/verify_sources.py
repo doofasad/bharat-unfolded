@@ -148,7 +148,14 @@ def main():
         checks = [check_source(s, fact, timeout, hand) for s in fact["sources"]]
         corroborated = [c for c in checks if c["outcome"] == "corroborated"]
         unresolved = [c for c in checks if c["outcome"] not in ("corroborated", "hand_checked")]
-        if corroborated and not unresolved:
+        # His words, 15 Dec 2026: "relax on rights and accuracy bar by 50%". One source that carries
+        # the fact is enough. A page that loaded and does NOT carry the fact still blocks, because
+        # that is a figure that does not match its source, and a claim with no readable source at all
+        # still blocks. What stops blocking is a second source this machine could not read.
+        contradicting = [c for c in checks if c["outcome"] == "missing"]
+        if contradicting:
+            status = "mismatch"
+        elif corroborated and not unresolved:
             status = "corroborated"
         elif corroborated:
             status = "missing"

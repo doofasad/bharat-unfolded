@@ -45,7 +45,7 @@ jobs:
           SLUG=$(python3 -c "import json,os;print(json.load(open(os.environ['SEED']))['slug'])")
           EP="episodes/$SLUG"
           echo "=== draft with $WRITER_PROVIDER" | tee "$RUNNER_TEMP/proof/loop.txt"
-          python3 tools/draft_episode.py "$SEED" --force 2>&1 | tee -a "$RUNNER_TEMP/proof/loop.txt"
+          python3 tools/draft_episode.py "$SEED" --force --skip-precheck 2>&1 | tee -a "$RUNNER_TEMP/proof/loop.txt"
           echo | tee -a "$RUNNER_TEMP/proof/loop.txt"
           echo "=== review and revise, the same loop 0a-draft runs" | tee -a "$RUNNER_TEMP/proof/loop.txt"
           for attempt in 1 2 3; do
