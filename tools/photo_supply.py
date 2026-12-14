@@ -49,7 +49,7 @@ def assess(rows):
         problems.append("needs at least %d photographs, has %d" % (MIN_PHOTOS, len(rows)))
     share = []
     for r in rows:
-        why = licence_policy.reason(r.get("licence"))
+        why = licence_policy.record_reason(r)
         if why is None:
             continue
         if "share-alike" in why:
