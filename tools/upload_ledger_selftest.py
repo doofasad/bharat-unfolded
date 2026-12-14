@@ -6,6 +6,9 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import upload_ledger as U
+
 ROOT = Path(__file__).parent.resolve()
 
 
@@ -39,7 +42,7 @@ def fixture(tmp):
     blob = subprocess.check_output(['git','hash-object','-w','--stdin'], input='{}\n', text=True, cwd=a).strip()
     tree = subprocess.check_output(['git','mktree'], input=f'100644 blob {blob}\tuploads.json\n', text=True, cwd=a).strip()
     tip = git('commit-tree', tree, '-m', 'Initial fixture ledger', cwd=a)
-    git('push', 'origin', f'{tip}:refs/heads/bharat-upload-ledger', cwd=a)
+    git('push', 'origin', f'{tip}:{U.REF}', cwd=a)   # the ledger's own ref, wherever it lives
     git('clone', str(remote), str(b))
     return remote, a, b
 

@@ -1,4 +1,11 @@
-"""Independent, append-only upload evidence on refs/heads/bharat-upload-ledger.
+"""Independent, append-only upload evidence on refs/bharat/upload-ledger.
+
+It was a branch until 15 Dec 2026. Every write is two commits, and a branch push triggers a Vercel
+preview build of this repository, whose Vercel project root is the dashboard folder. The ledger's tree
+holds one file, uploads.json, and no dashboard at all, so every ledger write produced a preview build
+that could not succeed and two "deployment failed" emails to the owner. A ref outside refs/heads is
+not a branch, so Vercel does not deploy it, and the ledger's job (append-only, push as the lock) is
+unchanged: the same fetch, the same commit, the same non-fast-forward refusal.
 
 The commit is made using Git plumbing, so it never captures the working tree or
 queue. A non-fast-forward push cannot win the same claim twice. No credentials,
@@ -13,7 +20,7 @@ import subprocess
 import urllib.parse
 import urllib.request
 
-REF = 'refs/heads/bharat-upload-ledger'
+REF = 'refs/bharat/upload-ledger'
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 
