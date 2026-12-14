@@ -1,0 +1,28 @@
+{
+ "seed": "37-brihadeeswara-temple.json",
+ "critic": {
+  "hard_fails": [
+   {
+    "variant_id": 1,
+    "reasons": [
+     "59s of narration for a 40s target, over by more than 10%"
+    ]
+   },
+   {
+    "variant_id": 2,
+    "reasons": [
+     "48s of narration for a 40s target, over by more than 10%"
+    ]
+   }
+  ],
+  "scores": [],
+  "ranking": [],
+  "decision": "REGENERATE",
+  "shared_weakness": "every variant broke a hard fail; the writer is inventing facts or hyping",
+  "pass_mark": 28
+ },
+ "old_reviewer": {
+  "verdict": "pass",
+  "score": 84
+ }
+}
