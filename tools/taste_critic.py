@@ -28,6 +28,11 @@ import taste_generator as TG
 
 CRITERIA = ["hook", "human_anchor", "tension", "tangible_number", "pacing", "visual_match", "voice", "ending_loop"]
 PASS_MARK = 28          # out of 40 on the eight criteria, from the brief
+# The series target is 45 to 60 seconds of narration, so the band's midpoint is what a script is
+# measured against. On 14 Dec 2026 this default was 40s, and the critic refused both of 37's
+# variants as 59s and 48s of narration: a target I had invented, not the channel's. The rule stays
+# the same, the number is now the series' own.
+TARGET_SECONDS = 55
 
 SYSTEM = """You are a ruthless editor for a YouTube Shorts channel about how India was built after Independence. You judge scripts the way a viewer deciding whether to swipe would. You do not flatter. A 4 means genuinely good; a 5 is rare.
 
@@ -40,7 +45,7 @@ After every variant has all eight, one line for the swipe risk:
 Never use a double quote inside a string value; if you must quote a word, use single quotes."""
 
 
-def hard_fails(variant, facts, seconds=40):
+def hard_fails(variant, facts, seconds=TARGET_SECONDS):
     """The refusals that need no judgement."""
     out = []
     words_total = 0
@@ -76,7 +81,7 @@ def hard_fails(variant, facts, seconds=40):
     return out
 
 
-def review(variants, facts, provider="gemini", seconds=40):
+def review(variants, facts, provider="gemini", seconds=TARGET_SECONDS):
     surviving, fails = [], []
     for v in variants.get("variants") or []:
         f = hard_fails(v, facts, seconds)
