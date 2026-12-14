@@ -1,0 +1,66 @@
+{
+ "settings": {
+  "model": "bulbul:v3",
+  "speaker": "shubh",
+  "language": "hi-IN",
+  "pace": 0.92,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "तंजौर का यह विशाल शिखर बिना आधुनिक मशीनों के खड़ा हुआ है",
+   "duration": 3.789,
+   "kind": "narration",
+   "sha256": "1ce14633933b95755ef1af3eca7b51c7e0f712e32381695e512d4d3f6049b721"
+  },
+  {
+   "text": "इस ऐतिहासिक बृहदीश्वर मंदिर का निर्माण राजा राजा चोला I ने कराया",
+   "duration": 4.534,
+   "kind": "narration",
+   "sha256": "144af2c76ab3e5d8d29b6e19b02029920b13e08ac37bc027e08db17e52360e4f"
+  },
+  {
+   "text": "इस मंदिर का निर्माण 1003 से 1010 के बीच पूरा किया गया था",
+   "duration": 4.147,
+   "kind": "narration",
+   "sha256": "041f0a857686ea3eebbdbc0babfc4d21274303d7de2030eade0086bd7382909f"
+  },
+  {
+   "text": "इसकी पिरामिड जैसी संरचना में कुल 13 storeys बनाई गई हैं",
+   "duration": 3.776,
+   "kind": "narration",
+   "sha256": "11b4015d3c36deb9ea13f7fc57c8fdd9cd5e82881645e2834ee583979f3b28b7"
+  },
+  {
+   "text": "इसकी वास्तुकला की भव्यता देखने वालों को हैरान कर देती है",
+   "duration": 3.413,
+   "kind": "narration",
+   "sha256": "eaa5462e4b910481d1bf4fbc2c249161f3ba32c0bbbc6fef54b45f566ca773e4"
+  },
+  {
+   "text": "इसका अष्टकोणीय sikhara एक ही 80 tons के granite block पर टिका है",
+   "duration": 4.808,
+   "kind": "narration",
+   "sha256": "332b2084f136d95218248d2d359605a4d102158892eb6c489214a45a38ee3370"
+  },
+  {
+   "text": "बिना आधुनिक तकनीक के इतने भारी पत्थर को ऊपर पहुँचाना कमाल था",
+   "duration": 3.581,
+   "kind": "narration",
+   "sha256": "fb0616832ee5d0c2e5665d37c6b75842802f110fafeacddd5c5afca8ec2045b5"
+  },
+  {
+   "text": "अपनी अनूठी engineering के कारण यह 1987 में UNESCO World Heritage List में शामिल हुआ",
+   "duration": 6.466,
+   "kind": "narration",
+   "sha256": "f6a14402b3fe5c0a29555dc3cbe1417fb53d1a747d8856aa01d6dcfd1071d17e"
+  },
+  {
+   "text": "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।",
+   "duration": 5.168,
+   "kind": "end_card",
+   "audio": "content/assets/outro_closer.wav",
+   "sha256": "5167c6071ef3172bbe1736a8f799c846c6b291247961f637128a64f89292ceca"
+  }
+ ]
+}

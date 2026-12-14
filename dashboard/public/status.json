@@ -1,6 +1,19 @@
 {
   "episodes": [
     {
+      "slug": "37-brihadeeswara-temple",
+      "title": "Brihadeeswara Temple: 80 Tonnes on Top",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-13T10:01:43+05:30",
+        "reviewed": "2026-12-13T10:01:43+05:30",
+        "voiced": "2026-12-14T13:15:11+05:30",
+        "built": null,
+        "posted": null
+      }
+    },
+    {
       "slug": "63-sundarbans-delta",
       "title": "Sundarbans: The Delta That Builds and Loses Its Own Land",
       "status": "proposed",
@@ -401,19 +414,6 @@
         "proposed": "2026-12-09",
         "written": "2026-12-13T11:29:23+05:30",
         "reviewed": "2026-12-13T11:29:23+05:30",
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "37-brihadeeswara-temple",
-      "title": "Brihadeeswara Temple: 80 Tonnes on Top",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": "2026-12-13T10:01:43+05:30",
-        "reviewed": "2026-12-13T10:01:43+05:30",
         "voiced": null,
         "built": null,
         "posted": null
