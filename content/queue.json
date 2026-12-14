@@ -715,11 +715,14 @@
   {
    "dir": "episodes/63-sundarbans-delta",
    "title": "Sundarbans: The Delta That Builds and Loses Its Own Land",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-14T10:56:42+05:30",
     "written": "2026-12-14T13:12:50+05:30"
-   }
+   },
+   "reason": "Seed does not document a change over time",
+   "blocked_at": "2026-12-14T17:28:11+05:30",
+   "blocked_stage": "written"
   }
  ]
 }
