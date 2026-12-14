@@ -38,6 +38,12 @@ def api(title):
             print("FAIL: Commons API unreachable (%s); retry the episode" % type(e).__name__, file=sys.stderr)
             sys.exit(75)
     p = next(iter(r["query"]["pages"].values()))
+    # A seed can name a Commons page that has no file behind it any more: renamed, deleted, or a
+    # page title the seed guessed. On 15 Dec 2026 43-pslv-c37's second entry did exactly that and
+    # the KeyError killed the whole fetch, so the episode's other photographs were never checked.
+    # That is a bad photograph with a reason, not a crash: report it and carry on with the rest.
+    if "imageinfo" not in p or not p["imageinfo"]:
+        return None, None
     ii = p["imageinfo"][0]
     return ii.get("thumburl") or ii["url"], ii["extmetadata"]
 bad = []; rec = []
@@ -47,6 +53,9 @@ for ph in meta["photos"]:
     if not page: bad.append(f"{ph['file']}: no Commons page"); continue
     title = page.split("/wiki/")[-1]
     url, em = api(urllib.parse.unquote(title))
+    if url is None:
+        bad.append(f"{ph['file']}: the Commons page {page} has no file behind it")
+        continue
     lic = em["LicenseShortName"]["value"]
     artist = re.sub("<[^>]*>", "", em.get("Artist", {}).get("value", ph["author"])).strip()
     desc = re.sub("<[^>]*>", "", em.get("ImageDescription", {}).get("value", "")).strip()
