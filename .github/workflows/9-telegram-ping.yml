@@ -42,4 +42,4 @@ jobs:
           git diff --cached --quiet && { echo "no chat id to save"; exit 0; }
           git commit -m "telegram: save the alert chat id"
           git pull --rebase --autostash || true
-          git push || (sleep 5 && git pull --rebase --autostash && git push) || echo "push skipped"
+          bash tools/push_retry.sh || echo "push skipped after a retry"

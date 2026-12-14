@@ -163,9 +163,21 @@ def check_episode(row, facts, photos):
     _ok, _problems, _flags = photo_supply.assess(photos)
     for _why in _problems:
         bad.append("%s: %s" % (slug, _why))
-    if facts and not any(STAKE.search(f.get("claim", "")) and not ADMIN.search(f.get("claim", ""))
-                         for f in facts):
-        bad.append("%s: no fact carries a stake for people, only measurements or administrative facts" % slug)
+    # The reviewer refuses spec sheets, and it is right to. A seed that arrives as a list of numbers
+    # makes the writer write a list of numbers. So the shape is enforced here, upstream of the
+    # writer: at least two facts about people, labour, cost or consequence, and at most one bare
+    # measurement. A number earns its place only if something happened to someone because of it.
+    def people_fact(f):
+        claim = f.get("claim", "")
+        return bool(STAKE.search(claim)) and not ADMIN.search(claim)
+    with_people = [f for f in facts if people_fact(f)]
+    bare = [f for f in facts if not people_fact(f)]
+    if facts and len(with_people) < 2:
+        bad.append("%s: needs at least two facts about people, labour, cost or consequence, has %d"
+                   % (slug, len(with_people)))
+    if len(bare) > 1:
+        bad.append("%s: at most one fact may be a bare measurement or an administrative fact, has %d"
+                   % (slug, len(bare)))
     for f in facts:
         if not f.get("claim"):
             bad.append("%s: a fact row has no claim" % slug)
