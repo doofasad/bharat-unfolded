@@ -10,8 +10,16 @@ from PIL import Image
 d = sys.argv[1]
 override = "--override" in sys.argv
 FPS = 5
-D = json.load(open(os.path.join(d, "durs.json")))   # ends with the end card
+D = json.load(open(os.path.join(d, "durs.json")))   # may still end with an end card
 SC = json.load(open(os.path.join(d, "scenes.json"), encoding="utf-8"))
+# The video ends on the last story shot: the end card is dropped at assemble time, so the frame
+# timeline must be the story scenes only. 37 crashed here on 14 Dec with an IndexError because
+# the card's 5s was still counted and the last scene pointed past the sampled frames.
+USED = [i for i, sc in enumerate(SC) if not sc.get("end_card")]
+if len(USED) != len(SC):
+    print("end card dropped from the frame timeline: %d scene(s)" % (len(SC) - len(USED)))
+    D = [D[i] for i in USED]
+    SC = [SC[i] for i in USED]
 S = json.load(open(os.path.join(d, "script.json"), encoding="utf-8")) + [None]
 f = os.path.join(d, "final.mp4")
 tmp = tempfile.mkdtemp(prefix="fg_")
@@ -34,6 +42,10 @@ rows = []; any_weak = False
 ANIM = ("scherzer","lift","sensor")
 for i, sc in enumerate(SC):
     i0 = int(round(starts[i]*FPS)); i1 = min(int(round((starts[i]+D[i])*FPS)), len(G)-1)
+    if i0 >= len(G):
+        rows.append((i, "SKIP", ["scene starts past the last sampled frame"]))
+        continue
+    i1 = max(i1, i0 + 1)
     sl = slice(i0, max(i1, i0+2))
     black = float((means[sl] < 8).mean())
     frozen = float((diff[sl] < 0.25).mean())
