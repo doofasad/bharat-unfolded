@@ -76,13 +76,27 @@ def chunks(text):
     return out
 YEL=(255,225,0,255)
 def caption(img,I,t):
+    """Condensed captions: two or three words at a time, the phrase that carries the point.
+
+    His spec, 14 Dec 2026: minimal subtitles, smaller than 42px, no black band, and only one text
+    layer on screen. The narration still speaks the whole line; the screen shows what is worth
+    reading. The words step through the line as the line is spoken, which is also the visual change
+    the brief asks for every couple of seconds.
+    """
     if not S[I]: return img
-    ch=chunks(S[I]); sp=D[I]-0.3; tot=sum(len("".join(c)) for c in ch); acc=0.0; cur=ch[-1]
-    for c in ch:
-        L=len("".join(c))/tot*sp
-        if t<acc+L+0.0001: cur=c; break
-        acc+=L
-    f=F(42*K); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
+    words=[w for w in S[I].split() if w]
+    if not words: return img
+    wins=[]
+    i=0
+    while i < len(words):
+        take = words[i:i+3]
+        if len(take)==1 and wins: wins[-1]=wins[-1]+take      # never a lone word on screen
+        else: wins.append(take)
+        i+=3
+    sp=D[I]-0.3; tot=max(1,len(wins)); step=sp/tot
+    idx=min(len(wins)-1, int(max(0.0,t)/step))
+    cur=wins[idx]
+    f=F(34*K); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
     def lay(words):
         ws=[tmp.textlength(x,font=f) for x in words]; sw=tmp.textlength(" ",font=f)
         return ws, sw, sum(ws)+sw*(len(words)-1)
@@ -96,15 +110,15 @@ def caption(img,I,t):
         if best: lines=[cur[:best[1]],cur[best[1]:]]
     lws=[lay(l)[2] for l in lines]
     bw=min(max(lws)+px(56),W-px(60)); x0=(W-bw)/2; y=px(1262); bh=px(72) if len(lines)==1 else px(132)
-    box=Image.new("RGBA",(W,H),(0,0,0,0)); ImageDraw.Draw(box).rounded_rectangle((x0,y,x0+bw,y+bh),px(24),fill=(0,0,0,128))
-    box=box.filter(ImageFilter.GaussianBlur(px(5)))
+    # No band behind the words: a soft shadow instead, so the photograph stays visible.
     ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov)
     for li,l in enumerate(lines):
         ws,sw,_=lay(l); x=(W-lws[li])/2
         for wd,w in zip(l,ws):
             key=any(k in wd for k in KEY)
-            dd.text((x,y+px(11)+li*px(56)),wd,font=f,fill=((255,255,255,255) if key else YEL)); x+=w+sw
-    return Image.alpha_composite(Image.alpha_composite(img.convert("RGBA"),box),ov)
+            dd.text((x+px(2),y+px(11)+li*px(46)+px(2)),wd,font=f,fill=(0,0,0,150))
+            dd.text((x,y+px(11)+li*px(46)),wd,font=f,fill=((255,255,255,255) if key else YEL)); x+=w+sw
+    return Image.alpha_composite(img.convert("RGBA"),ov)
 def credit(img,text):
     if not text: return img
     ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov); f=F(28*K)
@@ -145,7 +159,6 @@ for fr in range(n):
         im=dim(im,sc.get("dim",40))
     if not sc.get("end_card"):               # the end card carries its own words, not a caption
         im=caption(im,I,t)
-    im=credit(im,sc.get("credit",""))
     a=1.0
     if I==0: a=min(1,t/0.2)
     if I==len(SC)-1: a=min(1,max(0,(dur-t)/0.5))
