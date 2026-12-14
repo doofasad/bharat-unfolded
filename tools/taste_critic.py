@@ -31,12 +31,13 @@ PASS_MARK = 28          # out of 40 on the eight criteria, from the brief
 
 SYSTEM = """You are a ruthless editor for a YouTube Shorts channel about how India was built after Independence. You judge scripts the way a viewer deciding whether to swipe would. You do not flatter. A 4 means genuinely good; a 5 is rare.
 
-Score each variant 1-5 on these eight criteria, with a one-line reason for every score:
-hook, human_anchor, tension, tangible_number, pacing, visual_match, voice, ending_loop.
-Then name the single second where the viewer is most likely to leave and why.
-Return JSON only, no prose, no code fences. Never use a double quote inside a string value: if you must quote a word, use single quotes.
-{"scores":[{"variant_id":1,"criteria":{"hook":{"score":4,"why":"..."},"human_anchor":{"score":3,"why":"..."},"tension":{"score":2,"why":"..."},"tangible_number":{"score":4,"why":"..."},"pacing":{"score":3,"why":"..."},"visual_match":{"score":4,"why":"..."},"voice":{"score":3,"why":"..."},"ending_loop":{"score":2,"why":"..."}},"swipe_risk":{"second":14,"reason":"..."}}],
- "ranking":[2,1],"top_variant_edits":["...","...","..."],"decision":"SHIP|REVISE|REGENERATE","shared_weakness":"... or null"}"""
+Score each variant 1-5 on these eight criteria: hook, human_anchor, tension, tangible_number, pacing, visual_match, voice, ending_loop.
+
+Reply with ONE JSON OBJECT PER LINE and nothing else. No prose, no code fences, no arrays. One line per variant per criterion:
+{"variant_id":1,"criterion":"hook","score":4,"why":"one line"}
+After every variant has all eight, one line for the swipe risk:
+{"variant_id":1,"swipe_risk_second":14,"swipe_reason":"one line"}
+Never use a double quote inside a string value; if you must quote a word, use single quotes."""
 
 
 def hard_fails(variant, facts, seconds=40):
@@ -84,25 +85,52 @@ def review(variants, facts, provider="gemini", seconds=40):
         else:
             surviving.append(v)
     verdict = {"hard_fails": fails, "scores": [], "ranking": [], "decision": "REGENERATE",
-               "shared_weakness": None}
+               "shared_weakness": None, "pass_mark": PASS_MARK}
     if not surviving:
         verdict["shared_weakness"] = "every variant broke a hard fail; the writer is inventing facts or hyping"
         return verdict
-    prompt = ("VERIFIED FACTS:\n%s\n\nVARIANTS:\n%s\n\nScore them now as the JSON object described."
+
+    prompt = ("VERIFIED FACTS:\n%s\n\nVARIANTS:\n%s\n\nScore them now, one JSON object per line."
               % (TG.facts_block({"facts": facts}), json.dumps(surviving, ensure_ascii=False)))
     text = DS.PROVIDERS[provider](SYSTEM, prompt)
-    got = TG.json_from_model(text)
-    for row in got.get("scores") or []:
-        total = sum(int((row.get("criteria", {}).get(c) or {}).get("score", 0)) for c in CRITERIA)
-        row["total"] = total
-    got["scores"].sort(key=lambda r: r.get("total", 0), reverse=True)
-    got["ranking"] = [r["variant_id"] for r in got["scores"]]
-    best = got["scores"][0]["total"] if got["scores"] else 0
-    got["decision"] = "SHIP" if best >= PASS_MARK else "REGENERATE"
-    got["hard_fails"] = fails
-    got["best_total"] = best
-    got["pass_mark"] = PASS_MARK
-    return got
+
+    # One object per line is what a model can actually produce reliably: a long nested object gets
+    # cut off or gets a stray quote in it, and then there is no verdict at all. A bad line is
+    # skipped and counted, never guessed at.
+    rows, risks, skipped, shared = {}, {}, 0, None
+    for line in (text or "").splitlines():
+        line = line.strip().rstrip(",")
+        if not line or line in ("```", "```json"):
+            continue
+        try:
+            obj = TG.json_from_model(line) if line.startswith("{") else None
+        except ValueError:
+            skipped += 1
+            continue
+        if not isinstance(obj, dict):
+            continue
+        if obj.get("criterion") and "variant_id" in obj:
+            rows.setdefault(obj["variant_id"], {})[obj["criterion"]] = {
+                "score": int(obj.get("score", 0)), "why": obj.get("why", "")}
+        elif "swipe_risk_second" in obj:
+            risks[obj["variant_id"]] = {"second": obj.get("swipe_risk_second"),
+                                        "reason": obj.get("swipe_reason", "")}
+        elif obj.get("shared_weakness"):
+            shared = obj["shared_weakness"]
+
+    for vid, crit in rows.items():
+        total = sum(c.get("score", 0) for c in crit.values())
+        verdict["scores"].append({"variant_id": vid, "criteria": crit, "total": total,
+                                  "swipe_risk": risks.get(vid)})
+    verdict["scores"].sort(key=lambda r: r["total"], reverse=True)
+    verdict["ranking"] = [r["variant_id"] for r in verdict["scores"]]
+    best = verdict["scores"][0]["total"] if verdict["scores"] else 0
+    verdict["best_total"] = best
+    verdict["decision"] = "SHIP" if best >= PASS_MARK else "REGENERATE"
+    verdict["shared_weakness"] = shared
+    verdict["lines_skipped"] = skipped
+    verdict["criteria_seen"] = sorted({c for r in rows.values() for c in r})
+    return verdict
 
 
 def old_reviewer_verdict(d):
