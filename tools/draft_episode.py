@@ -503,8 +503,18 @@ def numeric_facts(seed):
     return out
 
 
-def build_scenes(seed, lines):
+def build_scenes(seed, lines, photo_dir=None):
     photos = seed["photos"]
+    # Rank the photographs before anything is placed: the strongest image goes first, not the
+    # first row of the set, and each picture carries the crop that takes off a paper edge.
+    if photo_dir and os.path.isdir(photo_dir):
+        try:
+            import shot_rank
+            ranked = shot_rank.order(photo_dir, photos)
+            if ranked:
+                photos = ranked
+        except Exception as exc:
+            print("shot ranking skipped: %s" % exc)
     overlays = seed.get("overlays") or {}
     nums = numeric_facts(seed)
     scenes = []
@@ -512,6 +522,8 @@ def build_scenes(seed, lines):
     for pos, i in enumerate(keep):
         photo = photos[i % len(photos)]
         scene = {"photo": photo["file"], "kb": KB[i % len(KB)], "dim": seed.get("dim", 45), "credit": credit(photo)}
+        if photo.get("crop"):
+            scene["crop"] = photo["crop"]
         overlay = overlays.get(str(i))
         if overlay is None and pos == 0:
             overlay = {"type": "title", "main": seed["title_main"], "sub": seed.get("title_sub", "")}
@@ -630,7 +642,7 @@ def main():
         "photos": seed["photos"],
         "music": seed.get("music") or MUSIC,
     })
-    write_json(os.path.join(folder, "scenes.json"), build_scenes(seed, lines))
+    write_json(os.path.join(folder, "scenes.json"), build_scenes(seed, lines, os.path.join(folder, "photos")))
     print("drafted episodes/%s (%d lines, %d characters)" % (slug, len(lines), sum(len(x) for x in lines)))
     for line in lines:
         print("  " + line)

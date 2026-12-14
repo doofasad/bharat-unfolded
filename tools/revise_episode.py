@@ -115,7 +115,7 @@ def main():
         else:
             seed_for_scenes = {"title": meta.get("title", ""), "title_main": meta.get("title", ""),
                                "photos": meta.get("photos") or [], "facts": meta.get("facts") or []}
-        de.write_json(scenes_path, de.build_scenes(seed_for_scenes, lines))
+        de.write_json(scenes_path, de.build_scenes(seed_for_scenes, lines, os.path.join(folder, "photos")))
         print("scenes rebuilt for %d lines (the list held %d scenes)" % (len(lines), len(scenes) - 1))
     elif any(f.get("kind") == "photo_repeat" for f in flags):
         scenes = de.load(scenes_path)

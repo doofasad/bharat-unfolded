@@ -40,6 +40,24 @@ if os.path.exists(outro):
         if os.path.exists(seg) and h(seg) == oh: bad.append(f"the follow-ask outro is in the audio at seg{i}")
 for sc in SC:
     if sc.get("photo") and not os.path.exists(os.path.join(d, "photos", sc["photo"])): bad.append(f"missing photo {sc['photo']}")
+# The owner's rule: a photo with visible paper edges must never reach a frame. The renderer crops
+# what scenes.json records, so a picture that needs a crop and has none recorded fails here.
+try:
+    import shot_rank
+    for sc in SC:
+        ph = sc.get("photo")
+        if not ph:
+            continue
+        path = os.path.join(d, "photos", ph)
+        if not os.path.exists(path):
+            continue
+        r = shot_rank.analyse(path)
+        if not r["usable"]:
+            bad.append("photo unusable: %s (%s)" % (ph, "; ".join(r.get("why") or [])))
+        elif r["crop"] and not sc.get("crop"):
+            bad.append("paper edge visible on %s and no crop recorded" % ph)
+except ImportError:
+    bad.append("shot_rank is missing; cannot check paper edges")
 # The owner's rule: no political figure in any frame. This is the last gate before a file is
 # allowed to exist, and it looks at the built file, not the storyboard: on 48 a storyboard that
 # was already clean still rendered the removed photograph, because the renderer follows

@@ -1,0 +1,55 @@
+"""Re-rank and re-crop the scenes of an episode that is already planned.
+
+The planner ranks a photograph set when it writes scenes.json. An episode planned before the
+ranking existed keeps the order it was given, which is how 37 opened on a scanned print. This
+rewrites scenes.json in place: the same photographs, best first, each with its paper edge cropped.
+Timing, captions and audio are untouched because only the photo field of each scene changes.
+
+Run: python3 tools/rerank_scenes.py episodes/37-brihadeeswara-temple
+"""
+import json
+import os
+import sys
+
+import shot_rank
+
+
+def main(d):
+    scenes_path = os.path.join(d, "scenes.json")
+    photo_dir = os.path.join(d, "photos")
+    scenes = json.load(open(scenes_path, encoding="utf-8"))
+    used = [s["photo"] for s in scenes if s.get("photo") and not s.get("end_card")]
+    if not used:
+        print("no photograph scenes in", scenes_path)
+        return 1
+
+    ranked = shot_rank.analyse_set(photo_dir, used)
+    for r in ranked:
+        print("%-58s %5.1f %-6s %s" % (r["file"][:58], r["score"],
+                                       "ok" if r["usable"] else "REJECT", "; ".join(r.get("why") or [])))
+    usable = [r for r in ranked if r["usable"]]
+    if not usable:
+        print("nothing usable; scenes.json left alone")
+        return 1
+    crop = {r["file"]: r["crop"] for r in usable}
+    order = [r["file"] for r in usable]
+
+    pos = 0
+    for s in scenes:
+        if not s.get("photo") or s.get("end_card"):
+            continue
+        s["photo"] = order[pos % len(order)]
+        pos += 1
+        c = crop.get(s["photo"])
+        if c:
+            s["crop"] = c
+        else:
+            s.pop("crop", None)
+    json.dump(scenes, open(scenes_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    open(scenes_path, "a", encoding="utf-8").write("\n")
+    print("rewrote", scenes_path, "first photo:", scenes[0]["photo"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))

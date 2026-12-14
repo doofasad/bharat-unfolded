@@ -131,6 +131,12 @@ ph=sc.get("photo")
 # Commons files carry EXIF orientation (this series already shipped one photo sideways because of it),
 # and PIL does not apply the tag on its own.
 im0=ImageOps.exif_transpose(Image.open(os.path.join(d,"photos",ph))).convert("RGB") if ph else Image.new("RGB",(W,H),(16,20,28))
+# A paper edge is taken off here rather than in the file: the licensed photograph in the
+# repository stays untouched, and the crop that was applied is recorded in scenes.json.
+_cr=sc.get("crop")
+if _cr and ph:
+    _W0,_H0=im0.size
+    im0=im0.crop((int(_cr[0]*_W0),int(_cr[1]*_H0),int((1-_cr[2])*_W0),int((1-_cr[3])*_H0)))
 # keep enough photo pixels for a 4K crop: the 9:16 window of a 4000x3000 photo is 1687x3000 and is
 # upscaled to 2160x3840, so do not throw the pixels away before the crop
 _CAP = 2600 if K == 1 else 5200
