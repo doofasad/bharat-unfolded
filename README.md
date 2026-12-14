@@ -4,6 +4,16 @@ Hindi Shorts on India's big engineering projects, published to the "Funda Mental
 scheduled GitHub Actions job makes and posts an episode every day at 17:00 IST, from this repo, on
 the owner's own accounts. Free tools only.
 
+## Where stories come from
+
+The four-pillar slate in `docs/history-slate.md` is the intake: Indian historic infrastructure,
+Indian natural infrastructure, post-independence stories, and historic hidden gems. Seeds are built
+from it in supply order, strongest photograph supply first, and a seed only enters the queue with six
+photographs that clear the licence gate. No model proposes a batch of topics.
+
+`python3 tools/slate_health.py` reports how much clearing, unbuilt supply is left. Below five the
+shelf needs refilling, and the pipeline says so rather than discovering it empty at the pick.
+
 ## What happens each day
 1. `0-daily` picks the next `ready` episode in `content/queue.json`, or drafts one from the next
    unused seed in `content/topics/`.

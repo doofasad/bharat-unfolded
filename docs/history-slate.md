@@ -154,3 +154,15 @@ their Commons photographs are overwhelmingly CC BY-SA, and the Archaeological Su
 holds the official photographs, refuses reproduction. The same is true of Muziris, Arikamedu, Toorji
 ka Jhalra, Koilwar bridge, Darjeeling Himalayan Railway, the Calcutta telegraph line and Ballard Pier:
 nothing usable was found for any of them, and none of them has been quietly dropped.
+
+## How intake works now
+
+Decided 14 Dec 2026. There is no generic proposer and there will not be one again: the workflow that
+used to invent a batch of topics was removed because it filled the sheet with rows nobody could
+build. The slate below is the intake. Seeds are built from it in supply order, strongest first, and
+each one has to arrive with a photograph set that clears the gate.
+
+The shelf is the clearing list minus everything already in the queue, and it is measured by
+`python3 tools/slate_health.py`. When it falls below five unbuilt subjects the pipeline says so, and
+that is the moment to refill the slate rather than discover it empty at a pick. A subject that fails
+the writer or the reviewer is parked with the reason on its card, not replaced by a quieter one.
