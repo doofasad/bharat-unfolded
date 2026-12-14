@@ -1,0 +1,40 @@
+name: 9-window-probe
+
+# Read-only proof of the posting window: what clock the runner sees, what IST time it computes, and
+# whether the same comparison 0-daily uses would open or close the post step. It dispatches nothing
+# and can publish nothing.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Report the clocks and the comparison
+        run: |
+          set -euo pipefail
+          echo "runner UTC now:      $(date -u '+%Y-%m-%d %H:%M:%S %Z')"
+          echo "runner TZ unset:     $(date '+%Y-%m-%d %H:%M:%S %Z')"
+          echo "Asia/Kolkata now:    $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M:%S %Z')"
+          HHMM=$(TZ=Asia/Kolkata date +%H%M)
+          echo "IST HHMM as compared: $HHMM"
+          if [ "$HHMM" -ge 1800 ] && [ "$HHMM" -le 2130 ]; then
+            echo "window open: YES (the post step would run)"
+          else
+            echo "window open: NO (the post step would stand down)"
+          fi
+          for t in 1759 1800 1832 2130 2131 0005; do
+            if [ "$t" -ge 1800 ] && [ "$t" -le 2130 ]; then r=open; else r=closed; fi
+            echo "  control $t -> $r"
+          done
+          {
+            echo "### Posting window probe"
+            echo "- runner UTC: $(date -u '+%Y-%m-%d %H:%M:%S')"
+            echo "- Asia/Kolkata: $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M:%S')"
+            echo "- IST HHMM: $HHMM"
+          } >> "$GITHUB_STEP_SUMMARY"
