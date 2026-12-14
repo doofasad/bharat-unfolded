@@ -7,3 +7,4 @@
 {"seed": "37-brihadeeswara-temple", "critic_decision": "REGENERATE", "critic_best": 23, "hard_fails": 1, "old_reviewer": {"verdict": "pass", "score": 84}}
 {"seed": "42-chand-baori", "critic_decision": "REGENERATE", "critic_best": null, "hard_fails": 2, "old_reviewer": {"verdict": "pass", "score": 92}}
 {"seed": "43-pslv-c37-104-satellites", "critic_decision": "REGENERATE", "critic_best": null, "hard_fails": 2, "old_reviewer": {"verdict": "pass", "score": 82}}
+{"seed": "49-rani-ki-vav", "critic_decision": "REGENERATE", "critic_best": null, "hard_fails": 2, "old_reviewer": {"verdict": "pass", "score": 84}}

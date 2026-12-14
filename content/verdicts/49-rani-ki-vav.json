@@ -1,0 +1,35 @@
+{
+ "seed": "49-rani-ki-vav",
+ "critic": {
+  "hard_fails": [
+   {
+    "variant_id": 1,
+    "reasons": [
+     "line 3: 'वीं' looks like a misspelling of घीं/दीं/वयं ('यह 11वीं सदी में स्मृति के रूप में बनाया गया')",
+     "line 6: 'यहाँ' looks like a misspelling of आहाँ/इहाँ/ईहाँ ('आज, यहाँ 500 प्रमुख मूर्तियाँ और 1,000 छोटे ')",
+     "line 6: 'छोटे' looks like a misspelling of छोटा/छोटू ('आज, यहाँ 500 प्रमुख मूर्तियाँ और 1,000 छोटे ')",
+     "line 8: 'कितनी' looks like a misspelling of किडनी/कितना/छितनी ('सात स्तर की गहराई, वही सवाल बनाती है— कितनी ')"
+    ]
+   },
+   {
+    "variant_id": 2,
+    "reasons": [
+     "line 4: 'यहाँ' looks like a misspelling of आहाँ/इहाँ/ईहाँ ('आज यहाँ 500 प्रमुख मूर्तियाँ और 1,000 छोटे च')",
+     "line 4: 'छोटे' looks like a misspelling of छोटा/छोटू ('आज यहाँ 500 प्रमुख मूर्तियाँ और 1,000 छोटे च')",
+     "line 7: 'बावजूद' is not a Hindi word ('इन कठिनाइयों के बावजूद, कुआँ पानी का रास्ता ')",
+     "line 8: 'कितनी' looks like a misspelling of किडनी/कितना/छितनी ('रानी की याद में बना यह गहरा कुआँ, हमें पूछता')",
+     "line 8: 'गहरी' looks like a misspelling of गठरी/गहरा/गिरी ('रानी की याद में बना यह गहरा कुआँ, हमें पूछता')"
+    ]
+   }
+  ],
+  "scores": [],
+  "ranking": [],
+  "decision": "REGENERATE",
+  "shared_weakness": "every variant broke a hard fail; the writer is inventing facts or hyping",
+  "pass_mark": 28
+ },
+ "old_reviewer": {
+  "verdict": "pass",
+  "score": 84
+ }
+}
