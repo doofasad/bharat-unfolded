@@ -4,6 +4,10 @@ Two faults, both found in a generated script on 14 Dec 2026 and caught by neithe
 the critic: "सिखर" where the word is "शिखर", and "रज राज चोल" where the verified fact says
 "राजा राजा चोल". Either would publish as a misspelling in his own language.
 
+It is blocking because main instructed that on 14 Dec 2026; the channel's owner has not asked for a
+spelling check and has not seen it. Every refusal is appended to content/spell_refusals.jsonl with
+the word and the sentence, so the catches and the wrong catches can both be shown.
+
 The channel's own vocabulary is small, so flagging every unseen word is noise: on one generated
 script that produced 33 faults, nearly all of them correct Hindi. What is worth reporting is a word
 that is one character away from a word the channel or the facts already use, because that is what a
@@ -171,8 +175,9 @@ def _two_edits_apart(a, b):
     return prev[-1] <= 2
 
 
-def check_lines(lines, facts, own=None, allowed=None):
+def check_lines(lines, facts, own=None, allowed=None, refused=None):
     allowed = allowed or set()
+    refused = refused if refused is not None else []
     faults = []
     for n, line in enumerate(lines, 1):
         for raw in DEV.findall(line):
@@ -186,8 +191,11 @@ def check_lines(lines, facts, own=None, allowed=None):
             if near:
                 faults.append("line %d: %r looks like a misspelling of %s (%r)"
                               % (n, word, "/".join(near[:3]), line[:44]))
+                refused.append({"word": word, "line": n, "sentence": line, "kind": "near_miss",
+                                "near": near[:3]})
             else:
                 faults.append("line %d: %r is not a Hindi word (%r)" % (n, word, line[:44]))
+                refused.append({"word": word, "line": n, "sentence": line, "kind": "unknown"})
         for name in re.findall(r"[A-Z][A-Za-z]{2,}", line):
             if name in BRAND:
                 continue
@@ -203,8 +211,18 @@ def main(d):
         print("spell check: no script.json in %s" % d)
         return 0
     lines = json.load(open(script_path, encoding="utf-8"))
-    faults = check_lines(lines, facts_text(d), own_words(d), allowlist(d))
+    refused = []
+    faults = check_lines(lines, facts_text(d), own_words(d), allowlist(d), refused)
     print("spell check: %d line(s), %d fault(s)" % (len(lines), len(faults)))
+    if refused:
+        import datetime
+        row = {"at": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
+               "episode": os.path.basename(os.path.normpath(d)), "refused": refused}
+        try:
+            with open(os.path.join("content", "spell_refusals.jsonl"), "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        except OSError as exc:
+            print("refusal log skipped: %s" % exc)
     for f in faults:
         print("FAULT " + f)
     if faults and hard:

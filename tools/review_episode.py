@@ -260,7 +260,14 @@ def code_checks(lines, facts, scenes, titles):
     def flag(line, kind, why):
         flags.append({"line": line, "kind": kind, "why": why})
 
-    if not 9 <= len(lines) <= 10:
+    # A generator script is eight lines with no sign-off; the old writer's is nine or ten. The
+    # marker decides which shape is required, so neither writer is measured against the other's rule.
+    generator = os.path.exists(os.path.join(d, "variant.json"))
+    if generator:
+        if len(lines) != de.GENERATOR_LINES:
+            flag(0, "structure", "a generator script needs exactly %d lines (no sign-off), got %d"
+                 % (de.GENERATOR_LINES, len(lines)))
+    elif not 9 <= len(lines) <= 10:
         flag(0, "structure", "needs 9 lines (10 if the closer sits alone), got %d" % len(lines))
     if lines and de.flat(lines[-1]) == de.flat(de.CLOSER):
         flag(len(lines), "no_end_card", "the script still ends on the series sign-off")

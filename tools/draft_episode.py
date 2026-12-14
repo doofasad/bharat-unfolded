@@ -450,11 +450,28 @@ def shorten_hook(line, limit=60):
     return " ".join(words).rstrip(" ,;:।") or head.rstrip()
 
 
+# The old writer is required to produce nine lines: eight story lines and the series closer. The
+# taste-brief generator deliberately writes eight and no closer, because the closer is a follow ask
+# and the owner removed it. The two shapes are told apart by a marker, so accepting eight from the
+# generator does not let a nine-line script of the old shape through with eight, and switching back
+# is not blocked by this check.
+GENERATOR_LINES = 8
+OLD_LINES = (9, 10)
+
+
+def writer_of(seed):
+    return "taste-generator" if (seed or {}).get("writer") == "taste-generator" else "old"
+
+
 def check_lines(seed, lines):
     bad = []
-    if not 9 <= len(lines) <= 10:
-        bad.append("needs 9 lines (10 if the closer sits on its own line), got %d" % len(lines))
-    if lines and lines[-1] != CLOSER:
+    want = (GENERATOR_LINES, GENERATOR_LINES) if writer_of(seed) == "taste-generator" else OLD_LINES
+    if not want[0] <= len(lines) <= want[1]:
+        if want[0] == want[1]:
+            bad.append("a generator script needs exactly %d lines (no sign-off), got %d" % (want[0], len(lines)))
+        else:
+            bad.append("needs 9 lines (10 if the closer sits on its own line), got %d" % len(lines))
+    if lines and lines[-1] != CLOSER and writer_of(seed) != "taste-generator":
         if CLOSER in lines:
             lines.remove(CLOSER)
         lines.append(CLOSER)

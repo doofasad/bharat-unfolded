@@ -122,8 +122,9 @@ jobs:
           if [ "$rc" -eq 75 ]; then echo infrastructure > "$RUNNER_TEMP/gate"; exit "$rc"; fi
           [ "$rc" -eq 0 ] || exit "$rc"
           # A misspelt word or a name retyped from memory would publish in his own language, so a
-          # draft that fails this never reaches voice or render. Hard fail, not a warning: the
-          # owner asked for that explicitly on 14 Dec 2026.
+          # draft that fails this never reaches voice or render. Hard fail, not a warning: this is
+          # the operating instruction from main on 14 Dec 2026, not a request from the channel's
+          # owner, who has not seen the check.
           echo spell > "$RUNNER_TEMP/gate"
           python3 tools/spell_check.py "$EP" --hard
           # The accepted rewrite, if any, is what the reviewed SHA binds.
