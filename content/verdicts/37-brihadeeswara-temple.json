@@ -4,93 +4,93 @@
   "hard_fails": [],
   "scores": [
    {
-    "variant_id": 2,
+    "variant_id": 1,
     "criteria": {
      "hook": {
       "score": 3,
-      "why": "Starts with a dialogue quote, slightly better than Variant 1 but still cliché."
+      "why": "Decent impossible hook about a single stone, but phrasing is a bit flat."
      },
      "human_anchor": {
-      "score": 3,
-      "why": "Focuses on the artisans, but frames them generically rather than through a specific personal struggle."
+      "score": 2,
+      "why": "The human element is weak; focuses mostly on the stone itself."
      },
      "tension": {
       "score": 3,
-      "why": "Mentions weather delays and heavy weight, but lacks teeth."
+      "why": "Mild tension regarding tower tilting, but dragged out over too many beats."
      },
      "tangible_number": {
       "score": 4,
-      "why": "Effectively anchors the 80-ton weight and 13 storeys."
+      "why": "Good use of 80 tons and 1003-1010 timeline."
      },
      "pacing": {
       "score": 2,
-      "why": "40 seconds is far too long; mid-section bogs down in standard listicle pacing."
+      "why": "55 seconds is too long for this content; drags in the middle."
      },
      "visual_match": {
       "score": 3,
-      "why": "Predictable visual descriptions that lack distinct cinematic punch."
+      "why": "Visual cues are specific enough but rely on generic archival and diagrams."
      },
      "voice": {
       "score": 3,
-      "why": "Overly formal tone for short-form video."
+      "why": "Standard encyclopedic tone, lacks a ruthless or gripping edge."
      },
      "ending_loop": {
-      "score": 2,
-      "why": "The loop closure is weak and forgettable."
+      "score": 3,
+      "why": "Decent loop back to the first sentence, but feels predictable."
      }
     },
     "total": 23,
     "swipe_risk": {
-     "second": 6,
-     "reason": "Pacing drags immediately after the quote, prompting a swipe."
+     "second": 14,
+     "reason": "The pacing drops significantly after the initial weight reveal, risking early swipes."
     }
    },
    {
-    "variant_id": 1,
+    "variant_id": 2,
     "criteria": {
      "hook": {
       "score": 2,
-      "why": "Vague abstract opening about the sky offers no immediate visual or factual anchor."
+      "why": "Human hook about a single artisan feels slow for a short."
      },
      "human_anchor": {
-      "score": 2,
-      "why": "Mention of Rajaraja Chola is standard history textbook fare, lacking emotional intimacy."
+      "score": 3,
+      "why": "Attempts to ground the narrative through an artisan's eyes."
      },
      "tension": {
-      "score": 3,
-      "why": "The 80-ton stone creates some engineering curiosity, but the pacing kills urgency."
+      "score": 2,
+      "why": "Rain stopping construction is a very cliché and weak tension point."
      },
      "tangible_number": {
       "score": 4,
-      "why": "Properly uses the 80-ton block and 13 storeys as concrete metrics."
+      "why": "Includes 80 tons, 1003-1010, and 13 storeys clearly."
      },
      "pacing": {
       "score": 2,
-      "why": "At 40 seconds, it drags immensely for a Short; repetitive beats about the stone."
+      "why": "Way too slow, 55 seconds tests the viewer's patience."
      },
      "visual_match": {
       "score": 3,
-      "why": "Standard archival and diagram prompts, nothing groundbreaking."
+      "why": "Visuals match the narration but lack punch."
      },
      "voice": {
       "score": 3,
-      "why": "Dry, documentary-style narration rather than a native YouTube Shorts voice."
+      "why": "Tone is educational rather than gripping."
      },
      "ending_loop": {
-      "score": 2,
-      "why": "Weak conceptual loop that relies on the dull opening line."
+      "score": 3,
+      "why": "Loops back to the artisan opening successfully."
      }
     },
-    "total": 21,
+    "total": 22,
     "swipe_risk": {
-     "second": 5,
-     "reason": "Viewer realizes this is just a standard history lecture and scrolls away."
+     "second": 10,
+     "reason": "The human anchor intro feels too slow and academic, inviting an immediate swipe."
     }
    }
   ],
   "ranking": [
-   2,
-   1
+   1,
+   2
   ],
   "decision": "REGENERATE",
   "shared_weakness": null,
