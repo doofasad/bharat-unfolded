@@ -1,0 +1,103 @@
+name: 9-fallback-writer-proof
+
+# Proves a fallback writer holds the channel's voice before it is allowed to write anything that posts.
+#
+# Gemini is the only writer today and its free tier ran out on 14 Dec 2026, so the queue stopped
+# filling. A second writer is only worth having if a viewer could not tell the difference, and that is
+# a judgement, not an assertion: this workflow gives the candidate the same brief and the same facts as
+# an episode that already shipped, prints its script beside the one that shipped, and runs the code
+# checks over it. Whoever reads the result decides whether content/writer_fallback.json approves it.
+#
+# It writes nothing into the repo: everything lands in the runner's temp directory and the artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "which writer to prove (groq or sarvam)"
+        default: "groq"
+      seed:
+        description: "seed to write from; it should be an episode that already shipped, so the comparison is against what actually went out"
+        default: "content/topics/42-chand-baori.json"
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Write the same brief with the candidate writer, beside the shipped script
+        env:
+          WRITER_PROVIDER: ${{ inputs.provider }}
+          SEED: ${{ inputs.seed }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/proof"
+          python3 - <<'PY' 2>&1 | tee "$RUNNER_TEMP/proof/compare.txt"
+          import json, os, sys
+          sys.path.insert(0, "tools")
+          import draft_episode as de
+
+          seed = json.load(open(os.environ["SEED"], encoding="utf-8"))
+          slug = seed["slug"]
+          chain = de.writer_chain()
+          provider, model, fn = chain[0]
+          print("candidate: %s (%s)" % (provider, model))
+          text, usage = fn(*de.writer_prompt(seed, None))
+          lines = de.parse_lines(text)
+          shipped = json.load(open(os.path.join("episodes", slug, "script.json"), encoding="utf-8"))
+
+          def stats(rows):
+              body = [r for r in rows]
+              return "%d lines, %d characters, longest %d" % (
+                  len(body), sum(len(r) for r in body), max(len(r) for r in body))
+
+          print()
+          print("SHIPPED  %s" % stats(shipped))
+          print("CANDIDATE %s" % stats(lines))
+          print()
+          width = max(len(shipped), len(lines))
+          for i in range(width):
+              a = shipped[i] if i < len(shipped) else ""
+              b = lines[i] if i < len(lines) else ""
+              print("  %2d shipped   %s" % (i + 1, a))
+              print("     candidate %s" % b)
+              print()
+          json.dump(lines, open(os.path.join(os.environ["RUNNER_TEMP"], "proof", "generated.json"), "w"),
+                    ensure_ascii=False, indent=1)
+          json.dump({"provider": provider, "model": model, "slug": slug, "usage": usage,
+                     "generated": lines}, open(os.path.join(os.environ["RUNNER_TEMP"], "proof", "meta.json"), "w"),
+                    ensure_ascii=False, indent=1)
+          PY
+      - name: Run the code checks over what the candidate wrote
+        env:
+          SEED: ${{ inputs.seed }}
+        run: |
+          set -uo pipefail
+          SLUG=$(python3 -c "import json,os;print(json.load(open(os.environ['SEED']))['slug'])")
+          rm -rf "$RUNNER_TEMP/proof/ep"
+          cp -r "episodes/$SLUG" "$RUNNER_TEMP/proof/ep"
+          cp "$RUNNER_TEMP/proof/generated.json" "$RUNNER_TEMP/proof/ep/script.json"
+          echo "=== reviewer code checks, offline" | tee "$RUNNER_TEMP/proof/checks.txt"
+          REVIEW_OFFLINE=1 python3 tools/review_episode.py "$RUNNER_TEMP/proof/ep" 2>&1 | tee -a "$RUNNER_TEMP/proof/checks.txt" || true
+          echo | tee -a "$RUNNER_TEMP/proof/checks.txt"
+          echo "=== taste check, hard fails only" | tee -a "$RUNNER_TEMP/proof/checks.txt"
+          python3 tools/taste_check.py "$RUNNER_TEMP/proof/ep" 2>&1 | tee -a "$RUNNER_TEMP/proof/checks.txt" || true
+          echo | tee -a "$RUNNER_TEMP/proof/checks.txt"
+          echo "=== spelling gate" | tee -a "$RUNNER_TEMP/proof/checks.txt"
+          python3 tools/spell_check.py "$RUNNER_TEMP/proof/ep" 2>&1 | tail -5 | tee -a "$RUNNER_TEMP/proof/checks.txt" || true
+          cat "$RUNNER_TEMP/proof/checks.txt" >> "$GITHUB_STEP_SUMMARY"
+          head -60 "$RUNNER_TEMP/proof/compare.txt" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: writer-proof-${{ inputs.provider }}
+          path: "${{ runner.temp }}/proof"

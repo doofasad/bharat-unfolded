@@ -8,7 +8,10 @@ line that carries a figure the seed did not already verify, and writes
 script.json, meta.json and scenes.json into episodes/<slug>/.
 
 Usage: python3 tools/draft_episode.py content/topics/03-atal-tunnel.json
-Env:   GEMINI_API_KEY              Gemini key (only script-writing provider)
+Env:   GEMINI_API_KEY              Gemini key, the first writer
+       GROQ_API_KEY                the approved fallback writer, when content/writer_fallback.json approves it
+       SARVAM_API_KEY              the second approved fallback, same file
+       WRITER_PROVIDER             force one provider (proof runs only)
        FAKE_LINES=/tmp/lines.json  skip the model and use these lines (local tests)
 """
 import json
@@ -333,25 +336,112 @@ def call_gemini(system, user, max_tokens=2000):
     return text, (p.get("usageMetadata") or {})
 
 
+GROQ_MODEL = "openai/gpt-oss-120b"
+GROQ_API = "https://api.groq.com/openai/v1/chat/completions"
+SARVAM_MODEL = "sarvam-105b"
+SARVAM_CHAT = "https://api.sarvam.ai/v2/chat/completions"
+# The fallback is approved by a file, not by the code being present. A writer that has not been shown
+# to hold the channel's voice must not put a script in the queue, so the chain only grows past Gemini
+# once a proof run has been read and this file says so.
+FALLBACK_FILE = os.path.join(ROOT, "content", "writer_fallback.json")
+
+
+def call_openai_style(url, key, model, headers_extra, system, user, max_tokens=2000):
+    body = {"model": model, "temperature": 0.5, "max_tokens": max_tokens,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    headers = {"Content-Type": "application/json", "User-Agent": UA}
+    headers.update(headers_extra)
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=240) as r:
+        p = json.load(r)
+    text = ((p.get("choices") or [{}])[0].get("message") or {}).get("content", "")
+    return text, (p.get("usage") or {})
+
+
+def call_groq(system, user, max_tokens=2000):
+    key = os.environ.get("GROQ_API_KEY")
+    if not key:
+        raise RuntimeError("GROQ_API_KEY not set")
+    return call_openai_style(GROQ_API, key, GROQ_MODEL, {"Authorization": "Bearer " + key},
+                             system, user, max_tokens)
+
+
+def call_sarvam(system, user, max_tokens=2000):
+    key = os.environ.get("SARVAM_API_KEY")
+    if not key:
+        raise RuntimeError("SARVAM_API_KEY not set")
+    return call_openai_style(SARVAM_CHAT, key, SARVAM_MODEL, {"api-subscription-key": key},
+                             system, user, max_tokens)
+
+
+FALLBACKS = {"groq": (GROQ_MODEL, call_groq), "sarvam": (SARVAM_MODEL, call_sarvam)}
+
+
+def approved_fallback():
+    """The provider the proof approved as the fallback writer, or None."""
+    try:
+        with open(FALLBACK_FILE, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not d.get("approved"):
+        return None
+    name = str(d.get("provider", ""))
+    return name if name in FALLBACKS else None
+
+
+def writer_chain():
+    """Who may write, in order. Gemini first, because its set is the owner's style reference."""
+    forced = os.environ.get("WRITER_PROVIDER", "").strip()
+    if forced:
+        if forced == "gemini":
+            return [("gemini", GEMINI_MODEL, call_gemini)]
+        if forced in FALLBACKS:
+            model, fn = FALLBACKS[forced]
+            return [(forced, model, fn)]
+        raise SystemExit("FAIL: unknown WRITER_PROVIDER %r" % forced)
+    chain = [("gemini", GEMINI_MODEL, call_gemini)]
+    fallback = approved_fallback()
+    if fallback:
+        model, fn = FALLBACKS[fallback]
+        chain.append((fallback, model, fn))
+    return chain
+
+
 def ask_model(seed, feedback=None):
     fake = os.environ.get("FAKE_LINES")
     if fake:
         return load(fake)
-    if not os.environ.get("GEMINI_API_KEY"):
-        raise SystemExit("FAIL: GEMINI_API_KEY not set (and FAKE_LINES not given)")
-    try:
-        text, usage = call_gemini(*writer_prompt(seed, feedback))
-    except urllib.error.HTTPError as e:
-        if e.code == 429:
-            print("FAIL: Gemini writer quota or rate limit hit (HTTP 429); no fallback", file=sys.stderr)
-            raise SystemExit(75) from None
-        raise SystemExit("FAIL: writer %s returned HTTP %s; no fallback" % (GEMINI_MODEL, e.code)) from None
-    except Exception as e:
-        raise SystemExit("FAIL: writer %s unavailable (%s); no fallback" % (GEMINI_MODEL, type(e).__name__)) from None
-    log_use("writer_chat", GEMINI_MODEL, usage, "gemini")
-    if not (text and text.strip()):
-        raise SystemExit("FAIL: writer %s produced an empty reply; no fallback" % GEMINI_MODEL)
-    print("writer: %s" % GEMINI_MODEL)
+    if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("WRITER_PROVIDER")):
+        if not approved_fallback():
+            raise SystemExit("FAIL: no writer key set (and FAKE_LINES not given)")
+    chain = writer_chain()
+    problems = []
+    text = usage = None
+    for provider, model, fn in chain:
+        try:
+            text, usage = fn(*writer_prompt(seed, feedback))
+        except urllib.error.HTTPError as e:
+            problems.append("%s:%s HTTP %s" % (provider, model, e.code))
+            print("writer %s hit HTTP %s; trying the next writer" % (provider, e.code), file=sys.stderr)
+            continue
+        except Exception as e:
+            problems.append("%s:%s %s" % (provider, model, type(e).__name__))
+            print("writer %s unavailable (%s); trying the next writer" % (provider, type(e).__name__),
+                  file=sys.stderr)
+            continue
+        if text and text.strip():
+            log_use("writer_chat", model, usage, provider)
+            print("writer: %s (%s)" % (provider, model))
+            break
+        problems.append("%s:%s empty reply" % (provider, model))
+        print("writer %s produced an empty reply; trying the next writer" % provider, file=sys.stderr)
+        text = None
+    if not text:
+        # Every writer refused. That is infrastructure, not a script rejection: the episode is retried
+        # on the next fire and the reason names each provider that failed.
+        print("FAIL: no writer produced a script (%s)" % "; ".join(problems), file=sys.stderr)
+        raise SystemExit(75)
     lines = parse_lines(text)
     if lines == [NO_CHANGE]:
         print("Subject held: supplied facts do not document a change over time.", file=sys.stderr)
