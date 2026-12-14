@@ -47,6 +47,8 @@ Visual rules
 - No shot may hold longer than three seconds without a visible change.
 - On-screen text is at most four words, and each caption must be a phrase a person could say in one breath.
 
+NUMBERS ARE COPIED, NEVER INVENTED. A measurement, distance, height, weight or count may only appear if a verified fact states it, written exactly as the fact states it. If the facts give no number for something, write the beat without one: say it was heavy, far, or slow, and let the sourced number carry the story. On 14 Dec 2026 a variant was refused for "30-मीटर" and another for "12-मीटर", neither of which any fact carried.
+
 Every beat must cite at least one fact id from the list, in fact_ids_used. A beat that states no fact still cites the fact it rests on. A beat that cites nothing is rejected.
 
 Output format: a single JSON object with key "variants", an array of {{n}} objects:
