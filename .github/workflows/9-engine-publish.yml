@@ -131,6 +131,16 @@ jobs:
           git add content/queue.json
           if ! git diff --cached --quiet; then bash tools/persist_git.sh 'queue: record the engine episode'; fi
 
+      - name: Send the posted line
+        # One line in his chat, the same line every other post sends. The engine's first publish went
+        # out at 02:44 on 15 Dec 2026 without it, which is the sort of silence he should not have to
+        # notice for himself.
+        if: inputs.post == 'yes'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 tools/notify_line.py --status posted --dir "${{ inputs.episode }}" || true
+
       - name: Report the outcome
         if: always()
         run: |
