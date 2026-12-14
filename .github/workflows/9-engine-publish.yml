@@ -108,10 +108,25 @@ jobs:
 
       - name: Record the receipt in the queue
         if: inputs.post == 'yes'
+        env:
+          EP: ${{ inputs.episode }}
         run: |
           set -euo pipefail
           git config user.email actions@github.com
           git config user.name pipeline
+          # The episode has no queue row before its first post, and the repair refuses to write a
+          # receipt onto a queue that does not know the episode: on 15 Dec 2026 that failed the step
+          # after the upload had already succeeded. Put the row in first, then let the receipt fill it.
+          python3 - <<'PY'
+          import json, os, sys
+          EP = os.environ["EP"]
+          q = json.load(open("content/queue.json", encoding="utf-8"))
+          if not any(e.get("dir") == EP for e in q["episodes"]):
+              ep = json.load(open(os.path.join(EP, "episode.json"), encoding="utf-8"))
+              q["episodes"].append({"dir": EP, "title": ep.get("title", ""), "status": "built", "stages": {}})
+              json.dump(q, open("content/queue.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+              print("queue row added for " + EP)
+          PY
           python3 tools/upload_ledger.py repair
           git add content/queue.json
           if ! git diff --cached --quiet; then bash tools/persist_git.sh 'queue: record the engine episode'; fi
