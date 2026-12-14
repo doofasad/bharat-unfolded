@@ -283,9 +283,26 @@ jobs:
         if: steps.pick.outputs.episode != ''
         run: bash tools/checkpoint.sh "${{ steps.pick.outputs.episode }}" built
 
+      - name: Posting window check
+        # A webhook test, a nudge at the wrong hour, or a stray dispatch must never publish. The post
+        # step below only runs inside this window, in IST, and only a run that asks for it explicitly
+        # can go outside: 18:00 to 21:30 IST is the evening the series posts in.
+        id: window
+        if: steps.pick.outputs.episode != '' && inputs.post != 'no'
+        run: |
+          set -euo pipefail
+          HHMM=$(TZ=Asia/Kolkata date +%H%M)
+          if [ "$HHMM" -ge 1800 ] && [ "$HHMM" -le 2130 ]; then
+            echo "open=yes" >> "$GITHUB_OUTPUT"
+            echo "inside the posting window ($HHMM IST)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "open=no" >> "$GITHUB_OUTPUT"
+            echo "outside the posting window ($HHMM IST): built, not posted" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Post to YouTube (public at once for this series)
         id: post
-        if: steps.pick.outputs.episode != '' && inputs.post != 'no'
+        if: steps.pick.outputs.episode != '' && inputs.post != 'no' && steps.window.outputs.open == 'yes'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

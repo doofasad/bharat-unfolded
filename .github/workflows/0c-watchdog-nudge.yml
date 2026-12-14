@@ -10,6 +10,10 @@ on:
   schedule:
     - cron: '8,38 3-17 * * *'   # every half hour, 03:08 to 17:38 UTC = 08:38 to 23:08 IST
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "yes = report what it would do and dispatch nothing. The real cron passes no."
+        default: "yes"
 
 permissions:
   contents: read
@@ -36,9 +40,16 @@ jobs:
           else
             age_h=999
           fi
-          hour=$(date -u +%H)
-          if [ "$hour" -ge 13 ]; then job=post; else job=draft; fi
-          echo "watchdog last run: ${last:-never} (${age_h}h ago); would ask for: $job"
+          # The post job is asked for only inside the evening window, in IST. A test, or a nudge at
+          # any other hour, can only ever ask for a draft: a connection test must not be able to
+          # publish an episode.
+          hhmm=$(TZ=Asia/Kolkata date +%H%M)
+          if [ "$hhmm" -ge 1800 ] && [ "$hhmm" -le 2130 ]; then job=post; else job=draft; fi
+          echo "watchdog last run: ${last:-never} (${age_h}h ago); would ask for: $job (${hhmm} IST)"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" != "no" ]; then
+            echo "dry run: nothing dispatched. A real fire passes dry_run=no." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [ "$age_h" -lt 3 ]; then
             echo "watchdog has run within three hours; nothing to nudge." >> "$GITHUB_STEP_SUMMARY"
             exit 0
