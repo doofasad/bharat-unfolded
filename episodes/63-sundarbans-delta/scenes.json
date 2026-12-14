@@ -1,0 +1,144 @@
+[
+ {
+  "photo": "mangrove_vegetation_of_sundarban_west_bengal_1.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Kingshuk Mondal (CC BY 4.0)",
+  "overlay": {
+   "type": "title",
+   "main": "सुंदरबन",
+   "sub": "पश्चिम बंगाल"
+  }
+ },
+ {
+  "photo": "dense_mangrove_forest_of_the_sundarban_tiger_2.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Kingshuk Mondal (CC BY 4.0)",
+  "overlay": {
+   "type": "counters",
+   "items": [
+    {
+     "y": 320,
+     "t": 0.8,
+     "target": 133010.0,
+     "decimals": 0,
+     "unit": "hectares",
+     "label": " सुंदरबन"
+    },
+    {
+     "y": 580,
+     "t": 2.4,
+     "target": 3500.0,
+     "decimals": 0,
+     "unit": "km",
+     "label": " बांध"
+    }
+   ]
+  }
+ },
+ {
+  "photo": "tourist_boat_in_sundarbans_west_bengal_india_3.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Kingshuk Mondal (CC BY 4.0)"
+ },
+ {
+  "photo": "unesco_world_heritage_monument_at_sundarban__4.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Kingshuk Mondal (CC BY 4.0)"
+ },
+ {
+  "photo": "mangrove_vegetation_of_sundarban_west_bengal_5.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Kingshuk Mondal (CC BY 4.0)"
+ },
+ {
+  "photo": "mangrove_vegetation_of_sundarban_west_bengal_6.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Kingshuk Mondal (CC BY 4.0)"
+ },
+ {
+  "photo": "mangrove_vegetation_of_sundarban_west_bengal_1.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Kingshuk Mondal (CC BY 4.0)"
+ },
+ {
+  "photo": "dense_mangrove_forest_of_the_sundarban_tiger_2.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Kingshuk Mondal (CC BY 4.0)"
+ },
+ {
+  "photo": "mangrove_vegetation_of_sundarban_west_bengal_1.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.45
+  },
+  "end_card": true
+ }
+]
