@@ -25,6 +25,27 @@ VAGUE = ("india", "skyline", "crowd", "generic", "people", "landscape", "city", 
          "the project", "construction work", "aerial view")
 
 
+def variant_beats(d):
+    """A generated variant carries its own beats, with the visual each one expects. If one exists
+    for this episode, judge those too: it is the only place the 2-second rule has something to
+    check, because a scene planned by the old writer carries no visual description."""
+    slug = os.path.basename(os.path.normpath(d))
+    p = os.path.join("content", "variants", slug + ".json")
+    if not os.path.exists(p):
+        return []
+    try:
+        obj = json.load(open(p, encoding="utf-8"))
+    except ValueError:
+        return []
+    out = []
+    for v in obj.get("variants") or []:
+        for b in v.get("beats") or []:
+            out.append({"variant": v.get("id"), "t": b.get("t_start"), "line": b.get("narration", ""),
+                        "visual": b.get("visual", ""), "source": b.get("visual_source", ""),
+                        "facts": b.get("fact_ids_used") or []})
+    return out
+
+
 def main(d):
     hard = "--hard" in sys.argv
     script_path = os.path.join(d, "script.json")
@@ -76,6 +97,21 @@ def main(d):
 
         last_seen[photo] = b["start"]
 
+    vb = variant_beats(d)
+    if vb:
+        vwarn = 0
+        for b in vb:
+            desc = str(b["visual"] or "").strip()
+            if not desc:
+                issues.append((b["t"] or 0, "variant %s: beat has no visual: %r" % (b["variant"], str(b["line"])[:40])))
+                vwarn += 1
+            elif any(v in desc.lower() for v in VAGUE):
+                issues.append((b["t"] or 0, "variant %s: generic visual: %r" % (b["variant"], desc[:60])))
+                vwarn += 1
+            if not b["facts"]:
+                issues.append((b["t"] or 0, "variant %s: beat cites no fact: %r" % (b["variant"], str(b["line"])[:40])))
+                vwarn += 1
+        print("visual match: %d generated beats checked (%d warning(s))" % (len(vb), vwarn))
     print("visual match: %d beats, %d warning(s)" % (len(beats), len(issues)))
     for start, why in issues:
         print("WARN %6.1fs  %s" % (start, why))
