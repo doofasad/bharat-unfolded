@@ -49,13 +49,23 @@ UA = "BharatUnfolded/1.0 (+https://github.com/doofasad/bharat-unfolded)"
 def post_json(url, body, headers, timeout=240):
     # Groq sits behind Cloudflare, which answers 403 error 1010 to Python's default User-Agent.
     headers = dict(headers, **{"User-Agent": UA})
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        detail = e.read().decode("utf-8", "replace")[:300].replace("\n", " ")
-        raise RuntimeError("HTTP %s from %s: %s" % (e.code, url.split("?")[0].split("/")[2], detail))
+    # A 429 is infrastructure, not a bad script: on 14 Dec 2026 three shadow runs fired together and
+    # Groq's 8,000 tokens-a-minute limit refused one of them outright. Wait and try again rather
+    # than reporting the episode as a failure.
+    for attempt in range(3):
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:300].replace("\n", " ")
+            if e.code == 429 and attempt < 2:
+                import time
+                wait = 25 + 15 * attempt
+                print("429 from %s, waiting %ds and retrying" % (url.split("?")[0].split("/")[2], wait))
+                time.sleep(wait)
+                continue
+            raise RuntimeError("HTTP %s from %s: %s" % (e.code, url.split("?")[0].split("/")[2], detail))
 
 
 def call_groq(system, user):
