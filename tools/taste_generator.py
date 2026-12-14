@@ -131,14 +131,42 @@ def json_from_model(text):
     try:
         return json.loads(body)
     except ValueError:
-        # A model will quote a word inside a why-string ("the word "shocking"") and that breaks the
-        # object. Quote marks between two word characters are inside a value, so make them single.
-        repaired = re.sub(r'(?<=\w)"(?=\w)', "'", body)
+        repaired = _close_inner_quotes(body)
         try:
             return json.loads(repaired)
         except ValueError as exc:
             raise ValueError("model reply is not valid JSON (%s); it was probably cut off: %r"
                              % (exc, body[-120:]))
+
+
+def _close_inner_quotes(body):
+    """Turn a quote mark that sits inside a string value into a single quote.
+
+    A model writing "the word "shocking" is banned" produces an object no parser will read. A quote
+    inside a string is an inner one when the next non-space character is not a delimiter, so those
+    become single quotes and the outer quotes are left alone.
+    """
+    out, in_str, i = [], False, 0
+    while i < len(body):
+        ch = body[i]
+        if ch == '"':
+            if not in_str:
+                in_str = True
+                out.append(ch)
+            else:
+                j = i + 1
+                while j < len(body) and body[j] in " \t\n\r":
+                    j += 1
+                nxt = body[j] if j < len(body) else ""
+                if nxt in ",:}]" or nxt == "":
+                    in_str = False
+                    out.append(ch)
+                else:
+                    out.append("'")
+        else:
+            out.append(ch)
+        i += 1
+    return "".join(out)
 
 
 def generate(seed, n, provider="groq"):
