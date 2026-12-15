@@ -160,8 +160,14 @@ def classify(fires, runs):
             assign[i] = (state, r)
             used.add(r["id"])
     rows = []
+    moment = now()
     for i, fire in enumerate(fires):
         state, r = assign.get(i, ("dropped", None))
+        if r is None and fire > moment:
+            # A fire that is not due yet has not been dropped, it has not happened. Counting it as
+            # dropped made every morning's record read "5 fires missed" and would have sent him a
+            # false line claiming the evening's fires never ran, hours before they were due.
+            state = "pending"
         rows.append({"fire": fire, "state": state,
                      "run": r["id"] if r else None, "run_at": r["at"] if r else None})
     return rows

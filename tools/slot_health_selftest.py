@@ -98,6 +98,13 @@ check("a clean day says nothing", sh.notify(clean, {}), 0)
 # 6. The same miss is said once, not on every later watch.
 check("the line is sent once per day", sh.notify(health, {"notified_for": "2026-12-14"}), 0)
 
+# 6b. A fire that is not due yet is pending, not dropped, and never announced.
+future = [sh.now().replace(hour=23, minute=59, second=0, microsecond=0)]
+check("a fire later today is pending", sh.classify(future, [])[0]["state"], "pending")
+soon = sh.build_health(sh.now(), future, [], None)
+check("a pending fire is not a missed one", soon["missed"], [])
+check("nothing is said about a fire that has not happened", sh.notify(soon, {}), 0)
+
 # 7. While the day is still in play, nothing is said: a miss at 18:55 is not news at 19:25.
 open_day = {"date": "2026-12-14", "missed": ["18:55"], "posted": None, "day_lost": False}
 check("no line while the day can still go out", sh.notify(open_day, {}), 0)
