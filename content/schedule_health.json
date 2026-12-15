@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "generated_at": "2026-12-15T19:28:27+05:30",
+ "generated_at": "2026-12-15T20:27:18+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
@@ -17,13 +17,13 @@
   },
   {
    "at": "19:40",
-   "state": "pending",
-   "run": null,
-   "run_at": null
+   "state": "ran",
+   "run": 49563428945,
+   "run_at": "2026-12-15T19:59:19+05:30"
   },
   {
    "at": "20:25",
-   "state": "pending",
+   "state": "dropped",
    "run": null,
    "run_at": null
   },
@@ -36,10 +36,18 @@
  ],
  "missed": [
   "18:10",
-  "18:55"
+  "18:55",
+  "20:25"
  ],
  "missed_before_post": [],
- "runs": [],
+ "runs": [
+  {
+   "id": 49563428945,
+   "at": "2026-12-15T19:59:19+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  }
+ ],
  "posted": {
   "dir": "episodes/64-living-root-bridges-engine",
   "at": "2026-12-15T02:44:55+05:30",
@@ -47,5 +55,6 @@
  },
  "posted_by_run": null,
  "recovered": false,
- "day_lost": false
+ "day_lost": false,
+ "notified_for": "2026-12-15"
 }
