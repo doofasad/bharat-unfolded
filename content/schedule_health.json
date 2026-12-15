@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "generated_at": "2026-12-15T21:41:45+05:30",
+ "generated_at": "2026-12-15T22:25:54+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
@@ -55,6 +55,18 @@
   {
    "id": 49579720372,
    "at": "2026-12-15T21:13:44+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  },
+  {
+   "id": 49587935196,
+   "at": "2026-12-15T21:50:37+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  },
+  {
+   "id": 49595578355,
+   "at": "2026-12-15T22:25:22+05:30",
    "event": "schedule",
    "conclusion": "success"
   }
