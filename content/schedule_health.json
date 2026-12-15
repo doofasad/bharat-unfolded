@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-15",
+ "generated_at": "2026-12-15T11:30:17+05:30",
+ "workflow": "0-daily.yml",
+ "expected": [
+  {
+   "at": "18:10",
+   "state": "dropped",
+   "run": null,
+   "run_at": null
+  },
+  {
+   "at": "18:55",
+   "state": "dropped",
+   "run": null,
+   "run_at": null
+  },
+  {
+   "at": "19:40",
+   "state": "dropped",
+   "run": null,
+   "run_at": null
+  },
+  {
+   "at": "20:25",
+   "state": "dropped",
+   "run": null,
+   "run_at": null
+  },
+  {
+   "at": "20:50",
+   "state": "dropped",
+   "run": null,
+   "run_at": null
+  }
+ ],
+ "missed": [
+  "18:10",
+  "18:55",
+  "19:40",
+  "20:25",
+  "20:50"
+ ],
+ "missed_before_post": [],
+ "runs": [],
+ "posted": {
+  "dir": "episodes/64-living-root-bridges-engine",
+  "at": "2026-12-15T02:44:55+05:30",
+  "video": "https://youtu.be/Vo6SYxFpBrk"
+ },
+ "posted_by_run": null,
+ "recovered": false,
+ "day_lost": false
+}
