@@ -22,3 +22,5 @@ jobs:
         env:
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
         run: python3 tools/reviewer_selftest.py
+      - name: The spelling gate must pass good Hindi and still catch a misspelling
+        run: python3 tools/spell_check_selftest.py
