@@ -134,7 +134,13 @@ jobs:
           # the operating instruction from main on 14 Dec 2026, not a request from the channel's
           # owner, who has not seen the check.
           echo spell > "$RUNNER_TEMP/gate"
-          python3 tools/spell_check.py "$EP" --hard
+          # The refusals go into the step summary as well as the log: the gate has been blocking
+          # since 14 Dec 2026 and there was no durable record of what it caught, so a wrong catch
+          # looked exactly like a clean draft.
+          python3 tools/spell_check.py "$EP" --hard || {
+            tail -n 3 content/spell_refusals.jsonl >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+            exit 1
+          }
           # The accepted rewrite, if any, is what the reviewed SHA binds.
           bash tools/checkpoint.sh "$EP" reviewed
       - name: Shadow run of the taste generator and critic beside the reviewer

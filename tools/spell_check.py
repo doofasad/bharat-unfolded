@@ -37,6 +37,13 @@ AFF_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
                         "content", "assets", "hi_IN.aff.gz")
 SUFFIXES = ["ोंने", "ेगा", "ेंगे", "ाएँ", "ियाँ", "ियों", "ाओं", "ों", "ें", "ता", "ती", "ते", "ने",
             "को", "में", "से", "का", "की", "के", "ो", "ौ", "ी", "ीं", "े", "ै", "ा", "ि", "ु", "ू"]
+# The future tense is built on the infinitive, and the dictionary's own rules do not cover every
+# person: on 16 Dec 2026 the gate still refused "उठाएंगे" (उठाना + आएंगे), which is ordinary Hindi
+# and would have stopped a draft before voice. Each ending is mapped to the infinitive it comes
+# from, and the infinitive has to be in the dictionary, so a misspelt stem is still caught.
+FUTURE = [("ाएंगे", "ाना"), ("ाएँगे", "ाना"), ("ाएंगी", "ानी"), ("ाएगा", "ाना"), ("ाएगी", "ानी"),
+          ("ेंगे", "ना"), ("ेंगी", "नी"), ("ेगा", "ना"), ("ेगी", "नी"), ("ोंगे", "ोना"),
+          ("ोगे", "ोना"), ("ूंगा", "ना"), ("ूंगी", "नी")]
 _WORDS = None
 
 
@@ -120,11 +127,22 @@ def affix_ok(word):
     return False
 
 
+def future_ok(word):
+    """A future-tense form whose infinitive is in the dictionary (उठाएंगे -> उठाना)."""
+    words = dictionary()
+    for add, stem_add in FUTURE:
+        if word.endswith(add) and len(word) > len(add) + 1:
+            stem = word[:-len(add)] + stem_add
+            if stem in words or affix_ok(stem):
+                return True
+    return False
+
+
 def in_dictionary(word):
     words = dictionary()
     if not words:
         return True                      # no dictionary on disk: never block on this
-    if word in words or affix_ok(word):
+    if word in words or affix_ok(word) or future_ok(word):
         return True
     for suf in SUFFIXES:
         if word.endswith(suf) and len(word) > len(suf) + 1 and word[:-len(suf)] in words:

@@ -18,6 +18,7 @@ jobs:
           python3 tools/verify_sources_selftest.py
           python3 tools/upload_resume_selftest.py
           python3 tools/upload_ledger_selftest.py
+          python3 tools/spell_check_selftest.py
           python3 tools/licence_gate.py show
       - name: Verify existing Notion credentials and target parent, without writing
         env:
