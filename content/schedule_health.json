@@ -1,11 +1,11 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-16T16:35:22+05:30",
+ "generated_at": "2026-12-16T18:44:29+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
    "at": "18:10",
-   "state": "pending",
+   "state": "dropped",
    "run": null,
    "run_at": null
   },
@@ -34,10 +34,16 @@
    "run_at": null
   }
  ],
- "missed": [],
+ "missed": [
+  "18:10"
+ ],
  "missed_before_post": [],
  "runs": [],
- "posted": null,
+ "posted": {
+  "dir": "episodes/65-kailasa-temple-engine",
+  "at": "2026-12-16T18:08:57+05:30",
+  "video": "https://youtu.be/3Adj2Xj9EgQ"
+ },
  "posted_by_run": null,
  "recovered": false,
  "day_lost": false,
