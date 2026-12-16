@@ -71,6 +71,10 @@ jobs:
         run: |
           set -euo pipefail
           EP="${{ inputs.episode }}"
+          # Say which font the render is about to use. On 16 Dec 2026 it picked DejaVuSans, which has
+          # no Devanagari, and the upload carried boxes instead of Hindi. The engine now refuses a
+          # font without a Devanagari glyph, and this line puts the choice in the log either way.
+          python3 -c "import sys; sys.path.insert(0, 'tools/engine'); import bharat_engine as E; print('font:', E.font_path())"
           python3 tools/engine/bharat_engine.py build "$EP/episode.json" | tee "$RUNNER_TEMP/engine.json"
           # exit 1 from the engine means a gate failed and nothing may be posted
           python3 - "$RUNNER_TEMP/engine.json" <<'PY'
@@ -91,6 +95,28 @@ jobs:
             -filter_complex "[1:a]volume=0.10,afade=t=out:st=15:d=2[m];[0:a][m]amix=inputs=2:duration=first[a]" \
             -map 0:v -map "[a]" -c:v copy "$EP/final.mp4"
           ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of default=noprint_wrappers=1 "$EP/final.mp4"
+
+      - name: Keep the rendered file and three frames so a person can look at the pixels
+        # The 16 Dec 2026 upload went out with every Devanagari caption drawn as a box. Nothing in
+        # this workflow kept the rendered file, so there was nothing to look at afterwards. Seven
+        # days of retention is enough to catch the next one the same evening.
+        if: always()
+        run: |
+          set -euo pipefail
+          EP="${{ inputs.episode }}"
+          for t in 1 6 14; do
+            ffmpeg -v error -y -ss "$t" -i "$EP/final.mp4" -frames:v 1 "$EP/frame-$t.png" || true
+          done
+          ls -la "$EP"/frame-*.png 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engine-render
+          path: |
+            ${{ inputs.episode }}/final.mp4
+            ${{ inputs.episode }}/frame-*.png
+          retention-days: 7
+          if-no-files-found: warn
 
       - name: Check the finished file against the five build rules
         run: |

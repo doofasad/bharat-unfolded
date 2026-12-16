@@ -33,32 +33,53 @@ FFPROBE = _bin("ffprobe", ["/opt/instinct/media/bin/ffprobe", "/usr/local/bin/ff
 W, H, FPS = 1080, 1920, 30
 MAX_CARD = 2.5          # seconds a visual may hold
 TARGET = (40.0, 62.0)   # the series runs 45 to 60 s; a 15 s cut is a different product
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FONT_CANDIDATES = [
+    # The repo's own font comes first. It was committed on 15 Dec 2026 and never used, because this
+    # list only looked at the system: on 16 Dec 2026 the Kailasa build fell through to DejaVuSans,
+    # which has no Devanagari, and every caption on the uploaded video was a box.
+    os.path.join(ROOT, "assets", "fonts", "NotoSansDevanagari-Bold.ttf"),
     "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
     "/usr/share/fonts/truetype/noto/NotoSansDevanagari-SemiBold.ttf",
     "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Medium.ttf",
     "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
     "/usr/share/fonts/truetype/noto/NotoSansDevanagariUI-Bold.ttf",
     "/usr/share/fonts/truetype/noto/NotoSansDevanagariUI-Regular.ttf",
-    "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 ]
+# DejaVu and plain NotoSans are gone from this list on purpose: neither has a Devanagari glyph, so
+# either one produces boxes on every caption. A font that cannot draw Hindi is not a fallback.
+
+
+def draws_devanagari(path):
+    """True when the font really has a Devanagari glyph, not just a file that exists.
+
+    A missing glyph draws the .notdef box, which is what every caption on the 16 Dec 2026 upload
+    was. Comparing the mask of a Devanagari letter with the mask of a private-use codepoint that no
+    font covers tells the two apart without guessing.
+    """
+    try:
+        from PIL import ImageFont
+        f = ImageFont.truetype(path, 64)
+        return bytes(f.getmask("\u0915")) != bytes(f.getmask("\ue000"))
+    except Exception:
+        return False
 
 
 def font_path():
-    """The first Devanagari font this box actually has. A missing Noto Bold must not stop a build."""
+    """The first font this box has that can actually draw Hindi."""
     for f in FONT_CANDIDATES:
-        if os.path.exists(f):
+        if os.path.exists(f) and draws_devanagari(f):
             return f
     try:
         import subprocess
         out = subprocess.run(["fc-match", "-f", "%{file}", "sans:lang=hi"],
                              capture_output=True, text=True).stdout.strip()
-        if out and os.path.exists(out):
+        if out and os.path.exists(out) and draws_devanagari(out):
             return out
     except Exception:
         pass
-    raise SystemExit("no Devanagari font found; install fonts-noto-devanagari")
+    # Refusing the build is the point: a video with boxes on every caption must not be published.
+    raise SystemExit("no Devanagari font on this box; the repo has assets/fonts/NotoSansDevanagari-Bold.ttf")
 CAP_PX = 112             # caption size on a 1080 wide frame
 CAP_Y = 0.63            # caption band centre, as a fraction of height
 
