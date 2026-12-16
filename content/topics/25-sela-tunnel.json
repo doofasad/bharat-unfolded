@@ -1,0 +1,116 @@
+{
+ "slug": "25-sela-tunnel",
+ "title": "Sela Tunnel: Built at 13,000 Feet | Bharat Unfolded #Shorts",
+ "title_main": "सेला सुरंग",
+ "title_sub": "अरुणाचल",
+ "angle": "A tunnel so high that the weather decides the work",
+ "change_over_time": {
+  "before": "Every winter the Sela Pass closed and Tawang was cut off from the road network",
+  "after": "An all-weather road under the pass, through two tunnels",
+  "duration": "2019 to 2024"
+ },
+ "stamp": "ठंड",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The tunnel keeps the road to Tawang open all year; before it, Tawang was cut off each winter when the Sela Pass closed.",
+   "value": "",
+   "unit": "",
+   "short": "open all year",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sela_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.livemint.com/politics/news/pm-modi-sela-tunnel-inauguration-all-you-need-to-know-about-worlds-longest-twin-lane-passageway-near-china-border-11709960784322.html",
+     "publisher": "Mint",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It lets soldiers and supplies move towards the China border all year.",
+   "value": "",
+   "unit": "",
+   "short": "army route",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sela_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.livemint.com/politics/news/pm-modi-sela-tunnel-inauguration-all-you-need-to-know-about-worlds-longest-twin-lane-passageway-near-china-border-11709960784322.html",
+     "publisher": "Mint",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The Border Roads Organisation built it for Rs 825 crore.",
+   "value": "825",
+   "unit": "crore rupees",
+   "short": "Rs 825 crore",
+   "sources": [
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2012962",
+     "publisher": "Press Information Bureau",
+     "quote": ""
+    },
+    {
+     "url": "https://www.livemint.com/politics/news/pm-modi-sela-tunnel-inauguration-all-you-need-to-know-about-worlds-longest-twin-lane-passageway-near-china-border-11709960784322.html",
+     "publisher": "Mint",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Two tunnels, 980 metres and 1,555 metres long, carry the road under the pass at about 3,000 metres.",
+   "value": "1555",
+   "unit": "metres",
+   "short": "980 m and 1,555 m",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sela_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.livemint.com/politics/news/pm-modi-sela-tunnel-inauguration-all-you-need-to-know-about-worlds-longest-twin-lane-passageway-near-china-border-11709960784322.html",
+     "publisher": "Mint",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "Sela Tunnel.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sela_Tunnel.jpg",
+   "author": "Nskjnv",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Sela Tunnel In Arunachal Pradesh, India.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sela_Tunnel_In_Arunachal_Pradesh,_India.jpg",
+   "author": "Ministry of Defence",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Sela Tunnel In Indian State Of Arunachal Pradesh.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sela_Tunnel_In_Indian_State_Of_Arunachal_Pradesh.jpg",
+   "author": "Ministry of Defence",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
