@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-16T18:44:29+05:30",
+ "generated_at": "2026-12-16T19:32:10+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
@@ -11,9 +11,9 @@
   },
   {
    "at": "18:55",
-   "state": "pending",
-   "run": null,
-   "run_at": null
+   "state": "ran",
+   "run": 49809216829,
+   "run_at": "2026-12-16T19:05:19+05:30"
   },
   {
    "at": "19:40",
@@ -38,7 +38,14 @@
   "18:10"
  ],
  "missed_before_post": [],
- "runs": [],
+ "runs": [
+  {
+   "id": 49809216829,
+   "at": "2026-12-16T19:05:19+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  }
+ ],
  "posted": {
   "dir": "episodes/65-kailasa-temple-engine",
   "at": "2026-12-16T18:08:57+05:30",
@@ -47,5 +54,5 @@
  "posted_by_run": null,
  "recovered": false,
  "day_lost": false,
- "notified_for": "2026-12-15"
+ "notified_for": "2026-12-16"
 }
