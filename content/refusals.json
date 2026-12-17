@@ -1,4 +1,17 @@
 {
+ "13-sardar-sarovar-dam": {
+  "attempts": 1,
+  "first": "2026-12-17T10:00:51+05:30",
+  "history": [
+   {
+    "at": "2026-12-17T10:00:51+05:30",
+    "gate": "subject_facts",
+    "reason": "Seed does not document a change over time"
+   }
+  ],
+  "parked": true,
+  "seed_sha": "c3adab4a27931fcb33a5f6371ec8ca3284eb3c931ece6624e803e4d523e849a5"
+ },
  "46-dholavira-reservoirs": {
   "attempts": 1,
   "first": "2026-12-14T10:39:14+05:30",
