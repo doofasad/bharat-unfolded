@@ -216,7 +216,8 @@
    "stages": {
     "reviewed": "2026-12-13T15:24:44+05:30",
     "proposed": "2026-12-09",
-    "written": "2026-12-13T15:24:44+05:30"
+    "written": "2026-12-13T15:24:44+05:30",
+    "voiced": "2026-12-17T18:45:07+05:30"
    },
    "approved_script_sha256": "22abf81d1fc4ce80c85da29c06d28c092760e18a84d6af002e5edccd92a3a74f",
    "stage_sources": {

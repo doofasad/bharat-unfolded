@@ -1,0 +1,66 @@
+{
+ "settings": {
+  "model": "bulbul:v3",
+  "speaker": "shubh",
+  "language": "hi-IN",
+  "pace": 0.92,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "अंतरिक्ष में एक साथ इतने यान भेजना एक कठिन चुनौती थी",
+   "duration": 3.313,
+   "kind": "narration",
+   "sha256": "0b68d6e64806d9b8677ebe4cd13315c1e9c1f2bd112b5be45d4c708a65285bf4"
+  },
+  {
+   "text": "इस इतिहास को इसरो के पीएसएलवी-सी37 मिशन ने सच कर दिखाया",
+   "duration": 4.147,
+   "kind": "narration",
+   "sha256": "093e132ccddf4b644c382dba3fa08c6b89aed98fc70f7707e6f034e54e6d6090"
+  },
+  {
+   "text": "15 February 2017 को आसमान की तरफ एक साथ उड़ान भरी गई",
+   "duration": 4.254,
+   "kind": "narration",
+   "sha256": "d59e09fbcb1dbf204e894f1304382317bf58710efc4de8e66a58ccd9775d70c1"
+  },
+  {
+   "text": "इसरो ने एक ही उड़ान में कुल 104 satellites को अंतरिक्ष भेजा",
+   "duration": 4.345,
+   "kind": "narration",
+   "sha256": "a25652260997228e2a8b373b3348a1a872759b72ea96e780a93f5ff6131530dd"
+  },
+  {
+   "text": "714 kg वजनी Cartosat-2 series इसका मुख्य satellite था",
+   "duration": 5.262,
+   "kind": "narration",
+   "sha256": "62f365a98868f23bde2c19ed0e8ae5a037285602c22ecea0a6dfcc4ffdc42487"
+  },
+  {
+   "text": "कक्षा में स्थापित सभी 104 satellites का कुल वजन 1,378 kg था",
+   "duration": 5.448,
+   "kind": "narration",
+   "sha256": "b71737e5fcbe06e928d7e6fe09d15ab8dd5b360735f5f2cc6094f81795ad79ba"
+  },
+  {
+   "text": "इनमें से 96 satellites को संयुक्त राज्य अमेरिका से भेजा गया था",
+   "duration": 3.684,
+   "kind": "narration",
+   "sha256": "98a90ac07428d0ad30d95609fc0060965257ddedbeb6b609ff81cbeaab2cd221"
+  },
+  {
+   "text": "इतने भारी पेलोड को वैज्ञानिकों ने सटीक trajectory पर स्थापित किया",
+   "duration": 3.869,
+   "kind": "narration",
+   "sha256": "fbb750f39802a9e734331a711874cbd2f94508d1c521e8817505d88ac04d2e43"
+  },
+  {
+   "text": "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।",
+   "duration": 5.168,
+   "kind": "end_card",
+   "audio": "content/assets/outro_closer.wav",
+   "sha256": "5167c6071ef3172bbe1736a8f799c846c6b291247961f637128a64f89292ceca"
+  }
+ ]
+}
