@@ -209,7 +209,7 @@
   },
   {
    "dir": "episodes/43-pslv-c37-104-satellites",
-   "status": "built",
+   "status": "posted",
    "approved_at": "2026-12-13T15:24:44+05:30",
    "approved_by": "gates",
    "title": "PSLV-C37: 104 Satellites on One Rocket | Bharat Unfolded #Shorts",
@@ -218,12 +218,15 @@
     "proposed": "2026-12-09",
     "written": "2026-12-13T15:24:44+05:30",
     "voiced": "2026-12-17T18:45:07+05:30",
-    "built": "2026-12-17T18:49:02+05:30"
+    "built": "2026-12-17T18:49:02+05:30",
+    "posted": "2026-12-17T18:49:08+05:30"
    },
    "approved_script_sha256": "22abf81d1fc4ce80c85da29c06d28c092760e18a84d6af002e5edccd92a3a74f",
    "stage_sources": {
     "written": "git dce2f3a7 added episodes/43-pslv-c37-104-satellites/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
-   }
+   },
+   "posted_at": "2026-12-17T18:49:08+05:30",
+   "video_url": "https://youtu.be/3BEX-KYYUeM"
   },
   {
    "dir": "episodes/07-anji-khad-bridge",

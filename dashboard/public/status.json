@@ -3,14 +3,14 @@
     {
       "slug": "43-pslv-c37-104-satellites",
       "title": "PSLV-C37: 104 Satellites on One Rocket",
-      "status": "built",
+      "status": "posted",
       "stages": {
         "proposed": "2026-12-09",
         "written": "2026-12-13T15:24:44+05:30",
         "reviewed": "2026-12-13T15:24:44+05:30",
         "voiced": "2026-12-17T18:45:07+05:30",
         "built": "2026-12-17T18:49:02+05:30",
-        "posted": null
+        "posted": "2026-12-17T18:49:08+05:30"
       }
     },
     {
