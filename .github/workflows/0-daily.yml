@@ -16,11 +16,19 @@ name: 0-daily
 # upload for the day, so more fires add chances to start and none to publish twice.
 on:
   schedule:
+    # Measured, not assumed: every scheduled fire in the last four days arrived 30 to 55 minutes
+    # late. On 16 Dec the 12:40 UTC fire ran at 13:35, the 13:25 at 14:11, the 14:10 at 14:53. On
+    # 17 Dec the 12:40 fire had not run by 13:13 and the watchdog had to dispatch the post itself.
+    # GitHub's scheduler is best effort and the delay is in tens of minutes, so the fires now start
+    # 30 minutes earlier and run every half hour: a 30 to 55 minute delay still lands inside the
+    # 18:00 to 21:30 window, and a dropped fire is covered by its neighbour half an hour later.
+    - cron: '10 12 * * *'      # 12:10 UTC = 17:40 IST
     - cron: '40 12 * * *'      # 12:40 UTC = 18:10 IST
-    - cron: '25 13 * * *'      # 13:25 UTC = 18:55 IST
+    - cron: '10 13 * * *'      # 13:10 UTC = 18:40 IST
+    - cron: '40 13 * * *'      # 13:40 UTC = 19:10 IST
     - cron: '10 14 * * *'      # 14:10 UTC = 19:40 IST
-    - cron: '55 14 * * *'      # 14:55 UTC = 20:25 IST
-    - cron: '20 15 * * *'      # 15:20 UTC = 20:50 IST
+    - cron: '40 14 * * *'      # 14:40 UTC = 20:10 IST
+    - cron: '10 15 * * *'      # 15:10 UTC = 20:40 IST
   workflow_dispatch:
     inputs:
       episode:
