@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "slug": "25-sela-tunnel",
+      "title": "Sela Tunnel: Built at 13,000 Feet",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed does not document a change over time",
+      "blocked_stage": "written"
+    },
+    {
       "slug": "21-konkan-railway",
       "title": "Konkan Railway: 741 km Along the Sea",
       "status": "blocked",
@@ -796,19 +811,6 @@
     {
       "slug": "23-eastern-dfc",
       "title": "Eastern Freight Corridor: A Railway Only for Cargo",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "25-sela-tunnel",
-      "title": "Sela Tunnel: Built at 13,000 Feet",
       "status": "proposed",
       "stages": {
         "proposed": "2026-12-09",

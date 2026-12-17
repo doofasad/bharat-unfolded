@@ -479,10 +479,13 @@
   {
    "dir": "episodes/25-sela-tunnel",
    "title": "Sela Tunnel: Built at 13,000 Feet | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-09"
-   }
+   },
+   "reason": "Seed does not document a change over time",
+   "blocked_at": "2026-12-17T12:28:15+05:30",
+   "blocked_stage": "written"
   },
   {
    "dir": "episodes/26-zojila-tunnel",
