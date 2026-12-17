@@ -49,10 +49,10 @@
    ]
   },
   {
-   "claim": "Water is held at a full reservoir level of 138.68 metres.",
+   "claim": "Started in 1961, the dam only reached its full level of 138.68 metres in 2017, 56 years later.",
    "value": "138.68",
    "unit": "metres",
-   "short": "138.68 m full level",
+   "short": "56 years to full level",
    "sources": [
     {
      "url": "https://www.thehindu.com/news/national/other-states/after-56-years-gujarat-completes-sardar-sarovar-project/article19094460.ece",
@@ -60,8 +60,8 @@
      "quote": ""
     },
     {
-     "url": "https://www.business-standard.com/article/pti-stories/nca-clears-final-raising-of-sardar-sarovar-dam-117061700595_1.html",
-     "publisher": "Business Standard",
+     "url": "https://en.wikipedia.org/wiki/Sardar_Sarovar_Dam",
+     "publisher": "Wikipedia",
      "quote": ""
     }
    ]

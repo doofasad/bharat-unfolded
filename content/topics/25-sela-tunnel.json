@@ -67,19 +67,19 @@
    ]
   },
   {
-   "claim": "Two tunnels, 980 metres and 1,555 metres long, carry the road under the pass at about 3,000 metres.",
-   "value": "1555",
-   "unit": "metres",
-   "short": "980 m and 1,555 m",
+   "claim": "Construction began in April 2019 and the tunnel opened in March 2024, five years later; it had been planned to open in 2022.",
+   "value": "",
+   "unit": "",
+   "short": "planned 2022, opened 2024",
    "sources": [
     {
-     "url": "https://en.wikipedia.org/wiki/Sela_Tunnel",
-     "publisher": "Wikipedia",
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2012962",
+     "publisher": "Press Information Bureau",
      "quote": ""
     },
     {
-     "url": "https://www.livemint.com/politics/news/pm-modi-sela-tunnel-inauguration-all-you-need-to-know-about-worlds-longest-twin-lane-passageway-near-china-border-11709960784322.html",
-     "publisher": "Mint",
+     "url": "https://en.wikipedia.org/wiki/Sela_Tunnel",
+     "publisher": "Wikipedia",
      "quote": ""
     }
    ]
