@@ -1,8 +1,14 @@
 {
  "date": "2026-12-17",
- "generated_at": "2026-12-17T18:43:08+05:30",
+ "generated_at": "2026-12-17T19:33:23+05:30",
  "workflow": "0-daily.yml",
  "expected": [
+  {
+   "at": "17:40",
+   "state": "dropped",
+   "run": null,
+   "run_at": null
+  },
   {
    "at": "18:10",
    "state": "dropped",
@@ -10,10 +16,16 @@
    "run_at": null
   },
   {
-   "at": "18:55",
-   "state": "pending",
+   "at": "18:40",
+   "state": "dropped",
    "run": null,
    "run_at": null
+  },
+  {
+   "at": "19:10",
+   "state": "ran",
+   "run": 50065695784,
+   "run_at": "2026-12-17T19:07:15+05:30"
   },
   {
    "at": "19:40",
@@ -22,33 +34,53 @@
    "run_at": null
   },
   {
-   "at": "20:25",
+   "at": "20:10",
    "state": "pending",
    "run": null,
    "run_at": null
   },
   {
-   "at": "20:50",
+   "at": "20:40",
    "state": "pending",
    "run": null,
    "run_at": null
   }
  ],
  "missed": [
-  "18:10"
+  "17:40",
+  "18:10",
+  "18:40"
  ],
- "missed_before_post": [],
+ "missed_before_post": [
+  "17:40",
+  "18:10",
+  "18:40"
+ ],
  "runs": [
   {
    "id": 50061079230,
    "at": "2026-12-17T18:43:04+05:30",
    "event": "workflow_dispatch",
-   "conclusion": null
+   "conclusion": "success"
+  },
+  {
+   "id": 50065695784,
+   "at": "2026-12-17T19:07:15+05:30",
+   "event": "schedule",
+   "conclusion": "success"
   }
  ],
- "posted": null,
- "posted_by_run": null,
- "recovered": false,
+ "posted": {
+  "dir": "episodes/43-pslv-c37-104-satellites",
+  "at": "2026-12-17T18:49:08+05:30",
+  "video": "https://youtu.be/3BEX-KYYUeM"
+ },
+ "posted_by_run": {
+  "id": 50061079230,
+  "at": "2026-12-17T18:43:04+05:30",
+  "event": "workflow_dispatch"
+ },
+ "recovered": true,
  "day_lost": false,
- "notified_for": "2026-12-16"
+ "notified_for": "2026-12-17"
 }
