@@ -12,8 +12,8 @@
         "built": null,
         "posted": null
       },
-      "reason": "A fact rests on fewer than two publishers",
-      "blocked_stage": "reviewed"
+      "reason": "Seed does not document a change over time",
+      "blocked_stage": "written"
     },
     {
       "slug": "43-pslv-c37-104-satellites",
