@@ -83,3 +83,4 @@
 {"at": "2026-12-13T18:19:58+05:30", "episode": "49-rani-ki-vav", "attempt": 1, "score": 84, "verdict": "pass", "hard": [], "soft": {"model:spec": 16}, "model": "sarvam-105b"}
 {"at": "2026-12-15T02:16:38+05:30", "episode": "37-brihadeeswara-temple", "attempt": 4, "score": 100, "verdict": "fail", "hard": ["structure"], "soft": {}, "model": null}
 {"at": "2026-12-15T02:16:39+05:30", "episode": "43-pslv-c37-104-satellites", "attempt": 4, "score": 90, "verdict": "pass", "hard": [], "soft": {"photo_repeat": 10}, "model": null}
+{"at": "2026-12-18T21:28:51+05:30", "episode": "25-sela-tunnel", "attempt": 1, "score": 75, "verdict": "pass", "hard": [], "soft": {"dry_script": 15, "photo_repeat": 10}, "model": "sarvam-105b"}

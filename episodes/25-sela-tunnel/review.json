@@ -1,0 +1,150 @@
+{
+ "episode": "25-sela-tunnel",
+ "verdict": "pass",
+ "score": 75,
+ "pass_score": 60,
+ "attempt": 1,
+ "reviewed_at": "2026-12-18T21:28:51+05:30",
+ "script_sha": "14a1e71e222aaa48",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Repeat the opening hook in the final line to create a natural loop for the short."
+ },
+ "deductions": {
+  "dry_script": 15,
+  "photo_repeat": 10
+ },
+ "flags": [
+  {
+   "line": 10,
+   "kind": "no_end_card",
+   "why": "the script still ends on the series sign-off"
+  },
+  {
+   "line": 0,
+   "kind": "dry_script",
+   "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+  },
+  {
+   "line": 2,
+   "kind": "photo_repeat",
+   "why": "scene 2 uses Sela Tunnel.jpg again, 1 scenes after scene 1"
+  },
+  {
+   "line": 3,
+   "kind": "photo_repeat",
+   "why": "scene 3 uses Sela Tunnel.jpg again, 1 scenes after scene 2"
+  },
+  {
+   "line": 4,
+   "kind": "photo_repeat",
+   "why": "scene 4 uses Sela Tunnel.jpg again, 1 scenes after scene 3"
+  },
+  {
+   "line": 5,
+   "kind": "photo_repeat",
+   "why": "scene 5 uses Sela Tunnel.jpg again, 1 scenes after scene 4"
+  },
+  {
+   "line": 6,
+   "kind": "photo_repeat",
+   "why": "scene 6 uses Sela Tunnel.jpg again, 1 scenes after scene 5"
+  },
+  {
+   "line": 7,
+   "kind": "photo_repeat",
+   "why": "scene 7 uses Sela Tunnel.jpg again, 1 scenes after scene 6"
+  },
+  {
+   "line": 8,
+   "kind": "photo_repeat",
+   "why": "scene 8 uses Sela Tunnel.jpg again, 1 scenes after scene 7"
+  },
+  {
+   "line": 9,
+   "kind": "photo_repeat",
+   "why": "scene 9 uses Sela Tunnel.jpg again, 1 scenes after scene 8"
+  },
+  {
+   "line": 9,
+   "kind": "model:no_loop",
+   "why": "The last spoken line recaps the opening hook instead of handing back to the first line to create a natural loop."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 75,
+   "verdict": "pass",
+   "deductions": {
+    "dry_script": 15,
+    "photo_repeat": 10
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Repeat the opening hook in the final line to create a natural loop for the short."
+   },
+   "flags": [
+    {
+     "line": 10,
+     "kind": "no_end_card",
+     "why": "the script still ends on the series sign-off"
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    },
+    {
+     "line": 2,
+     "kind": "photo_repeat",
+     "why": "scene 2 uses Sela Tunnel.jpg again, 1 scenes after scene 1"
+    },
+    {
+     "line": 3,
+     "kind": "photo_repeat",
+     "why": "scene 3 uses Sela Tunnel.jpg again, 1 scenes after scene 2"
+    },
+    {
+     "line": 4,
+     "kind": "photo_repeat",
+     "why": "scene 4 uses Sela Tunnel.jpg again, 1 scenes after scene 3"
+    },
+    {
+     "line": 5,
+     "kind": "photo_repeat",
+     "why": "scene 5 uses Sela Tunnel.jpg again, 1 scenes after scene 4"
+    },
+    {
+     "line": 6,
+     "kind": "photo_repeat",
+     "why": "scene 6 uses Sela Tunnel.jpg again, 1 scenes after scene 5"
+    },
+    {
+     "line": 7,
+     "kind": "photo_repeat",
+     "why": "scene 7 uses Sela Tunnel.jpg again, 1 scenes after scene 6"
+    },
+    {
+     "line": 8,
+     "kind": "photo_repeat",
+     "why": "scene 8 uses Sela Tunnel.jpg again, 1 scenes after scene 7"
+    },
+    {
+     "line": 9,
+     "kind": "photo_repeat",
+     "why": "scene 9 uses Sela Tunnel.jpg again, 1 scenes after scene 8"
+    },
+    {
+     "line": 9,
+     "kind": "model:no_loop",
+     "why": "The last spoken line recaps the opening hook instead of handing back to the first line to create a natural loop."
+    }
+   ],
+   "script_sha": "14a1e71e222aaa48",
+   "at": "2026-12-18T21:28:51+05:30"
+  }
+ ]
+}

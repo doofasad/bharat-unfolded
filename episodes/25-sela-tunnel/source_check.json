@@ -1,0 +1,74 @@
+{
+ "checked_at": "2026-12-18T15:58:52Z",
+ "facts": [
+  {
+   "claim": "The tunnel keeps the road to Tawang open all year; before it, Tawang was cut off each winter when the Sela Pass closed.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sela_Tunnel",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.livemint.com/politics/news/pm-modi-sela-tunnel-inauguration-all-you-need-to-know-about-worlds-longest-twin-lane-passageway-near-china-border-11709960784322.html",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "It lets soldiers and supplies move towards the China border all year.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sela_Tunnel",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.livemint.com/politics/news/pm-modi-sela-tunnel-inauguration-all-you-need-to-know-about-worlds-longest-twin-lane-passageway-near-china-border-11709960784322.html",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "The Border Roads Organisation built it for Rs 825 crore.",
+   "value": "825",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2012962",
+     "outcome": "hand_checked",
+     "detail": "HTTP 403; read by Bharat Unfolded automation agent via tool web fetch from the agent environment; the GitHub runner gets HTTP 403 on pib.gov.in, the page opens normally elsewhere. No proxy, no spoofed user agent, no paywall or robots workaround. on ?"
+    },
+    {
+     "url": "https://www.livemint.com/politics/news/pm-modi-sela-tunnel-inauguration-all-you-need-to-know-about-worlds-longest-twin-lane-passageway-near-china-border-11709960784322.html",
+     "outcome": "corroborated",
+     "detail": "found: 825"
+    }
+   ]
+  },
+  {
+   "claim": "Construction began in April 2019 and the tunnel opened in March 2024, five years later; it had been planned to open in 2022.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2012962",
+     "outcome": "hand_checked",
+     "detail": "HTTP 403; read by Bharat Unfolded automation agent via tool web fetch from the agent environment; the GitHub runner gets HTTP 403 on pib.gov.in, the page opens normally elsewhere. No proxy, no spoofed user agent, no paywall or robots workaround. on ?"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sela_Tunnel",
+     "outcome": "corroborated",
+     "detail": "quote not found but figure is: 2022., 2019, 2024,"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}

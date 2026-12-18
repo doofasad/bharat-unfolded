@@ -485,8 +485,10 @@
    "status": "proposed",
    "stages": {
     "proposed": "2026-12-09",
-    "written": "2026-12-18T21:28:46+05:30"
-   }
+    "written": "2026-12-18T21:28:46+05:30",
+    "reviewed": "2026-12-18T21:28:57+05:30"
+   },
+   "approved_script_sha256": "5982044e23989074ddc376237822ea9ead482360f86cc758424e427287d459eb"
   },
   {
    "dir": "episodes/26-zojila-tunnel",
