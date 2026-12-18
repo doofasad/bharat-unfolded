@@ -18,7 +18,7 @@
   }
  },
  {
-  "photo": "a_view_of_rani_ki_vav.jpg",
+  "photo": "gja25_72_rani_ki_vav_top_view_of_the_last_chamber_which_is_t.jpg",
   "kb": {
    "z0": 1.18,
    "z1": 1.02,
@@ -28,7 +28,7 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "फ़ोटो: xiquinhosilva (CC BY 2.0)",
+  "credit": "फ़ोटो: VasuVR (CC BY 4.0)",
   "overlay": {
    "type": "counters",
    "items": [
@@ -44,60 +44,8 @@
   }
  },
  {
-  "photo": "gja25_72_rani_ki_vav_top_view_of_the_last_chamber_which_is_t.jpg",
-  "kb": {
-   "z0": 1.02,
-   "z1": 1.16,
-   "fx": 0.62,
-   "fy": 0.48,
-   "tx": 0.38,
-   "ty": 0.52
-  },
-  "dim": 45,
-  "credit": "फ़ोटो: VasuVR (CC BY 4.0)"
- },
- {
-  "photo": "rani_ki_vav_sculptures_first_level.jpg",
-  "kb": {
-   "z0": 1.14,
-   "z1": 1.02,
-   "fx": 0.5,
-   "fy": 0.42,
-   "tx": 0.5,
-   "ty": 0.56
-  },
-  "dim": 45,
-  "credit": "फ़ोटो: VasuVR (CC BY 4.0)"
- },
- {
   "photo": "rani_ki_vav_gods_and_damsels.jpg",
   "kb": {
-   "z0": 1.0,
-   "z1": 1.18,
-   "fx": 0.5,
-   "fy": 0.5,
-   "tx": 0.5,
-   "ty": 0.5
-  },
-  "dim": 45,
-  "credit": "फ़ोटो: Nagarjun Kandukuru (CC BY 2.0)"
- },
- {
-  "photo": "rani_ki_vav_sculpture.jpg",
-  "kb": {
-   "z0": 1.18,
-   "z1": 1.02,
-   "fx": 0.4,
-   "fy": 0.5,
-   "tx": 0.62,
-   "ty": 0.5
-  },
-  "dim": 45,
-  "credit": "फ़ोटो: Nagarjun Kandukuru (CC BY 2.0)"
- },
- {
-  "photo": "rani_ki_vav_sculptures_a.jpg",
-  "kb": {
    "z0": 1.02,
    "z1": 1.16,
    "fx": 0.62,
@@ -106,11 +54,7 @@
    "ty": 0.52
   },
   "dim": 45,
-  "credit": "फ़ोटो: Nagarjun Kandukuru (CC BY 2.0)",
-  "overlay": {
-   "type": "stamp",
-   "text": "इतिहास"
-  }
+  "credit": "फ़ोटो: Nagarjun Kandukuru (CC BY 2.0)"
  },
  {
   "photo": "rani_ki_vav_sculptures_b.jpg",
@@ -124,6 +68,74 @@
   },
   "dim": 45,
   "credit": "फ़ोटो: Nagarjun Kandukuru (CC BY 2.0)"
+ },
+ {
+  "photo": "rani_ki_vav_sculptures_a.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Nagarjun Kandukuru (CC BY 2.0)"
+ },
+ {
+  "photo": "rani_ki_vav_sculptures_first_level.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: VasuVR (CC BY 4.0)"
+ },
+ {
+  "photo": "rani_ki_vav_sculpture.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Nagarjun Kandukuru (CC BY 2.0)",
+  "overlay": {
+   "type": "stamp",
+   "text": "इतिहास"
+  },
+  "crop": [
+   0.0,
+   0.0167,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "photo": "a_view_of_rani_ki_vav.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: xiquinhosilva (CC BY 2.0)",
+  "crop": [
+   0.0333,
+   0.0,
+   0.0,
+   0.0
+  ]
  },
  {
   "photo": "india_rani_ki_vav_magnificient_stepwell_39311611660.jpg",
