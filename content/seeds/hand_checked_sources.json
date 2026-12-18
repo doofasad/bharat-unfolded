@@ -10,5 +10,15 @@
    "confirmed_at": "2026-12-13T17:54:00+05:30",
    "checker_outcome": "HTTP 403 to the GitHub runner"
   }
+ ],
+ "13-sardar-sarovar-dam": [
+  {
+   "publisher": "Business Standard",
+   "url": "https://www.business-standard.com/article/pti-stories/nca-clears-final-raising-of-sardar-sarovar-dam-117061700595_1.html",
+   "quote": "The apex court had on February 8 cleared the decks for monetary compensation for the oustees of the Sardar Sarovar project by ordering Rs 60 lakh for each of the families which are likely to be displaced.",
+   "covers": "The Rs 60 lakh compensation order for each displaced family",
+   "confirmed_by": "Bharat Unfolded automation agent",
+   "route": "tool web fetch from the agent environment; the GitHub runner gets HTTP 403, the page opens normally elsewhere. No proxy, no spoofed user agent, no paywall or robots workaround."
+  }
  ]
 }
