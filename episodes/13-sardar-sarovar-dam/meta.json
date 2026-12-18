@@ -1,0 +1,95 @@
+{
+ "scale": 2,
+ "title": "Sardar Sarovar Dam: Watering a State Through Canals | Bharat Unfolded #Shorts",
+ "angle": "One dam feeding a canal network longer than most highways",
+ "change_over_time": {
+  "before": "The Narmada's water ran past drought-prone Kutch and Saurashtra to the sea",
+  "after": "A dam and a canal network carrying that water to those districts",
+  "duration": "1961 to 2017"
+ },
+ "format": "E",
+ "facts": [
+  {
+   "claim": "Work was stopped because the reservoir would displace families, and in 2000 the Supreme Court let it resume only at a lower height.",
+   "value": "",
+   "unit": "",
+   "short": "stopped over displacement",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sardar_Sarovar_Dam",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://news.bbc.co.uk/2/hi/south_asia/1026355.stm",
+     "publisher": "BBC News",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The Supreme Court ordered Rs 60 lakh for each family displaced by raising the dam.",
+   "value": "60",
+   "unit": "lakh rupees",
+   "short": "Rs 60 lakh per family",
+   "sources": [
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/after-56-years-gujarat-completes-sardar-sarovar-project/article19094460.ece",
+     "publisher": "The Hindu",
+     "quote": ""
+    },
+    {
+     "url": "https://www.business-standard.com/article/pti-stories/nca-clears-final-raising-of-sardar-sarovar-dam-117061700595_1.html",
+     "publisher": "Business Standard",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Started in 1961, the dam only reached its full level of 138.68 metres in 2017, 56 years later.",
+   "value": "138.68",
+   "unit": "metres",
+   "short": "56 years to full level",
+   "sources": [
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/after-56-years-gujarat-completes-sardar-sarovar-project/article19094460.ece",
+     "publisher": "The Hindu",
+     "quote": "In 2000-01, the project was revived but with a lower height of 111 meters under directions from the Supreme Court, which was later increased to 123 meters in 2006, and 139 meters in 2017."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sardar_Sarovar_Dam",
+     "publisher": "Wikipedia",
+     "quote": "In its meeting held on Friday, the NCA permitted increasing the dam's height by lowering of 30 gates and impounding of water in the reservoir upto its Full Reservoir Level (FRL) of EL 138.68 metres."
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "Sardar sarovar - panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sardar_sarovar_-_panoramio.jpg",
+   "author": "chirayumistry",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Sardar Sarovar Dam from the feet of the Statue.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sardar_Sarovar_Dam_from_the_feet_of_the_Statue.jpg",
+   "author": "Veera.sj",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Sardar Sarovar Dam 2006, India.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sardar_Sarovar_Dam_2006,_India.jpg",
+   "author": "AceFighter19",
+   "licence": "Public domain",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
