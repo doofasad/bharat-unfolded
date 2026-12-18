@@ -153,9 +153,20 @@ def main():
         # that is a figure that does not match its source, and a claim with no readable source at all
         # still blocks. What stops blocking is a second source this machine could not read.
         contradicting = [c for c in checks if c["outcome"] == "missing"]
+        # His words, 18 Dec 2026: "Yes even if 1 source...then more than enough". Narrowly: a date,
+        # a timeline or a similar identifier may rest on one credible publisher, and the seed records
+        # which one. A figure, a cost or a capacity is exactly where the two-source rule earns its
+        # keep, so those still need two publishers that this machine could read. The distinction is
+        # made from the claim itself: a year and no amount, distance, capacity or currency in it.
+        identifier_only = (re.search(r"\b(19|20)\d\d\b", fact.get("claim", "")) is not None
+                           and re.search(r"crore|lakh|₹|\brs\b|million|billion|\bmw\b|\bgw\b|"
+                                         r"\bkm\b|\bmetre|\bfeet\b|\btmc\b|acre|tonne|per cent|%",
+                                         fact.get("claim", ""), re.I) is None)
         if contradicting:
             status = "mismatch"
         elif corroborated and not unresolved:
+            status = "corroborated"
+        elif corroborated and identifier_only:
             status = "corroborated"
         elif corroborated:
             status = "missing"

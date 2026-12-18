@@ -6,9 +6,15 @@ fetch and quality gates refused share-alike. An episode could therefore be revie
 rendered on stock the build gate would refuse, and the refusal arrived after the spend: 12 Tehri
 Dam, 13 December 2026, two CC BY-SA photographs refused at Gate 4 after voice and render.
 
-Allowed: CC0, CC BY (never CC BY-SA), Public domain, GODL, and the Government of India website
+Allowed: CC0, CC BY, CC BY-SA, Public domain, GODL, and the Government of India website
 policy class - free reproduction with attribution - for a body whose own published policy says so.
-Refused: share-alike, non-commercial, no-derivatives, unrecognised or missing.
+Refused: non-commercial, no-derivatives, unrecognised or missing.
+
+Share-alike changed on 18 Dec 2026. The owner, asked whether to use a CC BY-SA photograph or hold the
+episode: "Always Use photos and also videos .... If it's good quality pic, then use it nevertheless
+with credits... never drop...". So CC BY-SA is allowed and the credit and licence URL are written
+into the description like any other; the 12 Dec rule that every share-alike image needed his
+approval per image is withdrawn.
 
 The government class is not a licence string that stands on its own. It is admitted only when the
 photograph's record names the publishing body and the policy URL, the body is listed in
@@ -29,7 +35,7 @@ import os
 import re
 import sys
 
-ALLOW = re.compile(r"^(CC0|CC BY(?!-SA)|Public domain|GODL)", re.I)
+ALLOW = re.compile(r"^(CC0|CC BY|Public domain|GODL)", re.I)
 GOI_CLASS = "Government of India website policy"
 GOI = re.compile(r"^(government of india website policy|goi-website-policy)", re.I)
 POLICIES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -43,8 +49,9 @@ def reason(licence):
     text = (licence or "").strip()
     if not text:
         return "no licence recorded"
-    if SHARE_ALIKE.search(text):
-        return "%s is share-alike" % text
+    # Share-alike is allowed from 18 Dec 2026; the credit is what the licence asks for and it is
+    # written into the description with the licence URL. The note stays so the record says which
+    # photographs carry that condition.
     if NON_FREE.search(text):
         return "%s forbids commercial use or changes" % text
     if GOI.match(text):

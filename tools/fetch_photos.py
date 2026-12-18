@@ -11,9 +11,9 @@ import banned_media as BM
 d = sys.argv[1]
 meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
 out = os.path.join(d, "photos"); os.makedirs(out, exist_ok=True)
-# CC BY-SA is deliberately absent: share-alike on a monetised video is a condition the
-# owner will not argue about later, so a share-alike photograph is refused like any other.
-ALLOW = re.compile(r"^(CC0|CC BY(?!-SA)|Public domain|GODL)", re.I)
+# Share-alike is allowed from 18 Dec 2026 on the owner's words: use the photograph with credits,
+# never drop it. The credit and licence URL go into the description.
+ALLOW = re.compile(r"^(CC0|CC BY|Public domain|GODL)", re.I)
 UA = {"User-Agent": "bharat-unfolded-pipeline/1.0"}
 THUMB = 1600  # Wikimedia asks for a listed thumbnail size rather than the full original
 
