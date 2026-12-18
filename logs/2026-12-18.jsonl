@@ -29,3 +29,14 @@
 {"ts": "2026-12-18T18:30:01+05:30", "date": "2026-12-18", "run": "50299444605", "episode": "episodes/49-rani-ki-vav", "step": "Record the confirmed upload in the queue", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
 {"ts": "2026-12-18T18:30:01+05:30", "date": "2026-12-18", "run": "50299444605", "episode": "episodes/49-rani-ki-vav", "step": "Keep the episode and the queue in the repo", "outcome": "success", "seconds": 0.0, "detail": "job daily"}
 {"ts": "2026-12-18T18:30:01+05:30", "date": "2026-12-18", "run": "50299444605", "episode": "episodes/49-rani-ki-vav", "step": "Close the day claim", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-18T19:02:28+05:30", "date": "2026-12-18", "run": "50305555778", "episode": "", "step": "Set up job", "outcome": "success", "seconds": 1.0, "detail": "job guard"}
+{"ts": "2026-12-18T19:02:28+05:30", "date": "2026-12-18", "run": "50305555778", "episode": "", "step": "Run actions/checkout@v4", "outcome": "success", "seconds": 26.0, "detail": "job guard"}
+{"ts": "2026-12-18T19:02:28+05:30", "date": "2026-12-18", "run": "50305555778", "episode": "", "step": "Reconcile durable upload receipts before checking the queue", "outcome": "success", "seconds": 1.0, "detail": "job guard"}
+{"ts": "2026-12-18T19:02:28+05:30", "date": "2026-12-18", "run": "50305555778", "episode": "", "step": "Run set -euo pipefail", "outcome": "success", "seconds": 2.0, "detail": "job guard"}
+{"ts": "2026-12-18T19:02:28+05:30", "date": "2026-12-18", "run": "50305555778", "episode": "", "step": "Post Run actions/checkout@v4", "outcome": "success", "seconds": 0.0, "detail": "job guard"}
+{"ts": "2026-12-18T19:02:28+05:30", "date": "2026-12-18", "run": "50305555778", "episode": "", "step": "Complete job", "outcome": "success", "seconds": 0.0, "detail": "job guard"}
+{"ts": "2026-12-18T19:02:28+05:30", "date": "2026-12-18", "run": "50305555778", "episode": "", "step": "Set up job", "outcome": "success", "seconds": 2.0, "detail": "job daily"}
+{"ts": "2026-12-18T19:02:28+05:30", "date": "2026-12-18", "run": "50305555778", "episode": "", "step": "Run actions/checkout@v4", "outcome": "success", "seconds": 8.0, "detail": "job daily"}
+{"ts": "2026-12-18T19:02:28+05:30", "date": "2026-12-18", "run": "50305555778", "episode": "", "step": "Run actions/setup-python@v5", "outcome": "success", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-18T19:02:28+05:30", "date": "2026-12-18", "run": "50305555778", "episode": "", "step": "Run actions/setup-node@v4", "outcome": "success", "seconds": 1.0, "detail": "job daily"}
+{"ts": "2026-12-18T19:02:28+05:30", "date": "2026-12-18", "run": "50305555778", "episode": "", "step": "Install ffmpeg", "outcome": "success", "seconds": 17.0, "detail": "job daily"}
