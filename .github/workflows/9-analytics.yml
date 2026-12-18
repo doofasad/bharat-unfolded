@@ -1,0 +1,89 @@
+name: 9-analytics
+
+# Read-only figures for the channel and its last ten uploads. Dispatch only.
+#
+# Impressions, click-through and "viewed versus swiped away" are not exposed by the YouTube Analytics
+# API for Shorts at all, and the owner-only ones need a token with yt-analytics.readonly. This job
+# prints what the credentials can actually see and says plainly where a metric is refused, instead of
+# filling the gap with a guess.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  figures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Channel, last ten uploads, and whatever the Analytics API will give
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request, urllib.error, datetime
+
+          def post(url, data, headers=None):
+              req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode(),
+                                           headers=headers or {}, method="POST")
+              return json.load(urllib.request.urlopen(req, timeout=60))
+
+          tok = post("https://oauth2.googleapis.com/token", {
+              "client_id": os.environ["YT_CLIENT_ID"],
+              "client_secret": os.environ["YT_CLIENT_SECRET"],
+              "refresh_token": os.environ["YT_REFRESH_TOKEN"],
+              "grant_type": "refresh_token",
+          })
+          access = tok["access_token"]
+          print("token scope:", tok.get("scope"))
+          H = {"Authorization": "Bearer " + access}
+
+          def get(url):
+              try:
+                  return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=H), timeout=60))
+              except urllib.error.HTTPError as e:
+                  return {"error": e.code, "body": e.read().decode()[:400]}
+
+          ch = get("https://www.googleapis.com/youtube/v3/channels?part=statistics,contentDetails,snippet&mine=true")
+          item = (ch.get("items") or [{}])[0]
+          print("CHANNEL", json.dumps({"title": item.get("snippet", {}).get("title"),
+                                       "stats": item.get("statistics")}, ensure_ascii=False))
+          uploads = item.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
+          if not uploads:
+              print("no uploads playlist:", json.dumps(ch)[:400]); raise SystemExit(0)
+
+          pl = get("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails"
+                   "&maxResults=10&playlistId=" + uploads)
+          ids = [i["contentDetails"]["videoId"] for i in pl.get("items", [])]
+          print("LAST10", json.dumps(ids))
+
+          vids = get("https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails"
+                     "&id=" + ",".join(ids))
+          for v in vids.get("items", []):
+              s, st, cd = v["snippet"], v.get("statistics", {}), v.get("contentDetails", {})
+              print("VIDEO", json.dumps({
+                  "id": v["id"], "title": s.get("title"), "published": s.get("publishedAt"),
+                  "duration": cd.get("duration"), "views": st.get("viewCount"),
+                  "likes": st.get("likeCount"), "comments": st.get("commentCount"),
+              }, ensure_ascii=False))
+
+          # Analytics: average view duration and percentage per video. Impressions and click-through
+          # are not offered for Shorts; if the scope is missing the API says so and that is reported.
+          today = datetime.date.today()
+          start = (today - datetime.timedelta(days=30)).isoformat()
+          q = {
+              "ids": "channel==MINE", "startDate": start, "endDate": today.isoformat(),
+              "metrics": "views,averageViewDuration,averageViewPercentage",
+              "dimensions": "video", "filters": "video==" + ",".join(ids),
+              "sort": "-views",
+          }
+          rep = get("https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode(q))
+          print("ANALYTICS", json.dumps(rep, ensure_ascii=False)[:2500])
+          PY
