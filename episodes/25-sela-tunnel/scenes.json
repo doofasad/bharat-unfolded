@@ -13,7 +13,7 @@
   "credit": "फ़ोटो: Nskjnv (CC BY 4.0)"
  },
  {
-  "photo": "Sela Tunnel In Arunachal Pradesh, India.jpg",
+  "photo": "Sela Tunnel.jpg",
   "kb": {
    "z0": 1.18,
    "z1": 1.02,
@@ -21,61 +21,9 @@
    "fy": 0.5,
    "tx": 0.62,
    "ty": 0.5
-  },
-  "dim": 45,
-  "credit": "फ़ोटो: Ministry of Defence (GODL-India)"
- },
- {
-  "photo": "Sela Tunnel In Indian State Of Arunachal Pradesh.jpg",
-  "kb": {
-   "z0": 1.02,
-   "z1": 1.16,
-   "fx": 0.62,
-   "fy": 0.48,
-   "tx": 0.38,
-   "ty": 0.52
-  },
-  "dim": 45,
-  "credit": "फ़ोटो: Ministry of Defence (GODL-India)"
- },
- {
-  "photo": "Sela Tunnel.jpg",
-  "kb": {
-   "z0": 1.14,
-   "z1": 1.02,
-   "fx": 0.5,
-   "fy": 0.42,
-   "tx": 0.5,
-   "ty": 0.56
   },
   "dim": 45,
   "credit": "फ़ोटो: Nskjnv (CC BY 4.0)"
- },
- {
-  "photo": "Sela Tunnel In Arunachal Pradesh, India.jpg",
-  "kb": {
-   "z0": 1.0,
-   "z1": 1.18,
-   "fx": 0.5,
-   "fy": 0.5,
-   "tx": 0.5,
-   "ty": 0.5
-  },
-  "dim": 45,
-  "credit": "फ़ोटो: Ministry of Defence (GODL-India)"
- },
- {
-  "photo": "Sela Tunnel In Indian State Of Arunachal Pradesh.jpg",
-  "kb": {
-   "z0": 1.18,
-   "z1": 1.02,
-   "fx": 0.4,
-   "fy": 0.5,
-   "tx": 0.62,
-   "ty": 0.5
-  },
-  "dim": 45,
-  "credit": "फ़ोटो: Ministry of Defence (GODL-India)"
  },
  {
   "photo": "Sela Tunnel.jpg",
@@ -91,7 +39,7 @@
   "credit": "फ़ोटो: Nskjnv (CC BY 4.0)"
  },
  {
-  "photo": "Sela Tunnel In Arunachal Pradesh, India.jpg",
+  "photo": "Sela Tunnel.jpg",
   "kb": {
    "z0": 1.14,
    "z1": 1.02,
@@ -101,10 +49,10 @@
    "ty": 0.56
   },
   "dim": 45,
-  "credit": "फ़ोटो: Ministry of Defence (GODL-India)"
+  "credit": "फ़ोटो: Nskjnv (CC BY 4.0)"
  },
  {
-  "photo": "Sela Tunnel In Indian State Of Arunachal Pradesh.jpg",
+  "photo": "Sela Tunnel.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.18,
@@ -114,6 +62,58 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "फ़ोटो: Ministry of Defence (GODL-India)"
+  "credit": "फ़ोटो: Nskjnv (CC BY 4.0)"
+ },
+ {
+  "photo": "Sela Tunnel.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Nskjnv (CC BY 4.0)"
+ },
+ {
+  "photo": "Sela Tunnel.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Nskjnv (CC BY 4.0)"
+ },
+ {
+  "photo": "Sela Tunnel.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Nskjnv (CC BY 4.0)"
+ },
+ {
+  "photo": "Sela Tunnel.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "फ़ोटो: Nskjnv (CC BY 4.0)"
  }
 ]

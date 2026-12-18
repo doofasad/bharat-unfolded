@@ -3,17 +3,15 @@
     {
       "slug": "25-sela-tunnel",
       "title": "Sela Tunnel: Built at 13,000 Feet",
-      "status": "blocked",
+      "status": "proposed",
       "stages": {
         "proposed": "2026-12-09",
-        "written": "2026-12-18T21:25:45+05:30",
+        "written": "2026-12-18T21:28:46+05:30",
         "reviewed": null,
         "voiced": null,
         "built": null,
         "posted": null
-      },
-      "reason": "No licensed photo matched the episode",
-      "blocked_stage": "reviewed"
+      }
     },
     {
       "slug": "47-pfbr-thorium",
