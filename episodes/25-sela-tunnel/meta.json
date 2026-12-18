@@ -1,0 +1,113 @@
+{
+ "scale": 2,
+ "title": "Sela Tunnel: Built at 13,000 Feet | Bharat Unfolded #Shorts",
+ "angle": "A tunnel so high that the weather decides the work",
+ "change_over_time": {
+  "before": "Every winter the Sela Pass closed and Tawang was cut off from the road network",
+  "after": "An all-weather road under the pass, through two tunnels",
+  "duration": "2019 to 2024"
+ },
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The tunnel keeps the road to Tawang open all year; before it, Tawang was cut off each winter when the Sela Pass closed.",
+   "value": "",
+   "unit": "",
+   "short": "open all year",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sela_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.livemint.com/politics/news/pm-modi-sela-tunnel-inauguration-all-you-need-to-know-about-worlds-longest-twin-lane-passageway-near-china-border-11709960784322.html",
+     "publisher": "Mint",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It lets soldiers and supplies move towards the China border all year.",
+   "value": "",
+   "unit": "",
+   "short": "army route",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sela_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://www.livemint.com/politics/news/pm-modi-sela-tunnel-inauguration-all-you-need-to-know-about-worlds-longest-twin-lane-passageway-near-china-border-11709960784322.html",
+     "publisher": "Mint",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The Border Roads Organisation built it for Rs 825 crore.",
+   "value": "825",
+   "unit": "crore rupees",
+   "short": "Rs 825 crore",
+   "sources": [
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2012962",
+     "publisher": "Press Information Bureau",
+     "quote": ""
+    },
+    {
+     "url": "https://www.livemint.com/politics/news/pm-modi-sela-tunnel-inauguration-all-you-need-to-know-about-worlds-longest-twin-lane-passageway-near-china-border-11709960784322.html",
+     "publisher": "Mint",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "Construction began in April 2019 and the tunnel opened in March 2024, five years later; it had been planned to open in 2022.",
+   "value": "",
+   "unit": "",
+   "short": "planned 2022, opened 2024",
+   "sources": [
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2012962",
+     "publisher": "Press Information Bureau",
+     "quote": "The foundation stone of the Sela Tunnel project was laid by the Prime Minister on February 09, 2019, and the construction commenced on April 01, 2019. The tunnel has been completed in just five years overcoming challenges of difficult terrain and adverse weather."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sela_Tunnel",
+     "publisher": "Wikipedia",
+     "quote": "In February 2018, the Sela Tunnel Project was announced in the 2018-19 union budget, in February 2019, the foundation stone laid by Prime Minister Narendra Modi. Tunnel to be ready in three years by February 2022."
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "Sela Tunnel.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sela_Tunnel.jpg",
+   "author": "Nskjnv",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Sela Tunnel In Arunachal Pradesh, India.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sela_Tunnel_In_Arunachal_Pradesh,_India.jpg",
+   "author": "Ministry of Defence",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Sela Tunnel In Indian State Of Arunachal Pradesh.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sela_Tunnel_In_Indian_State_Of_Arunachal_Pradesh.jpg",
+   "author": "Ministry of Defence",
+   "licence": "GODL-India",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
