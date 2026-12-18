@@ -547,15 +547,18 @@
   {
    "dir": "episodes/49-rani-ki-vav",
    "title": "Rani-ki-Vav: A Stepwell Built Like an Inverted Temple | Bharat Unfolded #Shorts",
-   "status": "built",
+   "status": "posted",
    "stages": {
     "proposed": "2026-12-09",
     "written": "2026-12-13T18:19:55+05:30",
     "reviewed": "2026-12-13T18:20:52+05:30",
     "voiced": "2026-12-13T18:40:50+05:30",
-    "built": "2026-12-18T19:22:33+05:30"
+    "built": "2026-12-18T19:22:33+05:30",
+    "posted": "2026-12-18T19:22:39+05:30"
    },
-   "approved_script_sha256": "e91d806e2ab4b55be1e633c1539efbc54d5fbcbdc4f9d1aa3a6263f9b400e124"
+   "approved_script_sha256": "e91d806e2ab4b55be1e633c1539efbc54d5fbcbdc4f9d1aa3a6263f9b400e124",
+   "posted_at": "2026-12-18T19:22:39+05:30",
+   "video_url": "https://youtu.be/UjQgt1eCxvo"
   },
   {
    "dir": "episodes/50-mangalyaan",
