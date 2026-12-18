@@ -3,7 +3,7 @@
     {
       "slug": "13-sardar-sarovar-dam",
       "title": "Sardar Sarovar Dam: Watering a State Through Canals",
-      "status": "proposed",
+      "status": "blocked",
       "stages": {
         "proposed": "2026-12-09",
         "written": "2026-12-18T19:16:32+05:30",
@@ -11,7 +11,9 @@
         "voiced": null,
         "built": null,
         "posted": null
-      }
+      },
+      "reason": "A fact rests on fewer than two publishers",
+      "blocked_stage": "reviewed"
     },
     {
       "slug": "43-pslv-c37-104-satellites",
