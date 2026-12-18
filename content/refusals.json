@@ -25,19 +25,6 @@
   "parked": true,
   "seed_sha": "0bb71cbc1092f89fa88a89ea2b05730bb4b3ae8a47e73190e18d69e919582f85"
  },
- "25-sela-tunnel": {
-  "attempts": 1,
-  "first": "2026-12-18T19:32:26+05:30",
-  "history": [
-   {
-    "at": "2026-12-18T19:32:26+05:30",
-    "gate": "sources",
-    "reason": "A fact rests on fewer than two publishers"
-   }
-  ],
-  "parked": true,
-  "seed_sha": "47108b4a0c1469034722f6cdb689d9b535746d3d1f9b6babc8063a190b456eeb"
- },
  "46-dholavira-reservoirs": {
   "attempts": 1,
   "first": "2026-12-14T10:39:14+05:30",
