@@ -1,0 +1,66 @@
+{
+ "settings": {
+  "model": "bulbul:v3",
+  "speaker": "shubh",
+  "language": "hi-IN",
+  "pace": 0.92,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "रानी की वाव सदियों तक मलबे में दबी रही।",
+   "duration": 2.673,
+   "kind": "narration",
+   "sha256": "1aaf2704e328d50b58009af91ceb5182a6d534fa76168863c7d495703367f43a"
+  },
+  {
+   "text": "गुजरात के पाटन में यह वाव सात स्तरों में बनी है।",
+   "duration": 2.851,
+   "kind": "narration",
+   "sha256": "aca91f28b9d330c7e488414730bc1078ae3fdf96acc71c0cae1c155f0367a065"
+  },
+  {
+   "text": "इसे ग्यारहवीं शताब्दी में राजा की याद में बनवाया गया था।",
+   "duration": 3.32,
+   "kind": "narration",
+   "sha256": "fd134fc220bb93ca5ac9a8127db24155aec25f451adc490a5ab154f3ede54a12"
+  },
+  {
+   "text": "इसकी सीढ़ियों और दीवारों पर सैकड़ों मूर्तियाँ गढ़ी गई हैं।",
+   "duration": 3.684,
+   "kind": "narration",
+   "sha256": "4240764c42217f49075fd450f486b2040db037d874972ba8d113b00b92465117"
+  },
+  {
+   "text": "सरस्वती नदी के रास्ता बदलने से यह पानी में डूब गई थी।",
+   "duration": 3.591,
+   "kind": "narration",
+   "sha256": "bbd6d272442cdad38e7bc4c1adeb23517cb5c12ce048e2f9a204743c7ccea4a8"
+  },
+  {
+   "text": "नदी के बहाव के कारण यह वाव लंबे समय तक मिट्टी में छुप गई।",
+   "duration": 3.869,
+   "kind": "narration",
+   "sha256": "b9e284a931f90f4549fb98b4697122a9eef4e8bd208bf27b840af3692d376078"
+  },
+  {
+   "text": "भारतीय पुरातत्व सर्वेक्षण ने 1982 में यहाँ सफाई शुरू की थी।",
+   "duration": 4.613,
+   "kind": "narration",
+   "sha256": "43129d4194f4bf28d076f8288d398b3c2936e7bcd0538cbf17c4b187fe428154"
+  },
+  {
+   "text": "विभाग ने वर्षों की मेहनत के बाद 1988 में इसका जीर्णोद्धार पूरा किया।",
+   "duration": 4.598,
+   "kind": "narration",
+   "sha256": "a5481a4f27c5edb3110891b8dcd735c8f5d70b2f8469037f6dc97dbb6f28faa4"
+  },
+  {
+   "text": "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।",
+   "duration": 5.168,
+   "kind": "end_card",
+   "audio": "content/assets/outro_closer.wav",
+   "sha256": "5167c6071ef3172bbe1736a8f799c846c6b291247961f637128a64f89292ceca"
+  }
+ ]
+}
