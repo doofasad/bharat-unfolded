@@ -1,17 +1,4 @@
 {
- "13-sardar-sarovar-dam": {
-  "attempts": 1,
-  "first": "2026-12-18T10:02:10+05:30",
-  "history": [
-   {
-    "at": "2026-12-18T10:02:10+05:30",
-    "gate": "subject_facts",
-    "reason": "Seed does not document a change over time"
-   }
-  ],
-  "parked": true,
-  "seed_sha": "819578f71cf8d14a5fef6e756f8d211fc84669a4e96e2ad2898b8cb7977c7e9c"
- },
  "21-konkan-railway": {
   "attempts": 1,
   "first": "2026-12-17T10:18:38+05:30",
@@ -24,19 +11,6 @@
   ],
   "parked": true,
   "seed_sha": "0bb71cbc1092f89fa88a89ea2b05730bb4b3ae8a47e73190e18d69e919582f85"
- },
- "25-sela-tunnel": {
-  "attempts": 1,
-  "first": "2026-12-18T10:20:11+05:30",
-  "history": [
-   {
-    "at": "2026-12-18T10:20:11+05:30",
-    "gate": "subject_facts",
-    "reason": "Seed does not document a change over time"
-   }
-  ],
-  "parked": true,
-  "seed_sha": "e219684a1e94aedb0e916a520a675a15381d93ca5871e89ccfe4c86ea7d9447c"
  },
  "46-dholavira-reservoirs": {
   "attempts": 1,

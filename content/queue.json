@@ -438,13 +438,10 @@
   {
    "dir": "episodes/13-sardar-sarovar-dam",
    "title": "Sardar Sarovar Dam: Watering a State Through Canals | Bharat Unfolded #Shorts",
-   "status": "blocked",
+   "status": "proposed",
    "stages": {
     "proposed": "2026-12-09"
-   },
-   "reason": "Seed does not document a change over time",
-   "blocked_at": "2026-12-18T10:02:10+05:30",
-   "blocked_stage": "written"
+   }
   },
   {
    "dir": "episodes/16-kaleshwaram",
@@ -484,13 +481,10 @@
   {
    "dir": "episodes/25-sela-tunnel",
    "title": "Sela Tunnel: Built at 13,000 Feet | Bharat Unfolded #Shorts",
-   "status": "blocked",
+   "status": "proposed",
    "stages": {
     "proposed": "2026-12-09"
-   },
-   "reason": "Seed does not document a change over time",
-   "blocked_at": "2026-12-18T10:20:11+05:30",
-   "blocked_stage": "written"
+   }
   },
   {
    "dir": "episodes/26-zojila-tunnel",
