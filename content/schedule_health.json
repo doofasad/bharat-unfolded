@@ -1,6 +1,6 @@
 {
  "date": "2026-12-19",
- "generated_at": "2026-12-19T19:15:23+05:30",
+ "generated_at": "2026-12-19T19:37:17+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
@@ -29,9 +29,9 @@
   },
   {
    "at": "19:40",
-   "state": "pending",
-   "run": null,
-   "run_at": null
+   "state": "ran",
+   "run": 50496835220,
+   "run_at": "2026-12-19T19:37:06+05:30"
   },
   {
    "at": "20:10",
@@ -88,6 +88,12 @@
    "at": "2026-12-19T19:10:16+05:30",
    "event": "schedule",
    "conclusion": "success"
+  },
+  {
+   "id": 50496835220,
+   "at": "2026-12-19T19:37:06+05:30",
+   "event": "schedule",
+   "conclusion": null
   }
  ],
  "posted": {
