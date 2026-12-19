@@ -1,124 +1,57 @@
 {
- "date": "2026-12-18",
- "generated_at": "2026-12-18T22:43:30+05:30",
+ "date": "2026-12-19",
+ "generated_at": "2026-12-19T10:25:43+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
    "at": "17:40",
-   "state": "dropped",
+   "state": "pending",
    "run": null,
    "run_at": null
   },
   {
    "at": "18:10",
-   "state": "ran",
-   "run": 50299444605,
-   "run_at": "2026-12-18T18:24:11+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "18:40",
-   "state": "late",
-   "run": 50309322077,
-   "run_at": "2026-12-18T19:23:23+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "19:10",
-   "state": "ran",
-   "run": 50305555778,
-   "run_at": "2026-12-18T19:01:06+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "19:40",
-   "state": "ran",
-   "run": 50314923638,
-   "run_at": "2026-12-18T19:54:41+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "20:10",
-   "state": "ran",
-   "run": 50319554317,
-   "run_at": "2026-12-18T20:19:54+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "20:40",
-   "state": "ran",
-   "run": 50325268485,
-   "run_at": "2026-12-18T20:50:16+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   }
  ],
- "missed": [
-  "17:40"
- ],
- "missed_before_post": [
-  "17:40"
- ],
- "runs": [
-  {
-   "id": 50299444605,
-   "at": "2026-12-18T18:24:11+05:30",
-   "event": "schedule",
-   "conclusion": "failure"
-  },
-  {
-   "id": 50305555778,
-   "at": "2026-12-18T19:01:06+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50307957033,
-   "at": "2026-12-18T19:15:20+05:30",
-   "event": "workflow_dispatch",
-   "conclusion": "success"
-  },
-  {
-   "id": 50308178890,
-   "at": "2026-12-18T19:16:37+05:30",
-   "event": "workflow_dispatch",
-   "conclusion": "success"
-  },
-  {
-   "id": 50309322077,
-   "at": "2026-12-18T19:23:23+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50314923638,
-   "at": "2026-12-18T19:54:41+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50319554317,
-   "at": "2026-12-18T20:19:54+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50325268485,
-   "at": "2026-12-18T20:50:16+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50329181193,
-   "at": "2026-12-18T21:10:43+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  }
- ],
- "posted": {
-  "dir": "episodes/49-rani-ki-vav",
-  "at": "2026-12-18T19:22:39+05:30",
-  "video": "https://youtu.be/UjQgt1eCxvo"
- },
- "posted_by_run": {
-  "id": 50309322077,
-  "at": "2026-12-18T19:23:23+05:30",
-  "event": "schedule"
- },
- "recovered": true,
+ "missed": [],
+ "missed_before_post": [],
+ "runs": [],
+ "posted": null,
+ "posted_by_run": null,
+ "recovered": false,
  "day_lost": false,
  "notified_for": "2026-12-18"
 }
