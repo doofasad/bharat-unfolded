@@ -1,5 +1,10 @@
 # Bharat Unfolded - Architecture
 
+**The rules the gates enforce live in one place: `docs/GATES.md`.** Where this file, the code or a
+workflow disagrees with that document, the document is right and the other two change in the same
+commit. `tools/gates.py` runs the gates in order for one episode and prints one decision line per
+gate, which is what a dry run shows.
+
 ## What this is
 - A Hindi YouTube Shorts series on India's big engineering projects, published to the owner's own
   "Funda Mentality" channel, made and posted by one scheduled GitHub Actions job in this repo.

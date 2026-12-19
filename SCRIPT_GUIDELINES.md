@@ -74,6 +74,11 @@ subtitle at the size the renderer uses.
 A script can only say what its seed proves. Before drafting:
 
 - Every fact has two sources from two different publishers. Two pages on the same site count once.
+  Costs, capacities and any figure the story rests on need both. A date, a timeline or a similar
+  identifier may rest on one credible publisher, and the seed records which. Where two publishers
+  disagree only slightly, the figure from the original statement - the primary or earliest-published
+  source - is the one used, and the seed records that too. A material disagreement holds the episode.
+  The full rule, with the rest of the gates, is in `docs/GATES.md`.
 - Each source URL actually contains the figure or the quoted sentence when fetched live
   (`tools/verify_sources.py`). A URL that loads but does not carry the number fails.
 - No blog posts, no forums, no aggregators, no news-site scraping. Official and PIB first.
@@ -94,10 +99,12 @@ A script can only say what its seed proves. Before drafting:
 
 ## 7. Credits and design rules that travel with the script
 
-- Every photo carries author, licence and Commons page. Allowed licences only: CC0, CC BY,
-  CC BY-SA, public domain, GODL-India. Anything else is rejected.
+- Every photo carries author, licence and Commons page. Allowed: CC0, CC BY, CC BY-SA, public
+  domain, GODL. Share-alike is allowed with no manual approval; the credit and the licence URL go
+  into the description. Non-commercial, no-derivatives and unclear licences are refused.
 - The photo credit is printed on screen as `फ़ोटो: <author> (<licence>)` and repeated in the
-  description.
+  description with the licence URL and the Commons page.
+- No political figure in any frame, ever, whatever the licence says.
 - Music credit is required (currently "Documentary" by AtlasAudio, Pixabay Content License).
 - A lift or diagram overlay sits on a plain dark backdrop, never on a photograph.
 - No AI-generated footage is ever presented as real. No YouTube downloads, no news-site video.
