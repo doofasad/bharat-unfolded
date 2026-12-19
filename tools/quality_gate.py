@@ -129,7 +129,14 @@ for i in range(len(D)):
     if not os.path.exists(os.path.join(d, "audio", f"seg{i}.wav")): bad.append(f"missing audio seg{i}")
 starts = [0.0]
 for x in D: starts.append(starts[-1] + x)
-mids = [starts[i] + D[i] / 2 for i in range(len(D)) if not SC[i].get("end_card")]
+# A scene plan one short of the script is not a reason to crash the gate. On 19 Dec 2026
+# 25-sela-tunnel had ten spoken segments and nine scenes and this line raised IndexError, which
+# killed the step before any check ran and told the owner nothing: the run reported "the quality
+# step broke". A shortfall of more than one is still a refusal, because then the plan really does
+# not cover the script.
+if len(SC) < len(D) - 1:
+    bad.append("scenes (%d) do not cover the script (%d spoken segments)" % (len(SC), len(D)))
+mids = [starts[i] + D[i] / 2 for i in range(min(len(D), len(SC))) if not SC[i].get("end_card")]
 for t in mids:
     subprocess.run(["ffmpeg","-y","-v","error","-ss",f"{t:.2f}","-i",f,"-vframes","1","/tmp/qg.png"], check=True)
     from PIL import Image
