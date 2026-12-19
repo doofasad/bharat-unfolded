@@ -1,6 +1,6 @@
 {
  "date": "2026-12-19",
- "generated_at": "2026-12-19T18:16:58+05:30",
+ "generated_at": "2026-12-19T18:57:22+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
@@ -11,15 +11,15 @@
   },
   {
    "at": "18:10",
-   "state": "dropped",
-   "run": null,
-   "run_at": null
+   "state": "ran",
+   "run": 50489204461,
+   "run_at": "2026-12-19T18:17:24+05:30"
   },
   {
    "at": "18:40",
-   "state": "pending",
-   "run": null,
-   "run_at": null
+   "state": "ran",
+   "run": 50492258303,
+   "run_at": "2026-12-19T18:49:25+05:30"
   },
   {
    "at": "19:10",
@@ -47,21 +47,54 @@
   }
  ],
  "missed": [
-  "17:40",
-  "18:10"
+  "17:40"
  ],
- "missed_before_post": [],
+ "missed_before_post": [
+  "17:40"
+ ],
  "runs": [
   {
    "id": 50489156202,
    "at": "2026-12-19T18:16:54+05:30",
    "event": "workflow_dispatch",
-   "conclusion": null
+   "conclusion": "failure"
+  },
+  {
+   "id": 50489204461,
+   "at": "2026-12-19T18:17:24+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  },
+  {
+   "id": 50489660600,
+   "at": "2026-12-19T18:22:17+05:30",
+   "event": "workflow_dispatch",
+   "conclusion": "success"
+  },
+  {
+   "id": 50489786007,
+   "at": "2026-12-19T18:23:41+05:30",
+   "event": "workflow_dispatch",
+   "conclusion": "success"
+  },
+  {
+   "id": 50492258303,
+   "at": "2026-12-19T18:49:25+05:30",
+   "event": "schedule",
+   "conclusion": "success"
   }
  ],
- "posted": null,
- "posted_by_run": null,
- "recovered": false,
+ "posted": {
+  "dir": "episodes/25-sela-tunnel",
+  "at": "2026-12-19T18:25:04+05:30",
+  "video": "https://youtu.be/V__Un7aIUKY"
+ },
+ "posted_by_run": {
+  "id": 50489786007,
+  "at": "2026-12-19T18:23:41+05:30",
+  "event": "workflow_dispatch"
+ },
+ "recovered": true,
  "day_lost": false,
  "notified_for": "2026-12-18"
 }
