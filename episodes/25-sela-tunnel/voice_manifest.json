@@ -1,0 +1,72 @@
+{
+ "settings": {
+  "model": "bulbul:v3",
+  "speaker": "shubh",
+  "language": "hi-IN",
+  "pace": 0.92,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "तवांग का रास्ता हर जाड़े में कैसे बंद हो जाता था?",
+   "duration": 2.672,
+   "kind": "narration",
+   "sha256": "46005d3c9adb221f48ed439754f760efbd764d15a4fc93ae919da42fa0456790"
+  },
+  {
+   "text": "सर्दियों में सेला दर्रा बंद होने से कटना पड़ता था।",
+   "duration": 2.57,
+   "kind": "narration",
+   "sha256": "e8fdb6e1c319538933f2b62b3de82d0cb5b2158276fab92d354d5b5c8b0cdc24"
+  },
+  {
+   "text": "तवांग का यह रास्ता अब पूरे साल खुला रहता है।",
+   "duration": 2.584,
+   "kind": "narration",
+   "sha256": "30c1e977289f0fc91bfb56cf6b78ec50e6bf0e0c84cc30f92ed7617b95d1180b"
+  },
+  {
+   "text": "चीन सीमा तक फौजी सामान साल भर जाता है।",
+   "duration": 2.851,
+   "kind": "narration",
+   "sha256": "e95097226c06af1d496b5722194cb969ccda563c503c243f2f97c08f4f6ce0c3"
+  },
+  {
+   "text": "सीमा सड़क संगठन ने यह सुरंग बनाई है।",
+   "duration": 2.107,
+   "kind": "narration",
+   "sha256": "a40872b8850fa1b2afef6d46e3e97f2a2a91a8b114170949d3cb9da2fcb3a860"
+  },
+  {
+   "text": "इस सुरंग का काम अप्रैल 2019 में शुरू हुआ।",
+   "duration": 2.656,
+   "kind": "narration",
+   "sha256": "29882890e334e6f51bd50158e509a3290d0b1e6f7faea79f8ebe362353353827"
+  },
+  {
+   "text": "यह प्रोजेक्ट साल 2022 में पूरा होना तय था।",
+   "duration": 2.48,
+   "kind": "narration",
+   "sha256": "09d6854e9c9da4928d06c9f55dfa52dd4acf27eb785f258e8c4eea119dc24c1d"
+  },
+  {
+   "text": "पाँच साल बाद मार्च 2024 में यह सुरंग खुली।",
+   "duration": 3.22,
+   "kind": "narration",
+   "sha256": "7cc8a2c8322b980d7c19601493368105cf8b4c74201480d278637950a52110dd"
+  },
+  {
+   "text": "तवांग का रास्ता हर जाड़े में कैसे बंद हो जाता था?",
+   "duration": 2.663,
+   "kind": "narration",
+   "sha256": "d686acfeeec663d51aed9bff2e12c8cfaf70aace57b88086bb785bc87791f334"
+  },
+  {
+   "text": "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।",
+   "duration": 5.168,
+   "kind": "end_card",
+   "audio": "content/assets/outro_closer.wav",
+   "sha256": "5167c6071ef3172bbe1736a8f799c846c6b291247961f637128a64f89292ceca"
+  }
+ ]
+}

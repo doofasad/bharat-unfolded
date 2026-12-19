@@ -1,6 +1,19 @@
 {
   "episodes": [
     {
+      "slug": "25-sela-tunnel",
+      "title": "Sela Tunnel: Built at 13,000 Feet",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-18T21:28:46+05:30",
+        "reviewed": "2026-12-18T21:28:57+05:30",
+        "voiced": "2026-12-19T18:18:54+05:30",
+        "built": null,
+        "posted": null
+      }
+    },
+    {
       "slug": "21-konkan-railway",
       "title": "Konkan Railway: 741 km Along the Sea",
       "status": "blocked",
@@ -14,19 +27,6 @@
       },
       "reason": "Seed does not document a change over time",
       "blocked_stage": "written"
-    },
-    {
-      "slug": "25-sela-tunnel",
-      "title": "Sela Tunnel: Built at 13,000 Feet",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": "2026-12-18T21:28:46+05:30",
-        "reviewed": "2026-12-18T21:28:57+05:30",
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
     },
     {
       "slug": "47-pfbr-thorium",
