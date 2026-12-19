@@ -3,17 +3,15 @@
     {
       "slug": "25-sela-tunnel",
       "title": "Sela Tunnel: Built at 13,000 Feet",
-      "status": "blocked",
+      "status": "built",
       "stages": {
         "proposed": "2026-12-09",
         "written": "2026-12-18T21:28:46+05:30",
         "reviewed": "2026-12-18T21:28:57+05:30",
         "voiced": "2026-12-19T18:18:54+05:30",
-        "built": null,
+        "built": "2026-12-19T18:24:51+05:30",
         "posted": null
-      },
-      "reason": "gate quality failed",
-      "blocked_stage": "built"
+      }
     },
     {
       "slug": "21-konkan-railway",
