@@ -90,7 +90,7 @@ opening beat and stops there (E6): no closing question, no "follow for more", no
 tenth line.
 Avoid filler, English syntax and Hindi that sounds translated. Say each line aloud in
 your head before sending it. Use 8 narration lines, each under 120 characters, and nothing else.
-Aim for 500 to 700 characters in total.
+Aim for 720 to 950 characters in total.
 
 WORKED EXAMPLES (Atal Tunnel)
 Bad: रोहतांग दर्रा बर्फ से बंद रहता था, इसलिए यह सुरंग बनाई गई।
@@ -769,7 +769,7 @@ def main():
         print("draft %d rejected: %s" % (attempt, "; ".join(bad)))
         feedback = "; ".join(bad) + (
             ". Write exactly nine lines. Line 1 must be 60 characters or fewer. The whole script must be "
-            "500 to 700 characters, so make the other lines 45 to 80 characters long by describing the same "
+            "720 to 950 characters, so make the other lines 85 to 118 characters long by describing the same "
             "fact in more words. Use only the figures listed in the facts, written as digits, and add no new "
             "number, date or name."
         )
