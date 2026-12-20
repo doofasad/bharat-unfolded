@@ -1,0 +1,123 @@
+{
+ "slug": "66-pigeon-hiss-cmb",
+ "title": "The Pigeon Droppings That Proved the Universe Began | Bharat Unfolded #Shorts",
+ "title_main": "The hiss that would not leave",
+ "title_sub": "Holmdel, New Jersey",
+ "angle": "A noise nobody could explain turned out to be the universe's own echo",
+ "change_over_time": {
+  "before": "Two engineers hunting radio sources in the Milky Way, stuck with a hiss that would not go away",
+  "after": "The first measurement of the cosmic microwave background, the afterglow of the Big Bang, and a Nobel in 1978",
+  "duration": "1964 to 1978"
+ },
+ "stamp": "Holmdel",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "In 1964, at Bell Labs in Holmdel, New Jersey, Arno Penzias and Robert Wilson kept picking up a faint steady hiss in their big horn antenna and could not get rid of it.",
+   "value": "1964",
+   "unit": "year",
+   "short": "1964, a hiss they could not place",
+   "sources": [
+    {
+     "url": "https://www.smithsonianmag.com/smithsonian-institution/how-scientists-confirmed-big-bang-theory-owe-it-all-to-a-pigeon-trap-180949741/",
+     "publisher": "Smithsonian Magazine",
+     "quote": "In 1964, when Robert W. Wilson and Arno A. Penzias initially heard those astonishing radio signals that would lead to the first confirmed proof for the Big Bang Theory, they wondered if they had made a mistake."
+    },
+    {
+     "url": "https://spectrum.ieee.org/cosmic-microwave-background",
+     "publisher": "IEEE Spectrum",
+     "quote": "In 1964, Bell Labs radio astronomers Arno Penzias and Robert Wilson were mapping radio signals from the Milky Way using the company's supersensitive 20-foot-tall horn-shaped antenna in Holmdel, N.J."
+    }
+   ]
+  },
+  {
+   "claim": "Two pigeons had nested inside the horn. The pair trapped the birds and spent hours washing the droppings off the antenna, and the hiss was still there.",
+   "value": "",
+   "unit": "",
+   "short": "the pigeons were not the cause",
+   "sources": [
+    {
+     "url": "https://www.smithsonianmag.com/smithsonian-institution/how-scientists-confirmed-big-bang-theory-owe-it-all-to-a-pigeon-trap-180949741/",
+     "publisher": "Smithsonian Magazine",
+     "quote": "Two pigeons had set up housekeeping inside the guts of the antenna. Maybe their droppings were causing the noise? Wilson and Penzias had the birds trapped and then cleaned the equipment, but the signals continued."
+    },
+    {
+     "url": "https://www.aps.org/apsnews/2002/07/discovery-cosmic-microwave-background",
+     "publisher": "APS News",
+     "quote": "Finally, they decided the problem might be due to the droppings from pigeons roosting in the horn-shaped antenna, contrived a pigeon trap to oust the birds, and spent hours removing pigeon dung from the contraption."
+    }
+   ]
+  },
+  {
+   "claim": "The noise came from every direction in the sky, equally, day and night, which is what Princeton physicist Robert Dicke was looking for: the leftover glow of a hot, dense early universe.",
+   "value": "",
+   "unit": "",
+   "short": "the same in every direction",
+   "sources": [
+    {
+     "url": "https://www.aps.org/apsnews/2002/07/discovery-cosmic-microwave-background",
+     "publisher": "APS News",
+     "quote": "Princeton University physicist Robert Dicke theorized that if the universe was created according to the Big Bang theory, a low-level background radiation at around 3 degrees Kelvin would exist throughout the universe."
+    },
+    {
+     "url": "https://www.smithsonianmag.com/smithsonian-institution/how-scientists-confirmed-big-bang-theory-owe-it-all-to-a-pigeon-trap-180949741/",
+     "publisher": "Smithsonian Magazine",
+     "quote": "After a year of experiments, the scientists concluded that they'd detected the cosmic background radiation, an echo of the universe at a very early moment after its birth."
+    }
+   ]
+  },
+  {
+   "claim": "Penzias and Wilson won the Nobel Prize in Physics in 1978 for finding the cosmic microwave background.",
+   "value": "1978",
+   "unit": "year",
+   "short": "Nobel in 1978",
+   "sources": [
+    {
+     "url": "https://www.nobelprize.org/prizes/physics/1978/summary/",
+     "publisher": "Nobel Prize",
+     "quote": "The Nobel Prize in Physics 1978 was divided, one half awarded to Pyotr Leonidovich Kapitsa \"for his basic inventions and discoveries in the area of low-temperature physics\", the other half jointly to Arno Allan Penzias and Robert Woodrow Wilson \"for their discovery of cosmic microwave background radiation\""
+    },
+    {
+     "url": "https://www.aps.org/apsnews/2002/07/discovery-cosmic-microwave-background",
+     "publisher": "APS News",
+     "quote": "Penzias and Wilson received the Nobel prize in physics in 1978 for their serendipitous discovery of the CMB."
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "Horn Antenna-in Holmdel, New Jersey.jpeg",
+   "page": "https://commons.wikimedia.org/wiki/File:Horn_Antenna-in_Holmdel,_New_Jersey.jpeg",
+   "author": "NASA",
+   "licence": "Public domain",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Holmdel Horn Antenna Full View.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Holmdel_Horn_Antenna_Full_View.jpg",
+   "author": "Erik Dunham",
+   "licence": "CC BY-SA 3.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Holmdel Horn Antenna view of inside of horn.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Holmdel_Horn_Antenna_view_of_inside_of_horn.jpg",
+   "author": "Jonathan Schilling",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Bell Labs Horn Antenna Crawford Hill NJ.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bell_Labs_Horn_Antenna_Crawford_Hill_NJ.jpg",
+   "author": "Fabioj",
+   "licence": "CC BY-SA 3.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}

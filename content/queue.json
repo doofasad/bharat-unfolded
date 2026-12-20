@@ -787,6 +787,14 @@
    "schedule_note": "built 15 Dec; the upload ledger allows one upload a day and 15 Dec went to 64-living-root-bridges-engine at 02:44, so the next slot is 16 Dec",
    "posted_at": "2026-12-16T18:08:57+05:30",
    "video_url": "https://youtu.be/3Adj2Xj9EgQ"
+  },
+  {
+   "dir": "episodes/66-pigeon-hiss-cmb",
+   "title": "The Pigeon Droppings That Proved the Universe Began | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-20"
+   }
   }
  ]
 }

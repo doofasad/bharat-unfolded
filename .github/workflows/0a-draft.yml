@@ -40,7 +40,9 @@ jobs:
           EPISODE: ${{ inputs.episode }}
         run: |
           set -euo pipefail
-          if [ -f content/HOLD ]; then exit 0; fi
+          # content/HOLD keeps the channel dark: nothing posts while it exists. A named manual dispatch
+          # is a person asking for one specific episode, so it drafts; the scheduled fires stay dark.
+          if [ -f content/HOLD ] && [ -z "$EPISODE" ]; then exit 0; fi
           # The guard fire drafts only when the backlog is short. Everything below is gated on
           # steps.pick.outputs.episode, so leaving it unset is what makes this cheap.
           if [ "${{ github.event.schedule }}" = "7 6 * * *" ]; then
