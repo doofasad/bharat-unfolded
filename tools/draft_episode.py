@@ -415,9 +415,11 @@ SARVAM_CHAT = "https://api.sarvam.ai/v2/chat/completions"
 FALLBACK_FILE = os.path.join(ROOT, "content", "writer_fallback.json")
 
 
-def call_openai_style(url, key, model, headers_extra, system, user, max_tokens=2000):
+def call_openai_style(url, key, model, headers_extra, system, user, max_tokens=2000, extra=None):
     body = {"model": model, "temperature": 0.5, "max_tokens": max_tokens,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    if extra:
+        body.update(extra)
     headers = {"Content-Type": "application/json", "User-Agent": UA}
     headers.update(headers_extra)
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
@@ -430,12 +432,16 @@ def call_openai_style(url, key, model, headers_extra, system, user, max_tokens=2
     return (text or ""), (p.get("usage") or {})
 
 
-def call_groq(system, user, max_tokens=2000):
+def call_groq(system, user, max_tokens=4000):
     key = os.environ.get("GROQ_API_KEY")
     if not key:
         raise RuntimeError("GROQ_API_KEY not set")
+    # gpt-oss-120b is a reasoning model: with a 2000 token ceiling the reasoning eats the budget and
+    # the content comes back empty, which is how three drafts on 20 Dec 2026 ended with "empty reply"
+    # while the same seed had already produced a 639 character script. Ask for low reasoning effort
+    # and enough tokens to write nine lines after it.
     return call_openai_style(GROQ_API, key, GROQ_MODEL, {"Authorization": "Bearer " + key},
-                             system, user, max_tokens)
+                             system, user, max_tokens, extra={"reasoning_effort": "low"})
 
 
 def call_sarvam(system, user, max_tokens=3000):
