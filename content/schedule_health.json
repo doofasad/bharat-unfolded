@@ -1,6 +1,6 @@
 {
  "date": "2026-12-20",
- "generated_at": "2026-12-20T21:26:14+05:30",
+ "generated_at": "2026-12-20T23:00:00+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
@@ -103,6 +103,6 @@
  "posted": null,
  "posted_by_run": null,
  "recovered": false,
- "day_lost": false,
- "notified_for": "2026-12-19"
+ "day_lost": true,
+ "notified_for": "2026-12-20"
 }
