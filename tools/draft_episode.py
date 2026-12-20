@@ -154,6 +154,8 @@ Humour is allowed and wanted, and the funny thing here is true: a country doctor
 milkmaid's cowpox into a gardener's kid in 1796 to see what would happen, and it worked. Deadpan
 beats jokes. A joke may never add a fact: everything you say must still come from the numbered
 facts, and the whole script still has to run 720 to 950 characters so it cuts to 45 to 60 seconds.
+Keep every line between 40 and 120 characters: a caption that does not fit the frame cannot be shown,
+and a 140 character line is a paragraph, not a line of a story.
 
 THE OPENING (owner's call, 20 Dec 2026)
 These are "interesting did-you-knows", so a did-you-know opener is allowed and wanted: open on the
