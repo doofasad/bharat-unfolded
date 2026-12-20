@@ -20,6 +20,7 @@ jobs:
         run: |
           N=$(python3 -c "import json;print(len(json.load(open('episodes/${{ inputs.episode }}/scenes.json'))))")
           python3 tools/caption_check.py "episodes/${{ inputs.episode }}"
+          python3 tools/language_gate.py "episodes/${{ inputs.episode }}"
           for i in $(seq 0 $((N-1))); do python3 tools/render/engine.py "episodes/${{ inputs.episode }}" $i; done
       - name: Overlays (HTML/GSAP -> MOV alpha)
         run: python3 tools/render/overlays.py "episodes/${{ inputs.episode }}"

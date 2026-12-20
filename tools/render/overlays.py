@@ -2,6 +2,7 @@
 rendered to WebM by the hyperframes CLI (npm i hyperframes, needs Chrome).
 Overlay types: bars, counters, pills, title, stamp, route, join, reveal, diagram.
 Run: python3 tools/render/overlays.py episodes/NN   (writes build/ovI/ + ovI.webm)"""
+import channel_locale as CL
 import json, os, shutil, subprocess, sys
 import spec as SP
 d = sys.argv[1]; only = set(int(x) for x in sys.argv[2:])
@@ -93,7 +94,9 @@ tl.to(v{k},{{v:{c["target"]},duration:1.5,ease:"power2.out",onUpdate(){{document
                 x0=x+i*st; d+=f"M{x0},{y+h} L{x0+st/2},{y} "
             return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="6" stroke-linejoin="round"/>'
         water='<rect x="0" y="1040" width="1080" height="150" fill="#1b6f8f" opacity="0.8"/><path d="M0,1060 Q60,1050 120,1060 T240,1060 T360,1060 T480,1060 T600,1060 T720,1060 T840,1060 T960,1060 T1080,1060" fill="none" stroke="#7fd4e8" stroke-width="4" opacity="0.6"/>'
-        note='<div class="pill white" style="top:1760px;font-size:30px;opacity:0" id="nt">(समझाने के लिए चित्रण)</div>'
+        note=('<div class="pill white" style="top:1760px;font-size:30px;opacity:0" id="nt">(Illustration, '
+              'for explanation)</div>' if CL.EN else
+              '<div class="pill white" style="top:1760px;font-size:30px;opacity:0" id="nt">(समझाने के लिए चित्रण)</div>')
         if ty=="scherzer":
             svg=f'''<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">{water}
 <rect x="40" y="1000" width="260" height="40" fill="#7f93a8"/>{truss(40,930,260,70,"#9fb4c8",4)}

@@ -75,6 +75,8 @@ jobs:
           # no Devanagari, and the upload carried boxes instead of Hindi. The engine now refuses a
           # font without a Devanagari glyph, and this line puts the choice in the log either way.
           python3 -c "import sys; sys.path.insert(0, 'tools/engine'); import bharat_engine as E; print('font:', E.font_path())"
+          python3 tools/caption_check.py "$EP"
+          python3 tools/language_gate.py "$EP"
           python3 tools/engine/bharat_engine.py build "$EP/episode.json" | tee "$RUNNER_TEMP/engine.json"
           # exit 1 from the engine means a gate failed and nothing may be posted
           python3 - "$RUNNER_TEMP/engine.json" <<'PY'

@@ -16,6 +16,7 @@ import datetime, hashlib, json, os, re, shutil, subprocess, sys, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from draft_episode import is_end_card, narration_indices, CLOSER   # one definition of the end card
+import channel_locale as CL
 
 d = sys.argv[1]
 force = "--force" in sys.argv
@@ -24,8 +25,11 @@ if not key:
     print("FAIL: SARVAM_API_KEY not set"); sys.exit(1)
 lines = json.load(open(os.path.join(d, "script.json"), encoding="utf-8"))
 out = os.path.join(d, "audio"); os.makedirs(out, exist_ok=True)
-SETTINGS = {"model": "bulbul:v3", "speaker": "shubh", "language": "hi-IN", "pace": 0.92,
-            "pace_method": "ffmpeg atempo"}
+# The channel voice, from one place: Hindi bulbul:v3 shubh at 0.92, English bulbul:v4-flash
+# shubh_enhi_ads at 1.0. This was hard-coded to the Hindi voice, so the first English episode was
+# voiced with the Hindi speaker and the hi-IN language code on English lines.
+SETTINGS = dict(CL.VOICE)
+SETTINGS["pace_method"] = "ffmpeg atempo"
 OUTRO = os.path.join("content", "assets", "outro_closer.wav")
 USAGE = os.path.join("content", "usage.jsonl")
 
@@ -35,7 +39,7 @@ def log_use(chars):
     try:
         os.makedirs("content", exist_ok=True)
         with open(USAGE, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"kind": "tts", "provider": "sarvam", "model": "bulbul:v3",
+            f.write(json.dumps({"kind": "tts", "provider": "sarvam", "model": CL.VOICE["model"],
                                 "chars": chars,
                                 "at": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).replace(microsecond=0).isoformat()},
                                ensure_ascii=False) + "\n")
@@ -46,8 +50,9 @@ def log_use(chars):
 def tts(text, dest):
     if is_end_card(text):
         raise SystemExit("REFUSED: the end card must never be voiced: %r" % text[:60])
-    body = json.dumps({"text": text, "target_language_code": "hi-IN", "speaker": "shubh",
-                       "model": "bulbul:v3", "output_audio_codec": "wav"}).encode()
+    body = json.dumps({"text": text, "target_language_code": CL.VOICE["language"],
+                       "speaker": CL.VOICE["speaker"], "model": CL.VOICE["model"],
+                       "output_audio_codec": "wav"}).encode()
     req = urllib.request.Request("https://api.sarvam.ai/text-to-speech", data=body,
                                  headers={"api-subscription-key": key, "Content-Type": "application/json"})
     r = json.load(urllib.request.urlopen(req, timeout=120))
@@ -86,11 +91,28 @@ for i, line in enumerate(narr):
     else:
         if not os.path.exists(raw) or force or i in stale:
             print("tts line", i, len(line), "chars"); tts(line, raw)
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-filter:a", "atempo=0.92", seg], check=True)
+        # The pace is the channel voice's own: 0.92 for Hindi, 1.0 for the English voice the owner
+        # approved. It was hard-coded to 0.92, which slowed the first English episode by 8 percent.
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-filter:a", "atempo=%s" % CL.VOICE["tempo"], seg], check=True)
     dd = dur(seg); durs.append(dd)
     entries.append({"text": line, "duration": round(dd, 3), "kind": "narration", "sha256": sha(seg)})
 
-# the end card: the cached outro, never the API
+# the end card: the cached outro, never the API. It is a Hindi clip, so an English episode does not
+# get one at all: the channel ends on the story and the frame loops. A stale end-card segment from an
+# earlier run is removed from the folder and from the manifest so nothing can pick it up later.
+if CL.EN:
+    stale_card = os.path.join(out, "seg%d.wav" % len(narr))
+    if os.path.exists(stale_card):
+        os.remove(stale_card)
+        print("end card: removed the stale Hindi outro segment")
+    man["segments"] = entries
+    json.dump(man, open(mp, "w"), ensure_ascii=False, indent=1)
+    json.dump(durs, open(os.path.join(d, "durs.json"), "w"))
+    print("segments %d (narration only, no end card), voiced chars this run %d"
+          % (len(durs), sum(len(x) for x in narr) if force else 0))
+    print("durs", [round(x, 2) for x in durs])
+    sys.exit(0)
+
 card = os.path.join(out, "seg%d.wav" % len(narr))
 if not os.path.exists(OUTRO):
     raise SystemExit("FAIL: the cached outro is missing at %s; refusing to build a video with a "
