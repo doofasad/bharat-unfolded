@@ -214,15 +214,15 @@
  },
  "66-pigeon-hiss-cmb": {
   "attempts": 1,
-  "first": "2026-12-20T19:22:22+05:30",
+  "first": "2026-12-20T19:24:53+05:30",
   "history": [
    {
-    "at": "2026-12-20T19:22:22+05:30",
+    "at": "2026-12-20T19:24:53+05:30",
     "gate": "subject_facts",
     "reason": "Seed does not document a change over time"
    }
   ],
   "parked": true,
-  "seed_sha": "fa1f54788afa0b707eb2ca09dcfdfabb3e403697cb0f2bf91efeea37fafef396"
+  "seed_sha": "fc1763aa8f40cff0c445ba75e00b5556e45c9a0deb227e326f57b794736b2954"
  }
 }
