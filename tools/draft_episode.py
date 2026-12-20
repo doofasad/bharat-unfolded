@@ -605,7 +605,12 @@ def parse_lines(text):
     if len(out) >= 8:
         print("writer: reply was not JSON, read it as a plain list of %d lines" % len(out))
         return out
-    raise SystemExit("FAIL: model reply is not a script. Raw reply:\n" + raw[:1200])
+    # A reply that is not a script is a writer problem, not a subject refusal: the episode must be
+    # retried on the next fire, not parked. Exit 75 is the infrastructure code the workflow reads as
+    # "try again", which is what the retry after a NO_CHANGE needs when the second reply comes back
+    # as prose - exactly what happened to 13-sardar-sarovar-dam on 20 Dec 2026.
+    print("FAIL: model reply is not a script. Raw reply:\n" + raw[:1200], file=sys.stderr)
+    raise SystemExit(75)
 
 
 def repairable_problem(problem):
