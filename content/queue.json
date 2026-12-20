@@ -466,13 +466,10 @@
   {
    "dir": "episodes/21-konkan-railway",
    "title": "Konkan Railway: 741 km Along the Sea | Bharat Unfolded #Shorts",
-   "status": "blocked",
+   "status": "proposed",
    "stages": {
     "proposed": "2026-12-09"
-   },
-   "reason": "Seed cannot compile: at most one fact may be a bare measurement or an administrative fact, has 2",
-   "blocked_at": "2026-12-19T18:27:18+05:30",
-   "blocked_stage": "proposed"
+   }
   },
   {
    "dir": "episodes/23-eastern-dfc",

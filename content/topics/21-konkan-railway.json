@@ -13,24 +13,6 @@
  "format": "E",
  "facts": [
   {
-   "claim": "The railway was built through 92 tunnels.",
-   "value": "92",
-   "unit": "tunnels",
-   "short": "92 tunnels",
-   "sources": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Konkan_Railway",
-     "publisher": "Wikipedia",
-     "quote": ""
-    },
-    {
-     "url": "https://konkanrailway.com/en/construction_challenge",
-     "publisher": "Konkan Railway Corporation",
-     "quote": ""
-    }
-   ]
-  },
-  {
    "claim": "Land for the line was taken from tens of thousands of families who had held it for generations.",
    "value": "",
    "unit": "",
@@ -62,6 +44,24 @@
     {
      "url": "https://www.aljazeera.com/news/2004/6/17/commuters-die-as-indian-train-derails",
      "publisher": "Al Jazeera",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The line was first surveyed in 1920 and the railway opened in 1998, seventy-eight years later.",
+   "value": "1998",
+   "unit": "",
+   "short": "1920 survey, 1998 opening",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Konkan_Railway",
+     "publisher": "Wikipedia",
+     "quote": "The first proposal was surveyed in 1920."
+    },
+    {
+     "url": "https://konkanrailway.com/en/construction_challenge",
+     "publisher": "Konkan Railway Corporation",
      "quote": ""
     }
    ]

@@ -12,19 +12,6 @@
   "parked": true,
   "seed_sha": "ed5409af2c9d22b04768403d1851605809939053337858ccd73d2186ea800a72"
  },
- "21-konkan-railway": {
-  "attempts": 1,
-  "first": "2026-12-19T18:27:18+05:30",
-  "history": [
-   {
-    "at": "2026-12-19T18:27:18+05:30",
-    "gate": "seed",
-    "reason": "at most one fact may be a bare measurement or an administrative fact, has 2"
-   }
-  ],
-  "parked": true,
-  "seed_sha": ""
- },
  "46-dholavira-reservoirs": {
   "attempts": 1,
   "first": "2026-12-14T10:39:14+05:30",
