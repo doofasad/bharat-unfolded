@@ -433,6 +433,21 @@ def writer_chain():
     return chain
 
 
+def _log_refusal(seed, change):
+    """Record a writer refusal so the pattern is visible rather than guessed at."""
+    import datetime
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "content", "writer_refusals.jsonl")
+    row = {"at": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
+           "slug": seed.get("slug", ""), "reason": "no_change after being shown the change",
+           "change": change}
+    try:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except OSError as exc:
+        print("refusal log skipped: %s" % exc, file=sys.stderr)
+
+
 def documented_change(seed):
     """The fact that states a before and an after, if the seed has one.
 
@@ -521,9 +536,14 @@ def ask_model(seed, feedback=None):
                 "The facts do document a change over time: %s. Build the nine lines around it and do "
                 "not reply %s." % (change, NO_CHANGE)))
             if again == [NO_CHANGE]:
-                print("Subject held: the writer refused twice, with the change named the second time.",
+                # The writer no longer decides whether a subject is buildable. It is logged here, with
+                # the change it was shown, so a week of these says whether the model is refusing good
+                # seeds; the run exits 75 (infrastructure) so the subject is retried on the next fire
+                # rather than parked as having no change.
+                _log_refusal(seed, change)
+                print("FAIL: the writer refused twice even with the change named (%s)" % change[:70],
                       file=sys.stderr)
-                raise SystemExit(76)
+                raise SystemExit(75)
             return again
         print("Subject held: supplied facts do not document a change over time.", file=sys.stderr)
         raise SystemExit(76)

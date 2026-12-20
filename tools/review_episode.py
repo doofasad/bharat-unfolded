@@ -68,7 +68,8 @@ FUNCTION_WORDS = {
 }
 MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "करोड़", "अरब")
 # What still holds an episode: factual accuracy, and the shape the renderer needs. Nothing else.
-HARD = ("structure", "unsupported_number", "vague_magnitude", "model:drift", "model:unsupported")
+HARD = ("structure", "unsupported_number", "vague_magnitude", "model:drift", "model:unsupported",
+        "model:no_change")
 # Recorded and shown, never holding. On 15 Dec 2026 the owner read a list of blocked episodes and said
 # "could you remove some stricter checks and let them run": these six were what was blocking them, and
 # they are judgements about taste and engagement, not about whether the video is true. The imagery and
@@ -157,6 +158,12 @@ SYSTEM = (
     "breaks the loop. Flag it once, on the last spoken line.\n"
     "  no_opening  the first line is a label, a title card or a neutral statement of what the thing is, "
     "rather than a question or something already wrong. Flag it once, on line 1.\n"
+    "  no_change   the script does not carry a change over time. Every episode must build on one: an "
+    "estimate and a later estimate, a plan and what was built, or a before and an after. For this "
+    "verdict you must say, in the why field, what the before is and what the after is, in one line. "
+    "If the script has no before and after, or its before and its after are the same thing, flag it "
+    "once on the line that should have carried the change. This is a hard fail: a story where nothing "
+    "changed is a specification sheet with a voice.\n"
     "  no_end_card a sign-off, a follow request or an outro card survives in the script: this channel "
     "ends on the story and lets the frame loop, so a closing line that addresses the viewer fails. "
     "Flag it once, on that line.\n"
