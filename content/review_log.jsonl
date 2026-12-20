@@ -87,3 +87,4 @@
 {"at": "2026-12-20T19:59:10+05:30", "episode": "67-milkmaid-vaccine", "attempt": 1, "score": 85, "verdict": "pass", "hard": [], "soft": {"dry_script": 15}, "model": "sarvam-105b"}
 {"at": "2026-12-20T20:05:02+05:30", "episode": "67-milkmaid-vaccine", "attempt": 2, "score": 69, "verdict": "pass", "hard": [], "soft": {"dry_script": 15, "model:spec": 8, "model:dry": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-20T20:07:21+05:30", "episode": "67-milkmaid-vaccine", "attempt": 3, "score": 69, "verdict": "pass", "hard": [], "soft": {"dry_script": 15, "model:spec": 8, "model:dry": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-20T20:22:52+05:30", "episode": "67-milkmaid-vaccine", "attempt": 4, "score": 85, "verdict": "pass", "hard": [], "soft": {"dry_script": 15}, "model": "sarvam-105b"}

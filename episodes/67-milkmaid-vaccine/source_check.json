@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-20T14:37:24Z",
+ "checked_at": "2026-12-20T14:52:55Z",
  "facts": [
   {
    "claim": "In 1796 the English doctor Edward Jenner took matter from a cowpox sore on the hand of Sarah Nelmes, a milkmaid, and put it into the arm of James Phipps, his gardener's 8-year-old son: the first patient of the first vaccine.",
@@ -66,6 +66,40 @@
      "url": "https://www.cdc.gov/smallpox/about/history.html",
      "outcome": "corroborated",
      "detail": "quote not found but figure is: 1980"
+    }
+   ]
+  },
+  {
+   "claim": "The word vaccine was coined from the Latin word for cow, vacca, because the first vaccine came from cowpox.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.who.int/news-room/spotlight/history-of-vaccination/a-brief-history-of-vaccination",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://circulatingnow.nlm.nih.gov/2018/08/07/edward-jenner-and-the-happy-immunity/",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "It was common belief in the 18th century that milkmaids who caught cowpox did not catch smallpox, and nobody knew why.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.lrb.co.uk/the-paper/v43/n03/steven-shapin/a-pox-on-the-poor",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1200696/",
+     "outcome": "corroborated",
+     "detail": "quote found"
     }
    ]
   }
