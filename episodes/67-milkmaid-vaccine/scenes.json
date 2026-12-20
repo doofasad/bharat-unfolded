@@ -1,0 +1,119 @@
+[
+ {
+  "photo": "Portrait of Edward Jenner, circa 1803 Wellcome M0004456.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Wellcome Collection (CC BY 4.0)"
+ },
+ {
+  "photo": "Edward Jenner vaccinating patients against smallpox Wellcome V0011069.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Wellcome Collection (CC BY 4.0)"
+ },
+ {
+  "photo": "The cow pock.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "Photo: James Gillray (Public domain)"
+ },
+ {
+  "photo": "Edward Jenner, 1798, titlepage. Wellcome M0005386.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "Photo: Wellcome Collection (CC BY 4.0)"
+ },
+ {
+  "photo": "A girl with Cow-Pox mange Wellcome L0033883.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Wellcome Collection (CC BY 4.0)"
+ },
+ {
+  "photo": "Portrait of Edward Jenner, circa 1803 Wellcome M0004456.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Wellcome Collection (CC BY 4.0)"
+ },
+ {
+  "photo": "Edward Jenner vaccinating patients against smallpox Wellcome V0011069.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "Photo: Wellcome Collection (CC BY 4.0)"
+ },
+ {
+  "photo": "The cow pock.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "Photo: James Gillray (Public domain)"
+ },
+ {
+  "photo": "Edward Jenner, 1798, titlepage. Wellcome M0005386.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Wellcome Collection (CC BY 4.0)"
+ }
+]

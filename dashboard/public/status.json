@@ -1,6 +1,19 @@
 {
   "episodes": [
     {
+      "slug": "67-milkmaid-vaccine",
+      "title": "A Milkmaid's Sore Ended Smallpox",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-20",
+        "written": "2026-12-20T19:46:13+05:30",
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
       "slug": "66-pigeon-hiss-cmb",
       "title": "The Pigeon Droppings That Proved the Universe Began",
       "status": "blocked",
@@ -44,19 +57,6 @@
       },
       "reason": "Seed does not document a change over time",
       "blocked_stage": "written"
-    },
-    {
-      "slug": "67-milkmaid-vaccine",
-      "title": "A Milkmaid's Sore Ended Smallpox",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-20",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
     },
     {
       "slug": "25-sela-tunnel",
