@@ -283,13 +283,20 @@ def code_checks(lines, facts, scenes, titles, folder=""):
         if len(lines) != de.GENERATOR_LINES:
             flag(0, "structure", "a generator script needs exactly %d lines (no sign-off), got %d"
                  % (de.GENERATOR_LINES, len(lines)))
+    elif _CL.EN:
+        # Owner's call, 20 Dec 2026: write it like a person telling a story, not a form. No nine-line
+        # shape, no fixed rhythm. The length band below still holds the 45 to 60 second cut, and the
+        # fact checks are untouched; only the count is free.
+        if not 6 <= len(lines) <= 16:
+            flag(0, "structure", "an English script runs 6 to 16 lines, got %d" % len(lines))
     elif not 9 <= len(lines) <= 10:
         flag(0, "structure", "needs 9 lines (10 if the closer sits alone), got %d" % len(lines))
     if lines and de.flat(lines[-1]) == de.flat(de.CLOSER):
         flag(len(lines), "no_end_card", "the script still ends on the series sign-off")
-    if lines and len(lines[0].strip()) > 60:
-        flag(1, "structure", "hook is %d characters, the limit is 60: %s"
-             % (len(lines[0].strip()), lines[0].strip()))
+    hook_limit = 90 if _CL.EN else 60
+    if lines and len(lines[0].strip()) > hook_limit:
+        flag(1, "structure", "hook is %d characters, the limit is %d: %s"
+             % (len(lines[0].strip()), hook_limit, lines[0].strip()))
     # The owner's six engagement rules, checked here where they can be checked without a model:
     # the opening, the closing question, and the loop that ties them together. The other three
     # (one fact, stake early, a picture every two seconds) need judgement and are in the rubric.
@@ -297,7 +304,9 @@ def code_checks(lines, facts, scenes, titles, folder=""):
     if spoken:
         first, last = lines[spoken[0]].strip(), lines[spoken[-1]].strip()
         wrong = ("बंद", "टूट", "गिर", "डूब", "खत्म", "रुक", "नहीं", "समस्या", "खतरा", "बचा", "खो")
-        if not first.endswith("?") and not any(w in first for w in wrong):
+        if _CL.EN:
+            pass   # an English episode may open mid-scene, on a line of dialogue, or on a statement
+        elif not first.endswith("?") and not any(w in first for w in wrong):
             flag(1, "no_opening", "line 1 is neither a question nor something already wrong: %s" % first)
         if "?" not in last:
             flag(len(lines), "no_loop", "the closing line does not return to the opening beat: %s" % last)

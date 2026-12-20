@@ -145,6 +145,16 @@ labels or markdown, and no end card."""
 # and replace the Hindi worked examples with English ones, because a Hindi example teaches a writer
 # to write Hindi.
 ENGLISH_BLOCK = """
+TELL IT LIKE A STORY (owner's call, 20 Dec 2026)
+Write this the way a person tells a story they enjoy, not the way a form gets filled. There is no
+template and no fixed number of lines. Vary the sentence length; a three-word line is allowed and
+often better. You may open in the middle of the scene, on a line of dialogue if the record has one,
+or on a question, and you may let the viewer work something out for themselves.
+Humour is allowed and wanted, and the funny thing here is true: a country doctor scratching a
+milkmaid's cowpox into a gardener's kid in 1796 to see what would happen, and it worked. Deadpan
+beats jokes. A joke may never add a fact: everything you say must still come from the numbered
+facts, and the whole script still has to run 720 to 950 characters so it cuts to 45 to 60 seconds.
+
 THE OPENING (owner's call, 20 Dec 2026)
 These are "interesting did-you-knows", so a did-you-know opener is allowed and wanted: open on the
 thing the viewer already knows and cares about, as a question or a did-you-know, so they lean in.
@@ -763,14 +773,18 @@ def check_lines(seed, lines):
             lines.append(CLOSER)
         else:
             lines.append(CLOSER)
-    want = (GENERATOR_LINES, GENERATOR_LINES) if generator else OLD_LINES
+    # English runs free-form (owner's call, 20 Dec 2026): no nine-line shape. Hindi keeps its own.
+    want = (GENERATOR_LINES, GENERATOR_LINES) if generator else ((6, 16) if CL.EN else OLD_LINES)
     if not want[0] <= len(lines) <= want[1]:
         if want[0] == want[1]:
             bad.append("a generator script needs exactly %d lines (no sign-off), got %d" % (want[0], len(lines)))
         else:
-            bad.append("needs 9 lines (10 if the closer sits on its own line), got %d" % len(lines))
-    if lines and len(lines[0].strip()) > 60:
-        bad.append("line 1 is %d characters, the hook limit is 60: %s" % (len(lines[0].strip()), lines[0].strip()))
+            bad.append("needs 6 to 16 lines, got %d" % len(lines) if CL.EN
+                       else "needs 9 lines (10 if the closer sits on its own line), got %d" % len(lines))
+    hook_limit = 90 if CL.EN else 60
+    if lines and len(lines[0].strip()) > hook_limit:
+        bad.append("line 1 is %d characters, the hook limit is %d: %s"
+                   % (len(lines[0].strip()), hook_limit, lines[0].strip()))
     if lines:
         first = lines[0].strip()
         # The brief asks for a question on line 1 (E2: "the first frame is a question, or something
