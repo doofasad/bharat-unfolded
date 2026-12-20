@@ -31,6 +31,19 @@
       "blocked_stage": "written"
     },
     {
+      "slug": "66-pigeon-hiss-cmb",
+      "title": "The Pigeon Droppings That Proved the Universe Began",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-20",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
       "slug": "25-sela-tunnel",
       "title": "Sela Tunnel: Built at 13,000 Feet",
       "status": "posted",
