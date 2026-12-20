@@ -31,11 +31,13 @@ LANG = _read()
 EN = LANG == "en"
 
 # The channel voice. Hindi is the Sarvam bulbul:v3 voice the channel has used since 15 Dec 2026.
-# English is bulbul:v4-flash, chosen because the same key serves it and the persona is an English
-# Indian speaker; the speaker itself is set by the owner after hearing the samples.
+# English is bulbul:v4-flash, speaker shubh_enhi_ads at pace 1.0: the owner heard two samples on
+# 20 Dec 2026 and picked this one, calling it great. Its slight Hinglish colour is a feature he
+# wants, not a defect to neutralise. Changing the speaker or the pace needs a new sample in his ear
+# first.
 VOICE = {
     "hi": {"model": "bulbul:v3", "speaker": "shubh", "language": "hi-IN", "tempo": 0.92},
-    "en": {"model": "bulbul:v4-flash", "speaker": "simran_en_customer", "language": "en-IN", "tempo": 1.0},
+    "en": {"model": "bulbul:v4-flash", "speaker": "shubh_enhi_ads", "language": "en-IN", "tempo": 1.0},
 }[LANG]
 
 # The caption face and starting size. Devanagari Bold cannot draw English; Noto Sans Bold cannot
