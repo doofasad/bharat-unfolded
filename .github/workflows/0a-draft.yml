@@ -18,6 +18,9 @@ on:
       episode:
         description: 'Optional proposed episode slug; blank picks the next Wabi seed'
         default: ''
+      writer:
+        description: 'Optional writer to force: gemini or groq. Blank uses the approved chain.'
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -76,6 +79,7 @@ jobs:
         if: steps.pick.outputs.episode != ''
         env:
           EP: ${{ steps.pick.outputs.episode }}
+          WRITER_PROVIDER: ${{ inputs.writer }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
