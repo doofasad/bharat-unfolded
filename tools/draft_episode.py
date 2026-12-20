@@ -752,7 +752,10 @@ def check_lines(seed, lines):
     # The closer goes on before the line count is checked. It used to go on after, so a writer that
     # returned the eight narration lines the prompt asks for was rejected for having eight lines and
     # then had the closer appended anyway: no writer could ever pass that order.
-    if lines and not generator:
+    # The closer is a Hindi end card. The English channel ends on the story and lets the frame loop,
+    # and build.py already drops the end card from the timeline, so appending it to an English script
+    # only puts Devanagari in a script an English voice has to read.
+    if lines and not generator and not CL.EN:
         if lines[-1] == CLOSER:
             pass
         elif CLOSER in lines:
