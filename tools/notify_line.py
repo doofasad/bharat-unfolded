@@ -310,11 +310,22 @@ def keyboard_for(status, directory):
     return {"inline_keyboard": rows}
 
 
+# The owner's notification policy, 20 Dec 2026: one message a day per episode outcome, and nothing
+# else. Posted, with the title and the link. Or missed, with the reason in one clause. No retry lines,
+# no "dispatching the poster", no gate names, no HTTP codes, no "retry 1 of 3". A run that fails and
+# recovers inside the hour reaches him as the post, or as nothing at all.
+QUIET_STATUSES = ("retry", "queued", "failed")
+
+
 def main():
     status = arg("--status")
     if status not in ICON:
         print(__doc__)
         return 2
+    if status in QUIET_STATUSES:
+        print("quiet: %s is not an outcome, so no message is sent (policy of 20 Dec 2026)" % status,
+              file=sys.stderr)
+        return 0
     text = line_for(status, arg("--dir"), arg("--reason"),
                     arg("--attempt"), arg("--max"), int(arg("--retries", "0") or 0), arg("--posts-on"))
     print(text)
