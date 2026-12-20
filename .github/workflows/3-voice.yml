@@ -28,7 +28,8 @@ jobs:
       - name: Commit audio
         run: |
           git config user.email "actions@github.com"; git config user.name "pipeline"
-          git add "episodes/${{ inputs.episode }}/audio" "episodes/${{ inputs.episode }}/durs.json"
+          git add "episodes/${{ inputs.episode }}/audio" "episodes/${{ inputs.episode }}/durs.json" \
+                  "episodes/${{ inputs.episode }}/voice_manifest.json" content/usage.jsonl
           git commit -m "voice for ${{ inputs.episode }}" || echo "nothing new"
           bash tools/push_retry.sh
       # The dashboard reads the queue, so a stage that is not stamped is invisible there.
