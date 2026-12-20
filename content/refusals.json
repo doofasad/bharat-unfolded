@@ -226,16 +226,21 @@
   "seed_sha": "fc1763aa8f40cff0c445ba75e00b5556e45c9a0deb227e326f57b794736b2954"
  },
  "67-milkmaid-vaccine": {
-  "attempts": 1,
+  "attempts": 2,
   "first": "2026-12-20T19:46:15+05:30",
   "history": [
    {
     "at": "2026-12-20T19:46:15+05:30",
     "gate": "validate",
     "reason": "Script broke a format or length rule"
+   },
+   {
+    "at": "2026-12-20T19:49:28+05:30",
+    "gate": "sources",
+    "reason": "A fact rests on fewer than two publishers"
    }
   ],
-  "parked": false,
+  "parked": true,
   "seed_sha": "f457b6dcf8d7f7e93a7bdc9d398e2617bb7c5d80589c4ae8e8d08bf46bbb5e2d"
  }
 }
