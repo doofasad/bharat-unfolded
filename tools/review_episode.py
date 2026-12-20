@@ -327,7 +327,11 @@ def code_checks(lines, facts, scenes, titles, folder=""):
         for run in LATIN_RUN.findall(line):
             words = run.split()
             if len(words) >= 2 and any(w.lower() in FUNCTION_WORDS for w in words):
-                flag(i, "mixed_language", "English grammar inside the Hindi line (%s): %s" % (run, line))
+                if not _CL.EN:
+                    # In English every line is English, so this detector flags all of them: it cost
+                    # the first English draft 10 points on 20 Dec 2026. The model's language
+                    # criterion, inverted for English above, is what catches Hindi left in.
+                    flag(i, "mixed_language", "English grammar inside the Hindi line (%s): %s" % (run, line))
                 break
     spec = spec_lines(lines)
     if len(spec) >= 2:
