@@ -13,7 +13,7 @@
  "format": "E",
  "facts": [
   {
-   "claim": "In 1964, at Bell Labs in Holmdel, New Jersey, Arno Penzias and Robert Wilson kept picking up a faint steady hiss in their big horn antenna and could not get rid of it.",
+   "claim": "In 1964, at Bell Labs in Holmdel, New Jersey, Arno Penzias and Robert Wilson could not get rid of a faint steady hiss in their big horn antenna, however much they checked the equipment.",
    "value": "1964",
    "unit": "year",
    "short": "1964, a hiss they could not place",
@@ -31,7 +31,7 @@
    ]
   },
   {
-   "claim": "Two pigeons had nested inside the horn. The pair trapped the birds and spent hours washing the droppings off the antenna, and the hiss was still there.",
+   "claim": "Two pigeons had nested inside the horn, so the pair trapped the birds and spent hours washing the droppings off the antenna, and the hiss was still there: the pigeons could not be the cause.",
    "value": "",
    "unit": "",
    "short": "the pigeons were not the cause",
@@ -49,7 +49,7 @@
    ]
   },
   {
-   "claim": "The noise came from every direction in the sky, equally, day and night, which is what Princeton physicist Robert Dicke was looking for: the leftover glow of a hot, dense early universe.",
+   "claim": "Every attempt to blame the instrument failed. The noise came from every direction in the sky, equally, day and night, which is what Princeton physicist Robert Dicke had predicted the leftover glow of a hot early universe would look like.",
    "value": "",
    "unit": "",
    "short": "the same in every direction",
