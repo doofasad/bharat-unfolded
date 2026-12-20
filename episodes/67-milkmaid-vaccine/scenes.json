@@ -1,6 +1,6 @@
 [
  {
-  "photo": "Edward Jenner vaccinating patients against smallpox Wellcome V0011069.jpg",
+  "photo": "Dr Jenner performing his first vaccination, 1796 Wellcome M0000144.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.18,
@@ -14,7 +14,7 @@
   "motion": "in"
  },
  {
-  "photo": "Edward Jenner vaccinating patients against smallpox Wellcome V0011069.jpg",
+  "photo": "Dr Jenner performing his first vaccination, 1796 Wellcome M0000144.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.18,
@@ -28,7 +28,7 @@
   "motion": "left"
  },
  {
-  "photo": "Edward Jenner vaccinating patients against smallpox Wellcome V0011069.jpg",
+  "photo": "Dr Jenner performing his first vaccination, 1796 Wellcome M0000144.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.18,
@@ -42,7 +42,7 @@
   "motion": "out"
  },
  {
-  "photo": "Portrait of Edward Jenner, circa 1803 Wellcome M0004456.jpg",
+  "photo": "Dr Jenner performing his first vaccination, 1796 Wellcome M0000144.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.18,
@@ -56,7 +56,7 @@
   "motion": "in"
  },
  {
-  "photo": "Portrait of Edward Jenner, circa 1803 Wellcome M0004456.jpg",
+  "photo": "Dr Jenner performing his first vaccination, 1796 Wellcome M0000144.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.18,
@@ -67,7 +67,7 @@
   },
   "dim": 45,
   "credit": "Photo: Wellcome Collection (CC BY 4.0)",
-  "motion": "out"
+  "motion": "left"
  },
  {
   "photo": "The cow pock.jpg",

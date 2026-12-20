@@ -112,7 +112,7 @@ def caption(img,I,t):
     sp=D[I]-0.3; tot=max(1,len(wins)); step=sp/tot
     idx=min(len(wins)-1, int(max(0.0,t)/step))
     cur=wins[idx]
-    f=F(60*K); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
+    f=F(44*K); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
     def lay(words):
         ws=[tmp.textlength(x,font=f) for x in words]; sw=tmp.textlength(" ",font=f)
         return ws, sw, sum(ws)+sw*(len(words)-1)
@@ -125,9 +125,12 @@ def caption(img,I,t):
             if t1<=W-px(160) and t2<=W-px(160) and (best is None or abs(t1-t2)<best[0]): best=(abs(t1-t2),k)
         if best: lines=[cur[:best[1]],cur[best[1]:]]
     lws=[lay(l)[2] for l in lines]
-    bw=min(max(lws)+px(56),W-px(60)); x0=(W-bw)/2; y=px(1262); bh=px(84) if len(lines)==1 else px(160)
-    # No band behind the words: a soft shadow instead, so the photograph stays visible.
+    bw=min(max(lws)+px(56),W-px(60)); x0=(W-bw)/2; y=px(1180); bh=px(84) if len(lines)==1 else px(160)
+    # His spec, 20 Dec 2026: yellow on a fifty percent black band, around 42px, clear of the Shorts
+    # buttons in the bottom third. The band replaces the shadow, which was unreadable on the busy
+    # 1802 cartoon.
     ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov)
+    dd.rounded_rectangle((x0,y-px(16),x0+bw,y+bh-px(16)),px(18),fill=(0,0,0,128))
     for li,l in enumerate(lines):
         ws,sw,_=lay(l); x=(W-lws[li])/2
         for wd,w in zip(l,ws):
