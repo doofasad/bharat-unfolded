@@ -2,6 +2,8 @@
 rendered to WebM by the hyperframes CLI (npm i hyperframes, needs Chrome).
 Overlay types: bars, counters, pills, title, stamp, route, join, reveal, diagram.
 Run: python3 tools/render/overlays.py episodes/NN   (writes build/ovI/ + ovI.webm)"""
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import channel_locale as CL
 import json, os, shutil, subprocess, sys
 import spec as SP
