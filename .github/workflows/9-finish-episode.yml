@@ -1,0 +1,47 @@
+name: 9-finish-episode
+
+# Run the rest of the draft chain on a script that already exists: review, revise, sources, photos,
+# spelling, then commit the reviewed episode. It exists because the writer is the expensive, flaky
+# part and a good script should not be thrown away because a later gate failed for an unrelated
+# reason. 0a-draft's own sequence is copied here deliberately, so the gates are the same ones.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'episode folder with a script.json already in it'
+        required: true
+        default: 'episodes/67-milkmaid-vaccine'
+permissions:
+  contents: write
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 20}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Review, validate sources and fetch photos
+        env:
+          EP: ${{ inputs.episode }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -f "$EP/script.json" || { echo "no script in $EP" >&2; exit 1; }
+          python3 tools/validate.py "$EP"
+          for attempt in 1 2 3; do
+            rc=0
+            python3 tools/review_episode.py "$EP" || rc=$?
+            if [ "$rc" -eq 0 ]; then break; fi
+            if [ "$rc" -eq 2 ]; then echo "reviewer unavailable" >&2; exit "$rc"; fi
+            if [ "$attempt" -eq 3 ]; then exit "$rc"; fi
+            python3 tools/revise_episode.py "$EP" || exit $?
+          done
+          python3 tools/verify_sources.py "$EP"
+          python3 tools/fetch_photos.py "$EP"
+          python3 tools/spell_check.py "$EP" --hard
+          bash tools/checkpoint.sh "$EP" reviewed
+          git add -A "$EP" content/queue.json content/review_log.jsonl 2>/dev/null || git add -A "$EP"
+          bash tools/persist_git.sh "reviewed: $EP" || echo 'checkpoint not pushed' >> "$GITHUB_STEP_SUMMARY"
