@@ -145,6 +145,12 @@ labels or markdown, and no end card."""
 # and replace the Hindi worked examples with English ones, because a Hindi example teaches a writer
 # to write Hindi.
 ENGLISH_BLOCK = """
+NO NAMES, NO YEARS (owner's call, 20 Dec 2026)
+Tell the story without a single personal name, place name or year. "A milkmaid", "a country doctor",
+"the gardener's boy", "a disease from a cow": that is the register. The dates and the names stay in
+the facts for sourcing and never reach a line. If a fact cannot be told without a name, tell it a
+different way or leave it out. A script with a year or a personal name in it fails the build.
+
 TELL IT LIKE A STORY (owner's call, 20 Dec 2026)
 Write this the way a person tells a story they enjoy, not the way a form gets filled. There is no
 template and no fixed number of lines. Vary the sentence length; a three-word line is allowed and

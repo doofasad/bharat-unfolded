@@ -83,6 +83,24 @@
      "quote": "After a global eradication campaign that lasted more than 20 years, the 33rd World Health Assembly declares the world free of smallpox in 1980."
     }
    ]
+  },
+  {
+   "claim": "The word vaccine was coined from the Latin word for cow, vacca, because the first vaccine came from cowpox.",
+   "value": "",
+   "unit": "",
+   "short": "vaccine, from vacca, cow",
+   "sources": [
+    {
+     "url": "https://www.who.int/news-room/spotlight/history-of-vaccination/a-brief-history-of-vaccination",
+     "publisher": "WHO",
+     "quote": "The term 'vaccine' is later coined, taken from the Latin word for cow, vacca."
+    },
+    {
+     "url": "https://circulatingnow.nlm.nih.gov/2018/08/07/edward-jenner-and-the-happy-immunity/",
+     "publisher": "US National Library of Medicine",
+     "quote": "this procedure of immunization through inoculation was introduced and named “vaccination”—derived from the Latin word for cow, “ vacca.”"
+    }
+   ]
   }
  ],
  "photos": [
