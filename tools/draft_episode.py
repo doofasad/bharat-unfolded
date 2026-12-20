@@ -433,6 +433,21 @@ def writer_chain():
     return chain
 
 
+def documented_change(seed):
+    """The fact that states a before and an after, if the seed has one.
+
+    Two distinct years in one claim is the shape of it: a survey and an opening, a start and a
+    completion, one estimate and a later one. This is a fact about the seed, so it is checked here
+    rather than left to a model's judgement.
+    """
+    for f in seed.get("facts") or []:
+        claim = f.get("claim", "")
+        years = set(re.findall(r"\b(1[89]\d\d|20\d\d)\b", claim))
+        if len(years) >= 2:
+            return claim
+    return ""
+
+
 def ask_model(seed, feedback=None):
     fake = os.environ.get("FAKE_LINES")
     if fake:
@@ -492,6 +507,24 @@ def ask_model(seed, feedback=None):
         raise SystemExit(75)
     lines = parse_lines(text)
     if lines == [NO_CHANGE]:
+        # The writer is asked to judge whether the facts document a change, and between 17 and 20 Dec
+        # 2026 it answered NO_CHANGE for three subjects whose facts state a before and an after in
+        # words - Konkan Railway surveyed in 1920 and opened in 1998, Sardar Sarovar started in 1961
+        # and full in 2017. Whether the seed carries a change is a fact about the seed, so it is
+        # decided here in code, not asked of the model. When the seed has one, the writer is told to
+        # draft once more with it named; a second refusal is recorded as the writer's failure rather
+        # than as the subject having no change.
+        change = documented_change(seed)
+        if change and not feedback:
+            print("writer said NO_CHANGE; the seed does document a change (%s) - asking once more" % change[:80])
+            again = ask_model(seed, feedback=(
+                "The facts do document a change over time: %s. Build the nine lines around it and do "
+                "not reply %s." % (change, NO_CHANGE)))
+            if again == [NO_CHANGE]:
+                print("Subject held: the writer refused twice, with the change named the second time.",
+                      file=sys.stderr)
+                raise SystemExit(76)
+            return again
         print("Subject held: supplied facts do not document a change over time.", file=sys.stderr)
         raise SystemExit(76)
     return lines

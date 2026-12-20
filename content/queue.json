@@ -438,14 +438,11 @@
   {
    "dir": "episodes/13-sardar-sarovar-dam",
    "title": "Sardar Sarovar Dam: Watering a State Through Canals | Bharat Unfolded #Shorts",
-   "status": "blocked",
+   "status": "proposed",
    "stages": {
     "proposed": "2026-12-09",
     "written": "2026-12-18T19:16:32+05:30"
-   },
-   "reason": "Seed does not document a change over time",
-   "blocked_at": "2026-12-20T09:57:45+05:30",
-   "blocked_stage": "written"
+   }
   },
   {
    "dir": "episodes/16-kaleshwaram",
@@ -466,13 +463,10 @@
   {
    "dir": "episodes/21-konkan-railway",
    "title": "Konkan Railway: 741 km Along the Sea | Bharat Unfolded #Shorts",
-   "status": "blocked",
+   "status": "proposed",
    "stages": {
     "proposed": "2026-12-09"
-   },
-   "reason": "Seed does not document a change over time",
-   "blocked_at": "2026-12-20T18:51:50+05:30",
-   "blocked_stage": "written"
+   }
   },
   {
    "dir": "episodes/23-eastern-dfc",
