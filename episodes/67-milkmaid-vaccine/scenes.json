@@ -80,7 +80,7 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Wellcome Collection (CC BY 4.0)",
+  "credit": "Photo: James Gillray (Public domain)",
   "motion": "in",
   "crop": [
    0.0,
@@ -100,7 +100,7 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Wellcome Collection (CC BY 4.0)",
+  "credit": "Photo: James Gillray (Public domain)",
   "motion": "right",
   "crop": [
    0.0,
@@ -120,7 +120,7 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Wellcome Collection (CC BY 4.0)",
+  "credit": "Photo: James Gillray (Public domain)",
   "motion": "out",
   "crop": [
    0.0,
