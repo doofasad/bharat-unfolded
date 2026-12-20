@@ -77,6 +77,12 @@ actual spending, an inauguration into completion, or a narrower fact into a broa
 planned versus built, or before versus after. If there is no documented change, even in the
 source quotes, do not draft. Reply with exactly ["{NO_CHANGE}"] so the workflow can flag the
 seed instead. A date on its own is not a change over time.
+   A fact that states two points in time and what was true at each - surveyed in one year and
+   opened in another, planned for one date and finished at another, one figure and then a later
+   figure - IS the documented change. Three subjects were refused on 17-20 Dec 2026 while carrying
+   exactly that kind of fact (a 1920 survey against a 1998 opening, a 1961 start against a 2017
+   completion). Do not answer NO_CHANGE when a fact of that shape is present: draft, and let the
+   change be the spine of the script.
 4. Before writing any number, identify its named fact (F1, F2, and so on). It must match
 that fact's quantity, unit, event, actor and time. The numbers for a contrast may come from
 two identified facts. Do not put those labels in the narration. Use digits, at most two
