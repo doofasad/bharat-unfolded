@@ -1,0 +1,130 @@
+{
+ "slug": "67-milkmaid-vaccine",
+ "title": "A Milkmaid's Sore Ended Smallpox | Bharat Unfolded #Shorts",
+ "title_main": "The milkmaid's sore",
+ "title_sub": "Berkeley, England",
+ "angle": "A disease that killed three in ten, ended by a sore on a milkmaid's hand",
+ "change_over_time": {
+  "before": "Smallpox killed three out of every ten people who caught it, and nobody could stop it",
+  "after": "A vaccine grown from a milkmaid's cowpox sore, and by 1980 the disease was gone from the world",
+  "duration": "1796 to 1980"
+ },
+ "stamp": "1796",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "In 1796 the English doctor Edward Jenner took matter from a cowpox sore on the hand of Sarah Nelmes, a milkmaid, and put it into the arm of James Phipps, his gardener's 8-year-old son: the first patient of the first vaccine.",
+   "value": "1796",
+   "unit": "year",
+   "short": "a milkmaid's sore, a gardener's boy",
+   "sources": [
+    {
+     "url": "https://www.cdc.gov/smallpox/about/history.html",
+     "publisher": "CDC",
+     "quote": "To test his theory, Dr. Jenner took material from a cowpox sore on milkmaid Sarah Nelmes' hand and inoculated it into the arm of James Phipps, the 8-year-old son of Jenner's gardener."
+    },
+    {
+     "url": "https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination",
+     "publisher": "WHO",
+     "quote": "Dr Edward Jenner inoculated 8-year-old James Phipps with matter from a cowpox sore on the hand of Sarah Nelmes, a local milkmaid."
+    }
+   ]
+  },
+  {
+   "claim": "Months later Jenner exposed Phipps to smallpox again and again, and the boy never fell ill, so the risk was gone.",
+   "value": "",
+   "unit": "",
+   "short": "the boy never fell ill",
+   "sources": [
+    {
+     "url": "https://www.cdc.gov/smallpox/about/history.html",
+     "publisher": "CDC",
+     "quote": "Months later, Jenner exposed Phipps several times to variola virus, but Phipps never developed smallpox."
+    },
+    {
+     "url": "https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination",
+     "publisher": "WHO",
+     "quote": "Two months later, in July 1796, Jenner took matter from a human smallpox sore and inoculated Phipps with it to test his resistance. Phipps remained in perfect health."
+    }
+   ]
+  },
+  {
+   "claim": "Smallpox killed on average 3 out of every 10 people who caught it, and the ones who lived were usually scarred for life.",
+   "value": "3",
+   "unit": "in 10 died",
+   "short": "3 in 10 died",
+   "sources": [
+    {
+     "url": "https://www.cdc.gov/smallpox/about/history.html",
+     "publisher": "CDC",
+     "quote": "Smallpox was a terrible disease. On average, 3 out of every 10 people who got it died. People who survived usually had scars, which were sometimes severe."
+    },
+    {
+     "url": "https://www.who.int/health-topics/smallpox",
+     "publisher": "WHO",
+     "quote": "Smallpox was fatal in up to 30% of cases."
+    }
+   ]
+  },
+  {
+   "claim": "The last known natural case was in Somalia in 1977, and in 1980 the World Health Organization declared smallpox eradicated, the only human disease to be eradicated so far.",
+   "value": "1980",
+   "unit": "year",
+   "short": "eradicated in 1980",
+   "sources": [
+    {
+     "url": "https://www.who.int/health-topics/smallpox",
+     "publisher": "WHO",
+     "quote": "The last known natural case was in Somalia in 1977. In 1980 WHO declared smallpox eradicated - the only infectious disease to achieve this distinction."
+    },
+    {
+     "url": "https://www.cdc.gov/smallpox/about/history.html",
+     "publisher": "CDC",
+     "quote": "After a global eradication campaign that lasted more than 20 years, the 33rd World Health Assembly declares the world free of smallpox in 1980."
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "Portrait of Edward Jenner, circa 1803 Wellcome M0004456.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Edward_Jenner,_circa_1803_Wellcome_M0004456.jpg",
+   "author": "Wellcome Collection",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Edward Jenner vaccinating patients against smallpox Wellcome V0011069.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Edward_Jenner_vaccinating_patients_against_smallpox_Wellcome_V0011069.jpg",
+   "author": "Wellcome Collection",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "The cow pock.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_cow_pock.jpg",
+   "author": "James Gillray",
+   "licence": "Public domain",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Edward Jenner, 1798, titlepage. Wellcome M0005386.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Edward_Jenner,_1798,_titlepage._Wellcome_M0005386.jpg",
+   "author": "Wellcome Collection",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "A girl with Cow-Pox mange Wellcome L0033883.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_girl_with_Cow-Pox_mange_Wellcome_L0033883.jpg",
+   "author": "Wellcome Collection",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
