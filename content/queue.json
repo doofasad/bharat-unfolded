@@ -805,9 +805,10 @@
    "status": "proposed",
    "stages": {
     "proposed": "2026-12-20",
-    "written": "2026-12-20T20:04:58+05:30"
+    "written": "2026-12-20T20:04:58+05:30",
+    "reviewed": "2026-12-20T20:05:30+05:30"
    },
-   "approved_script_sha256": "3b9b6bb94d1040a73e4c29935d9c41d3d839c78155ae4a75dbce5dce76d8a6f1"
+   "approved_script_sha256": "72bd58bb01ff0102650eae2e985f873692c1d12bdaffac1eb4918e1a7dd256e5"
   }
  ]
 }
