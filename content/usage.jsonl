@@ -604,3 +604,14 @@
 {"kind": "reviewer_chat", "provider": "sarvam", "model": "sarvam-105b", "usage": {"prompt_tokens": 2570, "completion_tokens": 381, "total_tokens": 2951, "prompt_tokens_details": {"cached_tokens": 2336}, "completion_tokens_details": {"reasoning_tokens": 0}}, "at": "2026-12-20T20:05:02+05:30"}
 {"kind": "reviewer_chat", "provider": "sarvam", "model": "sarvam-105b", "usage": {"prompt_tokens": 2614, "completion_tokens": 347, "total_tokens": 2961, "prompt_tokens_details": {"cached_tokens": 2336}, "completion_tokens_details": {"reasoning_tokens": 0}}, "at": "2026-12-20T20:07:21+05:30"}
 {"kind": "reviewer_chat", "provider": "sarvam", "model": "sarvam-105b", "usage": {"prompt_tokens": 2702, "completion_tokens": 500, "total_tokens": 3202, "prompt_tokens_details": {"cached_tokens": 2368}, "completion_tokens_details": {"reasoning_tokens": 0}}, "at": "2026-12-20T20:22:52+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 41, "at": "2026-12-20T20:24:59+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 63, "at": "2026-12-20T20:25:01+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 92, "at": "2026-12-20T20:25:03+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 72, "at": "2026-12-20T20:25:05+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 94, "at": "2026-12-20T20:25:08+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 85, "at": "2026-12-20T20:25:10+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 76, "at": "2026-12-20T20:25:12+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 55, "at": "2026-12-20T20:25:14+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 41, "at": "2026-12-20T20:25:16+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 56, "at": "2026-12-20T20:25:18+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 84, "at": "2026-12-20T20:25:20+05:30"}

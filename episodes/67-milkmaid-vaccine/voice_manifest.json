@@ -1,0 +1,77 @@
+{
+ "settings": {
+  "model": "bulbul:v4-flash",
+  "speaker": "shubh_enhi_ads",
+  "language": "en-IN",
+  "tempo": 1.0,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "A milkmaid had a cowpox sore on her hand.",
+   "duration": 2.954,
+   "kind": "narration",
+   "sha256": "2c35f8c815308c903e16f100d79f1bf8678e0727395c295237137ac80b77fe4d"
+  },
+  {
+   "text": "Everyone knew milkmaids never caught smallpox. Nobody knew why.",
+   "duration": 3.994,
+   "kind": "narration",
+   "sha256": "3b7f2275aebbd209f4a49ab7af27525ae5d73e3bb0d63fa440887315a545f244"
+  },
+  {
+   "text": "Smallpox was the thing to avoid. It killed three people in ten and scarred most of the rest.",
+   "duration": 5.752,
+   "kind": "narration",
+   "sha256": "da406df771976140e9fe0dccc3a1424b4733749d4bf239941769d0eab00c1af1"
+  },
+  {
+   "text": "A country doctor decided to find out why. He took matter from that sore.",
+   "duration": 3.75,
+   "kind": "narration",
+   "sha256": "5ceae175ccdfe4c9b8a3a7b5bfe70ec470e60234b8ca77ba8fdfacd7494cbb3f"
+  },
+  {
+   "text": "Then he scratched it into the arm of a child. The gardener's boy, eight years old. On purpose.",
+   "duration": 5.506,
+   "kind": "narration",
+   "sha256": "77f4b323e292f840a2882eff803f507986a4acafd652da2b53bdc8c56c79b562"
+  },
+  {
+   "text": "Months later he exposed the boy to smallpox. Again and again. The boy never got sick.",
+   "duration": 5.417,
+   "kind": "narration",
+   "sha256": "9556825969f2577428dcbdd70f4fa975364656f615ebed48bc4e48cc2b1b5b7a"
+  },
+  {
+   "text": "A disease from a cow had made a child immune to the worst killer of the age.",
+   "duration": 4.23,
+   "kind": "narration",
+   "sha256": "846b0c7b17666f3bc84f4408787c56cd60bc3cbe7591042636c5f7fb832b16fb"
+  },
+  {
+   "text": "He called it vaccination, after the Latin word for cow.",
+   "duration": 3.186,
+   "kind": "narration",
+   "sha256": "3d7113aa36e5e04fc17243f8946d999a9adaf783ec98b7516f40bd034131245a"
+  },
+  {
+   "text": "The last natural case anywhere was found.",
+   "duration": 2.715,
+   "kind": "narration",
+   "sha256": "8ac22bb6f642d3839674f80efaade5a5590871f1f0e9d5acc31236852c943ef7"
+  },
+  {
+   "text": "Not long after, the world was declared free of smallpox.",
+   "duration": 3.106,
+   "kind": "narration",
+   "sha256": "84434d6b662b60985692166fedf7bacbd42511402353b0c39b2d0f3f8acd9a5d"
+  },
+  {
+   "text": "The only human disease we have ever wiped out, and it started on a milkmaid's hands.",
+   "duration": 4.634,
+   "kind": "narration",
+   "sha256": "5caad1051a11150d887e2ad36b05c50253f02d64e5b0f4beb85739a45968e2a7"
+  }
+ ]
+}
