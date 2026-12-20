@@ -576,21 +576,23 @@ def ask_model(seed, feedback=None):
         # draft once more with it named; a second refusal is recorded as the writer's failure rather
         # than as the subject having no change.
         change = documented_change(seed)
-        if change and not feedback:
-            print("writer said NO_CHANGE; the seed does document a change (%s) - asking once more" % change[:80])
-            again = ask_model(seed, feedback=(
-                "The facts do document a change over time: %s. Build the nine lines around it and do "
-                "not reply %s." % (change, NO_CHANGE)))
-            if again == [NO_CHANGE]:
-                # The writer no longer decides whether a subject is buildable. It is logged here, with
-                # the change it was shown, so a week of these says whether the model is refusing good
-                # seeds; the run exits 75 (infrastructure) so the subject is retried on the next fire
-                # rather than parked as having no change.
-                _log_refusal(seed, change)
-                print("FAIL: the writer refused twice even with the change named (%s)" % change[:70],
-                      file=sys.stderr)
-                raise SystemExit(75)
-            return again
+        if change:
+            if not feedback:
+                print("writer said NO_CHANGE; the seed does document a change (%s) - asking once more" % change[:80])
+                again = ask_model(seed, feedback=(
+                    "The facts do document a change over time: %s. Build the nine lines around it and do "
+                    "not reply %s." % (change, NO_CHANGE)))
+                return again
+            # The second refusal, with the change named, is the writer's failure and not the subject's.
+            # It is logged with the change it was shown, so a week of these says whether the model is
+            # refusing good seeds; the run exits 75 (infrastructure) so the subject is retried on the
+            # next fire rather than parked as having no change. On 20 Dec 2026 the recursive ask fell
+            # through to the held branch instead and parked 66-pigeon-hiss-cmb as a no-change subject
+            # while its facts stated 1964 and 1978 in one line.
+            _log_refusal(seed, change)
+            print("FAIL: the writer refused twice even with the change named (%s)" % change[:70],
+                  file=sys.stderr)
+            raise SystemExit(75)
         print("Subject held: supplied facts do not document a change over time.", file=sys.stderr)
         raise SystemExit(76)
     return lines
