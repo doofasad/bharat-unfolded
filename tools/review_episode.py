@@ -44,6 +44,7 @@ Env:   SARVAM_API_KEY      the model pass (without it the run stops with exit 2)
        REVIEW_OFFLINE=1   code checks only, for local work
 Exit:  0 pass (score 60 or more, no hard flag), 1 fail, 2 the reviewer itself could not run
 """
+import channel_locale as _CL  # noqa: E402  - the channel's language, needed by code_checks
 import datetime
 import hashlib
 import json
@@ -587,8 +588,6 @@ def main():
     return 0 if passed else 1
 
 
-if __name__ == "__main__":
-    sys.exit(main())
 
 # English channel, from 20 Dec 2026. The two criteria that are about language say the opposite thing
 # in English: the risk is Hindi left in or a sentence that reads as a translation, and the voice is
@@ -609,3 +608,7 @@ if _CL.EN:
                  "the line will be read aloud by an English text-to-speech voice: flag a name the voice is "
                  "likely to mangle, an unusual transliteration, a word that has to be guessed at, or a "
                  "number written in a way that will be read wrong. Ordinary English is fine."))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
