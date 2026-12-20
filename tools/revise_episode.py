@@ -59,7 +59,7 @@ def main():
                     "only the flagged lines.")
     feedback = (notes + ". Rewrite all nine lines and fix every one of these points. Line 1 must not be a "
                 "question and must not open with क्या: make it a statement under 60 characters. Keep every "
-                "figure and date exactly as the facts give it. The whole script must be 450 to 750 "
+                "figure and date exactly as the facts give it. The whole script must be 720 to 950 "
                 "characters, so make each fact line 45 to 80 characters long; a script under 450 is "
                 "rejected.")
     seed = {
