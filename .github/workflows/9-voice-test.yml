@@ -1,0 +1,57 @@
+name: 9 voice test
+
+# Manual only. Speaks two sentences of English through Sarvam Bulbul v4 Flash so the owner can hear
+# the voice before any English episode is built. Nothing here touches the channel or the queue.
+on:
+  workflow_dispatch:
+    inputs:
+      speakers:
+        description: Comma-separated speaker ids to try
+        required: false
+        default: simran_en_customer,shubh_enhi_ads
+
+permissions:
+  contents: read
+
+jobs:
+  speak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Speak the two sentences
+        env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          SPEAKERS: ${{ inputs.speakers }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          python3 - <<'PY'
+          import base64, json, os, urllib.request, urllib.error
+          text = ("Nineteen sixty-one: a dam starts rising across the Narmada. "
+                  "Fifty years later, the water reaches a height no engineer had planned for.")
+          print(f"characters: {len(text)}")
+          print(f"cost at Rs 2.00 per 1000 chars: Rs {len(text)/1000*2.0:.2f}")
+          for sp in [s.strip() for s in os.environ["SPEAKERS"].split(",") if s.strip()]:
+              body = json.dumps({"text": text, "language_code": "en-IN", "speaker": sp,
+                                 "model": "bulbul:v4-flash", "pace": 1.0,
+                                 "speech_sample_rate": 48000}).encode()
+              req = urllib.request.Request("https://api.sarvam.ai/text-to-speech", data=body,
+                  headers={"api-subscription-key": os.environ["SARVAM_API_KEY"],
+                           "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=120) as r:
+                      data = json.load(r)
+              except urllib.error.HTTPError as e:
+                  print(f"{sp}: HTTP {e.code} {e.read().decode()[:3000]}")
+                  continue
+              audio = base64.b64decode(data["audios"][0])
+              path = f"out/{sp}.wav"
+              open(path, "wb").write(audio)
+              print(f"{sp}: wrote {path} {len(audio)} bytes")
+          PY
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-test
+          path: out
+          if-no-files-found: warn
