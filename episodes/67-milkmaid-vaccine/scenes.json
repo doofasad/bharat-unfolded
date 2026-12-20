@@ -1,45 +1,5 @@
 [
  {
-  "photo": "A girl with Cow-Pox mange Wellcome L0033883.jpg",
-  "kb": {
-   "z0": 1.0,
-   "z1": 1.18,
-   "fx": 0.5,
-   "fy": 0.5,
-   "tx": 0.5,
-   "ty": 0.5
-  },
-  "dim": 45,
-  "credit": "Photo: Wellcome Collection (CC BY 4.0)",
-  "motion": "in",
-  "crop": [
-   0.08,
-   0.0,
-   0.0,
-   0.0
-  ]
- },
- {
-  "photo": "A girl with Cow-Pox mange Wellcome L0033883.jpg",
-  "kb": {
-   "z0": 1.0,
-   "z1": 1.18,
-   "fx": 0.5,
-   "fy": 0.5,
-   "tx": 0.5,
-   "ty": 0.5
-  },
-  "dim": 45,
-  "credit": "Photo: Wellcome Collection (CC BY 4.0)",
-  "motion": "out",
-  "crop": [
-   0.08,
-   0.0,
-   0.0,
-   0.0
-  ]
- },
- {
   "photo": "Edward Jenner vaccinating patients against smallpox Wellcome V0011069.jpg",
   "kb": {
    "z0": 1.0,
@@ -79,6 +39,20 @@
   },
   "dim": 45,
   "credit": "Photo: Wellcome Collection (CC BY 4.0)",
+  "motion": "out"
+ },
+ {
+  "photo": "Portrait of Edward Jenner, circa 1803 Wellcome M0004456.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Wellcome Collection (CC BY 4.0)",
   "motion": "in"
  },
  {
@@ -106,7 +80,7 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: James Gillray (Public domain)",
+  "credit": "Photo: Wellcome Collection (CC BY 4.0)",
   "motion": "in",
   "crop": [
    0.0,
@@ -126,8 +100,28 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: James Gillray (Public domain)",
+  "credit": "Photo: Wellcome Collection (CC BY 4.0)",
   "motion": "right",
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0125
+  ]
+ },
+ {
+  "photo": "The cow pock.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Wellcome Collection (CC BY 4.0)",
+  "motion": "out",
   "crop": [
    0.0,
    0.0,
