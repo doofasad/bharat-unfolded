@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "slug": "66-pigeon-hiss-cmb",
+      "title": "The Pigeon Droppings That Proved the Universe Began",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-20",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed does not document a change over time",
+      "blocked_stage": "written"
+    },
+    {
       "slug": "13-sardar-sarovar-dam",
       "title": "Sardar Sarovar Dam: Watering a State Through Canals",
       "status": "blocked",
@@ -29,19 +44,6 @@
       },
       "reason": "Seed does not document a change over time",
       "blocked_stage": "written"
-    },
-    {
-      "slug": "66-pigeon-hiss-cmb",
-      "title": "The Pigeon Droppings That Proved the Universe Began",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-20",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
     },
     {
       "slug": "25-sela-tunnel",

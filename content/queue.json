@@ -791,10 +791,13 @@
   {
    "dir": "episodes/66-pigeon-hiss-cmb",
    "title": "The Pigeon Droppings That Proved the Universe Began | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-20"
-   }
+   },
+   "reason": "Seed does not document a change over time",
+   "blocked_at": "2026-12-20T19:22:22+05:30",
+   "blocked_stage": "written"
   }
  ]
 }
