@@ -3,13 +3,13 @@
  "verdict": "pass",
  "score": 69,
  "pass_score": 60,
- "attempt": 2,
- "reviewed_at": "2026-12-20T20:05:02+05:30",
- "script_sha": "1271ba4907ad6abf",
+ "attempt": 3,
+ "reviewed_at": "2026-12-20T20:07:21+05:30",
+ "script_sha": "e2b023331547bf42",
  "owner_override": null,
  "model": {
   "model": "sarvam-105b",
-  "summary": "Replace line 5's specification-style phrasing with the human cost or obstacle the experiment overcame, and trim line 6 to show who was affected by the spread rather than listing it as a property."
+  "summary": "Replace line 3's abstract observation with a concrete problem or person, and inject a human obstacle or surprise into line 9 so the middle does not read like a specification sheet."
  },
  "deductions": {
   "dry_script": 15,
@@ -18,19 +18,24 @@
  },
  "flags": [
   {
+   "line": 11,
+   "kind": "no_loop",
+   "why": "the closing line does not return to the opening beat: The only human disease we have ever wiped out, and it started in a milkmaid's hands."
+  },
+  {
    "line": 0,
    "kind": "dry_script",
    "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
   },
   {
-   "line": 5,
+   "line": 3,
    "kind": "model:spec",
-   "why": "string of measurements and superlatives (world's first, living shield) without a human stake or change"
+   "why": "strings together the milkmaid observation as a property without a person or obstacle"
   },
   {
-   "line": 6,
+   "line": 9,
    "kind": "model:dry",
-   "why": "lists a spread over time without naming a problem, obstacle, or person affected"
+   "why": "lists spread without a person, obstacle, or surprise to sustain interest"
   }
  ],
  "history": [
@@ -99,6 +104,45 @@
    ],
    "script_sha": "1271ba4907ad6abf",
    "at": "2026-12-20T20:05:02+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 69,
+   "verdict": "pass",
+   "deductions": {
+    "dry_script": 15,
+    "model:spec": 8,
+    "model:dry": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Replace line 3's abstract observation with a concrete problem or person, and inject a human obstacle or surprise into line 9 so the middle does not read like a specification sheet."
+   },
+   "flags": [
+    {
+     "line": 11,
+     "kind": "no_loop",
+     "why": "the closing line does not return to the opening beat: The only human disease we have ever wiped out, and it started in a milkmaid's hands."
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    },
+    {
+     "line": 3,
+     "kind": "model:spec",
+     "why": "strings together the milkmaid observation as a property without a person or obstacle"
+    },
+    {
+     "line": 9,
+     "kind": "model:dry",
+     "why": "lists spread without a person, obstacle, or surprise to sustain interest"
+    }
+   ],
+   "script_sha": "e2b023331547bf42",
+   "at": "2026-12-20T20:07:21+05:30"
   }
  ]
 }
