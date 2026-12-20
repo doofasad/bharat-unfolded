@@ -550,9 +550,9 @@ def ask_model(seed, feedback=None):
             if not text:
                 continue
         except Exception as e:
-            problems.append("%s:%s %s" % (provider, model, type(e).__name__))
-            print("writer %s unavailable (%s); trying the next writer" % (provider, type(e).__name__),
-                  file=sys.stderr)
+            problems.append("%s:%s %s: %s" % (provider, model, type(e).__name__, str(e)[:200]))
+            print("writer %s unavailable (%s: %s); trying the next writer"
+                  % (provider, type(e).__name__, str(e)[:200]), file=sys.stderr)
             continue
         if text and text.strip():
             log_use("writer_chat", model, usage, provider)
@@ -590,8 +590,25 @@ def ask_model(seed, feedback=None):
             # through to the held branch instead and parked 66-pigeon-hiss-cmb as a no-change subject
             # while its facts stated 1964 and 1978 in one line.
             _log_refusal(seed, change)
-            print("FAIL: the writer refused twice even with the change named (%s)" % change[:70],
-                  file=sys.stderr)
+            print("writer refused twice even with the change named (%s); trying the next writer"
+                  % change[:70], file=sys.stderr)
+            # The approved chain only moves on when a provider errors, so a writer that simply
+            # refuses a good seed would end the run. Gemini refused both 66 and 67 twice on
+            # 20 Dec 2026 while the seed stated the change in one line. Hand over to the next
+            # approved writer once, then fail as before.
+            order = [p[0] for p in writer_chain()]
+            if provider in order:
+                rest = order[order.index(provider) + 1:]
+                if rest:
+                    prior = os.environ.get("WRITER_PROVIDER")
+                    os.environ["WRITER_PROVIDER"] = rest[0]
+                    try:
+                        return ask_model(seed)
+                    finally:
+                        if prior is None:
+                            os.environ.pop("WRITER_PROVIDER", None)
+                        else:
+                            os.environ["WRITER_PROVIDER"] = prior
             raise SystemExit(75)
         print("Subject held: supplied facts do not document a change over time.", file=sys.stderr)
         raise SystemExit(76)
