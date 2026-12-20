@@ -604,6 +604,12 @@ def parse_lines(text):
     """
     raw = text.strip()
     body = re.sub(r"^```(?:json)?|```$", "", raw, flags=re.M).strip()
+    # The writer sometimes answers the no-change flag as bare text instead of the JSON array it was
+    # asked for - Gemini did exactly that on 66-pigeon-hiss-cmb on 20 Dec 2026, and the bare word was
+    # read as an unparseable reply, which lost the subject to an infrastructure retry. The flag is
+    # the flag however it arrives.
+    if body.strip('"\' ') == NO_CHANGE:
+        return [NO_CHANGE]
 
     def as_list(value):
         if isinstance(value, list) and all(isinstance(x, str) for x in value):

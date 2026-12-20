@@ -185,7 +185,7 @@ jobs:
               REASON='Seed cannot pass the gates: fewer than two facts about people, or more than one bare measurement'
               STOP=written ;;
             gemini_quota)
-              REASON='Gemini writer hit a quota or rate limit (HTTP 429); not a script rejection'
+              REASON='No writer produced a script: quota, a refusal, or a reply that was not a script. Not a script rejection; the subject is retried.'
               printf '%s\n' "$REASON" >> "$GITHUB_STEP_SUMMARY"
               python3 tools/notify_line.py --status failed --dir "$EP" --reason "$REASON"
               exit 0 ;;
