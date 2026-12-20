@@ -22,7 +22,11 @@ import urllib.request
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 USAGE = os.path.join("content", "usage.jsonl")
-SETTINGS = {"model": "bulbul:v3", "speaker": "shubh", "language": "hi-IN", "pace": 0.92}
+import channel_locale as CL
+
+# The channel voice, from one place: Hindi is bulbul:v3 shubh at 0.92; English is bulbul:v4-flash
+# on the same key (owner's decision, 20 Dec 2026). The tempo below is the ffmpeg atempo applied after.
+SETTINGS = dict(CL.VOICE)
 API = "https://api.sarvam.ai/text-to-speech"
 
 
@@ -39,8 +43,9 @@ def log_use(chars):
 
 
 def tts(key, text, dest):
-    body = json.dumps({"text": text, "target_language_code": "hi-IN", "speaker": "shubh",
-                       "model": "bulbul:v3", "output_audio_codec": "wav"}).encode()
+    body = json.dumps({"text": text, "target_language_code": SETTINGS["language"],
+                       "speaker": SETTINGS["speaker"], "model": SETTINGS["model"],
+                       "output_audio_codec": "wav"}).encode()
     req = urllib.request.Request(API, data=body,
                                  headers={"api-subscription-key": key, "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:

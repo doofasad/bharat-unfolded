@@ -10,6 +10,7 @@ Run: python3 tools/rerank_scenes.py episodes/37-brihadeeswara-temple
 import json
 import os
 import sys
+import channel_locale as CL
 
 import shot_rank
 
@@ -47,7 +48,7 @@ def main(d):
         # names the wrong photographer, which the quality gate refuses and rightly so.
         src = by_file.get(s["photo"])
         if src:
-            s["credit"] = "फ़ोटो: %s (%s)" % (src.get("author", ""), src.get("licence", ""))
+            s["credit"] = "%s%s (%s)" % (CL.CREDIT_PREFIX, src.get("author", ""), src.get("licence", ""))
         c = crop.get(s["photo"])
         if c:
             s["crop"] = c

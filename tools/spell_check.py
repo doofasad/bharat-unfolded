@@ -291,6 +291,12 @@ def check_lines(lines, facts, own=None, allowed=None, refused=None):
 
 def main(d):
     hard = "--hard" in sys.argv
+    import channel_locale as CL
+    if CL.EN:
+        # The dictionary is Devanagari. In English it has nothing to say, and a skip that says so is
+        # honest; an English spell dictionary is a separate piece of work, not a silent pass.
+        print("spell check: skipped, the Devanagari dictionary does not apply to an English script")
+        return 0
     script_path = os.path.join(d, "script.json")
     if not os.path.exists(script_path):
         print("spell check: no script.json in %s" % d)

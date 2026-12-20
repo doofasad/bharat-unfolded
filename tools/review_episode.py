@@ -583,3 +583,23 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+# English channel, from 20 Dec 2026. The two criteria that are about language say the opposite thing
+# in English: the risk is Hindi left in or a sentence that reads as a translation, and the voice is
+# an English one. Everything else in the brief is unchanged.
+import channel_locale as _CL
+if _CL.EN:
+    SYSTEM = (SYSTEM
+        .replace("a Hindi YouTube Short about India's", "an English YouTube Short about India's")
+        .replace("the line mixes English grammar into a Hindi sentence in a way a Hindi narrator "
+                 "would not say it. Single English nouns this series uses (sensor, engineering, vertical lift) "
+                 "are fine.",
+                 "the line carries a Hindi word or reads like a translation of a Hindi sentence, in a way "
+                 "a person speaking English would not say it. Place and thing names in English are fine.")
+        .replace("the line will be read aloud by a Hindi text-to-speech voice: flag a name, an unusual "
+                 "transliteration, a long compound word, or an English word sitting inside a Hindi sentence "
+                 "that the voice is likely to garble. Plain Hindi words and the series' usual English nouns "
+                 "are fine.",
+                 "the line will be read aloud by an English text-to-speech voice: flag a name the voice is "
+                 "likely to mangle, an unusual transliteration, a word that has to be guessed at, or a "
+                 "number written in a way that will be read wrong. Ordinary English is fine."))

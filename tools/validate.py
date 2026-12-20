@@ -2,6 +2,7 @@
 Fails (exit 1) when: script is outside 720-950 characters, a fact has fewer than the needed sources,
 a photo lacks author/licence/source, or music credit is missing."""
 import json, re, sys, os
+import channel_locale as CL
 d = sys.argv[1]
 script = json.load(open(os.path.join(d, "script.json"), encoding="utf-8"))
 meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
@@ -33,6 +34,12 @@ if re.search(r"[\u0900-\u097F]", title):
     bad.append(f"title must be English, it carries Devanagari: {title}")
 if not title.split("|")[0].strip().isascii():
     bad.append(f"title before the pipe must be plain English: {title}")
+# The channel is English from 20 Dec 2026 ("Make it English", then "No hindi at all"). A Devanagari
+# line would go to an English voice and a Latin caption font, so it fails here rather than on screen.
+if CL.EN:
+    for i, line in enumerate(script):
+        if re.search(r"[\u0900-\u097F]", line):
+            bad.append(f"line {i + 1} is not English, it carries Devanagari: {line}")
 # design rule (defect registry #10): the lift diagram must sit on a plain dark backdrop, never on a photo
 scj = os.path.join(d, "scenes.json")
 if os.path.exists(scj):

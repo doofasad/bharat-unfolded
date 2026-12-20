@@ -16,6 +16,7 @@ file: "CC BY-NC-SA 4.0" starts with "CC BY" and must still be rejected.
 The gate records the licence and the decision. It does not decide whether a use is lawful, and
 nothing it writes is legal advice.
 """
+import channel_locale as CL  # noqa: E402  - the credit prefix follows the channel language
 
 APPROVED = "APPROVED"
 MANUAL_REVIEW = "MANUAL_REVIEW"
@@ -190,7 +191,7 @@ def _result(decision, family, reason):
 
 def credit_onscreen(creator, licence):
     """The credit the renderer draws. Same shape the channel already uses."""
-    return "फ़ोटो: %s (%s)" % (creator, licence)
+    return "%s%s (%s)" % (CL.CREDIT_PREFIX, creator, licence)
 
 
 def credit_description(title, creator, licence, licence_url=None, source_page=None, family=None):

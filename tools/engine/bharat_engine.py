@@ -15,7 +15,7 @@ Usage:
   python3 bharat_engine.py build episodes/chand.json
   python3 bharat_engine.py gate out/chand.mp4
 """
-import json, math, os, subprocess, sys, tempfile, shutil
+import json, math, os, re, subprocess, sys, tempfile, shutil
 
 def _bin(name, fallbacks):
     found = shutil.which(name)
@@ -34,7 +34,9 @@ W, H, FPS = 1080, 1920, 30
 MAX_CARD = 2.5          # seconds a visual may hold
 TARGET = (40.0, 62.0)   # the series runs 45 to 60 s; a 15 s cut is a different product
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-FONT_CANDIDATES = [
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import channel_locale as CL  # noqa: E402  - which language the channel speaks
+_FONTS_HI = [
     # The repo's own font comes first. It was committed on 15 Dec 2026 and never used, because this
     # list only looked at the system: on 16 Dec 2026 the Kailasa build fell through to DejaVuSans,
     # which has no Devanagari, and every caption on the uploaded video was a box.
@@ -46,6 +48,14 @@ FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/noto/NotoSansDevanagariUI-Bold.ttf",
     "/usr/share/fonts/truetype/noto/NotoSansDevanagariUI-Regular.ttf",
 ]
+# English needs a Latin face: Devanagari Bold has no Latin letters worth reading at 96 px. The repo
+# carries Noto Sans Bold for this, so the build never depends on the runner's fonts.
+_FONTS_EN = [
+    os.path.join(ROOT, "assets", "fonts", "NotoSans-Bold.ttf"),
+    "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+]
+FONT_CANDIDATES = _FONTS_EN if CL.EN else _FONTS_HI
 # DejaVu and plain NotoSans are gone from this list on purpose: neither has a Devanagari glyph, so
 # either one produces boxes on every caption. A font that cannot draw Hindi is not a fallback.
 
@@ -65,22 +75,35 @@ def draws_devanagari(path):
         return False
 
 
+def draws_latin(path):
+    """True when the font really has Latin letters, the same test as draws_devanagari."""
+    try:
+        from PIL import ImageFont
+        f = ImageFont.truetype(path, 64)
+        return bytes(f.getmask("A")) != bytes(f.getmask("\ue000"))
+    except Exception:
+        return False
+
+
 def font_path():
-    """The first font this box has that can actually draw Hindi."""
+    """The first font this box has that can actually draw the channel's script."""
+    check = draws_latin if CL.EN else draws_devanagari
     for f in FONT_CANDIDATES:
-        if os.path.exists(f) and draws_devanagari(f):
+        if os.path.exists(f) and check(f):
             return f
     try:
         import subprocess
-        out = subprocess.run(["fc-match", "-f", "%{file}", "sans:lang=hi"],
+        out = subprocess.run(["fc-match", "-f", "%{file}", "sans:lang=%s" % ("en" if CL.EN else "hi")],
                              capture_output=True, text=True).stdout.strip()
-        if out and os.path.exists(out) and draws_devanagari(out):
+        if out and os.path.exists(out) and check(out):
             return out
     except Exception:
         pass
     # Refusing the build is the point: a video with boxes on every caption must not be published.
     raise SystemExit("no Devanagari font on this box; the repo has assets/fonts/NotoSansDevanagari-Bold.ttf")
-CAP_PX = 112             # caption size on a 1080 wide frame
+CAP_PX = CL.CAPTION["px"]   # starting caption size on a 1080 wide frame: 112 Hindi, 96 English
+CAP_MIN = 64                # never smaller than this; below it the text is not readable on a phone
+CAP_SAFE = 0.86             # a caption line may use this much of the width, no more
 CAP_Y = 0.63            # caption band centre, as a fraction of height
 
 
@@ -94,6 +117,8 @@ def sh(cmd):
 # ---------------------------------------------------------------- script -> cards
 def cards_from_script(lines):
     """Split each line into caption cards of 2-4 words. A card is one thought on screen."""
+    if CL.EN:
+        return _cards_measured(lines)
     cards = []
     for line in lines:
         words = line.split()
@@ -105,6 +130,30 @@ def cards_from_script(lines):
         size = math.ceil(len(words) / n)
         for i in range(0, len(words), size):
             cards.append(" ".join(words[i:i + size]))
+    return [c for c in cards if c.strip()]
+
+
+def _cards_measured(lines):
+    """English cards, split by measured width rather than by word count.
+
+    English needs more characters than Hindi for the same meaning, so a three-word card can run past
+    the safe area while a Hindi one of the same shape fits. Each card here is built until the next
+    word would stop fitting two lines at the starting size, so a split card is a second card, never
+    an overflowing line.
+    """
+    cards = []
+    for line in lines:
+        words = line.split()
+        cur = ""
+        for w in words:
+            trial = (cur + " " + w).strip()
+            if cur and fit_caption(trial) is None:
+                cards.append(cur)
+                cur = w
+            else:
+                cur = trial
+        if cur:
+            cards.append(cur)
     return [c for c in cards if c.strip()]
 
 
@@ -123,7 +172,7 @@ def synth_cards(cards, workdir, audio_dir=None, tempo=0.95):
                 raise SystemExit("missing audio for card %d in %s" % (i, audio_dir))
             sh(FFMPEG + ' -y -v error -i "%s" -ar 24000 -ac 1 "%s"' % (src, raw))
         else:
-            gTTS(c, lang="hi").save(raw)
+            gTTS(c, lang="en" if CL.EN else "hi").save(raw)
         p = os.path.join(workdir, "c%02d.wav" % i)
         sh(FFMPEG + ' -y -v error -i "%s" -filter:a atempo=%.3f -ar 24000 -ac 1 "%s"' % (raw, tempo, p))
         paths.append(p)
@@ -151,33 +200,64 @@ def join_audio(paths, durs, workdir, gap=0.10):
 
 
 # ---------------------------------------------------------------- captions
-def make_caption(text, path):
+def fit_caption(text, px=None):
+    """The size and lines for one card, or None when it will not fit two lines above the floor.
+
+    Returning None is the point. The old code fell back to one line at the full size, which draws a
+    card off both edges of the frame - invisible on a phone, and it reached a build unnoticed. A
+    card that cannot fit is now a card that has to be split, and the caller is told so.
+    """
     from PIL import Image, ImageDraw, ImageFont
-    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    chosen = None
-    for size in (CAP_PX, 100, 92, 84, 76):
+    if CL.EN and re.search(r"[\u0900-\u097F]", text):
+        # An English caption drawn in a Latin font turns every Devanagari letter into a box. That is
+        # exactly what the 16 Dec upload did, and it must never be possible again.
+        raise SystemExit("caption is not English, it carries Devanagari: %r" % text)
+    px = px or CAP_PX
+    d = ImageDraw.Draw(Image.new("RGBA", (W, H), (0, 0, 0, 0)))
+    for size in range(px, CAP_MIN - 1, -6):
         font = ImageFont.truetype(font_path(), size)
         words, lines, cur = text.split(), [], ""
         for w in words:
             trial = (cur + " " + w).strip()
-            if d.textlength(trial, font=font) <= W * 0.86:
+            if d.textlength(trial, font=font) <= W * CAP_SAFE:
                 cur = trial
             else:
                 lines.append(cur); cur = w
         lines.append(cur)
         orphan = len(lines) > 1 and len(lines[-1].split()) == 1
-        if len(lines) <= 2 and not orphan:
-            chosen = (size, font, lines)
-            break
-    if chosen is None:
-        size, font, lines = CAP_PX, ImageFont.truetype(font_path(), CAP_PX), [text]
-        chosen = (size, font, lines)
-    size, font, lines = chosen
+        widest = max(d.textlength(l, font=font) for l in lines)
+        if len(lines) <= 2 and not orphan and widest <= W * CAP_SAFE:
+            return size, font, lines
+    return None
+
+
+def caption_fits(text):
+    """(ok, widest_px, size, lines) for one card, measured, without drawing anything."""
+    from PIL import Image, ImageDraw
+    got = fit_caption(text)
+    if got is None:
+        return False, None, None, None
+    size, font, lines = got
+    d = ImageDraw.Draw(Image.new("RGBA", (W, H), (0, 0, 0, 0)))
+    return True, max(d.textlength(l, font=font) for l in lines), size, lines
+
+
+def make_caption(text, path):
+    from PIL import Image, ImageDraw
+    got = fit_caption(text)
+    if got is None:
+        raise SystemExit(
+            "caption does not fit two lines above %d px: %r. Split the card; never draw past the edge."
+            % (CAP_MIN, text))
+    size, font, lines = got
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
     lh = int(size * 1.32)
     y0 = int(H * CAP_Y) - (len(lines) * lh) // 2
     for i, ln in enumerate(lines):
         tw = d.textlength(ln, font=font)
+        if tw > W * CAP_SAFE + 1:
+            raise SystemExit("caption line is %d px wide, wider than the safe area: %r" % (tw, ln))
         x = (W - tw) / 2
         y = y0 + i * lh
         for dx, dy in ((-4, 0), (4, 0), (0, -4), (0, 4), (3, 3), (-3, 3), (3, -3), (-3, -3), (0, 8)):
@@ -187,7 +267,6 @@ def make_caption(text, path):
     return len(lines)
 
 
-# ---------------------------------------------------------------- shots
 def plan_shots(cards, photos, windows):
     """A shot for every beat, capped at the ceiling. Hero first; the closer is shot 1 with its
     motion reversed, so the last frame is the opening frame and the replay is seamless."""

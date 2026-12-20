@@ -32,6 +32,8 @@ KB = [
     {"z0": 1.14, "z1": 1.02, "fx": 0.50, "fy": 0.42, "tx": 0.50, "ty": 0.56},
 ]
 MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "करोड़", "अरब")
+# English episodes say magnitudes in words too ("two lakh workers"); the same rule catches them.
+MAGNITUDE_EN = ("hundred", "thousand", "lakh", "lakhs", "crore", "crores", "million", "billion")
 # 'अरब' is also the first word of अरब सागर, the Arabian Sea, which is where half this series is built.
 # A proper name is not a magnitude in words: the phrase is removed before the check. Without this,
 # seed 27 (Mumbai Coastal Road) was thrown out three drafts in a row on 12 Dec 2026 for saying
@@ -39,10 +41,22 @@ MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "कर�
 MAGNITUDE_PROPER = ("अरब सागर", "अरब महासागर", "अरब देश", "अरब अमीरात")
 NUM = re.compile(r"\d+(?:[.,]\d+)?")
 NO_CHANGE = "NO_SOURCED_CHANGE"
-SYSTEM = f"""Write a Bharat Unfolded short in natural, spoken Hindi. Sound like someone telling a
-friend what changed, not someone reading a translated project sheet. Plain Hindi syntax;
-a familiar technical noun is fine, but never put an English phrase such as “north of Manali”
-inside a Hindi sentence. Use one idea per line. Facts outrank style and the brief's angle.
+import channel_locale as CL
+
+# The writer's language, from content/LOCALE. The owner made the channel English on 20 Dec 2026:
+# "Make it English", then "No hindi at all". The Hindi brief stays here so the path is not lost.
+LANG_NAME = "English" if CL.EN else "Hindi"
+LANG_SYNTAX = (
+    "Plain English, the Indian English people speak: a technical noun may stay a technical noun, "
+    "but not one Hindi word anywhere, and no sentence that reads like a translation."
+    if CL.EN else
+    "Plain Hindi syntax; a familiar technical noun is fine, but never put an English phrase such as "
+    "\u201cnorth of Manali\u201d inside a Hindi sentence.")
+FILLER_LINE = ("written-prose syntax and phrasing that reads like a translation" if CL.EN
+               else "English syntax and Hindi that sounds translated")
+SYSTEM = f"""Write a Bharat Unfolded short in {LANG_NAME}. Sound like someone telling a
+friend what changed, not someone reading a translated project sheet. {LANG_SYNTAX}
+Use one idea per line. Facts outrank style and the brief's angle.
 
 THE BRIEF, IN THIS ORDER (the owner's bar: a short that is worth replaying and worth sending on)
 E1. The video loops. The last spoken line hands back to the first, so replay is the natural next
@@ -94,7 +108,7 @@ need. Don't spell out numeric magnitudes or paraphrase them to avoid these rules
 subject or the person. It is not a greeting and not a title. The last spoken line returns to the
 opening beat and stops there (E6): no closing question, no "follow for more", no summary, and no
 tenth line.
-Avoid filler, English syntax and Hindi that sounds translated. Say each line aloud in
+Avoid filler, {FILLER_LINE} Say each line aloud in
 your head before sending it. Use 8 narration lines, each under 120 characters, and nothing else.
 Aim for 720 to 950 characters in total.
 
@@ -126,6 +140,36 @@ WORKED EXAMPLE THAT PASSED (score 100/100, episode 04-mumbai-trans-harbour-link)
 
 Return only a JSON array of 8 strings, no notes,
 labels or markdown, and no end card."""
+
+# English-only additions. The rules above are the same rules; these say what they mean in English
+# and replace the Hindi worked examples with English ones, because a Hindi example teaches a writer
+# to write Hindi.
+ENGLISH_BLOCK = """
+LANGUAGE (this episode is in English)
+Every spoken line is English. No Devanagari anywhere in the script: not in a name, not in a
+quotation, not in a credit. Write place and thing names as they are written in English
+(Narmada, Sardar Sarovar Dam, Atal Tunnel). Write every number as digits. A Hindi word is not
+decoration and is not allowed, including in a gloss such as "the dam, or bandh".
+The Hindi examples above show the shape of a fix, not the language. Here are the same lessons
+in English.
+
+WORKED EXAMPLES IN ENGLISH
+Bad: The Rohtang pass used to stay closed in snow, so this tunnel was built.
+Fixed: The tunnel cut the crossing of the pass to a few minutes.
+Why: the facts did not say the pass closed or why the tunnel was built. Use the verified change.
+Bad: The tunnel is 9.02 km long in total.
+Fixed: The first estimate was low, and then the number rose.
+Why: the dimension adds no story; two dated estimates give a real change.
+Bad: Drilling began 25 km north of Manali at the South Portal.
+Fixed: The digging started at the tunnel's south mouth, north of Manali.
+Why: the same sourced action, said the way a person says it, with no unnecessary figure.
+
+Before returning the script, read it aloud in your head: if a line sounds like a report, a
+translation, or a press release, rewrite it as something a person would say to a friend."""
+
+if CL.EN:
+    SYSTEM = SYSTEM + "\n" + ENGLISH_BLOCK
+
 
 
 # The end card is text on screen, never narration. This pattern is the single source of truth: the
@@ -195,6 +239,8 @@ def magnitude_in_words(line):
     text = line
     for phrase in MAGNITUDE_PROPER:
         text = text.replace(phrase, " ")
+    if CL.EN:
+        return any(re.search(r"\b%s\b" % w, text, re.I) for w in MAGNITUDE_EN)
     return any(w in text for w in MAGNITUDE)
 
 
@@ -700,13 +746,13 @@ def check_lines(seed, lines):
         if len(line) > 130:
             bad.append("line %d is %d characters, too long for one subtitle" % (i + 1, len(line)))
     total = sum(len(x) for x in lines)
-    if not 450 <= total <= 750:
-        bad.append("script is %d characters, the gate needs 450 to 750" % total)
+    if not 720 <= total <= 950:
+        bad.append("script is %d characters, the gate needs 720 to 950" % total)
     return bad
 
 
 def credit(photo):
-    return "फ़ोटो: %s (%s)" % (photo["author"], photo["licence"])
+    return "%s%s (%s)" % (CL.CREDIT_PREFIX, photo["author"], photo["licence"])
 
 
 def numeric_facts(seed):
