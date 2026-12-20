@@ -98,6 +98,24 @@
      "quote": "this procedure of immunization through inoculation was introduced and named “vaccination”—derived from the Latin word for cow, “ vacca.”"
     }
    ]
+  },
+  {
+   "claim": "It was common belief in the 18th century that milkmaids who caught cowpox did not catch smallpox, and nobody knew why.",
+   "value": "",
+   "unit": "",
+   "short": "folk knowledge, no explanation",
+   "sources": [
+    {
+     "url": "https://www.lrb.co.uk/the-paper/v43/n03/steven-shapin/a-pox-on-the-poor",
+     "publisher": "London Review of Books",
+     "quote": "In the 18th century, it was folk knowledge that milkmaids tended to be afflicted with the far more mild cowpox but rarely suffered smallpox."
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1200696/",
+     "publisher": "PubMed Central",
+     "quote": "it was a common belief that dairymaids were in some way protected from smallpox"
+    }
+   ]
   }
  ],
  "photos": [
