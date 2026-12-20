@@ -1,17 +1,4 @@
 {
- "13-sardar-sarovar-dam": {
-  "attempts": 1,
-  "first": "2026-12-20T18:58:53+05:30",
-  "history": [
-   {
-    "at": "2026-12-20T18:58:53+05:30",
-    "gate": "subject_facts",
-    "reason": "Seed does not document a change over time"
-   }
-  ],
-  "parked": true,
-  "seed_sha": "ed5409af2c9d22b04768403d1851605809939053337858ccd73d2186ea800a72"
- },
  "21-konkan-railway": {
   "attempts": 1,
   "first": "2026-12-20T18:56:47+05:30",
