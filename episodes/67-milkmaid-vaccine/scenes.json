@@ -11,7 +11,13 @@
   },
   "dim": 45,
   "credit": "Photo: Wellcome Collection (CC BY 4.0)",
-  "motion": "in"
+  "motion": "in",
+  "crop": [
+   0.154,
+   0.0,
+   0.0,
+   0.142
+  ]
  },
  {
   "photo": "Dr Jenner performing his first vaccination, 1796 Wellcome M0000144.jpg",
@@ -25,7 +31,13 @@
   },
   "dim": 45,
   "credit": "Photo: Wellcome Collection (CC BY 4.0)",
-  "motion": "left"
+  "motion": "left",
+  "crop": [
+   0.154,
+   0.0,
+   0.0,
+   0.142
+  ]
  },
  {
   "photo": "Dr Jenner performing his first vaccination, 1796 Wellcome M0000144.jpg",
@@ -39,7 +51,13 @@
   },
   "dim": 45,
   "credit": "Photo: Wellcome Collection (CC BY 4.0)",
-  "motion": "out"
+  "motion": "out",
+  "crop": [
+   0.154,
+   0.0,
+   0.0,
+   0.142
+  ]
  },
  {
   "photo": "Dr Jenner performing his first vaccination, 1796 Wellcome M0000144.jpg",
@@ -53,7 +71,13 @@
   },
   "dim": 45,
   "credit": "Photo: Wellcome Collection (CC BY 4.0)",
-  "motion": "in"
+  "motion": "in",
+  "crop": [
+   0.154,
+   0.0,
+   0.0,
+   0.142
+  ]
  },
  {
   "photo": "Dr Jenner performing his first vaccination, 1796 Wellcome M0000144.jpg",
@@ -67,7 +91,13 @@
   },
   "dim": 45,
   "credit": "Photo: Wellcome Collection (CC BY 4.0)",
-  "motion": "left"
+  "motion": "left",
+  "crop": [
+   0.154,
+   0.0,
+   0.0,
+   0.142
+  ]
  },
  {
   "photo": "The cow pock.jpg",
