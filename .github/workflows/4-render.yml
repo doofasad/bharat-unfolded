@@ -33,8 +33,10 @@ jobs:
         run: python3 tools/quality_gate.py "episodes/${{ inputs.episode }}"
       - name: Frame gate (per-scene STRONG/OK/WEAK)
         run: python3 tools/frame_gate.py "episodes/${{ inputs.episode }}"
+      # The video is not kept on success: it is posted, and the copy in the run is what filled the
+      # account to 90 percent. A failed render keeps it for a day so the fault can be seen.
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: failure()
         with:
           retention-days: 1
           name: "final-${{ inputs.episode }}"

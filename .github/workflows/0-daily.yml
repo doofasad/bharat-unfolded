@@ -378,7 +378,7 @@ jobs:
           python3 tools/notify_line.py --status posted --dir "$EPISODE" || true
 
       - uses: actions/upload-artifact@v4
-        if: always() && steps.pick.outputs.episode != ''
+        if: failure() && steps.pick.outputs.episode != ''
         with:
           retention-days: 1
           name: "final-${{ steps.pick.outputs.slug }}"
