@@ -1,6 +1,6 @@
 {
  "date": "2026-12-20",
- "generated_at": "2026-12-20T20:46:24+05:30",
+ "generated_at": "2026-12-20T21:25:14+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
@@ -41,14 +41,13 @@
   },
   {
    "at": "20:40",
-   "state": "dropped",
-   "run": null,
-   "run_at": null
+   "state": "ran",
+   "run": 50642692559,
+   "run_at": "2026-12-20T20:46:58+05:30"
   }
  ],
  "missed": [
-  "17:40",
-  "20:40"
+  "17:40"
  ],
  "missed_before_post": [],
  "runs": [
@@ -85,6 +84,18 @@
   {
    "id": 50640014786,
    "at": "2026-12-20T20:22:13+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  },
+  {
+   "id": 50642692559,
+   "at": "2026-12-20T20:46:58+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  },
+  {
+   "id": 50645130878,
+   "at": "2026-12-20T21:09:30+05:30",
    "event": "schedule",
    "conclusion": "success"
   }
