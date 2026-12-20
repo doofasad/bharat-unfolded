@@ -145,6 +145,13 @@ labels or markdown, and no end card."""
 # and replace the Hindi worked examples with English ones, because a Hindi example teaches a writer
 # to write Hindi.
 ENGLISH_BLOCK = """
+THE OPENING (owner's call, 20 Dec 2026)
+These are "interesting did-you-knows", so a did-you-know opener is allowed and wanted: open on the
+thing the viewer already knows and cares about, as a question or a did-you-know, so they lean in.
+Smallpox is gone from the world. Then the turn: the thing they do not know, which is where it
+started. Never open on a date; a year belongs inside the second line. Line 1 still names the subject
+and stays under 60 characters, and it is still not a title card or a greeting.
+
 LANGUAGE (this episode is in English)
 Every spoken line is English. No Devanagari anywhere in the script: not in a name, not in a
 quotation, not in a credit. Write place and thing names as they are written in English
