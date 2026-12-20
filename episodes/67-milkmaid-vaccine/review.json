@@ -1,0 +1,68 @@
+{
+ "episode": "67-milkmaid-vaccine",
+ "verdict": "pass",
+ "score": 85,
+ "pass_score": 60,
+ "attempt": 1,
+ "reviewed_at": "2026-12-20T19:59:10+05:30",
+ "script_sha": "a4b324cdeb85e7b0",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Rewrite the final line as a direct loop back to the opening question about smallpox killing three in ten, so the episode ends by handing back to the start."
+ },
+ "deductions": {
+  "dry_script": 15
+ },
+ "flags": [
+  {
+   "line": 9,
+   "kind": "no_loop",
+   "why": "the closing line does not return to the opening beat: From a milkmaid’s sore to global eradication – the same story loops back to that first question."
+  },
+  {
+   "line": 0,
+   "kind": "dry_script",
+   "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+  },
+  {
+   "line": 9,
+   "kind": "model:no_loop",
+   "why": "closing recap line breaks the required loop back to the opening question"
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 85,
+   "verdict": "pass",
+   "deductions": {
+    "dry_script": 15
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Rewrite the final line as a direct loop back to the opening question about smallpox killing three in ten, so the episode ends by handing back to the start."
+   },
+   "flags": [
+    {
+     "line": 9,
+     "kind": "no_loop",
+     "why": "the closing line does not return to the opening beat: From a milkmaid’s sore to global eradication – the same story loops back to that first question."
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    },
+    {
+     "line": 9,
+     "kind": "model:no_loop",
+     "why": "closing recap line breaks the required loop back to the opening question"
+    }
+   ],
+   "script_sha": "a4b324cdeb85e7b0",
+   "at": "2026-12-20T19:59:10+05:30"
+  }
+ ]
+}

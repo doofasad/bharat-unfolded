@@ -3,17 +3,15 @@
     {
       "slug": "67-milkmaid-vaccine",
       "title": "A Milkmaid's Sore Ended Smallpox",
-      "status": "blocked",
+      "status": "proposed",
       "stages": {
         "proposed": "2026-12-20",
         "written": "2026-12-20T19:49:21+05:30",
-        "reviewed": null,
+        "reviewed": "2026-12-20T19:59:39+05:30",
         "voiced": null,
         "built": null,
         "posted": null
-      },
-      "reason": "A fact rests on fewer than two publishers",
-      "blocked_stage": "reviewed"
+      }
     },
     {
       "slug": "66-pigeon-hiss-cmb",

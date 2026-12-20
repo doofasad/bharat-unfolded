@@ -1,0 +1,74 @@
+{
+ "checked_at": "2026-12-20T14:29:12Z",
+ "facts": [
+  {
+   "claim": "In 1796 the English doctor Edward Jenner took matter from a cowpox sore on the hand of Sarah Nelmes, a milkmaid, and put it into the arm of James Phipps, his gardener's 8-year-old son: the first patient of the first vaccine.",
+   "value": "1796",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.cdc.gov/smallpox/about/history.html",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "Months later Jenner exposed Phipps to smallpox again and again, and the boy never fell ill, so the risk was gone.",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.cdc.gov/smallpox/about/history.html",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "Smallpox killed on average 3 out of every 10 people who caught it, and the ones who lived were usually scarred for life.",
+   "value": "3",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.cdc.gov/smallpox/about/history.html",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://www.who.int/health-topics/smallpox",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "The last known natural case was in Somalia in 1977, and in 1980 the World Health Organization declared smallpox eradicated, the only human disease to be eradicated so far.",
+   "value": "1980",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://www.who.int/health-topics/smallpox",
+     "outcome": "corroborated",
+     "detail": "quote not found but figure is: 1980"
+    },
+    {
+     "url": "https://www.cdc.gov/smallpox/about/history.html",
+     "outcome": "corroborated",
+     "detail": "quote not found but figure is: 1980"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}
