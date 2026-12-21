@@ -93,7 +93,7 @@ export default function Page() {
         </div>
         <h1>Bharat Unfolded</h1>
         <p className="balance">
-          {allGroups.map((group, i) => (
+          {allGroups.filter((group) => group.rows.length > 0).map((group, i) => (
             <span key={group.id}>
               {i > 0 ? <span className="balance-sep" aria-hidden="true">·</span> : null}
               {group.rows.length} {group.countLabel}
