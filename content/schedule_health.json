@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "generated_at": "2026-12-21T20:08:50+05:30",
+ "generated_at": "2026-12-21T20:25:09+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
@@ -35,7 +35,7 @@
   },
   {
    "at": "20:10",
-   "state": "pending",
+   "state": "dropped",
    "run": null,
    "run_at": null
   },
@@ -47,7 +47,8 @@
   }
  ],
  "missed": [
-  "17:40"
+  "17:40",
+  "20:10"
  ],
  "missed_before_post": [
   "17:40"
