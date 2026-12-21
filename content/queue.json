@@ -947,8 +947,10 @@
    "status": "proposed",
    "stages": {
     "proposed": "2026-12-21T18:28:22+05:30",
-    "written": "2026-12-21T19:32:43+05:30"
-   }
+    "written": "2026-12-21T19:32:43+05:30",
+    "reviewed": "2026-12-21T19:33:46+05:30"
+   },
+   "approved_script_sha256": "d238faf44e541b2336bf83f0bf144891a54bf080f4641cbf5908cc147b27cbc9"
   }
  ]
 }
