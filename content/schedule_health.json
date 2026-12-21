@@ -1,17 +1,17 @@
 {
  "date": "2026-12-21",
- "generated_at": "2026-12-21T16:35:25+05:30",
+ "generated_at": "2026-12-21T18:28:51+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
    "at": "17:40",
-   "state": "pending",
+   "state": "dropped",
    "run": null,
    "run_at": null
   },
   {
    "at": "18:10",
-   "state": "pending",
+   "state": "dropped",
    "run": null,
    "run_at": null
   },
@@ -46,12 +46,33 @@
    "run_at": null
   }
  ],
- "missed": [],
- "missed_before_post": [],
- "runs": [],
- "posted": null,
- "posted_by_run": null,
- "recovered": false,
+ "missed": [
+  "17:40",
+  "18:10"
+ ],
+ "missed_before_post": [
+  "17:40",
+  "18:10"
+ ],
+ "runs": [
+  {
+   "id": 50802852356,
+   "at": "2026-12-21T18:11:06+05:30",
+   "event": "workflow_dispatch",
+   "conclusion": "success"
+  }
+ ],
+ "posted": {
+  "dir": "episodes/67-milkmaid-vaccine",
+  "at": "2026-12-21T18:15:42+05:30",
+  "video": "https://youtu.be/fzAVned4osM"
+ },
+ "posted_by_run": {
+  "id": 50802852356,
+  "at": "2026-12-21T18:11:06+05:30",
+  "event": "workflow_dispatch"
+ },
+ "recovered": true,
  "day_lost": false,
  "notified_for": "2026-12-20"
 }
