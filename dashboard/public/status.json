@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "slug": "01-penicillin-mould",
+      "title": "A mould on a dirty dish ended the age of infection",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-21T18:28:22+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed does not document a change over time",
+      "blocked_stage": "written"
+    },
+    {
       "slug": "67-milkmaid-vaccine",
       "title": "A Milkmaid's Sore Ended Smallpox",
       "status": "posted",
