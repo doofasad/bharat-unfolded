@@ -30,5 +30,27 @@
    "confirmed_by": "Bharat Unfolded automation agent",
    "route": "tool web fetch from the agent environment; the GitHub runner gets HTTP 403 on pib.gov.in, the page opens normally elsewhere. No proxy, no spoofed user agent, no paywall or robots workaround."
   }
+ ],
+ "01-penicillin-mould": [
+  {
+   "publisher": "Encyclopaedia Britannica",
+   "url": "https://www.britannica.com/biography/Alexander-Fleming",
+   "quote": "Scottish bacteriologist Alexander Fleming is best known for his discovery of penicillin in 1928, which started the antibiotic revolution.",
+   "covers": "The 1928 discovery and that it started the antibiotic era",
+   "confirmed_by": "Bharat Unfolded automation agent",
+   "route": "tool web fetch from the agent environment; the GitHub runner and a plain fetch get HTTP 403, the page opens normally elsewhere. No proxy, no spoofed user agent, no paywall or robots workaround.",
+   "confirmed_at": "2026-12-21T18:29:00+05:30",
+   "checker_outcome": "HTTP 403 to the GitHub runner"
+  },
+  {
+   "publisher": "University of Oxford, Nuffield Department of Primary Care Health Sciences",
+   "url": "https://www.phc.ox.ac.uk/blog/on-this-site-penicillin-a-historic-first",
+   "quote": "Penicillin was used in the D-Day landings, dramatically reducing the death toll from infected wounds.",
+   "covers": "The D-Day landings and the drop in deaths from infected wounds",
+   "confirmed_by": "Bharat Unfolded automation agent",
+   "route": "tool web fetch from the agent environment; a plain fetch gets HTTP 403. No proxy, no spoofed user agent, no paywall or robots workaround.",
+   "confirmed_at": "2026-12-21T18:29:00+05:30",
+   "checker_outcome": "HTTP 403 to the GitHub runner"
+  }
  ]
 }

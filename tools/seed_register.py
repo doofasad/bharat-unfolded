@@ -20,6 +20,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTER = os.path.join(ROOT, "docs", "seed-register-export.csv")
+POSTED = os.path.join(ROOT, "docs", "seed-register-posted.csv")
 MYTHS = os.path.join(ROOT, "docs", "seed-myths-export.csv")
 
 
@@ -28,6 +29,12 @@ def rows(path):
         return []
     with open(path, encoding="utf-8-sig", newline="") as f:
         return [{(k or "").strip(): (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f)]
+
+
+def posted():
+    """Register entries already used. An entry that has posted cannot be proposed again, so the
+    register carries the slug and the video it became rather than a note somewhere else."""
+    return {r.get("n"): r for r in rows(POSTED)}
 
 
 def main():
@@ -54,8 +61,11 @@ def main():
     if "--limit" in args:
         limit = int(args[args.index("--limit") + 1])
     shown = 0
+    used = posted()
     for r in rows(REGISTER):
         if field and r.get("field", "").lower() != field:
+            continue
+        if r.get("n") in used:
             continue
         print("%2s. %-58s %-10s %-10s %s" % (r.get("n"), r.get("title"), r.get("field"),
                                              r.get("lands"), r.get("words_approx_seconds")))

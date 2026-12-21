@@ -1,0 +1,105 @@
+{
+ "slug": "01-penicillin-mould",
+ "title": "A mould on a dirty dish ended the age of infection | Bharat Unfolded #Shorts",
+ "title_main": "Penicillin",
+ "title_sub": "St Mary's Hospital, London",
+ "angle": "Penicillin went from a mould on a laboratory dish in 1928 to a factory drug in 1944 that was made in time for the D-Day wounded.",
+ "change_over_time": {
+  "before": "Penicillin was a laboratory curiosity that could not be made in useful amounts.",
+  "after": "By March 1944 it was being produced at scale, and enough was made for the D-Day wounded.",
+  "duration": "1928 to 1944, sixteen years: from the mould on the dish to large-scale production."
+ },
+ "stamp": "1928",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "A mould began growing in a dish of bacteria, and the bacteria around it stopped growing, in 1928",
+   "value": "1928",
+   "unit": "",
+   "short": "the mould on the dish",
+   "sources": [
+    {
+     "url": "https://www.nobelprize.org/prizes/medicine/1945/fleming/facts/",
+     "publisher": "Nobel Prize",
+     "quote": "In 1928 he saw that in addition to bacteria, a mold fungus had begun to grow in a bowl and that the bacteria's growth had been impeded in the vicinity of the mold."
+    },
+    {
+     "url": "https://www.britannica.com/biography/Alexander-Fleming",
+     "publisher": "Encyclopaedia Britannica",
+     "quote": "Scottish bacteriologist Alexander Fleming is best known for his discovery of penicillin in 1928, which started the antibiotic revolution."
+    }
+   ]
+  },
+  {
+   "claim": "The first patient, a policeman, improved within days, and then the supply ran out and he died",
+   "value": "1941",
+   "unit": "",
+   "short": "the first patient",
+   "sources": [
+    {
+     "url": "https://oxfordhealth.web.ox.ac.uk/penicillin",
+     "publisher": "Oxford Health Histories, University of Oxford",
+     "quote": "After five days of treatment, the patient improved. Unfortunately, the researchers ran out of penicillin and Alexander died."
+    },
+    {
+     "url": "https://oxonblueplaques.org.uk/plaques/penicillin_infirmary.html",
+     "publisher": "Oxfordshire Blue Plaques Board",
+     "quote": "Albert Alexander died on 15 March."
+    }
+   ]
+  },
+  {
+   "claim": "By 1944 it was mass produced, and it went to the army, where wounds that would have killed a soldier were treated with it",
+   "value": "1944",
+   "unit": "",
+   "short": "the wounded",
+   "sources": [
+    {
+     "url": "https://oxonblueplaques.org.uk/plaques/penicillin_infirmary.html",
+     "publisher": "Oxfordshire Blue Plaques Board",
+     "quote": "By 1944 it was being mass produced with the help of laboratories in the USA, to the immediate benefit of soldiers wounded in WW2 who before the advent of penicillin would have died from septicaemia."
+    },
+    {
+     "url": "https://oxfordhealth.web.ox.ac.uk/penicillin",
+     "publisher": "Oxford Health Histories, University of Oxford",
+     "quote": "Penicillin is offered to the British army, leading to its use on wounds and in surgeries."
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "fleming_1945.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Alexander_Fleming_1945.jpg",
+   "author": "Nobel Foundation",
+   "licence": "Public domain",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "fleming_portrait.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Alexander_Fleming_3.jpg",
+   "author": "Calibuon at English Wikibooks, cropped by User:AlanM1",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "penicillium_colony.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Penicillium_Ascomycetous.jpg",
+   "author": "Korinna",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "penicillium_mould_food.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mold_on_Canned_Sauce_prob_Penicillium_8119.jpg",
+   "author": "ImagePerson",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
