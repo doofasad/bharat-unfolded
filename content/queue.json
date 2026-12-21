@@ -71,7 +71,10 @@
    },
    "reason": "Seed does not document a change over time",
    "blocked_at": "2026-12-13T18:55:31+05:30",
-   "blocked_stage": "written"
+   "blocked_stage": "written",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/06-dhola-sadiya-bridge",
@@ -111,7 +114,10 @@
    "blocked_stage": "built",
    "stage_sources": {
     "written": "git 445216e4 added episodes/12-tehri-dam/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
-   }
+   },
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/28-chandrayaan-3",
@@ -131,7 +137,10 @@
    },
    "reason": "gate frame failed",
    "blocked_at": "2026-12-13T20:41:18+05:30",
-   "blocked_stage": "built"
+   "blocked_stage": "built",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/29-aditya-l1",
@@ -184,7 +193,10 @@
    },
    "reason": "3 of 3 photographs fail the licence policy: CC BY-SA 4.0 is share-alike",
    "blocked_at": "2026-12-14T20:26:09+05:30",
-   "blocked_stage": "voiced"
+   "blocked_stage": "voiced",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/42-chand-baori",
@@ -238,7 +250,10 @@
    },
    "reason": "Photo came from the Modi visit, not the bridge, with no verified replacement",
    "blocked_at": "2026-12-12T21:47:14+05:30",
-   "blocked_stage": "written"
+   "blocked_stage": "written",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/08-signature-bridge",
@@ -249,7 +264,10 @@
    },
    "reason": "Claim about earlier Yamuna crossings has no source",
    "blocked_at": "2026-12-11T16:10:46+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/09-vizhinjam-port",
@@ -260,7 +278,10 @@
    },
    "reason": "Claim that the seawall fights the sea has no source",
    "blocked_at": "2026-12-11T17:44:53+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/11-mundra-port",
@@ -271,7 +292,10 @@
    },
    "reason": "Cargo rank was used to call it the largest port",
    "blocked_at": "2026-12-11T18:16:29+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/14-bhakra-nangal",
@@ -282,7 +306,10 @@
    },
    "reason": "Claim that the reservoir is visible from space has no source",
    "blocked_at": "2026-12-11T21:24:23+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/15-polavaram",
@@ -293,7 +320,10 @@
    },
    "reason": "Repeated photos and narration led by measurements",
    "blocked_at": "2026-12-12T10:51:20+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/18-delhi-metro",
@@ -304,7 +334,10 @@
    },
    "reason": "Description of underground construction has no source",
    "blocked_at": "2026-12-12T11:23:57+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/22-mumbai-ahmedabad-hsr",
@@ -315,7 +348,10 @@
    },
    "reason": "Speed, tunnel length and cost listed without a story",
    "blocked_at": "2026-12-12T13:46:41+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/24-western-dfc",
@@ -326,7 +362,10 @@
    },
    "reason": "Claim of uninterrupted freight travel has no source",
    "blocked_at": "2026-12-12T14:04:38+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/27-mumbai-coastal-road",
@@ -337,7 +376,10 @@
    },
    "reason": "Measurements listed without the stakes",
    "blocked_at": "2026-12-12T16:09:45+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/30-ins-vikrant",
@@ -348,7 +390,10 @@
    },
    "reason": "Claim about earlier warship purchases has no source",
    "blocked_at": "2026-12-12T17:55:28+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/31-noida-airport",
@@ -359,7 +404,10 @@
    },
    "reason": "Claim that the airport changed the region's geography has no source",
    "blocked_at": "2026-12-12T20:04:17+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/32-navi-mumbai-airport",
@@ -370,7 +418,10 @@
    },
    "reason": "Supplied images do not show the airport",
    "blocked_at": "2026-12-12T21:46:36+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/33-statue-of-unity",
@@ -381,7 +432,10 @@
    },
    "reason": "Script misstates how the hillock was prepared",
    "blocked_at": "2026-12-12T20:30:52+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/39-bandra-worli-sea-link",
@@ -392,7 +446,10 @@
    },
    "reason": "Description of the old Mumbai route has no source",
    "blocked_at": "2026-12-13T11:56:36+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/40-kailasa-temple-ellora",
@@ -403,7 +460,10 @@
    },
    "reason": "Dimensions dominate and there are no human stakes",
    "blocked_at": "2026-12-13T12:36:04+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/41-iron-pillar-delhi",
@@ -414,7 +474,10 @@
    },
    "reason": "No human stakes and repeated photos",
    "blocked_at": "2026-12-13T14:05:07+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/44-lonar-crater-lake",
@@ -425,7 +488,10 @@
    },
    "reason": "No human stakes and repeated photos",
    "blocked_at": "2026-12-13T15:54:54+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/10-vadhavan-port",
@@ -444,7 +510,10 @@
    },
    "reason": "Seed does not document a change over time",
    "blocked_at": "2026-12-20T19:11:27+05:30",
-   "blocked_stage": "written"
+   "blocked_stage": "written",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/16-kaleshwaram",
@@ -471,7 +540,10 @@
    },
    "reason": "Seed does not document a change over time",
    "blocked_at": "2026-12-20T18:56:47+05:30",
-   "blocked_stage": "written"
+   "blocked_stage": "written",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/23-eastern-dfc",
@@ -525,7 +597,10 @@
    },
    "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
    "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/47-pfbr-thorium",
@@ -536,7 +611,10 @@
    },
    "reason": "Dropped by the owner, 18 Dec 2026: technical facts, no human stake.",
    "blocked_at": "2026-12-18T21:25:38+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/48-kolkata-underwater-metro",
@@ -580,7 +658,10 @@
    },
    "reason": "Script recites measurements because no fact in the seed carries a human stake",
    "blocked_at": "2026-12-13T17:46:42+05:30",
-   "blocked_stage": "reviewed"
+   "blocked_stage": "reviewed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/51-kochi-metro",
@@ -591,7 +672,10 @@
    },
    "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
    "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/52-kudankulam-nuclear-power-plant",
@@ -602,7 +686,10 @@
    },
    "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
    "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/53-indira-gandhi-international-airport",
@@ -613,7 +700,10 @@
    },
    "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
    "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/54-mullaperiyar-dam",
@@ -624,7 +714,10 @@
    },
    "reason": "Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
    "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/55-mars-orbiter-mission",
@@ -635,7 +728,10 @@
    },
    "reason": "Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
    "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/56-ranaghat-krishnanagar-city-lalgola-line",
@@ -646,7 +742,10 @@
    },
    "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
    "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/57-chhatrapati-shivaji-maharaj-internationa",
@@ -657,7 +756,10 @@
    },
    "reason": "Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
    "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/58-jaitapur-nuclear-power-project",
@@ -668,7 +770,10 @@
    },
    "reason": "Seed cannot compile: needs at least 6 photographs, has 4",
    "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/59-kempegowda-international-airport",
@@ -679,7 +784,10 @@
    },
    "reason": "Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
    "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/60-group-of-monuments-at-mahabalipuram",
@@ -690,7 +798,10 @@
    },
    "reason": "Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
    "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/61-uttarakhand-tunnel-rescue",
@@ -701,7 +812,10 @@
    },
    "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
    "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/62-chennai-international-airport",
@@ -712,7 +826,10 @@
    },
    "reason": "Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
    "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/wabi-03-bairabi-sairang",
@@ -744,7 +861,10 @@
    "status": "blocked",
    "stages": {},
    "reason": "Commons category holds only three images",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/63-sundarbans-delta",
@@ -756,7 +876,10 @@
    },
    "reason": "Seed does not document a change over time",
    "blocked_at": "2026-12-14T17:28:11+05:30",
-   "blocked_stage": "written"
+   "blocked_stage": "written",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/64-living-root-bridges-engine",
@@ -797,7 +920,10 @@
    },
    "reason": "Seed does not document a change over time",
    "blocked_at": "2026-12-20T19:24:53+05:30",
-   "blocked_stage": "written"
+   "blocked_stage": "written",
+   "archived": "pre-pivot",
+   "archived_at": "2026-12-21T18:17:40+05:30",
+   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
   },
   {
    "dir": "episodes/67-milkmaid-vaccine",

@@ -6,6 +6,12 @@ from episode_state import STAGES, read
 
 records = []
 for e in read()['episodes']:
+    # An archived row is a decision that still stands and a card the page no longer needs: the
+    # pre-pivot backlog was cleared on 21 Dec 2026 by the owner's word. The row stays in the queue
+    # with its one-clause reason, so nothing is lost and nothing can be re-proposed unnoticed; it
+    # just stops crowding the list of what is live.
+    if e.get('archived'):
+        continue
     times = {stage: e.get('stages', {}).get(stage) for stage in STAGES}
     for value in times.values():
         if value:
