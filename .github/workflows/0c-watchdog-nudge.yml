@@ -71,7 +71,6 @@ jobs:
           fi
           gh workflow run 0-daily.yml --repo "$GITHUB_REPOSITORY" --ref main
           echo "Dispatched 0-daily: today is unposted, the claim is free, nothing is in flight." >> "$GITHUB_STEP_SUMMARY"
-          python3 tools/notify_line.py --status miss --reason "no post by this hour, dispatching the poster" || true
 
       - name: Dispatch the watchdog's draft watch
         if: steps.decide.outputs.dispatch == 'draft'

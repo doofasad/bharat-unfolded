@@ -74,7 +74,6 @@ jobs:
           set -euo pipefail
           if [ -f content/HOLD ]; then echo "content/HOLD is set; not drafting." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           gh workflow run 0a-draft.yml --repo "$GITHUB_REPOSITORY" --ref main
-          python3 tools/notify_line.py --status miss --reason "no draft by this hour, dispatching the drafter" || true
       - name: Stand down
         if: steps.state.outputs.work != '0' || steps.state.outputs.inflight != '0'
         run: echo "A draft already happened today, or one is running. Nothing to do." >> "$GITHUB_STEP_SUMMARY"
@@ -121,7 +120,6 @@ jobs:
             exit 0
           fi
           gh workflow run 0-daily.yml --repo "$GITHUB_REPOSITORY" --ref main
-          python3 tools/notify_line.py --status miss --reason "no post by this hour, dispatching the poster" || true
       - name: Stand down
         if: steps.state.outputs.posted == 'yes' || steps.state.outputs.approved == '0' || steps.state.outputs.work != '0' || steps.state.outputs.inflight != '0'
         run: |

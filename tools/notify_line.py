@@ -256,10 +256,13 @@ def owner_from_log(directory):
 
 
 def already_sent(status, directory):
-    """A line with this status for this episode today that already went out."""
-    if not directory:
-        return None
-    slug = os.path.basename(str(directory).rstrip("/"))
+    """A line with this status for this episode today that already went out.
+
+    A line with no episode (a miss, a recovered day) has the empty slug, so it is deduped the same
+    way: once a day, whatever fires afterwards. Without that, five watchdog fires sent him five
+    "no post went out" lines on 21 Dec 2026 before the post landed at 18:15.
+    """
+    slug = os.path.basename(str(directory).rstrip("/")) if directory else ""
     today = now().strftime("%Y-%m-%d")
     for row in reversed(_log_rows()):
         if (row.get("slug") == slug and row.get("date") == today
