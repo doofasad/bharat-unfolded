@@ -13,10 +13,10 @@
  "format": "E",
  "facts": [
   {
-   "claim": "A mould began growing in a dish of bacteria, and the bacteria around it stopped growing, in 1928",
-   "value": "1928",
-   "unit": "",
-   "short": "the mould on the dish",
+   "claim": "A mould on a dish stopped the bacteria around it growing in 1928, and by 1944 it was mass produced and treating wounded soldiers",
+   "value": "1928 to 1944",
+   "unit": "years",
+   "short": "from a dish to a factory",
    "sources": [
     {
      "url": "https://www.nobelprize.org/prizes/medicine/1945/fleming/facts/",
@@ -24,9 +24,9 @@
      "quote": "In 1928 he saw that in addition to bacteria, a mold fungus had begun to grow in a bowl and that the bacteria's growth had been impeded in the vicinity of the mold."
     },
     {
-     "url": "https://www.britannica.com/biography/Alexander-Fleming",
-     "publisher": "Encyclopaedia Britannica",
-     "quote": "Scottish bacteriologist Alexander Fleming is best known for his discovery of penicillin in 1928, which started the antibiotic revolution."
+     "url": "https://oxonblueplaques.org.uk/plaques/penicillin_infirmary.html",
+     "publisher": "Oxfordshire Blue Plaques Board",
+     "quote": "By 1944 it was being mass produced with the help of laboratories in the USA, to the immediate benefit of soldiers wounded in WW2 who before the advent of penicillin would have died from septicaemia."
     }
    ]
   },
@@ -49,20 +49,20 @@
    ]
   },
   {
-   "claim": "By 1944 it was mass produced, and it went to the army, where wounds that would have killed a soldier were treated with it",
-   "value": "1944",
+   "claim": "It was offered to the army and used on wounds and in surgery, on soldiers who would have died of septicaemia",
+   "value": "1942",
    "unit": "",
-   "short": "the wounded",
+   "short": "the army",
    "sources": [
-    {
-     "url": "https://oxonblueplaques.org.uk/plaques/penicillin_infirmary.html",
-     "publisher": "Oxfordshire Blue Plaques Board",
-     "quote": "By 1944 it was being mass produced with the help of laboratories in the USA, to the immediate benefit of soldiers wounded in WW2 who before the advent of penicillin would have died from septicaemia."
-    },
     {
      "url": "https://oxfordhealth.web.ox.ac.uk/penicillin",
      "publisher": "Oxford Health Histories, University of Oxford",
      "quote": "Penicillin is offered to the British army, leading to its use on wounds and in surgeries."
+    },
+    {
+     "url": "https://oxonblueplaques.org.uk/plaques/penicillin_infirmary.html",
+     "publisher": "Oxfordshire Blue Plaques Board",
+     "quote": "to the immediate benefit of soldiers wounded in WW2 who before the advent of penicillin would have died from septicaemia"
     }
    ]
   }
