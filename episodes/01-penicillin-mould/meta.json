@@ -65,6 +65,24 @@
      "quote": "to the immediate benefit of soldiers wounded in WW2 who before the advent of penicillin would have died from septicaemia"
     }
    ]
+  },
+  {
+   "claim": "One of the patients treated in the trial said that without it he would likely have died",
+   "value": "",
+   "unit": "",
+   "short": "without it, he would have died",
+   "sources": [
+    {
+     "url": "https://oxfordhealth.web.ox.ac.uk/penicillin",
+     "publisher": "Oxford Health Histories, University of Oxford",
+     "quote": "Without this treatment, I likely would have died."
+    },
+    {
+     "url": "https://oxonblueplaques.org.uk/plaques/penicillin_infirmary.html",
+     "publisher": "Oxfordshire Blue Plaques Board",
+     "quote": "who before the advent of penicillin would have died from septicaemia"
+    }
+   ]
   }
  ],
  "photos": [
