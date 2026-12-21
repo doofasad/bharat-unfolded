@@ -1,15 +1,12 @@
 {
- "slug": "01-penicillin-mould",
+ "scale": 2,
  "title": "A mould on a dirty dish ended the age of infection | Bharat Unfolded #Shorts",
- "title_main": "Penicillin",
- "title_sub": "St Mary's Hospital, London",
  "angle": "Penicillin went from a mould on a laboratory dish in 1928 to a factory drug in 1944 that was made in time for the D-Day wounded.",
  "change_over_time": {
   "before": "Penicillin was a laboratory curiosity that could not be made in useful amounts.",
   "after": "By March 1944 it was being produced at scale, and enough was made for the D-Day wounded.",
   "duration": "1928 to 1944, sixteen years: from the mould on the dish to large-scale production."
  },
- "stamp": "1928",
  "format": "E",
  "facts": [
   {
