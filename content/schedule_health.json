@@ -1,108 +1,57 @@
 {
- "date": "2026-12-20",
- "generated_at": "2026-12-20T23:00:00+05:30",
+ "date": "2026-12-21",
+ "generated_at": "2026-12-21T10:48:20+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
    "at": "17:40",
-   "state": "dropped",
+   "state": "pending",
    "run": null,
    "run_at": null
   },
   {
    "at": "18:10",
-   "state": "ran",
-   "run": 50627454247,
-   "run_at": "2026-12-20T18:20:54+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "18:40",
-   "state": "ran",
-   "run": 50630936027,
-   "run_at": "2026-12-20T18:55:02+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "19:10",
-   "state": "ran",
-   "run": 50633889643,
-   "run_at": "2026-12-20T19:23:53+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "19:40",
-   "state": "ran",
-   "run": 50637395892,
-   "run_at": "2026-12-20T19:57:23+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "20:10",
-   "state": "ran",
-   "run": 50640014786,
-   "run_at": "2026-12-20T20:22:13+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "20:40",
-   "state": "ran",
-   "run": 50642692559,
-   "run_at": "2026-12-20T20:46:58+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   }
  ],
- "missed": [
-  "17:40"
- ],
+ "missed": [],
  "missed_before_post": [],
- "runs": [
-  {
-   "id": 50627430157,
-   "at": "2026-12-20T18:20:40+05:30",
-   "event": "workflow_dispatch",
-   "conclusion": "success"
-  },
-  {
-   "id": 50627454247,
-   "at": "2026-12-20T18:20:54+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50630936027,
-   "at": "2026-12-20T18:55:02+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50633889643,
-   "at": "2026-12-20T19:23:53+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50637395892,
-   "at": "2026-12-20T19:57:23+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50640014786,
-   "at": "2026-12-20T20:22:13+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50642692559,
-   "at": "2026-12-20T20:46:58+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50645130878,
-   "at": "2026-12-20T21:09:30+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  }
- ],
+ "runs": [],
  "posted": null,
  "posted_by_run": null,
  "recovered": false,
- "day_lost": true,
+ "day_lost": false,
  "notified_for": "2026-12-20"
 }
