@@ -23,7 +23,7 @@ slug,status_deprecated_use_queue_json,pillar,title,title_main,title_sub,angle,st
 ```
 - `slug`: NN-kebab-case, for example `03-atal-tunnel`
 - `status_deprecated_use_queue_json`: leave blank. Episode state is recorded in the queue.
-- `pillar`: one of bridge, railway, tunnel, metro, dam, port, space, defence, water
+- `pillar`: the field the story sits in. Not a closed list of infrastructure types since 21 Dec 2026: the channel moved to the book register, so a story is judged on its shape, not on the shelf it came from. Use the register's own word (medicine, science, transport, law, finance, water, comfort, food, energy...). Nothing rejects a story for being outside the old four pillars; the two-source rule and the photo-licence rule are unchanged.
 - `title`: English, under 90 characters, ends with `| Bharat Unfolded #Shorts`
 - `title_main`: the project name in Hindi (Devanagari)
 - `title_sub`: three or four Hindi words placing it (state, river, range)

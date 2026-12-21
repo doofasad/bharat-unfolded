@@ -6,7 +6,7 @@ the owner's own accounts. Free tools only.
 
 ## Where stories come from
 
-The four-pillar slate in `docs/history-slate.md` is the intake: Indian historic infrastructure,
+The intake is the book register in `docs/seed-register-export.csv`, read with `tools/seed_register.py`: since 21 Dec 2026 the channel takes any field the register carries, and the two-source and photo-licence rules do the gating. Before that, the four-pillar slate in `docs/history-slate.md` was the intake: Indian historic infrastructure,
 Indian natural infrastructure, post-independence stories, and historic hidden gems. Seeds are built
 from it in supply order, strongest photograph supply first, and a seed only enters the queue with six
 photographs that clear the licence gate. No model proposes a batch of topics.
