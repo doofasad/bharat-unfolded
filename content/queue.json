@@ -802,15 +802,18 @@
   {
    "dir": "episodes/67-milkmaid-vaccine",
    "title": "A Milkmaid's Sore Ended Smallpox | Bharat Unfolded #Shorts",
-   "status": "built",
+   "status": "posted",
    "stages": {
     "proposed": "2026-12-20",
     "written": "2026-12-20T20:04:58+05:30",
     "reviewed": "2026-12-20T20:23:21+05:30",
     "voiced": "2026-12-20T20:09:52+05:30",
-    "built": "2026-12-20T20:47:25+05:30"
+    "built": "2026-12-20T20:47:25+05:30",
+    "posted": "2026-12-21T18:15:42+05:30"
    },
-   "approved_script_sha256": "cb072376b0242039400f9d1c58291abf0908d7eff6389fe7b6b5b56131c8ac49"
+   "approved_script_sha256": "cb072376b0242039400f9d1c58291abf0908d7eff6389fe7b6b5b56131c8ac49",
+   "posted_at": "2026-12-21T18:15:42+05:30",
+   "video_url": "https://youtu.be/fzAVned4osM"
   }
  ]
 }
