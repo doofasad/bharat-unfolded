@@ -622,3 +622,13 @@
 {"kind": "reviewer_chat", "provider": "sarvam", "model": "sarvam-105b", "usage": {"prompt_tokens": 2487, "completion_tokens": 360, "total_tokens": 2847, "prompt_tokens_details": {"cached_tokens": 2272}, "completion_tokens_details": {"reasoning_tokens": 0}}, "at": "2026-12-21T19:33:18+05:30"}
 {"kind": "reviewer_chat", "provider": "sarvam", "model": "sarvam-105b", "usage": {"prompt_tokens": 2576, "completion_tokens": 529, "total_tokens": 3105, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens_details": {"reasoning_tokens": 0}}, "at": "2026-12-22T09:07:56+05:30"}
 {"kind": "reviewer_chat", "provider": "sarvam", "model": "sarvam-105b", "usage": {"prompt_tokens": 2576, "completion_tokens": 436, "total_tokens": 3012, "prompt_tokens_details": {"cached_tokens": 2560}, "completion_tokens_details": {"reasoning_tokens": 0}}, "at": "2026-12-22T09:09:15+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 52, "at": "2026-12-22T09:11:22+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 98, "at": "2026-12-22T09:11:24+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 100, "at": "2026-12-22T09:11:26+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 104, "at": "2026-12-22T09:11:29+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 62, "at": "2026-12-22T09:11:31+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 80, "at": "2026-12-22T09:11:33+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 106, "at": "2026-12-22T09:11:35+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 101, "at": "2026-12-22T09:11:38+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 88, "at": "2026-12-22T09:11:40+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 52, "at": "2026-12-22T09:11:42+05:30"}

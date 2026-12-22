@@ -1,0 +1,71 @@
+{
+ "settings": {
+  "model": "bulbul:v4-flash",
+  "speaker": "shubh_enhi_ads",
+  "language": "en-IN",
+  "tempo": 1.0,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "A mould stopped bacteria, and that changed medicine.",
+   "duration": 3.593,
+   "kind": "narration",
+   "sha256": "364a1b5bb40a294af81c7e94d67276b720ca6a91c77ea74d5ee176994205d6d2"
+  },
+  {
+   "text": "It grew in a dish in a laboratory, and the bacteria in the dish all around it had stopped growing.",
+   "duration": 5.112,
+   "kind": "narration",
+   "sha256": "a14e313d467eda9f5b2ba662674a06778bb81c205002b0f2727941647f475cf8"
+  },
+  {
+   "text": "The first patient was a policeman with an infection, and within days of the treatment he was better.",
+   "duration": 4.633,
+   "kind": "narration",
+   "sha256": "8ced890734f39fc6e73d8693c6c51dce37f64ae660cf2f62916a632763460892"
+  },
+  {
+   "text": "There was not enough of the drug to finish the job, so the supply ran out, and a few days later he died.",
+   "duration": 4.952,
+   "kind": "narration",
+   "sha256": "9502f11622dfd490b08ca95002839f6b110216988d5451d0c9cc62a1135dba77"
+  },
+  {
+   "text": "Before it, a wound that went septic killed the man who had it.",
+   "duration": 3.907,
+   "kind": "narration",
+   "sha256": "c48bbbe7f1c6ce69645ee791ad0ae50f359c49d932187a5cc295f33246bd34f4"
+  },
+  {
+   "text": "One patient treated later said that without it he would probably not have lived.",
+   "duration": 4.314,
+   "kind": "narration",
+   "sha256": "d3c0c4c6da930ff75552828eb00f6c92d24a64e01b2b2474098892ad039f4765"
+  },
+  {
+   "text": "Then it went to the army, onto open wounds and into operating theatres, and men who would have died lived.",
+   "duration": 6.238,
+   "kind": "narration",
+   "sha256": "f14e682e3732325777b43b5bc2c241d8634a30d7f452a571a6b551ea48e40352"
+  },
+  {
+   "text": "It took a war to make it in bulk, and the soldiers it reached had wounds that would have killed them.",
+   "duration": 5.596,
+   "kind": "narration",
+   "sha256": "9cd122a53ffcde95ccbe35435b8c6d681d8ec59ace30c36ed653b96692a7c32e"
+  },
+  {
+   "text": "The thing that saved them was growing quietly in a dish in a laboratory, the whole time.",
+   "duration": 4.953,
+   "kind": "narration",
+   "sha256": "8df00336b7991626ba407f8ab013d671ec9e31d777d772b91e6b56eab5afd97d"
+  },
+  {
+   "text": "A mould stopped bacteria, and that changed medicine.",
+   "duration": 3.677,
+   "kind": "narration",
+   "sha256": "031e81a1116cf91b6b3316f856dd477d69cee63a9a8ac85e240e7ebbf1879601"
+  }
+ ]
+}
