@@ -98,6 +98,20 @@ for ph in meta["photos"]:
         rec_b = None
     if locals().get("rec_b") is not None and not os.path.exists(dest):
         continue
+    # A photograph the frame gate will refuse is refused here, while it is being chosen. On 22 Dec
+    # 2026 four of the four remaining episodes carried photographs the gate rejects (too small to fill
+    # a vertical frame, a border on an edge), and each one was only discovered after a voice and a
+    # render had been spent. A crop the scene plan records is checked later, at the pick and at the
+    # gate, because the crop is not known until the scene plan exists.
+    try:
+        import shot_rank
+        _r = shot_rank.analyse(dest)
+        if not _r.get("usable"):
+            os.remove(dest)
+            bad.append("%s: %s" % (ph["file"], "; ".join(_r.get("why") or ["unusable"])))
+            continue
+    except ImportError:
+        pass
     sha = hashlib.sha256(open(dest, "rb").read()).hexdigest()
     rec.append({"file": ph["file"], "file_url": url, "commons_page": page, "creator": artist,
         "licence": lic, "attribution": f"{artist} ({lic}), Wikimedia Commons",

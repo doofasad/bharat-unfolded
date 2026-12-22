@@ -91,8 +91,24 @@ def _sarvam_tts(text, dest):
 # to Kokoro, not alternating"). It is an open-weight 82M model under Apache-2.0, so it costs nothing
 # per character; it runs on the runner. The contract is the same: a wav at dest, one segment per line,
 # the pace step and the guards unchanged, so nothing downstream can tell which voice made the file.
-KOKORO_VOICE = os.environ.get("KOKORO_VOICE", "af_heart")
-KOKORO_LANG = os.environ.get("KOKORO_LANG", "a")      # 'a' American English, 'b' British
+# Kokoro's voice has to speak the language of the script. The first forced-Kokoro build on 22 Dec
+# 2026 fed Devanagari lines to an English voice (af_heart), and the result ran 102 s for 547
+# characters: the G2P was reading Hindi text as English, which is why the file missed the length band
+# so badly. The language is now taken from the script itself, not from a default.
+KOKORO_VOICE_EN = os.environ.get("KOKORO_VOICE", "af_heart")   # American English
+KOKORO_VOICE_HI = os.environ.get("KOKORO_VOICE_HI", "hf_alpha")  # Hindi
+KOKORO_LANG = os.environ.get("KOKORO_LANG", "")                 # '' = decide from the script
+KOKORO_VOICE = KOKORO_VOICE_EN
+
+
+def kokoro_for(text):
+    """The (voice, lang_code) Kokoro needs for this script."""
+    if KOKORO_LANG:
+        return KOKORO_VOICE_EN, KOKORO_LANG
+    devanagari = sum(1 for ch in text if "\u0900" <= ch <= "\u097f")
+    if devanagari > len(text) * 0.2:
+        return KOKORO_VOICE_HI, "h"
+    return KOKORO_VOICE_EN, "a"
 
 # Sarvam's published pay-as-you-go rate for the model this pipeline calls, read from their pricing
 # page on 22 Dec 2026: Bulbul V4 Flash, Rs 2.00 per 1,000 characters. The repo's old figure was Rs 3
@@ -137,9 +153,10 @@ def kokoro_tts(text, dest):
     import numpy as np
     import soundfile as sf
     KPipeline = _kokoro_pipeline()
-    pipe = KPipeline(lang_code=KOKORO_LANG)
+    voice, lang = kokoro_for(text)
+    pipe = KPipeline(lang_code=lang)
     chunks = [np.asarray(audio, dtype="float32")
-              for _g, _p, audio in pipe(text, voice=KOKORO_VOICE)]
+              for _g, _p, audio in pipe(text, voice=voice)]
     if not chunks:
         raise RuntimeError("kokoro returned no audio")
     sf.write(dest, np.concatenate(chunks), 24000)
@@ -197,6 +214,39 @@ for i, line in enumerate(narr):
     dd = dur(seg); durs.append(dd)
     entries.append({"text": line, "duration": round(dd, 3), "kind": "narration", "sha256": sha(seg)})
 
+# --- pace -------------------------------------------------------------------------------------
+# Kokoro at speed 1.0 is much slower than the Sarvam voice this channel was built around: the same
+# narration ran 102.1 s against a 30 to 55 s band on 22 Dec 2026, and the tempo step that follows
+# synthesis uses the channel's own pace of 1.0, so nothing corrected it. The correction is computed
+# from the narration total rather than fixed, so it holds whatever voice is behind it, and it is
+# recorded so a file can always be traced back to the pace that made it.
+def pace_correct(entries, durs, out):
+    """Bring the narration into the channel's band. Returns the factor applied, or 1.0."""
+    lo, hi = CL.SHAPE["seconds"]
+    target = (lo + hi) / 2.0
+    total = sum(durs)
+    if total <= 0 or abs(total - target) / target <= 0.06:
+        return 1.0
+    f = min(1.6, max(0.75, total / target))
+    print("pace: narration runs %.1fs against a %.1fs target, atempo %.3f on every segment"
+          % (total, target, f))
+    for i, e in enumerate(entries):
+        seg = os.path.join(out, "seg%d.wav" % i)
+        tmp = seg + ".pace.wav"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", seg,
+                        "-filter:a", "atempo=%.4f" % f, tmp], check=True)
+        os.replace(tmp, seg)
+        e["duration"] = round(dur(seg), 3)
+        e["sha256"] = sha(seg)
+        durs[i] = e["duration"]
+    SETTINGS["pace_correction"] = round(f, 4)
+    print("pace: narration now %.1fs" % sum(durs))
+    return f
+
+
+if VOICE_USED["provider"] == "kokoro" and durs:
+    pace_correct(entries, durs, out)
+
 # the end card: the cached outro, never the API. It is a Hindi clip, so an English episode does not
 # get one at all: the channel ends on the story and the frame loops. A stale end-card segment from an
 # earlier run is removed from the folder and from the manifest so nothing can pick it up later.
@@ -233,6 +283,11 @@ entries.append({"text": CLOSER, "duration": round(dd, 3), "kind": "end_card", "a
 man["segments"] = entries
 man["voice"] = dict(VOICE_USED, speaker=(KOKORO_VOICE if VOICE_USED["provider"] == "kokoro"
                                          else CL.VOICE["speaker"]))
+# settings carried the Sarvam model name even when Kokoro voiced the episode, which would mislead
+# anyone reading the manifest alone. It now names the voice that actually made the file.
+man["settings"] = dict(man["settings"], voice=man["voice"]["provider"] or "sarvam",
+                       model=(KOKORO_VOICE if VOICE_USED["provider"] == "kokoro"
+                              else CL.VOICE["model"]))
 json.dump(man, open(mp, "w"), ensure_ascii=False, indent=1)
 json.dump(durs, open(os.path.join(d, "durs.json"), "w"))
 print("voice: %s" % (VOICE_USED["provider"] or "sarvam"))
