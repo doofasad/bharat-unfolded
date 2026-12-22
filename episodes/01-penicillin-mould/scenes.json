@@ -1,6 +1,6 @@
 [
  {
-  "photo": "fleming_1945.jpg",
+  "photo": "fleming_laboratory.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.18,
@@ -10,10 +10,10 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Nobel Foundation (Public domain)"
+  "credit": "Photo: Vera de Kok (CC BY 4.0)"
  },
  {
-  "photo": "fleming_portrait.jpg",
+  "photo": "penicillium_mould_food.jpg",
   "kb": {
    "z0": 1.18,
    "z1": 1.02,
@@ -23,7 +23,7 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Calibuon at English Wikibooks, cropped by User:AlanM1 (CC0)"
+  "credit": "Photo: ImagePerson (CC BY 4.0)"
  },
  {
   "photo": "penicillium_colony.jpg",
@@ -39,7 +39,7 @@
   "credit": "Photo: Korinna (CC BY 4.0)"
  },
  {
-  "photo": "penicillium_mould_food.jpg",
+  "photo": "penicillin_factory.jpg",
   "kb": {
    "z0": 1.14,
    "z1": 1.02,
@@ -49,10 +49,10 @@
    "ty": 0.56
   },
   "dim": 45,
-  "credit": "Photo: ImagePerson (CC BY 4.0)"
+  "credit": "Photo: Official photographer, Imperial War Museums (Public domain)"
  },
  {
-  "photo": "fleming_1945.jpg",
+  "photo": "fleming_laboratory.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.18,
@@ -62,10 +62,10 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Nobel Foundation (Public domain)"
+  "credit": "Photo: Vera de Kok (CC BY 4.0)"
  },
  {
-  "photo": "fleming_portrait.jpg",
+  "photo": "penicillium_mould_food.jpg",
   "kb": {
    "z0": 1.18,
    "z1": 1.02,
@@ -75,7 +75,7 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Calibuon at English Wikibooks, cropped by User:AlanM1 (CC0)"
+  "credit": "Photo: ImagePerson (CC BY 4.0)"
  },
  {
   "photo": "penicillium_colony.jpg",
@@ -91,7 +91,7 @@
   "credit": "Photo: Korinna (CC BY 4.0)"
  },
  {
-  "photo": "penicillium_mould_food.jpg",
+  "photo": "penicillin_factory.jpg",
   "kb": {
    "z0": 1.14,
    "z1": 1.02,
@@ -101,10 +101,10 @@
    "ty": 0.56
   },
   "dim": 45,
-  "credit": "Photo: ImagePerson (CC BY 4.0)"
+  "credit": "Photo: Official photographer, Imperial War Museums (Public domain)"
  },
  {
-  "photo": "fleming_1945.jpg",
+  "photo": "fleming_laboratory.jpg",
   "kb": {
    "z0": 1.0,
    "z1": 1.18,
@@ -114,6 +114,19 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Nobel Foundation (Public domain)"
+  "credit": "Photo: Vera de Kok (CC BY 4.0)"
+ },
+ {
+  "photo": "penicillium_mould_food.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: ImagePerson (CC BY 4.0)"
  }
 ]
