@@ -1,0 +1,62 @@
+Brihadeeswara Temple: 80 Tonnes on Top | Bharat Unfolded #Shorts - 34.5 seconds, 8 scenes, 18 shots
+
+Scene 1  clean_archival  (light: desert)
+  line: तंजौर का यह विशाल शिखर बिना आधुनिक मशीनों के खड़ा हुआ है
+  shot 1.1   2.0 s  crash_zoom      no punch
+             photo: where_stone_speaks_history_the_timeless_carvings_of_brihadis.jpg
+  shot 1.2   2.0 s  whip_pan_left   punch cut 0.2 s
+             photo: nandi_in_tanjore.png
+
+Scene 2  clean_archival  (light: desert)
+  line: इस ऐतिहासिक बृहदीश्वर मंदिर का निर्माण राजा राजा चोला I ने कराया
+  shot 2.1   1.7 s  whip_pan_left   punch cut 0.2 s
+             photo: 1010_ce_brihadishwara_shiva_temple_courtyard_built_by_rajara.jpg
+  shot 2.2   1.7 s  whip_pan_right  punch cut 0.2 s
+             photo: nandi_in_tanjore.png
+  shot 2.3   1.7 s  whip_pan_left   punch cut 0.2 s
+             photo: 1010_ce_brihadishwara_shiva_temple_courtyard_built_by_rajara.jpg
+
+Scene 3  paper_quote  (light: desert)
+  line: इस मंदिर का निर्माण 1003 से 1010 के बीच पूरा किया गया था
+  shot 3.1   2.0 s  push_in         punch cut 0.2 s
+             photo: nandi_in_tanjore.png
+  shot 3.2   2.0 s  push_in         punch cut 0.2 s
+             photo: brihadeeswara_temple_thanjavur.png
+
+Scene 4  clean_archival  (light: desert)
+  line: इसकी पिरामिड जैसी संरचना में कुल 13 storeys बनाई गई हैं
+  shot 4.1   1.9 s  tilt_up         punch cut 0.2 s
+             photo: brihadeeswara_temple_thanjavur.png
+  shot 4.2   1.9 s  tilt_down       punch cut 0.2 s
+             photo: nandi_in_tanjore.png
+
+Scene 5  clean_archival  (light: desert)
+  line: इसकी वास्तुकला की भव्यता देखने वालों को हैरान कर देती है
+  shot 5.1   1.7 s  whip_pan_right  punch cut 0.2 s
+             photo: where_stone_speaks_history_the_timeless_carvings_of_brihadis.jpg
+  shot 5.2   1.7 s  whip_pan_left   punch cut 0.2 s
+             photo: nandi_in_tanjore.png
+
+Scene 6  paper_quote  (light: desert)
+  line: इसका अष्टकोणीय sikhara एक ही 80 tons के granite block पर टिका है
+  shot 6.1   2.2 s  push_in         punch cut 0.2 s
+             photo: 1010_ce_brihadishwara_shiva_temple_courtyard_built_by_rajara.jpg
+  shot 6.2   2.2 s  push_in         punch cut 0.2 s
+             photo: nandi_in_tanjore.png
+
+Scene 7  clean_archival  (light: desert)
+  line: बिना आधुनिक तकनीक के इतने भारी पत्थर को ऊपर पहुँचाना कमाल था
+  shot 7.1   2.4 s  whip_pan_right  punch cut 0.2 s
+             photo: nandi_in_tanjore.png
+  shot 7.2   2.4 s  whip_pan_left   punch cut 0.2 s
+             photo: brihadeeswara_temple_thanjavur.png
+
+Scene 8  clean_archival  (light: desert)
+  line: अपनी अनूठी engineering के कारण यह 1987 में UNESCO World Heritage List में शामिल हुआ
+  shot 8.1   1.8 s  whip_pan_left   punch cut 0.2 s
+             photo: brihadeeswara_temple_thanjavur.png
+  shot 8.2   1.8 s  whip_pan_right  punch cut 0.2 s
+             photo: nandi_in_tanjore.png
+  shot 8.3   1.8 s  drift_out       punch cut 0.2 s
+             photo: where_stone_speaks_history_the_timeless_carvings_of_brihadis.jpg
+
