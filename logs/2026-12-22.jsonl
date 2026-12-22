@@ -62,3 +62,38 @@
 {"ts": "2026-12-22T18:26:06+05:30", "date": "2026-12-22", "run": "51062093980", "episode": "episodes/01-penicillin-mould", "step": "Keep the episode and the queue in the repo", "outcome": "success", "seconds": 0.0, "detail": "job daily"}
 {"ts": "2026-12-22T18:26:06+05:30", "date": "2026-12-22", "run": "51062093980", "episode": "episodes/01-penicillin-mould", "step": "Close the day claim", "outcome": "success", "seconds": 3.0, "detail": "job daily"}
 {"ts": "2026-12-22T18:26:06+05:30", "date": "2026-12-22", "run": "51062093980", "episode": "episodes/01-penicillin-mould", "step": "Run actions/upload-artifact@v4", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Set up job", "outcome": "success", "seconds": 0.0, "detail": "job guard"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Run actions/checkout@v4", "outcome": "success", "seconds": 16.0, "detail": "job guard"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Reconcile durable upload receipts before checking the queue", "outcome": "skipped", "seconds": 0.0, "detail": "job guard"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Run set -euo pipefail", "outcome": "success", "seconds": 1.0, "detail": "job guard"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Post Run actions/checkout@v4", "outcome": "success", "seconds": 0.0, "detail": "job guard"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Complete job", "outcome": "success", "seconds": 0.0, "detail": "job guard"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Set up job", "outcome": "success", "seconds": 2.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Run actions/checkout@v4", "outcome": "success", "seconds": 12.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Run actions/setup-python@v5", "outcome": "success", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Run actions/setup-node@v4", "outcome": "success", "seconds": 4.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Cache ffmpeg", "outcome": "success", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Install ffmpeg", "outcome": "success", "seconds": 20.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Cache the Kokoro fallback voice", "outcome": "success", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Install the Kokoro fallback voice", "outcome": "success", "seconds": 144.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Run pip install pillow numpy openpyxl", "outcome": "success", "seconds": 2.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Gate 0 - completed review still matches the script", "outcome": "success", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Check the episode files are there", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Reuse a finished build if one exists", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Voice (Sarvam, one request per line)", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Render base scenes", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Render overlays", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Gate 3 - motion", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Assemble final.mp4", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Gate 4 - quality", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Gate 5 - frame level", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Visual match (warning only)", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Fact check (warning only)", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Taste check (warning only)", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Record a completed build", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Posting window check", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Post to YouTube (public at once for this series)", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Record the confirmed upload in the queue", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Keep the episode and the queue in the repo", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Close the day claim", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T18:30:38+05:30", "date": "2026-12-22", "run": "51063116868", "episode": "", "step": "Run actions/upload-artifact@v4", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
