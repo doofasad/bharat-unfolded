@@ -110,11 +110,33 @@ if _FORCED in ("kokoro", "sarvam"):
     VOICE_USED.update(provider=_FORCED, why="forced by BU_VOICE=%s" % _FORCED)
 
 
+def _kokoro_pipeline():
+    """Import Kokoro with our own directory off sys.path.
+
+    torch imports the standard library's `queue`, and tools/queue.py shadows it the moment the tools
+    directory is on the path, which is exactly how the pipeline runs it. On 22 Dec 2026 that surfaced
+    as "module 'torch.jit' has no attribute 'script'" during the model build, which reads like a
+    version problem and is not one: torch was fine, it was importing the wrong queue. Nothing in
+    tools/ imports `queue` as a module name, so stepping aside for the length of the import is safe.
+    """
+    here = os.path.dirname(os.path.abspath(__file__))
+    saved = list(sys.path)
+    sys.path[:] = [p for p in sys.path if os.path.abspath(p or ".") != here]
+    bad = sys.modules.get("queue")
+    if bad is not None and not hasattr(bad, "Queue"):
+        del sys.modules["queue"]
+    try:
+        from kokoro import KPipeline
+    finally:
+        sys.path[:] = saved
+    return KPipeline
+
+
 def kokoro_tts(text, dest):
     """Synthesise one line locally. Raises if Kokoro is not installed, so the caller can say so."""
     import numpy as np
     import soundfile as sf
-    from kokoro import KPipeline
+    KPipeline = _kokoro_pipeline()
     pipe = KPipeline(lang_code=KOKORO_LANG)
     chunks = [np.asarray(audio, dtype="float32")
               for _g, _p, audio in pipe(text, voice=KOKORO_VOICE)]

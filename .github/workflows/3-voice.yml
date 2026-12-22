@@ -41,7 +41,10 @@ jobs:
           python3 -m spacy download en_core_web_sm >/dev/null 2>&1 || echo "spacy model download failed"
           # Warm the model into the cached directory, so the cache has something to save and a
           # fallback inside a run never pays a 330 MB download at the moment the voice is needed.
-          python3 -c "from kokoro import KPipeline; KPipeline(lang_code='a')" \
+          # Run it from an empty directory: torch imports the stdlib `queue`, and any file called
+          # queue.py in the working directory wins over it. tools/queue.py is one of ours, so the
+          # warm-up runs where there is nothing to shadow it.
+          (cd "$RUNNER_TEMP" && python3 -c "from kokoro import KPipeline; KPipeline(lang_code='a')") \
             || echo "kokoro installed but the model did not warm; a fallback would fetch it at voice time"
 
       - name: TTS (one request per line, keeps existing audio)
