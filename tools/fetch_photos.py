@@ -21,6 +21,28 @@ UA = {"User-Agent": "bharat-unfolded-pipeline/1.0"}
 THUMB = 1600  # Wikimedia asks for a listed thumbnail size rather than the full original
 
 
+QUALITY_CATS = ("quality images", "featured pictures")
+
+
+def is_quality(title):
+    """Is this one of Commons' own Quality or Featured images? A preference, never a requirement.
+
+    Quality and Featured images are reviewed by contributors for composition and resolution,
+    so they are far more likely to survive a vertical crop. Recorded rather than enforced: a subject
+    may have no reviewed photograph at all, and a good ordinary one beats nothing.
+    """
+    q = urllib.parse.urlencode({"action": "query", "titles": title, "prop": "categories",
+                                "cllimit": "max", "format": "json"})
+    try:
+        r = json.load(urllib.request.urlopen(urllib.request.Request(
+            "https://commons.wikimedia.org/w/api.php?" + q, headers=UA), timeout=60))
+        page = next(iter(r["query"]["pages"].values()))
+        cats = [c.get("title", "").lower() for c in page.get("categories", [])]
+    except Exception:                              # noqa: BLE001 - a preference must never fail a run
+        return False
+    return any(any(qc in c for qc in QUALITY_CATS) for c in cats)
+
+
 def api(title):
     q = urllib.parse.urlencode({"action":"query","titles":title,"prop":"imageinfo",
         "iiprop":"url|size|extmetadata","iiextmetadatafilter":"LicenseShortName|Artist|ImageDescription",
@@ -130,7 +152,8 @@ for ph in meta["photos"]:
     except ImportError:
         pass
     sha = hashlib.sha256(open(dest, "rb").read()).hexdigest()
-    rec.append({"file": ph["file"], "file_url": url, "commons_page": page, "creator": artist,
+    rec.append({"file": ph["file"], "quality": is_quality(urllib.parse.unquote(title)),
+        "file_url": url, "commons_page": page, "creator": artist,
         "licence": lic, "attribution": f"{artist} ({lic}), Wikimedia Commons",
         "downloaded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sha256": sha})
     print("ok", ph["file"], lic)

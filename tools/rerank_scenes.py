@@ -28,6 +28,19 @@ def main(d):
         return 1
 
     ranked = shot_rank.analyse_set(photo_dir, used)
+    # Commons' own reviewed photographs first, all else equal: a Quality or Featured image survives a
+    # vertical crop far more often than an ordinary one. A preference worth eight points, not a
+    # requirement, because a subject may have no reviewed photograph at all.
+    try:
+        lic = json.load(open(os.path.join(d, "photos_licences.json"), encoding="utf-8"))
+        quality = {r["file"] for r in lic if r.get("quality")}
+    except (OSError, ValueError):
+        quality = set()
+    if quality:
+        for r in ranked:
+            if r["file"] in quality:
+                r["score"] = r.get("score", 0) + 8
+        ranked.sort(key=lambda r: r.get("score", 0), reverse=True)
     for r in ranked:
         print("%-58s %5.1f %-6s %s" % (r["file"][:58], r["score"],
                                        "ok" if r["usable"] else "REJECT", "; ".join(r.get("why") or [])))
