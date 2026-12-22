@@ -116,31 +116,36 @@ Avoid filler, {FILLER_LINE} Say each line aloud in
 your head before sending it. Use {CL.SHAPE["lines_ask"][0]} or {CL.SHAPE["lines_ask"][1]} narration lines, each under {CL.SHAPE["line_max"]} characters, and nothing else.
 Aim for {CL.SHAPE["chars_ask"][0]} to {CL.SHAPE["chars_ask"][1]} characters in total, which is about {CL.SHAPE["target_seconds"]} seconds of speech.
 
-WORKED EXAMPLES (Atal Tunnel)
-Bad: रोहतांग दर्रा बर्फ से बंद रहता था, इसलिए यह सुरंग बनाई गई।
-Fixed: अटल टनल से पहाड़ के उस पार का सफर छोटा हो गया।
-Why: the new route is shorter; the supplied facts did not say snow closed the pass or why
-it was built. Use the verified change instead of an invented cause or scene.
-Bad: इस सुरंग की कुल लंबाई 9.02 km लंबी है।
-Fixed: शुरुआत में खर्च कम आँका गया था, फिर अनुमान बढ़ गया।
-Why: the redundant dimension adds no story. The two dated estimates give a real change.
-Bad: ड्रिलिंग 25 km north of Manali के South Portal से शुरू हुई।
-Fixed: खुदाई मनाली के उत्तर में, सुरंग के दक्षिणी मुहाने से शुरू हुई।
-Why: the same sourced action and location, in spoken Hindi, without an unnecessary figure.
+WORKED EXAMPLES (the channel's own episodes, in English)
+Bad: The pass stayed shut under snow every winter, so they built this tunnel.
+Fixed: The road across the mountain got shorter.
+Why: the supplied facts did not say snow closed the pass, or why it was built. Use the verified
+change instead of an invented cause or scene.
+Bad: The tunnel is 9.02 km long.
+Fixed: The first estimate was low, and the later one was higher.
+Why: the redundant dimension adds no story. The two dated estimates are a real change.
+Bad: This is India's longest sea bridge.
+Fixed: A bridge grows out of a tree.
+Why: the first labels the project and the title already said it. The second puts a thing the viewer
+can see in front of them, which is the hook rule.
+Bad: Drilling started from the South Portal, 25 km north of Manali.
+Fixed: Drilling started at the south mouth of the tunnel, north of the last town.
+Why: the same sourced action and place, in spoken English, without an unnecessary figure.
 
 Before returning the script, check each hook detail, claim and figure against a named fact;
 delete it if you cannot. Check there is a sourced before and after, every line is worth
 saying, and the last spoken line lands. 
 
-WORKED EXAMPLE THAT PASSED (score 100/100, episode 04-mumbai-trans-harbour-link). Copy its shape, not its words:
-यह भारत का सबसे लंबा समुद्री पुल है।
-अटल सेतु को मुंबई ट्रांस हार्बर लिंक भी कहते हैं।
-यह पुल मुंबई को नवी मुंबई से सीधे जोड़ता है।
-इस बड़े engineering प्रोजेक्ट का काम अप्रैल 2018 में शुरू हुआ।
-इस पुल की कुल लंबाई 21.8 km है।
-इसमें से 16.5 km हिस्सा खुले समुद्र के ऊपर है।
-यह पुल 27 metres चौड़ा है और इसमें छह lanes हैं।
-इस प्रोजेक्ट को जापान की संस्था JICA का funding मिला।
+WORKED EXAMPLE THAT PASSED (the milkmaid episode, 85/100 on 21 Dec 2026). Copy its shape, not its words:
+A milkmaid had a cowpox sore on her hand.
+Everyone knew milkmaids never caught smallpox. Nobody knew why.
+Smallpox was the thing to avoid. It killed three people in ten and scarred most of the rest.
+A country doctor decided to find out why. He took matter from that sore.
+Then he scratched it into the arm of a child. The gardener's boy, eight years old. On purpose.
+Months later he exposed the boy to smallpox. Again and again. The boy never got sick.
+A disease from a cow had made a child immune to the worst killer of the age.
+He called it vaccination, after the Latin word for cow.
+The only human disease we have ever wiped out, and it started on a milkmaid's hands.
 
 Return only a JSON array of 8 strings, no notes,
 labels or markdown, and no end card."""

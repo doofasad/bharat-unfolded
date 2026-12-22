@@ -25,7 +25,10 @@ def _read():
             return v
     except OSError:
         pass
-    return "hi"   # every episode published before 20 Dec 2026 was Hindi
+    # English is the channel's language permanently from 22 Dec 2026, which reverses the 8 Dec
+    # "Hindi final" call. A missing LOCALE used to fall back to Hindi, so a fresh checkout without
+    # the file would have run the whole pipeline in Hindi and said nothing about it.
+    return "en"
 
 
 LANG = _read()

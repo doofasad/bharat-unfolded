@@ -36,7 +36,8 @@ Story rules
 7. One idea per video.
 
 Language rules
-- Narration is Hindi, in Devanagari, as the channel speaks it. A technical noun may stay in English where the series already does that (engineering, UNESCO, granite), but the sentence around it is Hindi. On-screen text is Hindi.
+- Narration is English. No Devanagari anywhere: not in a name, not in a quotation, not in a credit.
+- The one language the channel speaks is English (owner, 22 Dec 2026).
 - Short sentences, spoken rhythm, at most about 14 words each.
 - Concrete nouns and verbs over adjectives.
 - BANNED: unbelievable, mind-blowing, incredible, shocking, game-changer, "little did they know", "but that's not all", "you won't believe", "marvel of engineering", "testament to".

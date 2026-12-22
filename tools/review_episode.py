@@ -224,7 +224,7 @@ SYSTEM = (
     "Return, besides the score, ONE sentence naming the single most important thing to fix, in the "
     "imperative, addressed to the writer. One instruction it can act on beats five flags it cannot "
     "rank. If the script passes, the sentence is what would make the next one better.\n"
-    "Read every line exactly as it is written, including the Hindi words inside it: a superlative the "
+    "Read every line exactly as it is written, including any English words inside it: a superlative the "
     "line itself qualifies is supported when a fact says the same (सबसे लंबा समुद्री पुल, the longest sea "
     "bridge, is supported by a fact calling it India's longest sea bridge). Never flag a line for a "
     "qualifier it does say.\n"
@@ -653,6 +653,12 @@ if _CL.EN:
                  "the line will be read aloud by an English text-to-speech voice: flag a name the voice is "
                  "likely to mangle, an unusual transliteration, a word that has to be guessed at, or a "
                  "number written in a way that will be read wrong. Ordinary English is fine."))
+    # The English brief is built by replacing sentences in the Hindi one, so a reworded base string
+    # would silently leave the Hindi text in place and the critic would score English by Hindi rules.
+    # This makes that failure loud instead of invisible.
+    if "Hindi YouTube Short" in SYSTEM or "Hindi text-to-speech" in SYSTEM:
+        raise SystemExit("REVIEWER BRIEF NOT ENGLISH: the Hindi SYSTEM text survived the English "
+                         "rewrite, so the critic would judge an English script by Hindi rules.")
 
 
 if __name__ == "__main__":
