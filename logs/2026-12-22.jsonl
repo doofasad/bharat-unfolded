@@ -176,3 +176,29 @@
 {"ts": "2026-12-22T19:14:54+05:30", "date": "2026-12-22", "run": "51071166643", "episode": "episodes/37-brihadeeswara-temple", "step": "Record the confirmed upload in the queue", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
 {"ts": "2026-12-22T19:14:54+05:30", "date": "2026-12-22", "run": "51071166643", "episode": "episodes/37-brihadeeswara-temple", "step": "Keep the episode and the queue in the repo", "outcome": "success", "seconds": 0.0, "detail": "job daily"}
 {"ts": "2026-12-22T19:14:54+05:30", "date": "2026-12-22", "run": "51071166643", "episode": "episodes/37-brihadeeswara-temple", "step": "Close the day claim", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Set up job", "outcome": "success", "seconds": 1.0, "detail": "job guard"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Run actions/checkout@v4", "outcome": "success", "seconds": 11.0, "detail": "job guard"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Reconcile durable upload receipts before checking the queue", "outcome": "skipped", "seconds": 0.0, "detail": "job guard"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Run set -euo pipefail", "outcome": "success", "seconds": 0.0, "detail": "job guard"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Post Run actions/checkout@v4", "outcome": "success", "seconds": 1.0, "detail": "job guard"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Complete job", "outcome": "success", "seconds": 0.0, "detail": "job guard"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Set up job", "outcome": "success", "seconds": 1.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Run actions/checkout@v4", "outcome": "success", "seconds": 12.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Run actions/setup-python@v5", "outcome": "success", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Run actions/setup-node@v4", "outcome": "success", "seconds": 1.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Install ffmpeg", "outcome": "success", "seconds": 16.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Cache the Kokoro fallback voice", "outcome": "success", "seconds": 1.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Install the Kokoro fallback voice", "outcome": "success", "seconds": 154.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Run pip install pillow numpy openpyxl", "outcome": "success", "seconds": 1.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Gate 0 - completed review still matches the script", "outcome": "success", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Check the episode files are there", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Reuse a finished build if one exists", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Voice (Sarvam, one request per line)", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Render base scenes", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Render overlays", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Gate 3 - motion", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Assemble final.mp4", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Gate 4 - quality", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Gate 5 - frame level", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Visual match (warning only)", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-22T19:19:23+05:30", "date": "2026-12-22", "run": "51073168405", "episode": "", "step": "Fact check (warning only)", "outcome": "skipped", "seconds": 0.0, "detail": "job daily"}
