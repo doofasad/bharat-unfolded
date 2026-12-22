@@ -41,7 +41,10 @@ from datetime import datetime, timedelta, timezone
 IST = timezone(timedelta(hours=5, minutes=30))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-MAX_ATTEMPTS = 2   # one retry after a refusal, then the subject parks: grinding costs more than it yields
+MAX_ATTEMPTS = 3   # three tries, which is what this file's own docstring and the workflow's "attempt N of 3"
+                   # have always said. It was 2 in the code, so the selftest that asserts three had been
+                   # failing on every run. Three is affordable now that the writer shape is one table and the
+                   # retries are not being spent on contradictions the code itself caused.
 RETRYABLE = ("validate", "review", "writer")
 SEED_GATES = ("sources", "photos", "subject_facts", "seed")
 

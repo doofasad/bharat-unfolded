@@ -34,12 +34,14 @@ OUTRO = os.path.join("content", "assets", "outro_closer.wav")
 USAGE = os.path.join("content", "usage.jsonl")
 
 
-def log_use(chars):
-    """One line per billed TTS request, so the credit report can project runway."""
+def log_use(chars, provider="sarvam"):
+    """One line per TTS request, so the credit report can project runway and the log says which voice
+    made which episode. A Kokoro line is recorded at its characters but costs no credits."""
     try:
         os.makedirs("content", exist_ok=True)
         with open(USAGE, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"kind": "tts", "provider": "sarvam", "model": CL.VOICE["model"],
+            f.write(json.dumps({"kind": "tts", "provider": provider,
+                                "model": CL.VOICE["model"] if provider == "sarvam" else KOKORO_VOICE,
                                 "chars": chars,
                                 "at": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).replace(microsecond=0).isoformat()},
                                ensure_ascii=False) + "\n")
@@ -48,8 +50,32 @@ def log_use(chars):
 
 
 def tts(text, dest):
+    """Voice one line. Sarvam while the credits last, Kokoro when they do not. The first line decides
+    the voice for the episode, so an episode is never half one voice and half the other."""
     if is_end_card(text):
         raise SystemExit("REFUSED: the end card must never be voiced: %r" % text[:60])
+    if VOICE_USED["provider"] == "kokoro":
+        kokoro_tts(text, dest)
+        return
+    if VOICE_USED["provider"] is None:
+        left = sarvam_left()
+        if left is not None and left < MIN_EPISODE_CHARS / 1000.0 * SARVAM_PER_1K:
+            VOICE_USED.update(provider="kokoro",
+                              why="Sarvam balance Rs %.2f is under one episode's cost" % left)
+            print("voice: %s, this episode is voiced by Kokoro" % VOICE_USED["why"])
+            kokoro_tts(text, dest)
+            return
+    try:
+        _sarvam_tts(text, dest)
+        VOICE_USED["provider"] = VOICE_USED["provider"] or "sarvam"
+    except Exception as exc:                      # noqa: BLE001 - a refusal is the handover, not a park
+        VOICE_USED.update(provider="kokoro",
+                          why="Sarvam refused (%s)" % type(exc).__name__)
+        print("voice: %s, this episode is voiced by Kokoro" % VOICE_USED["why"])
+        kokoro_tts(text, dest)
+
+
+def _sarvam_tts(text, dest):
     body = json.dumps({"text": text, "target_language_code": CL.VOICE["language"],
                        "speaker": CL.VOICE["speaker"], "model": CL.VOICE["model"],
                        "output_audio_codec": "wav"}).encode()
@@ -59,6 +85,51 @@ def tts(text, dest):
     log_use(len(text))
     import base64
     open(dest, "wb").write(base64.b64decode(r["audios"][0]))
+
+
+# Kokoro, the fallback voice (owner, 22 Dec 2026: "keep Sarvam while the credits last, then fall fully
+# to Kokoro, not alternating"). It is an open-weight 82M model under Apache-2.0, so it costs nothing
+# per character; it runs on the runner. The contract is the same: a wav at dest, one segment per line,
+# the pace step and the guards unchanged, so nothing downstream can tell which voice made the file.
+KOKORO_VOICE = os.environ.get("KOKORO_VOICE", "af_heart")
+KOKORO_LANG = os.environ.get("KOKORO_LANG", "a")      # 'a' American English, 'b' British
+
+# Sarvam's published pay-as-you-go rate for the model this pipeline calls, read from their pricing
+# page on 22 Dec 2026: Bulbul V4 Flash, Rs 2.00 per 1,000 characters. The repo's old figure was Rs 3
+# for bulbul:v3, so every runway estimate before today was about a third too pessimistic.
+SARVAM_PER_1K = 2.00
+MIN_EPISODE_CHARS = 600          # the floor of the script band: below one episode's cost, hand over
+
+VOICE_USED = {"provider": None, "why": None}
+
+
+def kokoro_tts(text, dest):
+    """Synthesise one line locally. Raises if Kokoro is not installed, so the caller can say so."""
+    import numpy as np
+    import soundfile as sf
+    from kokoro import KPipeline
+    pipe = KPipeline(lang_code=KOKORO_LANG)
+    chunks = [np.asarray(audio, dtype="float32")
+              for _g, _p, audio in pipe(text, voice=KOKORO_VOICE)]
+    if not chunks:
+        raise RuntimeError("kokoro returned no audio")
+    sf.write(dest, np.concatenate(chunks), 24000)
+    log_use(len(text), provider="kokoro")
+
+
+def sarvam_left():
+    """Rupees left in the Sarvam balance, from the anchor minus everything the usage log billed."""
+    try:
+        anchor = json.load(open(os.path.join("content", "credit_anchor.json"), encoding="utf-8"))
+        start = float(anchor.get("balance") or 0.0)
+        spent = 0.0
+        for line in open(os.path.join("content", "usage.jsonl"), encoding="utf-8"):
+            row = json.loads(line)
+            if row.get("provider") == "sarvam":
+                spent += float(row.get("chars") or 0) / 1000.0 * SARVAM_PER_1K
+        return start - spent
+    except (OSError, ValueError):
+        return None
 
 
 def dur(p):
@@ -106,8 +177,12 @@ if CL.EN:
         os.remove(stale_card)
         print("end card: removed the stale Hindi outro segment")
     man["segments"] = entries
+    man["voice"] = dict(VOICE_USED, speaker=(KOKORO_VOICE if VOICE_USED["provider"] == "kokoro"
+                                             else CL.VOICE["speaker"]))
     json.dump(man, open(mp, "w"), ensure_ascii=False, indent=1)
     json.dump(durs, open(os.path.join(d, "durs.json"), "w"))
+    print("voice: %s%s" % (VOICE_USED["provider"] or "sarvam",
+                           " (%s)" % VOICE_USED["why"] if VOICE_USED["why"] else ""))
     print("segments %d (narration only, no end card), voiced chars this run %d"
           % (len(durs), sum(len(x) for x in narr) if force else 0))
     print("durs", [round(x, 2) for x in durs])
@@ -127,8 +202,11 @@ entries.append({"text": CLOSER, "duration": round(dd, 3), "kind": "end_card", "a
                 "sha256": sha(card)})
 
 man["segments"] = entries
+man["voice"] = dict(VOICE_USED, speaker=(KOKORO_VOICE if VOICE_USED["provider"] == "kokoro"
+                                         else CL.VOICE["speaker"]))
 json.dump(man, open(mp, "w"), ensure_ascii=False, indent=1)
 json.dump(durs, open(os.path.join(d, "durs.json"), "w"))
+print("voice: %s" % (VOICE_USED["provider"] or "sarvam"))
 print("segments %d (narration %d + end card 1), voiced chars this run %d"
       % (len(durs), len(narr), sum(len(x) for x in narr) if force else 0))
 print("durs", [round(x, 2) for x in durs])

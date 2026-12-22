@@ -127,11 +127,25 @@ jobs:
         with: {python-version: "3.12"}
       - uses: actions/setup-node@v4
         with: {node-version: "22"}
+      - name: Cache ffmpeg
+        # The runner image does not always carry ffmpeg, and when it does not, the apt path below
+        # costs up to four minutes of every run. A static build in the cache costs seconds, so it is
+        # tried before apt and refreshed only when the key changes.
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ffmpeg
+          key: ffmpeg-btbn-linux64-v1
       - name: Install ffmpeg
         run: |
           set -euo pipefail
           export DEBIAN_FRONTEND=noninteractive
           if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then
+            ffmpeg -version | head -1
+            exit 0
+          fi
+          if [ -x "$HOME/.cache/ffmpeg/ffmpeg" ] && [ -x "$HOME/.cache/ffmpeg/ffprobe" ]; then
+            echo "installing ffmpeg from the cache"
+            sudo install -m 0755 "$HOME/.cache/ffmpeg/ffmpeg" "$HOME/.cache/ffmpeg/ffprobe" /usr/local/bin/
             ffmpeg -version | head -1
             exit 0
           fi
@@ -148,9 +162,30 @@ jobs:
           curl -fsSL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/ff.tar.xz" \
             https://github.com/BtbN/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-linux64-gpl.tar.xz
           tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$RUNNER_TEMP/ff" --strip-components=1
+          # Keep a copy for the next run, so this download happens once per cache key.
+          mkdir -p "$HOME/.cache/ffmpeg"
+          cp "$RUNNER_TEMP/ff/bin/ffmpeg" "$RUNNER_TEMP/ff/bin/ffprobe" "$HOME/.cache/ffmpeg/"
           sudo install -m 0755 "$RUNNER_TEMP/ff/bin/ffmpeg" "$RUNNER_TEMP/ff/bin/ffprobe" /usr/local/bin/
           ffmpeg -version | head -1
           ffprobe -version | head -1
+      - name: Cache the Kokoro fallback voice
+        # Kokoro is the fallback voice: it runs on the runner and costs nothing per character, so it
+        # has to be installable without a key. The model is cached, otherwise every run pays the
+        # download. It is installed even when Sarvam will voice the episode, because the handover has
+        # to be able to happen inside a run without another change.
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1
+      - name: Install the Kokoro fallback voice
+        env:
+          HF_HOME: ~/.cache/kokoro
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng >/dev/null || true
+          pip install --quiet kokoro soundfile numpy 'misaki[en]' \
+            || echo "kokoro did not install; if Sarvam refuses, the voice step will say so and the episode waits"
+
       - run: pip install pillow numpy openpyxl
 
       - name: Gate 0 - completed review still matches the script

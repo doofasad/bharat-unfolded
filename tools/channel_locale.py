@@ -8,6 +8,7 @@ back to Hindi is one file, not a hunt through the tools.
 content/LOCALE holds one word, "en" or "hi". BU_LANG overrides it for a single run.
 """
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _PATH = os.path.join(ROOT, "content", "LOCALE")
@@ -24,7 +25,10 @@ def _read():
             return v
     except OSError:
         pass
-    return "hi"   # every episode published before 20 Dec 2026 was Hindi
+    # English is the channel's language permanently from 22 Dec 2026, which reverses the 8 Dec
+    # "Hindi final" call. A missing LOCALE used to fall back to Hindi, so a fresh checkout without
+    # the file would have run the whole pipeline in Hindi and said nothing about it.
+    return "en"
 
 
 LANG = _read()
@@ -47,5 +51,81 @@ CAPTION = {
     "hi": {"px": 112, "fonts": ["assets/fonts/NotoSansDevanagari-Bold.ttf"]},
     "en": {"px": 96, "fonts": ["assets/fonts/NotoSans-Bold.ttf"]},
 }[LANG]
+
+# The shape of a script, in one place. The writer's brief, the reviser and the validator all read
+# this, so a line count or a character band cannot drift apart again. Before this, the brief asked
+# for eight narration lines, the writer prompt asked for nine, one block said there was no fixed
+# number, the reviser asked for 720 to 950 and then 450 to 750 on its retry, and the validator
+# enforced 9 or 10 in Hindi and 6 to 16 in English. All of it is one table now.
+#
+# The owner set the shape on 22 Dec 2026: 45 seconds as the target, the writer asked for 8 or 9 lines
+# and 600 to 720 characters, and the validator loose enough that a tight seven-line story or a ten-line
+# one is not rejected.
+#
+# chars and seconds are the same measurement twice: two episodes with known durations ran at 15.8 and
+# 16.2 characters per second of finished video, so 16 characters a second is the bridge between them.
+# chars_ask is what the writer aims at; chars and seconds are what the validator accepts.
+SHAPE = {
+    "hi": {"lines_ask": (8, 9), "lines": (6, 12), "chars_ask": (600, 720), "chars": (480, 880),
+           "seconds": (30, 55), "target_seconds": 45, "hook_max": 60, "line_max": 120,
+           "line_min": 40, "question_hook": True},
+    "en": {"lines_ask": (8, 9), "lines": (6, 12), "chars_ask": (600, 720), "chars": (480, 880),
+           "seconds": (30, 55), "target_seconds": 45, "hook_max": 90, "line_max": 120,
+           "line_min": 40, "question_hook": True},
+}[LANG]
+
+# The hook rule, from the owner's read of all 13 posted episodes on 22 Dec 2026. The openings that
+# held put a physical thing or a contradiction in front of the viewer in five to nine words: a bridge
+# that grows out of a tree, a temple that was not built, an upside-down pyramid under the desert. The
+# openings that failed labelled the project like a news headline - the longest, the first, a difficult
+# challenge, the metro has started - and the title had already said it, so there was nothing left to
+# find out. The did-you-know question opener is out.
+# Five to nine words is an English measure. Hindi says the same thing in more words (his own good
+# stepwell hook is ten), so Hindi keeps a wider count rather than being failed for its grammar.
+HOOK_WORDS = (5, 9) if EN else (5, 12)
+HOOK_FORBID = re.compile(
+    r"\b(longest|biggest|largest|tallest|highest|deepest|smallest|cheapest|fastest|first|"
+    r"miracle|wonder|challenge|challenging|difficult|impossible|incredible|amazing)\b"
+    r"|\b(did you know|do you know|have you ever|are you aware)\b"
+    r"|\b(1[89]\d\d|20\d\d)\b"
+    r"|\b(sabse|sabase|pehla|pehli|chunauti|chamathkar|adbhut)\b"
+    r"|सबसे|पहला|पहली|चुनौती|चमत्कार|क्या आप जानते|अजूबा",
+    re.I)
+HOOK_GREETING = re.compile(r"^\s*(hi|hello|hey|welcome|namaste|नमस्ते|नमस्कार)\b", re.I)
+# The label shape his failed openings shared: a claim about the project rather than a thing to see.
+HOOK_LABEL = re.compile(
+    r"\bchanges? the (journey|trip|route|way)|will change|has started|have started|had started|"
+    r"is a (project|plan|scheme|challenge)|connectivity|game.?changer\b", re.I)
+
+
+def hook_problems(line, title=""):
+    """Why line 1 is not a hook, in the owner's terms. Empty when it is one."""
+    bad = []
+    text = (line or "").strip()
+    if not text:
+        return ["line 1 is empty"]
+    words = [w for w in re.split(r"\s+", text) if w]
+    if not HOOK_WORDS[0] <= len(words) <= HOOK_WORDS[1]:
+        bad.append("line 1 is %d words; the hook is %d to %d" % (len(words), HOOK_WORDS[0], HOOK_WORDS[1]))
+    hit = HOOK_FORBID.search(text)
+    if hit:
+        bad.append("line 1 carries %r, which labels the subject instead of showing it" % hit.group(0))
+    if HOOK_GREETING.search(text):
+        bad.append("line 1 opens with a greeting")
+    label = HOOK_LABEL.search(text)
+    if label:
+        bad.append("line 1 labels the project (%r) instead of showing a thing" % label.group(0))
+    if text.rstrip().endswith("?"):
+        bad.append("line 1 is a question; put the image or the contradiction in front of the viewer")
+    if title:
+        head = title.split("|")[0]
+        stop = {"the", "a", "an", "of", "and", "in", "on", "at", "to", "for", "is", "was", "its",
+                "this", "that", "with", "from", "by", "how", "why"}
+        tw = {w.lower().strip(".,:;!?") for w in head.split() if len(w) > 2} - stop
+        lw = {w.lower().strip(".,:;!?") for w in text.split()}
+        if tw and len(tw & lw) >= max(2, int(0.6 * len(tw))):
+            bad.append("line 1 repeats the title (%s); the title already said it" % ", ".join(sorted(tw & lw)))
+    return bad
+
 
 CREDIT_PREFIX = "Photo: " if EN else "फ़ोटो: "

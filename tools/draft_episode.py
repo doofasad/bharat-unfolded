@@ -62,8 +62,9 @@ THE BRIEF, IN THIS ORDER (the owner's bar: a short that is worth replaying and w
 E1. The video loops. The last spoken line hands back to the first, so replay is the natural next
 move. Design the loop first: decide the question or the wrong thing the video opens on, and write
 every line to arrive back at it. A script that ends anywhere else is a draft.
-E2. The first frame is a question, or something already wrong. Never a title card, never a label,
-never "X is a bridge in Y". If line 1 could sit on a slide, it is wrong.
+E2. The first frame is a physical thing or something already wrong, in five to nine words. Never a
+title card, never a label, never a question about what the viewer knows, never "X is a bridge in Y".
+If line 1 could sit on a slide, or if the title already said it, it is wrong.
 E3. Exactly one repeatable fact: short enough that a viewer can say it out loud to someone else.
 If it needs two sentences to carry, it is two videos.
 E4. A person, a loss or a consequence inside the first eight seconds, which is line 1 and line 2.
@@ -104,39 +105,47 @@ numbers per line, and never state the same unit or measurement twice in a line. 
 whose only job is to deliver a number is forbidden. At most one line may be built around a
 measurement, and only when that measurement is the point. Skip figures the story does not
 need. Don't spell out numeric magnitudes or paraphrase them to avoid these rules.
-5. Line 1 is the question or the wrong thing (E2), at most 60 characters, and it names the
-subject or the person. It is not a greeting and not a title. The last spoken line returns to the
-opening beat and stops there (E6): no closing question, no "follow for more", no summary, and no
-tenth line.
+5. Line 1 is a physical image or a contradiction, in five to nine words, under
+{CL.SHAPE["hook_max"]} characters. The viewer must see something that should not be true and stay to
+find out why. It is not a greeting, not a question about what the viewer knows, and not the title
+said again. Forbidden in line 1: the longest, the biggest, the first, the cheapest, and the words
+miracle, challenge and wonder; a date; a place name as the subject of the sentence. The last spoken
+line returns to the opening beat and stops there (E6): no closing question, no "follow for more", no
+summary.
 Avoid filler, {FILLER_LINE} Say each line aloud in
-your head before sending it. Use 8 narration lines, each under 120 characters, and nothing else.
-Aim for 720 to 950 characters in total.
+your head before sending it. Use {CL.SHAPE["lines_ask"][0]} or {CL.SHAPE["lines_ask"][1]} narration lines, each under {CL.SHAPE["line_max"]} characters, and nothing else.
+Aim for {CL.SHAPE["chars_ask"][0]} to {CL.SHAPE["chars_ask"][1]} characters in total, which is about {CL.SHAPE["target_seconds"]} seconds of speech.
 
-WORKED EXAMPLES (Atal Tunnel)
-Bad: रोहतांग दर्रा बर्फ से बंद रहता था, इसलिए यह सुरंग बनाई गई।
-Fixed: अटल टनल से पहाड़ के उस पार का सफर छोटा हो गया।
-Why: the new route is shorter; the supplied facts did not say snow closed the pass or why
-it was built. Use the verified change instead of an invented cause or scene.
-Bad: इस सुरंग की कुल लंबाई 9.02 km लंबी है।
-Fixed: शुरुआत में खर्च कम आँका गया था, फिर अनुमान बढ़ गया।
-Why: the redundant dimension adds no story. The two dated estimates give a real change.
-Bad: ड्रिलिंग 25 km north of Manali के South Portal से शुरू हुई।
-Fixed: खुदाई मनाली के उत्तर में, सुरंग के दक्षिणी मुहाने से शुरू हुई।
-Why: the same sourced action and location, in spoken Hindi, without an unnecessary figure.
+WORKED EXAMPLES (the channel's own episodes, in English)
+Bad: The pass stayed shut under snow every winter, so they built this tunnel.
+Fixed: The road across the mountain got shorter.
+Why: the supplied facts did not say snow closed the pass, or why it was built. Use the verified
+change instead of an invented cause or scene.
+Bad: The tunnel is 9.02 km long.
+Fixed: The first estimate was low, and the later one was higher.
+Why: the redundant dimension adds no story. The two dated estimates are a real change.
+Bad: This is India's longest sea bridge.
+Fixed: A bridge grows out of a tree.
+Why: the first labels the project and the title already said it. The second puts a thing the viewer
+can see in front of them, which is the hook rule.
+Bad: Drilling started from the South Portal, 25 km north of Manali.
+Fixed: Drilling started at the south mouth of the tunnel, north of the last town.
+Why: the same sourced action and place, in spoken English, without an unnecessary figure.
 
 Before returning the script, check each hook detail, claim and figure against a named fact;
 delete it if you cannot. Check there is a sourced before and after, every line is worth
 saying, and the last spoken line lands. 
 
-WORKED EXAMPLE THAT PASSED (score 100/100, episode 04-mumbai-trans-harbour-link). Copy its shape, not its words:
-यह भारत का सबसे लंबा समुद्री पुल है।
-अटल सेतु को मुंबई ट्रांस हार्बर लिंक भी कहते हैं।
-यह पुल मुंबई को नवी मुंबई से सीधे जोड़ता है।
-इस बड़े engineering प्रोजेक्ट का काम अप्रैल 2018 में शुरू हुआ।
-इस पुल की कुल लंबाई 21.8 km है।
-इसमें से 16.5 km हिस्सा खुले समुद्र के ऊपर है।
-यह पुल 27 metres चौड़ा है और इसमें छह lanes हैं।
-इस प्रोजेक्ट को जापान की संस्था JICA का funding मिला।
+WORKED EXAMPLE THAT PASSED (the milkmaid episode, 85/100 on 21 Dec 2026). Copy its shape, not its words:
+A milkmaid had a cowpox sore on her hand.
+Everyone knew milkmaids never caught smallpox. Nobody knew why.
+Smallpox was the thing to avoid. It killed three people in ten and scarred most of the rest.
+A country doctor decided to find out why. He took matter from that sore.
+Then he scratched it into the arm of a child. The gardener's boy, eight years old. On purpose.
+Months later he exposed the boy to smallpox. Again and again. The boy never got sick.
+A disease from a cow had made a child immune to the worst killer of the age.
+He called it vaccination, after the Latin word for cow.
+The only human disease we have ever wiped out, and it started on a milkmaid's hands.
 
 Return only a JSON array of 8 strings, no notes,
 labels or markdown, and no end card."""
@@ -153,25 +162,33 @@ different way or leave it out. A script with a year or a personal name in it fai
 
 TELL IT LIKE A STORY (owner's call, 20 Dec 2026)
 Write this the way a person tells a story they enjoy, not the way a form gets filled. There is no
-template and no fixed number of lines. Vary the sentence length; a three-word line is allowed and
+template and no fixed shape beyond the one below. Vary the sentence length; a three-word line is allowed and
 often better. You may open in the middle of the scene, on a line of dialogue if the record has one,
 or on a question, and you may let the viewer work something out for themselves.
 Humour is allowed and wanted, and the funny thing here is true: a country doctor scratching a
 milkmaid's cowpox into a gardener's kid in 1796 to see what would happen, and it worked. Deadpan
 beats jokes. A joke may never add a fact: everything you say must still come from the numbered
-facts, and the whole script still has to run 720 to 950 characters so it cuts to 45 to 60 seconds.
+facts, and the whole script still has to run about 45 seconds, which is 600 to 720 characters.
 Keep every line between 40 and 120 characters: a caption that does not fit the frame cannot be shown,
 and a 140 character line is a paragraph, not a line of a story.
 
-THE OPENING (owner's call, 20 Dec 2026)
-These are "interesting did-you-knows", so a did-you-know opener is allowed and wanted: open on the
-thing the viewer already knows and cares about, as a question or a did-you-know, so they lean in.
-Smallpox is gone from the world. Then the turn: the thing they do not know, which is where it
-started. Never open on a date; a year belongs inside the second line.
+THE OPENING (owner's call, 22 Dec 2026, from his own read of the posted episodes)
+Line 1 shows a thing, it does not label a project. His own openings that held:
+  "An upside-down pyramid is hidden under the desert." (the stepwell)
+  "A milkmaid had a cowpox sore on her hand." (smallpox)
+  "A bridge grows out of a tree." (living roots)
+His own openings that failed, and why:
+  "This is India's longest sea bridge." - a superlative, and the title already said it.
+  "This tunnel changes the journey completely." - a claim about the project, nothing to see.
+  "Sending so many craft into space at once was a difficult challenge." - the word challenge, and
+  the viewer learns nothing they can picture.
+  "Do you know..." / "Did you know..." - a question about what the viewer knows is not an image.
+  "India's first underwater metro has started." - a first, and a news headline.
+Never open on a date; a year belongs inside the second line.
 The cause has to feel silly and unthinkable: a milkmaid who lived around cows, a country doctor, a
 gardener's eight-year-old son. The whole appeal is the gap between how ordinary the start is and how
 big the end is, so do not dress the start up as a scientific breakthrough. At the time it was not one. Line 1 still names the subject
-and stays under 60 characters, and it is still not a title card or a greeting.
+and stays under 90 characters, and it is still not a title card or a greeting.
 
 LANGUAGE (this episode is in English)
 Every spoken line is English. No Devanagari anywhere in the script: not in a name, not in a
@@ -375,7 +392,101 @@ def precheck(seed):
     return problems
 
 
-def writer_prompt(seed, feedback=None):
+HOOK_DEVICES = (("contradiction", "a contradiction of what people assume"),
+                ("wrong number", "a number that sounds wrong"),
+                ("question", "an unanswered question"))
+
+
+def critic_pick(survivors):
+    """Two or more openings passed the rule: one question to the critic, and its number is the answer.
+
+    Cost is the reason this exists only here: a clean case is decided by the rule and never reaches a
+    model. Returns (index, note); index None means the critic could not answer and the rule stands.
+    """
+    key = os.environ.get("SARVAM_API_KEY")
+    if not key:
+        return None, "no critic key on this run, the rule order decided"
+    numbered = "\n".join("%d. %s" % (i + 1, s["line"]) for i, s in enumerate(survivors))
+    user = ("Three openings for the same short film. Which one makes you want to see the next five "
+            "seconds? Answer with the number only.\n\n" + numbered)
+    body = {"model": "sarvam-105b", "temperature": 0.1, "max_tokens": 20,
+            "messages": [{"role": "system", "content": "You judge openings for a short documentary channel."},
+                         {"role": "user", "content": user}]}
+    req = urllib.request.Request(
+        "https://api.sarvam.ai/v2/chat/completions", data=json.dumps(body).encode(),
+        headers={"api-subscription-key": key, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            payload = json.load(r)
+        text = (payload.get("choices") or [{}])[0].get("message", {}).get("content", "")
+    except Exception as exc:                      # noqa: BLE001 - the rule stands if the critic cannot answer
+        return None, "the critic did not answer (%s), the rule order decided" % type(exc).__name__
+    m = re.search(r"\d+", text or "")
+    if not m:
+        return None, "the critic answered nothing usable (%r), the rule order decided" % (text or "")[:40]
+    idx = int(m.group(0)) - 1
+    if not 0 <= idx < len(survivors):
+        return None, "the critic named %s, outside the three, the rule order decided" % m.group(0)
+    return idx, "the critic chose candidate %d of %d survivors" % (idx + 1, len(survivors))
+
+
+def choose_hook(seed):
+    """Three openings for one story, one per device, then the rule picks.
+
+    The owner's ask, 22 Dec 2026: the writer proposes three, the critic picks against the hook rule,
+    and the two that lost are logged so a month of them says which device actually wins. One call
+    returns all three, so this costs one extra writer call and not three.
+
+    The pick here is the rule, in the owner's own order of evidence - a contradiction held, a wrong
+    number held, a plain question is what the failed openings were - and not a model's taste. That is
+    a deliberate limit: a model call per pick is a cost and a coin flip, and the rule is checkable.
+    """
+    ask = ("Write three opening lines for this story, one for each device, and nothing else. One line "
+           "each, in this order: 1. a contradiction of what people assume. 2. a number that sounds "
+           "wrong. 3. an unanswered question. Five to nine words each. Use only what the numbered "
+           "facts support; invent no number, name or date.")
+    try:
+        lines = ask_model(seed, feedback=ask)
+    except SystemExit:
+        raise
+    except Exception as exc:                      # noqa: BLE001 - a candidate pass must never stop a draft
+        print("hook candidates skipped: %s" % type(exc).__name__)
+        return None, None
+    if not isinstance(lines, list) or not lines:
+        return None, None
+    rows = []
+    for i, (device, _why) in enumerate(HOOK_DEVICES):
+        line = (lines[i] if i < len(lines) else "").strip()
+        problems = CL.hook_problems(line, seed.get("title", "")) if line else ["missing"]
+        rows.append({"device": device, "line": line, "problems": problems})
+    # Rule first, critic second, and only when it is needed (owner, 22 Dec 2026). One survivor wins
+    # with no model call; two or more go to the critic with one question; none means the writer drafts
+    # without a fixed opening.
+    survivors = [r for r in rows if r["line"] and not r["problems"]]
+    chosen, decided_by, why = None, "none", "no candidate passed the rule; the writer drafts without a fixed opening"
+    if len(survivors) == 1:
+        chosen, decided_by = survivors[0]["line"], "rule"
+        why = "the only candidate that passes the hook rule"
+    elif len(survivors) > 1:
+        pick, note = critic_pick(survivors)
+        if pick is not None:
+            chosen, decided_by, why = survivors[pick]["line"], "critic", note
+        else:
+            chosen, decided_by = survivors[0]["line"], "rule"
+            why = "the rule order decided: %s" % note
+    record = {"at": datetime.datetime.now().isoformat(timespec="seconds"),
+              "episode": (seed.get("slug") or seed.get("title_main") or ""),
+              "candidates": rows, "survivors": len(survivors), "chosen": chosen,
+              "decided_by": decided_by, "why": why}
+    try:
+        with open(os.path.join(ROOT, "content", "hook_candidates.jsonl"), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+    except OSError as exc:
+        print("hook candidates not logged: %s" % exc)
+    return chosen, record
+
+
+def writer_prompt(seed, feedback=None, hook=None):
     """The exact prompt the writer gets: the series SYSTEM, then the facts and the ask.
 
     Kept separate from the call so a measurement (tools/burn_probe.py) can send the same words to
@@ -384,18 +495,22 @@ def writer_prompt(seed, feedback=None):
     facts = "\n".join("F%d %s" % (i, fact_line(f)) for i, f in enumerate(seed["facts"], 1))
     user = (
         "Topic: %s\nAngle: %s\n\nNumbered verified facts (the only evidence you may use):\n%s\n\n"
-        "Return the 9 lines, or the exact subject flag if no fact gives a change."
-        % (seed.get("title_main", ""), seed.get("angle", ""), facts)
+        "Return the %d or %d lines, or the exact subject flag if no fact gives a change."
+        % (seed.get("title_main", ""), seed.get("angle", ""), facts,
+           CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1])
     )
     change = seed.get("change_over_time") or {}
     if change:
         user += ("\n\nSourced change to build around (check against the numbered facts): "
                  "Before: %s After: %s Elapsed: %s" %
                  (change.get("before", ""), change.get("after", ""), change.get("duration", "")))
+    if hook:
+        user += ("\n\nOpen with exactly this line, word for word: %s" % hook)
     if feedback:
         user += (
-            "\n\nThe previous draft failed these checks: %s\nRewrite all nine lines and fix every point. "
-            "Do not add a number, date or name that is not in the facts above." % feedback
+            "\n\nThe previous draft failed these checks: %s\nRewrite all %d or %d lines and fix every "
+            "point. Do not add a number, date or name that is not in the facts above."
+            % (feedback, CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1])
         )
     return SYSTEM, user
 
@@ -543,7 +658,7 @@ def documented_change(seed):
     return ""
 
 
-def ask_model(seed, feedback=None):
+def ask_model(seed, feedback=None, hook=None):
     fake = os.environ.get("FAKE_LINES")
     if fake:
         return load(fake)
@@ -555,7 +670,7 @@ def ask_model(seed, feedback=None):
     text = usage = None
     for provider, model, fn in chain:
         try:
-            text, usage = fn(*writer_prompt(seed, feedback))
+            text, usage = fn(*writer_prompt(seed, feedback, hook))
         except urllib.error.HTTPError as e:
             if e.code in (429, 503):
                 # A per-minute token limit is a wait, not a reason to lose the episode: Groq allows
@@ -567,7 +682,7 @@ def ask_model(seed, feedback=None):
                     time.sleep(pause)
                     waited += pause
                     try:
-                        text, usage = fn(*writer_prompt(seed, feedback))
+                        text, usage = fn(*writer_prompt(seed, feedback, hook))
                         break
                     except urllib.error.HTTPError as again:
                         if again.code not in (429, 503):
@@ -614,8 +729,8 @@ def ask_model(seed, feedback=None):
             if not feedback:
                 print("writer said NO_CHANGE; the seed does document a change (%s) - asking once more" % change[:80])
                 again = ask_model(seed, feedback=(
-                    "The facts do document a change over time: %s. Build the nine lines around it and do "
-                    "not reply %s." % (change, NO_CHANGE)))
+                    "The facts do document a change over time: %s. Build the %d or %d lines around it and do "
+                    "not reply %s." % (change, CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1], NO_CHANGE)))
                 return again
             # The second refusal, with the change named, is the writer's failure and not the subject's.
             # It is logged with the change it was shown, so a week of these says whether the model is
@@ -728,13 +843,15 @@ def repairable_problem(problem):
     return problem.startswith("line 1 is") or "claims a magnitude in words" in problem
 
 
-def shorten_hook(line, limit=60):
+def shorten_hook(line, limit=None):
     """Cut a hook to the limit at a clause or word boundary, dropping a particle that would dangle.
 
-    The hook limit is the one check the writer kept missing (71, 66 and 61 characters on 12 Dec 2026),
+    The limit is the channel's, from channel_locale.SHAPE, so an English hook is not cut at the Hindi
+    limit of 60 while the gate would allow 90. The hook limit is the one check the writer kept missing (71, 66 and 61 characters on 12 Dec 2026),
     and three misses cost the whole slot. A long hook is a subtitle problem, not a reason to throw the
     script away: shorten it here and keep the draft.
     """
+    limit = CL.SHAPE["hook_max"] if limit is None else limit
     text = line.strip()
     if len(text) <= limit:
         return text
@@ -782,17 +899,21 @@ def check_lines(seed, lines):
         else:
             lines.append(CLOSER)
     # English runs free-form (owner's call, 20 Dec 2026): no nine-line shape. Hindi keeps its own.
-    want = (GENERATOR_LINES, GENERATOR_LINES) if generator else ((6, 16) if CL.EN else OLD_LINES)
+    want = (GENERATOR_LINES, GENERATOR_LINES) if generator else CL.SHAPE["lines"]
     if not want[0] <= len(lines) <= want[1]:
         if want[0] == want[1]:
             bad.append("a generator script needs exactly %d lines (no sign-off), got %d" % (want[0], len(lines)))
         else:
-            bad.append("needs 6 to 16 lines, got %d" % len(lines) if CL.EN
-                       else "needs 9 lines (10 if the closer sits on its own line), got %d" % len(lines))
-    hook_limit = 90 if CL.EN else 60
+            bad.append("needs %d to %d lines, got %d" % (want[0], want[1], len(lines)))
+    hook_limit = CL.SHAPE["hook_max"]
     if lines and len(lines[0].strip()) > hook_limit:
         bad.append("line 1 is %d characters, the hook limit is %d: %s"
                    % (len(lines[0].strip()), hook_limit, lines[0].strip()))
+    if lines:
+        # The owner's hook rule, enforced rather than suggested: a physical image or a contradiction,
+        # five to nine words, no superlative, no date, no hype word, no greeting, no question about
+        # what the viewer knows, and not the title said again.
+        bad.extend(CL.hook_problems(lines[0], seed.get("title", "")))
     if lines:
         first = lines[0].strip()
         # The brief asks for a question on line 1 (E2: "the first frame is a question, or something
@@ -811,9 +932,32 @@ def check_lines(seed, lines):
             bad.append("line %d claims a magnitude in words, not backed by a fact: %s" % (i + 1, line))
         if len(line) > 130:
             bad.append("line %d is %d characters, too long for one subtitle" % (i + 1, len(line)))
+    # 2. The number ceiling (owner, 22 Dec 2026): at most two numbers that measure something, and a
+    # date or a year is not one of them. A number that only reports a size belongs to the spec sheet,
+    # and the consequence stays in the line instead.
+    measures = []
+    for i, line in enumerate(lines):
+        for m in NUM.findall(line):
+            if YEAR.fullmatch(m.strip()):
+                continue                       # a year is a date, not a measurement
+            measures.append((i + 1, m))
+    if len(measures) > 2:
+        bad.append("the script carries %d measurements (%s); the ceiling is two, and a date is not a "
+                   "measurement" % (len(measures), ", ".join("%s on line %d" % (m, i) for i, m in measures[:4])))
+    # 3. The loop (owner, 22 Dec 2026): the last line points back at the hook, so the video closes on
+    # the question it opened and a replay is the natural next move. Not a summary, not a wrap-up.
+    if len(lines) >= 3:
+        stop = {"the", "a", "an", "of", "and", "in", "on", "at", "to", "for", "is", "was", "its",
+                "this", "that", "with", "from", "by", "it", "he", "she", "they", "had", "has", "have"}
+        def content(s):
+            return {w.lower().strip(".,:;!?\u2014-") for w in s.split()} - stop
+        shared = content(lines[0]) & content(lines[-1])
+        if len(shared) < 2:
+            bad.append("the last line does not return to the hook: line 1 and the last line share %s"
+                       % (", ".join(sorted(shared)) if shared else "no words"))
     total = sum(len(x) for x in lines)
-    if not 720 <= total <= 950:
-        bad.append("script is %d characters, the gate needs 720 to 950" % total)
+    if not CL.SHAPE["chars"][0] <= total <= CL.SHAPE["chars"][1]:
+        bad.append("script is %d characters, the gate needs %d to %d" % (total, CL.SHAPE["chars"][0], CL.SHAPE["chars"][1]))
     return bad
 
 
@@ -841,6 +985,10 @@ def numeric_facts(seed):
 
 def build_scenes(seed, lines, photo_dir=None):
     photos = seed["photos"]
+    # The opening frame is the closest, strangest image in the set, not the wide establishing shot
+    # (owner, 22 Dec 2026). A seed marks one with shot: "detail" and it goes first; without a mark the
+    # ranking below decides, so nothing changes for the episodes that never carried the field.
+    detail_files = {p["file"] for p in photos if str(p.get("shot") or "").lower() == "detail"}
     # Rank the photographs before anything is placed: the strongest image goes first, not the
     # first row of the set, and each picture carries the crop that takes off a paper edge.
     if photo_dir and os.path.isdir(photo_dir):
@@ -851,6 +999,9 @@ def build_scenes(seed, lines, photo_dir=None):
                 photos = ranked
         except Exception as exc:
             print("shot ranking skipped: %s" % exc)
+    if detail_files:
+        photos = ([p for p in photos if p["file"] in detail_files]
+                  + [p for p in photos if p["file"] not in detail_files])
     overlays = seed.get("overlays") or {}
     nums = numeric_facts(seed)
     scenes = []
@@ -937,18 +1088,22 @@ def main():
     lines = None
     bad = []
     feedback = None
+    hook, _record = choose_hook(seed) if not os.environ.get("FAKE_LINES") else (None, None)
+    if hook:
+        print("opening chosen from three candidates: %s" % hook)
     for attempt in range(1, 5):
-        lines = ask_model(seed, feedback)
+        lines = ask_model(seed, feedback, hook)
         bad = check_lines(seed, lines)
         if not bad:
             break
         print("draft %d rejected: %s" % (attempt, "; ".join(bad)))
         feedback = "; ".join(bad) + (
-            ". Write exactly nine lines. Line 1 must be 60 characters or fewer. The whole script must be "
-            "720 to 950 characters, so make the other lines 85 to 118 characters long by describing the same "
+            ". Write %d or %d lines. Line 1 must be %d characters or fewer. The whole script must be "
+            "%d to %d characters, so make each fact line 70 to 118 characters long by describing the same "
             "fact in more words. Use only the figures listed in the facts, written as digits, and add no new "
             "number, date or name."
-        )
+            % (CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1], CL.SHAPE["hook_max"],
+               CL.SHAPE["chars_ask"][0], CL.SHAPE["chars_ask"][1]))
     if bad and lines and all(repairable_problem(b) for b in bad):
         # A long hook and a magnitude said in words are both repaired in the line itself, instead of
         # losing the whole draft to them.

@@ -23,11 +23,13 @@ _W,_H=SP.size(meta); _K=SP.scale_of(meta)
 if (v["width"], v["height"]) != (_W, _H): bad.append(f"size {v['width']}x{v['height']}, expected {_W}x{_H}")
 vd, ad = float(v["duration"]), float(a["duration"])
 if abs(vd - ad) > 0.15: bad.append(f"a/v duration mismatch {vd:.2f} vs {ad:.2f}")
-# The band is 45 to 60 seconds and it is a hard gate, not a note. Two episodes reached the channel
-# under it - 65 at 15.7 s, 43 at 34 s, 25 at 29 s on 19 Dec 2026 - because the only length check was
-# on the script, and a short script voices short. A file outside the band never reaches the poster.
-if vd < 45 or vd > 60:
-    bad.append("the finished file runs %.1fs; the band is 45 to 60 s" % vd)
+# The band is the owner's, 22 Dec 2026: 45 seconds is the target, 30 to 55 is accepted, and it comes
+# from channel_locale.SHAPE like every other shape number. It is a hard gate, not a note: two episodes
+# reached the channel under the old band (65 at 15.7 s, 43 at 34 s, 25 at 29 s on 19 Dec 2026) because
+# the only length check was on the script, and a short script voices short. A file outside the band
+# never reaches the poster.
+if not CL.SHAPE["seconds"][0] <= vd <= CL.SHAPE["seconds"][1]:
+    bad.append("the finished file runs %.1fs; the band is %d to %d s" % (vd, CL.SHAPE["seconds"][0], CL.SHAPE["seconds"][1]))
 # The video ends on the last story shot: an end card is dropped at assemble time, so the
 # length to expect is the story scenes only, not sum(durs), which still counts the card.
 USED = [i for i, sc in enumerate(SC) if not sc.get("end_card")]

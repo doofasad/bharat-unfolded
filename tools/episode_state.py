@@ -149,7 +149,10 @@ def cli():
     elif cmd == 'block':
         block(args[1], args[2], args[3] if len(args) > 3 else None)
     elif cmd == 'next-draft':
-        rows = [e for e in q['episodes'] if e['status'] == 'proposed' and not e.get('stages', {}).get('reviewed')]
+        # A shelved row is not blocked and not in the intake: it stays in the queue with its reason,
+        # and the daily draft does not pick it up until someone puts it back.
+        rows = [e for e in q['episodes'] if e['status'] == 'proposed'
+                and not e.get('stages', {}).get('reviewed') and not e.get('shelved')]
         named = len(args) > 1
         if named:
             rows = [e for e in rows if e['dir'] == key(args[1])]

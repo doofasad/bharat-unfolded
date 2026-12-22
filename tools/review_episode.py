@@ -84,16 +84,36 @@ ADVISORY = ("spec_sheet", "model:no_loop", "model:no_opening", "model:stake_late
 SPEC_WEIGHT = (10, 30)
 YEAR = re.compile(r"\b(?:1[89]\d\d|20\d\d)\b")
 UNIT = re.compile(r"(?:km|kms|m|metre|metres|meter|meters|cm|mm|ft|feet|kg|kgs|tonnes?|tons?|mw|gw|kv|kmph|km/h|crore|lakh|billion|million|किमी|मीटर|किलोमीटर|करोड़|लाख|प्रतिशत|%)", re.I)
+# Both languages are always in these lists. Until 22 Dec 2026 they were Devanagari only, so an
+# English script was scored by a Hindi dictionary: a line carrying a number and no Hindi "meaning"
+# word was read as a bare spec line and lost points for a fault it did not have.
 NUMBER_WORDS = ("एक", "दो", "तीन", "चार", "पाँच", "पांच", "छह", "सात", "आठ", "नौ", "दस", "बीस",
-                "तीस", "चालीस", "पचास", "साठ", "सत्तर", "अस्सी", "नब्बे", "सौ")
+                "तीस", "चालीस", "पचास", "साठ", "सत्तर", "अस्सी", "नब्बे", "सौ",
+                "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                "eleven", "twelve", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
+                "eighty", "ninety", "hundred", "thousand", "million", "billion", "half", "double")
 MEANING = ("जिससे", "क्योंकि", "इसलिए", "वजह", "मदद", "सफर", "लोग", "समय", "बचत", "आसान", "मुश्किल",
            "पहले", "अब", "बाद", "कम", "ज़्यादा", "ज्यादा", "रोज़", "रोज", "साल", "सुरक्षा", "खतरा",
-           "मेहनत", "बदल", "गुजर", "गुज़र", "पहुंच")
+           "मेहनत", "बदल", "गुजर", "गुज़र", "पहुंच",
+           "because", "so", "that", "instead", "helped", "help", "people", "patient", "patients",
+           "man", "men", "woman", "child", "children", "soldier", "soldiers", "worker", "workers",
+           "time", "times", "saved", "saves", "easier", "hard", "harder", "before", "after", "now",
+           "less", "more", "every", "year", "years", "safety", "risk", "risks", "work", "worked",
+           "change", "changed", "reached", "got", "gave", "gave", "still", "never", "until",
+           "died", "died", "killed", "lived", "survived", "better", "worse", "enough", "nothing")
 # Curiosity markers: a problem, an obstacle, a surprise, a person, a change. A script with none of
 # them informs without interesting anyone, which is the other half of what he asked for.
+# Both languages, for the same reason as NUMBER_WORDS and MEANING: with a Devanagari-only list every
+# English script scored zero on the curiosity check and lost the 15 dry_script points for a fault it
+# did not have.
 STORY = ("मुश्किल", "खतरा", "समस्या", "रोक", "बाधा", "चुनौती", "हैरान", "सरप्राइज़", "अंदाज़ा",
          "पहले", "बदल", "लोग", "मज़दूर", "मजदूर", "इंजीनियर", "वजह", "मदद", "डर", "जोखिम",
-         "सपना", "कोशिश", "इंतज़ार", "इंतजार", "गुस्सा", "राहत", "आसान", "भीड़", "परिवार")
+         "सपना", "कोशिश", "इंतज़ार", "इंतजार", "गुस्सा", "राहत", "आसान", "भीड़", "परिवार",
+         "hard", "risk", "problem", "stopped", "obstacle", "challenge", "surprised", "guess",
+         "before", "changed", "people", "worker", "workers", "engineer", "engineers", "because",
+         "helped", "afraid", "fear", "dream", "tried", "try", "waited", "wait", "angry", "relief",
+         "easy", "crowd", "family", "families", "died", "killed", "lost", "wrong", "strange",
+         "nobody", "no one", "never", "mistake", "failed", "accident", "lucky")
 
 
 def spec_lines(lines):
@@ -119,6 +139,9 @@ WEIGHT = {
     "model:dry": (8, 24),
     "model:off_angle": (10, 30),
     "model:flat": (8, 24),
+    "model:hook": (10, 30),
+    "model:loop": (8, 24),
+    "model:numbers": (6, 18),
     "model:language": (5, 15),
     "model:pronunciation": (5, 10),
     "pronunciation": (5, 10),
@@ -144,6 +167,19 @@ SYSTEM = (
     "  dry         the script informs but gives nobody a reason to keep watching: no problem, no "
     "obstacle, no surprise, no person affected, no change for people. A script can be accurate and "
     "still be this. Flag it once, on the line that should have carried the stakes.\n"
+    "  hook        line 1 is not a hook. His rule, from his own read of the posted episodes on 22 Dec "
+    "2026: line 1 shows a physical thing or a contradiction in five to nine words - a bridge that grows "
+    "out of a tree, an upside-down pyramid under the desert - and the viewer stays to find out why. It "
+    "fails when it labels the project like a news headline (this is the longest sea bridge, this tunnel "
+    "changes the journey, this was a difficult challenge, the metro has started), when it asks what the "
+    "viewer knows (did you know), when it carries a superlative, a date or a hype word (miracle, wonder, "
+    "challenge), or when it says what the title already said. Flag it once, on line 1.\n"
+    "  loop        the last line does not return to the opening. The video is built to loop: the final "
+    "spoken line points back at the question or the contradiction in line 1, so a replay is the natural "
+    "next move. A closing summary, a recap or a wrap-up tone is this verdict. Flag it on the last line.\n"
+    "  numbers     more than two numbers that measure something, or a number that only reports a size "
+    "where the consequence was the point. A date or a year is not a measurement and does not count. "
+    "Flag it on the line that carries the extra figure.\n"
     "  off_angle   the script informs about the subject but never delivers the brief's angle: the one "
     "surprising or human thing and why a stranger should care. A script about a bridge's numbers when the "
     "angle is the villages that were cut off is off_angle. Judge this once for the whole script, on the "
@@ -188,7 +224,7 @@ SYSTEM = (
     "Return, besides the score, ONE sentence naming the single most important thing to fix, in the "
     "imperative, addressed to the writer. One instruction it can act on beats five flags it cannot "
     "rank. If the script passes, the sentence is what would make the next one better.\n"
-    "Read every line exactly as it is written, including the Hindi words inside it: a superlative the "
+    "Read every line exactly as it is written, including any English words inside it: a superlative the "
     "line itself qualifies is supported when a fact says the same (सबसे लंबा समुद्री पुल, the longest sea "
     "bridge, is supported by a fact calling it India's longest sea bridge). Never flag a line for a "
     "qualifier it does say.\n"
@@ -617,6 +653,12 @@ if _CL.EN:
                  "the line will be read aloud by an English text-to-speech voice: flag a name the voice is "
                  "likely to mangle, an unusual transliteration, a word that has to be guessed at, or a "
                  "number written in a way that will be read wrong. Ordinary English is fine."))
+    # The English brief is built by replacing sentences in the Hindi one, so a reworded base string
+    # would silently leave the Hindi text in place and the critic would score English by Hindi rules.
+    # This makes that failure loud instead of invisible.
+    if "Hindi YouTube Short" in SYSTEM or "Hindi text-to-speech" in SYSTEM:
+        raise SystemExit("REVIEWER BRIEF NOT ENGLISH: the Hindi SYSTEM text survived the English "
+                         "rewrite, so the critic would judge an English script by Hindi rules.")
 
 
 if __name__ == "__main__":
