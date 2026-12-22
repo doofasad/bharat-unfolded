@@ -8,6 +8,14 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageFilter, ImageOps
 
 d = sys.argv[1]; I = int(sys.argv[2])
+# A scene without a spoken segment is a broken episode, not a render: on 22 Dec 2026
+# 37-brihadeeswara-temple had nine scenes and eight segments and this line raised IndexError, which
+# killed the render step and told nobody what was wrong. Say what is wrong instead.
+_SC = json.load(open(os.path.join(d, "scenes.json"), encoding="utf-8"))
+_D = json.load(open(os.path.join(d, "durs.json")))
+if I >= len(_D):
+    raise SystemExit("scene %d has no spoken segment: %d scene(s) in scenes.json, %d duration(s) in "
+                     "durs.json. Re-voice the episode before rendering it." % (I, len(_SC), len(_D)))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FD = os.path.join(ROOT, "assets", "fonts")
 _LAT = os.path.join(FD, "NotoSans-Bold.ttf"); _DEV = os.path.join(FD, "NotoSansDevanagari-Bold.ttf")
