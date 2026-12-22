@@ -109,8 +109,8 @@ subject or the person. It is not a greeting and not a title. The last spoken lin
 opening beat and stops there (E6): no closing question, no "follow for more", no summary, and no
 tenth line.
 Avoid filler, {FILLER_LINE} Say each line aloud in
-your head before sending it. Use {CL.SHAPE["lines_ask"]} narration lines, each under {CL.SHAPE["line_max"]} characters, and nothing else.
-Aim for {CL.SHAPE["chars"][0]} to {CL.SHAPE["chars"][1]} characters in total.
+your head before sending it. Use {CL.SHAPE["lines_ask"][0]} or {CL.SHAPE["lines_ask"][1]} narration lines, each under {CL.SHAPE["line_max"]} characters, and nothing else.
+Aim for {CL.SHAPE["chars_ask"][0]} to {CL.SHAPE["chars_ask"][1]} characters in total, which is about {CL.SHAPE["target_seconds"]} seconds of speech.
 
 WORKED EXAMPLES (Atal Tunnel)
 Bad: रोहतांग दर्रा बर्फ से बंद रहता था, इसलिए यह सुरंग बनाई गई।
@@ -159,7 +159,7 @@ or on a question, and you may let the viewer work something out for themselves.
 Humour is allowed and wanted, and the funny thing here is true: a country doctor scratching a
 milkmaid's cowpox into a gardener's kid in 1796 to see what would happen, and it worked. Deadpan
 beats jokes. A joke may never add a fact: everything you say must still come from the numbered
-facts, and the whole script still has to run {CL.SHAPE["chars"][0]} to {CL.SHAPE["chars"][1]} characters so it cuts to 45 to 60 seconds.
+facts, and the whole script still has to run about 45 seconds, which is 600 to 720 characters.
 Keep every line between 40 and 120 characters: a caption that does not fit the frame cannot be shown,
 and a 140 character line is a paragraph, not a line of a story.
 
@@ -384,8 +384,9 @@ def writer_prompt(seed, feedback=None):
     facts = "\n".join("F%d %s" % (i, fact_line(f)) for i, f in enumerate(seed["facts"], 1))
     user = (
         "Topic: %s\nAngle: %s\n\nNumbered verified facts (the only evidence you may use):\n%s\n\n"
-        "Return the {CL.SHAPE['lines_ask']} lines, or the exact subject flag if no fact gives a change."
-        % (seed.get("title_main", ""), seed.get("angle", ""), facts)
+        "Return the %d or %d lines, or the exact subject flag if no fact gives a change."
+        % (seed.get("title_main", ""), seed.get("angle", ""), facts,
+           CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1])
     )
     change = seed.get("change_over_time") or {}
     if change:
@@ -395,7 +396,7 @@ def writer_prompt(seed, feedback=None):
     if feedback:
         user += (
             "\n\nThe previous draft failed these checks: %s\nRewrite all %d lines and fix every point. "
-            "Do not add a number, date or name that is not in the facts above." % (feedback, CL.SHAPE["lines_ask"])
+            "Do not add a number, date or name that is not in the facts above." % (feedback, CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1])
         )
     return SYSTEM, user
 
@@ -614,8 +615,8 @@ def ask_model(seed, feedback=None):
             if not feedback:
                 print("writer said NO_CHANGE; the seed does document a change (%s) - asking once more" % change[:80])
                 again = ask_model(seed, feedback=(
-                    "The facts do document a change over time: %s. Build the %d lines around it and do "
-                    "not reply %s." % (change, CL.SHAPE["lines_ask"], NO_CHANGE)))
+                    "The facts do document a change over time: %s. Build the %d or %d lines around it and do "
+                    "not reply %s." % (change, CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1], NO_CHANGE)))
                 return again
             # The second refusal, with the change named, is the writer's failure and not the subject's.
             # It is logged with the change it was shown, so a week of these says whether the model is
@@ -943,8 +944,8 @@ def main():
             break
         print("draft %d rejected: %s" % (attempt, "; ".join(bad)))
         feedback = "; ".join(bad) + (
-            ". Write exactly %d lines. Line 1 must be %d characters or fewer. The whole script must be "
-            "%d to %d characters, so make the other lines 85 to 118 characters long by describing the same "
+            ". Write %d or %d lines. Line 1 must be %d characters or fewer. The whole script must be "
+            "%d to %d characters, so make the other lines 70 to 118 characters long by describing the same "
             "fact in more words. Use only the figures listed in the facts, written as digits, and add no new "
             "number, date or name."
         )

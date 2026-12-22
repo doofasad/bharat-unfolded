@@ -68,7 +68,7 @@ def main():
     feedback = (notes + ". Rewrite all %d lines and fix every one of these points. %s Keep every "
                 "figure and date exactly as the facts give it. The whole script must be %d to %d "
                 "characters, so make each fact line 45 to 80 characters long."
-                % (shape["lines_ask"], hook, shape["chars"][0], shape["chars"][1]))
+                % (shape["lines_ask"][0], hook, shape["chars_ask"][0], shape["chars_ask"][1]))
     seed = {
         "title": meta.get("title", ""),
         "title_main": meta.get("title", ""),
@@ -88,7 +88,7 @@ def main():
         feedback = notes + ". Also: " + "; ".join(bad) + (
             ". Write exactly %d lines, the hook under %d characters, the whole script between %d and "
             "%d characters, every figure exactly as the facts give it."
-            % (shape["lines_ask"], shape["hook_max"], shape["chars"][0], shape["chars"][1]))
+            % (shape["lines_ask"][0], shape["hook_max"], shape["chars_ask"][0], shape["chars_ask"][1]))
     if bad and lines and all(de.repairable_problem(b) for b in bad):
         # A long hook and a magnitude said in words were throwing away rewrites that were otherwise
         # clean (INS Vikrant, 12 Dec 2026: 66 and 68 characters, run went red). Repair the line and keep

@@ -54,18 +54,20 @@ CAPTION = {
 # number, the reviser asked for 720 to 950 and then 450 to 750 on its retry, and the validator
 # enforced 9 or 10 in Hindi and 6 to 16 in English. All of it is one table now.
 #
-# chars: measured, not chosen. Two episodes with known durations ran at 15.8 and 16.2 characters per
-# second of finished video, so the 45 to 60 second band is about 720 to 950 characters. The old
-# 450-750 band passed scripts that voiced to 28 to 34 seconds.
-# lines_ask: what the writer is asked for. lines: what the validator accepts, which is a range in
-# English because the owner wants the story told freely there, not fitted to a form.
-# question_hook: whether line 1 may be a question. The brief wants the opening to be a question or
-# something already wrong, and one reviser instruction used to forbid exactly that.
+# The owner set the shape on 22 Dec 2026: 45 seconds as the target, the writer asked for 8 or 9 lines
+# and 600 to 720 characters, and the validator loose enough that a tight seven-line story or a ten-line
+# one is not rejected.
+#
+# chars and seconds are the same measurement twice: two episodes with known durations ran at 15.8 and
+# 16.2 characters per second of finished video, so 16 characters a second is the bridge between them.
+# chars_ask is what the writer aims at; chars and seconds are what the validator accepts.
 SHAPE = {
-    "hi": {"lines_ask": 9, "lines": (9, 10), "chars": (720, 950), "hook_max": 60,
-           "line_max": 120, "line_min": 40, "question_hook": True},
-    "en": {"lines_ask": 9, "lines": (6, 16), "chars": (720, 950), "hook_max": 90,
-           "line_max": 120, "line_min": 40, "question_hook": True},
+    "hi": {"lines_ask": (8, 9), "lines": (6, 12), "chars_ask": (600, 720), "chars": (480, 880),
+           "seconds": (30, 55), "target_seconds": 45, "hook_max": 60, "line_max": 120,
+           "line_min": 40, "question_hook": True},
+    "en": {"lines_ask": (8, 9), "lines": (6, 12), "chars_ask": (600, 720), "chars": (480, 880),
+           "seconds": (30, 55), "target_seconds": 45, "hook_max": 90, "line_max": 120,
+           "line_min": 40, "question_hook": True},
 }[LANG]
 
 CREDIT_PREFIX = "Photo: " if EN else "फ़ोटो: "
