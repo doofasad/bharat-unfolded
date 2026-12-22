@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "generated_at": "2026-12-22T20:07:06+05:30",
+ "generated_at": "2026-12-22T20:23:11+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
@@ -35,7 +35,7 @@
   },
   {
    "at": "20:10",
-   "state": "pending",
+   "state": "dropped",
    "run": null,
    "run_at": null
   },
@@ -47,7 +47,8 @@
   }
  ],
  "missed": [
-  "17:40"
+  "17:40",
+  "20:10"
  ],
  "missed_before_post": [
   "17:40"
@@ -135,13 +136,13 @@
    "id": 51080795269,
    "at": "2026-12-22T19:51:09+05:30",
    "event": "workflow_dispatch",
-   "conclusion": null
+   "conclusion": "failure"
   },
   {
    "id": 51081926874,
    "at": "2026-12-22T19:56:12+05:30",
    "event": "schedule",
-   "conclusion": null
+   "conclusion": "success"
   }
  ],
  "posted": {
