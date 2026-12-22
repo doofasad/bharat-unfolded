@@ -3,20 +3,20 @@
  "verdict": "pass",
  "score": 85,
  "pass_score": 60,
- "attempt": 1,
- "reviewed_at": "2026-12-21T19:33:18+05:30",
- "script_sha": "376b6a53349ec82b",
+ "attempt": 2,
+ "reviewed_at": "2026-12-22T09:07:56+05:30",
+ "script_sha": "cb6fec241f5a22dc",
  "owner_override": null,
  "model": {
   "model": "sarvam-105b",
-  "summary": "The script is accurate and loops well, but to match the owner's reference style it should foreground the human stakes and the wartime urgency earlier rather than simply recounting the timeline."
+  "summary": "Rewrite the final line to loop back to the opening image of the mold on the dish so the episode ends on a repeatable hook rather than a recap."
  },
  "deductions": {
   "dry_script": 15
  },
  "flags": [
   {
-   "line": 9,
+   "line": 10,
    "kind": "no_loop",
    "why": "the closing line does not return to the opening beat: A mould stopped bacteria, and that changed medicine."
   },
@@ -24,6 +24,11 @@
    "line": 0,
    "kind": "dry_script",
    "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+  },
+  {
+   "line": 10,
+   "kind": "model:no_loop",
+   "why": "The line recaps the opening fact instead of handing back to line 1 to create a loop."
   }
  ],
  "history": [
@@ -53,6 +58,38 @@
    ],
    "script_sha": "376b6a53349ec82b",
    "at": "2026-12-21T19:33:18+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 85,
+   "verdict": "pass",
+   "deductions": {
+    "dry_script": 15
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Rewrite the final line to loop back to the opening image of the mold on the dish so the episode ends on a repeatable hook rather than a recap."
+   },
+   "flags": [
+    {
+     "line": 10,
+     "kind": "no_loop",
+     "why": "the closing line does not return to the opening beat: A mould stopped bacteria, and that changed medicine."
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    },
+    {
+     "line": 10,
+     "kind": "model:no_loop",
+     "why": "The line recaps the opening fact instead of handing back to line 1 to create a loop."
+    }
+   ],
+   "script_sha": "cb6fec241f5a22dc",
+   "at": "2026-12-22T09:07:56+05:30"
   }
  ]
 }

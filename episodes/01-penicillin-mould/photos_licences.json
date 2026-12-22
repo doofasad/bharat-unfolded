@@ -1,32 +1,12 @@
 [
  {
-  "file": "fleming_1945.jpg",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Alexander_Fleming_1945.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "commons_page": "https://commons.wikimedia.org/wiki/File:Alexander_Fleming_1945.jpg",
-  "creator": "Nobel Foundation",
-  "licence": "Public domain",
-  "attribution": "Nobel Foundation (Public domain), Wikimedia Commons",
-  "downloaded_at": "2026-12-21T14:03:30Z",
-  "sha256": "19cab93a2f36ff7690bc137c2254ef818dd1b20169db502f53830de6ee9adfec"
- },
- {
-  "file": "fleming_portrait.jpg",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Alexander_Fleming_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "commons_page": "https://commons.wikimedia.org/wiki/File:Alexander_Fleming_3.jpg",
-  "creator": "Calibuon at English Wikibooks, cropped by User:AlanM1",
-  "licence": "CC0",
-  "attribution": "Calibuon at English Wikibooks, cropped by User:AlanM1 (CC0), Wikimedia Commons",
-  "downloaded_at": "2026-12-21T14:03:35Z",
-  "sha256": "26b90a6e6e6a12cd3d636e7b84d582d69c12809807b87b099001059ea3fd51a9"
- },
- {
   "file": "penicillium_colony.jpg",
   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Penicillium_Ascomycetous.jpg/960px-Penicillium_Ascomycetous.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "commons_page": "https://commons.wikimedia.org/wiki/File:Penicillium_Ascomycetous.jpg",
   "creator": "Korinna",
   "licence": "CC BY 4.0",
   "attribution": "Korinna (CC BY 4.0), Wikimedia Commons",
-  "downloaded_at": "2026-12-21T14:03:40Z",
+  "downloaded_at": "2026-12-22T03:38:07Z",
   "sha256": "e0636687a852cb2fe0a8889631ebce7173f98311ede1562c55175a3948604b43"
  },
  {
@@ -36,7 +16,27 @@
   "creator": "ImagePerson",
   "licence": "CC BY 4.0",
   "attribution": "ImagePerson (CC BY 4.0), Wikimedia Commons",
-  "downloaded_at": "2026-12-21T14:03:46Z",
+  "downloaded_at": "2026-12-22T03:38:12Z",
   "sha256": "dcbc5a8b00cfbbc8841b43c43f39a5aae8a909e17850eec4037bd204c356a961"
+ },
+ {
+  "file": "penicillin_factory.jpg",
+  "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Synthetic_Production_of_Penicillin_TR1468.jpg/1920px-Synthetic_Production_of_Penicillin_TR1468.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Synthetic_Production_of_Penicillin_TR1468.jpg",
+  "creator": "Official photographer",
+  "licence": "Public domain",
+  "attribution": "Official photographer (Public domain), Wikimedia Commons",
+  "downloaded_at": "2026-12-22T03:38:17Z",
+  "sha256": "dd4b4915c8486a905c5a51a1c1ca134b76259a1c1fd2b06e02e9e962dc0bc1fb"
+ },
+ {
+  "file": "fleming_laboratory.jpg",
+  "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Flemming_laboratory_%283%29.JPG/1920px-Flemming_laboratory_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Flemming_laboratory_(3).JPG",
+  "creator": "Vera de Kok",
+  "licence": "CC BY 4.0",
+  "attribution": "Vera de Kok (CC BY 4.0), Wikimedia Commons",
+  "downloaded_at": "2026-12-22T03:38:23Z",
+  "sha256": "421c43e74b51846ddff6ad98d3a19317455a24ca84fc56b254f436865a2271f5"
  }
 ]
