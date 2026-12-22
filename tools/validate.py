@@ -1,5 +1,5 @@
 """Gate before voice generation. Usage: python tools/validate.py episodes/NN-name
-Fails (exit 1) when: script is outside 720-950 characters, a fact has fewer than the needed sources,
+Fails (exit 1) when: script is outside the character band in channel_locale.SHAPE, a fact has fewer than the needed sources,
 a photo lacks author/licence/source, or music credit is missing."""
 import json, re, sys, os
 import channel_locale as CL
@@ -9,10 +9,9 @@ meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
 bad = []
 n = sum(len(x) for x in script)
 print("script lines:", len(script), "characters:", n)
-# The character band is measured, not chosen: two episodes with known durations ran at 15.8 and 16.2
-# characters per second of finished video (43 at 538 characters and 34 s, 25 at 471 and 29 s), so the
-# 45 to 60 second band is about 720 to 950 characters. The old 450-750 band passed scripts that
-# voiced to 28-34 seconds, which is how 43 and 25 reached the channel under the band.
+# The character band comes from channel_locale.SHAPE: the owner set 45 seconds as the target on
+# 22 Dec 2026, accepted 30 to 55, and that is 480 to 880 characters at the measured 16 characters a
+# second. It used to be written here as 720 to 950, which drifted from the brief and the reviser.
 _lo, _hi = CL.SHAPE["chars"]
 if not _lo <= n <= _hi: bad.append(f"script length {n} outside {_lo}-{_hi}")
 for f in meta["facts"]:

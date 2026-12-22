@@ -104,7 +104,7 @@ numbers per line, and never state the same unit or measurement twice in a line. 
 whose only job is to deliver a number is forbidden. At most one line may be built around a
 measurement, and only when that measurement is the point. Skip figures the story does not
 need. Don't spell out numeric magnitudes or paraphrase them to avoid these rules.
-5. Line 1 is the question or the wrong thing (E2), at most 60 characters, and it names the
+5. Line 1 is the question or the wrong thing (E2), at most {CL.SHAPE["hook_max"]} characters, and it names the
 subject or the person. It is not a greeting and not a title. The last spoken line returns to the
 opening beat and stops there (E6): no closing question, no "follow for more", no summary, and no
 tenth line.
@@ -171,7 +171,7 @@ started. Never open on a date; a year belongs inside the second line.
 The cause has to feel silly and unthinkable: a milkmaid who lived around cows, a country doctor, a
 gardener's eight-year-old son. The whole appeal is the gap between how ordinary the start is and how
 big the end is, so do not dress the start up as a scientific breakthrough. At the time it was not one. Line 1 still names the subject
-and stays under 60 characters, and it is still not a title card or a greeting.
+and stays under {CL.SHAPE["hook_max"]} characters, and it is still not a title card or a greeting.
 
 LANGUAGE (this episode is in English)
 Every spoken line is English. No Devanagari anywhere in the script: not in a name, not in a
@@ -395,8 +395,9 @@ def writer_prompt(seed, feedback=None):
                  (change.get("before", ""), change.get("after", ""), change.get("duration", "")))
     if feedback:
         user += (
-            "\n\nThe previous draft failed these checks: %s\nRewrite all %d lines and fix every point. "
-            "Do not add a number, date or name that is not in the facts above." % (feedback, CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1])
+            "\n\nThe previous draft failed these checks: %s\nRewrite all %d or %d lines and fix every "
+            "point. Do not add a number, date or name that is not in the facts above."
+            % (feedback, CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1])
         )
     return SYSTEM, user
 
@@ -729,13 +730,15 @@ def repairable_problem(problem):
     return problem.startswith("line 1 is") or "claims a magnitude in words" in problem
 
 
-def shorten_hook(line, limit=60):
+def shorten_hook(line, limit=None):
     """Cut a hook to the limit at a clause or word boundary, dropping a particle that would dangle.
 
-    The hook limit is the one check the writer kept missing (71, 66 and 61 characters on 12 Dec 2026),
+    The limit is the channel's, from channel_locale.SHAPE, so an English hook is not cut at the Hindi
+    limit of 60 while the gate would allow 90. The hook limit is the one check the writer kept missing (71, 66 and 61 characters on 12 Dec 2026),
     and three misses cost the whole slot. A long hook is a subtitle problem, not a reason to throw the
     script away: shorten it here and keep the draft.
     """
+    limit = CL.SHAPE["hook_max"] if limit is None else limit
     text = line.strip()
     if len(text) <= limit:
         return text
@@ -945,10 +948,11 @@ def main():
         print("draft %d rejected: %s" % (attempt, "; ".join(bad)))
         feedback = "; ".join(bad) + (
             ". Write %d or %d lines. Line 1 must be %d characters or fewer. The whole script must be "
-            "%d to %d characters, so make the other lines 70 to 118 characters long by describing the same "
+            "%d to %d characters, so make each fact line 70 to 118 characters long by describing the same "
             "fact in more words. Use only the figures listed in the facts, written as digits, and add no new "
             "number, date or name."
-        )
+            % (CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1], CL.SHAPE["hook_max"],
+               CL.SHAPE["chars_ask"][0], CL.SHAPE["chars_ask"][1]))
     if bad and lines and all(repairable_problem(b) for b in bad):
         # A long hook and a magnitude said in words are both repaired in the line itself, instead of
         # losing the whole draft to them.

@@ -65,10 +65,11 @@ def main():
     hook = ("Line 1 may be a question, but not a greeting and not a title: make it a hook under %d "
             "characters." % shape["hook_max"] if shape["question_hook"] else
             "Line 1 must not be a question: make it a statement under %d characters." % shape["hook_max"])
-    feedback = (notes + ". Rewrite all %d lines and fix every one of these points. %s Keep every "
+    feedback = (notes + ". Rewrite all %d or %d lines and fix every one of these points. %s Keep every "
                 "figure and date exactly as the facts give it. The whole script must be %d to %d "
-                "characters, so make each fact line 45 to 80 characters long."
-                % (shape["lines_ask"][0], hook, shape["chars_ask"][0], shape["chars_ask"][1]))
+                "characters, so make each fact line 70 to 118 characters long."
+                % (shape["lines_ask"][0], shape["lines_ask"][1], hook,
+                   shape["chars_ask"][0], shape["chars_ask"][1]))
     seed = {
         "title": meta.get("title", ""),
         "title_main": meta.get("title", ""),

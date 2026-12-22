@@ -103,9 +103,17 @@ MEANING = ("जिससे", "क्योंकि", "इसलिए", "व�
            "died", "died", "killed", "lived", "survived", "better", "worse", "enough", "nothing")
 # Curiosity markers: a problem, an obstacle, a surprise, a person, a change. A script with none of
 # them informs without interesting anyone, which is the other half of what he asked for.
+# Both languages, for the same reason as NUMBER_WORDS and MEANING: with a Devanagari-only list every
+# English script scored zero on the curiosity check and lost the 15 dry_script points for a fault it
+# did not have.
 STORY = ("मुश्किल", "खतरा", "समस्या", "रोक", "बाधा", "चुनौती", "हैरान", "सरप्राइज़", "अंदाज़ा",
          "पहले", "बदल", "लोग", "मज़दूर", "मजदूर", "इंजीनियर", "वजह", "मदद", "डर", "जोखिम",
-         "सपना", "कोशिश", "इंतज़ार", "इंतजार", "गुस्सा", "राहत", "आसान", "भीड़", "परिवार")
+         "सपना", "कोशिश", "इंतज़ार", "इंतजार", "गुस्सा", "राहत", "आसान", "भीड़", "परिवार",
+         "hard", "risk", "problem", "stopped", "obstacle", "challenge", "surprised", "guess",
+         "before", "changed", "people", "worker", "workers", "engineer", "engineers", "because",
+         "helped", "afraid", "fear", "dream", "tried", "try", "waited", "wait", "angry", "relief",
+         "easy", "crowd", "family", "families", "died", "killed", "lost", "wrong", "strange",
+         "nobody", "no one", "never", "mistake", "failed", "accident", "lucky")
 
 
 def spec_lines(lines):

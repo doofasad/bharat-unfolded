@@ -85,8 +85,17 @@ def tags_from(meta):
         if short and len(short) <= 40 and short.lower() not in [x.lower() for x in out]:
             out.append(short)
     out.append("Bharat Unfolded")
-    words = [x for x in out if x][:10]
-    return [w if len(w) <= 60 else w[:60] for w in words]
+    # YouTube refuses the insert when the tags together exceed 500 characters, counting the commas.
+    # Ten short tags rarely reach it, which is not the same as never, so the total is clamped here.
+    words, total = [], 0
+    for w in [x for x in out if x][:10]:
+        w = w if len(w) <= 60 else w[:60]
+        add = len(w) + (1 if words else 0)
+        if total + add > 480:
+            break
+        words.append(w)
+        total += add
+    return words
 
 
 def start_session(tok, title, desc, size, tags=None):

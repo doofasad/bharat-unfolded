@@ -5,7 +5,7 @@ time. Never a file name, never a seed-sheet value, never a page title.
 
   CC0, public domain          APPROVED       (after verification)
   CC BY, every version        APPROVED       (after verification)
-  CC BY-SA, every version     MANUAL_REVIEW  (never auto-approved)
+  CC BY-SA, every version     APPROVED with credit and licence (15-18 Dec 2026)
   NC or ND anywhere           REJECTED       (any combination, any version)
   unrecognised or missing     MANUAL_REVIEW
   sheet and page disagree     MANUAL_REVIEW

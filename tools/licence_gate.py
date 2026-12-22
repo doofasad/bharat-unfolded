@@ -7,7 +7,7 @@ Where it sits: after the media step (tools/fetch_photos.py) and before the episo
 Policy (owner, 12 December 2026), implemented in tools/media_policy.py:
   CC0, public domain          APPROVED
   CC BY, every version        APPROVED
-  CC BY-SA, every version     MANUAL_REVIEW
+  CC BY-SA, every version     APPROVED with credit and licence (15-18 Dec 2026)
   NC or ND anywhere           REJECTED
   unrecognised or missing     MANUAL_REVIEW
   sheet and page disagree     MANUAL_REVIEW
