@@ -3,13 +3,13 @@
  "verdict": "pass",
  "score": 85,
  "pass_score": 60,
- "attempt": 2,
- "reviewed_at": "2026-12-22T09:07:56+05:30",
+ "attempt": 3,
+ "reviewed_at": "2026-12-22T09:09:15+05:30",
  "script_sha": "cb6fec241f5a22dc",
  "owner_override": null,
  "model": {
   "model": "sarvam-105b",
-  "summary": "Rewrite the final line to loop back to the opening image of the mold on the dish so the episode ends on a repeatable hook rather than a recap."
+  "summary": "To better match the reference style, weave the 1928 discovery and 1944 mass-production timeline into a single problem-to-solution arc that highlights the human cost of the initial shortage and the war-driven scaling."
  },
  "deductions": {
   "dry_script": 15
@@ -24,11 +24,6 @@
    "line": 0,
    "kind": "dry_script",
    "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
-  },
-  {
-   "line": 10,
-   "kind": "model:no_loop",
-   "why": "The line recaps the opening fact instead of handing back to line 1 to create a loop."
   }
  ],
  "history": [
@@ -90,6 +85,33 @@
    ],
    "script_sha": "cb6fec241f5a22dc",
    "at": "2026-12-22T09:07:56+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 85,
+   "verdict": "pass",
+   "deductions": {
+    "dry_script": 15
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "To better match the reference style, weave the 1928 discovery and 1944 mass-production timeline into a single problem-to-solution arc that highlights the human cost of the initial shortage and the war-driven scaling."
+   },
+   "flags": [
+    {
+     "line": 10,
+     "kind": "no_loop",
+     "why": "the closing line does not return to the opening beat: A mould stopped bacteria, and that changed medicine."
+    },
+    {
+     "line": 0,
+     "kind": "dry_script",
+     "why": "nothing is at stake anywhere in the script: no problem, obstacle, surprise, person or change for people"
+    }
+   ],
+   "script_sha": "cb6fec241f5a22dc",
+   "at": "2026-12-22T09:09:15+05:30"
   }
  ]
 }
