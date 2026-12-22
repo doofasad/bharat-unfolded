@@ -62,8 +62,9 @@ THE BRIEF, IN THIS ORDER (the owner's bar: a short that is worth replaying and w
 E1. The video loops. The last spoken line hands back to the first, so replay is the natural next
 move. Design the loop first: decide the question or the wrong thing the video opens on, and write
 every line to arrive back at it. A script that ends anywhere else is a draft.
-E2. The first frame is a question, or something already wrong. Never a title card, never a label,
-never "X is a bridge in Y". If line 1 could sit on a slide, it is wrong.
+E2. The first frame is a physical thing or something already wrong, in five to nine words. Never a
+title card, never a label, never a question about what the viewer knows, never "X is a bridge in Y".
+If line 1 could sit on a slide, or if the title already said it, it is wrong.
 E3. Exactly one repeatable fact: short enough that a viewer can say it out loud to someone else.
 If it needs two sentences to carry, it is two videos.
 E4. A person, a loss or a consequence inside the first eight seconds, which is line 1 and line 2.
@@ -104,10 +105,13 @@ numbers per line, and never state the same unit or measurement twice in a line. 
 whose only job is to deliver a number is forbidden. At most one line may be built around a
 measurement, and only when that measurement is the point. Skip figures the story does not
 need. Don't spell out numeric magnitudes or paraphrase them to avoid these rules.
-5. Line 1 is the question or the wrong thing (E2), at most {CL.SHAPE["hook_max"]} characters, and it names the
-subject or the person. It is not a greeting and not a title. The last spoken line returns to the
-opening beat and stops there (E6): no closing question, no "follow for more", no summary, and no
-tenth line.
+5. Line 1 is a physical image or a contradiction, in five to nine words, under
+{CL.SHAPE["hook_max"]} characters. The viewer must see something that should not be true and stay to
+find out why. It is not a greeting, not a question about what the viewer knows, and not the title
+said again. Forbidden in line 1: the longest, the biggest, the first, the cheapest, and the words
+miracle, challenge and wonder; a date; a place name as the subject of the sentence. The last spoken
+line returns to the opening beat and stops there (E6): no closing question, no "follow for more", no
+summary.
 Avoid filler, {FILLER_LINE} Say each line aloud in
 your head before sending it. Use {CL.SHAPE["lines_ask"][0]} or {CL.SHAPE["lines_ask"][1]} narration lines, each under {CL.SHAPE["line_max"]} characters, and nothing else.
 Aim for {CL.SHAPE["chars_ask"][0]} to {CL.SHAPE["chars_ask"][1]} characters in total, which is about {CL.SHAPE["target_seconds"]} seconds of speech.
@@ -163,15 +167,23 @@ facts, and the whole script still has to run about 45 seconds, which is 600 to 7
 Keep every line between 40 and 120 characters: a caption that does not fit the frame cannot be shown,
 and a 140 character line is a paragraph, not a line of a story.
 
-THE OPENING (owner's call, 20 Dec 2026)
-These are "interesting did-you-knows", so a did-you-know opener is allowed and wanted: open on the
-thing the viewer already knows and cares about, as a question or a did-you-know, so they lean in.
-Smallpox is gone from the world. Then the turn: the thing they do not know, which is where it
-started. Never open on a date; a year belongs inside the second line.
+THE OPENING (owner's call, 22 Dec 2026, from his own read of the posted episodes)
+Line 1 shows a thing, it does not label a project. His own openings that held:
+  "An upside-down pyramid is hidden under the desert." (the stepwell)
+  "A milkmaid had a cowpox sore on her hand." (smallpox)
+  "A bridge grows out of a tree." (living roots)
+His own openings that failed, and why:
+  "This is India's longest sea bridge." - a superlative, and the title already said it.
+  "This tunnel changes the journey completely." - a claim about the project, nothing to see.
+  "Sending so many craft into space at once was a difficult challenge." - the word challenge, and
+  the viewer learns nothing they can picture.
+  "Do you know..." / "Did you know..." - a question about what the viewer knows is not an image.
+  "India's first underwater metro has started." - a first, and a news headline.
+Never open on a date; a year belongs inside the second line.
 The cause has to feel silly and unthinkable: a milkmaid who lived around cows, a country doctor, a
 gardener's eight-year-old son. The whole appeal is the gap between how ordinary the start is and how
 big the end is, so do not dress the start up as a scientific breakthrough. At the time it was not one. Line 1 still names the subject
-and stays under {CL.SHAPE["hook_max"]} characters, and it is still not a title card or a greeting.
+and stays under 90 characters, and it is still not a title card or a greeting.
 
 LANGUAGE (this episode is in English)
 Every spoken line is English. No Devanagari anywhere in the script: not in a name, not in a
@@ -796,6 +808,11 @@ def check_lines(seed, lines):
     if lines and len(lines[0].strip()) > hook_limit:
         bad.append("line 1 is %d characters, the hook limit is %d: %s"
                    % (len(lines[0].strip()), hook_limit, lines[0].strip()))
+    if lines:
+        # The owner's hook rule, enforced rather than suggested: a physical image or a contradiction,
+        # five to nine words, no superlative, no date, no hype word, no greeting, no question about
+        # what the viewer knows, and not the title said again.
+        bad.extend(CL.hook_problems(lines[0], seed.get("title", "")))
     if lines:
         first = lines[0].strip()
         # The brief asks for a question on line 1 (E2: "the first frame is a question, or something

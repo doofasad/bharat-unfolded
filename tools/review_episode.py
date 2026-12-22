@@ -139,6 +139,7 @@ WEIGHT = {
     "model:dry": (8, 24),
     "model:off_angle": (10, 30),
     "model:flat": (8, 24),
+    "model:hook": (10, 30),
     "model:language": (5, 15),
     "model:pronunciation": (5, 10),
     "pronunciation": (5, 10),
@@ -164,6 +165,13 @@ SYSTEM = (
     "  dry         the script informs but gives nobody a reason to keep watching: no problem, no "
     "obstacle, no surprise, no person affected, no change for people. A script can be accurate and "
     "still be this. Flag it once, on the line that should have carried the stakes.\n"
+    "  hook        line 1 is not a hook. His rule, from his own read of the posted episodes on 22 Dec "
+    "2026: line 1 shows a physical thing or a contradiction in five to nine words - a bridge that grows "
+    "out of a tree, an upside-down pyramid under the desert - and the viewer stays to find out why. It "
+    "fails when it labels the project like a news headline (this is the longest sea bridge, this tunnel "
+    "changes the journey, this was a difficult challenge, the metro has started), when it asks what the "
+    "viewer knows (did you know), when it carries a superlative, a date or a hype word (miracle, wonder, "
+    "challenge), or when it says what the title already said. Flag it once, on line 1.\n"
     "  off_angle   the script informs about the subject but never delivers the brief's angle: the one "
     "surprising or human thing and why a stranger should care. A script about a bridge's numbers when the "
     "angle is the villages that were cut off is off_angle. Judge this once for the whole script, on the "
