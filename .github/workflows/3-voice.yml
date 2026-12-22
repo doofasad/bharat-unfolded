@@ -36,6 +36,10 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng >/dev/null || true
           pip install --quiet kokoro soundfile numpy 'misaki[en]' \
             || echo "kokoro did not install; if Sarvam refuses, the voice step will say so and the episode waits"
+          # Warm the model into the cached directory, so the cache has something to save and a
+          # fallback inside a run never pays a 330 MB download at the moment the voice is needed.
+          python3 -c "from kokoro import KPipeline; KPipeline(lang_code='a')" \
+            || echo "kokoro installed but the model did not warm; a fallback would fetch it at voice time"
 
       - name: TTS (one request per line, keeps existing audio)
         env:
