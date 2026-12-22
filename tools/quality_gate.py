@@ -7,7 +7,11 @@ runs on the built file's frames and on every photograph the build consumed, agai
 import hashlib, json, os, subprocess, sys
 # spec.py lives with the renderer; the gate reads the same size the renderer used
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "render"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spec as SP
+# The length band lives in channel_locale with every other shape number. The import was missing, so
+# the first build on merged main died here with NameError on line 31 instead of checking anything.
+import channel_locale as CL
 d = sys.argv[1]
 B = os.path.join(d, "build")
 f = os.path.join(d, "final.mp4")
