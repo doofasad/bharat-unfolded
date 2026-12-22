@@ -3,7 +3,7 @@
     {
       "slug": "01-penicillin-mould",
       "title": "A mould on a dirty dish ended the age of infection",
-      "status": "proposed",
+      "status": "blocked",
       "stages": {
         "proposed": "2026-12-21T18:28:22+05:30",
         "written": "2026-12-21T19:32:43+05:30",
@@ -11,7 +11,9 @@
         "voiced": "2026-12-22T09:04:27+05:30",
         "built": null,
         "posted": null
-      }
+      },
+      "reason": "the finished file runs 40.6s; the band is 45 to 60 s",
+      "blocked_stage": "built"
     },
     {
       "slug": "67-milkmaid-vaccine",
