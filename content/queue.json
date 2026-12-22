@@ -98,26 +98,22 @@
   },
   {
    "dir": "episodes/12-tehri-dam",
-   "status": "blocked",
+   "status": "proposed",
    "approved_at": "2026-12-11T21:04:07+05:30",
    "approved_by": "gates",
    "title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
    "stages": {
     "reviewed": "2026-12-11T21:04:07+05:30",
-    "proposed": "2026-12-09",
+    "proposed": "2026-12-22T13:57:32+05:30",
     "voiced": "2026-12-13T20:03:39+05:30",
     "written": "2026-12-11T21:04:07+05:30"
    },
    "approved_script_sha256": "4dea728cfff7c0ed4b65a73f515f14906a2cf86a31f3f5847b0bdcf326c61245",
-   "reason": "2 of 4 photographs fail the licence policy: CC BY-SA 3.0 is share-alike",
-   "blocked_at": "2026-12-13T20:22:46+05:30",
-   "blocked_stage": "built",
    "stage_sources": {
     "written": "git 445216e4 added episodes/12-tehri-dam/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
    },
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: 2 of 4 photographs fail the licence policy: CC BY-SA 3.0 is share-alike",
+   "shelved": "retired slate: the intake is the book register since 21 Dec 2026"
   },
   {
    "dir": "episodes/28-chandrayaan-3",
@@ -178,25 +174,21 @@
   },
   {
    "dir": "episodes/38-pir-panjal-tunnel",
-   "status": "blocked",
+   "status": "proposed",
    "approved_at": "2026-12-13T11:29:23+05:30",
    "approved_by": "gates",
    "title": "Pir Panjal Railway Tunnel: 11 km Under a Mountain | Bharat Unfolded #Shorts",
    "stages": {
     "reviewed": "2026-12-13T11:29:23+05:30",
-    "proposed": "2026-12-09",
+    "proposed": "2026-12-22T13:57:32+05:30",
     "written": "2026-12-13T11:29:23+05:30"
    },
    "approved_script_sha256": "ebc4883842bdeb7fe148b1f68f22630f5096049a84f38a11f9d06c8641826559",
    "stage_sources": {
     "written": "git 157fe045 added episodes/38-pir-panjal-tunnel/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
    },
-   "reason": "3 of 3 photographs fail the licence policy: CC BY-SA 4.0 is share-alike",
-   "blocked_at": "2026-12-14T20:26:09+05:30",
-   "blocked_stage": "voiced",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: 3 of 3 photographs fail the licence policy: CC BY-SA 4.0 is share-alike",
+   "shelved": "retired slate: the intake is the book register since 21 Dec 2026"
   },
   {
    "dir": "episodes/42-chand-baori",
@@ -593,14 +585,12 @@
    "title": "Dholavira: A Harappan City Built Around Water | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
-    "proposed": "2026-12-09"
+    "proposed": "2026-12-22T13:57:32+05:30"
    },
-   "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
-   "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: Seed cannot compile: needs at least 6 photographs, has 3",
+   "reason": "Seed cannot compile: missing required change_before",
+   "blocked_at": "2026-12-22T13:57:32+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/47-pfbr-thorium",
@@ -668,168 +658,144 @@
    "title": "Kochi Metro Goes Driverless: A New Era for Commuters | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
-    "proposed": "2026-12-10"
+    "proposed": "2026-12-22T13:57:32+05:30"
    },
-   "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
-   "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: Seed cannot compile: needs at least 6 photographs, has 3",
+   "reason": "Seed cannot compile: missing pillar",
+   "blocked_at": "2026-12-22T13:57:32+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/52-kudankulam-nuclear-power-plant",
    "title": "Kudankulam Unit‑4 Starts Power Generation, Boosting India's Clean Energy | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
-    "proposed": "2026-12-11"
+    "proposed": "2026-12-22T13:57:32+05:30"
    },
-   "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
-   "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: Seed cannot compile: needs at least 6 photographs, has 3",
+   "reason": "Seed cannot compile: missing pillar",
+   "blocked_at": "2026-12-22T13:57:32+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/53-indira-gandhi-international-airport",
    "title": "How Delhi's IGI Airport Became India's Green Gateway | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
-    "proposed": "2026-12-12"
+    "proposed": "2026-12-22T13:57:32+05:30"
    },
-   "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
-   "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: Seed cannot compile: needs at least 6 photographs, has 3",
+   "reason": "Seed cannot compile: missing pillar",
+   "blocked_at": "2026-12-22T13:57:32+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/54-mullaperiyar-dam",
    "title": "How a 130‑year‑old dam threatens millions – record water levels & seismic fears | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
-    "proposed": "2026-12-12"
+    "proposed": "2026-12-22T13:57:32+05:30"
    },
-   "reason": "Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
-   "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
+   "reason": "Seed cannot compile: missing pillar",
+   "blocked_at": "2026-12-22T13:57:32+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/55-mars-orbiter-mission",
    "title": "How India turned a cancelled lunar bus into a Mars orbiter against all odds | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
-    "proposed": "2026-12-12"
+    "proposed": "2026-12-22T13:57:32+05:30"
    },
-   "reason": "Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
-   "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
+   "reason": "Seed cannot compile: missing pillar",
+   "blocked_at": "2026-12-22T13:57:32+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/56-ranaghat-krishnanagar-city-lalgola-line",
    "title": "Rail Revival on the Bengal Frontier | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
-    "proposed": "2026-12-12"
+    "proposed": "2026-12-22T13:57:32+05:30"
    },
-   "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
-   "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: Seed cannot compile: needs at least 6 photographs, has 3",
+   "reason": "Seed cannot compile: missing pillar",
+   "blocked_at": "2026-12-22T13:57:32+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/57-chhatrapati-shivaji-maharaj-internationa",
    "title": "How Mumbai Airport Overcame Chaos to Handle Millions | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
-    "proposed": "2026-12-13"
+    "proposed": "2026-12-22T13:57:32+05:30"
    },
-   "reason": "Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
-   "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
+   "reason": "Seed cannot compile: missing pillar",
+   "blocked_at": "2026-12-22T13:57:32+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/58-jaitapur-nuclear-power-project",
    "title": "France-India Nuclear Deal Sparks Hope for Coastal Maharashtra | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
-    "proposed": "2026-12-13"
+    "proposed": "2026-12-22T13:57:32+05:30"
    },
-   "reason": "Seed cannot compile: needs at least 6 photographs, has 4",
-   "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: Seed cannot compile: needs at least 6 photographs, has 4",
+   "reason": "Seed cannot compile: missing pillar",
+   "blocked_at": "2026-12-22T13:57:32+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/59-kempegowda-international-airport",
    "title": "Kempegowda Airport: India's Solar Giant | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
-    "proposed": "2026-12-13"
+    "proposed": "2026-12-22T13:57:32+05:30"
    },
-   "reason": "Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
-   "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
+   "reason": "Seed cannot compile: missing pillar",
+   "blocked_at": "2026-12-22T13:57:32+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/60-group-of-monuments-at-mahabalipuram",
    "title": "Mahabalipuram's Timeless Stone Stories | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
-    "proposed": "2026-12-13"
+    "proposed": "2026-12-22T13:57:32+05:30"
    },
-   "reason": "Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
-   "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: Seed cannot compile: 1 of 3 photographs are share-alike, which the build gate refuses",
+   "reason": "Seed cannot compile: missing pillar",
+   "blocked_at": "2026-12-22T13:57:32+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/61-uttarakhand-tunnel-rescue",
    "title": "How 41 Trapped Workers Were Saved in a Himalayan Tunnel Collapse | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
-    "proposed": "2026-12-13"
+    "proposed": "2026-12-22T13:57:32+05:30"
    },
-   "reason": "Seed cannot compile: needs at least 6 photographs, has 3",
-   "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: Seed cannot compile: needs at least 6 photographs, has 3",
+   "reason": "Seed cannot compile: missing pillar",
+   "blocked_at": "2026-12-22T13:57:32+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/62-chennai-international-airport",
    "title": "From First Flight to 22 Million Passengers: Chennai Airport’s Century-Long Journey | Bharat Unfolded #Shorts",
    "status": "blocked",
    "stages": {
-    "proposed": "2026-12-13"
+    "proposed": "2026-12-22T13:57:32+05:30"
    },
-   "reason": "Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
-   "blocked_at": "2026-12-14T10:39:14+05:30",
-   "blocked_stage": "proposed",
-   "archived": "pre-pivot",
-   "archived_at": "2026-12-21T18:17:40+05:30",
-   "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order"
+   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: Seed cannot compile: 2 of 3 photographs are share-alike, which the build gate refuses",
+   "reason": "Seed cannot compile: missing pillar",
+   "blocked_at": "2026-12-22T13:57:32+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/wabi-03-bairabi-sairang",

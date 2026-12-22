@@ -13,8 +13,12 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import licence_policy as L
 
+# Share-alike is allowed since 15-18 Dec 2026: the owner's words were "just give credits and mention
+# credits and go on", and photo_supply carries it as an obligation on the video rather than a refusal.
+# These three cases still asserted the retired rule and had been failing on every run since, which is
+# how a stale rule hides: the gate moved and the test did not.
 CASES = [
-    ("CC BY-SA 4.0", False), ("cc by-sa 2.0", False), ("CC BY-SA 3.0", False),
+    ("CC BY-SA 4.0", True), ("cc by-sa 2.0", True), ("CC BY-SA 3.0", True),
     ("CC BY 4.0", True), ("cc by 2.0", True), ("CC0", True), ("CC0 1.0", True),
     ("Public domain", True), ("GODL-India", True),
     ("CC BY-NC 4.0", False), ("CC BY-ND 4.0", False), ("", False), (None, False),
@@ -40,10 +44,14 @@ with tempfile.TemporaryDirectory() as d:
                {"file": "b.jpg", "licence": "CC0"},
                {"file": "c.jpg", "licence": "CC BY-SA 4.0"}],
               open(os.path.join(d, "photos_licences.json"), "w"))
-    check("a mixed set reports only the refused photograph", len(L.problems(d)) == 1,
-          repr(L.problems(d)))
+    # A set that mixes permissive with share-alike is not refused any more: share-alike is an
+    # obligation, and photo_supply flags it. What is still refused is NC or ND.
+    check("a set mixing in share-alike is not refused", L.problems(d) == [], repr(L.problems(d)))
+    json.dump([{"file": "a.jpg", "licence": "CC BY 4.0"},
+               {"file": "c.jpg", "licence": "CC BY-NC 4.0"}],
+              open(os.path.join(d, "photos_licences.json"), "w"))
     reason = L.block_reason(d)
-    check("the block reason is one clause", reason is not None and reason.count(".") <= 1
+    check("an NC photograph is refused with one clause", reason is not None and reason.count(".") <= 1
           and len(reason) <= 160, repr(reason))
 
     json.dump([{"file": "a.jpg", "licence": "CC BY 4.0"}],

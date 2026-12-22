@@ -67,9 +67,36 @@ def access_token():
     return tok
 
 
-def start_session(tok, title, desc, size):
+TAG_STOP = {"the", "a", "an", "of", "and", "in", "on", "at", "to", "for", "from", "with", "by",
+            "that", "this", "it", "its", "was", "were", "is", "are", "as", "his", "her", "their"}
+
+
+def tags_from(meta):
+    """Tags for the upload, taken from the seed: the episode's own title and the short labels its
+    facts carry. Nothing is generated here, so a tag cannot claim something the story does not say."""
+    out = []
+    title = (meta.get("title") or "").split("|")[0]
+    for part in (meta.get("title_main"), title):
+        part = (part or "").strip()
+        if part and part.lower() not in [x.lower() for x in out]:
+            out.append(part)
+    for fact in meta.get("facts") or []:
+        short = (fact.get("short") or "").strip()
+        if short and len(short) <= 40 and short.lower() not in [x.lower() for x in out]:
+            out.append(short)
+    out.append("Bharat Unfolded")
+    words = [x for x in out if x][:10]
+    return [w if len(w) <= 60 else w[:60] for w in words]
+
+
+def start_session(tok, title, desc, size, tags=None):
     body = json.dumps({
-        "snippet": {"title": title[:95], "description": desc[:4900], "categoryId": CATEGORY},
+        # defaultLanguage tells YouTube what the title and description are written in, and
+        # defaultAudioLanguage that the narration is English. Tags come from the seed's own words
+        # (its title and the short labels on its facts), never invented here.
+        "snippet": {"title": title[:95], "description": desc[:4900], "categoryId": CATEGORY,
+                    "defaultLanguage": "en", "defaultAudioLanguage": "en-IN",
+                    "tags": tags},
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
     }).encode()
     req = urllib.request.Request(UPLOAD_URL, data=body, method="POST", headers={
@@ -258,7 +285,7 @@ def main():
     tok = access_token()
     # Opening a resumable session sends no video bytes. Check API availability first; any
     # rejection here is not an uncertain upload. Reserve immediately before the first PUT.
-    session = start_session(tok, title, desc, os.path.getsize(video))
+    session = start_session(tok, title, desc, os.path.getsize(video), tags_from(meta))
     previous = upload_ledger.begin(folder)
     if previous:
         print('Recovered video already on YouTube: ' + upload_ledger.public_check(previous['video_id']))

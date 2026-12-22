@@ -21,6 +21,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import draft_episode as de
+import channel_locale as CL
 
 
 def main():
@@ -57,11 +58,17 @@ def main():
                   + "\n".join("%d. %s" % (i + 1, x) for i, x in enumerate(current))
                   + "\nKeep every line the reviewer did not flag exactly as it is, word for word, and change "
                     "only the flagged lines.")
-    feedback = (notes + ". Rewrite all nine lines and fix every one of these points. Line 1 must not be a "
-                "question and must not open with क्या: make it a statement under 60 characters. Keep every "
-                "figure and date exactly as the facts give it. The whole script must be 720 to 950 "
-                "characters, so make each fact line 45 to 80 characters long; a script under 450 is "
-                "rejected.")
+    # The shape comes from channel_locale, the same table the writer's brief and the validator read.
+    # This block used to forbid a question on line 1 while the brief asked for one, and it carried a
+    # 450 to 750 band that the validator had already retired.
+    shape = CL.SHAPE
+    hook = ("Line 1 may be a question, but not a greeting and not a title: make it a hook under %d "
+            "characters." % shape["hook_max"] if shape["question_hook"] else
+            "Line 1 must not be a question: make it a statement under %d characters." % shape["hook_max"])
+    feedback = (notes + ". Rewrite all %d lines and fix every one of these points. %s Keep every "
+                "figure and date exactly as the facts give it. The whole script must be %d to %d "
+                "characters, so make each fact line 45 to 80 characters long."
+                % (shape["lines_ask"], hook, shape["chars"][0], shape["chars"][1]))
     seed = {
         "title": meta.get("title", ""),
         "title_main": meta.get("title", ""),
@@ -79,8 +86,9 @@ def main():
             break
         print("rewrite %d still fails the code checks: %s" % (attempt, "; ".join(bad)))
         feedback = notes + ". Also: " + "; ".join(bad) + (
-            ". Write exactly nine lines, the hook under 60 characters, the whole script between 450 and "
-            "750 characters, every figure exactly as the facts give it.")
+            ". Write exactly %d lines, the hook under %d characters, the whole script between %d and "
+            "%d characters, every figure exactly as the facts give it."
+            % (shape["lines_ask"], shape["hook_max"], shape["chars"][0], shape["chars"][1]))
     if bad and lines and all(de.repairable_problem(b) for b in bad):
         # A long hook and a magnitude said in words were throwing away rewrites that were otherwise
         # clean (INS Vikrant, 12 Dec 2026: 66 and 68 characters, run went red). Repair the line and keep

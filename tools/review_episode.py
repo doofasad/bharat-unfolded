@@ -84,11 +84,23 @@ ADVISORY = ("spec_sheet", "model:no_loop", "model:no_opening", "model:stake_late
 SPEC_WEIGHT = (10, 30)
 YEAR = re.compile(r"\b(?:1[89]\d\d|20\d\d)\b")
 UNIT = re.compile(r"(?:km|kms|m|metre|metres|meter|meters|cm|mm|ft|feet|kg|kgs|tonnes?|tons?|mw|gw|kv|kmph|km/h|crore|lakh|billion|million|किमी|मीटर|किलोमीटर|करोड़|लाख|प्रतिशत|%)", re.I)
+# Both languages are always in these lists. Until 22 Dec 2026 they were Devanagari only, so an
+# English script was scored by a Hindi dictionary: a line carrying a number and no Hindi "meaning"
+# word was read as a bare spec line and lost points for a fault it did not have.
 NUMBER_WORDS = ("एक", "दो", "तीन", "चार", "पाँच", "पांच", "छह", "सात", "आठ", "नौ", "दस", "बीस",
-                "तीस", "चालीस", "पचास", "साठ", "सत्तर", "अस्सी", "नब्बे", "सौ")
+                "तीस", "चालीस", "पचास", "साठ", "सत्तर", "अस्सी", "नब्बे", "सौ",
+                "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                "eleven", "twelve", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
+                "eighty", "ninety", "hundred", "thousand", "million", "billion", "half", "double")
 MEANING = ("जिससे", "क्योंकि", "इसलिए", "वजह", "मदद", "सफर", "लोग", "समय", "बचत", "आसान", "मुश्किल",
            "पहले", "अब", "बाद", "कम", "ज़्यादा", "ज्यादा", "रोज़", "रोज", "साल", "सुरक्षा", "खतरा",
-           "मेहनत", "बदल", "गुजर", "गुज़र", "पहुंच")
+           "मेहनत", "बदल", "गुजर", "गुज़र", "पहुंच",
+           "because", "so", "that", "instead", "helped", "help", "people", "patient", "patients",
+           "man", "men", "woman", "child", "children", "soldier", "soldiers", "worker", "workers",
+           "time", "times", "saved", "saves", "easier", "hard", "harder", "before", "after", "now",
+           "less", "more", "every", "year", "years", "safety", "risk", "risks", "work", "worked",
+           "change", "changed", "reached", "got", "gave", "gave", "still", "never", "until",
+           "died", "died", "killed", "lived", "survived", "better", "worse", "enough", "nothing")
 # Curiosity markers: a problem, an obstacle, a surprise, a person, a change. A script with none of
 # them informs without interesting anyone, which is the other half of what he asked for.
 STORY = ("मुश्किल", "खतरा", "समस्या", "रोक", "बाधा", "चुनौती", "हैरान", "सरप्राइज़", "अंदाज़ा",

@@ -48,6 +48,9 @@ subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",vl,"-c
 subprocess.run(["ffmpeg","-y","-v","error","-i",voice.replace(".wav","_raw.wav"),"-af","apad","-t",str(sum(D)),voice], check=True)
 music = os.path.join(ROOT, "assets", "music.mp3")
 subprocess.run(["ffmpeg","-y","-v","error","-i",os.path.join(B,"comp.mp4"),"-i",voice,"-i",music,
-  "-filter_complex",f"[1:a]volume=1.0[v];[2:a]volume=0.14,atrim=0:{sum(D):.3f}[m];[v][m]amix=inputs=2:duration=first:dropout_transition=0[a]",
+  # The narration is normalised to about -14 LUFS before the bed is mixed under it, which is the level
+  # YouTube plays back at. Without it a quiet voice and a loud one land at different volumes, and the
+  # music sits differently under each.
+  "-filter_complex",f"[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[2:a]volume=0.14,atrim=0:{sum(D):.3f}[m];[v][m]amix=inputs=2:duration=first:dropout_transition=0[a]",
   "-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","160k","-t",str(sum(D)), os.path.join(d,"final.mp4")], check=True)
 print("final.mp4 ok", round(sum(D),2), "s")
