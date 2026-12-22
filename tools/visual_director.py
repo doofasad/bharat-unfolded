@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Visual Director: automated Shot List Maker for Bharat Unfolded.
+
+Assigns per-beat visual_mode, <=2.5s sub_beats, Dinoctor-inspired camera moves,
+lighting moods, and Chrome/GSAP overlays (paper_quote / svg_timeline) in scenes.json.
+
+Usage: python3 tools/visual_director.py episodes/NN [--dry-run]
+"""
+import json
+import math
+import os
+import re
+import sys
+
+MAX_HOLD = 2.5
+NUM_RE = re.compile(r"\b\d[\d,.\-]*\b")
+YEAR_RE = re.compile(r"\b(?:1[5-9]\d\d|20\d\d)\b")
+SCALE_WORDS = ("tall", "high", "deep", "metres", "meters", "feet", "storeys", "floors", "tonnes", "tower", "above")
+TENSE_WORDS = ("killed", "died", "war", "danger", "disease", "epidemic", "storm", "flood", "crisis", "never")
+TECH_WORDS = ("satellite", "rocket", "sensor", "radar", "metro", "tunnel", "vaccine", "space", "orbit")
+DESERT_WORDS = ("desert", "rajasthan", "stepwell", "fort", "sand", "baori", "vav", "temple")
+
+
+def _load(path, default=None):
+    if not os.path.exists(path):
+        return default
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _light_for(meta, line):
+    text = (meta.get("title", "") + " " + line).lower()
+    if any(w in text for w in DESERT_WORDS):
+        return "desert"
+    if any(w in text for w in TECH_WORDS):
+        return "cold_screen"
+    if any(w in text for w in TENSE_WORDS):
+        return "warm_lamp"
+    return "neutral"
+
+
+def _camera_for(i, k, n_story, n_cuts, line, mode):
+    low = line.lower()
+    if i == 0 and k == 0:
+        return "crash_zoom"
+    if i == n_story - 1 and k == n_cuts - 1:
+        return "drift_out"
+    if any(w in low for w in SCALE_WORDS):
+        return "tilt_up" if k % 2 == 0 else "tilt_down"
+    if any(w in low for w in TENSE_WORDS):
+        return "slow_creep" if k == 0 else "pendulum"
+    if mode in ("paper_quote", "svg_timeline"):
+        return "push_in"
+    if "again" in low or "three" in low:
+        return "step_zoom"
+    return "whip_pan_right" if (i + k) % 2 == 0 else "whip_pan_left"
+
+
+def _mode_for(idx, total_lines, line):
+    if idx == 0 or idx == total_lines - 1:
+        return "clean_archival"
+    low = line.lower()
+    if len(YEAR_RE.findall(line)) >= 2:
+        return "svg_timeline"
+    if NUM_RE.search(line) or "percent" in low or "century" in low:
+        return "paper_quote"
+    return "clean_archival"
+
+
+def plan_episode(ep_dir):
+    script = _load(os.path.join(ep_dir, "script.json"), [])
+    meta = _load(os.path.join(ep_dir, "meta.json"), {})
+    durs = _load(os.path.join(ep_dir, "durs.json"), [])
+    scenes = _load(os.path.join(ep_dir, "scenes.json"), [])
+    # Only photographs that are actually in the episode folder: meta.json carries the seed's list,
+    # which can name a file the fetch refused or never downloaded, and a sub-beat pointing at a file
+    # that is not there stops the render on the first frame.
+    on_disk = set(os.listdir(os.path.join(ep_dir, "photos"))) if os.path.isdir(os.path.join(ep_dir, "photos")) else set()
+    photos = [p.get("file") for p in meta.get("photos", []) if p.get("file") and p["file"] in on_disk]
+    if not photos:
+        photos = [sc.get("photo") for sc in scenes if sc.get("photo") in on_disk]
+
+    story_scenes = [sc for sc in scenes if not sc.get("end_card")]
+    n_story = min(len(script), len(story_scenes))
+    last_mode = None
+    last_photo = None
+    out = []
+
+    for i in range(n_story):
+        sc = dict(story_scenes[i])
+        dur = float(durs[i]) if i < len(durs) else 3.0
+        mode = _mode_for(i, n_story, script[i])
+        if mode == last_mode and mode in ("paper_quote", "svg_timeline"):
+            mode = "clean_archival"
+
+        n_cuts = max(1, math.ceil(dur / MAX_HOLD))
+        cut_dur = round(dur / n_cuts, 3)
+        sub_beats = []
+        for k in range(n_cuts):
+            ph = sc.get("photo") or (photos[(i + k) % len(photos)] if photos else None)
+            if k > 0 and len(photos) > 1 and ph == last_photo:
+                ph = next((p for p in photos if p != last_photo), ph)
+            if i == n_story - 1 and k == n_cuts - 1 and story_scenes:
+                ph = story_scenes[0].get("photo") or ph
+            sub_beats.append({
+                "photo": ph,
+                "dur": cut_dur,
+                "motion": _camera_for(i, k, n_story, n_cuts, script[i], mode),
+                "light": _light_for(meta, script[i]),
+                "punch": (i > 0 or k > 0),
+            })
+            last_photo = ph
+
+        sc["visual_mode"] = mode
+        sc["light"] = _light_for(meta, script[i])
+        sc["sub_beats"] = sub_beats
+        if mode == "paper_quote" and not sc.get("overlay"):
+            m = NUM_RE.search(script[i])
+            sc["overlay"] = {
+                "type": "paper_quote",
+                "eyebrow": "Verified Record",
+                "quote": script[i],
+                "highlight": m.group(0) if m else "",
+                "source": meta.get("title", "Archive").split("|")[0].strip(),
+            }
+        elif mode == "svg_timeline" and not sc.get("overlay"):
+            yrs = YEAR_RE.findall(script[i])
+            if len(yrs) >= 2:
+                sc["overlay"] = {
+                    "type": "svg_timeline",
+                    "title": "Timeline",
+                    "stops": [{"year": y, "label": ""} for y in yrs[:3]],
+                }
+        last_mode = mode
+        out.append(sc)
+
+    for sc in scenes:
+        if sc.get("end_card"):
+            out.append(sc)
+    return out
+
+
+
+def shot_list(ep_dir, planned, meta):
+    """One line per shot, plain text, headed by what the episode is and how long it runs.
+
+    The owner saw a shot list maker and wants the plan in that shape: seconds, camera move and light
+    per shot, readable in a message so he can argue with a shot number rather than with the output.
+    """
+    script = _load(os.path.join(ep_dir, "script.json"), [])
+    story = [sc for sc in planned if not sc.get("end_card")]
+    total = sum(sum(b.get("duration") or b.get("dur") or 0 for b in sc.get("sub_beats") or []) for sc in story)
+    shots = sum(len(sc.get("sub_beats") or []) for sc in story)
+    out = ["%s - %.1f seconds, %d scenes, %d shots"
+           % (meta.get("title") or os.path.basename(ep_dir), total, len(story), shots), ""]
+    for n, sc in enumerate(story, 1):
+        line = script[n - 1] if n - 1 < len(script) and isinstance(script[n - 1], str) else ""
+        out.append("Scene %d  %s  (light: %s)" % (n, sc.get("visual_mode", ""), sc.get("light", "")))
+        out.append("  line: %s" % line)
+        for k, b in enumerate(sc.get("sub_beats") or []):
+            out.append("  shot %d.%d  %4.1f s  %-14s  %s" % (n, k + 1, b.get("duration") or b.get("dur") or 0, b["motion"],
+                       "punch cut 0.2 s" if b.get("punch") else "no punch"))
+            out.append("             photo: %s" % b.get("photo", ""))
+        out.append("")
+    return "\n".join(out) + "\n"
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__)
+        return 2
+    ep_dir = sys.argv[1].rstrip("/")
+    dry = "--dry-run" in sys.argv
+    planned = plan_episode(ep_dir)
+    for i, sc in enumerate(planned):
+        if sc.get("end_card"):
+            continue
+        cams = [b["motion"] for b in sc["sub_beats"]]
+        print("S%02d %-14s light=%-11s cams=%s" % (i, sc["visual_mode"], sc["light"], cams))
+    if not dry:
+        with open(os.path.join(ep_dir, "scenes.json"), "w", encoding="utf-8") as f:
+            json.dump(planned, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        meta = _load(os.path.join(ep_dir, "meta.json"), {})
+        plan = shot_list(ep_dir, planned, meta)
+        with open(os.path.join(ep_dir, "shot_list.txt"), "w", encoding="utf-8") as f:
+            f.write(plan)
+        print(plan)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

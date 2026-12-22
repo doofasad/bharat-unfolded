@@ -55,13 +55,53 @@ SC=json.load(open(os.path.join(d,"scenes.json"),encoding="utf-8"))
 KEY=json.load(open(os.path.join(d,"meta.json"),encoding="utf-8")).get("keywords",[])
 F=lambda n:ImageFont.truetype(_DEV,n)
 def ease(x): x=min(max(x,0),1); return 1-(1-x)**3
+def ease_io(x): x=min(max(x,0),1); return 3*x*x-2*x*x*x
+def _vignette(tint=(0,0,0)):
+    yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
+    r=np.sqrt(((xx-W*0.5)/(W*0.65))**2+((yy-H*0.38)/(H*0.55))**2)
+    v=np.clip((r-0.35)*155,0,165)
+    scrim=np.clip((yy-H*0.48)/(H*0.25)*110,0,115)
+    a=np.maximum(v,scrim).astype(np.uint8)
+    rgba=np.zeros((H,W,4),dtype=np.uint8)
+    rgba[:,:,0]=tint[0]; rgba[:,:,1]=tint[1]; rgba[:,:,2]=tint[2]; rgba[:,:,3]=a
+    return Image.fromarray(rgba,"RGBA")
+_VIG_MODES={
+    "neutral":     _vignette((0,0,0)),
+    "warm_lamp":   _vignette((22,12,4)),
+    "dawn":        _vignette((28,16,8)),
+    "cold_screen": _vignette((6,14,26)),
+    "desert":      _vignette((26,18,8)),
+}
+_CAM={
+    "crash_zoom":     lambda t:(1.00+0.22*(1-(1-min(1.0,t*2.8))**4),0.50,0.50),
+    "push_in":        lambda t:(1.02+0.13*ease_io(t),0.50,0.47),
+    "slow_push":      lambda t:(1.02+0.13*ease_io(t),0.50,0.47),
+    "pull_back":      lambda t:(1.16-0.14*ease_io(t),0.50,0.48),
+    "drift_out":      lambda t:(1.16-0.14*ease_io(t),0.50,0.48),
+    "slow_creep":     lambda t:(1.00+0.08*t,0.50,0.50),
+    "whip_pan_left":  lambda t:(1.14,0.68-0.36*ease_io(t),0.50),
+    "whip_pan_right": lambda t:(1.14,0.32+0.36*ease_io(t),0.50),
+    "tilt_up":        lambda t:(1.16,0.50,0.64-0.28*ease_io(t)),
+    "tilt_down":      lambda t:(1.16,0.50,0.36+0.28*ease_io(t)),
+    "snap_and_settle":lambda t:(1.12-0.08*ease(min(1.0,t*3.2)),0.50,0.50),
+    "step_zoom":      lambda t:(1.02+0.06*(1 if t>0.33 else 0)+0.06*(1 if t>0.66 else 0),0.50,0.48),
+    "pendulum":       lambda t:(1.12,0.50+0.06*math.sin(math.pi*t),0.50),
+    "breathing":      lambda t:(1.06+0.03*math.sin(2*math.pi*t),0.50,0.50),
+    "handheld":       lambda t:(1.10,0.50+0.008*math.sin(11*t),0.50+0.008*math.cos(9*t)),
+}
+def kb_cam(im,t,preset,punch=0.0):
+    z,fx,fy=_CAM.get(preset,_CAM["push_in"])(t)
+    z+=punch
+    iw,ih=im.size; base=min(iw/W,ih/H); cw,ch=W*base/z,H*base/z
+    x0=min(max(fx*iw-cw/2,0),iw-cw); y0=min(max(fy*ih-ch/2,0),ih-ch)
+    return im.crop((int(x0),int(y0),int(x0+cw),int(y0+ch))).resize((W,H),Image.BILINEAR)
 def kb(im,t,z0,z1,fx,fy,tx,ty):
     iw,ih=im.size; base=min(iw/W,ih/H); cw,ch=W*base,H*base
     z=z0+(z1-z0)*t; cw/=z; ch/=z
     cx=(fx+(tx-fx)*t)*iw; cy=(fy+(ty-fy)*t)*ih
     x0=min(max(cx-cw/2,0),iw-cw); y0=min(max(cy-ch/2,0),ih-ch)
     return im.crop((int(x0),int(y0),int(x0+cw),int(y0+ch))).resize((W,H),Image.BILINEAR)
-def dim(im,a): return Image.alpha_composite(im,Image.new("RGBA",(W,H),(0,0,0,a)))
+def dim(im,a,light="neutral"): return Image.alpha_composite(im,_VIG_MODES.get(light,_VIG_MODES["neutral"]))
 def wrap(dd,text,font,maxw):
     ls=[];cur=""
     for w in text.split(" "):
@@ -120,37 +160,43 @@ def caption(img,I,t):
     sp=D[I]-0.3; tot=max(1,len(wins)); step=sp/tot
     idx=min(len(wins)-1, int(max(0.0,t)/step))
     cur=wins[idx]
-    f=F(44*K); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
+    age=max(0.0,t-idx*step)
+    pop=0.90+0.10*ease(min(1.0,age/0.10))
+    # His words, 22 Dec 2026: "As antigravity suggestes". So the caption is 72 px, centred on y1080,
+    # with the amber highlight on the word that carries the number, and the earlier 42 px band rule
+    # is replaced rather than layered. The geometry lives in engine_geometry.py and nowhere else, so
+    # the renderer, frame_gate and quality_gate move together.
+    import engine_geometry as _G
+    f=F(int(72*K*pop)); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
     def lay(words):
         ws=[tmp.textlength(x,font=f) for x in words]; sw=tmp.textlength(" ",font=f)
         return ws, sw, sum(ws)+sw*(len(words)-1)
     ws,sw,tw=lay(cur)
     lines=[cur]
-    if tw>W-px(160) and len(cur)>1:
+    capw=2*(px(_G.CAPTION_RIGHT)-W//2)-px(40)
+    if tw>capw and len(cur)>1:
         best=None
         for k in range(1,len(cur)):
             t1=lay(cur[:k])[2]; t2=lay(cur[k:])[2]
-            if t1<=W-px(160) and t2<=W-px(160) and (best is None or abs(t1-t2)<best[0]): best=(abs(t1-t2),k)
+            if t1<=capw and t2<=capw and (best is None or abs(t1-t2)<best[0]): best=(abs(t1-t2),k)
         if best: lines=[cur[:best[1]],cur[best[1]:]]
     lws=[lay(l)[2] for l in lines]
-    bw=min(max(lws)+px(56),W-px(60)); x0=(W-bw)/2; y=px(1180); bh=px(84) if len(lines)==1 else px(160)
-    # His spec, 20 Dec 2026: yellow on a fifty percent black band, around 42px, clear of the Shorts
-    # buttons in the bottom third. The band replaces the shadow, which was unreadable on the busy
-    # 1802 cartoon.
+    lh=px(_G.CAPTION_LINE_H); y=px(_G.CAPTION_Y)-(len(lines)*lh)//2
     ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov)
-    dd.rounded_rectangle((x0,y-px(16),x0+bw,y+bh-px(16)),px(18),fill=(0,0,0,128))
     for li,l in enumerate(lines):
-        ws,sw,_=lay(l); x=(W-lws[li])/2
+        ws,sw,_=lay(l); x=max(px(70),(W-px(60)-lws[li])/2); cy=y+li*lh
         for wd,w in zip(l,ws):
-            key=any(k in wd for k in KEY)
-            dd.text((x+px(2),y+px(8)+li*px(74)+px(2)),wd,font=f,fill=(0,0,0,150))
-            dd.text((x,y+px(8)+li*px(74)),wd,font=f,fill=((255,255,255,255) if key else YEL)); x+=w+sw
+            key=any(k.lower() in wd.lower() for k in KEY) or any(ch.isdigit() for ch in wd)
+            col=(255,178,20,255) if key else (255,255,255,255)
+            for ox,oy in ((-3,-3),(3,-3),(-3,3),(3,3),(0,5)):
+                dd.text((x+px(ox),cy+px(oy)),wd,font=f,fill=(0,0,0,225))
+            dd.text((x,cy),wd,font=f,fill=col); x+=w+sw
     return Image.alpha_composite(img.convert("RGBA"),ov)
 def credit(img,text):
     if not text: return img
-    ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov); f=F(28*K)
-    w=dd.textlength(text,font=f); dd.rounded_rectangle((px(30),px(1830),px(50)+w+px(20),px(1885)),px(14),fill=(0,0,0,140))
-    dd.text((px(50),px(1840)),text,font=f,fill=(230,230,230,255))
+    ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov); f=F(26*K)
+    w=dd.textlength(text,font=f); dd.rounded_rectangle((px(36),px(1420),px(64)+w,px(1474)),px(12),fill=(0,0,0,140))
+    dd.text((px(50),px(1428)),text,font=f,fill=(230,230,230,255))
     return Image.alpha_composite(img,ov)
 
 sc=SC[I]; dur=D[I]
@@ -169,6 +215,14 @@ if _cr and ph:
 _CAP = 2600 if K == 1 else 5200
 if max(im0.size) > _CAP:
     r = _CAP / max(im0.size); im0 = im0.resize((int(im0.size[0]*r), int(im0.size[1]*r)), Image.LANCZOS)
+_sb_cache={}
+for _sb in sc.get("sub_beats") or []:
+    _sph=_sb.get("photo")
+    if _sph and _sph not in _sb_cache:
+        _im=ImageOps.exif_transpose(Image.open(os.path.join(d,"photos",_sph))).convert("RGB")
+        if max(_im.size)>_CAP:
+            _r=_CAP/max(_im.size); _im=_im.resize((int(_im.size[0]*_r),int(_im.size[1]*_r)),Image.LANCZOS)
+        _sb_cache[_sph]=_im
 k=sc.get("kb",{"z0":1.0,"z1":1.12,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.5})
 os.makedirs(os.path.join(d,"build"),exist_ok=True)
 _PRESET,_CRF=SP.x264(K, (json.load(open(os.path.join(d,"meta.json"),encoding="utf-8")) or {}).get("crf"))
@@ -176,11 +230,19 @@ enc=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb
 n=int(round(dur*FPS))
 for fr in range(n):
     t=fr/FPS; p=fr/max(n-1,1)
-    if False:  # the title card and the follow ask are gone from this channel
-        pass
+    sbs=sc.get("sub_beats") or []
+    light=sc.get("light","neutral")
+    if sbs:
+        acc,sb=0.0,sbs[-1]
+        for cand in sbs:
+            if t<=acc+cand["dur"]: sb=cand; break
+            acc+=cand["dur"]
+        t_loc=(t-acc)/max(sb["dur"],0.1)
+        punch=0.055*(1.0-ease(min(1.0,(t-acc)/0.20))) if sb.get("punch") else 0.0
+        src=_sb_cache.get(sb.get("photo"),im0)
+        light=sb.get("light",light)
+        im=kb_cam(src,t_loc,sb.get("motion","push_in"),punch=punch).convert("RGBA")
     else:
-        # A still may not hold longer than three seconds: inside a long scene the move is re-cut
-        # every 3s from the next preset, so the picture changes even when the photo does not.
         seg=int(t//3)
         _ALT=[{"z0":1.12,"z1":1.12,"fx":0.25,"fy":0.5,"tx":0.75,"ty":0.5},
               {"z0":1.00,"z1":1.12,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.5}]
@@ -189,14 +251,15 @@ for fr in range(n):
             im=kb(im0,p,pres["z0"],pres["z1"],pres["fx"],pres["fy"],pres["tx"],pres["ty"]).convert("RGBA")
         else:
             im=kb(im0,p,k["z0"],k["z1"],k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA")
-        if sc.get("sepia"):
-            g=ImageOps.colorize(im.convert("L"),"#241a10","#f2e3c2").convert("RGBA")
-            im=Image.blend(im,g,sc["sepia"])
-            im=ImageEnhance.Contrast(im).enhance(2.0)
-        else:
-            im=ImageEnhance.Contrast(im).enhance(1.2)
-        im=dim(im,sc.get("dim",40))
+    if sc.get("sepia"):
+        g=ImageOps.colorize(im.convert("L"),"#241a10","#f2e3c2").convert("RGBA")
+        im=Image.blend(im,g,sc["sepia"])
+        im=ImageEnhance.Contrast(im).enhance(2.0)
+    else:
+        im=ImageEnhance.Contrast(im).enhance(1.2)
+    im=dim(im,sc.get("dim",40),light=light)
     im=caption(im,I,t)
+    im=credit(im,sc.get("credit"))
     a=1.0                     # no fade from black: frame one at 0.0s is the picture
     arr=np.asarray(im.convert("RGB"))
     if a<1: arr=(arr*a).astype(np.uint8)
