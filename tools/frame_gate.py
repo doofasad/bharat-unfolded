@@ -31,7 +31,12 @@ means = np.array([g.mean() for g in G])
 stds = np.array([g.std() for g in G])
 sharp = np.array([np.abs(np.diff(g, axis=1)).mean() + np.abs(np.diff(g, axis=0)).mean() for g in G])
 diff = np.array([np.abs(G[i+1]-G[i]).mean() for i in range(len(G)-1)] + [0.0])
-band = [g[int(1255/1920*480):int(1345/1920*480), :] for g in G]   # subtitle band
+# The caption band the renderer actually draws, from the same numbers tools/render/engine.py uses:
+# y1164 to y1324 on a 1080x1920 frame. This read 1255 to 1345 until 22 Dec 2026, which was neither the
+# band nor inside it: it missed the top line of a two-line card and sampled the empty space below a
+# one-line one (audit finding 5).
+CAP_TOP, CAP_BOTTOM = 1164, 1324
+band = [g[int(CAP_TOP/1920*480):int(CAP_BOTTOM/1920*480), :] for g in G]   # subtitle band
 bandstd = np.array([b.std() for b in band])
 banddiff = np.array([np.abs(band[i+1]-band[i]).mean() for i in range(len(band)-1)] + [0.0])
 shutil.rmtree(tmp)

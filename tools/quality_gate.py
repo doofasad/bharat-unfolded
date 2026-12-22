@@ -177,8 +177,18 @@ for t in mids:
     from PIL import Image
     import numpy as np
     if np.asarray(Image.open("/tmp/qg.png").convert("L")).mean() < 8: bad.append(f"black frame at {t:.1f}s")
-# safe margins: renderer constants - subtitle box y=1262 h=72 (max width W-60), credit box y 1830-1885
-if SP.px(1262,_K) + SP.px(72,_K) > _H - SP.px(40,_K) or SP.px(1885,_K) > _H - SP.px(20,_K): bad.append("subtitle/credit box outside safe margins")
+# Safe margins, read from the renderer rather than carried here. The numbers this line used to hold
+# (subtitle 1262+72, credit 1830..1885) matched neither the renderer nor the phone: the caption band is
+# drawn at 1164..1324 and 1885 sits under the phone's own UI, which starts at 1520 (audit findings 5
+# and 6, 22 Dec 2026). One copy of the geometry, in tools/render/engine_geometry.py.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "render"))
+import engine_geometry as _G  # noqa: E402
+
+if SP.px(_G.CAPTION_BAND[1], _K) > SP.px(_G.SAFE_BOTTOM, _K):
+    bad.append("the caption band ends at y%d, inside the phone's own UI (safe line y%d)"
+               % (SP.px(_G.CAPTION_BAND[1], _K), SP.px(_G.SAFE_BOTTOM, _K)))
+if SP.px(_G.CAPTION_RIGHT, _K) > _W:
+    bad.append("the caption band reaches x%d, past the frame" % SP.px(_G.CAPTION_RIGHT, _K))
 for b in bad: print("FAIL:", b)
 print("QUALITY GATE:", "OK" if not bad else "BLOCKED", f"({vd:.1f}s, {len(USED)} story segments, no end card)")
 sys.exit(1 if bad else 0)
