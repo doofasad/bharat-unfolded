@@ -1,7 +1,7 @@
 """Stage 3c: assemble. Concat base scenes, lay the WebM overlays at scene starts,
 mix voice (already 0.92x) + music. The end card carries the cached outro audio. Out: episodes/NN/final.mp4
 Run: python3 tools/render/build.py episodes/NN"""
-import json, os, subprocess, sys
+import json, math, os, subprocess, sys
 import spec as SP
 d = sys.argv[1]
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -47,7 +47,47 @@ vl = os.path.join(B, "vlist.txt"); open(vl, "w").write("".join(f"file '{p}'\n" f
 subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",vl,"-c","copy",voice.replace(".wav","_raw.wav")], check=True)
 subprocess.run(["ffmpeg","-y","-v","error","-i",voice.replace(".wav","_raw.wav"),"-af","apad","-t",str(sum(D)),voice], check=True)
 music = os.path.join(ROOT, "assets", "music.mp3")
-subprocess.run(["ffmpeg","-y","-v","error","-i",os.path.join(B,"comp.mp4"),"-i",voice,"-i",music,
-  "-filter_complex",f"[1:a]volume=1.0[v];[2:a]volume=0.14,atrim=0:{sum(D):.3f}[m];[v][m]amix=inputs=2:duration=first:dropout_transition=0[a]",
-  "-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","160k","-t",str(sum(D)), os.path.join(d,"final.mp4")], check=True)
+
+
+def tick_times():
+    """Where a quiet tick goes: every overlay entrance, and where an episode has no overlays, the
+    detail cuts. Spaced at least 2.5s apart rather than on every cut (owner, 22 Dec 2026)."""
+    marks = sorted(starts[i] for i in sorted(ov))
+    if not marks:
+        for i, sc in enumerate(SC):
+            d = D[i]
+            nb = min(3, max(1, int(math.ceil(d / 2.6)))) if d > 2.8 else 1
+            marks += [starts[i] + b * d / nb for b in range(1, nb)]
+    out = []
+    for m in sorted(marks):
+        if not out or m - out[-1] >= 2.5:
+            out.append(round(m, 3))
+    return out
+
+
+TICKS = tick_times()
+total = sum(D)
+tick_src = ("aevalsrc='0.6*exp(-t*95)*sin(2*PI*900*t)':d=0.12:s=48000")
+cmd = ["ffmpeg", "-y", "-v", "error", "-i", os.path.join(B, "comp.mp4"), "-i", voice, "-i", music]
+if TICKS:
+    cmd += ["-f", "lavfi", "-i", tick_src]
+fc = ["[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[v]",
+      f"[2:a]volume=0.14,atrim=0:{total:.3f}[m]",
+      "[v][m]amix=inputs=2:duration=first:dropout_transition=0[vm]"]
+if TICKS:
+    # One tick per mark, mixed in under the voice: the narration and the music bed keep the levels
+    # they already had, because this stage is added with normalize=0 rather than folded into the mix.
+    n = len(TICKS)
+    fc.append("[3:a]" + f"asplit={n}" + "".join(f"[s{k}]" for k in range(n)))
+    for k, at in enumerate(TICKS):
+        fc.append(f"[s{k}]adelay={int(round(at*1000))}|{int(round(at*1000))},volume=0.06[t{k}]")
+    fc.append("".join(f"[t{k}]" for k in range(n)) + f"amix=inputs={n}:duration=longest:normalize=0[tk]")
+    fc.append("[vm][tk]amix=inputs=2:duration=first:normalize=0:dropout_transition=0[a]")
+    out_label = "[a]"
+else:
+    out_label = "[vm]"
+cmd += ["-filter_complex", ";".join(fc), "-map", "0:v", "-map", out_label,
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.3f}", os.path.join(d, "final.mp4")]
+subprocess.run(cmd, check=True)
+print("ticks:", len(TICKS), TICKS)
 print("final.mp4 ok", round(sum(D),2), "s")

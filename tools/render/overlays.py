@@ -162,10 +162,38 @@ tl.fromTo("#nt",{opacity:0},{opacity:1,duration:.4},0.2);'''
             return svg+pills_+note, js
     raise SystemExit("unknown overlay type " + ty)
 os.makedirs(os.path.join(d, "build"), exist_ok=True)
+
+
+def _ys(node):
+    """Every y a spec can place something at: pills carry "y", the drawings carry "top" or a y attr."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in ("y", "top", "cy") and isinstance(v, (int, float)):
+                yield v
+            yield from _ys(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _ys(v)
+
+
+def check_safe(i, o):
+    """Nothing the viewer has to read may sit in the phone's UI. Owner's brief, 22 Dec 2026."""
+    limit = SP.SAFE_BOTTOM - 60
+    for y in _ys(o):
+        if y > limit:
+            raise SystemExit("overlay on scene %d puts something at y%d, inside the Shorts UI "
+                             "(the safe line is y%d)" % (i, y, SP.SAFE_BOTTOM))
+
+
 made = []
 for i, sc in enumerate(S):
     o = sc.get("overlay")
     if not o or (only and i not in only): continue
+    if i == 0:
+        # The first frame is the picture and the opening words, nothing else (owner, 22 Dec 2026).
+        print("scene 0: no overlay, the opening frame stays clean")
+        continue
+    check_safe(i, o)
     body, js = build(o)
     sd = os.path.join(d, "build", f"ov{i}")
     if os.path.exists(sd): shutil.rmtree(sd)

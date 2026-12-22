@@ -50,3 +50,26 @@ def x264(k, crf=None):
     if crf is None:
         crf = CRF_4K if k > 1 else CRF_1080
     return ("ultrafast", int(crf)) if k > 1 else ("veryfast", int(crf))
+
+
+# --- The phone screen, not the frame -------------------------------------------------------------
+# Owner's brief, 22 Dec 2026: on a 1080x1920 Short the bottom ~400px carry the channel name, the
+# description and the audio row, and the right ~140px carry the like, comment and share column from
+# about y1150 down. Every check before today measured against the frame edge (a 20px margin), so an
+# element could sit at y1885, inside YouTube's own UI, and pass. These are the numbers the renderer
+# and the gate now share.
+SAFE_BOTTOM = 1520      # first covered row, full width
+SAFE_RIGHT = 940        # first covered column, from RAIL_TOP down
+RAIL_TOP = 1150         # where the button column starts
+
+
+def safe_bottom(k=1):
+    return px(SAFE_BOTTOM, k)
+
+
+def safe_right(k=1):
+    return px(SAFE_RIGHT, k)
+
+
+def rail_top(k=1):
+    return px(RAIL_TOP, k)

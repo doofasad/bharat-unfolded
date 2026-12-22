@@ -10,7 +10,15 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Vera de Kok (CC BY 4.0)"
+  "credit": "Photo: Vera de Kok (CC BY 4.0)",
+  "annot": {
+   "kind": "spotlight",
+   "cx": 0.528,
+   "cy": 0.463,
+   "rx": 0.062,
+   "ry": 0.052,
+   "dim": 150
+  }
  },
  {
   "photo": "penicillium_mould_food.jpg",
@@ -23,7 +31,25 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: ImagePerson (CC BY 4.0)"
+  "credit": "Photo: ImagePerson (CC BY 4.0)",
+  "beats": [
+   {
+    "z0": 1.18,
+    "z1": 1.06,
+    "fx": 0.4,
+    "fy": 0.5,
+    "tx": 0.52,
+    "ty": 0.5
+   },
+   {
+    "z0": 1.2,
+    "z1": 1.14,
+    "fx": 0.6,
+    "fy": 0.52,
+    "tx": 0.63,
+    "ty": 0.56
+   }
+  ]
  },
  {
   "photo": "penicillium_colony.jpg",
@@ -62,7 +88,15 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Vera de Kok (CC BY 4.0)"
+  "credit": "Photo: Vera de Kok (CC BY 4.0)",
+  "annot": {
+   "kind": "spotlight",
+   "cx": 0.528,
+   "cy": 0.463,
+   "rx": 0.062,
+   "ry": 0.052,
+   "dim": 150
+  }
  },
  {
   "photo": "penicillium_mould_food.jpg",
@@ -75,7 +109,25 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: ImagePerson (CC BY 4.0)"
+  "credit": "Photo: ImagePerson (CC BY 4.0)",
+  "beats": [
+   {
+    "z0": 1.18,
+    "z1": 1.06,
+    "fx": 0.4,
+    "fy": 0.5,
+    "tx": 0.52,
+    "ty": 0.5
+   },
+   {
+    "z0": 1.2,
+    "z1": 1.14,
+    "fx": 0.6,
+    "fy": 0.52,
+    "tx": 0.63,
+    "ty": 0.56
+   }
+  ]
  },
  {
   "photo": "penicillium_colony.jpg",
@@ -114,7 +166,15 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Vera de Kok (CC BY 4.0)"
+  "credit": "Photo: Vera de Kok (CC BY 4.0)",
+  "annot": {
+   "kind": "spotlight",
+   "cx": 0.528,
+   "cy": 0.463,
+   "rx": 0.062,
+   "ry": 0.052,
+   "dim": 150
+  }
  },
  {
   "photo": "penicillium_mould_food.jpg",
@@ -127,6 +187,24 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: ImagePerson (CC BY 4.0)"
+  "credit": "Photo: ImagePerson (CC BY 4.0)",
+  "beats": [
+   {
+    "z0": 1.18,
+    "z1": 1.06,
+    "fx": 0.4,
+    "fy": 0.5,
+    "tx": 0.52,
+    "ty": 0.5
+   },
+   {
+    "z0": 1.2,
+    "z1": 1.14,
+    "fx": 0.6,
+    "fy": 0.52,
+    "tx": 0.63,
+    "ty": 0.56
+   }
+  ]
  }
 ]

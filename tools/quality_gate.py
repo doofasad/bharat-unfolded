@@ -147,8 +147,21 @@ for t in mids:
     from PIL import Image
     import numpy as np
     if np.asarray(Image.open("/tmp/qg.png").convert("L")).mean() < 8: bad.append(f"black frame at {t:.1f}s")
-# safe margins: renderer constants - subtitle box y=1262 h=72 (max width W-60), credit box y 1830-1885
-if SP.px(1262,_K) + SP.px(72,_K) > _H - SP.px(40,_K) or SP.px(1885,_K) > _H - SP.px(20,_K): bad.append("subtitle/credit box outside safe margins")
+# Safe area: the phone screen, not the frame edge. Until 22 Dec 2026 this compared the old subtitle
+# and credit constants against H-20px, so an element could sit inside YouTube's own bottom row and
+# pass. The numbers below are the boxes the renderer actually draws (caption band y1164..1324 capped
+# at 800px wide, credit box y1428..1474), checked against spec.SAFE_BOTTOM / SAFE_RIGHT.
+_cap_bottom = SP.px(1324, _K)
+_cap_right = SP.px(540 + 400, _K)
+_cred_bottom = SP.px(1428 + 46, _K)
+_cred_right = SP.px(28 + 700, _K)
+for _name, _bottom, _right in (("caption", _cap_bottom, _cap_right), ("credit", _cred_bottom, _cred_right)):
+    if _bottom > SP.safe_bottom(_K):
+        bad.append("%s box ends at y%d, inside the Shorts UI (safe line y%d)" % (_name, _bottom, SP.safe_bottom(_K)))
+    if _right > SP.safe_right(_K):
+        bad.append("%s box reaches x%d, under the Shorts button column (safe line x%d)" % (_name, _right, SP.safe_right(_K)))
+if SC and SC[0].get("overlay"):
+    bad.append("scene 0 carries an overlay; the opening frame is the picture and the opening words")
 for b in bad: print("FAIL:", b)
 print("QUALITY GATE:", "OK" if not bad else "BLOCKED", f"({vd:.1f}s, {len(USED)} story segments, no end card)")
 sys.exit(1 if bad else 0)
