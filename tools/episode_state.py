@@ -143,6 +143,7 @@ def photo_problem(directory):
         plan = json.loads(scenes.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+    fixed = False
     for sc in plan:
         ph = sc.get("photo")
         if not ph:
@@ -157,7 +158,20 @@ def photo_problem(directory):
         if not r.get("usable"):
             return "%s: %s" % (ph, "; ".join(r.get("why") or ["unusable"]))
         if r.get("crop") and not sc.get("crop"):
-            return "%s: paper edge visible and no crop recorded" % ph
+            # shot_rank has already worked out the crop that removes the paper edge, so record it
+            # here rather than refusing the episode over a number nobody wrote down. On 22 Dec 2026
+            # 13 of the 24 refused photographs in the repo were this exact case, and they sank three
+            # of the four remaining episodes.
+            sc["crop"] = r["crop"]
+            fixed = True
+    if fixed:
+        try:
+            (Path(directory) / "scenes.json").write_text(
+                json.dumps(plan, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            print("%s: recorded the crop shot_rank found for its photographs" % directory,
+                  file=sys.stderr)
+        except OSError as exc:
+            return "could not record the crops: %s" % exc
     return None
 
 

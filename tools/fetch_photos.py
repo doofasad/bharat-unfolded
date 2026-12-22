@@ -14,13 +14,16 @@ out = os.path.join(d, "photos"); os.makedirs(out, exist_ok=True)
 # Share-alike is allowed from 18 Dec 2026 on the owner's words: use the photograph with credits,
 # never drop it. The credit and licence URL go into the description.
 ALLOW = re.compile(r"^(CC0|CC BY|Public domain|GODL)", re.I)
+# A vertical 1080x1920 frame needs at least this many pixels on the short side before the crop; below
+# it the photograph is upscaled and reads as mush on a phone.
+MIN_SHORT_SIDE = 1080
 UA = {"User-Agent": "bharat-unfolded-pipeline/1.0"}
 THUMB = 1600  # Wikimedia asks for a listed thumbnail size rather than the full original
 
 
 def api(title):
     q = urllib.parse.urlencode({"action":"query","titles":title,"prop":"imageinfo",
-        "iiprop":"url|extmetadata","iiextmetadatafilter":"LicenseShortName|Artist|ImageDescription",
+        "iiprop":"url|size|extmetadata","iiextmetadatafilter":"LicenseShortName|Artist|ImageDescription",
         "iiurlwidth":THUMB,"format":"json"})
     # Commons rate-limits the query API as well as the downloads. Back off, then treat a
     # persistent refusal as infrastructure so the episode is retried instead of held.
@@ -43,16 +46,30 @@ def api(title):
     # the KeyError killed the whole fetch, so the episode's other photographs were never checked.
     # That is a bad photograph with a reason, not a crash: report it and carry on with the rest.
     if "imageinfo" not in p or not p["imageinfo"]:
-        return None, None
+        return None, None, None
     ii = p["imageinfo"][0]
-    return ii.get("thumburl") or ii["url"], ii["extmetadata"]
+    # The frame gate needs a photograph that can fill a vertical 1080x1920 frame. Commons hands back
+    # the real size before anything is downloaded, so a picture that is too small is refused here,
+    # where a better one can still be chosen, instead of after a voice has been bought. On 22 Dec 2026
+    # 11 of the 24 refused photographs in the repo were too small: two 1289x156 logos, a 346x571
+    # portrait, an 800x600 news shot.
+    try:
+        w, h = int(ii.get("width") or 0), int(ii.get("height") or 0)
+    except (TypeError, ValueError):
+        w = h = 0
+    if w and h and min(w, h) < MIN_SHORT_SIDE:
+        return None, None, "%dx%d is too small to fill a vertical frame (needs %d on the short side)" % (w, h, MIN_SHORT_SIDE)
+    return ii.get("thumburl") or ii["url"], ii["extmetadata"], None
 bad = []; rec = []
 for ph in meta["photos"]:
     time.sleep(5)
     page = ph.get("page")
     if not page: bad.append(f"{ph['file']}: no Commons page"); continue
     title = page.split("/wiki/")[-1]
-    url, em = api(urllib.parse.unquote(title))
+    url, em, too_small = api(urllib.parse.unquote(title))
+    if too_small:
+        bad.append(f"{ph['file']}: {too_small}")
+        continue
     if url is None:
         bad.append(f"{ph['file']}: the Commons page {page} has no file behind it")
         continue
