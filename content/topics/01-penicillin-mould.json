@@ -83,23 +83,27 @@
      "quote": "who before the advent of penicillin would have died from septicaemia"
     }
    ]
+  },
+  {
+   "claim": "Before it, a wound that went septic killed the man who had it",
+   "value": "",
+   "unit": "",
+   "short": "septicaemia killed",
+   "sources": [
+    {
+     "url": "https://oxonblueplaques.org.uk/plaques/penicillin_infirmary.html",
+     "publisher": "Oxfordshire Blue Plaques Board",
+     "quote": "to the immediate benefit of soldiers wounded in WW2 who before the advent of penicillin would have died from septicaemia"
+    },
+    {
+     "url": "https://oxfordhealth.web.ox.ac.uk/penicillin",
+     "publisher": "Oxford Health Histories, University of Oxford",
+     "quote": "Without this treatment, I likely would have died."
+    }
+   ]
   }
  ],
  "photos": [
-  {
-   "file": "fleming_1945.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Alexander_Fleming_1945.jpg",
-   "author": "Nobel Foundation",
-   "licence": "Public domain",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "fleming_portrait.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Alexander_Fleming_3.jpg",
-   "author": "Calibuon at English Wikibooks, cropped by User:AlanM1",
-   "licence": "CC0",
-   "source": "Wikimedia Commons"
-  },
   {
    "file": "penicillium_colony.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Penicillium_Ascomycetous.jpg",
@@ -111,6 +115,20 @@
    "file": "penicillium_mould_food.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Mold_on_Canned_Sauce_prob_Penicillium_8119.jpg",
    "author": "ImagePerson",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "penicillin_factory.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Synthetic_Production_of_Penicillin_TR1468.jpg",
+   "author": "Official photographer, Imperial War Museums",
+   "licence": "Public domain",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "fleming_laboratory.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Flemming_laboratory_(3).JPG",
+   "author": "Vera de Kok",
    "licence": "CC BY 4.0",
    "source": "Wikimedia Commons"
   }

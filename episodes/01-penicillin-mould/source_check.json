@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-21T14:03:24Z",
+ "checked_at": "2026-12-22T03:37:17Z",
  "facts": [
   {
    "claim": "A mould on a dish stopped the bacteria around it growing in 1928, and by 1944 it was mass produced and treating wounded soldiers",
@@ -64,6 +64,23 @@
     },
     {
      "url": "https://oxonblueplaques.org.uk/plaques/penicillin_infirmary.html",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    }
+   ]
+  },
+  {
+   "claim": "Before it, a wound that went septic killed the man who had it",
+   "value": "",
+   "status": "corroborated",
+   "checks": [
+    {
+     "url": "https://oxonblueplaques.org.uk/plaques/penicillin_infirmary.html",
+     "outcome": "corroborated",
+     "detail": "quote found"
+    },
+    {
+     "url": "https://oxfordhealth.web.ox.ac.uk/penicillin",
      "outcome": "corroborated",
      "detail": "quote found"
     }
