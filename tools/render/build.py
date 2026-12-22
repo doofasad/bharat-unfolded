@@ -47,10 +47,58 @@ vl = os.path.join(B, "vlist.txt"); open(vl, "w").write("".join(f"file '{p}'\n" f
 subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",vl,"-c","copy",voice.replace(".wav","_raw.wav")], check=True)
 subprocess.run(["ffmpeg","-y","-v","error","-i",voice.replace(".wav","_raw.wav"),"-af","apad","-t",str(sum(D)),voice], check=True)
 music = os.path.join(ROOT, "assets", "music.mp3")
-subprocess.run(["ffmpeg","-y","-v","error","-i",os.path.join(B,"comp.mp4"),"-i",voice,"-i",music,
-  # The narration is normalised to about -14 LUFS before the bed is mixed under it, which is the level
-  # YouTube plays back at. Without it a quiet voice and a loud one land at different volumes, and the
-  # music sits differently under each.
-  "-filter_complex",f"[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[2:a]volume=0.14,atrim=0:{sum(D):.3f}[m];[v][m]amix=inputs=2:duration=first:dropout_transition=0[a]",
-  "-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","160k","-t",str(sum(D)), os.path.join(d,"final.mp4")], check=True)
+
+# --- sound cues ---------------------------------------------------------------------------------
+# A cue is placed on a cut and nowhere else: the first frame of the episode is not a cut, so it gets
+# nothing, and a beat only gets a cue when the picture before it was a different shot. A whoosh on a
+# held frame is worse than silence (owner's brief, 22 Dec 2026).
+import wave as _wave
+import numpy as _np
+
+SR = 48000
+_total = sum(D)
+_sfx = _np.zeros(int(_total * SR) + SR, dtype=_np.float32)
+_drops = []
+_rng = _np.random.default_rng(7)          # the same episode sounds the same twice
+_t = 0.0
+for _i, (_sc, _d) in enumerate(zip(SC, D)):
+    _beats = _sc.get("sub_beats") or [{"dur": _d}]
+    _bt = _t
+    for _k, _b in enumerate(_beats):
+        _bd = float(_b.get("dur") or _b.get("duration") or _d)
+        _cut = (_k > 0) or (_i > 0)        # a cut before this beat, or the very first frame
+        if _cut:
+            _i0 = int(_bt * SR)
+            if _i == len(SC) - 1 and _k == 0:
+                _n = int(0.22 * SR)        # the last scene lands on a low hit
+                _tt = _np.linspace(0, 0.22, _n, dtype=_np.float32)
+                _f = 75.0 - 40.0 * (_tt / 0.22)
+                _sfx[_i0:_i0 + _n] += _np.sin(2 * _np.pi * _np.cumsum(_f) / SR) * _np.exp(-14.0 * _tt) * 0.22
+            elif _k == 0:
+                _n = int(0.26 * SR)        # a scene change gets the whoosh
+                _env = _np.sin(_np.pi * _np.linspace(0, 1, _n)) ** 2
+                _soft = _np.convolve(_rng.standard_normal(_n).astype(_np.float32),
+                                     _np.ones(45, dtype=_np.float32) / 45.0, mode="same")
+                _sfx[_i0:_i0 + _n] += _soft * _env * 0.16
+        _bt += _bd
+    if _i == len(SC) - 1:
+        _drops.append((_t, min(_total, _t + _d)))   # the bed drops under the closing beat
+    _t += _d
+_sfx_path = os.path.join(B, "sfx.wav")
+with _wave.open(_sfx_path, "wb") as _wf:
+    _wf.setnchannels(1); _wf.setsampwidth(2); _wf.setframerate(SR)
+    _wf.writeframes(_np.clip(_sfx[:_total and int(_total * SR)] * 32767, -32767, 32767).astype(_np.int16).tobytes())
+_duck = "".join(f",volume=enable='between(t,{a:.3f},{b:.3f})':volume=0.15" for a, b in _drops)
+cmd = ["ffmpeg", "-y", "-v", "error", "-i", os.path.join(B, "comp.mp4"), "-i", voice, "-i", music, "-i", _sfx_path]
+fc = ["[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[v]",
+      f"[2:a]volume=0.14{_duck},atrim=0:{_total:.3f}[m]",
+      "[3:a]volume=0.35[s]",
+      # normalize=0: the voice and the bed keep the levels they already had. amix divides by the
+      # number of inputs by default, so adding a third input would have dropped the narration by
+      # about 3.5 dB without anyone asking for it.
+      "[v][m][s]amix=inputs=3:duration=first:normalize=0:dropout_transition=0[a]"]
+cmd += ["-filter_complex", ";".join(fc), "-map", "0:v", "-map", "[a]",
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", f"{_total:.3f}", os.path.join(d, "final.mp4")]
+subprocess.run(cmd, check=True)
+print("cues:", sum(1 for _ in _drops), "music drop(s)")
 print("final.mp4 ok", round(sum(D),2), "s")
