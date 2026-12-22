@@ -127,14 +127,11 @@ jobs:
         with: {python-version: "3.12"}
       - uses: actions/setup-node@v4
         with: {node-version: "22"}
-      - name: Cache ffmpeg
-        # The runner image does not always carry ffmpeg, and when it does not, the apt path below
-        # costs up to four minutes of every run. A static build in the cache costs seconds, so it is
-        # tried before apt and refreshed only when the key changes.
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ffmpeg
-          key: ffmpeg-btbn-linux64-v1
+      # There was a cache for ~/.cache/ffmpeg here. It never populated: the runner image already
+      # carries ffmpeg, so the step below exits at its first check and nothing is ever written, and
+      # actions/cache then reported "path does not exist, hence no cache is being saved" on every
+      # run (22 Dec 2026, run 51063116868). The apt-then-static fallback below is what actually
+      # runs when a runner lacks it, so the cache is gone rather than left looking useful.
       - name: Install ffmpeg
         run: |
           set -euo pipefail
@@ -262,6 +259,10 @@ jobs:
         if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
         env:
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          # Kokoro downloads its model at the first synthesis, not at install, so the cached
+          # directory has to be the one the voice step writes to. Without this the cache saved
+          # nothing and every fallback run fetched the model again.
+          HF_HOME: /home/runner/.cache/kokoro
         run: |
           echo voice > "$RUNNER_TEMP/gate"
           python3 tools/voice.py "${{ steps.pick.outputs.episode }}"

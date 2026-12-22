@@ -40,6 +40,9 @@ jobs:
       - name: TTS (one request per line, keeps existing audio)
         env:
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          # The model downloads at the first synthesis, so the cache has to be the directory the
+          # voice step writes to, not only the one the install step reads.
+          HF_HOME: /home/runner/.cache/kokoro
         run: |
           FORCE=""; test "${{ inputs.force }}" = "YES" && FORCE="--force"
           python3 tools/voice.py "episodes/${{ inputs.episode }}" $FORCE
