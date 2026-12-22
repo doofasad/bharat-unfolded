@@ -392,6 +392,39 @@ HOOK_DEVICES = (("contradiction", "a contradiction of what people assume"),
                 ("question", "an unanswered question"))
 
 
+def critic_pick(survivors):
+    """Two or more openings passed the rule: one question to the critic, and its number is the answer.
+
+    Cost is the reason this exists only here: a clean case is decided by the rule and never reaches a
+    model. Returns (index, note); index None means the critic could not answer and the rule stands.
+    """
+    key = os.environ.get("SARVAM_API_KEY")
+    if not key:
+        return None, "no critic key on this run, the rule order decided"
+    numbered = "\n".join("%d. %s" % (i + 1, s["line"]) for i, s in enumerate(survivors))
+    user = ("Three openings for the same short film. Which one makes you want to see the next five "
+            "seconds? Answer with the number only.\n\n" + numbered)
+    body = {"model": "sarvam-105b", "temperature": 0.1, "max_tokens": 20,
+            "messages": [{"role": "system", "content": "You judge openings for a short documentary channel."},
+                         {"role": "user", "content": user}]}
+    req = urllib.request.Request(
+        "https://api.sarvam.ai/v2/chat/completions", data=json.dumps(body).encode(),
+        headers={"api-subscription-key": key, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            payload = json.load(r)
+        text = (payload.get("choices") or [{}])[0].get("message", {}).get("content", "")
+    except Exception as exc:                      # noqa: BLE001 - the rule stands if the critic cannot answer
+        return None, "the critic did not answer (%s), the rule order decided" % type(exc).__name__
+    m = re.search(r"\d+", text or "")
+    if not m:
+        return None, "the critic answered nothing usable (%r), the rule order decided" % (text or "")[:40]
+    idx = int(m.group(0)) - 1
+    if not 0 <= idx < len(survivors):
+        return None, "the critic named %s, outside the three, the rule order decided" % m.group(0)
+    return idx, "the critic chose candidate %d of %d survivors" % (idx + 1, len(survivors))
+
+
 def choose_hook(seed):
     """Three openings for one story, one per device, then the rule picks.
 
@@ -416,18 +449,30 @@ def choose_hook(seed):
         return None, None
     if not isinstance(lines, list) or not lines:
         return None, None
-    rows, chosen = [], None
+    rows = []
     for i, (device, _why) in enumerate(HOOK_DEVICES):
         line = (lines[i] if i < len(lines) else "").strip()
         problems = CL.hook_problems(line, seed.get("title", "")) if line else ["missing"]
         rows.append({"device": device, "line": line, "problems": problems})
-        if chosen is None and line and not problems:
-            chosen = line
+    # Rule first, critic second, and only when it is needed (owner, 22 Dec 2026). One survivor wins
+    # with no model call; two or more go to the critic with one question; none means the writer drafts
+    # without a fixed opening.
+    survivors = [r for r in rows if r["line"] and not r["problems"]]
+    chosen, decided_by, why = None, "none", "no candidate passed the rule; the writer drafts without a fixed opening"
+    if len(survivors) == 1:
+        chosen, decided_by = survivors[0]["line"], "rule"
+        why = "the only candidate that passes the hook rule"
+    elif len(survivors) > 1:
+        pick, note = critic_pick(survivors)
+        if pick is not None:
+            chosen, decided_by, why = survivors[pick]["line"], "critic", note
+        else:
+            chosen, decided_by = survivors[0]["line"], "rule"
+            why = "the rule order decided: %s" % note
     record = {"at": datetime.datetime.now().isoformat(timespec="seconds"),
               "episode": (seed.get("slug") or seed.get("title_main") or ""),
-              "candidates": rows, "chosen": chosen,
-              "why": "the first device whose line passes the hook rule, in the owner's order" if chosen
-                     else "no candidate passed the rule; the writer drafts without a fixed opening"}
+              "candidates": rows, "survivors": len(survivors), "chosen": chosen,
+              "decided_by": decided_by, "why": why}
     try:
         with open(os.path.join(ROOT, "content", "hook_candidates.jsonl"), "a", encoding="utf-8") as fh:
             fh.write(json.dumps(record, ensure_ascii=False) + "\n")
