@@ -35,7 +35,9 @@ diff = np.array([np.abs(G[i+1]-G[i]).mean() for i in range(len(G)-1)] + [0.0])
 # y1164 to y1324 on a 1080x1920 frame. This read 1255 to 1345 until 22 Dec 2026, which was neither the
 # band nor inside it: it missed the top line of a two-line card and sampled the empty space below a
 # one-line one (audit finding 5).
-CAP_TOP, CAP_BOTTOM = 1164, 1324
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "render"))
+import engine_geometry as _G  # noqa: E402
+CAP_TOP, CAP_BOTTOM = _G.CAPTION_BAND
 band = [g[int(CAP_TOP/1920*480):int(CAP_BOTTOM/1920*480), :] for g in G]   # subtitle band
 bandstd = np.array([b.std() for b in band])
 banddiff = np.array([np.abs(band[i+1]-band[i]).mean() for i in range(len(band)-1)] + [0.0])

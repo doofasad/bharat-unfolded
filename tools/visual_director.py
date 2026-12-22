@@ -72,7 +72,13 @@ def plan_episode(ep_dir):
     meta = _load(os.path.join(ep_dir, "meta.json"), {})
     durs = _load(os.path.join(ep_dir, "durs.json"), [])
     scenes = _load(os.path.join(ep_dir, "scenes.json"), [])
-    photos = [p.get("file") for p in meta.get("photos", []) if p.get("file")]
+    # Only photographs that are actually in the episode folder: meta.json carries the seed's list,
+    # which can name a file the fetch refused or never downloaded, and a sub-beat pointing at a file
+    # that is not there stops the render on the first frame.
+    on_disk = set(os.listdir(os.path.join(ep_dir, "photos"))) if os.path.isdir(os.path.join(ep_dir, "photos")) else set()
+    photos = [p.get("file") for p in meta.get("photos", []) if p.get("file") and p["file"] in on_disk]
+    if not photos:
+        photos = [sc.get("photo") for sc in scenes if sc.get("photo") in on_disk]
 
     story_scenes = [sc for sc in scenes if not sc.get("end_card")]
     n_story = min(len(script), len(story_scenes))
@@ -134,6 +140,31 @@ def plan_episode(ep_dir):
     return out
 
 
+
+def shot_list(ep_dir, planned, meta):
+    """One line per shot, plain text, headed by what the episode is and how long it runs.
+
+    The owner saw a shot list maker and wants the plan in that shape: seconds, camera move and light
+    per shot, readable in a message so he can argue with a shot number rather than with the output.
+    """
+    script = _load(os.path.join(ep_dir, "script.json"), [])
+    story = [sc for sc in planned if not sc.get("end_card")]
+    total = sum(sum(b.get("duration") or b.get("dur") or 0 for b in sc.get("sub_beats") or []) for sc in story)
+    shots = sum(len(sc.get("sub_beats") or []) for sc in story)
+    out = ["%s - %.1f seconds, %d scenes, %d shots"
+           % (meta.get("title") or os.path.basename(ep_dir), total, len(story), shots), ""]
+    for n, sc in enumerate(story, 1):
+        line = script[n - 1] if n - 1 < len(script) and isinstance(script[n - 1], str) else ""
+        out.append("Scene %d  %s  (light: %s)" % (n, sc.get("visual_mode", ""), sc.get("light", "")))
+        out.append("  line: %s" % line)
+        for k, b in enumerate(sc.get("sub_beats") or []):
+            out.append("  shot %d.%d  %4.1f s  %-14s  %s" % (n, k + 1, b.get("duration") or b.get("dur") or 0, b["motion"],
+                       "punch cut 0.2 s" if b.get("punch") else "no punch"))
+            out.append("             photo: %s" % b.get("photo", ""))
+        out.append("")
+    return "\n".join(out) + "\n"
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -150,6 +181,11 @@ def main():
         with open(os.path.join(ep_dir, "scenes.json"), "w", encoding="utf-8") as f:
             json.dump(planned, f, ensure_ascii=False, indent=1)
             f.write("\n")
+        meta = _load(os.path.join(ep_dir, "meta.json"), {})
+        plan = shot_list(ep_dir, planned, meta)
+        with open(os.path.join(ep_dir, "shot_list.txt"), "w", encoding="utf-8") as f:
+            f.write(plan)
+        print(plan)
     return 0
 
 

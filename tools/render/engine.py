@@ -162,20 +162,26 @@ def caption(img,I,t):
     cur=wins[idx]
     age=max(0.0,t-idx*step)
     pop=0.90+0.10*ease(min(1.0,age/0.10))
+    # His words, 22 Dec 2026: "As antigravity suggestes". So the caption is 72 px, centred on y1080,
+    # with the amber highlight on the word that carries the number, and the earlier 42 px band rule
+    # is replaced rather than layered. The geometry lives in engine_geometry.py and nowhere else, so
+    # the renderer, frame_gate and quality_gate move together.
+    import engine_geometry as _G
     f=F(int(72*K*pop)); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
     def lay(words):
         ws=[tmp.textlength(x,font=f) for x in words]; sw=tmp.textlength(" ",font=f)
         return ws, sw, sum(ws)+sw*(len(words)-1)
     ws,sw,tw=lay(cur)
     lines=[cur]
-    if tw>W-px(220) and len(cur)>1:
+    capw=2*(px(_G.CAPTION_RIGHT)-W//2)-px(40)
+    if tw>capw and len(cur)>1:
         best=None
         for k in range(1,len(cur)):
             t1=lay(cur[:k])[2]; t2=lay(cur[k:])[2]
-            if t1<=W-px(220) and t2<=W-px(220) and (best is None or abs(t1-t2)<best[0]): best=(abs(t1-t2),k)
+            if t1<=capw and t2<=capw and (best is None or abs(t1-t2)<best[0]): best=(abs(t1-t2),k)
         if best: lines=[cur[:best[1]],cur[best[1]:]]
     lws=[lay(l)[2] for l in lines]
-    lh=px(86); y=px(1080)-(len(lines)*lh)//2
+    lh=px(_G.CAPTION_LINE_H); y=px(_G.CAPTION_Y)-(len(lines)*lh)//2
     ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov)
     for li,l in enumerate(lines):
         ws,sw,_=lay(l); x=max(px(70),(W-px(60)-lws[li])/2); cy=y+li*lh
