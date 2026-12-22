@@ -7,8 +7,8 @@ the renderer drew 1164..1324 (audit finding 5, 22 Dec 2026). These constants are
 and a change in the renderer has to change them here in the same commit.
 """
 
-CAPTION_TOP = 1164          # y - 16, the top of the band's padding
-CAPTION_BAND = (1164, 1324)  # one line ends at 1228, two at 1324
+CAPTION_TOP = 1000          # top of the centered 72px caption band
+CAPTION_BAND = (1000, 1165) # one or two centered lines around y=1080
 CAPTION_RIGHT = 940         # the widest a centred block may reach, clear of the Shorts button column
 CREDIT_BOX = (1428, 1474)   # the credit line, above the phone's bottom UI
 CREDIT_RIGHT = 728

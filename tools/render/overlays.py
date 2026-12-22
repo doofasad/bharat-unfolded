@@ -160,6 +160,45 @@ tl.to("#glow",{opacity:0.15,duration:.5,repeat:-1,yoyo:true},2.9);
 tl.to("#sigt",{opacity:1,duration:.4},2.7);
 tl.fromTo("#nt",{opacity:0},{opacity:1,duration:.4},0.2);'''
             return svg+pills_+note, js
+    if ty == "paper_quote":
+        import html as _html
+        eyebrow = _html.escape(o.get("eyebrow", "Historical Record"))
+        quote = _html.escape(o["quote"])
+        hl = _html.escape(o.get("highlight", ""))
+        if hl and hl in quote:
+            quote = quote.replace(hl, f'<span id="pq_hl" style="background-image:linear-gradient(90deg,rgba(251,191,36,.62) 0%,rgba(251,191,36,.62) 100%);background-repeat:no-repeat;background-size:0% 100%;padding:2px 6px;border-radius:4px;font-weight:700">{hl}</span>', 1)
+        src = _html.escape(o.get("source", "Verified Archive"))
+        body = f'''<div style="position:absolute;top:260px;left:80px;width:860px;perspective:1100px">
+<div id="pq" style="background:linear-gradient(145deg,#f6efe0 0%,#e7dcc4 100%);color:#1c1917;padding:44px 48px;border-radius:14px;border:1px solid rgba(120,95,60,.35);box-shadow:0 32px 70px rgba(0,0,0,.65);font-family:Georgia,serif;opacity:0">
+<div style="font-family:'LatB',sans-serif;font-size:22px;font-weight:700;letter-spacing:2.5px;color:#92400e;text-transform:uppercase;margin-bottom:18px">{eyebrow}</div>
+<div style="font-size:42px;line-height:1.42">{quote}</div>
+<div style="margin-top:22px;font-family:'LatB',sans-serif;font-size:22px;color:#57534e;font-weight:600">— {src}</div>
+</div></div>'''
+        js = '''tl.fromTo("#pq",{opacity:0,y:50,rotateX:12,rotateY:-8,scale:.94},{opacity:1,y:0,rotateX:6,rotateY:-4,scale:1,duration:.55,ease:"power3.out"},0.05);
+tl.to("#pq_hl",{backgroundSize:"100% 100%",duration:1.1,ease:"power2.out"},0.55);'''
+        return body, js
+    if ty == "svg_timeline":
+        import html as _html
+        pts = o["stops"]
+        n = len(pts); x0, x1 = 70, 710; span = x1 - x0; step = span // max(1, n - 1)
+        nodes, js_nodes = "", ""
+        for k, p in enumerate(pts):
+            mx = x0 + k * step
+            col = "#34d399" if k == n - 1 else "#fbbf24"
+            op = "1" if k == 0 else "0.35"
+            nodes += f'<g id="tm{k}" opacity="{op}"><circle id="tc{k}" cx="{mx}" cy="80" r="13" fill="{col}" stroke="#fff" stroke-width="3"/><text x="{mx}" y="42" text-anchor="middle" fill="{col}" font-size="28" font-weight="800">{_html.escape(str(p["year"]))}</text><text x="{mx}" y="130" text-anchor="middle" fill="#e4e4e7" font-size="20" font-weight="600">{_html.escape(str(p["label"]))}</text></g>'
+            if k > 0:
+                js_nodes += f'tl.to("#tm{k}",{{opacity:1,duration:.3}},{0.4 + 1.8 * k / (n - 1):.2f});'
+        title = _html.escape(o.get("title", "Timeline"))
+        body = f'''<div id="tp" style="position:absolute;top:280px;left:75px;width:870px;height:390px;background:rgba(15,18,25,.88);border:1px solid rgba(255,255,255,.14);border-radius:24px;box-shadow:0 28px 65px rgba(0,0,0,.65);padding:34px 44px;opacity:0">
+<div style="font-size:24px;letter-spacing:2px;color:#fbbf24;text-transform:uppercase;margin-bottom:14px">{title}</div>
+<svg viewBox="0 0 780 180" style="width:100%;height:210px;overflow:visible">
+<line x1="{x0}" y1="80" x2="{x1}" y2="80" stroke="rgba(255,255,255,.18)" stroke-width="8" stroke-linecap="round"/>
+<line id="tprog" x1="{x0}" y1="80" x2="{x1}" y2="80" stroke="#fbbf24" stroke-width="8" stroke-linecap="round" stroke-dasharray="{span}" stroke-dashoffset="{span}"/>
+{nodes}</svg></div>'''
+        js = f'''tl.fromTo("#tp",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.45,ease:"power3.out"}},0.05);
+tl.to("#tprog",{{strokeDashoffset:0,duration:1.8,ease:"power2.out"}},0.35);''' + js_nodes
+        return body, js
     raise SystemExit("unknown overlay type " + ty)
 os.makedirs(os.path.join(d, "build"), exist_ok=True)
 made = []

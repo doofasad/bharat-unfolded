@@ -282,6 +282,11 @@ jobs:
           python3 tools/voice.py "${{ steps.pick.outputs.episode }}"
           bash tools/checkpoint.sh "${{ steps.pick.outputs.episode }}" voiced
 
+      - name: Plan visual cuts and animations
+        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
+        run: |
+          python3 tools/visual_director.py "${{ steps.pick.outputs.episode }}"
+
       - name: Render base scenes
         if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
         run: |
