@@ -98,7 +98,7 @@
   },
   {
    "dir": "episodes/12-tehri-dam",
-   "status": "proposed",
+   "status": "blocked",
    "approved_at": "2026-12-11T21:04:07+05:30",
    "approved_by": "gates",
    "title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
@@ -113,7 +113,10 @@
     "written": "git 445216e4 added episodes/12-tehri-dam/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
    },
    "unblocked": "the rule it failed was retired on 15-18 Dec 2026: 2 of 4 photographs fail the licence policy: CC BY-SA 3.0 is share-alike",
-   "shelved": "retired slate: the intake is the book register since 21 Dec 2026"
+   "shelved": "retired slate: the intake is the book register since 21 Dec 2026",
+   "reason": "a_protest_message_against_tehri_dam_garh.jpg: 800x600 is too small to fill a vertical frame",
+   "blocked_at": "2026-12-22T20:09:09+05:30",
+   "blocked_stage": "voiced"
   },
   {
    "dir": "episodes/28-chandrayaan-3",
@@ -160,7 +163,7 @@
   },
   {
    "dir": "episodes/37-brihadeeswara-temple",
-   "status": "blocked",
+   "status": "built",
    "approved_at": "2026-12-13T10:01:43+05:30",
    "approved_by": "gates",
    "title": "Brihadeeswara Temple: 80 Tonnes on Top | Bharat Unfolded #Shorts",
@@ -175,9 +178,7 @@
    "stage_sources": {
     "written": "git 1d17d29e added episodes/37-brihadeeswara-temple/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
    },
-   "reason": "gate quality failed",
-   "blocked_at": "2026-12-22T19:15:08+05:30",
-   "blocked_stage": "built"
+   "unblocked": "the block came from our own crash at 19:15 on 22 Dec 2026 (quality_gate read channel_locale without importing it), not from a gate result; the photos pass shot_rank and the build was never actually re-run"
   },
   {
    "dir": "episodes/38-pir-panjal-tunnel",

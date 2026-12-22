@@ -129,6 +129,38 @@ def stage(directory, milestone):
     save(q)
 
 
+def photo_problem(directory):
+    """The first reason the frame gate would refuse one of this episode's photographs, or None.
+
+    Same rule the gate applies, run at the pick so a refused episode costs nothing and the next
+    candidate gets the slot.
+    """
+    import shot_rank
+    scenes = Path(directory) / "scenes.json"
+    if not scenes.is_file():
+        return None
+    try:
+        plan = json.loads(scenes.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    for sc in plan:
+        ph = sc.get("photo")
+        if not ph:
+            continue
+        path = Path(directory) / "photos" / ph
+        if not path.is_file():
+            return "%s: photograph missing" % ph
+        try:
+            r = shot_rank.analyse(str(path))
+        except Exception:                      # noqa: BLE001 - an unreadable photo is a refusal
+            return "%s: photograph could not be read" % ph
+        if not r.get("usable"):
+            return "%s: %s" % (ph, "; ".join(r.get("why") or ["unusable"]))
+        if r.get("crop") and not sc.get("crop"):
+            return "%s: paper edge visible and no crop recorded" % ph
+    return None
+
+
 def block(directory, reason, stage=None):
     q = read()
     e = find(q, directory)
@@ -235,6 +267,16 @@ def cli():
             if dirty:
                 block(e['dir'], dirty, 'voiced')
                 refused.append('%s: %s' % (e['dir'], dirty))
+                continue
+            # A photograph the frame gate would refuse is refused here, before a voice is bought and
+            # a render spent. On 22 Dec 2026 four of the four remaining candidates carried photos the
+            # gate rejects (too small, a border on an edge, a visible paper edge with no crop), and
+            # every one of them would have been discovered only at Gate 4, after the spend, with the
+            # day's post lost if it happened at the last fire. The pick walks past them instead.
+            ugly = photo_problem(e['dir'])
+            if ugly:
+                block(e['dir'], ugly, 'voiced')
+                refused.append('%s: %s' % (e['dir'], ugly))
                 continue
             if refused:
                 note = '\n'.join('Refused before voice: ' + r for r in refused)
