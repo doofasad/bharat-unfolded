@@ -76,7 +76,11 @@ jobs:
       skip: ${{ steps.check.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: main}
+        with:
+          # Deliberately main, not the dispatch ref: this job takes the day claim by pushing a file,
+          # so on a branch run it would push the claim onto the branch and the claim would ride the
+          # merge into main. The queue it reads is main's queue, which is the one that decides posts.
+          ref: main
       - name: Reconcile durable upload receipts before checking the queue
         if: inputs.post != 'no'
         run: |
@@ -122,9 +126,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # History, because the reuse step has to know when this episode's script last changed. A
-          # one-commit clone makes every path look newly added and rejects every artifact.
-          ref: main
+          # The ref the run was started on, not a hard-coded main. Hard-coding main meant a dispatch
+          # against a branch built main and reported green for a branch it never touched: on 22 Dec
+          # 2026 run 51120940664 was dispatched on sound-cues, checked out main, and proved nothing.
+          # A scheduled fire runs on the default branch, so github.ref_name is main there and the
+          # 5pm post cannot be redirected by this: the guard job keeps its own main checkout below.
+          ref: ${{ github.ref_name }}
           fetch-depth: 50
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
