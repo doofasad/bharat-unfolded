@@ -140,7 +140,7 @@
   },
   {
    "dir": "episodes/29-aditya-l1",
-   "status": "proposed",
+   "status": "blocked",
    "approved_at": "2026-12-12T20:01:24+05:30",
    "approved_by": "gates",
    "title": "Aditya-L1: India's Sun Watch | Bharat Unfolded #Shorts",
@@ -153,7 +153,10 @@
    "approved_script_sha256": "fe4a3335650d80b8cd9b8a0871b31edffa6d4c65114dd2c57982bffc2e688b32",
    "stage_sources": {
     "written": "git 6428dcbe added episodes/29-aditya-l1/script.json"
-   }
+   },
+   "reason": "the finished file runs 102.1s; the band is 30 to 55 s",
+   "blocked_at": "2026-12-22T20:07:31+05:30",
+   "blocked_stage": "built"
   },
   {
    "dir": "episodes/37-brihadeeswara-temple",
