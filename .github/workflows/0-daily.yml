@@ -168,6 +168,24 @@ jobs:
           sudo install -m 0755 "$RUNNER_TEMP/ff/bin/ffmpeg" "$RUNNER_TEMP/ff/bin/ffprobe" /usr/local/bin/
           ffmpeg -version | head -1
           ffprobe -version | head -1
+      - name: Cache the Kokoro fallback voice
+        # Kokoro is the fallback voice: it runs on the runner and costs nothing per character, so it
+        # has to be installable without a key. The model is cached, otherwise every run pays the
+        # download. It is installed even when Sarvam will voice the episode, because the handover has
+        # to be able to happen inside a run without another change.
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1
+      - name: Install the Kokoro fallback voice
+        env:
+          HF_HOME: ~/.cache/kokoro
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng >/dev/null || true
+          pip install --quiet kokoro soundfile numpy \
+            || echo "kokoro did not install; if Sarvam refuses, the voice step will say so and the episode waits"
+
       - run: pip install pillow numpy openpyxl
 
       - name: Gate 0 - completed review still matches the script

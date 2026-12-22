@@ -93,6 +93,26 @@ def short_reason(reason):
     return (cut or text[:MAX_REASON]).rstrip(",.;:") + "\u2026"
 
 
+def credits_clause():
+    """How many episodes the Sarvam balance still buys. None when it cannot be read.
+
+    Sarvam's published rate for the model this pipeline calls: Rs 2.00 per 1,000 characters (their
+    pricing page, 22 Dec 2026). An episode is about 800 characters, so about Rs 1.60.
+    """
+    try:
+        anchor = json.load(open(os.path.join(ROOT, "content", "credit_anchor.json"), encoding="utf-8"))
+        start = float(anchor.get("balance") or 0.0)
+        spent = 0.0
+        with open(os.path.join(ROOT, "content", "usage.jsonl"), encoding="utf-8") as f:
+            for line in f:
+                row = json.loads(line)
+                if row.get("provider") == "sarvam":
+                    spent += float(row.get("chars") or 0) / 1000.0 * 2.00
+        return "credits ~%d episodes" % max(0, int((start - spent) / (800 / 1000.0 * 2.00)))
+    except (OSError, ValueError):
+        return None
+
+
 def line_for(status, directory, reason, attempt, maximum, retries, posts_on):
     day = now().strftime("%-d %b")
     title = short_title(directory) if directory else ""
@@ -100,6 +120,9 @@ def line_for(status, directory, reason, attempt, maximum, retries, posts_on):
     if status == "posted":
         text = "%s \u00b7 %s \u00b7 %s \u00b7 %s posted %s" % (SERIES, day, title, icon,
                                                               now().strftime("%-I:%M%p").lower())
+        clause = credits_clause()
+        if clause:
+            text += " \u00b7 " + clause
         if retries:
             text += ", after %d retr%s" % (retries, "y" if retries == 1 else "ies")
         return text

@@ -284,6 +284,14 @@ def alert_texts():
             out.append(("low", "<b>Sarvam credits low</b>\nRs %.2f left, under 20%% of the Rs %.0f pack. "
                                "About %s episodes at the current rate. Top up: Sarvam Settings &gt; Billing."
                         % (m["left"], pack, ("%d" % runway(m)[1]) if runway(m)[0] else "unknown")))
+    # Five episodes' worth (owner, 22 Dec 2026): the handover to Kokoro is automatic, so this is not a
+    # warning that posting will stop, it is the notice that the voice is about to change.
+    days_left, episodes_left = runway(m)
+    if episodes_left is not None and episodes_left < 5:
+        out.append(("handover", "<b>Sarvam credits near the handover</b>\nRs %.2f left, about %d "
+                                "episodes. After that the voice switches to Kokoro, which costs "
+                                "nothing and runs on the runner. Nothing to do."
+                    % (m["left"], episodes_left)))
     expires = parse(anchor.get("expires_on"))
     if expires:
         days = (expires - now()).days
