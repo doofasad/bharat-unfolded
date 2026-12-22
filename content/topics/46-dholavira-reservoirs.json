@@ -1,0 +1,94 @@
+{
+ "slug": "46-dholavira-reservoirs",
+ "title": "Dholavira: A Harappan City Built Around Water | Bharat Unfolded #Shorts",
+ "title_main": "धोलावीरा",
+ "title_sub": "हड़प्पा का जल शहर",
+ "angle": "A Harappan city in the Rann of Kutch that stored every drop of rain",
+ "stamp": "इतिहास",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "Dholavira became a UNESCO World Heritage Site in 2021",
+   "value": "2021",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dholavira",
+     "publisher": "Wikipedia",
+     "quote": ""
+    },
+    {
+     "url": "https://whc.unesco.org/en/list/1645/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "The city flourished for nearly 1,500 years",
+   "value": "1,500",
+   "unit": "years",
+   "short": "साल",
+   "sources": [
+    {
+     "url": "https://whc.unesco.org/en/list/1645/",
+     "publisher": "UNESCO World Heritage Centre",
+     "quote": ""
+    },
+    {
+     "url": "https://www.pib.gov.in/pressreleaseiframepage.aspx?lang=2&prid=1739513&reg=48",
+     "publisher": "PIB",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "claim": "It was India's 40th World Heritage Site",
+   "value": "40",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.pib.gov.in/pressreleaseiframepage.aspx?lang=2&prid=1739513&reg=48",
+     "publisher": "PIB",
+     "quote": ""
+    },
+    {
+     "url": "https://www.ndtv.com/india-news/harappan-city-dholavira-gets-world-heritage-tag-what-you-need-to-know-2496379",
+     "publisher": "NDTV",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "system_of_reservoirs_and_canals_found_at.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:System_of_reservoirs_and_canals_found_at_Dholavira.jpg",
+   "author": "Bhajish Bharathan",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "dholavira_site_24.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:DHOLAVIRA_SITE_%2824%29.jpg",
+   "author": "Lalit Gajjer",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "dholavira_east_gate.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dholavira_East_Gate.jpg",
+   "author": "Nizil Shah",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "used": false
+}
