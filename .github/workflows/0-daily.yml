@@ -127,11 +127,25 @@ jobs:
         with: {python-version: "3.12"}
       - uses: actions/setup-node@v4
         with: {node-version: "22"}
+      - name: Cache ffmpeg
+        # The runner image does not always carry ffmpeg, and when it does not, the apt path below
+        # costs up to four minutes of every run. A static build in the cache costs seconds, so it is
+        # tried before apt and refreshed only when the key changes.
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ffmpeg
+          key: ffmpeg-btbn-linux64-v1
       - name: Install ffmpeg
         run: |
           set -euo pipefail
           export DEBIAN_FRONTEND=noninteractive
           if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then
+            ffmpeg -version | head -1
+            exit 0
+          fi
+          if [ -x "$HOME/.cache/ffmpeg/ffmpeg" ] && [ -x "$HOME/.cache/ffmpeg/ffprobe" ]; then
+            echo "installing ffmpeg from the cache"
+            sudo install -m 0755 "$HOME/.cache/ffmpeg/ffmpeg" "$HOME/.cache/ffmpeg/ffprobe" /usr/local/bin/
             ffmpeg -version | head -1
             exit 0
           fi
@@ -148,6 +162,9 @@ jobs:
           curl -fsSL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/ff.tar.xz" \
             https://github.com/BtbN/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-linux64-gpl.tar.xz
           tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$RUNNER_TEMP/ff" --strip-components=1
+          # Keep a copy for the next run, so this download happens once per cache key.
+          mkdir -p "$HOME/.cache/ffmpeg"
+          cp "$RUNNER_TEMP/ff/bin/ffmpeg" "$RUNNER_TEMP/ff/bin/ffprobe" "$HOME/.cache/ffmpeg/"
           sudo install -m 0755 "$RUNNER_TEMP/ff/bin/ffmpeg" "$RUNNER_TEMP/ff/bin/ffprobe" /usr/local/bin/
           ffmpeg -version | head -1
           ffprobe -version | head -1
