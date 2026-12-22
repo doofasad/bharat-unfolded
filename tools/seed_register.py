@@ -16,6 +16,7 @@ topic, and that is still the only way a story becomes draftable.
 """
 import csv
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,9 +38,43 @@ def posted():
     return {r.get("n"): r for r in rows(POSTED)}
 
 
+# The stranger test (owner, 22 Dec 2026): a subject has to matter to someone outside its own state, or
+# it waits. A local commute story is not a national story because it is new. This is a soft filter: it
+# never drops an entry, it writes the reason beside it so the person choosing sees the question.
+LOCAL_ONLY = re.compile(r"\b(metro|local|city bus|commuter|suburban|inner.?city)\b", re.I)
+BROADER = re.compile(r"\b(nation|national|country|world|every|millions|state|states|border|export|"
+                     r"medicine|patients|children|farmers|soldiers|industry|economy|scientists)\b", re.I)
+
+
+def stranger(entry):
+    """(passes, reason) for the stranger test. A reason is always written, pass or fail."""
+    lands = (entry.get("lands") or "").strip()
+    outcome = (entry.get("outcome") or "") + " " + (entry.get("chain") or "")
+    title = (entry.get("title") or "")
+    if BROADER.search(outcome) or BROADER.search(title):
+        return True, "the outcome reaches past its own city: %s" % (outcome.strip()[:70] or title[:70])
+    if LOCAL_ONLY.search(title) and lands.lower() in ("a system", ""):
+        return False, ("reads as a local story: it lands on %s and nothing in the outcome reaches a "
+                       "stranger" % (lands or "no one named"))
+    return True, "lands on %s" % (lands or "nothing named, which is worth a second look")
+
+
+def check():
+    bad = 0
+    for r in rows(REGISTER):
+        ok, why = stranger(r)
+        if not ok:
+            bad += 1
+            print("%2s. WAIT  %-52s %s" % (r.get("n"), (r.get("title") or "")[:52], why))
+    print("\n%d of %d entries wait on the stranger test" % (bad, len(rows(REGISTER))), file=sys.stderr)
+    return 0
+
+
 def main():
     args = sys.argv[1:]
     cmd = args[0] if args else "list"
+    if cmd == "check":
+        return check()
     if cmd == "myths":
         for m in rows(MYTHS):
             print("%2s. %s\n    never use: %s" % (m.get("n"), m.get("reason_one_line"), m.get("claim_never_to_use")))

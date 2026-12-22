@@ -387,7 +387,56 @@ def precheck(seed):
     return problems
 
 
-def writer_prompt(seed, feedback=None):
+HOOK_DEVICES = (("contradiction", "a contradiction of what people assume"),
+                ("wrong number", "a number that sounds wrong"),
+                ("question", "an unanswered question"))
+
+
+def choose_hook(seed):
+    """Three openings for one story, one per device, then the rule picks.
+
+    The owner's ask, 22 Dec 2026: the writer proposes three, the critic picks against the hook rule,
+    and the two that lost are logged so a month of them says which device actually wins. One call
+    returns all three, so this costs one extra writer call and not three.
+
+    The pick here is the rule, in the owner's own order of evidence - a contradiction held, a wrong
+    number held, a plain question is what the failed openings were - and not a model's taste. That is
+    a deliberate limit: a model call per pick is a cost and a coin flip, and the rule is checkable.
+    """
+    ask = ("Write three opening lines for this story, one for each device, and nothing else. One line "
+           "each, in this order: 1. a contradiction of what people assume. 2. a number that sounds "
+           "wrong. 3. an unanswered question. Five to nine words each. Use only what the numbered "
+           "facts support; invent no number, name or date.")
+    try:
+        lines = ask_model(seed, feedback=ask)
+    except SystemExit:
+        raise
+    except Exception as exc:                      # noqa: BLE001 - a candidate pass must never stop a draft
+        print("hook candidates skipped: %s" % type(exc).__name__)
+        return None, None
+    if not isinstance(lines, list) or not lines:
+        return None, None
+    rows, chosen = [], None
+    for i, (device, _why) in enumerate(HOOK_DEVICES):
+        line = (lines[i] if i < len(lines) else "").strip()
+        problems = CL.hook_problems(line, seed.get("title", "")) if line else ["missing"]
+        rows.append({"device": device, "line": line, "problems": problems})
+        if chosen is None and line and not problems:
+            chosen = line
+    record = {"at": datetime.datetime.now().isoformat(timespec="seconds"),
+              "episode": (seed.get("slug") or seed.get("title_main") or ""),
+              "candidates": rows, "chosen": chosen,
+              "why": "the first device whose line passes the hook rule, in the owner's order" if chosen
+                     else "no candidate passed the rule; the writer drafts without a fixed opening"}
+    try:
+        with open(os.path.join(ROOT, "content", "hook_candidates.jsonl"), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+    except OSError as exc:
+        print("hook candidates not logged: %s" % exc)
+    return chosen, record
+
+
+def writer_prompt(seed, feedback=None, hook=None):
     """The exact prompt the writer gets: the series SYSTEM, then the facts and the ask.
 
     Kept separate from the call so a measurement (tools/burn_probe.py) can send the same words to
@@ -405,6 +454,8 @@ def writer_prompt(seed, feedback=None):
         user += ("\n\nSourced change to build around (check against the numbered facts): "
                  "Before: %s After: %s Elapsed: %s" %
                  (change.get("before", ""), change.get("after", ""), change.get("duration", "")))
+    if hook:
+        user += ("\n\nOpen with exactly this line, word for word: %s" % hook)
     if feedback:
         user += (
             "\n\nThe previous draft failed these checks: %s\nRewrite all %d or %d lines and fix every "
@@ -557,7 +608,7 @@ def documented_change(seed):
     return ""
 
 
-def ask_model(seed, feedback=None):
+def ask_model(seed, feedback=None, hook=None):
     fake = os.environ.get("FAKE_LINES")
     if fake:
         return load(fake)
@@ -569,7 +620,7 @@ def ask_model(seed, feedback=None):
     text = usage = None
     for provider, model, fn in chain:
         try:
-            text, usage = fn(*writer_prompt(seed, feedback))
+            text, usage = fn(*writer_prompt(seed, feedback, hook))
         except urllib.error.HTTPError as e:
             if e.code in (429, 503):
                 # A per-minute token limit is a wait, not a reason to lose the episode: Groq allows
@@ -581,7 +632,7 @@ def ask_model(seed, feedback=None):
                     time.sleep(pause)
                     waited += pause
                     try:
-                        text, usage = fn(*writer_prompt(seed, feedback))
+                        text, usage = fn(*writer_prompt(seed, feedback, hook))
                         break
                     except urllib.error.HTTPError as again:
                         if again.code not in (429, 503):
@@ -831,6 +882,29 @@ def check_lines(seed, lines):
             bad.append("line %d claims a magnitude in words, not backed by a fact: %s" % (i + 1, line))
         if len(line) > 130:
             bad.append("line %d is %d characters, too long for one subtitle" % (i + 1, len(line)))
+    # 2. The number ceiling (owner, 22 Dec 2026): at most two numbers that measure something, and a
+    # date or a year is not one of them. A number that only reports a size belongs to the spec sheet,
+    # and the consequence stays in the line instead.
+    measures = []
+    for i, line in enumerate(lines):
+        for m in NUM.findall(line):
+            if YEAR.fullmatch(m.strip()):
+                continue                       # a year is a date, not a measurement
+            measures.append((i + 1, m))
+    if len(measures) > 2:
+        bad.append("the script carries %d measurements (%s); the ceiling is two, and a date is not a "
+                   "measurement" % (len(measures), ", ".join("%s on line %d" % (m, i) for i, m in measures[:4])))
+    # 3. The loop (owner, 22 Dec 2026): the last line points back at the hook, so the video closes on
+    # the question it opened and a replay is the natural next move. Not a summary, not a wrap-up.
+    if len(lines) >= 3:
+        stop = {"the", "a", "an", "of", "and", "in", "on", "at", "to", "for", "is", "was", "its",
+                "this", "that", "with", "from", "by", "it", "he", "she", "they", "had", "has", "have"}
+        def content(s):
+            return {w.lower().strip(".,:;!?\u2014-") for w in s.split()} - stop
+        shared = content(lines[0]) & content(lines[-1])
+        if len(shared) < 2:
+            bad.append("the last line does not return to the hook: line 1 and the last line share %s"
+                       % (", ".join(sorted(shared)) if shared else "no words"))
     total = sum(len(x) for x in lines)
     if not CL.SHAPE["chars"][0] <= total <= CL.SHAPE["chars"][1]:
         bad.append("script is %d characters, the gate needs %d to %d" % (total, CL.SHAPE["chars"][0], CL.SHAPE["chars"][1]))
@@ -861,6 +935,10 @@ def numeric_facts(seed):
 
 def build_scenes(seed, lines, photo_dir=None):
     photos = seed["photos"]
+    # The opening frame is the closest, strangest image in the set, not the wide establishing shot
+    # (owner, 22 Dec 2026). A seed marks one with shot: "detail" and it goes first; without a mark the
+    # ranking below decides, so nothing changes for the episodes that never carried the field.
+    detail_files = {p["file"] for p in photos if str(p.get("shot") or "").lower() == "detail"}
     # Rank the photographs before anything is placed: the strongest image goes first, not the
     # first row of the set, and each picture carries the crop that takes off a paper edge.
     if photo_dir and os.path.isdir(photo_dir):
@@ -871,6 +949,9 @@ def build_scenes(seed, lines, photo_dir=None):
                 photos = ranked
         except Exception as exc:
             print("shot ranking skipped: %s" % exc)
+    if detail_files:
+        photos = ([p for p in photos if p["file"] in detail_files]
+                  + [p for p in photos if p["file"] not in detail_files])
     overlays = seed.get("overlays") or {}
     nums = numeric_facts(seed)
     scenes = []
@@ -957,8 +1038,11 @@ def main():
     lines = None
     bad = []
     feedback = None
+    hook, _record = choose_hook(seed) if not os.environ.get("FAKE_LINES") else (None, None)
+    if hook:
+        print("opening chosen from three candidates: %s" % hook)
     for attempt in range(1, 5):
-        lines = ask_model(seed, feedback)
+        lines = ask_model(seed, feedback, hook)
         bad = check_lines(seed, lines)
         if not bad:
             break

@@ -140,6 +140,8 @@ WEIGHT = {
     "model:off_angle": (10, 30),
     "model:flat": (8, 24),
     "model:hook": (10, 30),
+    "model:loop": (8, 24),
+    "model:numbers": (6, 18),
     "model:language": (5, 15),
     "model:pronunciation": (5, 10),
     "pronunciation": (5, 10),
@@ -172,6 +174,12 @@ SYSTEM = (
     "changes the journey, this was a difficult challenge, the metro has started), when it asks what the "
     "viewer knows (did you know), when it carries a superlative, a date or a hype word (miracle, wonder, "
     "challenge), or when it says what the title already said. Flag it once, on line 1.\n"
+    "  loop        the last line does not return to the opening. The video is built to loop: the final "
+    "spoken line points back at the question or the contradiction in line 1, so a replay is the natural "
+    "next move. A closing summary, a recap or a wrap-up tone is this verdict. Flag it on the last line.\n"
+    "  numbers     more than two numbers that measure something, or a number that only reports a size "
+    "where the consequence was the point. A date or a year is not a measurement and does not count. "
+    "Flag it on the line that carries the extra figure.\n"
     "  off_angle   the script informs about the subject but never delivers the brief's angle: the one "
     "surprising or human thing and why a stranger should care. A script about a bridge's numbers when the "
     "angle is the villages that were cut off is off_angle. Judge this once for the whole script, on the "
