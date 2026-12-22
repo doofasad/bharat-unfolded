@@ -91,14 +91,19 @@ def _camera_and_sound(i, k, n_cuts, line, job):
     return ("whip_pan_right" if (i + k) % 2 == 0 else "whip_pan_left", "whoosh" if k == 0 else "none")
 
 
+WORD_NUMS = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "hundred", "thousand", "million")
+
+
 def _mode_for(idx, total_lines, line):
     if idx == 0 or idx == total_lines - 1:
         return "clean_archival"
     low = line.lower()
     if len(YEAR_RE.findall(line)) >= 2:
         return "svg_timeline"
-    if NUM_RE.search(line) or "percent" in low or "century" in low:
+    if NUM_RE.search(line) or "percent" in low or "century" in low or any(re.search(r"\b%s\b" % w, low) for w in WORD_NUMS):
         return "paper_quote"
+    if idx % 2 == 1:
+        return "paper_cutout"
     return "clean_archival"
 
 

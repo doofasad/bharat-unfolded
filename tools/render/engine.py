@@ -95,6 +95,21 @@ def kb_cam(im,t,preset,punch=0.0):
     iw,ih=im.size; base=min(iw/W,ih/H); cw,ch=W*base/z,H*base/z
     x0=min(max(fx*iw-cw/2,0),iw-cw); y0=min(max(fy*ih-ch/2,0),ih-ch)
     return im.crop((int(x0),int(y0),int(x0+cw),int(y0+ch))).resize((W,H),Image.BILINEAR)
+def paper_cutout(im,t):
+    from PIL import ImageFilter
+    bg=kb_cam(im,0.5,"slow_creep").resize((W//4,H//4),Image.BILINEAR).filter(ImageFilter.GaussianBlur(14)).resize((W,H),Image.BILINEAR).convert("RGBA")
+    bg=Image.alpha_composite(bg,Image.new("RGBA",(W,H),(10,12,16,175)))
+    iw,ih=im.size; sc=min(px(820)/iw,px(660)/ih)*(1.0+0.03*t)
+    pw,ph=int(iw*sc),int(ih*sc)
+    card=im.resize((pw,ph),Image.BILINEAR).convert("RGBA")
+    pad=px(18)
+    mat=Image.new("RGBA",(pw+pad*2,ph+pad*2),(242,232,210,255))
+    mat.paste(card,(pad,pad))
+    ang=-1.8+3.6*ease_io(t)
+    rot=mat.rotate(ang,resample=Image.BILINEAR,expand=True)
+    x0=(W-px(40)-rot.width)//2; y0=px(560)-rot.height//2+int(px(12)*(0.5-t))
+    bg.alpha_composite(rot,(max(px(20),x0),max(px(180),y0)))
+    return bg
 def kb(im,t,z0,z1,fx,fy,tx,ty):
     iw,ih=im.size; base=min(iw/W,ih/H); cw,ch=W*base,H*base
     z=z0+(z1-z0)*t; cw/=z; ch/=z
@@ -241,7 +256,10 @@ for fr in range(n):
         punch=0.055*(1.0-ease(min(1.0,(t-acc)/0.20))) if sb.get("punch") else 0.0
         src=_sb_cache.get(sb.get("photo"),im0)
         light=sb.get("light",light)
-        im=kb_cam(src,t_loc,sb.get("motion","push_in"),punch=punch).convert("RGBA")
+        if sb.get("paper_cutout") or sc.get("visual_mode")=="paper_cutout":
+            im=paper_cutout(src,t_loc)
+        else:
+            im=kb_cam(src,t_loc,sb.get("motion","push_in"),punch=punch).convert("RGBA")
     else:
         seg=int(t//3)
         _ALT=[{"z0":1.12,"z1":1.12,"fx":0.25,"fy":0.5,"tx":0.75,"ty":0.5},
