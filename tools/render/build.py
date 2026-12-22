@@ -59,6 +59,7 @@ SR = 48000
 _total = sum(D)
 _sfx = _np.zeros(int(_total * SR) + SR, dtype=_np.float32)
 _drops = []
+_cue_n = 0
 _rng = _np.random.default_rng(7)          # the same episode sounds the same twice
 _t = 0.0
 for _i, (_sc, _d) in enumerate(zip(SC, D)):
@@ -74,12 +75,14 @@ for _i, (_sc, _d) in enumerate(zip(SC, D)):
                 _tt = _np.linspace(0, 0.22, _n, dtype=_np.float32)
                 _f = 75.0 - 40.0 * (_tt / 0.22)
                 _sfx[_i0:_i0 + _n] += _np.sin(2 * _np.pi * _np.cumsum(_f) / SR) * _np.exp(-14.0 * _tt) * 0.22
+                _cue_n += 1
             elif _k == 0:
                 _n = int(0.26 * SR)        # a scene change gets the whoosh
                 _env = _np.sin(_np.pi * _np.linspace(0, 1, _n)) ** 2
                 _soft = _np.convolve(_rng.standard_normal(_n).astype(_np.float32),
                                      _np.ones(45, dtype=_np.float32) / 45.0, mode="same")
                 _sfx[_i0:_i0 + _n] += _soft * _env * 0.16
+                _cue_n += 1
         _bt += _bd
     if _i == len(SC) - 1:
         _drops.append((_t, min(_total, _t + _d)))   # the bed drops under the closing beat
@@ -100,5 +103,5 @@ fc = ["[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[v]",
 cmd += ["-filter_complex", ";".join(fc), "-map", "0:v", "-map", "[a]",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", f"{_total:.3f}", os.path.join(d, "final.mp4")]
 subprocess.run(cmd, check=True)
-print("cues:", sum(1 for _ in _drops), "music drop(s)")
+print("sound:", _cue_n, "cue(s),", len(_drops), "music drop(s)")
 print("final.mp4 ok", round(sum(D),2), "s")
