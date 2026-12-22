@@ -27,6 +27,26 @@ _W,_H=SP.size(meta); _K=SP.scale_of(meta)
 if (v["width"], v["height"]) != (_W, _H): bad.append(f"size {v['width']}x{v['height']}, expected {_W}x{_H}")
 vd, ad = float(v["duration"]), float(a["duration"])
 if abs(vd - ad) > 0.15: bad.append(f"a/v duration mismatch {vd:.2f} vs {ad:.2f}")
+# Audio health. Until 22 Dec 2026 the only audio check compared durations, so a silent mix, a mix
+# clipped into the limiter, or a file whose narration had died would pass every gate (audit finding
+# 7). volumedetect is one cheap pass over the finished file and it reads what a viewer would hear.
+try:
+    _vol = subprocess.run(["ffmpeg", "-v", "info", "-i", f, "-vn", "-af", "volumedetect", "-f", "null", "-"],
+                          capture_output=True, text=True, timeout=120).stderr
+    _mean = _max = None
+    for _line in _vol.splitlines():
+        if "mean_volume:" in _line:
+            _mean = float(_line.split("mean_volume:")[1].split("dB")[0])
+        elif "max_volume:" in _line:
+            _max = float(_line.split("max_volume:")[1].split("dB")[0])
+    if _mean is None or _max is None:
+        bad.append("the audio could not be measured")
+    else:
+        if _mean < -45: bad.append("the mix is silent: mean volume %.1f dB" % _mean)
+        if _max > -0.1: bad.append("the mix clips: peak %.1f dB, nothing left for the encoder" % _max)
+        if _max < -20: bad.append("the mix is very quiet: peak %.1f dB" % _max)
+except subprocess.TimeoutExpired:
+    bad.append("measuring the audio timed out")
 # The band is the owner's, 22 Dec 2026: 45 seconds is the target, 30 to 55 is accepted, and it comes
 # from channel_locale.SHAPE like every other shape number. It is a hard gate, not a note: two episodes
 # reached the channel under the old band (65 at 15.7 s, 43 at 34 s, 25 at 29 s on 19 Dec 2026) because

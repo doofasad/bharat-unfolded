@@ -220,6 +220,22 @@ for i, line in enumerate(narr):
 # synthesis uses the channel's own pace of 1.0, so nothing corrected it. The correction is computed
 # from the narration total rather than fixed, so it holds whatever voice is behind it, and it is
 # recorded so a file can always be traced back to the pace that made it.
+def assert_band(durs, narration_only=True):
+    """The episode's length is known the moment the voice is done, so it is checked here.
+
+    Before this, the only length check was in the quality gate, after the voice, the render, the
+    overlays and the assembly had all been paid for. A script that voices to 62 seconds is a script
+    that cannot post, and finding that out three stages later is the expensive way (audit finding 12,
+    22 Dec 2026).
+    """
+    lo, hi = CL.SHAPE["seconds"]
+    total = sum(durs)
+    if not lo <= total <= hi:
+        raise SystemExit("FAIL: the narration runs %.1fs; the channel's band is %d to %d s. The script "
+                         "is the thing to fix, not the band." % (total, lo, hi))
+    print("band: narration %.1fs, inside %d to %d s" % (total, lo, hi))
+
+
 def pace_correct(entries, durs, out):
     """Bring the narration into the channel's band. Returns the factor applied, or 1.0."""
     lo, hi = CL.SHAPE["seconds"]
@@ -255,6 +271,7 @@ if CL.EN:
     if os.path.exists(stale_card):
         os.remove(stale_card)
         print("end card: removed the stale Hindi outro segment")
+    assert_band(durs)
     man["segments"] = entries
     man["voice"] = dict(VOICE_USED, speaker=(KOKORO_VOICE if VOICE_USED["provider"] == "kokoro"
                                              else CL.VOICE["speaker"]))
@@ -280,6 +297,7 @@ dd = dur(card); durs.append(dd)
 entries.append({"text": CLOSER, "duration": round(dd, 3), "kind": "end_card", "audio": OUTRO,
                 "sha256": sha(card)})
 
+assert_band(durs[:-1] if entries and entries[-1].get("kind") == "end_card" else durs)
 man["segments"] = entries
 man["voice"] = dict(VOICE_USED, speaker=(KOKORO_VOICE if VOICE_USED["provider"] == "kokoro"
                                          else CL.VOICE["speaker"]))

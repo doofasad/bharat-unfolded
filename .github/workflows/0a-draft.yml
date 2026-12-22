@@ -75,6 +75,33 @@ jobs:
             4) echo 'No proposed episode with a usable seed packet.' >> "$GITHUB_STEP_SUMMARY" ;;
             *) exit "$rc" ;;
           esac
+      - name: Check the seed before the writer is paid
+        # Every fact in a seed names its sources and every photograph names its Commons page, and both
+        # were being checked after the writer, the reviewer and up to two revise runs had spent Gemini
+        # calls (audit findings 10 and 11, 22 Dec 2026). A subject whose sources are gone or whose
+        # photographs cannot fill a frame is blocked here with its reason, and nothing is written.
+        if: steps.pick.outputs.episode != ''
+        env:
+          EP: ${{ steps.pick.outputs.episode }}
+        run: |
+          set -euo pipefail
+          SEED="content/topics/${EP##*/}.json"
+          if [ ! -f "$SEED" ]; then echo "No seed packet for $EP." >> "$GITHUB_STEP_SUMMARY"; echo "episode=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo preflight > "$RUNNER_TEMP/gate"
+          rc=0
+          OUT="$(python3 tools/seed_preflight.py "$SEED" 2>&1)" || rc=$?
+          printf '%s\n' "$OUT" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" -ne 0 ]; then
+            WHY="$(printf '%s\n' "$OUT" | grep -m1 '^FAIL:' | sed 's/^FAIL: *//')"
+            [ -n "$WHY" ] || WHY="the seed packet does not survive its preflight"
+            python3 tools/episode_state.py block "$EP" "$WHY" proposed || true
+            if [ -n "$(git status --porcelain -- content/queue.json)" ]; then
+              git add content/queue.json
+              bash tools/persist_git.sh 'seeds: block a subject that fails the preflight' \
+                || echo 'Preflight block not pushed this run.' >> "$GITHUB_STEP_SUMMARY"
+            fi
+            echo "episode=" >> "$GITHUB_OUTPUT"
+          fi
       - name: Write with Gemini
         if: steps.pick.outputs.episode != ''
         env:
@@ -114,6 +141,18 @@ jobs:
           set -euo pipefail
           echo validate > "$RUNNER_TEMP/gate"
           python3 tools/validate.py "$EP"
+          # A misspelt word or a name retyped from memory would publish in his own language, so a
+          # draft that fails this never reaches the reviewer, let alone voice or render. It used to
+          # run after the reviewer, which meant paying a Gemini review to be told about a typo
+          # (audit finding 10, 22 Dec 2026). Hard fail, not a warning.
+          echo spell > "$RUNNER_TEMP/gate"
+          # The refusals go into the step summary as well as the log: the gate has been blocking
+          # since 14 Dec 2026 and there was no durable record of what it caught, so a wrong catch
+          # looked exactly like a clean draft.
+          python3 tools/spell_check.py "$EP" --hard || {
+            tail -n 3 content/spell_refusals.jsonl >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+            exit 1
+          }
           echo review > "$RUNNER_TEMP/gate"
           for attempt in 1 2 3; do
             rc=0
@@ -137,18 +176,6 @@ jobs:
           python3 tools/fetch_photos.py "$EP" || rc=$?
           if [ "$rc" -eq 75 ]; then echo infrastructure > "$RUNNER_TEMP/gate"; exit "$rc"; fi
           [ "$rc" -eq 0 ] || exit "$rc"
-          # A misspelt word or a name retyped from memory would publish in his own language, so a
-          # draft that fails this never reaches voice or render. Hard fail, not a warning: this is
-          # the operating instruction from main on 14 Dec 2026, not a request from the channel's
-          # owner, who has not seen the check.
-          echo spell > "$RUNNER_TEMP/gate"
-          # The refusals go into the step summary as well as the log: the gate has been blocking
-          # since 14 Dec 2026 and there was no durable record of what it caught, so a wrong catch
-          # looked exactly like a clean draft.
-          python3 tools/spell_check.py "$EP" --hard || {
-            tail -n 3 content/spell_refusals.jsonl >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
-            exit 1
-          }
           # The accepted rewrite, if any, is what the reviewed SHA binds.
           bash tools/checkpoint.sh "$EP" reviewed
       - name: Shadow run of the taste generator and critic beside the reviewer
