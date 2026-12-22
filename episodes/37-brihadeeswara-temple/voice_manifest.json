@@ -9,55 +9,55 @@
  "segments": [
   {
    "text": "तंजौर का यह विशाल शिखर बिना आधुनिक मशीनों के खड़ा हुआ है",
-   "duration": 3.789,
+   "duration": 3.913,
    "kind": "narration",
-   "sha256": "1ce14633933b95755ef1af3eca7b51c7e0f712e32381695e512d4d3f6049b721"
+   "sha256": "38d938b9229e51485c3537d56ef24fdaddb258dde7f58395e902f9c410546399"
   },
   {
    "text": "इस ऐतिहासिक बृहदीश्वर मंदिर का निर्माण राजा राजा चोला I ने कराया",
-   "duration": 4.534,
+   "duration": 5.192,
    "kind": "narration",
-   "sha256": "144af2c76ab3e5d8d29b6e19b02029920b13e08ac37bc027e08db17e52360e4f"
+   "sha256": "b3e8ca85097e6433faa32f08e467c097c51b3fa8eb8fc1a4eaf8da983527e274"
   },
   {
    "text": "इस मंदिर का निर्माण 1003 से 1010 के बीच पूरा किया गया था",
-   "duration": 4.147,
+   "duration": 3.913,
    "kind": "narration",
-   "sha256": "041f0a857686ea3eebbdbc0babfc4d21274303d7de2030eade0086bd7382909f"
+   "sha256": "8ee45b9e7b538cfb9c2e5f9d0bc18ac10042b2419f9a1de4ce2c249a305506b1"
   },
   {
    "text": "इसकी पिरामिड जैसी संरचना में कुल 13 storeys बनाई गई हैं",
-   "duration": 3.776,
+   "duration": 3.842,
    "kind": "narration",
-   "sha256": "11b4015d3c36deb9ea13f7fc57c8fdd9cd5e82881645e2834ee583979f3b28b7"
+   "sha256": "5bc5cd3fdd002047b114b459198c0095ed52bfb221635a4d17dd08d9463f3976"
   },
   {
    "text": "इसकी वास्तुकला की भव्यता देखने वालों को हैरान कर देती है",
-   "duration": 3.413,
+   "duration": 3.346,
    "kind": "narration",
-   "sha256": "eaa5462e4b910481d1bf4fbc2c249161f3ba32c0bbbc6fef54b45f566ca773e4"
+   "sha256": "1163223e5d1a699161371e9931fc48c5020e500209c233b2db7e6b2bfbaa76af"
   },
   {
    "text": "इसका अष्टकोणीय sikhara एक ही 80 tons के granite block पर टिका है",
-   "duration": 4.808,
+   "duration": 4.316,
    "kind": "narration",
-   "sha256": "332b2084f136d95218248d2d359605a4d102158892eb6c489214a45a38ee3370"
+   "sha256": "eb7b4017f48f93055939373a8f8f48d0048e001878500b1aa581cc468122e4cf"
   },
   {
    "text": "बिना आधुनिक तकनीक के इतने भारी पत्थर को ऊपर पहुँचाना कमाल था",
-   "duration": 3.581,
+   "duration": 4.716,
    "kind": "narration",
-   "sha256": "fb0616832ee5d0c2e5665d37c6b75842802f110fafeacddd5c5afca8ec2045b5"
+   "sha256": "72857c0a79c419af1b5bb03750493287afeb9ae5c0364647e594d028315d10e6"
   },
   {
    "text": "अपनी अनूठी engineering के कारण यह 1987 में UNESCO World Heritage List में शामिल हुआ",
-   "duration": 6.466,
+   "duration": 5.274,
    "kind": "narration",
-   "sha256": "f6a14402b3fe5c0a29555dc3cbe1417fb53d1a747d8856aa01d6dcfd1071d17e"
+   "sha256": "9b143acbe26c717042f99247a62cee6642baaa044dd4f73340506d7a22ee536b"
   }
  ],
  "voice": {
-  "provider": null,
+  "provider": "sarvam",
   "why": null,
   "speaker": "shubh_enhi_ads"
  }
