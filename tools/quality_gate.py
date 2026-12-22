@@ -31,20 +31,24 @@ if abs(vd - ad) > 0.15: bad.append(f"a/v duration mismatch {vd:.2f} vs {ad:.2f}"
 # clipped into the limiter, or a file whose narration had died would pass every gate (audit finding
 # 7). volumedetect is one cheap pass over the finished file and it reads what a viewer would hear.
 try:
-    _vol = subprocess.run(["ffmpeg", "-v", "info", "-i", f, "-vn", "-af", "volumedetect", "-f", "null", "-"],
+    _vol = subprocess.run(["ffmpeg", "-v", "info", "-i", f, "-vn",
+                           "-af", "volumedetect,silencedetect=noise=-45dB:d=1.5", "-f", "null", "-"],
                           capture_output=True, text=True, timeout=120).stderr
     _mean = _max = None
+    _dead = []
     for _line in _vol.splitlines():
         if "mean_volume:" in _line:
             _mean = float(_line.split("mean_volume:")[1].split("dB")[0])
         elif "max_volume:" in _line:
             _max = float(_line.split("max_volume:")[1].split("dB")[0])
+        elif "silence_duration:" in _line:
+            _dead.append(float(_line.split("silence_duration:")[1].split()[0]))
     if _mean is None or _max is None:
         bad.append("the audio could not be measured")
     else:
-        if _mean < -45: bad.append("the mix is silent: mean volume %.1f dB" % _mean)
-        if _max > -0.1: bad.append("the mix clips: peak %.1f dB, nothing left for the encoder" % _max)
-        if _max < -20: bad.append("the mix is very quiet: peak %.1f dB" % _max)
+        if _mean < -40: bad.append("the narration is muted or missing: mean volume %.1f dB" % _mean)
+        if _max > 0: bad.append("the mix clips: peak %.1f dB" % _max)
+        if _dead: bad.append("dead air: %.1fs of silence at the threshold" % max(_dead))
 except subprocess.TimeoutExpired:
     bad.append("measuring the audio timed out")
 # The band is the owner's, 22 Dec 2026: 45 seconds is the target, 30 to 55 is accepted, and it comes

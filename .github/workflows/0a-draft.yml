@@ -102,6 +102,34 @@ jobs:
             fi
             echo "episode=" >> "$GITHUB_OUTPUT"
           fi
+      - name: Check the sources and fetch the photographs before the writer is paid
+        # verify_sources.py and fetch_photos.py used to run after the writer, the reviewer and up to
+        # two revise runs, so a dead URL or a photograph that cannot fill a frame was found at the far
+        # end of the draft, after the Gemini calls (audit findings 10 and 11, 22 Dec 2026). Both read
+        # episodes/<slug>/meta.json, which the writer normally writes, so the part they need is
+        # written from the seed packet first; the writer then replaces it with the same facts and the
+        # same photographs, so nothing is checked twice and nothing is fetched that the episode does
+        # not name.
+        if: steps.pick.outputs.episode != ''
+        env:
+          EP: ${{ steps.pick.outputs.episode }}
+        run: |
+          set -euo pipefail
+          SEED="content/topics/${EP##*/}.json"
+          if [ ! -f "$SEED" ]; then
+            echo "No seed packet for $EP; nothing to check this run." >> "$GITHUB_STEP_SUMMARY"
+            echo "episode=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python3 tools/seed_meta.py "$SEED" "$EP"
+          echo sources > "$RUNNER_TEMP/gate"
+          python3 tools/verify_sources.py "$EP"
+          echo photos > "$RUNNER_TEMP/gate"
+          rc=0
+          python3 tools/fetch_photos.py "$EP" || rc=$?
+          if [ "$rc" -eq 75 ]; then echo infrastructure > "$RUNNER_TEMP/gate"; exit "$rc"; fi
+          [ "$rc" -eq 0 ] || exit "$rc"
+
       - name: Write with Gemini
         if: steps.pick.outputs.episode != ''
         env:
@@ -169,13 +197,7 @@ jobs:
               *) exit "$rc" ;;
             esac
           done
-          echo sources > "$RUNNER_TEMP/gate"
-          python3 tools/verify_sources.py "$EP"
-          echo photos > "$RUNNER_TEMP/gate"
-          rc=0
-          python3 tools/fetch_photos.py "$EP" || rc=$?
-          if [ "$rc" -eq 75 ]; then echo infrastructure > "$RUNNER_TEMP/gate"; exit "$rc"; fi
-          [ "$rc" -eq 0 ] || exit "$rc"
+          # Sources and photographs were checked before the writer ran; nothing to redo here.
           # The accepted rewrite, if any, is what the reviewed SHA binds.
           bash tools/checkpoint.sh "$EP" reviewed
       - name: Shadow run of the taste generator and critic beside the reviewer

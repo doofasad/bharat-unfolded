@@ -12,9 +12,11 @@ import urllib.request
 # Share-alike is allowed from 18 Dec 2026 on the owner's words: use the photograph with credits,
 # never drop it. The credit and licence URL go into the description.
 ALLOW = re.compile(r"^(CC0|CC BY|Public domain|GODL)", re.I)
-# A vertical 1080x1920 frame needs at least this many pixels on the short side before the crop; below
-# it the photograph is upscaled and reads as mush on a phone.
-MIN_SHORT_SIDE = 1080
+# The smallest photograph worth downloading. THUMB below is 1600, so a 3:2 landscape arrives at
+# 1600x1066 and a 16:9 at 1600x900; both are sharp enough for a two-second Ken Burns crop. The number
+# was 1080 for a few hours on 22 Dec 2026, which would have refused almost every landscape in the
+# library. 640 is the same line tools/shot_rank.py draws, so the fetcher and the gate now agree.
+MIN_SHORT_SIDE = 640
 UA = {"User-Agent": "bharat-unfolded-pipeline/1.0"}
 THUMB = 1600  # Wikimedia asks for a listed thumbnail size rather than the full original
 

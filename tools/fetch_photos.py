@@ -74,15 +74,12 @@ for ph in meta["photos"]:
     # a vertical frame, a border on an edge), and each one was only discovered after a voice and a
     # render had been spent. A crop the scene plan records is checked later, at the pick and at the
     # gate, because the crop is not known until the scene plan exists.
-    try:
-        import shot_rank
-        _r = shot_rank.analyse(dest)
-        if not _r.get("usable"):
-            os.remove(dest)
-            bad.append("%s: %s" % (ph["file"], "; ".join(_r.get("why") or ["unusable"])))
-            continue
-    except ImportError:
-        pass
+    import shot_rank
+    _r = shot_rank.analyse(dest)
+    if not _r.get("usable"):
+        os.remove(dest)
+        bad.append("%s: %s" % (ph["file"], "; ".join(_r.get("why") or ["unusable"])))
+        continue
     sha = hashlib.sha256(open(dest, "rb").read()).hexdigest()
     rec.append({"file": ph["file"], "quality": is_quality(urllib.parse.unquote(title)),
         "file_url": url, "commons_page": page, "creator": artist,
