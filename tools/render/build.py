@@ -47,10 +47,44 @@ vl = os.path.join(B, "vlist.txt"); open(vl, "w").write("".join(f"file '{p}'\n" f
 subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",vl,"-c","copy",voice.replace(".wav","_raw.wav")], check=True)
 subprocess.run(["ffmpeg","-y","-v","error","-i",voice.replace(".wav","_raw.wav"),"-af","apad","-t",str(sum(D)),voice], check=True)
 music = os.path.join(ROOT, "assets", "music.mp3")
-subprocess.run(["ffmpeg","-y","-v","error","-i",os.path.join(B,"comp.mp4"),"-i",voice,"-i",music,
+import wave, numpy as np
+_sr = 48000; _tot_s = sum(D); _sfx = np.zeros(int(_tot_s * _sr) + _sr, dtype=np.float32)
+_drops = []
+_t0 = 0.0
+for _sc, _d in zip(SC, D):
+    _sbs = _sc.get("sub_beats") or [{"dur": _d, "sound_cue": _sc.get("sound_cue", "none")}]
+    _bt = _t0
+    for _sb in _sbs:
+        _cue = _sb.get("sound_cue", "none")
+        _bd = float(_sb.get("dur", _d))
+        if _cue == "music_drop":
+            _drops.append((_bt, min(_tot_s, _bt + _bd)))
+        elif _cue in ("whoosh", "low_hit"):
+            _i0 = int(_bt * _sr)
+            if _cue == "whoosh":
+                _n = int(0.26 * _sr)
+                if _i0 + _n < len(_sfx):
+                    _env = np.sin(np.pi * np.linspace(0, 1, _n)) ** 2
+                    _soft = np.convolve(np.random.randn(_n).astype(np.float32), np.ones(45, dtype=np.float32) / 45.0, mode="same")
+                    _sfx[_i0:_i0 + _n] += _soft * _env * 0.16
+            else:
+                _n = int(0.22 * _sr)
+                if _i0 + _n < len(_sfx):
+                    _tt = np.linspace(0, 0.22, _n, dtype=np.float32)
+                    _freq = 75.0 - 40.0 * (_tt / 0.22)
+                    _hit = np.sin(2 * np.pi * np.cumsum(_freq) / _sr) * np.exp(-14.0 * _tt)
+                    _sfx[_i0:_i0 + _n] += _hit * 0.22
+        _bt += _bd
+    _t0 += _d
+_sfx_wav = os.path.join(B, "sfx.wav")
+with wave.open(_sfx_wav, "wb") as _wf:
+    _wf.setnchannels(1); _wf.setsampwidth(2); _wf.setframerate(_sr)
+    _wf.writeframes(np.clip(_sfx[:int(_tot_s * _sr)] * 32767, -32767, 32767).astype(np.int16).tobytes())
+_duck = "".join(f",volume=enable='between(t,{a:.3f},{b:.3f})':volume=0.15" for a, b in _drops)
+subprocess.run(["ffmpeg","-y","-v","error","-i",os.path.join(B,"comp.mp4"),"-i",voice,"-i",music,"-i",_sfx_wav,
   # The narration is normalised to about -14 LUFS before the bed is mixed under it, which is the level
   # YouTube plays back at. Without it a quiet voice and a loud one land at different volumes, and the
   # music sits differently under each.
-  "-filter_complex",f"[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[2:a]volume=0.14,atrim=0:{sum(D):.3f}[m];[v][m]amix=inputs=2:duration=first:dropout_transition=0[a]",
+  "-filter_complex",f"[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[2:a]volume=0.14{_duck},atrim=0:{sum(D):.3f}[m];[3:a]volume=0.35[s];[v][m][s]amix=inputs=3:duration=first:dropout_transition=0[a]",
   "-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","160k","-t",str(sum(D)), os.path.join(d,"final.mp4")], check=True)
 print("final.mp4 ok", round(sum(D),2), "s")

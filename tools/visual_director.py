@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Visual Director: automated Shot List Maker for Bharat Unfolded.
 
-Assigns per-beat visual_mode, <=2.5s sub_beats, Dinoctor-inspired camera moves,
-lighting moods, and Chrome/GSAP overlays (paper_quote / svg_timeline) in scenes.json.
+Assigns per-beat dramatic job, visual_mode, asymmetric <=2.5s sub_beats,
+Dinoctor-inspired camera moves, lighting moods, sound cues, and Chrome/GSAP
+overlays (paper_quote / svg_timeline) in scenes.json.
 
 Usage: python3 tools/visual_director.py episodes/NN [--dry-run]
 """
@@ -17,6 +18,7 @@ NUM_RE = re.compile(r"\b\d[\d,.\-]*\b")
 YEAR_RE = re.compile(r"\b(?:1[5-9]\d\d|20\d\d)\b")
 SCALE_WORDS = ("tall", "high", "deep", "metres", "meters", "feet", "storeys", "floors", "tonnes", "tower", "above")
 TENSE_WORDS = ("killed", "died", "war", "danger", "disease", "epidemic", "storm", "flood", "crisis", "never")
+TURN_WORDS = ("but", "instead", "until", "on purpose", "immune", "wiped", "free", "changed", "actually")
 TECH_WORDS = ("satellite", "rocket", "sensor", "radar", "metro", "tunnel", "vaccine", "space", "orbit")
 DESERT_WORDS = ("desert", "rajasthan", "stepwell", "fort", "sand", "baori", "vav", "temple")
 
@@ -39,21 +41,54 @@ def _light_for(meta, line):
     return "neutral"
 
 
-def _camera_for(i, k, n_story, n_cuts, line, mode):
+def _job_for(i, n_story, line, mode):
     low = line.lower()
-    if i == 0 and k == 0:
-        return "crash_zoom"
-    if i == n_story - 1 and k == n_cuts - 1:
-        return "drift_out"
-    if any(w in low for w in SCALE_WORDS):
-        return "tilt_up" if k % 2 == 0 else "tilt_down"
-    if any(w in low for w in TENSE_WORDS):
-        return "slow_creep" if k == 0 else "pendulum"
+    if i == 0:
+        return "hook"
+    if i == n_story - 1:
+        return "loop_end"
     if mode in ("paper_quote", "svg_timeline"):
-        return "push_in"
+        return "proof"
+    if any(w in low for w in TURN_WORDS) or i == n_story - 2:
+        return "turn"
+    if any(w in low for w in TENSE_WORDS):
+        return "tension"
+    return "setup"
+
+
+def _split_durations(dur, job):
+    """Asymmetric 70/30 split on turn beats so the reveal snaps; even <=2.5s splits otherwise."""
+    if job == "turn" and dur > 2.2:
+        first = round(min(MAX_HOLD, dur * 0.68), 3)
+        rest = round(max(0.4, dur - first), 3)
+        if rest <= MAX_HOLD:
+            return [first, rest]
+    n_cuts = max(1, math.ceil(dur / MAX_HOLD))
+    base = round(dur / n_cuts, 3)
+    durs = [base] * n_cuts
+    durs[-1] = round(max(0.2, dur - base * (n_cuts - 1)), 3)
+    return durs
+
+
+def _camera_and_sound(i, k, n_cuts, line, job):
+    low = line.lower()
+    if job == "hook":
+        return ("crash_zoom", "low_hit") if k == 0 else ("whip_pan_left", "whoosh")
+    if job == "loop_end":
+        return ("drift_out", "none") if k == n_cuts - 1 else ("push_in", "whoosh")
+    if job == "turn":
+        if k == n_cuts - 1:
+            return ("snap_and_settle", "low_hit")
+        return ("slow_creep", "music_drop")
+    if job == "tension":
+        return ("slow_creep" if k == 0 else "pendulum", "music_drop" if k == 0 else "none")
+    if job == "proof":
+        return ("push_in", "whoosh" if k == 0 else "none")
+    if any(w in low for w in SCALE_WORDS):
+        return ("tilt_up" if k % 2 == 0 else "tilt_down", "whoosh" if k == 0 else "none")
     if "again" in low or "three" in low:
-        return "step_zoom"
-    return "whip_pan_right" if (i + k) % 2 == 0 else "whip_pan_left"
+        return ("step_zoom", "whoosh" if k == 0 else "none")
+    return ("whip_pan_right" if (i + k) % 2 == 0 else "whip_pan_left", "whoosh" if k == 0 else "none")
 
 
 def _mode_for(idx, total_lines, line):
@@ -87,24 +122,28 @@ def plan_episode(ep_dir):
         if mode == last_mode and mode in ("paper_quote", "svg_timeline"):
             mode = "clean_archival"
 
-        n_cuts = max(1, math.ceil(dur / MAX_HOLD))
-        cut_dur = round(dur / n_cuts, 3)
+        job = _job_for(i, n_story, script[i], mode)
+        beat_durs = _split_durations(dur, job)
+        n_cuts = len(beat_durs)
         sub_beats = []
-        for k in range(n_cuts):
+        for k, cut_dur in enumerate(beat_durs):
             ph = sc.get("photo") or (photos[(i + k) % len(photos)] if photos else None)
             if k > 0 and len(photos) > 1 and ph == last_photo:
                 ph = next((p for p in photos if p != last_photo), ph)
             if i == n_story - 1 and k == n_cuts - 1 and story_scenes:
                 ph = story_scenes[0].get("photo") or ph
+            cam, cue = _camera_and_sound(i, k, n_cuts, script[i], job)
             sub_beats.append({
                 "photo": ph,
                 "dur": cut_dur,
-                "motion": _camera_for(i, k, n_story, n_cuts, script[i], mode),
+                "motion": cam,
                 "light": _light_for(meta, script[i]),
+                "sound_cue": cue,
                 "punch": (i > 0 or k > 0),
             })
             last_photo = ph
 
+        sc["job"] = job
         sc["visual_mode"] = mode
         sc["light"] = _light_for(meta, script[i])
         sc["sub_beats"] = sub_beats
@@ -144,8 +183,8 @@ def main():
     for i, sc in enumerate(planned):
         if sc.get("end_card"):
             continue
-        cams = [b["motion"] for b in sc["sub_beats"]]
-        print("S%02d %-14s light=%-11s cams=%s" % (i, sc["visual_mode"], sc["light"], cams))
+        cams = ["%s(%s:%.1fs)" % (b["motion"], b["sound_cue"], b["dur"]) for b in sc["sub_beats"]]
+        print("S%02d job=%-8s %-14s %s" % (i, sc["job"], sc["visual_mode"], cams))
     if not dry:
         with open(os.path.join(ep_dir, "scenes.json"), "w", encoding="utf-8") as f:
             json.dump(planned, f, ensure_ascii=False, indent=1)
