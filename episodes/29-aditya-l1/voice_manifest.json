@@ -1,0 +1,64 @@
+{
+ "settings": {
+  "model": "bulbul:v4-flash",
+  "speaker": "shubh_enhi_ads",
+  "language": "en-IN",
+  "tempo": 1.0,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "बिना पलक झपकाए सूरज को देखने की यह एक अनोखी कोशिश है",
+   "duration": 10.654,
+   "kind": "narration",
+   "sha256": "7647b07b3af36828b3ad301510d4cb41d81a56745a41b2ef05138d11e4e2b2c4"
+  },
+  {
+   "text": "इसरो ने अंतरिक्ष में एक खास जगह पर अपनी नजर टिका दी है",
+   "duration": 13.354,
+   "kind": "narration",
+   "sha256": "82e1b4fe33aaaee510c2021d392a50a98d157a42ff4019181ae6a7755d9d7e19"
+  },
+  {
+   "text": "यह यान सूरज और धरती के बीच एक अदृश्य घेरे में खड़ा है",
+   "duration": 12.904,
+   "kind": "narration",
+   "sha256": "9a7461ba740e43cbbe05b79399693bd094e2d9bfdb25671caff727eb84b6c852"
+  },
+  {
+   "text": "इस मिशन के लिए वित्तीय वर्ष 2016-2017 में 3 crore का बजट तय हुआ",
+   "duration": 14.104,
+   "kind": "narration",
+   "sha256": "436601ee2dc68da7704d0f81b8958ce4d3df5f68cf7efe1638ff5d0dde312615"
+  },
+  {
+   "text": "ऊपर भेजने के लिए 44 meters लंबा शक्तिशाली रॉकेट तैयार हुआ",
+   "duration": 11.454,
+   "kind": "narration",
+   "sha256": "86312a6b575782696df46907656a3006863564ab420716ace9e3599db9d04780"
+  },
+  {
+   "text": "अंतरिक्ष में वैज्ञानिक उपकरणों को सुरक्षित रखना एक बड़ी चुनौती थी",
+   "duration": 13.079,
+   "kind": "narration",
+   "sha256": "181acdd1b5068f733f5ac8133ebbb9d698b8135578cc54beb4244cfd99e60415"
+  },
+  {
+   "text": "इसी वजह से इसके खास sensors को 6 meters की दूरी पर लगाया गया",
+   "duration": 11.404,
+   "kind": "narration",
+   "sha256": "b691a0d77f6eb9c89a4dd9ace040f285053505d6c6f7a1a910d407a1330093fe"
+  },
+  {
+   "text": "बिना किसी बाधा के यह यान लगातार सूरज की हर हरकत पर नजर रखता है",
+   "duration": 15.154,
+   "kind": "narration",
+   "sha256": "dc9eb943a8c0e4d215f0b5777ead2579f38a5ca8b87e0a600468d0f752803583"
+  }
+ ],
+ "voice": {
+  "provider": "kokoro",
+  "why": "forced by BU_VOICE=kokoro",
+  "speaker": "af_heart"
+ }
+}

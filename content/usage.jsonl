@@ -640,3 +640,11 @@
 {"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 64, "at": "2026-12-22T19:05:00+05:30"}
 {"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 60, "at": "2026-12-22T19:05:02+05:30"}
 {"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 83, "at": "2026-12-22T19:05:05+05:30"}
+{"kind": "tts", "provider": "kokoro", "model": "af_heart", "chars": 52, "at": "2026-12-22T19:55:17+05:30"}
+{"kind": "tts", "provider": "kokoro", "model": "af_heart", "chars": 54, "at": "2026-12-22T19:55:32+05:30"}
+{"kind": "tts", "provider": "kokoro", "model": "af_heart", "chars": 53, "at": "2026-12-22T19:55:46+05:30"}
+{"kind": "tts", "provider": "kokoro", "model": "af_heart", "chars": 63, "at": "2026-12-22T19:56:05+05:30"}
+{"kind": "tts", "provider": "kokoro", "model": "af_heart", "chars": 57, "at": "2026-12-22T19:56:17+05:30"}
+{"kind": "tts", "provider": "kokoro", "model": "af_heart", "chars": 65, "at": "2026-12-22T19:56:32+05:30"}
+{"kind": "tts", "provider": "kokoro", "model": "af_heart", "chars": 60, "at": "2026-12-22T19:56:45+05:30"}
+{"kind": "tts", "provider": "kokoro", "model": "af_heart", "chars": 62, "at": "2026-12-22T19:57:04+05:30"}

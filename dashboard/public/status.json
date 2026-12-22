@@ -1,6 +1,19 @@
 {
   "episodes": [
     {
+      "slug": "29-aditya-l1",
+      "title": "Aditya-L1: India's Sun Watch",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-12T17:27:30+05:30",
+        "reviewed": "2026-12-12T20:01:24+05:30",
+        "voiced": "2026-12-22T19:57:05+05:30",
+        "built": null,
+        "posted": null
+      }
+    },
+    {
       "slug": "37-brihadeeswara-temple",
       "title": "Brihadeeswara Temple: 80 Tonnes on Top",
       "status": "blocked",
@@ -361,19 +374,6 @@
         "proposed": "2026-12-09",
         "written": "2026-12-13T17:17:54+05:30",
         "reviewed": "2026-12-13T17:18:37+05:30",
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "29-aditya-l1",
-      "title": "Aditya-L1: India's Sun Watch",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": "2026-12-12T17:27:30+05:30",
-        "reviewed": "2026-12-12T20:01:24+05:30",
         "voiced": null,
         "built": null,
         "posted": null
