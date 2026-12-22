@@ -1,9 +1,9 @@
 {
  "settings": {
-  "model": "bulbul:v3",
-  "speaker": "shubh",
-  "language": "hi-IN",
-  "pace": 0.92,
+  "model": "bulbul:v4-flash",
+  "speaker": "shubh_enhi_ads",
+  "language": "en-IN",
+  "tempo": 1.0,
   "pace_method": "ffmpeg atempo"
  },
  "segments": [
@@ -54,13 +54,11 @@
    "duration": 6.466,
    "kind": "narration",
    "sha256": "f6a14402b3fe5c0a29555dc3cbe1417fb53d1a747d8856aa01d6dcfd1071d17e"
-  },
-  {
-   "text": "कल मिलते हैं Bharat Unfolded की अगली कहानी के साथ। Funda Mentality को फ़ॉलो करें।",
-   "duration": 5.168,
-   "kind": "end_card",
-   "audio": "content/assets/outro_closer.wav",
-   "sha256": "5167c6071ef3172bbe1736a8f799c846c6b291247961f637128a64f89292ceca"
   }
- ]
+ ],
+ "voice": {
+  "provider": null,
+  "why": null,
+  "speaker": "shubh_enhi_ads"
+ }
 }
