@@ -101,6 +101,13 @@ SARVAM_PER_1K = 2.00
 MIN_EPISODE_CHARS = 600          # the floor of the script band: below one episode's cost, hand over
 
 VOICE_USED = {"provider": None, "why": None}
+# A forced voice, so the fallback can be proved end to end without waiting for the credits to run
+# out (owner's deadline, 22 Dec 2026: the day Sarvam runs dry the post has to keep going on Kokoro,
+# so a fallback that has never carried an episode is the same as no fallback). BU_VOICE=kokoro or
+# BU_VOICE=sarvam; anything else leaves the automatic choice alone.
+_FORCED = (os.environ.get("BU_VOICE") or "").strip().lower()
+if _FORCED in ("kokoro", "sarvam"):
+    VOICE_USED.update(provider=_FORCED, why="forced by BU_VOICE=%s" % _FORCED)
 
 
 def kokoro_tts(text, dest):

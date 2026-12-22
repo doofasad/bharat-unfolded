@@ -40,6 +40,9 @@ on:
       force:
         description: "yes = run build despite the day guard; the upload ledger still blocks duplicates"
         default: "no"
+      voice:
+        description: "kokoro = force the fallback voice for this run, blank = automatic"
+        default: ""
       rebuild:
         description: "yes = ignore any finished build and render from scratch"
         default: "no"
@@ -180,7 +183,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng >/dev/null || true
-          pip install --quiet kokoro soundfile numpy 'misaki[en]' \
+          pip install --quiet 'torch==2.14.1' kokoro soundfile numpy 'misaki[en]' \
             || echo "kokoro did not install; if Sarvam refuses, the voice step will say so and the episode waits"
           # misaki loads en_core_web_sm through spacy, and the two have to match. On 22 Dec 2026 the
           # model arrived at 3.8.0 against a different spacy and the warm-up died in spacy.load.
@@ -266,6 +269,7 @@ jobs:
         if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
         env:
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          BU_VOICE: ${{ inputs.voice }}
           # Kokoro downloads its model at the first synthesis, not at install, so the cached
           # directory has to be the one the voice step writes to. Without this the cache saved
           # nothing and every fallback run fetched the model again.
