@@ -1,118 +1,70 @@
 {
- "date": "2026-12-21",
- "generated_at": "2026-12-21T22:48:59+05:30",
+ "date": "2026-12-22",
+ "generated_at": "2026-12-22T10:38:26+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
    "at": "17:40",
-   "state": "dropped",
+   "state": "pending",
    "run": null,
    "run_at": null
   },
   {
    "at": "18:10",
-   "state": "ran",
-   "run": 50805944434,
-   "run_at": "2026-12-21T18:29:24+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "18:40",
-   "state": "late",
-   "run": 50822035415,
-   "run_at": "2026-12-21T19:56:32+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "19:10",
-   "state": "ran",
-   "run": 50813225949,
-   "run_at": "2026-12-21T19:09:32+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "19:40",
-   "state": "ran",
-   "run": 50817192969,
-   "run_at": "2026-12-21T19:31:37+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "20:10",
-   "state": "ran",
-   "run": 50827563046,
-   "run_at": "2026-12-21T20:25:15+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   },
   {
    "at": "20:40",
-   "state": "ran",
-   "run": 50833529515,
-   "run_at": "2026-12-21T20:54:51+05:30"
+   "state": "pending",
+   "run": null,
+   "run_at": null
   }
  ],
- "missed": [
-  "17:40"
- ],
- "missed_before_post": [
-  "17:40"
- ],
+ "missed": [],
+ "missed_before_post": [],
  "runs": [
   {
-   "id": 50802852356,
-   "at": "2026-12-21T18:11:06+05:30",
+   "id": 50964061058,
+   "at": "2026-12-22T09:03:01+05:30",
    "event": "workflow_dispatch",
-   "conclusion": "success"
+   "conclusion": "failure"
   },
   {
-   "id": 50805944434,
-   "at": "2026-12-21T18:29:24+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50813225949,
-   "at": "2026-12-21T19:09:32+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50817192969,
-   "at": "2026-12-21T19:31:37+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50822035415,
-   "at": "2026-12-21T19:56:32+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50827563046,
-   "at": "2026-12-21T20:25:15+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50833529515,
-   "at": "2026-12-21T20:54:51+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 50838858461,
-   "at": "2026-12-21T21:21:28+05:30",
-   "event": "schedule",
+   "id": 50965119779,
+   "at": "2026-12-22T09:10:07+05:30",
+   "event": "workflow_dispatch",
    "conclusion": "success"
   }
  ],
- "posted": {
-  "dir": "episodes/67-milkmaid-vaccine",
-  "at": "2026-12-21T18:15:42+05:30",
-  "video": "https://youtu.be/fzAVned4osM"
- },
- "posted_by_run": {
-  "id": 50802852356,
-  "at": "2026-12-21T18:11:06+05:30",
-  "event": "workflow_dispatch"
- },
- "recovered": true,
+ "posted": null,
+ "posted_by_run": null,
+ "recovered": false,
  "day_lost": false,
  "notified_for": "2026-12-21"
 }
