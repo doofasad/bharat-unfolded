@@ -79,11 +79,50 @@ def beats(duration, own_photo, photos, first_photo, used, is_last_scene, is_firs
     return out
 
 
+LIGHT = {
+    "clean_archival": "existing grade, darkened 45 per cent, caption scrim",
+    "paper_quote": "existing grade dimmed to 30 per cent behind a warm quote card",
+    "svg_diagram": "existing grade dimmed to 30 per cent behind a flat diagram card",
+    "video_broll": "graded to match the stills, darkened 35 per cent",
+}
+
+
+def move(beat, k):
+    """The camera move in words, because a move nobody can name is a move nobody can judge."""
+    if beat.get("punch_in"):
+        return "punch in, 0.4 s ease out"
+    if beat.get("motion") == "in":
+        return "slow push in"
+    return "pull out" if k % 2 else "pan left"
+
+
+def shot_list(d, scenes, story, script, durs, meta):
+    """One line per shot: seconds, camera move, light. Plain text, so it can be argued with."""
+    title = meta.get("title") or os.path.basename(d)
+    total = sum(durs[i] for i in story)
+    out = ["%s - %.1f seconds, %d scenes, %d shots" % (title, total, len(story),
+            sum(len(scenes[i].get("sub_beats") or []) for i in story)), ""]
+    for n, i in enumerate(story, 1):
+        line = script[i] if i < len(script) and isinstance(script[i], str) else ""
+        out.append("Scene %d  %s" % (n, scenes[i].get("visual_mode", "")))
+        out.append("  line: %s" % line)
+        t = 0.0
+        for k, b in enumerate(scenes[i].get("sub_beats") or []):
+            out.append("  shot %d.%d  %4.1f s  %-22s  %s" % (
+                n, k + 1, b["duration"], move(b, k),
+                LIGHT.get(scenes[i].get("visual_mode"), LIGHT["clean_archival"])))
+            out.append("             photo: %s" % b["photo"])
+            t += b["duration"]
+        out.append("")
+    return "\n".join(out) + "\n"
+
+
 def main(d, dry=False):
     scenes_path = os.path.join(d, "scenes.json")
     scenes = json.load(open(scenes_path, encoding="utf-8"))
     script = json.load(open(os.path.join(d, "script.json"), encoding="utf-8"))
     durs = json.load(open(os.path.join(d, "durs.json")))
+    meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8")) if os.path.exists(os.path.join(d, "meta.json")) else {}
     story = [i for i, s in enumerate(scenes) if not s.get("end_card")]
     if not story:
         print("no story scenes in", scenes_path)
@@ -113,7 +152,10 @@ def main(d, dry=False):
         return 0
     json.dump(scenes, open(scenes_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(scenes_path, "a", encoding="utf-8").write("\n")
-    print("planned %d story scene(s) in %s" % (len(story), scenes_path))
+    plan = shot_list(d, scenes, story, script, durs, meta)
+    open(os.path.join(d, "shot_list.txt"), "w", encoding="utf-8").write(plan)
+    print(plan)
+    print("planned %d story scene(s) in %s and wrote shot_list.txt" % (len(story), scenes_path))
     return 0
 
 

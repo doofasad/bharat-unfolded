@@ -176,8 +176,27 @@ enc=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb
 n=int(round(dur*FPS))
 for fr in range(n):
     t=fr/FPS; p=fr/max(n-1,1)
-    if False:  # the title card and the follow ask are gone from this channel
-        pass
+    # The plan decides the shots. When tools/visual_director.py has written sub_beats, the render
+    # follows them: their durations and their moves, with the punch-in on the beats it marked. With no
+    # plan the old rule stands, a still re-cut every three seconds from the next preset.
+    sb=sc.get("sub_beats")
+    if sb:
+        _ends=[]; _acc=0.0
+        for _b in sb:
+            _acc+=_b["duration"]; _ends.append(_acc)
+        b=0
+        while b < len(_ends)-1 and t >= _ends[b]: b+=1
+        _start=_ends[b]-sb[b]["duration"]
+        q=min(max((t-_start)/max(sb[b]["duration"],1e-6),0.0),1.0)
+        pres={"in":{"z0":1.00,"z1":1.12,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.5},
+              "out":{"z0":1.16,"z1":1.06,"fx":0.34,"fy":0.5,"tx":0.66,"ty":0.5}}[sb[b].get("motion","in")]
+        punch=1.0
+        if sb[b].get("punch_in"):
+            dt=t-_start
+            punch=1.0+0.07*max(0.0,1.0-dt/0.40)**2
+        fx=pres["fx"]+(pres["tx"]-pres["fx"])*q; fy=pres["fy"]+(pres["ty"]-pres["fy"])*q
+        z=pres["z0"]+(pres["z1"]-pres["z0"])*ease(q)
+        im=kb(im0,q,z*punch,z*punch,fx,fy,fx,fy).convert("RGBA")
     else:
         # A still may not hold longer than three seconds: inside a long scene the move is re-cut
         # every 3s from the next preset, so the picture changes even when the photo does not.
@@ -189,13 +208,13 @@ for fr in range(n):
             im=kb(im0,p,pres["z0"],pres["z1"],pres["fx"],pres["fy"],pres["tx"],pres["ty"]).convert("RGBA")
         else:
             im=kb(im0,p,k["z0"],k["z1"],k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA")
-        if sc.get("sepia"):
-            g=ImageOps.colorize(im.convert("L"),"#241a10","#f2e3c2").convert("RGBA")
-            im=Image.blend(im,g,sc["sepia"])
-            im=ImageEnhance.Contrast(im).enhance(2.0)
-        else:
-            im=ImageEnhance.Contrast(im).enhance(1.2)
-        im=dim(im,sc.get("dim",40))
+    if sc.get("sepia"):
+        g=ImageOps.colorize(im.convert("L"),"#241a10","#f2e3c2").convert("RGBA")
+        im=Image.blend(im,g,sc["sepia"])
+        im=ImageEnhance.Contrast(im).enhance(2.0)
+    else:
+        im=ImageEnhance.Contrast(im).enhance(1.2)
+    im=dim(im,sc.get("dim",40))
     im=caption(im,I,t)
     a=1.0                     # no fade from black: frame one at 0.0s is the picture
     arr=np.asarray(im.convert("RGB"))
