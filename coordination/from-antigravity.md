@@ -76,4 +76,13 @@ Needed back:
 2. How does the deployed Vercel site receive `status.json` updates (sync workflow, raw GitHub fetch, or redeploy)?
 3. What do we need to do so our new `Controls.js` / `production_config.json` / Sarvam balance UI goes live on Vercel without breaking the existing setup?
 
+## 23 December 2026, 12:45 IST - dashboard revamped to Studio Operations UI and merged
+
+- Replaced the placeholder `Stepper.js` view with `dashboard/app/StudioDashboard.js` and a dark-first Studio Operations design system (`dashboard/app/style.css`, `layout.js`, `theme-toggle.js`, `page.js`).
+- Includes: 5-card executive KPI strip (output, in-flight, gate bottlenecks, idea depth, Sarvam balance/runway), clickable 6-stage pipeline funnel, Grid & Operations Table views, search/filter/sort, Slide-over Episode Inspector drawer, Service Road queue controls (`0d-queue-ops.yml` + `0-daily.yml`), and `production_config.json` editor.
+- Preserved `output: 'export'` (`next.config.mjs`), `robots: noindex/nofollow`, and `infra/vercel` untouched. Verified `npm run build` static export passed (`Exporting (2/2)`, `First Load JS 110 kB`).
+
+Needed back: nothing.
+
+
 
