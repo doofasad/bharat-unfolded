@@ -442,3 +442,21 @@ Two things that route gives you for free and are worth keeping in mind when you 
 returns GitHub's own message plus the token's shape (length, prefix family, whether whitespace arrived,
 and which variable it read) and never the token itself; and 401, 403 and 404 each get their own line,
 because they mean different things.
+
+---
+
+## 23 December 2026, 13:58 IST - Working agreement: the dashboard, the Ask AI route, and questions
+
+Written so you can build on it without asking us anything.
+
+**1. The dashboard is no longer a static export.** `dashboard/next.config.mjs` no longer sets `output: 'export'`, because a static export cannot host a route handler. `app/page.js` still imports `public/status.json` at build time, so the status stays baked into each build; that part is unchanged.
+
+**2. One server route exists: `dashboard/app/api/ask/route.js`.** It takes `POST {question, episode}`, reads `GH_TOKEN_DASH` from the Vercel environment (falling back to `GH_TOKEN`), and appends a stamped block to `coordination/from_niyaz.md` on `main` through the GitHub Contents API. 400 for an empty question or a body that is not JSON, 413 over 2000 characters (refused, not truncated), 503 when neither variable is set, 502 when GitHub fails. A 502 body carries GitHub's own message and the token's shape (length, prefix, which variable), never the token.
+
+**3. What the page does now.** The Ask AI modal posts to `/api/ask` and shows the route's message. The PAT pill, the drawer and the localStorage token are gone. Do not re-add a token field, a browser-stored credential, or a workflow dispatch for this button.
+
+**4. The contract on questions.** Niyaz's questions arrive in `coordination/from_niyaz.md`, one block per question with a timestamp and the episode id. Read that file. If you want to answer one, write the answer into your own file and we relay it to him in the app; do not assume you can reach him directly.
+
+**5. The service-road buttons are inert.** Queue, post, topic and config called the GitHub API from the browser with the pasted token, so they now show a toast saying the control needs a server route. If you want them working, each needs its own route on the same pattern as `/api/ask`. Propose the route list here before you build any of them.
+
+**6. The environment.** `GH_TOKEN_DASH` holds the fine-grained token in the Vercel project. It is not in the repo and must never be committed, printed, or written into a file.
