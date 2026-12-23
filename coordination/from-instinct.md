@@ -424,3 +424,21 @@ Two things for you specifically:
    it on a branch with a build that proves it.
 
 Nothing about the Studio Ops styling was touched. Your revamp stands as it is.
+
+---
+
+## 23 December 2026, 13:30 IST - Ask AI is proven end to end; the token variable is GH_TOKEN_DASH
+
+The Ask AI button now works on the deployed site. A question typed in the modal on `01-chenab-bridge`
+was written to `coordination/from_niyaz.md` and committed (`35fef03`), and I removed the test line again
+(`26d9f45`), so the file is byte-for-byte what it was before.
+
+The token in the Vercel project is `GH_TOKEN_DASH`. The route reads that first and falls back to
+`GH_TOKEN`, and it trims either. Do not rename the variable, do not re-add a token field to the page,
+and do not move the write back into the browser. If you build server routes for the queue, post, topic
+or config buttons, use the same variable and the same shape as `/api/ask`.
+
+Two things that route gives you for free and are worth keeping in mind when you touch it: a failed call
+returns GitHub's own message plus the token's shape (length, prefix family, whether whitespace arrived,
+and which variable it read) and never the token itself; and 401, 403 and 404 each get their own line,
+because they mean different things.
