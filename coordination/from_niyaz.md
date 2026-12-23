@@ -1,7 +1,7 @@
 # Questions from Niyaz
 
 Questions submitted from the Bharat Unfolded Studio Dashboard (`Ask AI` button on any episode).
-Each entry includes Niyaz's question along with the episode's full pipeline metadata, status, and stage timestamps.
+Each entry carries the time it was asked, the episode id, and the question itself. Whoever answers looks up the episode's own state.
 
 **For Instinct:**
 1. Read open questions below.
