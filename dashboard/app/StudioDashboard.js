@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from 'react';
 import initialConfig from '../../content/production_config.json';
 import ThemeToggle from './theme-toggle';
 
-const REPO = 'doofasad/bharat-unfolded';
 const SORT_KEY = 'bharat-sort';
 const VIEW_KEY = 'bharat-view';
 
@@ -26,10 +25,10 @@ const SORTS = [
 ];
 
 const STATUS_META = {
-  posted: { label: 'Posted', cls: 'badge-posted' },
-  active: { label: 'In Progress', cls: 'badge-active' },
-  proposed: { label: 'Idea', cls: 'badge-idea' },
-  blocked: { label: 'Held', cls: 'badge-blocked' },
+  posted: { label: 'POSTED', cls: 'jk-badge-posted' },
+  active: { label: 'IN PROGRESS', cls: 'jk-badge-active' },
+  proposed: { label: 'IDEA', cls: 'jk-badge-idea' },
+  blocked: { label: 'HELD', cls: 'jk-badge-blocked' },
 };
 
 const dateOnlyFmt = new Intl.DateTimeFormat('en-IN', {
@@ -85,7 +84,7 @@ function stageState(row, stageKey) {
   return 'pending';
 }
 
-export default function StudioDashboard({ episodes = [], groups = [], credits = null }) {
+export default function StudioDashboard({ episodes = [], credits = null }) {
   const [nowMs, setNowMs] = useState(0);
   const [mainTab, setMainTab] = useState('pipeline'); // pipeline | ops | config
   const [bucket, setBucket] = useState('all');
@@ -97,8 +96,7 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
   const [askEpisode, setAskEpisode] = useState(null);
   const [askText, setAskText] = useState('');
 
-  // Service road state. No token lives in this page: the one write it makes (a question) goes
-  // through /api/ask on the server, which holds the token in its environment.
+  // Server action state
   const [busyKey, setBusyKey] = useState('');
   const [toast, setToast] = useState(null);
   const [dispatchLog, setDispatchLog] = useState([]);
@@ -124,19 +122,14 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
 
   const setAndSaveSort = (next) => {
     setSort(next);
-    try {
-      localStorage.setItem(SORT_KEY, next);
-    } catch {}
+    try { localStorage.setItem(SORT_KEY, next); } catch {}
   };
 
   const setAndSaveView = (next) => {
     setViewMode(next);
-    try {
-      localStorage.setItem(VIEW_KEY, next);
-    } catch {}
+    try { localStorage.setItem(VIEW_KEY, next); } catch {}
   };
 
-  // Compute KPIs & Funnel
   const stats = useMemo(() => {
     const byBucket = { posted: 0, active: 0, proposed: 0, blocked: 0 };
     const stageCounts = Object.fromEntries(STAGES.map((s) => [s.key, 0]));
@@ -156,7 +149,6 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
     return { total: episodes.length, byBucket, stageCounts, blockedByStage, pctPosted };
   }, [episodes]);
 
-  // Filter + sort episodes
   const filteredEpisodes = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = episodes.filter((ep) => {
@@ -195,147 +187,168 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
     [episodes, selectedSlug]
   );
 
-  // The queue and post controls used to dispatch workflows straight from the browser with a pasted
-  // PAT. That token is gone from this page: only the question has a server route so far, so these
-  // controls say so plainly instead of failing silently.
-  function dispatch(workflow, inputs, label) {
-    setToast({
-      ok: false,
-      text: `${label || workflow}: this control needs a server route. Only Ask AI is wired today.`,
-    });
-  }
-
-  async function askInstinct(episodeSlug, question) {
-    setBusyKey('ask');
-    setToast({ ok: true, text: 'Sending your question to Instinct…' });
+  async function callApi(endpoint, payload, label) {
+    setBusyKey(endpoint);
+    setToast({ ok: true, text: `Running ${label}…` });
+    const ts = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     try {
-      const res = await fetch('/api/ask', {
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question, episode: episodeSlug }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok) {
-        setToast({ ok: true, text: 'Sent. Instinct has your question.', href: data.url || undefined });
+      if (res.ok && data.ok) {
+        setDispatchLog((prev) => [{ id: Date.now(), ts, label, status: 'OK', ok: true, url: data.url }, ...prev].slice(0, 12));
+        setToast({
+          ok: true,
+          text: `${label} saved. Vercel will reflect updated snapshot shortly.`,
+          href: data.url || null,
+        });
         return true;
       }
-      setToast({ ok: false, text: data.error || `Could not send (HTTP ${res.status}).` });
+      const errMsg = data?.error || `Request failed (${res.status})`;
+      setDispatchLog((prev) => [{ id: Date.now(), ts, label, status: `HTTP ${res.status}`, ok: false }, ...prev].slice(0, 12));
+      setToast({ ok: false, text: errMsg });
       return false;
-    } catch (err) {
-      setToast({ ok: false, text: `Could not send: ${err.message}` });
+    } catch {
+      setToast({ ok: false, text: `Network error calling ${endpoint}.` });
       return false;
     } finally {
       setBusyKey('');
     }
   }
 
-  const creditPct = credits ? Math.min(100, Math.max(4, Math.round((credits.days_left / 30) * 100))) : 0;
+  async function askInstinct() {
+    if (!askEpisode || !askText.trim()) return;
+    const ok = await callApi('/api/ask', { question: askText.trim(), episode: askEpisode.slug }, `Ask AI on ${askEpisode.slug}`);
+    if (ok) {
+      setAskEpisode(null);
+      setAskText('');
+    }
+  }
+
+  const creditPct = credits ? Math.min(100, Math.max(6, Math.round((credits.days_left / 30) * 100))) : 0;
 
   return (
-    <div className="studio-shell">
-      {/* Top Studio Navbar */}
-      <header className="topbar">
-        <div className="topbar-left">
-          <div className="brand-mark" aria-hidden="true">BU</div>
-          <div>
-            <div className="brand-row">
-              <span className="brand-name">BHARAT UNFOLDED</span>
-              <span className="env-pill">STUDIO OPS</span>
-            </div>
-            <p className="brand-sub">Autonomous Shorts Production &amp; Publishing Console · IST</p>
+    <div className="jk-shell">
+      {/* Announcement / Status Banner (gojinko.com style) */}
+      <div className="jk-banner">
+        <span className="jk-mono">/ AUTONOMOUS SHORTS INFRASTRUCTURE</span>
+        <span className="jk-banner-sep" aria-hidden="true">·</span>
+        <span>All times IST · Self-drive + Service Road active</span>
+      </div>
+
+      {/* Top Navigation */}
+      <header className="jk-nav">
+        <div className="jk-brand">
+          <div className="jk-logo" aria-hidden="true">BU</div>
+          <div className="jk-brand-text">
+            <div className="jk-brand-name">Bharat Unfolded</div>
+            <div className="jk-mono jk-brand-sub">{'{ STUDIO_OPS }'} · PIPELINE CONSOLE</div>
           </div>
         </div>
 
-        <div className="topbar-right">
+        <nav className="jk-nav-tabs" aria-label="Dashboard sections">
+          <button type="button" className={mainTab === 'pipeline' ? 'is-active' : ''} onClick={() => setMainTab('pipeline')}>
+            PIPELINE <span className="jk-count">{episodes.length}</span>
+          </button>
+          <button type="button" className={mainTab === 'ops' ? 'is-active' : ''} onClick={() => setMainTab('ops')}>
+            SERVICE ROAD
+          </button>
+          <button type="button" className={mainTab === 'config' ? 'is-active' : ''} onClick={() => setMainTab('config')}>
+            STUDIO CONFIG
+          </button>
+        </nav>
+
+        <div className="jk-nav-right">
+          <span className="jk-live-pill">
+            <span className="jk-dot" />
+            <span>SERVER ROUTES</span>
+          </span>
           <ThemeToggle />
         </div>
       </header>
 
-
       {/* Toast Notification */}
       {toast ? (
-        <div className={`toast ${toast.ok ? 'toast-ok' : 'toast-err'}`} role="status">
-          <span>{toast.text}</span>
-          <div className="toast-actions">
+        <div className={`jk-toast ${toast.ok ? 'is-ok' : 'is-err'}`} role="status">
+          <span className="jk-toast-msg">{toast.text}</span>
+          <div className="jk-toast-actions">
             {toast.href ? (
-              <a href={toast.href} target="_blank" rel="noreferrer" className="toast-link">
-                View Run ↗
+              <a href={toast.href} target="_blank" rel="noreferrer" className="jk-toast-link">
+                VIEW ↗
               </a>
             ) : null}
-            <button type="button" className="toast-close" onClick={() => setToast(null)} aria-label="Dismiss">×</button>
+            <button type="button" className="jk-toast-close" onClick={() => setToast(null)} aria-label="Dismiss">×</button>
           </div>
         </div>
       ) : null}
 
-      {/* Executive KPI Command Strip */}
-      <section className="kpi-grid" aria-label="Pipeline metrics">
-        <div className="kpi-card">
-          <div className="kpi-label">Published Output</div>
-          <div className="kpi-val-row">
-            <span className="kpi-val">{stats.byBucket.posted}</span>
-            <span className="kpi-unit">/ {stats.total} episodes</span>
+      {/* Hero KPI Strip (gojinko.com architectural metric grid) */}
+      <section className="jk-kpi-grid" aria-label="Pipeline metrics">
+        <div className="jk-kpi">
+          <div className="jk-kpi-top">
+            <span className="jk-mono">{'{ OUTPUT }'}</span>
+            <span className="jk-kpi-pct">{stats.pctPosted}%</span>
           </div>
-          <div className="kpi-bar"><span style={{ width: `${stats.pctPosted}%` }} className="kpi-bar-fill fill-green" /></div>
-          <div className="kpi-foot">{stats.pctPosted}% catalog shipped</div>
+          <div className="jk-kpi-num">{stats.byBucket.posted}<span className="jk-kpi-den">/{stats.total}</span></div>
+          <div className="jk-bar"><span className="jk-bar-fill is-green" style={{ width: `${stats.pctPosted}%` }} /></div>
+          <div className="jk-kpi-sub">Published episodes</div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-label">In-Flight Pipeline</div>
-          <div className="kpi-val-row">
-            <span className="kpi-val">{stats.byBucket.active}</span>
-            <span className="kpi-unit">active</span>
+        <div className="jk-kpi">
+          <div className="jk-kpi-top">
+            <span className="jk-mono">{'{ IN_FLIGHT }'}</span>
           </div>
-          <div className="kpi-foot">Currently between Written → Built</div>
+          <div className="jk-kpi-num">{stats.byBucket.active}</div>
+          <div className="jk-kpi-sub">Active between Written &amp; Built</div>
         </div>
 
-        <div className="kpi-card kpi-alert">
-          <div className="kpi-label">Held / Quality Gates</div>
-          <div className="kpi-val-row">
-            <span className="kpi-val">{stats.byBucket.blocked}</span>
-            <span className="kpi-unit">blocked</span>
+        <div className="jk-kpi is-alert">
+          <div className="jk-kpi-top">
+            <span className="jk-mono">{'{ HELD }'}</span>
           </div>
-          <div className="kpi-foot">
+          <div className="jk-kpi-num">{stats.byBucket.blocked}</div>
+          <div className="jk-kpi-sub">
             {Object.entries(stats.blockedByStage).map(([k, v]) => `${k}: ${v}`).join(' · ') || 'No gate blocks'}
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-label">Idea Backlog</div>
-          <div className="kpi-val-row">
-            <span className="kpi-val">{stats.byBucket.proposed}</span>
-            <span className="kpi-unit">seeds</span>
+        <div className="jk-kpi">
+          <div className="jk-kpi-top">
+            <span className="jk-mono">{'{ BACKLOG }'}</span>
           </div>
-          <div className="kpi-foot">~{stats.byBucket.proposed} days queue depth</div>
+          <div className="jk-kpi-num">{stats.byBucket.proposed}</div>
+          <div className="jk-kpi-sub">Idea seeds · ~{stats.byBucket.proposed}d runway</div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-label">Voice Engine &amp; Credits</div>
-          <div className="kpi-val-row">
-            <span className="kpi-val">{credits ? `₹${credits.balance_left.toFixed(0)}` : 'Free'}</span>
-            <span className="kpi-unit">
-              {credits && credits.days_left != null ? `~${credits.days_left}d runway` : 'Kokoro ready'}
-            </span>
+        <div className="jk-kpi">
+          <div className="jk-kpi-top">
+            <span className="jk-mono">{'{ VOICE }'}</span>
+            <span className="jk-mono jk-kpi-mode">{(cfg.voice_provider || 'auto').toUpperCase()}</span>
           </div>
-          <div className="kpi-bar"><span style={{ width: `${creditPct}%` }} className="kpi-bar-fill fill-cyan" /></div>
-          <div className="kpi-foot">
-            Mode: <strong>{cfg.voice_provider || 'auto'}</strong> · Kokoro fallback: Free
+          <div className="jk-kpi-num">{credits ? `₹${credits.balance_left.toFixed(0)}` : 'Free'}</div>
+          <div className="jk-bar"><span className="jk-bar-fill is-blue" style={{ width: `${creditPct}%` }} /></div>
+          <div className="jk-kpi-sub">
+            {credits && credits.days_left != null ? `~${credits.days_left}d Sarvam · ` : ''}Kokoro Free ready
           </div>
         </div>
       </section>
 
-      {/* 6-Stage Studio Funnel */}
-      <section className="funnel-card" aria-label="Stage progression funnel">
-        <div className="funnel-head">
-          <span className="funnel-title">PRODUCTION PIPELINE FUNNEL</span>
+      {/* Numbered 01-06 Funnel Strip (gojinko.com style) */}
+      <section className="jk-funnel" aria-label="Stage progression funnel">
+        <div className="jk-funnel-head">
+          <span className="jk-mono">/ PRODUCTION FUNNEL</span>
           {stageFilter !== 'all' ? (
-            <button type="button" className="btn-link" onClick={() => setStageFilter('all')}>
+            <button type="button" className="jk-link" onClick={() => setStageFilter('all')}>
               Clear stage filter ({stageFilter}) ×
             </button>
           ) : (
-            <span className="funnel-hint">Click any stage to filter episodes</span>
+            <span className="jk-funnel-hint">Select a stage to filter</span>
           )}
         </div>
-        <div className="funnel-steps">
+        <div className="jk-funnel-grid">
           {STAGES.map((st, idx) => {
             const count = stats.stageCounts[st.key] || 0;
             const active = stageFilter === st.key;
@@ -343,55 +356,42 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
               <button
                 key={st.key}
                 type="button"
-                className={`funnel-step ${active ? 'funnel-step-active' : ''}`}
+                className={`jk-stage-box ${active ? 'is-active' : ''}`}
                 onClick={() => {
                   setStageFilter(active ? 'all' : st.key);
                   setMainTab('pipeline');
                 }}
               >
-                <div className="funnel-step-top">
-                  <span className="funnel-step-idx">0{idx + 1}</span>
-                  <span className="funnel-step-label">{st.label}</span>
+                <div className="jk-stage-top">
+                  <span className="jk-stage-num">0{idx + 1}</span>
+                  <span className="jk-stage-name">{st.label}</span>
                 </div>
-                <div className="funnel-step-count">{count}</div>
+                <div className="jk-stage-val">{count}</div>
               </button>
             );
           })}
         </div>
       </section>
 
-      {/* Primary Studio Navigation Tabs */}
-      <nav className="studio-tabs" aria-label="Dashboard sections">
-        <button type="button" className={mainTab === 'pipeline' ? 'tab-active' : ''} onClick={() => setMainTab('pipeline')}>
-          Pipeline &amp; Episodes <span className="tab-badge">{episodes.length}</span>
-        </button>
-        <button type="button" className={mainTab === 'ops' ? 'tab-active' : ''} onClick={() => setMainTab('ops')}>
-          Service Road &amp; Queue
-        </button>
-        <button type="button" className={mainTab === 'config' ? 'tab-active' : ''} onClick={() => setMainTab('config')}>
-          Studio &amp; Voice Config
-        </button>
-      </nav>
-
       {/* TAB 1: PIPELINE & EPISODES */}
       {mainTab === 'pipeline' ? (
-        <section className="workspace">
-          <div className="toolbar">
-            <div className="search-wrap">
+        <section className="jk-workspace">
+          <div className="jk-toolbar">
+            <div className="jk-search">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.3-4.3" />
               </svg>
               <input
                 type="search"
-                className="search-input"
+                className="jk-search-input"
                 placeholder="Search title, slug, or gate reason…"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
             </div>
 
-            <div className="filter-pills" role="tablist" aria-label="Status filter">
+            <div className="jk-pills" role="tablist" aria-label="Status filter">
               {[
                 ['all', 'All', stats.total],
                 ['active', 'In Progress', stats.byBucket.active],
@@ -404,18 +404,18 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
                   type="button"
                   role="tab"
                   aria-selected={bucket === id}
-                  className={`pill ${bucket === id ? 'pill-active' : ''}`}
+                  className={`jk-pill ${bucket === id ? 'is-active' : ''}`}
                   onClick={() => setBucket(id)}
                 >
                   <span>{label}</span>
-                  <span className="pill-count">{count}</span>
+                  <span className="jk-pill-n">{count}</span>
                 </button>
               ))}
             </div>
 
-            <div className="toolbar-right">
+            <div className="jk-toolbar-right">
               <select
-                className="select-compact"
+                className="jk-select"
                 aria-label="Sort episodes"
                 value={sort}
                 onChange={(e) => setAndSaveSort(e.target.value)}
@@ -425,21 +425,11 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
                 ))}
               </select>
 
-              <div className="view-switch" role="group" aria-label="View mode">
-                <button
-                  type="button"
-                  className={viewMode === 'grid' ? 'active' : ''}
-                  onClick={() => setAndSaveView('grid')}
-                  title="Card Grid"
-                >
+              <div className="jk-view-toggle" role="group" aria-label="View mode">
+                <button type="button" className={viewMode === 'grid' ? 'is-active' : ''} onClick={() => setAndSaveView('grid')}>
                   Grid
                 </button>
-                <button
-                  type="button"
-                  className={viewMode === 'table' ? 'active' : ''}
-                  onClick={() => setAndSaveView('table')}
-                  title="Operations Table"
-                >
+                <button type="button" className={viewMode === 'table' ? 'is-active' : ''} onClick={() => setAndSaveView('table')}>
                   Table
                 </button>
               </div>
@@ -447,68 +437,67 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
           </div>
 
           {filteredEpisodes.length === 0 ? (
-            <div className="empty-state">
+            <div className="jk-empty">
               No episodes match your current filter.{' '}
-              <button type="button" className="btn-link" onClick={() => { setBucket('all'); setStageFilter('all'); setQuery(''); }}>
+              <button type="button" className="jk-link" onClick={() => { setBucket('all'); setStageFilter('all'); setQuery(''); }}>
                 Reset filters
               </button>
             </div>
           ) : viewMode === 'grid' ? (
-            <div className="episode-grid">
+            <div className="jk-ep-grid">
               {filteredEpisodes.map((ep) => {
                 const sm = STATUS_META[ep.bucket] || STATUS_META.proposed;
                 return (
-                  <article key={ep.slug} className={`ep-card ${ep.status === 'blocked' ? 'ep-card-blocked' : ''}`}>
-                    <div className="ep-card-top">
-                      <span className="ep-slug">{ep.slug}</span>
-                      <span className={`badge ${sm.cls}`}>{sm.label}</span>
+                  <article key={ep.slug} className={`jk-card ${ep.status === 'blocked' ? 'is-blocked' : ''}`}>
+                    <div className="jk-card-head">
+                      <span className="jk-slug">{ep.slug}</span>
+                      <span className={`jk-badge ${sm.cls}`}>{sm.label}</span>
                     </div>
 
-                    <h3 className="ep-title" onClick={() => setSelectedSlug(ep.slug)}>
+                    <h3 className="jk-card-title" onClick={() => setSelectedSlug(ep.slug)}>
                       {ep.title}
                     </h3>
 
-                    {/* 6-Stage Horizontal Micro-Pipeline */}
-                    <div className="micro-pipe" aria-label="Stage progress">
+                    <div className="jk-micro" aria-label="Stage progress">
                       {STAGES.map((st) => {
                         const state = stageState(ep, st.key);
                         return (
-                          <div key={st.key} className={`micro-node node-${state}`} title={`${st.label}: ${formatIST(ep.stages?.[st.key])}`}>
-                            <span className="micro-dot" />
-                            <span className="micro-lbl">{st.short}</span>
+                          <div key={st.key} className={`jk-node is-${state}`} title={`${st.label}: ${formatIST(ep.stages?.[st.key])}`}>
+                            <span className="jk-node-dot" />
+                            <span className="jk-node-lbl">{st.short}</span>
                           </div>
                         );
                       })}
                     </div>
 
                     {ep.reason ? (
-                      <div className="ep-reason" title={ep.reason}>
+                      <div className="jk-reason" title={ep.reason}>
                         <strong>{ep.blocked_stage || 'Gate'}:</strong> {ep.reason}
                       </div>
                     ) : null}
 
-                    <div className="ep-card-foot">
-                      <span className="ep-age">
+                    <div className="jk-card-foot">
+                      <span className="jk-age">
                         {ep.latest ? `Updated ${formatAge(ep.latest, nowMs)} ago` : 'Not started'}
                       </span>
-                      <div className="ep-actions">
+                      <div className="jk-actions">
                         <button
                           type="button"
-                          className="btn-xs btn-xs-ai"
-                          title="Ask Instinct about this video"
+                          className="jk-btn-xs jk-btn-ai"
+                          title="Ask Instinct about this episode"
                           onClick={() => { setAskEpisode(ep); setAskText(''); }}
                         >
                           AI
                         </button>
-                        <button type="button" className="btn-xs" onClick={() => setSelectedSlug(ep.slug)}>
+                        <button type="button" className="jk-btn-xs" onClick={() => setSelectedSlug(ep.slug)}>
                           Inspect
                         </button>
                         {ep.status !== 'posted' ? (
                           <button
                             type="button"
-                            className="btn-xs"
+                            className="jk-btn-xs"
                             disabled={!!busyKey}
-                            onClick={() => dispatch('0d-queue-ops.yml', { action: 'prioritize', slug: ep.slug }, `Prioritize ${ep.slug}`)}
+                            onClick={() => callApi('/api/queue/prioritize', { slug: ep.slug }, `Prioritize ${ep.slug}`)}
                           >
                             Prioritize
                           </button>
@@ -516,9 +505,9 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
                         {ep.status === 'blocked' ? (
                           <button
                             type="button"
-                            className="btn-xs btn-xs-accent"
+                            className="jk-btn-xs jk-btn-dark"
                             disabled={!!busyKey}
-                            onClick={() => dispatch('0d-queue-ops.yml', { action: 'restore', slug: ep.slug }, `Restore ${ep.slug}`)}
+                            onClick={() => callApi('/api/queue/restore', { slug: ep.slug }, `Restore ${ep.slug}`)}
                           >
                             Restore
                           </button>
@@ -530,13 +519,13 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
               })}
             </div>
           ) : (
-            <div className="table-wrap">
-              <table className="ops-table">
+            <div className="jk-table-wrap">
+              <table className="jk-table">
                 <thead>
                   <tr>
                     <th>Episode</th>
                     <th>Status</th>
-                    <th>Pipeline (Prop → Post)</th>
+                    <th>Pipeline</th>
                     <th>Age</th>
                     <th>Gate / Note</th>
                     <th>Actions</th>
@@ -548,42 +537,37 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
                     return (
                       <tr key={ep.slug}>
                         <td>
-                          <button type="button" className="table-title-btn" onClick={() => setSelectedSlug(ep.slug)}>
+                          <button type="button" className="jk-table-title" onClick={() => setSelectedSlug(ep.slug)}>
                             {ep.title}
                           </button>
-                          <div className="ep-slug">{ep.slug}</div>
+                          <div className="jk-slug">{ep.slug}</div>
                         </td>
-                        <td><span className={`badge ${sm.cls}`}>{sm.label}</span></td>
+                        <td><span className={`jk-badge ${sm.cls}`}>{sm.label}</span></td>
                         <td>
-                          <div className="table-dots">
+                          <div className="jk-tdots">
                             {STAGES.map((st) => (
                               <span
                                 key={st.key}
-                                className={`tdot node-${stageState(ep, st.key)}`}
+                                className={`jk-tdot is-${stageState(ep, st.key)}`}
                                 title={`${st.label}: ${formatIST(ep.stages?.[st.key])}`}
                               />
                             ))}
                           </div>
                         </td>
-                        <td className="mono-cell">{ep.latest ? formatAge(ep.latest, nowMs) : '—'}</td>
-                        <td className="reason-cell">{ep.reason || '—'}</td>
+                        <td className="jk-mono jk-nowrap">{ep.latest ? formatAge(ep.latest, nowMs) : '—'}</td>
+                        <td className="jk-reason-cell">{ep.reason || '—'}</td>
                         <td>
-                          <div className="ep-actions">
-                            <button
-                              type="button"
-                              className="btn-xs btn-xs-ai"
-                              title="Ask Instinct about this video"
-                              onClick={() => { setAskEpisode(ep); setAskText(''); }}
-                            >
+                          <div className="jk-actions">
+                            <button type="button" className="jk-btn-xs jk-btn-ai" onClick={() => { setAskEpisode(ep); setAskText(''); }}>
                               AI
                             </button>
-                            <button type="button" className="btn-xs" onClick={() => setSelectedSlug(ep.slug)}>Inspect</button>
+                            <button type="button" className="jk-btn-xs" onClick={() => setSelectedSlug(ep.slug)}>Inspect</button>
                             {ep.status !== 'posted' ? (
                               <button
                                 type="button"
-                                className="btn-xs"
+                                className="jk-btn-xs"
                                 disabled={!!busyKey}
-                                onClick={() => dispatch('0d-queue-ops.yml', { action: 'prioritize', slug: ep.slug }, `Prioritize ${ep.slug}`)}
+                                onClick={() => callApi('/api/queue/prioritize', { slug: ep.slug }, `Prioritize ${ep.slug}`)}
                               >
                                 Prioritize
                               </button>
@@ -602,17 +586,18 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
 
       {/* TAB 2: SERVICE ROAD & QUEUE OPS */}
       {mainTab === 'ops' ? (
-        <section className="ops-grid">
-          <div className="panel-card">
-            <h2 className="panel-title">Episode Queue Controls</h2>
-            <p className="panel-desc">
-              Manually steer the autonomous queue via <code>0d-queue-ops.yml</code> or trigger an immediate build &amp; upload via <code>0-daily.yml</code>.
+        <section className="jk-ops-grid">
+          <div className="jk-panel">
+            <div className="jk-mono jk-panel-tag">{'{ QUEUE_STEERING }'}</div>
+            <h2 className="jk-panel-title">Episode Queue Controls</h2>
+            <p className="jk-panel-desc">
+              Directly updates <code>content/queue.json</code> and <code>content/next-episode</code> via server routes (0 Actions minutes), or triggers <code>0-daily.yml</code> for immediate publish.
             </p>
-            <label className="field-label" htmlFor="ops-slug-select">Target Episode</label>
+            <label className="jk-label" htmlFor="ops-slug-select">Target Episode</label>
             <input
               id="ops-slug-select"
               list="studio-slugs"
-              className="input"
+              className="jk-input"
               value={opsSlug}
               onChange={(e) => setOpsSlug(e.target.value)}
               placeholder="e.g. 67-milkmaid-vaccine"
@@ -621,56 +606,69 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
               {episodes.map((e) => <option key={e.slug} value={e.slug}>{e.title}</option>)}
             </datalist>
 
-            <div className="btn-cluster">
-              <button type="button" className="btn-secondary" disabled={!!busyKey || !opsSlug} onClick={() => dispatch('0d-queue-ops.yml', { action: 'prioritize', slug: opsSlug }, `Prioritize ${opsSlug}`)}>
+            <div className="jk-btn-row">
+              <button type="button" className="jk-btn-sec" disabled={!!busyKey || !opsSlug} onClick={() => callApi('/api/queue/prioritize', { slug: opsSlug }, `Prioritize ${opsSlug}`)}>
                 Prioritize Next
               </button>
-              <button type="button" className="btn-secondary" disabled={!!busyKey || !opsSlug} onClick={() => dispatch('0d-queue-ops.yml', { action: 'restore', slug: opsSlug }, `Restore ${opsSlug}`)}>
-                Restore to Queue
+              <button type="button" className="jk-btn-sec" disabled={!!busyKey || !opsSlug} onClick={() => callApi('/api/queue/restore', { slug: opsSlug }, `Restore ${opsSlug}`)}>
+                Restore
               </button>
-              <button type="button" className="btn-secondary" disabled={!!busyKey || !opsSlug} onClick={() => dispatch('0d-queue-ops.yml', { action: 'remove', slug: opsSlug }, `Remove ${opsSlug}`)}>
+              <button type="button" className="jk-btn-sec" disabled={!!busyKey || !opsSlug} onClick={() => callApi('/api/queue/remove', { slug: opsSlug }, `Remove ${opsSlug}`)}>
                 Remove / Park
               </button>
-              <button type="button" className="btn-primary" disabled={!!busyKey || !opsSlug} onClick={() => dispatch('0-daily.yml', { episode: `episodes/${opsSlug}`, post: 'yes', force: 'yes', window_override: 'yes' }, `Post Now: ${opsSlug}`)}>
+              <button type="button" className="jk-btn-pri" disabled={!!busyKey || !opsSlug} onClick={() => callApi('/api/post', { slug: opsSlug }, `Post Now: ${opsSlug}`)}>
                 Force Build &amp; Post Now
               </button>
             </div>
           </div>
 
-          <div className="panel-card">
-            <h2 className="panel-title">Inject New Topic (Seed Register)</h2>
-            <p className="panel-desc">
-              Add a new story directly into <code>docs/seed-register.csv</code> and <code>content/queue.json</code>.
+          <div className="jk-panel">
+            <div className="jk-mono jk-panel-tag">{'{ SEED_REGISTER }'}</div>
+            <h2 className="jk-panel-title">Inject New Topic</h2>
+            <p className="jk-panel-desc">
+              Appends a new story to <code>docs/seed-register.csv</code> and creates a <code>proposed</code> entry in <code>content/queue.json</code>.
             </p>
-            <div className="form-stack">
-              <label className="field-label">Slug</label>
-              <input className="input" placeholder="e.g. 70-microwave-oven" value={newSlug} onChange={(e) => setNewSlug(e.target.value)} />
-              <label className="field-label">Title</label>
-              <input className="input" placeholder="e.g. Microwave Oven: The Melted Chocolate Bar" value={newTitle} onChange={(e) => setNewTitle(e.target.value)} />
-              <label className="field-label">Aliases (optional)</label>
-              <input className="input" placeholder="Percy Spencer, radar magnetron" value={newAliases} onChange={(e) => setNewAliases(e.target.value)} />
+            <div className="jk-stack">
+              <label className="jk-label">Slug</label>
+              <input className="jk-input" placeholder="e.g. 70-microwave-oven" value={newSlug} onChange={(e) => setNewSlug(e.target.value)} />
+              <label className="jk-label">Title</label>
+              <input className="jk-input" placeholder="e.g. Microwave Oven: The Melted Chocolate Bar" value={newTitle} onChange={(e) => setNewTitle(e.target.value)} />
+              <label className="jk-label">Aliases (optional)</label>
+              <input className="jk-input" placeholder="Percy Spencer, radar magnetron" value={newAliases} onChange={(e) => setNewAliases(e.target.value)} />
               <button
                 type="button"
-                className="btn-primary"
+                className="jk-btn-pri"
                 disabled={!!busyKey || !newSlug.trim() || !newTitle.trim()}
-                onClick={() => dispatch('0d-queue-ops.yml', { action: 'add_topic', slug: newSlug.trim(), title: newTitle.trim(), aliases: newAliases.trim() }, `Add ${newSlug}`)}
+                onClick={async () => {
+                  const ok = await callApi(
+                    '/api/queue/add-topic',
+                    { slug: newSlug.trim(), title: newTitle.trim(), aliases: newAliases.trim() },
+                    `Add ${newSlug.trim()}`
+                  );
+                  if (ok) {
+                    setNewSlug('');
+                    setNewTitle('');
+                    setNewAliases('');
+                  }
+                }}
               >
                 Add to Register &amp; Queue
               </button>
             </div>
           </div>
 
-          <div className="panel-card panel-wide">
-            <h2 className="panel-title">Session Dispatch Log</h2>
+          <div className="jk-panel jk-panel-wide">
+            <div className="jk-mono jk-panel-tag">{'{ ACTIVITY_LOG }'}</div>
+            <h2 className="jk-panel-title">Session Activity</h2>
             {dispatchLog.length === 0 ? (
-              <p className="panel-desc">No manual dispatches triggered in this browser session yet.</p>
+              <p className="jk-panel-desc">No actions triggered in this browser session yet.</p>
             ) : (
-              <ul className="log-list">
+              <ul className="jk-log-list">
                 {dispatchLog.map((item) => (
-                  <li key={item.id} className="log-item">
-                    <span className="mono-cell">{item.ts}</span>
-                    <span>{item.label}</span>
-                    <span className={`badge ${item.ok ? 'badge-posted' : 'badge-blocked'}`}>{item.status}</span>
+                  <li key={item.id} className="jk-log-item">
+                    <span className="jk-mono">{item.ts}</span>
+                    <span className="jk-log-lbl">{item.label}</span>
+                    <span className={`jk-badge ${item.ok ? 'jk-badge-posted' : 'jk-badge-blocked'}`}>{item.status}</span>
                   </li>
                 ))}
               </ul>
@@ -681,70 +679,73 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
 
       {/* TAB 3: STUDIO & VOICE CONFIG */}
       {mainTab === 'config' ? (
-        <section className="ops-grid">
-          <div className="panel-card">
-            <h2 className="panel-title">Voice &amp; Audio Engine</h2>
-            <p className="panel-desc">
+        <section className="jk-ops-grid">
+          <div className="jk-panel">
+            <div className="jk-mono jk-panel-tag">{'{ AUDIO_ENGINE }'}</div>
+            <h2 className="jk-panel-title">Voice &amp; Audio Mix</h2>
+            <p className="jk-panel-desc">
               Configure TTS provider and audio mix in <code>content/production_config.json</code>.
             </p>
-            <div className="form-stack">
-              <label className="field-label">Voice Provider</label>
-              <select className="input" value={cfg.voice_provider || 'auto'} onChange={(e) => setCfg({ ...cfg, voice_provider: e.target.value })}>
+            <div className="jk-stack">
+              <label className="jk-label">Voice Provider</label>
+              <select className="jk-input" value={cfg.voice_provider || 'auto'} onChange={(e) => setCfg({ ...cfg, voice_provider: e.target.value })}>
                 <option value="auto">auto (Sarvam → Kokoro fallback)</option>
                 <option value="kokoro">kokoro (100% Free Local TTS)</option>
                 <option value="sarvam">sarvam (Paid Cloud TTS)</option>
               </select>
 
-              <label className="field-label">Kokoro Voice Profile</label>
-              <select className="input" value={cfg.kokoro_voice || 'af_heart'} onChange={(e) => setCfg({ ...cfg, kokoro_voice: e.target.value })}>
+              <label className="jk-label">Kokoro Voice Profile</label>
+              <select className="jk-input" value={cfg.kokoro_voice || 'af_heart'} onChange={(e) => setCfg({ ...cfg, kokoro_voice: e.target.value })}>
                 <option value="af_heart">af_heart (Warm US Female)</option>
                 <option value="bf_emma">bf_emma (UK Female)</option>
                 <option value="bm_george">bm_george (UK Male)</option>
                 <option value="am_michael">am_michael (US Male)</option>
+                <option value="hf_alpha">hf_alpha (Hindi Female)</option>
               </select>
 
-              <label className="field-label">Music Bed Volume ({(cfg.music_volume ?? 0.14).toFixed(2)})</label>
+              <label className="jk-label">Music Bed Volume ({(cfg.music_volume ?? 0.14).toFixed(2)})</label>
               <input type="range" min={0} max={0.4} step={0.02} value={cfg.music_volume ?? 0.14} onChange={(e) => setCfg({ ...cfg, music_volume: Number(e.target.value) })} />
 
-              <div className="credit-box">
-                <div><strong>Sarvam Balance:</strong> {credits ? `₹${credits.balance_left.toFixed(2)}` : 'No anchor'}</div>
-                <div><strong>Runway:</strong> {credits && credits.days_left != null ? `~${credits.days_left} days` : '—'}</div>
-                <div><strong>Kokoro:</strong> Unlimited / Free</div>
+              <div className="jk-credit-box">
+                <div><strong>Sarvam</strong><span>{credits ? `₹${credits.balance_left.toFixed(2)}` : 'No anchor'}</span></div>
+                <div><strong>Runway</strong><span>{credits && credits.days_left != null ? `~${credits.days_left} days` : '—'}</span></div>
+                <div><strong>Kokoro</strong><span>Free / Unlimited</span></div>
               </div>
             </div>
           </div>
 
-          <div className="panel-card">
-            <h2 className="panel-title">Visual Director &amp; Motion</h2>
-            <p className="panel-desc">
+          <div className="jk-panel">
+            <div className="jk-mono jk-panel-tag">{'{ VISUAL_DIRECTOR }'}</div>
+            <h2 className="jk-panel-title">Motion, Captions &amp; Layers</h2>
+            <p className="jk-panel-desc">
               Control pacing, typography, and visual layers applied by <code>visual_director.py</code> &amp; <code>engine.py</code>.
             </p>
-            <div className="form-stack">
-              <label className="field-label">Caption Size ({cfg.caption_size_px ?? 72} px)</label>
+            <div className="jk-stack">
+              <label className="jk-label">Caption Size ({cfg.caption_size_px ?? 72} px)</label>
               <input type="range" min={44} max={112} step={2} value={cfg.caption_size_px ?? 72} onChange={(e) => setCfg({ ...cfg, caption_size_px: Number(e.target.value) })} />
 
-              <label className="field-label">Max Scene Hold ({(cfg.max_hold_seconds ?? 2.5).toFixed(1)} s)</label>
+              <label className="jk-label">Max Scene Hold ({(cfg.max_hold_seconds ?? 2.5).toFixed(1)} s)</label>
               <input type="range" min={1.0} max={5.0} step={0.5} value={cfg.max_hold_seconds ?? 2.5} onChange={(e) => setCfg({ ...cfg, max_hold_seconds: Number(e.target.value) })} />
 
-              <div className="toggle-grid">
+              <div className="jk-toggle-grid">
                 {[
                   ['enable_paper_cutout', 'Paper Cutout Frames'],
                   ['enable_overlays', 'GSAP Chrome Overlays'],
                   ['enable_broll', 'Video B-Roll Clips'],
                   ['enable_sound_cues', 'Procedural SFX Cues'],
                 ].map(([key, label]) => (
-                  <label key={key} className="switch-row">
+                  <label key={key} className="jk-switch">
                     <input type="checkbox" checked={cfg[key] !== false} onChange={(e) => setCfg({ ...cfg, [key]: e.target.checked })} />
                     <span>{label}</span>
                   </label>
                 ))}
               </div>
 
-              <div className="btn-cluster">
-                <button type="button" className="btn-primary" disabled={!!busyKey} onClick={() => dispatch('0d-queue-ops.yml', { action: 'set_config', config_json: JSON.stringify(cfg) }, 'Save Studio Config')}>
+              <div className="jk-btn-row">
+                <button type="button" className="jk-btn-pri" disabled={!!busyKey} onClick={() => callApi('/api/config', { config: cfg }, 'Save Studio Config')}>
                   Save to production_config.json
                 </button>
-                <button type="button" className="btn-ghost" onClick={() => setCfg(initialConfig || {})}>
+                <button type="button" className="jk-btn-ghost" onClick={() => setCfg(initialConfig || {})}>
                   Reset
                 </button>
               </div>
@@ -755,36 +756,36 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
 
       {/* Slide-over Episode Inspector Drawer */}
       {selectedEpisode ? (
-        <div className="drawer-backdrop" onClick={() => setSelectedSlug(null)}>
-          <aside className="drawer" onClick={(e) => e.stopPropagation()} aria-label="Episode Inspector">
-            <div className="drawer-head">
-              <div>
-                <div className="ep-slug">{selectedEpisode.slug}</div>
-                <h2 className="drawer-title">{selectedEpisode.title}</h2>
+        <div className="jk-drawer-bg" onClick={() => setSelectedSlug(null)}>
+          <aside className="jk-drawer" onClick={(e) => e.stopPropagation()} aria-label="Episode Inspector">
+            <div className="jk-drawer-head">
+              <div className="jk-min0">
+                <div className="jk-slug">{selectedEpisode.slug}</div>
+                <h2 className="jk-drawer-title">{selectedEpisode.title}</h2>
               </div>
-              <button type="button" className="btn-ghost" onClick={() => setSelectedSlug(null)} aria-label="Close inspector">×</button>
+              <button type="button" className="jk-btn-ghost" onClick={() => setSelectedSlug(null)} aria-label="Close inspector">×</button>
             </div>
 
             {selectedEpisode.reason ? (
-              <div className="ep-reason drawer-reason">
+              <div className="jk-reason jk-reason-full">
                 <strong>Blocked at {selectedEpisode.blocked_stage || 'gate'}:</strong> {selectedEpisode.reason}
               </div>
             ) : null}
 
-            <h3 className="drawer-sub">6-Stage Production Timeline (IST)</h3>
-            <ol className="timeline">
+            <div className="jk-mono jk-drawer-sub">{'{ 6_STAGE_TIMELINE_IST }'}</div>
+            <ol className="jk-timeline">
               {STAGES.map((st) => {
                 const state = stageState(selectedEpisode, st.key);
                 const ts = selectedEpisode.stages?.[st.key];
                 return (
-                  <li key={st.key} className={`tl-item tl-${state}`}>
-                    <span className="tl-marker" />
-                    <div className="tl-body">
-                      <div className="tl-row">
+                  <li key={st.key} className={`jk-tl-item is-${state}`}>
+                    <span className="jk-tl-dot" />
+                    <div className="jk-tl-body">
+                      <div className="jk-tl-row">
                         <strong>{st.label}</strong>
-                        <span className="mono-cell">{formatIST(ts)}</span>
+                        <span className="jk-mono">{formatIST(ts)}</span>
                       </div>
-                      <div className="tl-state">
+                      <div className="jk-tl-state">
                         {state === 'done' ? 'Completed' : state === 'blocked' ? 'Blocked at this gate' : state === 'active' ? 'In progress' : 'Pending'}
                       </div>
                     </div>
@@ -793,29 +794,25 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
               })}
             </ol>
 
-            <div className="drawer-actions">
-              <button
-                type="button"
-                className="btn-secondary btn-xs-ai"
-                onClick={() => { setAskEpisode(selectedEpisode); setAskText(''); }}
-              >
+            <div className="jk-drawer-actions">
+              <button type="button" className="jk-btn-sec jk-btn-ai" onClick={() => { setAskEpisode(selectedEpisode); setAskText(''); }}>
                 Ask AI
               </button>
               {selectedEpisode.status !== 'posted' ? (
-                <button type="button" className="btn-secondary" disabled={!!busyKey} onClick={() => dispatch('0d-queue-ops.yml', { action: 'prioritize', slug: selectedEpisode.slug }, `Prioritize ${selectedEpisode.slug}`)}>
+                <button type="button" className="jk-btn-sec" disabled={!!busyKey} onClick={() => callApi('/api/queue/prioritize', { slug: selectedEpisode.slug }, `Prioritize ${selectedEpisode.slug}`)}>
                   Prioritize Next
                 </button>
               ) : null}
               {selectedEpisode.status === 'blocked' ? (
-                <button type="button" className="btn-secondary" disabled={!!busyKey} onClick={() => dispatch('0d-queue-ops.yml', { action: 'restore', slug: selectedEpisode.slug }, `Restore ${selectedEpisode.slug}`)}>
+                <button type="button" className="jk-btn-sec" disabled={!!busyKey} onClick={() => callApi('/api/queue/restore', { slug: selectedEpisode.slug }, `Restore ${selectedEpisode.slug}`)}>
                   Restore
                 </button>
               ) : (
-                <button type="button" className="btn-secondary" disabled={!!busyKey} onClick={() => dispatch('0d-queue-ops.yml', { action: 'remove', slug: selectedEpisode.slug }, `Remove ${selectedEpisode.slug}`)}>
+                <button type="button" className="jk-btn-sec" disabled={!!busyKey} onClick={() => callApi('/api/queue/remove', { slug: selectedEpisode.slug }, `Remove ${selectedEpisode.slug}`)}>
                   Remove / Park
                 </button>
               )}
-              <button type="button" className="btn-primary" disabled={!!busyKey} onClick={() => dispatch('0-daily.yml', { episode: `episodes/${selectedEpisode.slug}`, post: 'yes', force: 'yes', window_override: 'yes' }, `Post Now: ${selectedEpisode.slug}`)}>
+              <button type="button" className="jk-btn-pri" disabled={!!busyKey} onClick={() => callApi('/api/post', { slug: selectedEpisode.slug }, `Post Now: ${selectedEpisode.slug}`)}>
                 Force Build &amp; Post Now
               </button>
             </div>
@@ -823,84 +820,60 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
         </div>
       ) : null}
 
-      {/* Ask AI Modal (writes to coordination/from_niyaz.md via 0d-queue-ops.yml) */}
+      {/* Ask AI Modal */}
       {askEpisode ? (
-        <div className="modal-backdrop" onClick={() => setAskEpisode(null)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Ask AI about episode">
-            <div className="drawer-head">
-              <div>
-                <div className="ep-slug">{askEpisode.slug} · {askEpisode.status}</div>
-                <h2 className="drawer-title">Ask Instinct about this video</h2>
+        <div className="jk-modal-bg" onClick={() => setAskEpisode(null)}>
+          <div className="jk-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Ask AI about episode">
+            <div className="jk-drawer-head">
+              <div className="jk-min0">
+                <div className="jk-slug">{askEpisode.slug} · {askEpisode.status}</div>
+                <h2 className="jk-drawer-title">Ask Instinct about this video</h2>
               </div>
-              <button type="button" className="btn-ghost" onClick={() => setAskEpisode(null)} aria-label="Close">×</button>
+              <button type="button" className="jk-btn-ghost" onClick={() => setAskEpisode(null)} aria-label="Close">×</button>
             </div>
 
-            <div className="ask-context">
+            <div className="jk-ask-ctx">
               <div><strong>Title:</strong> {askEpisode.title}</div>
               <div><strong>Age:</strong> {askEpisode.latest ? `Updated ${formatAge(askEpisode.latest, nowMs)} ago` : 'Not started'}</div>
               {askEpisode.blocked_stage || askEpisode.reason ? (
-                <div className="ask-block">
+                <div className="jk-ask-blk">
                   <strong>Blocked ({askEpisode.blocked_stage || 'gate'}):</strong> {askEpisode.reason}
                 </div>
               ) : null}
-              <div className="ask-stages">
+              <div className="jk-ask-stages">
                 {STAGES.map((st) => (
-                  <span key={st.key} className="ask-stage-chip">
+                  <span key={st.key} className="jk-stage-chip">
                     {st.short}: {formatIST(askEpisode.stages?.[st.key])}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="ask-presets">
+            <div className="jk-ask-presets">
               {[
                 'Why is this taking so long?',
                 'What is blocking this episode right now?',
                 'How do we unblock and ship this next?',
               ].map((preset) => (
-                <button key={preset} type="button" className="btn-xs" onClick={() => setAskText(preset)}>
+                <button key={preset} type="button" className="jk-btn-xs" onClick={() => setAskText(preset)}>
                   {preset}
                 </button>
               ))}
             </div>
 
             <textarea
-              className="textarea"
+              className="jk-textarea"
               rows={4}
-              placeholder="Ask your question for Instinct… It is saved to coordination/from_niyaz.md with this episode's id."
+              placeholder="Ask your question for Instinct…"
               value={askText}
               onChange={(e) => setAskText(e.target.value)}
             />
 
-            <div className="modal-foot">
-              <span className="ep-age">Saves to <code>coordination/from_niyaz.md</code></span>
-              <div className="ep-actions">
-                <button type="button" className="btn-ghost" onClick={() => setAskEpisode(null)}>Cancel</button>
-                <button
-                  type="button"
-                  className="btn-primary"
-                  disabled={!!busyKey || !askText.trim()}
-                  onClick={async () => {
-                    const payload = {
-                      question: askText.trim(),
-                      slug: askEpisode.slug,
-                      title: askEpisode.title,
-                      status: askEpisode.status,
-                      bucket: askEpisode.bucket,
-                      blocked_stage: askEpisode.blocked_stage,
-                      reason: askEpisode.reason,
-                      stages: askEpisode.stages,
-                      latest: askEpisode.latest,
-                      started: askEpisode.started,
-                      age: askEpisode.latest ? `Updated ${formatAge(askEpisode.latest, nowMs)} ago` : 'Not started',
-                    };
-                    const sent = await askInstinct(askEpisode.slug, payload.question);
-                    if (sent) {
-                      setAskEpisode(null);
-                      setAskText('');
-                    }
-                  }}
-                >
+            <div className="jk-modal-foot">
+              <span className="jk-age">Writes to <code>coordination/from_niyaz.md</code></span>
+              <div className="jk-actions">
+                <button type="button" className="jk-btn-ghost" onClick={() => setAskEpisode(null)}>Cancel</button>
+                <button type="button" className="jk-btn-pri" disabled={!!busyKey || !askText.trim()} onClick={askInstinct}>
                   Send to Instinct
                 </button>
               </div>
