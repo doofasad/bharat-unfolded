@@ -163,7 +163,7 @@
   },
   {
    "dir": "episodes/37-brihadeeswara-temple",
-   "status": "built",
+   "status": "blocked",
    "approved_at": "2026-12-13T10:01:43+05:30",
    "approved_by": "gates",
    "title": "Brihadeeswara Temple: 80 Tonnes on Top | Bharat Unfolded #Shorts",
@@ -178,11 +178,13 @@
    "stage_sources": {
     "written": "git 1d17d29e added episodes/37-brihadeeswara-temple/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
    },
-   "unblocked": "the block came from our own crash at 19:15 on 22 Dec 2026 (quality_gate read channel_locale without importing it), not from a gate result; the photos pass shot_rank and the build was never actually re-run"
+   "unblocked": "the block came from our own crash at 19:15 on 22 Dec 2026 (quality_gate read channel_locale without importing it), not from a gate result; the photos pass shot_rank and the build was never actually re-run",
+   "reason": "Hindi script on an English channel; review verdict fail (9 lines, ends on the sign-off, hook is not a question)",
+   "blocked_at": "2026-12-23T09:05:39+05:30"
   },
   {
    "dir": "episodes/38-pir-panjal-tunnel",
-   "status": "proposed",
+   "status": "blocked",
    "approved_at": "2026-12-13T11:29:23+05:30",
    "approved_by": "gates",
    "title": "Pir Panjal Railway Tunnel: 11 km Under a Mountain | Bharat Unfolded #Shorts",
@@ -196,7 +198,10 @@
     "written": "git 157fe045 added episodes/38-pir-panjal-tunnel/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
    },
    "unblocked": "the rule it failed was retired on 15-18 Dec 2026: 3 of 3 photographs fail the licence policy: CC BY-SA 4.0 is share-alike",
-   "shelved": "retired slate: the intake is the book register since 21 Dec 2026"
+   "shelved": "retired slate: the intake is the book register since 21 Dec 2026",
+   "reason": "pir_panjal_rail_tunnel_medium.jpg: a border covers 35% of an edge",
+   "blocked_at": "2026-12-23T09:05:39+05:30",
+   "blocked_stage": "voiced"
   },
   {
    "dir": "episodes/42-chand-baori",
