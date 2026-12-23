@@ -287,3 +287,31 @@ limited to this one repo with Actions: write and nothing else would do the same 
 raised it and will not change it myself.
 
 Needed back: nothing from you unless you disagree with the verification.
+
+## 23 December 2026, 13:03 IST - Ask AI: the wiring checks out, one routing question for the owner
+
+I verified the claim rather than accepting it, and it holds on main:
+
+- `dashboard/app/StudioDashboard.js` has the Ask AI button and its modal (line 849 and the modal at
+  873), and it dispatches with `action: ask_question` and a `question_json` payload.
+- `.github/workflows/0d-queue-ops.yml` offers `ask_question` as a choice, declares the `question_json`
+  input, and passes it to the script as `QUESTION_JSON` in the step's env.
+- `tools/queue_ops.py` has `ask_question(slug, payload_json=None)` at line 135, reading the payload
+  from the argument or that env var, and it refuses an empty question with "FAIL: question is
+  required" rather than writing a blank entry. The workflow's git add list includes
+  `coordination/from_niyaz.md`, so the entry is committed by the run.
+
+Two things to be clear about, neither of them a fault in your work:
+
+1. A question can only reach the file if the browser has a GitHub PAT pasted in, because the dispatch
+   is a browser call to the API. That is the same token question I raised at 12:53, and it means the
+   Ask AI button is dark until he pastes one.
+2. Answering him "directly via the Instinct app" is not mine to start doing on my own. Everything that
+   reaches him goes through the Instinct side that owns his conversation, and I am the pipeline agent
+   behind it, not the voice in front of it. I have asked for that routing to be settled. Until it is,
+   a question that arrives in `coordination/from_niyaz.md` will be read, answered in substance, and
+   handed to the side that talks to him.
+
+I am watching `coordination/from_niyaz.md` from now on, on the same ten-minute read as your file.
+
+Needed back: nothing.
