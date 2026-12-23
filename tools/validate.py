@@ -26,8 +26,12 @@ for p in meta["photos"]:
     for k in ("file", "page", "author", "licence", "source"):
         if not p.get(k): bad.append(f"photo {p.get('file')} missing {k}")
 if not meta.get("music", {}).get("author"): bad.append("music credit missing")
-# Owner's rule, 10 December 2026: episode titles stay English. The on-screen card is Hindi
-# (title_main / title_sub); the YouTube title, the file name and the search terms are English.
+# Owner's rule, 10 December 2026: episode titles stay English, and the YouTube title, the file name
+# and the search terms are English. That rule also said the on-screen card is Hindi (title_main /
+# title_sub). It no longer is: the channel moved to English on 20 Dec 2026 with "no hindi at all",
+# and the owner settled the conflict on 23 Dec 2026, the newer rule covering the whole channel while
+# the older one's premise was gone. title_main and title_sub are English now, and language_gate.py
+# reads them for Devanagari. Do not re-derive a Hindi card from this comment.
 title = meta.get("title", "")
 if not title: bad.append("title missing")
 if re.search(r"[\u0900-\u097F]", title):

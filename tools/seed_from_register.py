@@ -21,6 +21,7 @@ Usage:
   python3 tools/seed_from_register.py write --slug S --facts F.json --photos P.json --episode E.json
   python3 tools/seed_from_register.py check --slug S     # re-validate and recompile what is there
   python3 tools/seed_from_register.py next              # the first register entry with no seed yet
+  python3 tools/seed_from_register.py harvest --slug S --candidates titles.txt --max 4
 
 Exit: 0 the seed compiled and the picker would take it, 1 refused (the reason is printed), 2 bad usage
 """
@@ -226,6 +227,89 @@ def write_rows(slug, facts, photos, ep):
             f.write("\n")
 
 
+
+HARVEST = os.path.join(SEEDS, "harvest")
+
+
+def harvest_path(slug):
+    return os.path.join(HARVEST, slug + ".json")
+
+
+def cmd_harvest(args):
+    """Check up to --max Commons candidates for a slug, remember them, and stop. Resumable.
+
+    A story's photographs are gathered a few at a time so a run never bursts Commons into 429s. The
+    file it writes is keyed by file title, so tomorrow's run skips what is already known, and the
+    refused ones are kept with their reason: a photograph refused for being 480x640 is refused for
+    good and should not be asked about again.
+    """
+    import argparse
+    import urllib.parse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slug", required=True)
+    ap.add_argument("--candidates", required=True, help="a file of Commons titles, one per line")
+    ap.add_argument("--max", type=int, default=4)
+    ap.add_argument("--pause", type=float, default=6.0)
+    a = ap.parse_args(args)
+    import time as _time
+    from commons_api import api, ALLOW
+    import re as _re
+    os.makedirs(HARVEST, exist_ok=True)
+    state = {"slug": a.slug, "accepted": [], "refused": [], "pending": []}
+    if os.path.exists(harvest_path(a.slug)):
+        state.update(json.load(open(harvest_path(a.slug), encoding="utf-8")))
+    def base(name):
+        return name[5:] if name.startswith("File:") else name
+    known = {x["file"] for x in state["accepted"]} | {x["file"] for x in state["refused"]}
+    titles = [l.strip() for l in open(a.candidates, encoding="utf-8") if l.strip()]
+    todo = [t for t in titles if base(t) not in known]
+    state["pending"] = todo
+    checked = 0
+    for title in todo:
+        if checked >= a.max:
+            break
+        checked += 1
+        _time.sleep(a.pause)
+        try:
+            url, em, small = api(title)
+        except SystemExit:
+            raise
+        except Exception as e:                      # a refusal is data, not a crash
+            state["refused"].append({"file": title, "why": "lookup failed: %s" % type(e).__name__})
+            continue
+        if not em or small:
+            why = small or "no file behind this page"
+            if base(title) not in {x["file"] for x in state["refused"]}:
+                state["refused"].append({"file": base(title), "why": why})
+            continue
+        licence = (em.get("LicenseShortName") or {}).get("value", "")
+        author = _re.sub("<[^>]+>", "", (em.get("Artist") or {}).get("value", "")).strip()
+        if not ALLOW.match(licence):
+            if base(title) not in {x["file"] for x in state["refused"]}:
+                state["refused"].append({"file": base(title), "why": "licence %r" % licence})
+            continue
+        if base(title) in {x["file"] for x in state["accepted"]}:
+            continue
+        state["accepted"].append({
+            "file": title[5:] if title.startswith("File:") else title,
+            "commons_page": "https://commons.wikimedia.org/wiki/" + title.replace(" ", "_"),
+            "author": author or "unknown",
+            "licence": licence,
+            "subject": "",
+            "publisher": "Wikimedia Commons",
+            "policy_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+        })
+    state["pending"] = [t for t in titles if base(t) not in {x["file"] for x in state["accepted"]}
+                        and base(t) not in {x["file"] for x in state["refused"]}]
+    with open(harvest_path(a.slug), "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print("%s: %d accepted, %d refused, %d still to check"
+          % (a.slug, len(state["accepted"]), len(state["refused"]), len(state["pending"])))
+    if state["pending"]:
+        print("resume with the same command; nothing is asked twice")
+
+
 def compile_and_verify(slug):
     r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "seed_from_sheet.py")],
                        capture_output=True, text=True, cwd=ROOT)
@@ -260,6 +344,8 @@ def cmd_write(args):
     a = ap.parse_args(args)
     facts = json.load(open(a.facts, encoding="utf-8"))
     photos = json.load(open(a.photos, encoding="utf-8"))
+    if isinstance(photos, dict) and "accepted" in photos:   # a harvest file, picked up as is
+        photos = photos["accepted"]
     ep = json.load(open(a.episode, encoding="utf-8"))
     bad = check_episode(ep, a.slug) + check_facts(facts) + check_photos(photos)
     if bad:
@@ -303,6 +389,8 @@ def main(argv):
         cmd_write(rest)
     elif cmd == "check":
         cmd_check(rest)
+    elif cmd == "harvest":
+        cmd_harvest(rest)
     else:
         die("unknown command %r" % cmd, 2)
 

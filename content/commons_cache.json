@@ -1,0 +1,71 @@
+{
+"File:John Snow pub sign - geograph.org.uk - 1073800.jpg": {
+"checked_at": "2026-12-23T10:02:30",
+"height": 640,
+"refused": "480x640 is too small to fill a vertical frame (needs 640 on the short side)",
+"width": 480
+},
+"File:John Snow.jpg": {
+"checked_at": "2026-12-23T10:02:40",
+"extmetadata": {
+"ImageDescription": {
+"source": "commons-desc-page",
+"value": "Dr. John Snow (1813-1858), British physician."
+},
+"LicenseShortName": {
+"hidden": "",
+"source": "commons-desc-page",
+"value": "Public domain"
+}
+},
+"height": 2516,
+"thumburl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/John_Snow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"width": 1712
+},
+"File:Pump Handle - John Snow .jpg": {
+"checked_at": "2026-12-23T10:02:36",
+"extmetadata": {
+"Artist": {
+"source": "commons-desc-page",
+"value": "<a href=\"//commons.wikimedia.org/wiki/User:Jamzze\" title=\"User:Jamzze\">Jamzze</a>"
+},
+"ImageDescription": {
+"source": "commons-desc-page",
+"value": "The new location of the replica pump, now on the same street as the John Snow pub."
+},
+"LicenseShortName": {
+"hidden": "",
+"source": "commons-desc-page",
+"value": "CC BY-SA 4.0"
+}
+},
+"height": 4000,
+"thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Pump_Handle_-_John_Snow_.jpg/1920px-Pump_Handle_-_John_Snow_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"width": 3000
+},
+"File:Snow-cholera-map-1.jpg": {
+"checked_at": "2026-12-23T10:02:27",
+"extmetadata": {
+"Artist": {
+"source": "commons-desc-page",
+"value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:John_Snow\" class=\"extiw\" title=\"w:en:John Snow\"><span title=\"English epidemiologist and physician (1813-1858)\">John Snow</span></a></bdi>"
+},
+"ImageDescription": {
+"source": "commons-desc-page",
+"value": "<div class=\"description\">\nOriginal map made by John Snow in 1854. Cholera cases are highlighted in black, showing the clusters of cholera cases (indicated by stacked rectangles) in the London epidemic of 1854. The map was created in order to better understand the pattern of cholera spread in the 1854 Broad Street cholera outbreak, which Snow would use as an example of how cholera spread via the fecal-oral route through water systems as opposed to the miasma theory of disease spread. The contaminated pump is located at the intersection of Broad Street and Cambridge Street (now Lexington Street), running into Little Windmill Street. The map marks an important part of the development of epidemiology as a field, and of disease mapping as a whole.</div>"
+},
+"LicenseShortName": {
+"hidden": "",
+"source": "commons-desc-page",
+"value": "Public domain"
+}
+},
+"height": 18877,
+"thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Snow-cholera-map-1.jpg/1920px-Snow-cholera-map-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"width": 20124
+},
+"File:This file does not exist at all.jpg": {
+"checked_at": "2026-12-23T10:02:43",
+"refused": "no file behind this Commons page"
+}
+}
