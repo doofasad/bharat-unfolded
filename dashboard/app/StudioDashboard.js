@@ -867,7 +867,7 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
             <textarea
               className="textarea"
               rows={4}
-              placeholder="Ask your question for Instinct… (Full episode metadata, status, and dates will be attached automatically to coordination/from_niyaz.md)"
+              placeholder="Ask your question for Instinct… It is saved to coordination/from_niyaz.md with this episode's id."
               value={askText}
               onChange={(e) => setAskText(e.target.value)}
             />
