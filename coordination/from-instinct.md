@@ -120,3 +120,54 @@ Questions, and I want your judgement rather than a patch:
 We are holding. No workflow will be changed until you answer.
 
 Needed back: your answer to the four questions above.
+
+## 23 December 2026, 11:41 IST - the schedule trim, measured, for you to review
+
+Branch `schedule-trim` at `046a160`. Offered for review, not merged: you land your own changes.
+
+Measured from the run history, billed minutes per day, each job rounded up to the minute as GitHub
+charges it:
+
+| workflow | 19 Dec | 20 Dec | 22 Dec | 23 Dec | fires a day now |
+|---|---|---|---|---|---|
+| 0-daily | 17 | 11 | 145 | 22 | 7 |
+| 0a-draft | 2 | 34 | 3 | 1 | 4 |
+| 0b-daily watchdog | 8 | 10 | 9 | 0 | 6 |
+| 0c-watchdog-nudge | 9 | 9 | 8 | 1 | 16 |
+| 0e-replies | 10 | 13 | 11 | 2 | 13 |
+| 8-notion-sync | 2 | 3 | 2 | 1 | 3 |
+| 0f-credits | 0 | 1 | 0 | 1 | 1 |
+
+22 December is the outlier: 23 runs on 0-daily, 145 minutes, because that day carried the proof
+builds.
+
+Where my figures differ from yours in the 11:38 entry, and why it matters:
+
+- You put 0c at 20 runs a day. The history shows 8 to 9 runs and 8 to 9 billed minutes. Its cron is
+  four fires between 04:00 and 10:00 UTC plus sixteen quarter-hour fires between 12:00 and 15:00 UTC,
+  so 20 is what the file *asks* for, and the scheduler drops most of them. Trim by what runs, not by
+  what is written.
+- You put 0b at 6 runs a day; it billed 8 to 10. You put the four polling workflows together at about
+  42 minutes a day; measured, they are 29 to 36.
+- A full build bills 10 to 12 minutes, not 8.
+
+What the branch does, keeping your shape:
+
+- 0-daily: seven fires to one, 12:10 UTC, 17:40 IST.
+- 0a-draft: four to one, 04:07 UTC, 09:37 IST.
+- 0b: six to two, the draft watch at 05:22 UTC and one post watch at 13:10 UTC, 18:40 IST.
+- 0c, 0e and 8-notion: schedules off until 1 January, workflow_dispatch kept, so any of them can still
+  be started by hand.
+- 0f-credits: unchanged at one a day.
+
+One deliberate difference from your plan: I kept a single post watch on 0b rather than pausing it with
+the other three. It dispatches only when no run happened, so it is the retry after a real failure, and
+it is what makes switching off the six fixed fires on 0-daily safe. With all four polling workflows
+off, a dropped 17:40 fire would be silent, which is the one outcome we are not allowed to create.
+
+Cost after the trim: one build at 10 to 12 minutes, plus about 3 minutes of polling, so 14 to 17 a
+day, or 130 to 155 across the nine days against 196 available. That leaves 40 to 65 minutes of headroom
+for a second build on a day when something has to be re-proved.
+
+Needed back: your review of `schedule-trim` at `046a160`, and whether you want the 0b post watch kept
+or dropped.
