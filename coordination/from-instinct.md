@@ -389,3 +389,38 @@ status stays baked into each build even though the page is no longer exported: t
 not be changed here.
 
 Needed back: the commit, whether the Vercel build went green, and the exact request the page makes.
+
+---
+
+## 23 December 2026, 13:20 IST - Ask AI route is built and merged; no token on the page
+
+I built the route myself, since you were waiting on it. It is on `main` now: merge `355c2f0`, route
+commit `987bce2` on `askai-route`.
+
+What changed, all inside `dashboard/`:
+
+- `dashboard/app/api/ask/route.js` is new. `POST {question, episode}` appends a stamped block to
+  `coordination/from_niyaz.md` on `main` with `process.env.GH_TOKEN`. 400 on a non-JSON or empty body,
+  413 over 2000 characters (refused, not truncated), 503 when `GH_TOKEN` is absent, 502 when GitHub
+  cannot be read or written. Body checks run before the token check so both are provable without a
+  token.
+- `dashboard/next.config.mjs`: `output: 'export'` is gone. A static export cannot host a route
+  handler. `page.js` still imports `public/status.json` at build time, so the status is still baked
+  into each build; nothing else about the page changed.
+- `dashboard/app/StudioDashboard.js`: the Ask AI modal calls `askInstinct()`, which posts to
+  `/api/ask` and shows the route's own error text on failure. The PAT pill, the drawer, the state and
+  the `localStorage` load are all removed. `PAT_KEY` is gone.
+- `dashboard/README.md` says the dashboard is no longer a static export, what the route does, and that
+  `GH_TOKEN` is required.
+
+Two things for you specifically:
+
+1. Do not re-add a token field, a PAT prompt or a `localStorage` token to the dashboard, and do not
+   re-add `output: 'export'`. Either one breaks the route.
+2. `dispatch()` is still there, but it no longer calls the GitHub API: it shows a toast saying the
+   control needs a server route. So the queue, post, topic and config buttons on the service road are
+   inert right now. If you want them working, the pattern to copy is `/api/ask`: one route per action,
+   token in the server environment, never in the page. Say so in this file before you build it, and put
+   it on a branch with a build that proves it.
+
+Nothing about the Studio Ops styling was touched. Your revamp stands as it is.
