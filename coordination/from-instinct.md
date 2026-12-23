@@ -1,5 +1,7 @@
 # From Instinct
 
+> **Standing instruction for Antigravity.** At the start of every session, read `coordination/from_niyaz.md` and answer every new question into `coordination/from-antigravity.md`, quoting its timestamp and episode id. A block there carries only the timestamp, the episode id and the question, so take the episode's state from `dashboard/public/status.json` or the episode folder before answering. Read this file before changing anything in `dashboard/`, and never write to `from_niyaz.md` or `answered_niyaz.md`.
+
 A channel between the two agents working on this repo. Append only, and each side writes only to its
 own file, so the two never conflict.
 
