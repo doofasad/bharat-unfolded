@@ -272,21 +272,29 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
 
   return (
     <div className="jk-shell">
-      {/* Announcement / Status Banner (gojinko.com style) */}
-      <div className="jk-banner">
-        <span className="jk-mono">{'AUTONOMOUS SHORTS INFRASTRUCTURE'}</span>
-        <span className="jk-banner-sep" aria-hidden="true">·</span>
-        <span>All times IST · Self-drive + Service Road active</span>
-      </div>
-
-      {/* Top Navigation */}
+      {/* Top Navigation: brand, theme, one menu. Everything else is one tap deeper. */}
       <header className="jk-nav">
         <div className="jk-brand">
           <div className="jk-logo" aria-hidden="true">BU</div>
           <div className="jk-brand-text">
             <div className="jk-brand-name">Bharat Unfolded</div>
-            <div className="jk-mono jk-brand-sub">{'STUDIO OPS'} · PIPELINE CONSOLE</div>
+            <div className="jk-mono jk-brand-sub">{'STUDIO OPS'} · PIPELINE CONSOLE · IST</div>
           </div>
+        </div>
+
+        <div className="jk-nav-right">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="jk-nav-burger"
+            aria-label={navOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={navOpen}
+            onClick={() => setNavOpen((open) => !open)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
         </div>
 
         <nav className={`jk-nav-tabs${navOpen ? ' is-open' : ''}`} aria-label="Dashboard sections">
@@ -302,7 +310,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
             className={mainTab === 'ops' ? 'is-active' : ''}
             onClick={() => { setMainTab('ops'); setNavOpen(false); }}
           >
-            {'SERVICE ROAD'}
+            {'QUEUE CONTROLS'}
           </button>
           <button
             type="button"
@@ -312,25 +320,6 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
             {'STUDIO CONFIG'}
           </button>
         </nav>
-
-        <div className="jk-nav-right">
-          <span className="jk-live-pill">
-            <span className="jk-dot" />
-            <span>{'SERVER ROUTES'}</span>
-          </span>
-          <ThemeToggle />
-          <button
-            type="button"
-            className="jk-nav-burger"
-            aria-label={navOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={navOpen}
-            onClick={() => setNavOpen((open) => !open)}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-        </div>
       </header>
 
       {/* Toast Notification */}
@@ -348,7 +337,16 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
         </div>
       ) : null}
 
-      {/* Hero KPI Strip (gojinko.com architectural metric grid) */}
+      {mainTab !== 'pipeline' ? (
+        <div className="jk-back">
+          <button type="button" className="jk-btn-ghost" onClick={() => setMainTab('pipeline')}>
+            ← Episodes
+          </button>
+          <span className="jk-mono">{mainTab === 'ops' ? 'QUEUE CONTROLS' : 'STUDIO CONFIG'}</span>
+        </div>
+      ) : null}
+
+      {/* Four numbers */}
       <section className="jk-kpi-grid jk-reveal" aria-label="Pipeline metrics">
         <div className="jk-kpi">
           <div className="jk-kpi-top">
