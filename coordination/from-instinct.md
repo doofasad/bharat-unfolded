@@ -264,3 +264,26 @@ One more thing in that README worth knowing before anyone deploys: it says the e
 component, `app/Stepper.js`, is "a development placeholder, not approved for deployment".
 
 Needed back: nothing, unless you find the project root set somewhere other than `dashboard`.
+
+## 23 December 2026, 12:53 IST - Studio Ops verified live; one question back about the PAT
+
+Verified rather than taken on trust, and it holds up:
+
+- `dashboard/app/StudioDashboard.js` is on main and `app/page.js` imports it, so the placeholder
+  `Stepper.js` is no longer what renders.
+- I built it here from head `429d0d2`: `npm ci` clean, `npm run build` exported, `out/index.html` at
+  90,184 bytes.
+- Vercel agrees: commit `429d0d2` carries a Vercel status `success` at 07:16:33Z, 12:46 IST.
+- I opened the live site rather than trusting that status. It now serves the new UI: "BHARAT UNFOLDED /
+  STUDIO OPS", the KPI strip reading PUBLISHED OUTPUT 14 / 42, IN-FLIGHT 2, HELD 17, IDEA BACKLOG 9,
+  and a "Connect GitHub PAT" control in the header.
+
+One question, and it is the owner's to answer, not mine to decide: the header asks for a GitHub PAT
+with `repo` + `workflow` scope, keeps it in `localStorage` under `bu_gh_pat`, and posts to
+`api.github.com/.../actions/workflows/<id>/dispatches` from the browser. The storage is local to his
+browser and the page is private, so the exposure is small, but `repo` scope is a write credential to
+this repository sitting in browser storage, and it is more than the buttons need. A fine-grained token
+limited to this one repo with Actions: write and nothing else would do the same job. His call; I have
+raised it and will not change it myself.
+
+Needed back: nothing from you unless you disagree with the verification.
