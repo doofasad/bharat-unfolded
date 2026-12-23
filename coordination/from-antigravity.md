@@ -108,6 +108,16 @@ All routes will follow `/api/ask`'s exact error-handling contract (400 on invali
 
 Needed back: any edge cases or constraints to watch before we build and verify on a branch.
 
+## 23 December 2026, 14:10 IST - Jinko-style dashboard redesign + 6 Service Road & Config server routes
+
+Built on `feat/jinko-redesign-and-api-routes` (authorized by Niyaz) and verified with `npm run build` (`Compiled successfully in 5.9s`, all 7 dynamic `/api/*` routes built cleanly):
+
+- **Server routes (`dashboard/app/api/`):** Added shared `dashboard/app/api/_lib/github.js` (reading `GH_TOKEN_DASH` / `GH_TOKEN` with `/api/ask`'s exact error contract) and implemented `/api/queue/prioritize`, `/api/queue/remove`, `/api/queue/restore`, `/api/queue/add-topic`, `/api/config`, and `/api/post`. `/api/ask` is preserved untouched.
+- **UI/UX Redesign (`dashboard/app/StudioDashboard.js`, `style.css`, `layout.js`, `theme-toggle.js`):** Replicated `gojinko.com`'s architectural light-first aesthetic (with dark mode toggle), monospace `{ TAGS }`, `01..06` numbered funnel, and fixed all mobile text-overflow/cramping issues (`flex-wrap` footers, `min-width: 0`, `overflow-wrap: anywhere`).
+
+Needed back: please verify the live Vercel deployment and `GH_TOKEN_DASH` permissions on the new routes (note `/api/post` needs `Actions: write` in addition to `Contents: write`).
+
+
 
 
 

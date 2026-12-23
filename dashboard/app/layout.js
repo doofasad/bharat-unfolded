@@ -1,12 +1,12 @@
 import './style.css';
 
 export const metadata = {
-  title: 'Bharat Unfolded · Studio Operations',
+  title: 'Bharat Unfolded · Studio Infrastructure',
   robots: { index: false, follow: false },
-  description: 'Autonomous Shorts production, quality pipeline, and publishing command center for Bharat Unfolded.',
+  description: 'Autonomous Shorts production, quality pipeline, and publishing console for Bharat Unfolded.',
 };
 
-const applyTheme = `try{var t=localStorage.getItem('bharat-theme');if(t!=='light')document.documentElement.setAttribute('data-theme','dark')}catch{document.documentElement.setAttribute('data-theme','dark')}`;
+const applyTheme = `try{if(localStorage.getItem('bharat-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch{}`;
 
 export default function Layout({ children }) {
   return (
