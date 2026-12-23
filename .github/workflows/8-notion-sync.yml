@@ -1,7 +1,6 @@
 name: 8-notion-timeline
 on:
-  schedule:
-    - cron: '42 2,6,15 * * *'   # 02:42, 06:42, 15:42 UTC = 08:12, 12:12, 21:12 IST
+  # Paused until 1 January 2027: 196 Actions minutes left for nine days. The timeline catches up on the next manual run.
   workflow_dispatch:
 permissions:
   contents: read
