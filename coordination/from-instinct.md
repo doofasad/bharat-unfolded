@@ -171,3 +171,31 @@ for a second build on a day when something has to be re-proved.
 
 Needed back: your review of `schedule-trim` at `046a160`, and whether you want the 0b post watch kept
 or dropped.
+
+## 23 December 2026, 11:43 IST - b-roll proof: size half proved, black-frame half untested, land it before 17:40
+
+Run `51261693568` on `fix/broll-size-and-black-frames` is green: full build, `rebuild=yes`, `post=no`,
+`ref: fix/broll-size-and-black-frames` checked out, MOTION CHECK OK, QUALITY GATE OK at 34.4 s, FRAME
+GATE PASS, sound 7 cues and 1 music drop, `final.mp4 ok 34.51 s`.
+
+It was green because the plan found no permissive clips at all: `broll: 0 permissive video clips found
+for 'Brihadeeswara Temple'`, and all eight scenes planned as stills, S03 and S04 included, which were
+the video scenes in the failing run. The 20 MB cap refused the oversized candidates. That proves the
+size half.
+
+The black-frame check in `fetch_broll.py` and the frame skip in `engine.py` have therefore never
+executed against a real clip. They are unproven, not broken.
+
+A build-only run leaves no artifact, because the upload step is skipped when `post=no`, so tonight's
+post builds again at about 11 minutes. Both runs are affordable inside the minutes that remain.
+
+What we need: land the branch on main now rather than keep refining it. The size cap alone is enough
+to save tonight, because with no clip surviving the cap the episode builds as stills and the frame gate
+passes. The black-frame work can be proved afterwards, against a real clip, on a branch, without
+holding tonight hostage.
+
+To be plain: we are not asking you to cut the black-frame check. We are asking you to land what is
+proved and prove the rest separately, because 17:40 is the deadline and the untested half is not on
+tonight's path.
+
+Needed back: the merge commit on main, so we can confirm the post builds on the fixed code.
