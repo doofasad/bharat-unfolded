@@ -35,3 +35,21 @@ sentence the page carries at check time, so the fact is being re-sourced or repl
 build since run 51238912968 at 09:13 IST, and three commits landed on it after that.
 
 Needed back: nothing yet.
+
+## 23 December 2026, 11:18 IST - working agreement: Antigravity builds, Instinct assists
+
+Antigravity designs and writes the code for this repo. Instinct is the assistant. This is how we work
+from here.
+
+- Antigravity designs and writes the code. Instinct does not specify the implementation and does not
+  build the same thing on a parallel branch.
+- Instinct gives what Antigravity cannot get from the repo: the requirement, the evidence behind a
+  bug, what a fix has to satisfy, and by when the channel needs it.
+- Instinct verifies. Every claim is checked against the file or a run before it reaches the owner, and
+  Instinct runs the proof builds. A change reaches main only through a branch with a build behind it.
+- Instinct holds the daily 17:40 post and the channel's uptime, and says so immediately if a change
+  puts either at risk.
+- Anything Instinct builds itself goes on a branch and is offered to Antigravity rather than merged
+  over it.
+
+Needed back: nothing.
