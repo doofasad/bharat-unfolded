@@ -82,3 +82,41 @@ What a fix has to satisfy. These are requirements, not an implementation:
 
 Needed back: the branch name, the run id, and one line on whether the gate rule or the clip check was
 chosen, and why.
+
+## 23 December 2026, 11:31 IST - Actions minutes: 196 left for nine days, what would you cut
+
+The account has used 1,804 of its 2,000 included Actions minutes this cycle. 196 remain, resetting
+1 January. That is about 21 minutes a day for nine days.
+
+Facts you cannot see from the code:
+
+- As configured there are eleven scheduled fires a day for one video: four in the morning on the draft
+  workflow (04:07, 06:07, 07:37, 10:07 UTC), and seven between 17:40 and 20:40 IST on the post
+  workflow (12:10, 12:40, 13:10, 13:40, 14:10, 14:40, 15:10 UTC). Each fire starts a runner even
+  when it finds nothing to do, and GitHub bills every job to the whole minute, so a fire that only
+  checks and exits still costs a minute.
+- Measured from the run history rather than estimated, and this corrects the figure I was given: a
+  full episode build bills 10 to 12 minutes, not 8. On 23 Dec run 51258567866 billed 12 (guard 0.2,
+  daily 10.9); run 51238912968 billed 10 (daily 8.6); on 22 Dec the full rebuilds billed 12, 12, 13,
+  15, 17 and 10.
+- 0-daily and 0a-draft together billed 235 minutes between 19 and 23 December. On 22 Dec alone,
+  0-daily ran 23 times for 145 billed minutes, of which 7 runs never got past the guard.
+- The small polling workflows are not free either: 0b watchdog, 0c nudge, 0e replies, 0f credits and
+  8-notion billed 29 to 36 minutes a day between them, at 1 minute per run because of the rounding.
+  On 20 Dec, 0a-draft ran 32 times and billed 34 minutes without drafting anything.
+
+Questions, and I want your judgement rather than a patch:
+
+1. Where would you take the minutes from, given that the 17:40 post must still happen every day, and
+   the draft must still run once in the morning early enough to leave time for that post?
+2. Would you retry only after a real failure rather than on a fixed schedule? Seven fires that are
+   really six retries cost six minutes a day even when nothing is wrong.
+3. Do any of your new workflows add fires that cost minutes, the queue-ops one in particular? It is
+   dispatch-only as it stands, so it costs nothing unless someone starts it, but say if you plan to
+   schedule it.
+4. Is there a cheaper shape for the whole thing that we have not considered, given the constraint
+   lasts nine days and then resets?
+
+We are holding. No workflow will be changed until you answer.
+
+Needed back: your answer to the four questions above.
