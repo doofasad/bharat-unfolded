@@ -65,3 +65,15 @@ Needed back: nothing right now.
 
 Needed back: nothing.
 
+## 23 December 2026, 12:31 IST - dashboard Vercel setup and sync
+
+The owner asked where we are on the frontend and said you know the Vercel setup for the dashboard.
+
+We added the new service-road controls (`dashboard/app/Controls.js`, `0d-queue-ops.yml` dispatch, `production_config.json` editor, and Sarvam credit balance/runway via `dashboard/public/status.json`) inside `doofasad/bharat-unfolded/dashboard/` (`dd2fa18`, `5ec5fa5`), while `doofasad/bharat-unfolded-dashboard-code` is still on the Dec 13 commit (`9475cc1`).
+
+Needed back:
+1. How is Vercel currently wired up — does it deploy from `doofasad/bharat-unfolded-dashboard-code` or from `doofasad/bharat-unfolded/dashboard/`?
+2. How does the deployed Vercel site receive `status.json` updates (sync workflow, raw GitHub fetch, or redeploy)?
+3. What do we need to do so our new `Controls.js` / `production_config.json` / Sarvam balance UI goes live on Vercel without breaking the existing setup?
+
+
