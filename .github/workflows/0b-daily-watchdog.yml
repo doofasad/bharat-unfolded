@@ -26,11 +26,10 @@ name: 0b-daily watchdog
 on:
   schedule:
     - cron: '22 5 * * *'       # 05:22 UTC = 10:52 IST, the draft watch
-    - cron: '10 13 * * *'      # 13:10 UTC = 18:40 IST
-    - cron: '55 13 * * *'      # 13:55 UTC = 19:25 IST
-    - cron: '40 14 * * *'      # 14:40 UTC = 20:10 IST
-    - cron: '25 15 * * *'      # 15:25 UTC = 20:55 IST
-    - cron: '42 16 * * *'      # 16:42 UTC = 22:12 IST
+    - cron: '10 13 * * *'      # 13:10 UTC = 18:40 IST, the one post watch
+    # 13:55, 14:40, 15:25 and 16:42 are off until 1 January 2027: 196 Actions minutes left for nine
+    # days. This watch dispatches a post only when no run happened, so it is the retry after a real
+    # failure and the reason the six fixed fires on 0-daily could be switched off.
   workflow_dispatch:
     # A manual run has to say which watch it is. Without this both jobs would run on one tap, and a
     # manual dispatch could start a post nobody asked for.

@@ -16,10 +16,8 @@ name: 0c-watchdog-nudge
 
 on:
   schedule:
-    - cron: '17 4,6,8,10 * * *'   # 09:47, 11:47, 13:47, 15:47 IST: the draft's backstop
-    - cron: '7,22,37,52 12-15 * * *'   # 17:37 to 21:22 IST every quarter hour: the window's backstop
-    # Quarter-hourly because the scheduled fires themselves arrive 30 to 55 minutes late: on 17 Dec
-    # the 18:10 fire produced no run at all and this nudge is what got the post out, 33 minutes late.
+    # Paused until 1 January 2027: 196 Actions minutes left for nine days, and this fire ran every
+    # quarter hour through the posting window. 0b-daily-watchdog still catches a missed post.
   workflow_dispatch:
     inputs:
       dry_run:
