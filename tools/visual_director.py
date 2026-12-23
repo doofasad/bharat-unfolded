@@ -120,6 +120,10 @@ def plan_episode(ep_dir):
     if not photos:
         photos = [sc.get("photo") for sc in scenes if sc.get("photo") in on_disk]
 
+    broll_dir = os.path.join(ep_dir, "broll")
+    broll_files = sorted(f for f in os.listdir(broll_dir) if f.lower().endswith((".mp4", ".webm", ".mov", ".ogv"))) if os.path.isdir(broll_dir) else []
+    broll_idx = 0
+
     story_scenes = [sc for sc in scenes if not sc.get("end_card")]
     n_story = min(len(script), len(story_scenes))
     last_mode = None
@@ -134,6 +138,10 @@ def plan_episode(ep_dir):
             mode = "clean_archival"
 
         job = _job_for(i, n_story, script[i], mode)
+        use_broll = (broll_files and broll_idx < len(broll_files) and job == "setup"
+                     and 2 <= i <= n_story - 3 and last_mode != "video_broll")
+        if use_broll:
+            mode = "video_broll"
         beat_durs = _split_durations(dur, job)
         n_cuts = len(beat_durs)
         sub_beats = []
@@ -144,15 +152,20 @@ def plan_episode(ep_dir):
             if i == n_story - 1 and k == n_cuts - 1 and story_scenes:
                 ph = story_scenes[0].get("photo") or ph
             cam, cue = _camera_and_sound(i, k, n_cuts, script[i], job)
-            sub_beats.append({
+            sb = {
                 "photo": ph,
                 "dur": cut_dur,
                 "motion": cam,
                 "light": _light_for(meta, script[i]),
                 "sound_cue": cue,
                 "punch": (i > 0 or k > 0),
-            })
+            }
+            if use_broll and k == 0:
+                sb["broll"] = broll_files[broll_idx]
+            sub_beats.append(sb)
             last_photo = ph
+        if use_broll:
+            broll_idx += 1
 
         sc["job"] = job
         sc["visual_mode"] = mode

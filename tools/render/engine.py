@@ -238,6 +238,22 @@ for _sb in sc.get("sub_beats") or []:
         if max(_im.size)>_CAP:
             _r=_CAP/max(_im.size); _im=_im.resize((int(_im.size[0]*_r),int(_im.size[1]*_r)),Image.LANCZOS)
         _sb_cache[_sph]=_im
+_broll_cache={}
+for _sb in sc.get("sub_beats") or []:
+    _br=_sb.get("broll")
+    if _br and _br not in _broll_cache:
+        _bp=os.path.join(d,"broll",_br)
+        _frames=[]
+        if os.path.exists(_bp):
+            _need=max(1,int(round(float(_sb.get("dur",2.5))*FPS)))
+            _p=subprocess.run(["ffmpeg","-v","error","-stream_loop","-1","-i",_bp,"-t",f"{float(_sb.get('dur',2.5)):.2f}",
+                               "-vf",f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
+                               "-f","rawvideo","-pix_fmt","rgb24","-"],capture_output=True)
+            _stride=W*H*3
+            for _off in range(0,len(_p.stdout)-_stride+1,_stride):
+                _frames.append(Image.frombytes("RGB",(W,H),_p.stdout[_off:_off+_stride]).convert("RGBA"))
+                if len(_frames)>=_need: break
+        _broll_cache[_br]=_frames
 k=sc.get("kb",{"z0":1.0,"z1":1.12,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.5})
 os.makedirs(os.path.join(d,"build"),exist_ok=True)
 _PRESET,_CRF=SP.x264(K, (json.load(open(os.path.join(d,"meta.json"),encoding="utf-8")) or {}).get("crf"))
@@ -256,7 +272,11 @@ for fr in range(n):
         punch=0.055*(1.0-ease(min(1.0,(t-acc)/0.20))) if sb.get("punch") else 0.0
         src=_sb_cache.get(sb.get("photo"),im0)
         light=sb.get("light",light)
-        if sb.get("paper_cutout") or sc.get("visual_mode")=="paper_cutout":
+        _bframes=_broll_cache.get(sb.get("broll") or "") or []
+        if _bframes:
+            _bf_idx=min(len(_bframes)-1,max(0,int((t-acc)*FPS)))
+            im=_bframes[_bf_idx]
+        elif sb.get("paper_cutout") or sc.get("visual_mode")=="paper_cutout":
             im=paper_cutout(src,t_loc)
         else:
             im=kb_cam(src,t_loc,sb.get("motion","push_in"),punch=punch).convert("RGBA")

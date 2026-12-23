@@ -291,7 +291,10 @@ jobs:
 
       - name: Plan visual cuts and animations
         if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
+          python3 tools/fetch_broll.py "${{ steps.pick.outputs.episode }}" || true
           python3 tools/visual_director.py "${{ steps.pick.outputs.episode }}"
 
       - name: Render base scenes
