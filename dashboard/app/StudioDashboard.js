@@ -7,7 +7,6 @@ import ThemeToggle from './theme-toggle';
 const REPO = 'doofasad/bharat-unfolded';
 const SORT_KEY = 'bharat-sort';
 const VIEW_KEY = 'bharat-view';
-const PAT_KEY = 'bu_gh_pat';
 
 const STAGES = [
   { key: 'proposed', label: 'Proposed', short: 'PROP' },
@@ -98,9 +97,8 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
   const [askEpisode, setAskEpisode] = useState(null);
   const [askText, setAskText] = useState('');
 
-  // Service road & GitHub dispatch state
-  const [pat, setPat] = useState('');
-  const [patOpen, setPatOpen] = useState(false);
+  // Service road state. No token lives in this page: the one write it makes (a question) goes
+  // through /api/ask on the server, which holds the token in its environment.
   const [busyKey, setBusyKey] = useState('');
   const [toast, setToast] = useState(null);
   const [dispatchLog, setDispatchLog] = useState([]);
@@ -121,17 +119,8 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
       if (s && SORTS.some(([id]) => id === s)) setSort(s);
       const v = localStorage.getItem(VIEW_KEY);
       if (v === 'grid' || v === 'table') setViewMode(v);
-      const p = localStorage.getItem(PAT_KEY);
-      if (p) setPat(p);
     } catch {}
   }, []);
-
-  const savePat = (val) => {
-    setPat(val);
-    try {
-      localStorage.setItem(PAT_KEY, val);
-    } catch {}
-  };
 
   const setAndSaveSort = (next) => {
     setSort(next);
@@ -206,42 +195,35 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
     [episodes, selectedSlug]
   );
 
-  async function dispatch(workflow, inputs, label) {
-    if (!pat.trim()) {
-      setPatOpen(true);
-      setToast({ ok: false, text: 'Connect your GitHub PAT (repo + workflow scope) to trigger actions.' });
-      return;
-    }
-    const key = `${workflow}:${inputs.action || inputs.episode || 'run'}`;
-    setBusyKey(key);
-    setToast({ ok: true, text: `Dispatching ${label || workflow}…` });
+  // The queue and post controls used to dispatch workflows straight from the browser with a pasted
+  // PAT. That token is gone from this page: only the question has a server route so far, so these
+  // controls say so plainly instead of failing silently.
+  function dispatch(workflow, inputs, label) {
+    setToast({
+      ok: false,
+      text: `${label || workflow}: this control needs a server route. Only Ask AI is wired today.`,
+    });
+  }
+
+  async function askInstinct(episodeSlug, question) {
+    setBusyKey('ask');
+    setToast({ ok: true, text: 'Sending your question to Instinct…' });
     try {
-      const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
+      const res = await fetch('/api/ask', {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${pat.trim()}`,
-          Accept: 'application/vnd.github+json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ ref: 'main', inputs }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, episode: episodeSlug }),
       });
-      const ts = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      if (res.status === 204) {
-        const entry = { id: Date.now(), ts, workflow, label: label || inputs.action || workflow, status: '204 Dispatched', ok: true };
-        setDispatchLog((prev) => [entry, ...prev].slice(0, 12));
-        setToast({
-          ok: true,
-          text: `Triggered ${entry.label}`,
-          href: `https://github.com/${REPO}/actions/workflows/${workflow}`,
-        });
-      } else {
-        const body = await res.text();
-        const entry = { id: Date.now(), ts, workflow, label: label || workflow, status: `HTTP ${res.status}`, ok: false };
-        setDispatchLog((prev) => [entry, ...prev].slice(0, 12));
-        setToast({ ok: false, text: `GitHub ${res.status}: ${body.slice(0, 120)}` });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setToast({ ok: true, text: 'Sent. Instinct has your question.', href: data.url || undefined });
+        return true;
       }
+      setToast({ ok: false, text: data.error || `Could not send (HTTP ${res.status}).` });
+      return false;
     } catch (err) {
-      setToast({ ok: false, text: `Network error: ${err.message}` });
+      setToast({ ok: false, text: `Could not send: ${err.message}` });
+      return false;
     } finally {
       setBusyKey('');
     }
@@ -265,39 +247,10 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
         </div>
 
         <div className="topbar-right">
-          <button
-            type="button"
-            className={`pat-pill ${pat.trim() ? 'pat-connected' : ''}`}
-            onClick={() => setPatOpen((v) => !v)}
-          >
-            <span className="dot" />
-            <span>{pat.trim() ? 'GitHub Connected' : 'Connect GitHub PAT'}</span>
-          </button>
           <ThemeToggle />
         </div>
       </header>
 
-      {/* Collapsible PAT Bar */}
-      {patOpen ? (
-        <div className="pat-drawer">
-          <div className="pat-drawer-inner">
-            <label htmlFor="gh-pat-input" className="pat-label">
-              GitHub Fine-Grained / Classic PAT (<code>repo</code> + <code>workflow</code>, stored only in your browser)
-            </label>
-            <div className="pat-input-row">
-              <input
-                id="gh-pat-input"
-                type="password"
-                className="input"
-                placeholder="ghp_... or github_pat_..."
-                value={pat}
-                onChange={(e) => savePat(e.target.value)}
-              />
-              <button type="button" className="btn-ghost" onClick={() => setPatOpen(false)}>Done</button>
-            </div>
-          </div>
-        </div>
-      ) : null}
 
       {/* Toast Notification */}
       {toast ? (
@@ -941,13 +894,11 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
                       started: askEpisode.started,
                       age: askEpisode.latest ? `Updated ${formatAge(askEpisode.latest, nowMs)} ago` : 'Not started',
                     };
-                    await dispatch(
-                      '0d-queue-ops.yml',
-                      { action: 'ask_question', slug: askEpisode.slug, question_json: JSON.stringify(payload) },
-                      `Question on ${askEpisode.slug}`
-                    );
-                    setAskEpisode(null);
-                    setAskText('');
+                    const sent = await askInstinct(askEpisode.slug, payload.question);
+                    if (sent) {
+                      setAskEpisode(null);
+                      setAskText('');
+                    }
                   }}
                 >
                   Send to Instinct
