@@ -96,6 +96,8 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
   const [askEpisode, setAskEpisode] = useState(null);
   const [askText, setAskText] = useState('');
   const [navOpen, setNavOpen] = useState(false);
+  const [openCard, setOpenCard] = useState(null); // output | held | backlog | voice
+  const [heldStage, setHeldStage] = useState(null);
 
   // Server action state
   const [busyKey, setBusyKey] = useState('');
@@ -193,6 +195,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
     const q = query.trim().toLowerCase();
     const list = episodes.filter((ep) => {
       if (bucket !== 'all' && ep.bucket !== bucket) return false;
+      if (heldStage && !(ep.status === 'blocked' && ep.blocked_stage === heldStage)) return false;
       if (stageFilter !== 'all') {
         const st = stageState(ep, stageFilter);
         if (st !== 'done' && st !== 'blocked' && st !== 'active') return false;
@@ -220,7 +223,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
     }[sort];
 
     return [...list].sort(cmp);
-  }, [episodes, bucket, stageFilter, query, sort, nowMs]);
+  }, [episodes, bucket, stageFilter, heldStage, query, sort, nowMs]);
 
   const selectedEpisode = useMemo(
     () => episodes.find((e) => e.slug === selectedSlug) || null,
@@ -268,7 +271,62 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
     }
   }
 
+  const pickedSeg = openCard === 'output' ? 'posted' : openCard === 'held' ? 'held' : openCard === 'backlog' ? 'unstarted' : null;
+
   const creditPct = credits ? Math.min(100, Math.max(6, Math.round((credits.days_left / 30) * 100))) : 0;
+
+  const toggleCard = (key) => {
+    setOpenCard((prev) => (prev === key ? null : key));
+    if (key !== 'held') setHeldStage(null);
+  };
+
+  const pickHeldStage = (stage) => {
+    setHeldStage((prev) => (prev === stage ? null : stage));
+    setBucket('blocked');
+    setStageFilter('all');
+  };
+
+  const lastPosts = useMemo(() => {
+    return episodes
+      .filter((ep) => ep.status === 'posted' && ep.stages && ep.stages.posted)
+      .map((ep) => ({ slug: ep.slug, title: ep.title, ts: Date.parse(ep.stages.posted), date: dateOnlyFmt.format(new Date(ep.stages.posted)) }))
+      .filter((p) => !Number.isNaN(p.ts))
+      .sort((a, b) => b.ts - a.ts)
+      .slice(0, 5);
+  }, [episodes]);
+
+  const postedMonths = useMemo(() => {
+    const months = new Set();
+    episodes.forEach((ep) => {
+      const ts = ep.stages && ep.stages.posted;
+      if (ep.status === 'posted' && ts) months.add(String(ts).slice(0, 7));
+    });
+    return Array.from(months);
+  }, [episodes]);
+
+  const monthLabel = useMemo(() => {
+    if (!postedMonths.length) return 'no month';
+    const [year, month] = postedMonths[postedMonths.length - 1].split('-');
+    return `${dateOnlyFmt.format(new Date(Number(year), Number(month) - 1, 1)).replace(/^\d+ /, '')}`;
+  }, [postedMonths]);
+
+  const heldRows = ['proposed', 'written', 'reviewed', 'voiced', 'built']
+    .filter((key) => stats.heldStops[key])
+    .map((key) => ({ key, label: key, count: stats.heldStops[key] }));
+
+  const backlogRows = useMemo(() => {
+    const seeds = episodes.filter(
+      (ep) => ep.status !== 'posted' && ep.status !== 'blocked' && !['written', 'reviewed', 'voiced', 'built'].some((k) => ep.stages && ep.stages[k])
+    );
+    const dated = seeds
+      .map((ep) => {
+        const ts = ep.stages && ep.stages.proposed;
+        const ms = ts ? Date.parse(ts) : NaN;
+        return { slug: ep.slug, title: ep.title, days: Number.isNaN(ms) || !nowMs ? null : Math.floor((nowMs - ms) / 86400000) };
+      })
+      .sort((a, b) => (b.days ?? -1) - (a.days ?? -1));
+    return { dated: dated.slice(0, 5), undated: dated.filter((d) => d.days === null).length };
+  }, [episodes, nowMs]);
 
   return (
     <div className="jk-shell">
@@ -346,48 +404,134 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
         </div>
       ) : null}
 
-      {/* Four numbers */}
+      {/* Four numbers: tap one to open its breakdown */}
       <section className="jk-kpi-grid jk-reveal" aria-label="Pipeline metrics">
-        <div className="jk-kpi">
-          <div className="jk-kpi-top">
-            <span className="jk-mono">{'OUTPUT'}</span>
-            <span className="jk-kpi-pct">{stats.pctPosted}%</span>
-          </div>
-          <div className="jk-kpi-num">{stats.byBucket.posted}<span className="jk-kpi-den">/{stats.total}</span></div>
-          <div className="jk-bar"><span className="jk-bar-fill is-green" style={{ width: `${stats.pctPosted}%` }} /></div>
-          <div className="jk-kpi-sub">Published episodes</div>
+        <div className={`jk-kpi${openCard === 'output' ? ' is-open' : ''}`}>
+          <button type="button" className="jk-kpi-hit" aria-expanded={openCard === 'output'} onClick={() => toggleCard('output')}>
+            <span className="jk-kpi-top">
+              <span className="jk-mono">{'OUTPUT'}</span>
+              <span className="jk-kpi-pct">{stats.pctPosted}%</span>
+            </span>
+            <span className="jk-kpi-num">{stats.byBucket.posted}<span className="jk-kpi-den">/{stats.total}</span></span>
+            <span className="jk-bar"><span className="jk-bar-fill" style={{ width: `${stats.pctPosted}%` }} /></span>
+            <span className="jk-kpi-sub">Published episodes</span>
+            <span className="jk-kpi-cue" aria-hidden="true">{openCard === 'output' ? '−' : '+'}</span>
+          </button>
+          {openCard === 'output' ? (
+            <div className="jk-kpi-detail">
+              {lastPosts.map((post) => (
+                <div key={post.slug} className="jk-kpi-row">
+                  <span className="jk-kpi-row-lbl">{post.title}</span>
+                  <span className="jk-kpi-row-val">{post.date}</span>
+                </div>
+              ))}
+              {!lastPosts.length ? <div className="jk-kpi-note">No posted dates in the data.</div> : null}
+              <div className="jk-kpi-note">
+                {postedMonths.length > 1
+                  ? `Spread over ${postedMonths.length} months; showing the last five.`
+                  : `All ${stats.byBucket.posted} posts land in ${monthLabel}; showing the last five by date.`}
+              </div>
+            </div>
+          ) : null}
         </div>
 
-        <div className="jk-kpi is-held">
-          <div className="jk-kpi-top">
-            <span className="jk-mono">{'HELD'}</span>
-          </div>
-          <div className="jk-kpi-num">{stats.byBucket.blocked}</div>
-          <div className="jk-kpi-sub">Blocked at a quality gate</div>
+        <div className={`jk-kpi is-held${openCard === 'held' ? ' is-open' : ''}`}>
+          <button type="button" className="jk-kpi-hit" aria-expanded={openCard === 'held'} onClick={() => toggleCard('held')}>
+            <span className="jk-kpi-top">
+              <span className="jk-mono">{'HELD'}</span>
+            </span>
+            <span className="jk-kpi-num">{stats.byBucket.blocked}</span>
+            <span className="jk-kpi-sub">Blocked at a quality gate</span>
+            <span className="jk-kpi-cue" aria-hidden="true">{openCard === 'held' ? '−' : '+'}</span>
+          </button>
+          {openCard === 'held' ? (
+            <div className="jk-kpi-detail">
+              {heldRows.map((row) => (
+                <button
+                  key={row.key}
+                  type="button"
+                  className={`jk-kpi-row is-btn${heldStage === row.key ? ' is-picked' : ''}`}
+                  aria-pressed={heldStage === row.key}
+                  onClick={() => pickHeldStage(row.key)}
+                >
+                  <span className="jk-kpi-row-lbl">Held at {row.label}</span>
+                  <span className="jk-kpi-row-val">{row.count}</span>
+                </button>
+              ))}
+              <div className="jk-kpi-note">
+                {heldStage ? `List filtered to held at ${heldStage}. Tap the row again to clear.` : 'Tap a row to filter the list.'}
+              </div>
+            </div>
+          ) : null}
         </div>
 
-        <div className="jk-kpi">
-          <div className="jk-kpi-top">
-            <span className="jk-mono">{'BACKLOG'}</span>
-          </div>
-          <div className="jk-kpi-num">{stats.byBucket.proposed}</div>
-          <div className="jk-kpi-sub">Idea seeds · ~{stats.byBucket.proposed}d runway</div>
+        <div className={`jk-kpi${openCard === 'backlog' ? ' is-open' : ''}`}>
+          <button type="button" className="jk-kpi-hit" aria-expanded={openCard === 'backlog'} onClick={() => toggleCard('backlog')}>
+            <span className="jk-kpi-top">
+              <span className="jk-mono">{'BACKLOG'}</span>
+            </span>
+            <span className="jk-kpi-num">{stats.byBucket.proposed}</span>
+            <span className="jk-kpi-sub">Idea seeds · ~{stats.byBucket.proposed}d runway</span>
+            <span className="jk-kpi-cue" aria-hidden="true">{openCard === 'backlog' ? '−' : '+'}</span>
+          </button>
+          {openCard === 'backlog' ? (
+            <div className="jk-kpi-detail">
+              {backlogRows.dated.map((seed) => (
+                <div key={seed.slug} className="jk-kpi-row">
+                  <span className="jk-kpi-row-lbl">{seed.title}</span>
+                  <span className="jk-kpi-row-val">{seed.days === null ? 'no date' : `${seed.days}d`}</span>
+                </div>
+              ))}
+              {!backlogRows.dated.length ? <div className="jk-kpi-note">No dated seeds in the data.</div> : null}
+              <div className="jk-kpi-note">
+                Waiting the longest first{backlogRows.undated ? `; ${backlogRows.undated} seed${backlogRows.undated > 1 ? 's' : ''} carry no proposal date` : ''}.
+              </div>
+            </div>
+          ) : null}
         </div>
 
-        <div className="jk-kpi">
-          <div className="jk-kpi-top">
-            <span className="jk-mono">{'VOICE'}</span>
-          </div>
-          <div className="jk-kpi-num">{credits ? `₹${credits.balance_left.toFixed(0)}` : 'Free'}</div>
-          <div className="jk-bar"><span className="jk-bar-fill is-blue" style={{ width: `${creditPct}%` }} /></div>
-          <div className="jk-kpi-sub">
-            {credits && credits.days_left != null ? `~${credits.days_left}d Sarvam runway` : 'No credit anchor'}
-          </div>
+        <div className={`jk-kpi${openCard === 'voice' ? ' is-open' : ''}`}>
+          <button type="button" className="jk-kpi-hit" aria-expanded={openCard === 'voice'} onClick={() => toggleCard('voice')}>
+            <span className="jk-kpi-top">
+              <span className="jk-mono">{'VOICE'}</span>
+            </span>
+            <span className="jk-kpi-num">{credits ? `₹${credits.balance_left.toFixed(0)}` : 'Free'}</span>
+            <span className="jk-bar"><span className="jk-bar-fill" style={{ width: `${creditPct}%` }} /></span>
+            <span className="jk-kpi-sub">
+              {credits && credits.days_left != null ? `~${credits.days_left}d Sarvam runway` : 'No credit anchor'}
+            </span>
+            <span className="jk-kpi-cue" aria-hidden="true">{openCard === 'voice' ? '−' : '+'}</span>
+          </button>
+          {openCard === 'voice' ? (
+            <div className="jk-kpi-detail">
+              <div className="jk-kpi-row">
+                <span className="jk-kpi-row-lbl">Left</span>
+                <span className="jk-kpi-row-val">{credits ? `₹${credits.balance_left.toFixed(2)}` : 'free tier'}</span>
+              </div>
+              <div className="jk-kpi-row">
+                <span className="jk-kpi-row-lbl">Burn</span>
+                <span className="jk-kpi-row-val">{credits && credits.daily_burn != null ? `₹${credits.daily_burn.toFixed(2)} a day` : '—'}</span>
+              </div>
+              <div className="jk-kpi-row">
+                <span className="jk-kpi-row-lbl">Runway</span>
+                <span className="jk-kpi-row-val">{credits && credits.days_left != null ? `${credits.days_left} days` : '—'}</span>
+              </div>
+              <div className="jk-kpi-row">
+                <span className="jk-kpi-row-lbl">Fallback</span>
+                <span className="jk-kpi-row-val">Kokoro ready</span>
+              </div>
+              <div className="jk-kpi-note">
+                Spend to date is not in status.json, so the card shows what the file carries
+                {credits && credits.as_of ? `, as of ${dateOnlyFmt.format(new Date(credits.as_of))}` : ''}.
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
 
       {/* Numbered 01-06 Funnel Strip (gojinko.com style) */}
       <section className="jk-funnel jk-reveal" aria-label="Where episodes leave the pipeline">
+        {/* the bar reads with the open card: output -> posted, held -> held, backlog -> not started */}
         <div className="jk-funnel-head">
           <span className="jk-mono">{'DROP-OFF'}</span>
           <span className="jk-funnel-hint">{`${stats.total} EPISODES ON THE BOARD`}</span>
@@ -402,7 +546,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
           ].map(([key, label, count, bucketId]) => (
             <span
               key={key}
-              className={`jk-drop-seg is-${key}${bucket === bucketId ? ' is-picked' : ''}`}
+              className={`jk-drop-seg is-${key}${bucket === bucketId || pickedSeg === key ? ' is-picked' : ''}`}
               style={{ flexGrow: count || 0 }}
               title={`${label}: ${count}`}
             />
@@ -431,16 +575,6 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
           ))}
         </div>
 
-        {stats.dest.held ? (
-          <div className="jk-drop-stops">
-            <span className="jk-mono">{'HELD STOPS'}</span>
-            {['proposed', 'written', 'reviewed', 'voiced', 'built'].filter((k) => stats.heldStops[k]).map((k) => (
-              <span key={k} className="jk-drop-stop">
-                {k} <strong>{stats.heldStops[k]}</strong>
-              </span>
-            ))}
-          </div>
-        ) : null}
       </section>
 
       {/* TAB 1: PIPELINE & EPISODES */}
