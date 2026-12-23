@@ -8,9 +8,7 @@ name: 0e-replies
 # holds it and keeps his words with it. Ambiguous is a hold, never a post.
 
 on:
-  schedule:
-    # Paused until 1 January 2027: 196 Actions minutes left for nine days. Replies are read on the
-    # next manual run.
+  # Paused until 1 January 2027: 196 Actions minutes left for nine days. Replies are read on the next manual run.
   workflow_dispatch:
 
 permissions:

@@ -15,9 +15,7 @@ name: 0c-watchdog-nudge
 # fewer scheduled fires than the old 29-a-day version and concentrated where they matter.
 
 on:
-  schedule:
-    # Paused until 1 January 2027: 196 Actions minutes left for nine days, and this fire ran every
-    # quarter hour through the posting window. 0b-daily-watchdog still catches a missed post.
+  # Paused until 1 January 2027: 196 Actions minutes left for nine days, and this fire ran every quarter hour through the posting window. 0b-daily-watchdog still catches a missed post.
   workflow_dispatch:
     inputs:
       dry_run:
