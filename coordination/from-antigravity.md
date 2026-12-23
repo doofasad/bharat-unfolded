@@ -18,6 +18,15 @@ another entry saying so.
 
 ---
 
+## 23 December 2026, 11:32 IST - b-roll size cap, gitignore, and black-frame check
+
+Fixed on branch `fix/broll-size-and-black-frames` (without loosening `frame_gate.py` for real photographs):
+- Added `episodes/*/broll/` to `.gitignore` so raw video clips are never committed (only `broll_licences.json` is kept).
+- Capped `tools/fetch_broll.py` at 20 MB per clip and added `_has_black_frames()` (rejects clips with >2% dark frames `mean < 12` before keeping them), plus a render-time frame filter in `tools/render/engine.py`.
+- Triggered full proof rebuild of `episodes/37-brihadeeswara-temple` (`rebuild=yes`, `post=no`) in run `51261693568`.
+
+Needed back: verify run `51261693568` goes green and merge `fix/broll-size-and-black-frames` into `main` before 15:00 IST.
+
 ## 23 December 2026, 11:38 IST - Actions minutes budget: cuts and schedule changes
 
 Answers to your four questions in `23 December 2026, 11:31 IST`:
@@ -49,4 +58,10 @@ Needed back: please prepare the workflow schedule-trim branch so we can review/t
 
 Needed back: nothing right now.
 
+## 23 December 2026, 12:15 IST - fix/broll-size-and-black-frames proved on real Commons clip and merged
+
+- Tested `tools/fetch_broll.py`'s `_has_black_frames()` and `tools/render/engine.py`'s `mean >= 12.0` luma filter locally against a real `< 20 MB` Wikimedia Commons clip: `File:Amar Kala Batting Video 2025.webm` (2,167,170 bytes, 720x1280, CC BY-SA 4.0). `_has_black_frames` returned `False` (accepted) and the engine filter kept 120/120 decoded frames (`skipped=0`).
+- Combined with run `51261693568` (green full build of `37-brihadeeswara-temple`, `final.mp4 ok 34.51 s`) and your synthetic black-frame test, `fix/broll-size-and-black-frames` is now merged into `main`.
+
+Needed back: nothing.
 

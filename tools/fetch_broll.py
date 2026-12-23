@@ -20,6 +20,28 @@ from commons_api import ALLOW, UA
 
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 VIDEO_EXT = (".webm", ".ogv", ".mp4")
+MAX_BYTES = 20 * 1024 * 1024  # 20 MB cap so clips never blow runner disk or GitHub limits
+
+
+def _has_black_frames(path):
+    """True when sampled frames from the first 4s have black/near-black frames (mean < 12)."""
+    import subprocess
+    import numpy as np
+    from PIL import Image
+    p = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", path, "-t", "4.0", "-vf", "fps=2,scale=160:90",
+         "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+        capture_output=True,
+    )
+    if p.returncode != 0 or len(p.stdout) < 160 * 90:
+        return True
+    stride = 160 * 90
+    frames = [np.frombuffer(p.stdout[i:i + stride], dtype=np.uint8)
+              for i in range(0, len(p.stdout) - stride + 1, stride)]
+    if not frames:
+        return True
+    black_ratio = sum(1 for f in frames if float(f.mean()) < 12.0) / len(frames)
+    return black_ratio > 0.02
 
 
 def _search_commons_videos(query, limit=8):
@@ -43,6 +65,8 @@ def _search_commons_videos(query, limit=8):
         url = ii.get("url") or ""
         mime = ii.get("mime") or ""
         if not url or ("video" not in mime and not url.lower().endswith(VIDEO_EXT)):
+            continue
+        if int(ii.get("size") or 0) > MAX_BYTES:
             continue
         em = ii.get("extmetadata") or {}
         lic = (em.get("LicenseShortName") or {}).get("value", "")
@@ -118,7 +142,6 @@ def _search_nasa_videos(query, limit=4):
             mp4s = [a["href"] for a in assets if a.get("href", "").lower().endswith(".mp4")]
             if not mp4s:
                 continue
-            # Prefer medium/mobile MP4 (~720p/1080p) rather than huge 4K archival masters
             mp4s.sort(key=lambda u: (0 if ("medium" in u or "mobile" in u) else 1, len(u)))
             out.append({
                 "source": "nasa",
@@ -175,13 +198,32 @@ def main():
         print("broll: commons search skipped:", exc)
 
     records = []
-    for idx, cand in enumerate(candidates[:max_clips]):
-        fname = f"clip{idx}{cand['ext']}"
+    for cand in candidates:
+        if len(records) >= max_clips:
+            break
+        fname = f"clip{len(records)}{cand['ext']}"
         dest = os.path.join(broll_dir, fname)
         try:
             req = urllib.request.Request(cand["url"], headers=UA)
-            with urllib.request.urlopen(req, timeout=90) as r, open(dest, "wb") as f:
-                f.write(r.read())
+            with urllib.request.urlopen(req, timeout=90) as r:
+                cl = int(r.headers.get("Content-Length") or 0)
+                if cl > MAX_BYTES:
+                    print("broll skipped (too large %d MB):" % (cl // (1024 * 1024)), cand["title"][:40])
+                    continue
+                total = 0
+                with open(dest, "wb") as f:
+                    while True:
+                        chunk = r.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        total += len(chunk)
+                        if total > MAX_BYTES:
+                            raise ValueError(f"exceeded {MAX_BYTES} bytes")
+                        f.write(chunk)
+            if _has_black_frames(dest):
+                os.remove(dest)
+                print("broll skipped (black frames):", cand["title"][:40])
+                continue
             sha = hashlib.sha256(open(dest, "rb").read()).hexdigest()
             records.append({
                 "file": fname,

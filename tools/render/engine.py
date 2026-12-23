@@ -253,7 +253,9 @@ for _sb in sc.get("sub_beats") or []:
                                "-f","rawvideo","-pix_fmt","rgb24","-"],capture_output=True)
             _stride=W*H*3
             for _off in range(0,len(_p.stdout)-_stride+1,_stride):
-                _frames.append(Image.frombytes("RGB",(W,H),_p.stdout[_off:_off+_stride]).convert("RGBA"))
+                _im_b=Image.frombytes("RGB",(W,H),_p.stdout[_off:_off+_stride])
+                if float(np.asarray(_im_b.convert("L")).mean())>=12.0:
+                    _frames.append(_im_b.convert("RGBA"))
                 if len(_frames)>=_need: break
         _broll_cache[_br]=_frames
 k=sc.get("kb",{"z0":1.0,"z1":1.12,"fx":0.5,"fy":0.5,"tx":0.5,"ty":0.5})
