@@ -1,6 +1,7 @@
 // Ask AI: writes a question from the Studio dashboard into coordination/from_niyaz.md.
 //
-// The token lives in the Vercel project's environment as GH_TOKEN (fine-grained, this repo only,
+// The token lives in the Vercel project's environment as GH_TOKEN_DASH, falling back to GH_TOKEN
+// (fine-grained, this repo only,
 // Contents read and write). It is never in the browser: the page posts here and this route does the
 // write. Nothing else is written, and nothing is dispatched.
 import { NextResponse } from 'next/server';
@@ -42,10 +43,15 @@ export async function POST(req) {
     );
   }
 
-  const rawToken = process.env.GH_TOKEN || '';
+  // GH_TOKEN_DASH first, then GH_TOKEN: whichever name the project happens to use, no renaming.
+  const tokenVar = process.env.GH_TOKEN_DASH ? 'GH_TOKEN_DASH' : 'GH_TOKEN';
+  const rawToken = process.env.GH_TOKEN_DASH || process.env.GH_TOKEN || '';
   const token = rawToken.trim();
   if (!token) {
-    return NextResponse.json({ error: 'Not configured yet: the server has no GH_TOKEN, so nothing was saved.' }, { status: 503 });
+    return NextResponse.json(
+      { error: 'Not configured yet: the server has neither GH_TOKEN_DASH nor GH_TOKEN, so nothing was saved.' },
+      { status: 503 },
+    );
   }
 
   // What the token looks like, never the token itself: enough to tell a paste problem from a
@@ -56,7 +62,7 @@ export async function POST(req) {
       : token.startsWith('gho_') ? 'gho_ (OAuth token)'
       : token.startsWith('ghs_') ? 'ghs_ (app installation token)'
       : 'an unrecognised prefix';
-    const notes = [`${token.length} characters`, prefix];
+    const notes = [`${token.length} characters`, prefix, `read from ${tokenVar}`];
     if (rawToken !== token) notes.push('it arrived with whitespace around it, which has been trimmed');
     if (/\s/.test(token)) notes.push('it contains whitespace inside the value');
     return notes.join('; ');

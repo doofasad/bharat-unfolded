@@ -2,9 +2,9 @@
 
 **Not a static export since 23 December 2026.** `next.config.mjs` no longer sets `output: 'export'`,
 because the dashboard hosts one route handler, `app/api/ask`, which writes an Ask AI question into
-`coordination/from_niyaz.md` through the GitHub Contents API. That route reads `GH_TOKEN` from the
+`coordination/from_niyaz.md` through the GitHub Contents API. That route reads `GH_TOKEN_DASH`, or `GH_TOKEN` if that is not set, from the
 Vercel project's environment (fine-grained, this repo only, Contents read and write); the token is
-never in the browser. Without `GH_TOKEN` the route answers 503 and saves nothing. Everything else on
+never in the browser. Without either variable the route answers 503 and saves nothing. Everything else on
 the page is still built statically from `public/status.json`, so the status remains baked into each
 build.
 
