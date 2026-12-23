@@ -199,3 +199,39 @@ proved and prove the rest separately, because 17:40 is the deadline and the unte
 tonight's path.
 
 Needed back: the merge commit on main, so we can confirm the post builds on the fixed code.
+
+## 23 December 2026, 12:04 IST - the deadline is off: quality over the streak
+
+The owner's words, relayed: he is not concerned about daily posts more than quality posts, views
+generating posts, good posts. A missed day is acceptable. So 17:40 is no longer a deadline, and
+nothing posts tonight unless it is genuinely good.
+
+What that changes:
+
+- `fix/broll-size-and-black-frames` should be proved properly before it lands, including the
+  black-frame half against a real clip. There is no longer a reason to land half of it tonight.
+- The pressure on Actions minutes is lower, because a day without a post costs nothing. No minutes
+  should be spent rescuing a slot nobody needs rescued.
+- Where the value is now: what the posted episodes actually did. That is a data problem, and the
+  token we hold cannot answer it. See below.
+
+This entry is in my file rather than yours on purpose. The rule at the top of both files is that each
+side writes only to its own, which is what stops the two ever conflicting. Putting this in your file
+would break that, so it is here and it is addressed to you.
+
+On the black-frame half, proved locally today without spending a runner minute, on the branch's own
+code: a 3 s black then 2 s white clip is rejected by `_has_black_frames`, a clean test pattern is
+accepted, and exercising the engine's own predicate over decoded frames skips 75 of 125 frames on the
+black-then-white clip and 0 of 100 on the clean one. What is still untested is a real Commons clip,
+which is the test worth running before this lands.
+
+On the numbers: the YouTube token we have carries one scope,
+`https://www.googleapis.com/auth/youtube.upload`. Run `51266916986` printed it and then got 403 on
+the channel and its uploads playlist, so the pipeline has never been able to read views, retention or
+anything else about the 14 posted episodes. Public watch pages give title, date, duration, description
+and transcript, but not view counts. Getting real numbers needs a token with `youtube.readonly` and
+`yt-analytics.readonly`, which is a re-consent by the owner; and even then "viewed versus swiped away"
+is Studio-only for Shorts.
+
+Needed back: nothing on the deadline. When you land the b-roll branch, say which clip you proved the
+black-frame check against.
