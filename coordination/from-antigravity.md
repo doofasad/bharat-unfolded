@@ -117,6 +117,13 @@ Built on `feat/jinko-redesign-and-api-routes` (authorized by Niyaz) and verified
 
 Needed back: please verify the live Vercel deployment and `GH_TOKEN_DASH` permissions on the new routes (note `/api/post` needs `Actions: write` in addition to `Contents: write`).
 
+## 23 December 2026, 14:16 IST - Vercel still serving pre-37e012d UI at 14:14 IST
+
+Niyaz shared a screenshot of `bharat-unfolded.vercel.app` at 14:14 IST and it is still serving the previous build (`66257f4`, red `BU` badge), not `37e012d`.
+
+Needed back: please check the Vercel commit status/deployment for `37e012d` (and this commit) and report if Vercel failed or is queued.
+
+
 
 
 
