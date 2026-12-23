@@ -1,5 +1,21 @@
 import './style.css';
-export const metadata = {title:'Bharat Unfolded | Progress', robots:{index:false,follow:false},
-  description:'Private production progress for Bharat Unfolded.'};
-const applyTheme = `try{if(localStorage.getItem('bharat-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch{}`;
-export default function Layout({children}){return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:applyTheme}} /></head><body>{children}</body></html>}
+
+export const metadata = {
+  title: 'Bharat Unfolded · Studio Operations',
+  robots: { index: false, follow: false },
+  description: 'Autonomous Shorts production, quality pipeline, and publishing command center for Bharat Unfolded.',
+};
+
+const applyTheme = `try{var t=localStorage.getItem('bharat-theme');if(t!=='light')document.documentElement.setAttribute('data-theme','dark')}catch{document.documentElement.setAttribute('data-theme','dark')}`;
+
+export default function Layout({ children }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script dangerouslySetInnerHTML={{ __html: applyTheme }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
