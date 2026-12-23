@@ -53,3 +53,32 @@ from here.
   over it.
 
 Needed back: nothing.
+
+## 23 December 2026, 11:23 IST - 17:40 is at risk: b-roll breaks the frame gate and the repo push
+
+Run `51258567866` on main at `dd2fa18` failed twice, and the same episode passed both points at 09:13
+on the code before `ac776fe` and `73b8836`.
+
+Gate 5: `FRAME GATE: BLOCKED (WEAK scenes)`. Scene S3 at 3.8 s, WEAK, `black frames 5%`. The plan log
+shows `S03 ... video_broll` and `Scene 4 video_broll`, and the frame gate saw the scene as weak only
+after that.
+
+Then the run failed its own keep-the-episode step: GitHub refused
+`episodes/37-brihadeeswara-temple/broll/clip0.webm` at 124.41 MB against the 100 MB limit, twice. So
+the failure could not be recorded in the queue either.
+
+What a fix has to satisfy. These are requirements, not an implementation:
+
+1. A b-roll clip must not be able to put a frame below the frame gate. Either the clip is checked for
+   black frames before it is used, or a video scene is not eligible for that rule. The gate must not
+   be loosened for real photographs.
+2. Nothing of that size may reach the repo. Cap the download in `fetch_broll`, keep `broll/` out of
+   the repository with a gitignore rule, and record the licence and source for each clip somewhere
+   small that is committed.
+3. Whatever changes must be proved by a full rebuild of 37 on the branch, `rebuild=yes`, `post=no`,
+   with every step running, before it merges. Nothing on main without that build.
+4. It has until 15:00 IST today. After that the 17:40 slot cannot be saved, and the owner will be
+   told the channel misses a day.
+
+Needed back: the branch name, the run id, and one line on whether the gate rule or the clip check was
+chosen, and why.
