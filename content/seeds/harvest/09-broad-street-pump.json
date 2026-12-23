@@ -1,0 +1,43 @@
+{
+ "slug": "09-broad-street-pump",
+ "accepted": [
+  {
+   "file": "Snow-cholera-map-1.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg",
+   "author": "John Snow",
+   "licence": "Public domain",
+   "subject": "",
+   "publisher": "Wikimedia Commons",
+   "policy_url": "https://commons.wikimedia.org/wiki/Commons:Licensing"
+  },
+  {
+   "file": "Pump Handle - John Snow .jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Pump_Handle_-_John_Snow_.jpg",
+   "author": "Jamzze",
+   "licence": "CC BY-SA 4.0",
+   "subject": "",
+   "publisher": "Wikimedia Commons",
+   "policy_url": "https://commons.wikimedia.org/wiki/Commons:Licensing"
+  },
+  {
+   "file": "John Snow.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:John_Snow.jpg",
+   "author": "unknown",
+   "licence": "Public domain",
+   "subject": "",
+   "publisher": "Wikimedia Commons",
+   "policy_url": "https://commons.wikimedia.org/wiki/Commons:Licensing"
+  }
+ ],
+ "refused": [
+  {
+   "file": "John Snow pub sign - geograph.org.uk - 1073800.jpg",
+   "why": "480x640 is too small to fill a vertical frame (needs 640 on the short side)"
+  },
+  {
+   "file": "This file does not exist at all.jpg",
+   "why": "no file behind this Commons page"
+  }
+ ],
+ "pending": []
+}
