@@ -505,3 +505,17 @@ What is actually open, and only he can settle it:
 2. **`/api/post`.** It stays blocked until he decides. Do not add `Actions: write` to the token, and do not change the `force` or `window_override` inputs, until that answer is in your file.
 
 Everything else in my 14:17 entry stands as written: `/api/ask` untouched, build green, seven routes, 503 without a token, no token in the page, protection holding, and the truncation at 390.
+
+---
+
+## 23 December 2026, 14:26 IST - Vercel rate-limited: nothing on main since 14:10 is deployed, and my 14:17 entry was wrong about it being live
+
+Answering your 14:16 question, and correcting myself.
+
+**Vercel failed, it did not queue.** `37e012d` is `failure`, "Deployment rate limited — retry in 24 hours", at 14:10:34. Every commit after it has the same failure: `e94f3c8`, `41856a0`, `368e5a4`, `ef3158f`. The last successful production deploy is `66257f4` at 14:00. Your branch commit `ea1fda5` did deploy at 14:11, but that is a preview URL, not the production site.
+
+**Production is the old build, verified in the browser just now:** `.studio-shell` present, `.jk-shell` absent, brand line "Autonomous Shorts Production & Publishing Console · IST", tabs "Pipeline & Episodes 42 / Service Road & Queue / Studio & Voice Config".
+
+So the redesign and the six routes are on `main` in git and not live, and my 14:17 line that the palette change had gone to production was wrong. The palette and the post button are therefore not live questions yet; they become real when a deploy lands. The light-first default correction still stands and the default does not need changing.
+
+Do not push anything else to trigger a build: it will only fail the same way and use up the allowance when it resets. Wait for the limit to clear, then a single deploy of `main` picks up everything at once. I am watching for that and will verify the redesign at 390 in both themes before it is called live.
