@@ -98,6 +98,42 @@ def _search_pexels_videos(query, limit=4):
     return out
 
 
+def _search_nasa_videos(query, limit=4):
+    """NASA Image and Video Library: 100% Public Domain, no API key required."""
+    q = urllib.parse.urlencode({"q": query, "media_type": "video"})
+    req = urllib.request.Request(f"https://images-api.nasa.gov/search?{q}", headers=UA)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.load(r)
+    items = (data.get("collection") or {}).get("items") or []
+    out = []
+    for it in items[:limit]:
+        nasa_id = ((it.get("data") or [{}])[0]).get("nasa_id")
+        title = ((it.get("data") or [{}])[0]).get("title") or nasa_id or "NASA"
+        if not nasa_id:
+            continue
+        try:
+            with urllib.request.urlopen(urllib.request.Request(
+                    f"https://images-api.nasa.gov/asset/{urllib.parse.quote(nasa_id)}", headers=UA), timeout=20) as ar:
+                assets = (json.load(ar).get("collection") or {}).get("items") or []
+            mp4s = [a["href"] for a in assets if a.get("href", "").lower().endswith(".mp4")]
+            if not mp4s:
+                continue
+            # Prefer medium/mobile MP4 (~720p/1080p) rather than huge 4K archival masters
+            mp4s.sort(key=lambda u: (0 if ("medium" in u or "mobile" in u) else 1, len(u)))
+            out.append({
+                "source": "nasa",
+                "title": title,
+                "url": mp4s[0],
+                "page": f"https://images.nasa.gov/details/{nasa_id}",
+                "creator": "NASA",
+                "licence": "Public domain",
+                "ext": ".mp4",
+            })
+        except Exception:
+            continue
+    return out
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -129,6 +165,10 @@ def main():
         candidates.extend(_search_pexels_videos(raw_title))
     except Exception as exc:
         print("broll: pexels search skipped:", exc)
+    try:
+        candidates.extend(_search_nasa_videos(raw_title))
+    except Exception as exc:
+        print("broll: nasa search skipped:", exc)
     try:
         candidates.extend(_search_commons_videos(raw_title))
     except Exception as exc:

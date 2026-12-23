@@ -199,6 +199,26 @@ tl.to("#pq_hl",{backgroundSize:"100% 100%",duration:1.1,ease:"power2.out"},0.55)
         js = f'''tl.fromTo("#tp",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.45,ease:"power3.out"}},0.05);
 tl.to("#tprog",{{strokeDashoffset:0,duration:1.8,ease:"power2.out"}},0.35);''' + js_nodes
         return body, js
+    if ty == "stat_compare":
+        import html as _html
+        left = o["left"]; right = o["right"]  # {"value": "18%", "label": "Before"}
+        title = _html.escape(o.get("title", "Comparison"))
+        body = f'''<div id="sc_box" style="position:absolute;top:280px;left:75px;width:870px;background:rgba(15,18,25,.88);border:1px solid rgba(255,255,255,.14);border-radius:24px;box-shadow:0 28px 65px rgba(0,0,0,.65);padding:34px 44px;opacity:0">
+<div style="font-size:24px;letter-spacing:2px;color:#fbbf24;text-transform:uppercase;margin-bottom:22px">{title}</div>
+<div style="display:flex;gap:28px;align-items:stretch">
+  <div id="sc_l" style="flex:1;background:rgba(239,68,68,.16);border:2px solid rgba(239,68,68,.55);border-radius:18px;padding:28px;text-align:center;opacity:0">
+    <div style="font-size:66px;font-weight:800;color:#f87171">{_html.escape(str(left["value"]))}</div>
+    <div style="font-size:24px;color:#e4e4e7;margin-top:8px">{_html.escape(str(left["label"]))}</div>
+  </div>
+  <div id="sc_r" style="flex:1;background:rgba(52,211,153,.16);border:2px solid rgba(52,211,153,.55);border-radius:18px;padding:28px;text-align:center;opacity:0">
+    <div style="font-size:66px;font-weight:800;color:#34d399">{_html.escape(str(right["value"]))}</div>
+    <div style="font-size:24px;color:#e4e4e7;margin-top:8px">{_html.escape(str(right["label"]))}</div>
+  </div>
+</div></div>'''
+        js = '''tl.fromTo("#sc_box",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},0.05);
+tl.fromTo("#sc_l",{opacity:0,x:-30,scale:.92},{opacity:1,x:0,scale:1,duration:.45,ease:"back.out(1.6)"},0.25);
+tl.fromTo("#sc_r",{opacity:0,x:30,scale:.92},{opacity:1,x:0,scale:1,duration:.45,ease:"back.out(1.6)"},0.65);'''
+        return body, js
     raise SystemExit("unknown overlay type " + ty)
 os.makedirs(os.path.join(d, "build"), exist_ok=True)
 made = []

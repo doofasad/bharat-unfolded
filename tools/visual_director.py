@@ -172,14 +172,23 @@ def plan_episode(ep_dir):
         sc["light"] = _light_for(meta, script[i])
         sc["sub_beats"] = sub_beats
         if mode == "paper_quote" and not sc.get("overlay"):
-            m = NUM_RE.search(script[i])
-            sc["overlay"] = {
-                "type": "paper_quote",
-                "eyebrow": "Verified Record",
-                "quote": script[i],
-                "highlight": m.group(0) if m else "",
-                "source": meta.get("title", "Archive").split("|")[0].strip(),
-            }
+            nums = NUM_RE.findall(script[i])
+            if len(nums) >= 2:
+                sc["overlay"] = {
+                    "type": "stat_compare",
+                    "title": "By the Numbers",
+                    "left": {"value": nums[0], "label": "Before"},
+                    "right": {"value": nums[1], "label": "After"},
+                }
+            else:
+                m = NUM_RE.search(script[i])
+                sc["overlay"] = {
+                    "type": "paper_quote",
+                    "eyebrow": "Verified Record",
+                    "quote": script[i],
+                    "highlight": m.group(0) if m else "",
+                    "source": meta.get("title", "Archive").split("|")[0].strip(),
+                }
         elif mode == "svg_timeline" and not sc.get("overlay"):
             yrs = YEAR_RE.findall(script[i])
             if len(yrs) >= 2:
