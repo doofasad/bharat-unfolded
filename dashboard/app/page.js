@@ -103,7 +103,7 @@ export default function Page() {
         </p>
         <p>All times IST</p>
       </header>
-      <Controls slugs={EPISODES.map((e) => e.slug)} />
+      <Controls slugs={EPISODES.map((e) => e.slug)} credits={status && status.sarvam_credits} />
       <View groups={groups} />
       <footer>A dash means the completion time was not recorded.</footer>
     </main>

@@ -5,7 +5,7 @@ import initialConfig from '../../content/production_config.json';
 
 const REPO = 'doofasad/bharat-unfolded';
 
-export default function Controls({ slugs = [] }) {
+export default function Controls({ slugs = [], credits = null }) {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState('queue');
   const [pat, setPat] = useState('');
@@ -15,6 +15,10 @@ export default function Controls({ slugs = [] }) {
   const [cfg, setCfg] = useState(initialConfig || {});
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
+
+  const creditLabel = credits
+    ? `Sarvam: ₹${credits.balance_left.toFixed(2)} left${credits.days_left != null ? ` (~${credits.days_left}d)` : ''}`
+    : 'Sarvam: no anchor';
 
   useEffect(() => {
     try {
@@ -64,6 +68,7 @@ export default function Controls({ slugs = [] }) {
         <button type="button" className="sr-toggle" onClick={() => setOpen(!open)}>
           {open ? 'Hide Controls & Style' : 'Controls & Style'}
         </button>
+        <span className="sr-msg">{creditLabel} · Kokoro: Free</span>
         {msg ? <span className="sr-msg">{msg}</span> : null}
       </div>
       {open ? (
@@ -112,7 +117,7 @@ export default function Controls({ slugs = [] }) {
             </div>
           ) : (
             <div className="sr-card">
-              <strong>Production Style (`content/production_config.json`)</strong>
+              <strong>Production Style (`content/production_config.json`) · {creditLabel}</strong>
               <div className="sr-style-grid">
                 <label>Voice Provider
                   <select value={cfg.voice_provider || 'auto'} onChange={(e) => setCfg({ ...cfg, voice_provider: e.target.value })}>

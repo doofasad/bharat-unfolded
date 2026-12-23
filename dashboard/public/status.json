@@ -580,5 +580,11 @@
         "posted": null
       }
     }
-  ]
+  ],
+  "sarvam_credits": {
+    "balance_left": 71.28,
+    "daily_burn": 2.65,
+    "days_left": 26.9,
+    "as_of": "2026-12-10T16:27:00+05:30"
+  }
 }

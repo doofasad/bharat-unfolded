@@ -121,5 +121,40 @@ def main():
     return 0
 
 
+def summary():
+    """Structured Sarvam credit summary for dashboard_status.py, or None."""
+    if not os.path.exists(ANCHOR):
+        return None
+    anchor = json.load(open(ANCHOR, encoding="utf-8"))
+    as_of = parse(anchor.get("as_of"))
+    balance = float(anchor["balance"])
+    rows = []
+    if os.path.exists(USAGE):
+        for line in open(USAGE, encoding="utf-8"):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass
+    spent_since, by_day = 0.0, {}
+    for r in rows:
+        at = parse(r.get("at"))
+        if not at or (as_of and at < as_of):
+            continue
+        c, _ = cost_of(r)
+        spent_since += c
+        day = at.astimezone(IST).strftime("%Y-%m-%d")
+        by_day[day] = by_day.get(day, 0.0) + c
+    left = round(balance - spent_since, 2)
+    anchor_day = as_of.astimezone(IST).strftime("%Y-%m-%d") if as_of else ""
+    days = sorted(by_day)
+    counted = ([d for d in days if d != anchor_day] or days)[-3:]
+    avg = round(sum(by_day[d] for d in counted) / len(counted), 2) if counted else 0.0
+    days_left = round(left / avg, 1) if avg > 0 else None
+    return {"balance_left": left, "daily_burn": avg, "days_left": days_left, "as_of": anchor.get("as_of")}
+
+
 if __name__ == "__main__":
     sys.exit(main())

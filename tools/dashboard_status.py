@@ -41,5 +41,10 @@ for _, out in records:
 if problems:
     raise SystemExit("status.json not written, the queue does not satisfy the dashboard's contract:\n  "
                      + "\n  ".join(problems))
+try:
+    import credit_report as _cr
+    _credits = _cr.summary()
+except Exception:
+    _credits = None
 path = Path('dashboard/public/status.json')
-path.write_text(json.dumps({'episodes':[p[1] for p in records]},ensure_ascii=False,indent=2)+'\n')
+path.write_text(json.dumps({'episodes':[p[1] for p in records], 'sarvam_credits': _credits},ensure_ascii=False,indent=2)+'\n')
