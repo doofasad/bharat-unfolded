@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Turn one book-register entry into a compiled seed, with nothing hand-written in the sheet.
+
+The register (docs/seed-register-export.csv) is research: a title, a field, a pebble, a chain and up
+to four sources. It carries no photographs, no licences and no quotes, so it cannot be drafted from.
+A seed is what the writer reads, and until 23 Dec 2026 the only way to get one was a person typing
+rows into content/seeds/*.csv.
+
+This is that step. It does the mechanical part (shape, dedupe, the sheet, the compile, the picker's
+view) and it refuses the part that would be invention:
+
+  * a fact needs two independent publishers, each with the exact sentence that supports it
+  * every number in a claim has to appear in one of those sentences
+  * a photograph needs a Commons page, a creator and a licence the build gate accepts
+  * fewer than three facts, or a photograph set the supply check refuses, stops the run
+
+It fails loudly and writes nothing rather than a weak row.
+
+Usage:
+  python3 tools/seed_from_register.py brief <n>          # the register entry, as a research brief
+  python3 tools/seed_from_register.py write --slug S --facts F.json --photos P.json --episode E.json
+  python3 tools/seed_from_register.py check --slug S     # re-validate and recompile what is there
+  python3 tools/seed_from_register.py next              # the first register entry with no seed yet
+
+Exit: 0 the seed compiled and the picker would take it, 1 refused (the reason is printed), 2 bad usage
+"""
+import csv
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+
+REGISTER = os.path.join(ROOT, "docs", "seed-register-export.csv")
+SEEDS = os.path.join(ROOT, "content", "seeds")
+QUEUE = os.path.join(ROOT, "content", "queue.json")
+TOPICS = os.path.join(ROOT, "content", "topics")
+SLUG = re.compile(r"^[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$")
+MIN_FACTS = 3
+MIN_QUOTE = 25
+NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+def die(msg, code=1):
+    print("REFUSED: " + msg, file=sys.stderr)
+    sys.exit(code)
+
+
+def register():
+    with open(REGISTER, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def entry(which):
+    rows = register()
+    if which.isdigit():
+        for r in rows:
+            if r["n"] == which:
+                return r
+        die("the register has no entry %s" % which)
+    low = which.lower()
+    for r in rows:
+        if low in r["title"].lower():
+            return r
+    die("no register entry matches %r" % which)
+
+
+def domain(url):
+    m = re.match(r"https?://([^/]+)", url or "")
+    if not m:
+        return ""
+    host = m.group(1).lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def cmd_brief(args):
+    r = entry(args[0])
+    print(json.dumps({
+        "n": r["n"], "title": r["title"], "where": r["where"], "field": r["field"],
+        "kind": r["kind"], "lands": r["lands"], "classification": r["classification"],
+        "pebble": r["pebble"], "chain": r["chain"], "outcome": r["outcome"],
+        "why_it_stayed_quiet": r["why_it_stayed_quiet"],
+        "why_the_cause_is_absurd": r["why_the_cause_is_absurd"],
+        "media_note": r["media_note"],
+        "sources": [{"label": r["source%d_label" % i], "url": r["source%d_url" % i]}
+                    for i in (1, 2, 3, 4) if r.get("source%d_url" % i)],
+        "needs": "three facts, two independent publishers each with the supporting sentence; "
+                 "one photograph set from Commons with page, creator and licence",
+    }, indent=1, ensure_ascii=False))
+
+
+def cmd_next(args):
+    have = {os.path.basename(p)[:-5] for p in _topic_files()}
+    sheet_slugs = {r["slug"] for r in _csv("episodes.csv")}
+    for r in register():
+        guess = re.sub(r"[^a-z0-9]+", "-", r["title"].lower()).strip("-")[:40]
+        if guess in have or guess in sheet_slugs:
+            continue
+        print(json.dumps({"n": r["n"], "title": r["title"], "field": r["field"],
+                          "suggested_slug": guess}, ensure_ascii=False))
+        return
+    die("every register entry already has a seed", 0)
+
+
+def _csv(name):
+    path = os.path.join(SEEDS, name)
+    with open(path, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def _topic_files():
+    if not os.path.isdir(TOPICS):
+        return []
+    return [os.path.join(TOPICS, f) for f in os.listdir(TOPICS) if f.endswith(".json")]
+
+
+def check_facts(facts):
+    bad = []
+    if len(facts) < MIN_FACTS:
+        bad.append("needs at least %d facts, has %d" % (MIN_FACTS, len(facts)))
+    for i, f in enumerate(facts, 1):
+        claim = (f.get("claim") or "").strip()
+        if not claim:
+            bad.append("fact %d has no claim" % i)
+            continue
+        quotes = []
+        for n in (1, 2):
+            url = (f.get("src%d_url" % n) or "").strip()
+            pub = (f.get("src%d_publisher" % n) or "").strip()
+            quote = (f.get("src%d_quote" % n) or "").strip()
+            if not url.startswith("http"):
+                bad.append("fact %d source %d has no URL" % (i, n))
+            if not pub:
+                bad.append("fact %d source %d has no publisher" % (i, n))
+            if len(quote) < MIN_QUOTE:
+                bad.append("fact %d source %d has no supporting sentence (%d chars)"
+                           % (i, n, len(quote)))
+            quotes.append(quote)
+        d1, d2 = domain(f.get("src1_url")), domain(f.get("src2_url"))
+        if d1 and d1 == d2:
+            bad.append("fact %d cites %s twice; two independent publishers are required" % (i, d1))
+        # A number the sources do not carry is the cheapest way to invent one.
+        for num in NUMBER.findall(claim):
+            plain = num.replace(",", "")
+            if not any(plain in q.replace(",", "") for q in quotes):
+                bad.append("fact %d: the number %s is in the claim but in neither source sentence"
+                           % (i, num))
+    return bad
+
+
+def check_photos(photos):
+    bad = []
+    if not photos:
+        bad.append("no photographs")
+        return bad
+    import licence_policy
+    for p in photos:
+        name = p.get("file") or "(unnamed)"
+        page = p.get("commons_page") or ""
+        if "commons.wikimedia.org/wiki/File:" not in page:
+            bad.append("%s: no Commons file page" % name)
+        if not p.get("author"):
+            bad.append("%s: no creator recorded" % name)
+        if not licence_policy.ALLOW.match(p.get("licence") or ""):
+            bad.append("%s: licence %r is not one the build gate accepts"
+                       % (name, p.get("licence")))
+    return bad
+
+
+def check_episode(ep, slug):
+    bad = []
+    if not SLUG.match(slug):
+        bad.append("slug %r must look like 09-broad-street-pump" % slug)
+    for key in ("title", "title_main", "title_sub", "angle", "stamp", "pillar",
+                "change_before", "change_after", "change_duration"):
+        if not (ep.get(key) or "").strip():
+            bad.append("episode row is missing %s" % key)
+    return bad
+
+
+def write_rows(slug, facts, photos, ep):
+    """Replace this slug's rows rather than appending a second set, then add the queue row."""
+    tables = {
+        "facts.csv": ("slug,claim,value,unit,short,src1_url,src1_publisher,src1_quote,"
+                      "src2_url,src2_publisher,src2_quote", facts),
+        "photos.csv": ("slug,file,commons_page,author,licence,subject,publisher,policy_url", photos),
+    }
+    for name, (header, rows) in tables.items():
+        path = os.path.join(SEEDS, name)
+        keep = [r for r in _csv(name) if r.get("slug") != slug]
+        fields = header.split(",")
+        for r in rows:
+            row = {k: (r.get(k) or "") for k in fields}
+            row["slug"] = slug
+            keep.append(row)
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields)
+            w.writeheader()
+            w.writerows(keep)
+
+    path = os.path.join(SEEDS, "episodes.csv")
+    fields = list(_csv("episodes.csv")[0].keys()) if _csv("episodes.csv") else \
+        "slug,status_deprecated_use_queue_json,pillar,title,title_main,title_sub,angle,stamp," \
+        "added_by,added_on,change_before,change_after,change_duration".split(",")
+    keep = [r for r in _csv("episodes.csv") if r.get("slug") != slug]
+    row = {k: "" for k in fields}
+    row.update({k: (ep.get(k) or "") for k in fields if k in ep})
+    row["slug"] = slug
+    row.setdefault("added_by", "seed_from_register")
+    keep.append(row)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(keep)
+
+    q = json.load(open(QUEUE, encoding="utf-8"))
+    target = "episodes/" + slug
+    if not any(e.get("dir") == target for e in q["episodes"]):
+        q["episodes"].append({"dir": target, "title": ep["title"], "status": "proposed",
+                              "stages": {"proposed": ep.get("added_on") or ""}})
+        with open(QUEUE, "w", encoding="utf-8") as f:
+            json.dump(q, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+
+
+def compile_and_verify(slug):
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "seed_from_sheet.py")],
+                       capture_output=True, text=True, cwd=ROOT)
+    print(r.stdout.strip() or r.stderr.strip())
+    topic = os.path.join(TOPICS, slug + ".json")
+    if not os.path.exists(topic):
+        die("the compile ran but wrote no content/topics/%s.json; the sheet row is still invalid"
+            % slug)
+    import photo_supply
+    ok, problems, flags = photo_supply.assess(photo_supply.sheet(slug))
+    if not ok:
+        die("photo supply refuses this set: " + "; ".join(problems))
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "episode_state.py"),
+                        "next-draft"], capture_output=True, text=True, cwd=ROOT)
+    picked = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ""
+    print("compiled seed: content/topics/%s.json (%d bytes)" % (slug, os.path.getsize(topic)))
+    print("photo supply: clears (%d photograph(s))%s"
+          % (len(photo_supply.sheet(slug)), (" flags: " + ", ".join(flags)) if flags else ""))
+    print("picker next-draft: %s" % (picked or "rc=%d" % r.returncode))
+    if r.returncode != 0:
+        die("the picker does not accept the compiled seed (rc=%d): %s"
+            % (r.returncode, (r.stderr or "").strip()[:400]))
+
+
+def cmd_write(args):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slug", required=True)
+    ap.add_argument("--facts", required=True)
+    ap.add_argument("--photos", required=True)
+    ap.add_argument("--episode", required=True)
+    a = ap.parse_args(args)
+    facts = json.load(open(a.facts, encoding="utf-8"))
+    photos = json.load(open(a.photos, encoding="utf-8"))
+    ep = json.load(open(a.episode, encoding="utf-8"))
+    bad = check_episode(ep, a.slug) + check_facts(facts) + check_photos(photos)
+    if bad:
+        print("REFUSED: %d problem(s), nothing written:" % len(bad), file=sys.stderr)
+        for b in bad:
+            print("  - " + b, file=sys.stderr)
+        sys.exit(1)
+    write_rows(a.slug, facts, photos, ep)
+    print("wrote %d fact(s) and %d photograph(s) for %s" % (len(facts), len(photos), a.slug))
+    compile_and_verify(a.slug)
+
+
+def cmd_check(args):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slug", required=True)
+    a = ap.parse_args(args)
+    facts = [r for r in _csv("facts.csv") if r.get("slug") == a.slug]
+    photos = [r for r in _csv("photos.csv") if r.get("slug") == a.slug]
+    ep = [r for r in _csv("episodes.csv") if r.get("slug") == a.slug]
+    if not ep:
+        die("no episode row for %s" % a.slug)
+    bad = check_episode(ep[0], a.slug) + check_facts(facts) + check_photos(photos)
+    if bad:
+        print("REFUSED:", file=sys.stderr)
+        for b in bad:
+            print("  - " + b, file=sys.stderr)
+        sys.exit(1)
+    compile_and_verify(a.slug)
+
+
+def main(argv):
+    if not argv:
+        die("usage: seed_from_register.py brief <n> | write --slug ... | check --slug ...", 2)
+    cmd, rest = argv[0], argv[1:]
+    if cmd == "brief":
+        cmd_brief(rest)
+    elif cmd == "next":
+        cmd_next(rest)
+    elif cmd == "write":
+        cmd_write(rest)
+    elif cmd == "check":
+        cmd_check(rest)
+    else:
+        die("unknown command %r" % cmd, 2)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

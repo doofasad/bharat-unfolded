@@ -5,6 +5,7 @@ writer is paid that the fetcher asks when it downloads (22 Dec 2026).
 """
 import json
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
