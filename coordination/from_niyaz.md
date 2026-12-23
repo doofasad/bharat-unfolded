@@ -9,9 +9,3 @@ Each entry includes Niyaz's question along with the episode's full pipeline meta
 3. Once answered, move the entry (with a short note/timestamp of when it was answered) from this file into `coordination/answered_niyaz.md`.
 
 ---
-
-## 23 December 2026, 13:25 IST - 01-chenab-bridge
-
-**Question:** test from Ira - ignore
-
-*Asked from the Studio dashboard.*
