@@ -1,5 +1,13 @@
 # Private Bharat Unfolded timeline
 
+**Not a static export since 23 December 2026.** `next.config.mjs` no longer sets `output: 'export'`,
+because the dashboard hosts one route handler, `app/api/ask`, which writes an Ask AI question into
+`coordination/from_niyaz.md` through the GitHub Contents API. That route reads `GH_TOKEN` from the
+Vercel project's environment (fine-grained, this repo only, Contents read and write); the token is
+never in the browser. Without `GH_TOKEN` the route answers 503 and saves nothing. Everything else on
+the page is still built statically from `public/status.json`, so the status remains baked into each
+build.
+
 Vercel project root: `dashboard`. Next.js preset. Production branch: `main`. Before deploying, set Deployment Protection to Vercel Authentication, **All Deployments**, including production. Verify that a signed-out browser cannot open the page or `/status.json`. Do not deploy this data to an unprotected project or reconnect the Telegram bot project.
 
 GitHub Actions produces `dashboard/public/status.json` from `content/queue.json` in the same commit as a stage change. Vercel builds the pushed snapshot. The page and static data have no token, secrets, or API calls. Vercel's GitHub App must only be granted the repository `doofasad/bharat-unfolded`.
