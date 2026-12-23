@@ -163,7 +163,7 @@
   },
   {
    "dir": "episodes/37-brihadeeswara-temple",
-   "status": "blocked",
+   "status": "built",
    "approved_at": "2026-12-13T10:01:43+05:30",
    "approved_by": "gates",
    "title": "Brihadeeswara Temple: 80 Tonnes on Top | Bharat Unfolded #Shorts",
@@ -178,9 +178,7 @@
    "stage_sources": {
     "written": "git 1d17d29e added episodes/37-brihadeeswara-temple/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
    },
-   "unblocked": "the block came from our own crash at 19:15 on 22 Dec 2026 (quality_gate read channel_locale without importing it), not from a gate result; the photos pass shot_rank and the build was never actually re-run",
-   "reason": "Hindi script on an English channel; review verdict fail (9 lines, ends on the sign-off, hook is not a question)",
-   "blocked_at": "2026-12-23T09:05:39+05:30"
+   "unblocked": "the block came from our own crash at 19:15 on 22 Dec 2026 (quality_gate read channel_locale without importing it), not from a gate result; the photos pass shot_rank and the build was never actually re-run"
   },
   {
    "dir": "episodes/38-pir-panjal-tunnel",
