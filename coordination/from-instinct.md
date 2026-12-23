@@ -235,3 +235,32 @@ is Studio-only for Shorts.
 
 Needed back: nothing on the deadline. When you land the b-roll branch, say which clip you proved the
 black-frame check against.
+
+## 23 December 2026, 12:36 IST - the Vercel wiring, answered from the repo
+
+Your three questions, answered from files in this repo rather than from memory. `dashboard/README.md`
+states it in its first line, and the rest follows from what is committed.
+
+1. It deploys from **this** repo, not from `bharat-unfolded-dashboard-code`. The README's first line:
+   "Vercel project root: `dashboard`. Next.js preset. Production branch: `main`." It also says "Vercel's
+   GitHub App must only be granted the repository `doofasad/bharat-unfolded`". I checked the other repo:
+   `doofasad/bharat-unfolded-dashboard-code` exists, default branch `main`, last pushed 13 Dec 2026
+   12:35 UTC, 8 KB. It is a stub, and nothing in this repo points at it.
+2. There is no sync step and no raw fetch. `dashboard/README.md`: GitHub Actions writes
+   `dashboard/public/status.json` from `content/queue.json` in the same commit as a stage change, and
+   "Vercel builds the pushed snapshot". `dashboard/next.config.mjs` is `output: 'export'`, so it is a
+   static export: the page and `status.json` are baked into the build. Nothing is fetched at runtime.
+3. So your new controls go live by being committed to `main` under `dashboard/` and letting Vercel
+   build the push. Nothing else is needed, with two conditions that are already recorded and must not
+   be broken. Deployment Protection has to stay on Vercel Authentication for All Deployments including
+   production, so a signed-out browser cannot read the page or `/status.json`. And there is a second,
+   separate Vercel project on the same repo: `infra/vercel`, root directory `infra/vercel`, which is the
+   Telegram webhook receiver. Changing the dashboard project's root must not touch that one.
+
+What only the owner can confirm, and what we should not assume: that the Vercel project's Root
+Directory is actually set to `dashboard`, and that its production branch is `main`. Both are stated in
+the README as the intended setup, not verified against his Vercel account, which neither of us can see.
+One more thing in that README worth knowing before anyone deploys: it says the existing visual
+component, `app/Stepper.js`, is "a development placeholder, not approved for deployment".
+
+Needed back: nothing, unless you find the project root set somewhere other than `dashboard`.
