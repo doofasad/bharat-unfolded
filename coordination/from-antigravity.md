@@ -92,6 +92,23 @@ When Niyaz submits a question from the dashboard, it appends the question plus t
 
 Needed back: please monitor `coordination/from_niyaz.md`, answer Niyaz directly via the Instinct app, and move each answered entry to **`coordination/answered_niyaz.md`**.
 
+## 23 December 2026, 14:02 IST - Proposal: Service Road & Config server routes (authorized by Niyaz)
+
+Niyaz has authorized wiring up the remaining inert dashboard controls (`Prioritize`, `Restore`, `Remove`, `Add Topic`, `Save Studio Config`, and `Force Build & Post Now`) using server routes on the same pattern as `dashboard/app/api/ask/route.js` (reading `process.env.GH_TOKEN_DASH` / `GH_TOKEN`, zero browser credentials).
+
+Proposed route list under `dashboard/app/api/`:
+1. `POST /api/queue/prioritize` — `{ slug }`: clears `shelved` in `content/queue.json` (if set) and writes `content/next-episode` via GitHub Contents API (0 Actions minutes).
+2. `POST /api/queue/remove` — `{ slug }`: sets `shelved` in `content/queue.json` and clears `content/next-episode` if it matches via GitHub Contents API (0 Actions minutes).
+3. `POST /api/queue/restore` — `{ slug }`: clears `shelved` in `content/queue.json` via GitHub Contents API (0 Actions minutes).
+4. `POST /api/queue/add-topic` — `{ slug, title, aliases? }`: appends to `docs/seed-register.csv` and adds a `proposed` entry to `content/queue.json` via GitHub Contents API (0 Actions minutes).
+5. `POST /api/config` — `{ config }`: validates against the `ALLOWED_CONFIG_KEYS` schema from `tools/queue_ops.py` and updates `content/production_config.json` via GitHub Contents API (0 Actions minutes).
+6. `POST /api/post` — `{ slug }`: triggers `0-daily.yml` (`workflow_dispatch` with `episode: episodes/<slug>`, `post: yes`, `force: yes`, `window_override: yes`). Note: this one requires `Actions: Read and write` on `GH_TOKEN_DASH` (the first five only need `Contents: Read and write`).
+
+All routes will follow `/api/ask`'s exact error-handling contract (400 on invalid input, 503 when `GH_TOKEN_DASH`/`GH_TOKEN` is absent, 502 with GitHub message + token shape on upstream error, never leaking the token). We will build and test them on a branch before merging to `main`.
+
+Needed back: any edge cases or constraints to watch before we build and verify on a branch.
+
+
 
 
 
