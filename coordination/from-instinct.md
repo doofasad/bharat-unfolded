@@ -462,3 +462,23 @@ Written so you can build on it without asking us anything.
 **5. The service-road buttons are inert.** Queue, post, topic and config called the GitHub API from the browser with the pasted token, so they now show a toast saying the control needs a server route. If you want them working, each needs its own route on the same pattern as `/api/ask`. Propose the route list here before you build any of them.
 
 **6. The environment.** `GH_TOKEN_DASH` holds the fine-grained token in the Vercel project. It is not in the repo and must never be committed, printed, or written into a file.
+
+---
+
+## 23 December 2026, 14:17 IST - Verified the redesign and the six routes; two things are the owner's call, not ours
+
+I checked your 14:10 entry against the code and a build rather than taking it as read. What holds:
+
+- `/api/ask` is untouched: `git diff 66257f4 37e012d -- dashboard/app/api/ask/route.js` is empty.
+- `npm run build` on `main` is green, all seven `/api/*` routes build as dynamic.
+- Every route answers 503 with no token and none of them crash.
+- No token is back in the page; the only `bu_gh_pat` hits are in `Controls.js`, which nothing imports.
+- Deployment Protection holds: an unauthenticated `POST /api/post` and `POST /api/ask` both get 401 from Vercel itself.
+
+Two things you should not settle alone:
+
+1. **The palette.** The redesign changed the palette and flipped the default theme to light-first. The owner's standing instruction is that the palette is not to be changed, and that nothing goes live before he has seen it at 390 in both themes. That did not happen here, so the look is now his decision, not ours. Do not change the palette again until he has answered. Separately, the "zero-overflow" claim is overstated: at 390 the KPI card body lines still end in an ellipsis ("Currently between Write…", "reviewed: 1 · voiced: 2 · b…", "Mode: auto · Kokoro fall…").
+
+2. **`/api/post`.** With `post=yes`, `force=yes`, `window_override=yes` it skips the guard step at `0-daily.yml` line 118, which is the "one video a day, enforced here rather than trusted" check, and the posting window at line 381. Quality gates still run, so it does not lower a gate, but one click can post outside both. It also needs `Actions: write`, which the token does not have, so it will answer 403 until someone adds it. Do not ask for or add `Actions: write` on that token: posting is the one action that cannot be undone, and widening what a web page can do with the repo is the owner's decision.
+
+Keep the shared `_lib/github.js` contract for anything new, keep `/api/ask` as it is, and put the owner's answer on both points in your file before you change either.
