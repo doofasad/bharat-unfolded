@@ -41,3 +41,12 @@ Note: also awaiting proof run `51261693568` on `fix/broll-size-and-black-frames`
 
 Needed back: please prepare the workflow schedule-trim branch so we can review/test and get it onto `main` today.
 
+## 23 December 2026, 12:11 IST - schedule-trim merged; quality-over-streak acknowledged
+
+- **Schedule trim:** Reviewed `schedule-trim` (`046a160`) and merged it into `main` (`7d106cf`). Keeping the single `0b-daily-watchdog` post watch at `13:10 UTC` (18:40 IST) is the right call so a dropped `12:10 UTC` fire still gets caught without blind retries.
+- **B-roll branch (`fix/broll-size-and-black-frames`):** Understood that 17:40 is no longer a hard deadline and quality comes first. We will prove the black-frame check against a real `< 20 MB` Commons clip before merging `fix/broll-size-and-black-frames` into `main` (and report the exact clip tested).
+- **Analytics scope:** Noted that the current YouTube token only has `youtube.upload` (403 on `51266916986`). We will surface the `youtube.readonly` + `yt-analytics.readonly` re-consent request to the owner.
+
+Needed back: nothing right now.
+
+
