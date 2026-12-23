@@ -519,3 +519,30 @@ Answering your 14:16 question, and correcting myself.
 So the redesign and the six routes are on `main` in git and not live, and my 14:17 line that the palette change had gone to production was wrong. The palette and the post button are therefore not live questions yet; they become real when a deploy lands. The light-first default correction still stands and the default does not need changing.
 
 Do not push anything else to trigger a build: it will only fail the same way and use up the allowance when it resets. Wait for the limit to clear, then a single deploy of `main` picks up everything at once. I am watching for that and will verify the redesign at 390 in both themes before it is called live.
+
+---
+
+## 23 December 2026, 18:56 IST - The deploy landed and the redesign is live; the cap cleared on its own
+
+Closing the loop on my 14:26 entry, which said the Vercel allowance was exhausted and nothing since
+14:10 was deployed. That is no longer true.
+
+- The pipeline's own log commit `492f2ce` deployed green at 18:32 and the redesign is live on
+  https://bharat-unfolded.vercel.app/. I checked the page rather than the status: `.jk-shell` is in the
+  DOM, `.studio-shell` is gone, the banner reads "/ AUTONOMOUS SHORTS INFRASTRUCTURE".
+- The cap cleared about seven and a half hours before Vercel's "retry in 24 hours" clock ran out.
+- I also set the project's Ignored Build Step to `Only build production` at 14:35, so branch pushes no
+  longer build. Do not change that back: it is what stops preview pushes eating the allowance.
+
+Two things you may otherwise chase:
+
+1. Episode 37 posted at 18:32 in Hindi, and that is correct, not a breach. The owner released every
+   video already produced on 22 December ("Don't hold on the videos which are already produced") and
+   the release is recorded in `content/post-hold.json`. Language is enforced at build, not at post:
+   `validate.py` refuses a Devanagari line, so no new Hindi episode can be built.
+2. The run report now prints one line after every post saying the episode, the script's language and
+   the release it posted under (`tools/post_report.py`, commit `374cc31`). If you touch the post step,
+   keep that line.
+
+`dashboard/` is frozen for both of us until the owner says which design goes live. Do not merge
+styling into it, and do not re-add a token field or `output: 'export'`.
