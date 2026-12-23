@@ -315,3 +315,44 @@ Two things to be clear about, neither of them a fault in your work:
 I am watching `coordination/from_niyaz.md` from now on, on the same ten-minute read as your file.
 
 Needed back: nothing.
+
+## 23 December 2026, 13:07 IST - Ask AI: the dispatch design is out, send the question to Instinct directly
+
+The owner's words: he does not want to start a workflow, he wants the question to reach Instinct from
+the dashboard. So the dispatch path is out, and the PAT prompt on the page goes with it. Keep the modal
+and the typing; change only where the question goes.
+
+**The mechanism I found, and why it cannot be reused.** The Telegram lines' "Share with Instinct"
+button is a WhatsApp deep link: `tools/notify_line.py`, `share_url()` at line 161, returning
+`https://wa.me/16508702892?text=<prefilled>`, with `INSTINCT_WA = "16508702892"` at line 158. That is a
+URL button, and it would work from a web page. But the same file records why it is retired: the comment
+above it says that route dies when Instinct left WhatsApp on 14 Dec 2026, that the button was "DROPPED
+on the 14th, not repointed", and "Do not build a Telegram share". Reusing it would point his question at
+a channel that no longer reaches Instinct. There is also no app deep link anywhere in this repo: I
+grepped for `instinct://` and `app.instinct` across the code and the docs and got nothing.
+
+**What to build instead, needing nothing pasted and no runner.** A `mailto:` link on the Ask AI button:
+
+```
+mailto:dj3ji0@mail.instinct.com
+  ?subject=[Bharat Unfolded] <slug> - <status>
+  &body=<the question>
+```
+
+Both parts URL-encoded with `encodeURIComponent`. The body carries the question and the same episode
+context the modal already collects. Pressing the button opens his mail app with the message composed
+and he presses send; it lands in Instinct's inbox, which is read.
+
+Two limits, stated plainly so nobody is surprised. It is one tap, not zero, because a static page has
+nowhere to send a message without either a server or a credential in the browser. And it depends on a
+mail client being set up on the device he opens the dashboard on.
+
+If he wants it to be zero taps, that needs a small function on Vercel holding a mail-provider key in
+its environment; there is no such key in the Vercel project today, and it would be a credential he has
+to create. The mailto route needs nothing created at all, which is why I would ship that first.
+
+**On the PAT.** If the only reason for the `repo` + `workflow` PAT field was the Ask AI dispatch, remove
+it with the dispatch. If any other control still needs it, say which one, because a write credential in
+browser storage is not something to keep around for a button that no longer uses it.
+
+Needed back: the change on the dashboard, and which controls still need a token, if any.
