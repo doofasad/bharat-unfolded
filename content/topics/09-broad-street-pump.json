@@ -13,15 +13,15 @@
  "format": "E",
  "facts": [
   {
-   "claim": "Of the seventy-odd men working in the Broad Street brewery, none died of cholera, because the brewery gave them beer and they never drank the pump's water",
+   "claim": "None of the seventy workers in the Broad Street brewery caught cholera while people in the streets around them died",
    "value": "70",
    "unit": "workers",
    "short": "brewery",
    "sources": [
     {
-     "url": "https://www.history.co.uk/articles/1854-broad-street-cholera-outbreak",
-     "publisher": "Sky HISTORY",
-     "quote": "Among the 70 workers in a Broad Street brewery, where the men were given an allowance of free beer every day and so never drank water at all, there were no fatalities at all."
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7150208/",
+     "publisher": "Emerging Infectious Diseases (Tulchinsky), National Library of Medicine",
+     "quote": "He also determined that brewery workers and poorhouse residents in the area, both of whom relied on local wells, escaped the epidemic."
     },
     {
      "url": "https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_a.html",
@@ -31,9 +31,9 @@
    ]
   },
   {
-   "claim": "Snow took his map to the parish board on the evening of 7 September, and the handle came off the pump the next day",
-   "value": "8",
-   "unit": "September 1854",
+   "claim": "Snow took his map to the parish board on the evening of 7 September, and the handle came off the next day so that no one could draw that water",
+   "value": "",
+   "unit": "",
    "short": "handle",
    "sources": [
     {
@@ -49,7 +49,7 @@
    ]
   },
   {
-   "claim": "The method Snow used on Broad Street, counting deaths by where people lived and what they drank, is why he is now called a founding father of epidemiology",
+   "claim": "Counting deaths by where people lived and what they drank is why Snow is now called a founding father of epidemiology",
    "value": "",
    "unit": "",
    "short": "epidemiology",

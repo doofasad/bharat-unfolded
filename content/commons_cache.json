@@ -22,8 +22,46 @@
 "thumburl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/John_Snow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
 "width": 1712
 },
+"File:John_Snow.jpg": {
+"checked_at": "2026-12-23T11:12:46",
+"extmetadata": {
+"ImageDescription": {
+"source": "commons-desc-page",
+"value": "Dr. John Snow (1813-1858), British physician."
+},
+"LicenseShortName": {
+"hidden": "",
+"source": "commons-desc-page",
+"value": "Public domain"
+}
+},
+"height": 2516,
+"thumburl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/John_Snow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"width": 1712
+},
 "File:Pump Handle - John Snow .jpg": {
 "checked_at": "2026-12-23T10:02:36",
+"extmetadata": {
+"Artist": {
+"source": "commons-desc-page",
+"value": "<a href=\"//commons.wikimedia.org/wiki/User:Jamzze\" title=\"User:Jamzze\">Jamzze</a>"
+},
+"ImageDescription": {
+"source": "commons-desc-page",
+"value": "The new location of the replica pump, now on the same street as the John Snow pub."
+},
+"LicenseShortName": {
+"hidden": "",
+"source": "commons-desc-page",
+"value": "CC BY-SA 4.0"
+}
+},
+"height": 4000,
+"thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Pump_Handle_-_John_Snow_.jpg/1920px-Pump_Handle_-_John_Snow_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"width": 3000
+},
+"File:Pump_Handle_-_John_Snow_.jpg": {
+"checked_at": "2026-12-23T11:12:52",
 "extmetadata": {
 "Artist": {
 "source": "commons-desc-page",
@@ -63,6 +101,27 @@
 "height": 18877,
 "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Snow-cholera-map-1.jpg/1920px-Snow-cholera-map-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
 "width": 20124
+},
+"File:Snow-cholera-map.jpg": {
+"checked_at": "2026-12-23T11:12:40",
+"extmetadata": {
+"Artist": {
+"source": "commons-desc-page",
+"value": "<div class=\"fn value\">\nafter John Snow</div>"
+},
+"ImageDescription": {
+"source": "commons-desc-page",
+"value": "A variant of the original map drawn by Dr. John Snow (1813-1858), a British physician who is one of the founders of medical epidemiology, showing cases of cholera in the London epidemics of 1854, clustered around the locations of water pumps."
+},
+"LicenseShortName": {
+"hidden": "",
+"source": "commons-desc-page",
+"value": "Public domain"
+}
+},
+"height": 869,
+"thumburl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Snow-cholera-map.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"width": 889
 },
 "File:This file does not exist at all.jpg": {
 "checked_at": "2026-12-23T10:02:43",

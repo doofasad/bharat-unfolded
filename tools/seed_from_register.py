@@ -219,12 +219,20 @@ def write_rows(slug, facts, photos, ep):
 
     q = json.load(open(QUEUE, encoding="utf-8"))
     target = "episodes/" + slug
-    if not any(e.get("dir") == target for e in q["episodes"]):
+    found = next((e for e in q["episodes"] if e.get("dir") == target), None)
+    if found is None:
         q["episodes"].append({"dir": target, "title": ep["title"], "status": "proposed",
                               "stages": {"proposed": ep.get("added_on") or ""}})
-        with open(QUEUE, "w", encoding="utf-8") as f:
-            json.dump(q, f, ensure_ascii=False, indent=1)
-            f.write("\n")
+    else:
+        # The compile only reads proposed rows, and a row blocked by an earlier refusal would leave
+        # the old topic file in place for the check to test. A rewrite is a fresh proposal.
+        found["status"] = "proposed"
+        found.pop("reason", None)
+        found.pop("blocked_at", None)
+        found["title"] = ep["title"]
+    with open(QUEUE, "w", encoding="utf-8") as f:
+        json.dump(q, f, ensure_ascii=False, indent=1)
+        f.write("\n")
 
 
 
@@ -310,7 +318,43 @@ def cmd_harvest(args):
         print("resume with the same command; nothing is asked twice")
 
 
-def compile_and_verify(slug):
+def pipeline_check(slug):
+    """Run the checks the draft runs, in a scratch folder, before anything is called proved.
+
+    verify_sources.py is the only opinion that counts on whether a fact is corroborated, and
+    fetch_photos.py is the only opinion that counts on whether a photograph can be used. On 23 Dec
+    2026 this tool called a seed proved while the draft's own source check blocked it, because the
+    tool had its own idea of what corroboration meant: the quote it recorded was not the sentence
+    the page carried at check time. Never again: the same two scripts, on the same seed packet.
+    """
+    import tempfile
+    topic = os.path.join(TOPICS, slug + ".json")
+    with tempfile.TemporaryDirectory() as tmp:
+        ep = os.path.join(tmp, "episodes", slug)
+        os.makedirs(ep, exist_ok=True)
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "seed_meta.py"), topic, ep],
+                           capture_output=True, text=True, cwd=ROOT)
+        if r.returncode != 0:
+            return False, "seed_meta refused: " + (r.stderr or r.stdout).strip()[:400]
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "verify_sources.py"), ep],
+                           capture_output=True, text=True, cwd=ROOT)
+        out = (r.stdout or "") + (r.stderr or "")
+        print("\n".join(line for line in out.splitlines()
+                        if line.strip().startswith(("CORROBORATED", "MISMATCH", "SOURCE CHECK",
+                                                    "missing", "blocked"))))
+        if r.returncode != 0:
+            return False, "verify_sources refused: " + (out.strip().splitlines() or ["no output"])[-1]
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "fetch_photos.py"), ep],
+                           capture_output=True, text=True, cwd=ROOT)
+        out = (r.stdout or "") + (r.stderr or "")
+        if r.returncode == 75:
+            return False, "fetch_photos could not reach Commons this run; retry, nothing is proved"
+        if r.returncode != 0:
+            return False, "fetch_photos refused: " + (out.strip().splitlines() or ["no output"])[-1]
+    return True, ""
+
+
+def compile_and_verify(slug, facts_written=()):
     r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "seed_from_sheet.py")],
                        capture_output=True, text=True, cwd=ROOT)
     print(r.stdout.strip() or r.stderr.strip())
@@ -318,20 +362,26 @@ def compile_and_verify(slug):
     if not os.path.exists(topic):
         die("the compile ran but wrote no content/topics/%s.json; the sheet row is still invalid"
             % slug)
+    fresh = json.load(open(topic, encoding="utf-8"))
+    if [f.get("claim") for f in fresh.get("facts", [])] != [f.get("claim") for f in facts_written]:
+        die("content/topics/%s.json is stale: it does not carry the facts just written, so a check "
+            "against it would test the wrong seed" % slug)
     import photo_supply
     ok, problems, flags = photo_supply.assess(photo_supply.sheet(slug))
     if not ok:
         die("photo supply refuses this set: " + "; ".join(problems))
-    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "episode_state.py"),
-                        "next-draft"], capture_output=True, text=True, cwd=ROOT)
-    picked = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ""
     print("compiled seed: content/topics/%s.json (%d bytes)" % (slug, os.path.getsize(topic)))
     print("photo supply: clears (%d photograph(s))%s"
           % (len(photo_supply.sheet(slug)), (" flags: " + ", ".join(flags)) if flags else ""))
+    ok, why = pipeline_check(slug)
+    if not ok:
+        die("the draft's own check refuses this seed, so it is not proved: " + why)
+    print("source check: the draft's verify_sources.py passes every fact")
+    print("photographs: the draft's fetch_photos.py accepts every file")
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "episode_state.py"),
+                        "next-draft"], capture_output=True, text=True, cwd=ROOT)
+    picked = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ""
     print("picker next-draft: %s" % (picked or "rc=%d" % r.returncode))
-    if r.returncode != 0:
-        die("the picker does not accept the compiled seed (rc=%d): %s"
-            % (r.returncode, (r.stderr or "").strip()[:400]))
 
 
 def cmd_write(args):
@@ -353,9 +403,23 @@ def cmd_write(args):
         for b in bad:
             print("  - " + b, file=sys.stderr)
         sys.exit(1)
+    backup = {name: open(os.path.join(SEEDS, name), encoding="utf-8").read()
+              for name in ("facts.csv", "photos.csv", "episodes.csv")}
+    backup["queue.json"] = open(QUEUE, encoding="utf-8").read()
     write_rows(a.slug, facts, photos, ep)
     print("wrote %d fact(s) and %d photograph(s) for %s" % (len(facts), len(photos), a.slug))
-    compile_and_verify(a.slug)
+    try:
+        compile_and_verify(a.slug, facts)
+    except SystemExit:
+        # The draft's own check refused it. Put the sheet back: a refused seed leaves no row behind,
+        # so nobody finds a weak story sitting in the sheet tomorrow and wonders why it is there.
+        for name in ("facts.csv", "photos.csv", "episodes.csv"):
+            with open(os.path.join(SEEDS, name), "w", encoding="utf-8") as f:
+                f.write(backup[name])
+        with open(QUEUE, "w", encoding="utf-8") as f:
+            f.write(backup["queue.json"])
+        print("rolled back: the sheet and the queue are exactly as they were", file=sys.stderr)
+        raise
 
 
 def cmd_check(args):
