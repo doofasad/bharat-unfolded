@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "prioritize | remove | restore | add_topic | set_config"
+        description: "prioritize | remove | restore | add_topic | set_config | ask_question"
         required: true
         type: choice
         options:
@@ -13,6 +13,7 @@ on:
           - restore
           - add_topic
           - set_config
+          - ask_question
       slug:
         description: "Episode slug (e.g. 67-milkmaid-vaccine)"
         default: ""
@@ -24,6 +25,9 @@ on:
         default: ""
       config_json:
         description: "JSON patch for content/production_config.json (for set_config)"
+        default: "{}"
+      question_json:
+        description: "JSON payload with question and episode metadata (for ask_question)"
         default: "{}"
 
 permissions:
@@ -40,6 +44,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run queue or config operation
+        env:
+          QUESTION_JSON: ${{ inputs.question_json }}
         run: |
           set -euo pipefail
           ACT="${{ inputs.action }}"
@@ -53,11 +59,14 @@ jobs:
             set_config)
               python3 tools/queue_ops.py set-config '${{ inputs.config_json }}'
               ;;
+            ask_question)
+              python3 tools/queue_ops.py ask-question "${{ inputs.slug }}"
+              ;;
           esac
           python3 tools/dashboard_status.py || true
           git config user.email actions@github.com
           git config user.name pipeline
-          git add content/queue.json content/production_config.json docs/seed-register.csv dashboard/public/status.json 2>/dev/null || true
+          git add content/queue.json content/production_config.json docs/seed-register.csv dashboard/public/status.json coordination/from_niyaz.md 2>/dev/null || true
           if [ -f content/next-episode ]; then git add content/next-episode; fi
           if ! git diff --cached --quiet; then
             bash tools/persist_git.sh "ops: $ACT ${{ inputs.slug }}"

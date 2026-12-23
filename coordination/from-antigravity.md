@@ -84,5 +84,14 @@ Needed back:
 
 Needed back: nothing.
 
+## 23 December 2026, 12:58 IST - Ask AI button -> coordination/from_niyaz.md
+
+Added an **AI** (`Ask AI`) button to every episode card, table row, and inspector drawer in the dashboard (`dashboard/app/StudioDashboard.js`), wired through `0d-queue-ops.yml` (`action: ask_question`) and `tools/queue_ops.py ask-question`.
+
+When Niyaz submits a question from the dashboard, it appends the question plus the episode's full context (title, slug, status, blocked_stage, reason, age, and all 6 stage timestamps) to **`coordination/from_niyaz.md`**.
+
+Needed back: please monitor `coordination/from_niyaz.md`, answer Niyaz directly via the Instinct app, and move each answered entry to **`coordination/answered_niyaz.md`**.
+
+
 
 

@@ -12,6 +12,7 @@ Usage:
   python3 tools/queue_ops.py set-config '<json>'
 """
 import csv
+import datetime
 import json
 import os
 import sys
@@ -23,6 +24,7 @@ import episode_state as es
 NEXT_PIN = os.path.join(ROOT, "content", "next-episode")
 REGISTER = os.path.join(ROOT, "docs", "seed-register.csv")
 CONFIG = os.path.join(ROOT, "content", "production_config.json")
+FROM_NIYAZ = os.path.join(ROOT, "coordination", "from_niyaz.md")
 
 ALLOWED_CONFIG_KEYS = {
     "voice_provider": ("auto", "kokoro", "sarvam"),
@@ -130,6 +132,68 @@ def set_config(patch_json):
     print("OK: updated production_config.json")
 
 
+def ask_question(slug, payload_json=None):
+    s = _slug(slug)
+    raw = payload_json if payload_json is not None else os.environ.get("QUESTION_JSON", "{}")
+    payload = json.loads(raw or "{}")
+    question = str(payload.get("question") or "").strip()
+    if not question:
+        raise SystemExit("FAIL: question is required")
+
+    q = es.read()
+    live = es.find(q, s) if s else None
+    ep = live or payload.get("episode") or {}
+    title = ep.get("title") or payload.get("title") or s or "General"
+    status = ep.get("status") or payload.get("status") or "unknown"
+    blocked_stage = ep.get("blocked_stage") or payload.get("blocked_stage") or ""
+    reason = ep.get("reason") or payload.get("reason") or ""
+    shelved = ep.get("shelved") or ""
+    stages = ep.get("stages") or payload.get("stages") or {}
+    age = payload.get("age") or ""
+
+    ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+    ts = datetime.datetime.now(ist).strftime("%d %B %Y, %H:%M IST")
+
+    stage_lines = []
+    for k in ("proposed", "written", "reviewed", "voiced", "built", "posted"):
+        v = stages.get(k) or "—"
+        stage_lines.append(f"  - `{k}`: {v}")
+
+    entry = [
+        "",
+        f"## {ts} - {s or 'general'} ({status})",
+        "",
+        f"**Question:** {question}",
+        "",
+        "**Episode Context:**",
+        f"- **Title:** {title}",
+        f"- **Slug:** `{s or '—'}`",
+        f"- **Status:** `{status}`" + (f" (blocked at `{blocked_stage}`)" if blocked_stage else ""),
+    ]
+    if reason:
+        entry.append(f"- **Gate / Block Reason:** {reason}")
+    if shelved:
+        entry.append(f"- **Shelved:** {shelved}")
+    if age:
+        entry.append(f"- **Dashboard Age:** {age}")
+    if payload.get("latest"):
+        entry.append(f"- **Latest Activity:** {payload['latest']}")
+    if payload.get("started"):
+        entry.append(f"- **Current Stage Started:** {payload['started']}")
+    entry.append("- **Stage Timestamps:**")
+    entry.extend(stage_lines)
+    entry.extend([
+        "",
+        "**Status:** OPEN (awaiting Instinct — answer Niyaz via the Instinct app, then move this entry to `coordination/answered_niyaz.md`).",
+        "",
+    ])
+
+    os.makedirs(os.path.dirname(FROM_NIYAZ), exist_ok=True)
+    with open(FROM_NIYAZ, "a", encoding="utf-8") as f:
+        f.write("\n".join(entry))
+    print(f"OK: appended question for {s or 'general'} to coordination/from_niyaz.md")
+
+
 def main():
     if len(sys.argv) < 3:
         print(__doc__)
@@ -147,6 +211,8 @@ def main():
                   sys.argv[5] if len(sys.argv) > 5 else "other")
     elif cmd == "set-config":
         set_config(sys.argv[2])
+    elif cmd == "ask-question":
+        ask_question(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
     else:
         print(__doc__)
         return 2

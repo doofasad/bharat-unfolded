@@ -95,6 +95,8 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
   const [sort, setSort] = useState('newest');
   const [viewMode, setViewMode] = useState('grid'); // grid | table
   const [selectedSlug, setSelectedSlug] = useState(null);
+  const [askEpisode, setAskEpisode] = useState(null);
+  const [askText, setAskText] = useState('');
 
   // Service road & GitHub dispatch state
   const [pat, setPat] = useState('');
@@ -537,6 +539,14 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
                         {ep.latest ? `Updated ${formatAge(ep.latest, nowMs)} ago` : 'Not started'}
                       </span>
                       <div className="ep-actions">
+                        <button
+                          type="button"
+                          className="btn-xs btn-xs-ai"
+                          title="Ask Instinct about this video"
+                          onClick={() => { setAskEpisode(ep); setAskText(''); }}
+                        >
+                          AI
+                        </button>
                         <button type="button" className="btn-xs" onClick={() => setSelectedSlug(ep.slug)}>
                           Inspect
                         </button>
@@ -606,6 +616,14 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
                         <td className="reason-cell">{ep.reason || '—'}</td>
                         <td>
                           <div className="ep-actions">
+                            <button
+                              type="button"
+                              className="btn-xs btn-xs-ai"
+                              title="Ask Instinct about this video"
+                              onClick={() => { setAskEpisode(ep); setAskText(''); }}
+                            >
+                              AI
+                            </button>
                             <button type="button" className="btn-xs" onClick={() => setSelectedSlug(ep.slug)}>Inspect</button>
                             {ep.status !== 'posted' ? (
                               <button
@@ -823,6 +841,13 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
             </ol>
 
             <div className="drawer-actions">
+              <button
+                type="button"
+                className="btn-secondary btn-xs-ai"
+                onClick={() => { setAskEpisode(selectedEpisode); setAskText(''); }}
+              >
+                Ask AI
+              </button>
               {selectedEpisode.status !== 'posted' ? (
                 <button type="button" className="btn-secondary" disabled={!!busyKey} onClick={() => dispatch('0d-queue-ops.yml', { action: 'prioritize', slug: selectedEpisode.slug }, `Prioritize ${selectedEpisode.slug}`)}>
                   Prioritize Next
@@ -842,6 +867,94 @@ export default function StudioDashboard({ episodes = [], groups = [], credits = 
               </button>
             </div>
           </aside>
+        </div>
+      ) : null}
+
+      {/* Ask AI Modal (writes to coordination/from_niyaz.md via 0d-queue-ops.yml) */}
+      {askEpisode ? (
+        <div className="modal-backdrop" onClick={() => setAskEpisode(null)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Ask AI about episode">
+            <div className="drawer-head">
+              <div>
+                <div className="ep-slug">{askEpisode.slug} · {askEpisode.status}</div>
+                <h2 className="drawer-title">Ask Instinct about this video</h2>
+              </div>
+              <button type="button" className="btn-ghost" onClick={() => setAskEpisode(null)} aria-label="Close">×</button>
+            </div>
+
+            <div className="ask-context">
+              <div><strong>Title:</strong> {askEpisode.title}</div>
+              <div><strong>Age:</strong> {askEpisode.latest ? `Updated ${formatAge(askEpisode.latest, nowMs)} ago` : 'Not started'}</div>
+              {askEpisode.blocked_stage || askEpisode.reason ? (
+                <div className="ask-block">
+                  <strong>Blocked ({askEpisode.blocked_stage || 'gate'}):</strong> {askEpisode.reason}
+                </div>
+              ) : null}
+              <div className="ask-stages">
+                {STAGES.map((st) => (
+                  <span key={st.key} className="ask-stage-chip">
+                    {st.short}: {formatIST(askEpisode.stages?.[st.key])}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="ask-presets">
+              {[
+                'Why is this taking so long?',
+                'What is blocking this episode right now?',
+                'How do we unblock and ship this next?',
+              ].map((preset) => (
+                <button key={preset} type="button" className="btn-xs" onClick={() => setAskText(preset)}>
+                  {preset}
+                </button>
+              ))}
+            </div>
+
+            <textarea
+              className="textarea"
+              rows={4}
+              placeholder="Ask your question for Instinct… (Full episode metadata, status, and dates will be attached automatically to coordination/from_niyaz.md)"
+              value={askText}
+              onChange={(e) => setAskText(e.target.value)}
+            />
+
+            <div className="modal-foot">
+              <span className="ep-age">Saves to <code>coordination/from_niyaz.md</code></span>
+              <div className="ep-actions">
+                <button type="button" className="btn-ghost" onClick={() => setAskEpisode(null)}>Cancel</button>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  disabled={!!busyKey || !askText.trim()}
+                  onClick={async () => {
+                    const payload = {
+                      question: askText.trim(),
+                      slug: askEpisode.slug,
+                      title: askEpisode.title,
+                      status: askEpisode.status,
+                      bucket: askEpisode.bucket,
+                      blocked_stage: askEpisode.blocked_stage,
+                      reason: askEpisode.reason,
+                      stages: askEpisode.stages,
+                      latest: askEpisode.latest,
+                      started: askEpisode.started,
+                      age: askEpisode.latest ? `Updated ${formatAge(askEpisode.latest, nowMs)} ago` : 'Not started',
+                    };
+                    await dispatch(
+                      '0d-queue-ops.yml',
+                      { action: 'ask_question', slug: askEpisode.slug, question_json: JSON.stringify(payload) },
+                      `Question on ${askEpisode.slug}`
+                    );
+                    setAskEpisode(null);
+                    setAskText('');
+                  }}
+                >
+                  Send to Instinct
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       ) : null}
     </div>
