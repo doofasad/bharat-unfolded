@@ -120,8 +120,14 @@ def plan_episode(ep_dir):
     if not photos:
         photos = [sc.get("photo") for sc in scenes if sc.get("photo") in on_disk]
 
+    pcfg = _load(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content", "production_config.json"), {}) or {}
+    max_hold = float(pcfg.get("max_hold_seconds", MAX_HOLD))
+    allow_cutout = bool(pcfg.get("enable_paper_cutout", True))
+    allow_overlays = bool(pcfg.get("enable_overlays", True))
+    allow_broll = bool(pcfg.get("enable_broll", True))
+
     broll_dir = os.path.join(ep_dir, "broll")
-    broll_files = sorted(f for f in os.listdir(broll_dir) if f.lower().endswith((".mp4", ".webm", ".mov", ".ogv"))) if os.path.isdir(broll_dir) else []
+    broll_files = sorted(f for f in os.listdir(broll_dir) if f.lower().endswith((".mp4", ".webm", ".mov", ".ogv"))) if (allow_broll and os.path.isdir(broll_dir)) else []
     broll_idx = 0
 
     story_scenes = [sc for sc in scenes if not sc.get("end_card")]
@@ -134,6 +140,10 @@ def plan_episode(ep_dir):
         sc = dict(story_scenes[i])
         dur = float(durs[i]) if i < len(durs) else 3.0
         mode = _mode_for(i, n_story, script[i])
+        if mode == "paper_cutout" and not allow_cutout:
+            mode = "clean_archival"
+        if mode in ("paper_quote", "svg_timeline") and not allow_overlays:
+            mode = "clean_archival"
         if mode == last_mode and mode in ("paper_quote", "svg_timeline"):
             mode = "clean_archival"
 
@@ -142,7 +152,7 @@ def plan_episode(ep_dir):
                      and 2 <= i <= n_story - 3 and last_mode != "video_broll")
         if use_broll:
             mode = "video_broll"
-        beat_durs = _split_durations(dur, job)
+        beat_durs = _split_durations(dur, job) if max_hold == MAX_HOLD else [round(dur / max(1, math.ceil(dur / max_hold)), 3)] * max(1, math.ceil(dur / max_hold))
         n_cuts = len(beat_durs)
         sub_beats = []
         for k, cut_dur in enumerate(beat_durs):

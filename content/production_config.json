@@ -1,0 +1,14 @@
+{
+  "voice_provider": "auto",
+  "kokoro_voice": "af_heart",
+  "caption_style": "centered_bold",
+  "caption_size_px": 72,
+  "caption_y": 1080,
+  "credit_y": 1428,
+  "max_hold_seconds": 2.5,
+  "enable_paper_cutout": true,
+  "enable_overlays": true,
+  "enable_broll": true,
+  "enable_sound_cues": true,
+  "music_volume": 0.14
+}

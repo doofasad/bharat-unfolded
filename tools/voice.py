@@ -95,7 +95,12 @@ def _sarvam_tts(text, dest):
 # 2026 fed Devanagari lines to an English voice (af_heart), and the result ran 102 s for 547
 # characters: the G2P was reading Hindi text as English, which is why the file missed the length band
 # so badly. The language is now taken from the script itself, not from a default.
-KOKORO_VOICE_EN = os.environ.get("KOKORO_VOICE", "af_heart")   # American English
+_CFG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content", "production_config.json")
+try:
+    _PCFG = json.load(open(_CFG_PATH, encoding="utf-8"))
+except (OSError, ValueError):
+    _PCFG = {}
+KOKORO_VOICE_EN = os.environ.get("KOKORO_VOICE") or _PCFG.get("kokoro_voice", "af_heart")   # American English
 KOKORO_VOICE_HI = os.environ.get("KOKORO_VOICE_HI", "hf_alpha")  # Hindi
 KOKORO_LANG = os.environ.get("KOKORO_LANG", "")                 # '' = decide from the script
 KOKORO_VOICE = KOKORO_VOICE_EN
@@ -121,9 +126,9 @@ VOICE_USED = {"provider": None, "why": None}
 # out (owner's deadline, 22 Dec 2026: the day Sarvam runs dry the post has to keep going on Kokoro,
 # so a fallback that has never carried an episode is the same as no fallback). BU_VOICE=kokoro or
 # BU_VOICE=sarvam; anything else leaves the automatic choice alone.
-_FORCED = (os.environ.get("BU_VOICE") or "").strip().lower()
+_FORCED = (os.environ.get("BU_VOICE") or _PCFG.get("voice_provider") or "").strip().lower()
 if _FORCED in ("kokoro", "sarvam"):
-    VOICE_USED.update(provider=_FORCED, why="forced by BU_VOICE=%s" % _FORCED)
+    VOICE_USED.update(provider=_FORCED, why="configured (%s)" % _FORCED)
 
 
 def _kokoro_pipeline():

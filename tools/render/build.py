@@ -91,11 +91,15 @@ _sfx_path = os.path.join(B, "sfx.wav")
 with _wave.open(_sfx_path, "wb") as _wf:
     _wf.setnchannels(1); _wf.setsampwidth(2); _wf.setframerate(SR)
     _wf.writeframes(_np.clip(_sfx[:_total and int(_total * SR)] * 32767, -32767, 32767).astype(_np.int16).tobytes())
-_duck = "".join(f",volume=enable='between(t,{a:.3f},{b:.3f})':volume=0.15" for a, b in _drops)
+try: _PCFG = json.load(open(os.path.join(ROOT, "content", "production_config.json"), encoding="utf-8"))
+except (OSError, ValueError): _PCFG = {}
+_mvol = float(_PCFG.get("music_volume", 0.14))
+_use_sfx = bool(_PCFG.get("enable_sound_cues", True))
+_duck = "".join(f",volume=enable='between(t,{a:.3f},{b:.3f})':volume=0.15" for a, b in _drops) if _use_sfx else ""
 cmd = ["ffmpeg", "-y", "-v", "error", "-i", os.path.join(B, "comp.mp4"), "-i", voice, "-i", music, "-i", _sfx_path]
 fc = ["[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[v]",
-      f"[2:a]volume=0.14{_duck},atrim=0:{_total:.3f}[m]",
-      "[3:a]volume=0.35[s]",
+      f"[2:a]volume={_mvol:.3f}{_duck},atrim=0:{_total:.3f}[m]",
+      f"[3:a]volume={'0.35' if _use_sfx else '0.0'}[s]",
       # normalize=0: the voice and the bed keep the levels they already had. amix divides by the
       # number of inputs by default, so adding a third input would have dropped the narration by
       # about 3.5 dB without anyone asking for it.

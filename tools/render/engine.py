@@ -182,7 +182,9 @@ def caption(img,I,t):
     # is replaced rather than layered. The geometry lives in engine_geometry.py and nowhere else, so
     # the renderer, frame_gate and quality_gate move together.
     import engine_geometry as _G
-    f=F(int(72*K*pop)); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
+    try: _PCFG=json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),"content","production_config.json"),encoding="utf-8"))
+    except (OSError,ValueError): _PCFG={}
+    f=F(int(int(_PCFG.get("caption_size_px",72))*K*pop)); tmp=ImageDraw.Draw(Image.new("RGBA",(8,8)))
     def lay(words):
         ws=[tmp.textlength(x,font=f) for x in words]; sw=tmp.textlength(" ",font=f)
         return ws, sw, sum(ws)+sw*(len(words)-1)

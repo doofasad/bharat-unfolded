@@ -1,6 +1,7 @@
 import status from '../public/status.json';
 import View from './view';
 import ThemeToggle from './theme-toggle';
+import Controls from './Controls';
 
 // His order and his words: All, Posted, Progress, Ideas, Held. The bucket ids and the status
 // values behind them are unchanged; only the words the page shows are. The group heading and the
@@ -102,6 +103,7 @@ export default function Page() {
         </p>
         <p>All times IST</p>
       </header>
+      <Controls slugs={EPISODES.map((e) => e.slug)} />
       <View groups={groups} />
       <footer>A dash means the completion time was not recorded.</footer>
     </main>
