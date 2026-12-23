@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "slug": "09-broad-street-pump",
+      "title": "The Pump Handle That Proved Water Carries Cholera",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-23",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "A fact rests on fewer than two publishers",
+      "blocked_stage": "reviewed"
+    },
+    {
       "slug": "38-pir-panjal-tunnel",
       "title": "Pir Panjal Railway Tunnel: 11 km Under a Mountain",
       "status": "blocked",
