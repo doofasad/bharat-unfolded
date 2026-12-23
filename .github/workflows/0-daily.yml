@@ -245,6 +245,16 @@ jobs:
             test -f "${{ steps.pick.outputs.episode }}/$f" || { echo "missing $f"; exit 1; }
           done
 
+      - name: Gate - language
+        # The owner's rule since 20 Dec 2026 is no Hindi at all, and channel_locale says English. This
+        # gate already ran in 4-render and 9-engine-publish, but not here, on the one workflow that
+        # actually publishes: 0-daily would have posted a Devanagari episode at 17:40 on 23 Dec 2026
+        # without noticing. It reads every string a viewer can see and every audio segment in the mix.
+        # Not merged on 23 Dec 2026: wiring it in stops every Hindi script in the repo from posting,
+        # and whether the channel goes quiet until English drafts catch up is the owner's call.
+        if: steps.pick.outputs.episode != ''
+        run: python3 tools/language_gate.py "${{ steps.pick.outputs.episode }}"
+
       - name: Reuse a finished build if one exists
         # The same episode was rendered four times on 11 Dec 2026 because every retry went through this
         # workflow from the top. If a previous run already uploaded final.mp4, take it and go straight to
