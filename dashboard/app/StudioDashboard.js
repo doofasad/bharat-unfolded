@@ -95,6 +95,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
   const [selectedSlug, setSelectedSlug] = useState(null);
   const [askEpisode, setAskEpisode] = useState(null);
   const [askText, setAskText] = useState('');
+  const [navOpen, setNavOpen] = useState(false);
 
   // Server action state
   const [busyKey, setBusyKey] = useState('');
@@ -119,6 +120,29 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
       if (v === 'grid' || v === 'table') setViewMode(v);
     } catch {}
   }, []);
+
+  // Calm reveal: sections fade up once as they come into view. Without JS they stay visible.
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll('.jk-reveal'));
+    if (!nodes.length) return undefined;
+    if (typeof IntersectionObserver !== 'function') {
+      nodes.forEach((node) => node.classList.add('is-in'));
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+    nodes.forEach((node) => io.observe(node));
+    return () => io.disconnect();
+  }, [mainTab]);
 
   const setAndSaveSort = (next) => {
     setSort(next);
@@ -234,7 +258,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
     <div className="jk-shell">
       {/* Announcement / Status Banner (gojinko.com style) */}
       <div className="jk-banner">
-        <span className="jk-mono">/ AUTONOMOUS SHORTS INFRASTRUCTURE</span>
+        <span className="jk-mono">{'{ AUTONOMOUS SHORTS INFRASTRUCTURE }'}</span>
         <span className="jk-banner-sep" aria-hidden="true">·</span>
         <span>All times IST · Self-drive + Service Road active</span>
       </div>
@@ -245,28 +269,51 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
           <div className="jk-logo" aria-hidden="true">BU</div>
           <div className="jk-brand-text">
             <div className="jk-brand-name">Bharat Unfolded</div>
-            <div className="jk-mono jk-brand-sub">{'{ STUDIO_OPS }'} · PIPELINE CONSOLE</div>
+            <div className="jk-mono jk-brand-sub">{'{ STUDIO OPS }'} · PIPELINE CONSOLE</div>
           </div>
         </div>
 
-        <nav className="jk-nav-tabs" aria-label="Dashboard sections">
-          <button type="button" className={mainTab === 'pipeline' ? 'is-active' : ''} onClick={() => setMainTab('pipeline')}>
-            PIPELINE <span className="jk-count">{episodes.length}</span>
+        <nav className={`jk-nav-tabs${navOpen ? ' is-open' : ''}`} aria-label="Dashboard sections">
+          <button
+            type="button"
+            className={mainTab === 'pipeline' ? 'is-active' : ''}
+            onClick={() => { setMainTab('pipeline'); setNavOpen(false); }}
+          >
+            {'{ PIPELINE }'} <span className="jk-count">{episodes.length}</span>
           </button>
-          <button type="button" className={mainTab === 'ops' ? 'is-active' : ''} onClick={() => setMainTab('ops')}>
-            SERVICE ROAD
+          <button
+            type="button"
+            className={mainTab === 'ops' ? 'is-active' : ''}
+            onClick={() => { setMainTab('ops'); setNavOpen(false); }}
+          >
+            {'{ SERVICE ROAD }'}
           </button>
-          <button type="button" className={mainTab === 'config' ? 'is-active' : ''} onClick={() => setMainTab('config')}>
-            STUDIO CONFIG
+          <button
+            type="button"
+            className={mainTab === 'config' ? 'is-active' : ''}
+            onClick={() => { setMainTab('config'); setNavOpen(false); }}
+          >
+            {'{ STUDIO CONFIG }'}
           </button>
         </nav>
 
         <div className="jk-nav-right">
           <span className="jk-live-pill">
             <span className="jk-dot" />
-            <span>SERVER ROUTES</span>
+            <span>{'{ SERVER ROUTES }'}</span>
           </span>
           <ThemeToggle />
+          <button
+            type="button"
+            className="jk-nav-burger"
+            aria-label={navOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={navOpen}
+            onClick={() => setNavOpen((open) => !open)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
         </div>
       </header>
 
@@ -286,7 +333,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
       ) : null}
 
       {/* Hero KPI Strip (gojinko.com architectural metric grid) */}
-      <section className="jk-kpi-grid" aria-label="Pipeline metrics">
+      <section className="jk-kpi-grid jk-reveal" aria-label="Pipeline metrics">
         <div className="jk-kpi">
           <div className="jk-kpi-top">
             <span className="jk-mono">{'{ OUTPUT }'}</span>
@@ -299,13 +346,13 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
 
         <div className="jk-kpi">
           <div className="jk-kpi-top">
-            <span className="jk-mono">{'{ IN_FLIGHT }'}</span>
+            <span className="jk-mono">{'{ IN FLIGHT }'}</span>
           </div>
           <div className="jk-kpi-num">{stats.byBucket.active}</div>
           <div className="jk-kpi-sub">Active between Written &amp; Built</div>
         </div>
 
-        <div className="jk-kpi is-alert">
+        <div className="jk-kpi is-inverted">
           <div className="jk-kpi-top">
             <span className="jk-mono">{'{ HELD }'}</span>
           </div>
@@ -337,15 +384,15 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
       </section>
 
       {/* Numbered 01-06 Funnel Strip (gojinko.com style) */}
-      <section className="jk-funnel" aria-label="Stage progression funnel">
+      <section className="jk-funnel jk-reveal" aria-label="Stage progression funnel">
         <div className="jk-funnel-head">
-          <span className="jk-mono">/ PRODUCTION FUNNEL</span>
+          <span className="jk-mono">{'{ PRODUCTION FUNNEL }'}</span>
           {stageFilter !== 'all' ? (
             <button type="button" className="jk-link" onClick={() => setStageFilter('all')}>
               Clear stage filter ({stageFilter}) ×
             </button>
           ) : (
-            <span className="jk-funnel-hint">Select a stage to filter</span>
+            <span className="jk-funnel-hint">{'{ SELECT A STAGE TO FILTER }'}</span>
           )}
         </div>
         <div className="jk-funnel-grid">
@@ -375,7 +422,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
 
       {/* TAB 1: PIPELINE & EPISODES */}
       {mainTab === 'pipeline' ? (
-        <section className="jk-workspace">
+        <section className="jk-workspace jk-reveal">
           <div className="jk-toolbar">
             <div className="jk-search">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -586,9 +633,9 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
 
       {/* TAB 2: SERVICE ROAD & QUEUE OPS */}
       {mainTab === 'ops' ? (
-        <section className="jk-ops-grid">
+        <section className="jk-ops-grid jk-reveal">
           <div className="jk-panel">
-            <div className="jk-mono jk-panel-tag">{'{ QUEUE_STEERING }'}</div>
+            <div className="jk-mono jk-panel-tag">{'{ QUEUE STEERING }'}</div>
             <h2 className="jk-panel-title">Episode Queue Controls</h2>
             <p className="jk-panel-desc">
               Directly updates <code>content/queue.json</code> and <code>content/next-episode</code> via server routes (0 Actions minutes), or triggers <code>0-daily.yml</code> for immediate publish.
@@ -623,7 +670,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
           </div>
 
           <div className="jk-panel">
-            <div className="jk-mono jk-panel-tag">{'{ SEED_REGISTER }'}</div>
+            <div className="jk-mono jk-panel-tag">{'{ SEED REGISTER }'}</div>
             <h2 className="jk-panel-title">Inject New Topic</h2>
             <p className="jk-panel-desc">
               Appends a new story to <code>docs/seed-register.csv</code> and creates a <code>proposed</code> entry in <code>content/queue.json</code>.
@@ -658,7 +705,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
           </div>
 
           <div className="jk-panel jk-panel-wide">
-            <div className="jk-mono jk-panel-tag">{'{ ACTIVITY_LOG }'}</div>
+            <div className="jk-mono jk-panel-tag">{'{ ACTIVITY LOG }'}</div>
             <h2 className="jk-panel-title">Session Activity</h2>
             {dispatchLog.length === 0 ? (
               <p className="jk-panel-desc">No actions triggered in this browser session yet.</p>
@@ -679,9 +726,9 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
 
       {/* TAB 3: STUDIO & VOICE CONFIG */}
       {mainTab === 'config' ? (
-        <section className="jk-ops-grid">
+        <section className="jk-ops-grid jk-reveal">
           <div className="jk-panel">
-            <div className="jk-mono jk-panel-tag">{'{ AUDIO_ENGINE }'}</div>
+            <div className="jk-mono jk-panel-tag">{'{ AUDIO ENGINE }'}</div>
             <h2 className="jk-panel-title">Voice &amp; Audio Mix</h2>
             <p className="jk-panel-desc">
               Configure TTS provider and audio mix in <code>content/production_config.json</code>.
@@ -715,7 +762,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
           </div>
 
           <div className="jk-panel">
-            <div className="jk-mono jk-panel-tag">{'{ VISUAL_DIRECTOR }'}</div>
+            <div className="jk-mono jk-panel-tag">{'{ VISUAL DIRECTOR }'}</div>
             <h2 className="jk-panel-title">Motion, Captions &amp; Layers</h2>
             <p className="jk-panel-desc">
               Control pacing, typography, and visual layers applied by <code>visual_director.py</code> &amp; <code>engine.py</code>.
@@ -772,7 +819,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
               </div>
             ) : null}
 
-            <div className="jk-mono jk-drawer-sub">{'{ 6_STAGE_TIMELINE_IST }'}</div>
+            <div className="jk-mono jk-drawer-sub">{'{ 6 STAGE TIMELINE · IST }'}</div>
             <ol className="jk-timeline">
               {STAGES.map((st) => {
                 const state = stageState(selectedEpisode, st.key);
