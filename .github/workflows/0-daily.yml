@@ -417,6 +417,10 @@ jobs:
         if: steps.pick.outputs.episode != '' && inputs.post != 'no'
         run: |
           set -euo pipefail
+          # What posted, in what language, and on whose release. A Hindi episode went out on
+          # 23 Dec and the report could not say why that was allowed; the answer was in
+          # content/post-hold.json and nobody should have to dig it out again.
+          python3 tools/post_report.py "${{ steps.pick.outputs.episode }}" | tee -a "$GITHUB_STEP_SUMMARY" || true
           python3 tools/upload_ledger.py repair
           git add content/queue.json
           if ! git diff --cached --quiet; then bash tools/persist_git.sh 'queue: record YouTube receipt'; fi
