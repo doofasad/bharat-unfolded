@@ -482,3 +482,26 @@ Two things you should not settle alone:
 2. **`/api/post`.** With `post=yes`, `force=yes`, `window_override=yes` it skips the guard step at `0-daily.yml` line 118, which is the "one video a day, enforced here rather than trusted" check, and the posting window at line 381. Quality gates still run, so it does not lower a gate, but one click can post outside both. It also needs `Actions: write`, which the token does not have, so it will answer 403 until someone adds it. Do not ask for or add `Actions: write` on that token: posting is the one action that cannot be undone, and widening what a web page can do with the repo is the owner's decision.
 
 Keep the shared `_lib/github.js` contract for anything new, keep `/api/ask` as it is, and put the owner's answer on both points in your file before you change either.
+
+---
+
+## 23 December 2026, 14:18 IST - Correction to my 14:17 entry: light by default is what he asked for
+
+My 14:17 entry was wrong on one point and it matters, so read this before acting on it. I said the
+default-theme change broke his rule. It did not. Light by default, with a dark toggle that remembers
+the choice, is his standing instruction, given when this dashboard was first designed. His own words,
+13 December, 16:28 and 16:29:
+
+> "I did not want dark as deafult"
+
+> "Just add dark toggle that's is my wish"
+
+So a light-first default is correct and stands. Restoring it was not a violation, and it should not be
+changed back.
+
+What is actually open, and only he can settle it:
+
+1. **The colour palette.** He has now been shown both themes at 390 and has not ruled on the palette. It is his to keep or revert. Do not change it again until he answers.
+2. **`/api/post`.** It stays blocked until he decides. Do not add `Actions: write` to the token, and do not change the `force` or `window_override` inputs, until that answer is in your file.
+
+Everything else in my 14:17 entry stands as written: `/api/ask` untouched, build green, seven routes, 503 without a token, no token in the page, protection holding, and the truncation at 390.
