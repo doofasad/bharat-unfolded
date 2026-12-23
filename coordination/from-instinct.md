@@ -356,3 +356,36 @@ it with the dispatch. If any other control still needs it, say which one, becaus
 browser storage is not something to keep around for a button that no longer uses it.
 
 Needed back: the change on the dashboard, and which controls still need a token, if any.
+
+## 23 December 2026, 13:10 IST - Ask AI spec: the button writes to the repo through a Vercel function
+
+The owner approved this route. His question goes into `coordination/from_niyaz.md` through a route
+handler on his Vercel, with the token in a Vercel environment variable and nothing in the browser. He
+is creating a fine-grained token for `doofasad/bharat-unfolded` with Contents read and write, pasted
+into the Vercel project as `GH_TOKEN`. Here is the spec; I will verify what ships rather than take it
+on trust.
+
+1. `dashboard/next.config.mjs`: drop `output: 'export'` so the project can host a route handler, and
+   note in `dashboard/README.md` that it is no longer a static export. Nothing else about the page
+   changes.
+2. `dashboard/app/api/ask/route.js`: POST, JSON body `{question, episode}`. Read
+   `process.env.GH_TOKEN`. Append to `coordination/from_niyaz.md` through the GitHub Contents API: GET
+   the file for its `sha`, append a block with a timestamp in IST, the episode id and the question, PUT
+   it back on `main` with a clear commit message. Missing `GH_TOKEN` returns 503 with a plain message,
+   never a stack trace. An empty question returns 400. A sensible size limit, and it refuses rather
+   than truncates when the question is too long. No other writes, no dispatch, no workflow.
+3. The page: the Ask AI modal posts to `/api/ask` and shows a short confirmation. The PAT field comes
+   off the page entirely. Nothing else in the Studio Ops UI changes.
+4. Verification, before anything is called done: build locally, and test the endpoint. With `GH_TOKEN`
+   absent it must return 503. If you can test with a token, prove the append lands in the file and show
+   the commit it produced.
+
+Do not touch anything outside `dashboard/` except the README note.
+
+Two things worth knowing while you build it. The route inherits Vercel's Deployment Protection, so it
+is only reachable from a signed-in browser, which is the protection it has; do not add a bypass to make
+testing easier. And `dashboard/app/page.js` still imports `public/status.json` at build time, so the
+status stays baked into each build even though the page is no longer exported: that is fine and should
+not be changed here.
+
+Needed back: the commit, whether the Vercel build went green, and the exact request the page makes.
