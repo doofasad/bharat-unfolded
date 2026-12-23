@@ -170,7 +170,23 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
     }
     const total = episodes.length || 1;
     const pctPosted = Math.round((byBucket.posted / total) * 100);
-    return { total: episodes.length, byBucket, stageCounts, blockedByStage, pctPosted };
+
+    // Where the board actually ends up. One number per destination, nothing repeated.
+    const dest = { posted: 0, moving: 0, held: 0, unstarted: 0 };
+    const heldStops = {};
+    for (const ep of episodes) {
+      const stages = ep.stages || {};
+      const touched = STAGES.some((st) => stages[st.key]);
+      if (ep.status === 'posted') dest.posted += 1;
+      else if (ep.status === 'blocked') {
+        dest.held += 1;
+        const at = ep.blocked_stage || 'unknown';
+        heldStops[at] = (heldStops[at] || 0) + 1;
+      } else if (touched) dest.moving += 1;
+      else dest.unstarted += 1;
+    }
+
+    return { total: episodes.length, byBucket, stageCounts, blockedByStage, pctPosted, dest, heldStops };
   }, [episodes]);
 
   const filteredEpisodes = useMemo(() => {
@@ -258,7 +274,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
     <div className="jk-shell">
       {/* Announcement / Status Banner (gojinko.com style) */}
       <div className="jk-banner">
-        <span className="jk-mono">{'{ AUTONOMOUS SHORTS INFRASTRUCTURE }'}</span>
+        <span className="jk-mono">{'AUTONOMOUS SHORTS INFRASTRUCTURE'}</span>
         <span className="jk-banner-sep" aria-hidden="true">·</span>
         <span>All times IST · Self-drive + Service Road active</span>
       </div>
@@ -269,7 +285,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
           <div className="jk-logo" aria-hidden="true">BU</div>
           <div className="jk-brand-text">
             <div className="jk-brand-name">Bharat Unfolded</div>
-            <div className="jk-mono jk-brand-sub">{'{ STUDIO OPS }'} · PIPELINE CONSOLE</div>
+            <div className="jk-mono jk-brand-sub">{'STUDIO OPS'} · PIPELINE CONSOLE</div>
           </div>
         </div>
 
@@ -279,28 +295,28 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
             className={mainTab === 'pipeline' ? 'is-active' : ''}
             onClick={() => { setMainTab('pipeline'); setNavOpen(false); }}
           >
-            {'{ PIPELINE }'} <span className="jk-count">{episodes.length}</span>
+            {'PIPELINE'} <span className="jk-count">{episodes.length}</span>
           </button>
           <button
             type="button"
             className={mainTab === 'ops' ? 'is-active' : ''}
             onClick={() => { setMainTab('ops'); setNavOpen(false); }}
           >
-            {'{ SERVICE ROAD }'}
+            {'SERVICE ROAD'}
           </button>
           <button
             type="button"
             className={mainTab === 'config' ? 'is-active' : ''}
             onClick={() => { setMainTab('config'); setNavOpen(false); }}
           >
-            {'{ STUDIO CONFIG }'}
+            {'STUDIO CONFIG'}
           </button>
         </nav>
 
         <div className="jk-nav-right">
           <span className="jk-live-pill">
             <span className="jk-dot" />
-            <span>{'{ SERVER ROUTES }'}</span>
+            <span>{'SERVER ROUTES'}</span>
           </span>
           <ThemeToggle />
           <button
@@ -336,7 +352,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
       <section className="jk-kpi-grid jk-reveal" aria-label="Pipeline metrics">
         <div className="jk-kpi">
           <div className="jk-kpi-top">
-            <span className="jk-mono">{'{ OUTPUT }'}</span>
+            <span className="jk-mono">{'OUTPUT'}</span>
             <span className="jk-kpi-pct">{stats.pctPosted}%</span>
           </div>
           <div className="jk-kpi-num">{stats.byBucket.posted}<span className="jk-kpi-den">/{stats.total}</span></div>
@@ -344,27 +360,17 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
           <div className="jk-kpi-sub">Published episodes</div>
         </div>
 
-        <div className="jk-kpi">
+        <div className="jk-kpi is-held">
           <div className="jk-kpi-top">
-            <span className="jk-mono">{'{ IN FLIGHT }'}</span>
-          </div>
-          <div className="jk-kpi-num">{stats.byBucket.active}</div>
-          <div className="jk-kpi-sub">Active between Written &amp; Built</div>
-        </div>
-
-        <div className="jk-kpi is-inverted">
-          <div className="jk-kpi-top">
-            <span className="jk-mono">{'{ HELD }'}</span>
+            <span className="jk-mono">{'HELD'}</span>
           </div>
           <div className="jk-kpi-num">{stats.byBucket.blocked}</div>
-          <div className="jk-kpi-sub">
-            {Object.entries(stats.blockedByStage).map(([k, v]) => `${k}: ${v}`).join(' · ') || 'No gate blocks'}
-          </div>
+          <div className="jk-kpi-sub">Blocked at a quality gate</div>
         </div>
 
         <div className="jk-kpi">
           <div className="jk-kpi-top">
-            <span className="jk-mono">{'{ BACKLOG }'}</span>
+            <span className="jk-mono">{'BACKLOG'}</span>
           </div>
           <div className="jk-kpi-num">{stats.byBucket.proposed}</div>
           <div className="jk-kpi-sub">Idea seeds · ~{stats.byBucket.proposed}d runway</div>
@@ -372,52 +378,71 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
 
         <div className="jk-kpi">
           <div className="jk-kpi-top">
-            <span className="jk-mono">{'{ VOICE }'}</span>
-            <span className="jk-mono jk-kpi-mode">{(cfg.voice_provider || 'auto').toUpperCase()}</span>
+            <span className="jk-mono">{'VOICE'}</span>
           </div>
           <div className="jk-kpi-num">{credits ? `₹${credits.balance_left.toFixed(0)}` : 'Free'}</div>
           <div className="jk-bar"><span className="jk-bar-fill is-blue" style={{ width: `${creditPct}%` }} /></div>
           <div className="jk-kpi-sub">
-            {credits && credits.days_left != null ? `~${credits.days_left}d Sarvam · ` : ''}Kokoro Free ready
+            {credits && credits.days_left != null ? `~${credits.days_left}d Sarvam runway` : 'No credit anchor'}
           </div>
         </div>
       </section>
 
       {/* Numbered 01-06 Funnel Strip (gojinko.com style) */}
-      <section className="jk-funnel jk-reveal" aria-label="Stage progression funnel">
+      <section className="jk-funnel jk-reveal" aria-label="Where episodes leave the pipeline">
         <div className="jk-funnel-head">
-          <span className="jk-mono">{'{ PRODUCTION FUNNEL }'}</span>
-          {stageFilter !== 'all' ? (
-            <button type="button" className="jk-link" onClick={() => setStageFilter('all')}>
-              Clear stage filter ({stageFilter}) ×
+          <span className="jk-mono">{'DROP-OFF'}</span>
+          <span className="jk-funnel-hint">{`${stats.total} EPISODES ON THE BOARD`}</span>
+        </div>
+
+        <div className="jk-drop-bar" role="img" aria-label={`${stats.total} episodes: ${stats.dest.posted} posted, ${stats.dest.moving} in flight, ${stats.dest.held} held, ${stats.dest.unstarted} not started`}>
+          {[
+            ['posted', 'POSTED', stats.dest.posted, 'posted'],
+            ['moving', 'IN FLIGHT', stats.dest.moving, 'active'],
+            ['held', 'HELD', stats.dest.held, 'blocked'],
+            ['unstarted', 'NOT STARTED', stats.dest.unstarted, 'proposed'],
+          ].map(([key, label, count, bucketId]) => (
+            <span
+              key={key}
+              className={`jk-drop-seg is-${key}${bucket === bucketId ? ' is-picked' : ''}`}
+              style={{ flexGrow: count || 0 }}
+              title={`${label}: ${count}`}
+            />
+          ))}
+        </div>
+
+        <div className="jk-drop-legend">
+          {[
+            ['posted', 'POSTED', stats.dest.posted, 'posted'],
+            ['moving', 'IN FLIGHT', stats.dest.moving, 'active'],
+            ['held', 'HELD', stats.dest.held, 'blocked'],
+            ['unstarted', 'NOT STARTED', stats.dest.unstarted, 'proposed'],
+          ].map(([key, label, count, bucketId]) => (
+            <button
+              key={key}
+              type="button"
+              className={`jk-drop-item${bucket === bucketId ? ' is-picked' : ''}`}
+              aria-pressed={bucket === bucketId}
+              onClick={() => { setBucket(bucket === bucketId ? 'all' : bucketId); setStageFilter('all'); setMainTab('pipeline'); }}
+            >
+              <span className={`jk-drop-swatch is-${key}`} aria-hidden="true" />
+              <span className="jk-mono jk-drop-lbl">{`${label}`}</span>
+              <span className="jk-drop-num">{count}</span>
+              <span className="jk-mono jk-drop-pct">{Math.round((count / (stats.total || 1)) * 100)}%</span>
             </button>
-          ) : (
-            <span className="jk-funnel-hint">{'{ SELECT A STAGE TO FILTER }'}</span>
-          )}
+          ))}
         </div>
-        <div className="jk-funnel-grid">
-          {STAGES.map((st, idx) => {
-            const count = stats.stageCounts[st.key] || 0;
-            const active = stageFilter === st.key;
-            return (
-              <button
-                key={st.key}
-                type="button"
-                className={`jk-stage-box ${active ? 'is-active' : ''}`}
-                onClick={() => {
-                  setStageFilter(active ? 'all' : st.key);
-                  setMainTab('pipeline');
-                }}
-              >
-                <div className="jk-stage-top">
-                  <span className="jk-stage-num">0{idx + 1}</span>
-                  <span className="jk-stage-name">{st.label}</span>
-                </div>
-                <div className="jk-stage-val">{count}</div>
-              </button>
-            );
-          })}
-        </div>
+
+        {stats.dest.held ? (
+          <div className="jk-drop-stops">
+            <span className="jk-mono">{'HELD STOPS'}</span>
+            {['proposed', 'written', 'reviewed', 'voiced', 'built'].filter((k) => stats.heldStops[k]).map((k) => (
+              <span key={k} className="jk-drop-stop">
+                {k} <strong>{stats.heldStops[k]}</strong>
+              </span>
+            ))}
+          </div>
+        ) : null}
       </section>
 
       {/* TAB 1: PIPELINE & EPISODES */}
@@ -635,7 +660,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
       {mainTab === 'ops' ? (
         <section className="jk-ops-grid jk-reveal">
           <div className="jk-panel">
-            <div className="jk-mono jk-panel-tag">{'{ QUEUE STEERING }'}</div>
+            <div className="jk-mono jk-panel-tag">{'QUEUE STEERING'}</div>
             <h2 className="jk-panel-title">Episode Queue Controls</h2>
             <p className="jk-panel-desc">
               Directly updates <code>content/queue.json</code> and <code>content/next-episode</code> via server routes (0 Actions minutes), or triggers <code>0-daily.yml</code> for immediate publish.
@@ -670,7 +695,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
           </div>
 
           <div className="jk-panel">
-            <div className="jk-mono jk-panel-tag">{'{ SEED REGISTER }'}</div>
+            <div className="jk-mono jk-panel-tag">{'SEED REGISTER'}</div>
             <h2 className="jk-panel-title">Inject New Topic</h2>
             <p className="jk-panel-desc">
               Appends a new story to <code>docs/seed-register.csv</code> and creates a <code>proposed</code> entry in <code>content/queue.json</code>.
@@ -705,7 +730,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
           </div>
 
           <div className="jk-panel jk-panel-wide">
-            <div className="jk-mono jk-panel-tag">{'{ ACTIVITY LOG }'}</div>
+            <div className="jk-mono jk-panel-tag">{'ACTIVITY LOG'}</div>
             <h2 className="jk-panel-title">Session Activity</h2>
             {dispatchLog.length === 0 ? (
               <p className="jk-panel-desc">No actions triggered in this browser session yet.</p>
@@ -728,7 +753,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
       {mainTab === 'config' ? (
         <section className="jk-ops-grid jk-reveal">
           <div className="jk-panel">
-            <div className="jk-mono jk-panel-tag">{'{ AUDIO ENGINE }'}</div>
+            <div className="jk-mono jk-panel-tag">{'AUDIO ENGINE'}</div>
             <h2 className="jk-panel-title">Voice &amp; Audio Mix</h2>
             <p className="jk-panel-desc">
               Configure TTS provider and audio mix in <code>content/production_config.json</code>.
@@ -762,7 +787,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
           </div>
 
           <div className="jk-panel">
-            <div className="jk-mono jk-panel-tag">{'{ VISUAL DIRECTOR }'}</div>
+            <div className="jk-mono jk-panel-tag">{'VISUAL DIRECTOR'}</div>
             <h2 className="jk-panel-title">Motion, Captions &amp; Layers</h2>
             <p className="jk-panel-desc">
               Control pacing, typography, and visual layers applied by <code>visual_director.py</code> &amp; <code>engine.py</code>.
@@ -819,7 +844,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
               </div>
             ) : null}
 
-            <div className="jk-mono jk-drawer-sub">{'{ 6 STAGE TIMELINE · IST }'}</div>
+            <div className="jk-mono jk-drawer-sub">{'6 STAGE TIMELINE · IST'}</div>
             <ol className="jk-timeline">
               {STAGES.map((st) => {
                 const state = stageState(selectedEpisode, st.key);
