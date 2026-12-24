@@ -5,7 +5,7 @@ Two kinds of check, and a score.
 
 Hard flags (accuracy and copyright: they hold the episode whatever the style score):
   structure         9 or 10 lines, the series closer last, hook 60 characters or less,
-                    whole script 720 to 950 characters
+                    whole script 480 to 880 characters
   unsupported_number  a figure in a line that is not in the verified facts
   vague_magnitude    सौ/हज़ार/लाख/करोड़/अरब said in words with no figure behind it
   model:drift        the line changes a fact's meaning: a different verb, tense, actor or
@@ -354,10 +354,15 @@ def code_checks(lines, facts, scenes, titles, folder=""):
                 flag(len(lines), "no_loop",
                      "the closing question does not hand back to the opening, so nothing loops")
     total = sum(len(x) for x in lines)
-    # 720 to 950, the same band validate.py and the 45 to 60 second duration gate use. This copy
-    # still said 450 to 750 on 20 Dec 2026 and hard-failed a 761 character English script.
-    if not 720 <= total <= 950:
-        flag(0, "structure", "script is %d characters, the gate needs 720 to 950" % total)
+    # The band comes from channel_locale.SHAPE, which is the owner's 22 Dec shape and the same band
+    # validate.py enforces. This copy said 720 to 950, a stale figure validate.py's own comment calls
+    # drifted: on 24 Dec 2026 the reviewer hard-failed an eight-line English script at 491 characters
+    # that the validator accepts, and the three rewrites after it were spent chasing a band the writer
+    # is never given (it is asked for 600 to 720). One band, read from the one place that holds it.
+    _chars_lo, _chars_hi = _CL.SHAPE["chars"]
+    if not _chars_lo <= total <= _chars_hi:
+        flag(0, "structure", "script is %d characters, the gate needs %d to %d"
+             % (total, _chars_lo, _chars_hi))
     allowed = allowed_numbers(facts, titles)
     for i, line in enumerate(lines, 1):
         for m in NUM.findall(line):
