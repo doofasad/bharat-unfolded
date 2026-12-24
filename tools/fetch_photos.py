@@ -14,6 +14,38 @@ out = os.path.join(d, "photos"); os.makedirs(out, exist_ok=True)
 from commons_api import ALLOW, MIN_SHORT_SIDE, UA, THUMB, api, is_quality  # noqa: E402
 
 
+def post_download_checks(dest, name, text_blob):
+    """The checks every downloaded photograph gets, whichever provider chose it.
+
+    The Commons path below has always run them inline. When the dispatch was wired on 24 Dec 2026 the
+    provider path skipped all of them, which meant a Met photograph could arrive with no banned-figure
+    fingerprint, no frame check and no hash - and the owner's hardest rule is that no political figure
+    appears in a video. One function, called from both paths, so the bar cannot depend on the source.
+    Returns (problems, sha256).
+    """
+    problems = []
+    fig = BM.banned_text_hit(name, text_blob)
+    if fig:
+        if os.path.exists(dest):
+            os.remove(dest)
+        return ["%s: shows %s, and no political figure may appear in a video" % (name, fig.title())], ""
+    try:
+        from PIL import Image
+        im = Image.open(dest)
+        for rec_b in BM.load().get("files", []):
+            if BM.best_corr(im, rec_b.get("fingerprints", [])) >= BM.MATCH_CORR:
+                os.remove(dest)
+                return ["%s: matches a banned photograph (%s)" % (name, rec_b.get("reason", ""))], ""
+    except Exception:
+        pass
+    import shot_rank
+    _r = shot_rank.analyse(dest)
+    if not _r.get("usable"):
+        os.remove(dest)
+        return ["%s: %s" % (name, "; ".join(_r.get("why") or ["unusable"]))], ""
+    return [], hashlib.sha256(open(dest, "rb").read()).hexdigest()
+
+
 bad = []; rec = []
 import media_provider                                    # noqa: E402  the seam for a second source
 for ph in meta["photos"]:
@@ -48,9 +80,15 @@ for ph in meta["photos"]:
         except media_provider.ProviderRefused as e:
             bad.append("%s: %s" % (ph["file"], e)); continue
         lic, lic_url, credit = mod.licence_of(chosen)
+        problems, sha = post_download_checks(
+            dest, ph["file"], " ".join(str(chosen.get(k) or "") for k in
+                                      ("title", "credit", "attribution", "medium", "object_name")))
+        if problems:
+            bad.extend(problems); continue
         rec.append({"file": ph["file"], "provider": ph.get("provider"), "licence": lic,
                     "licence_url": lic_url, "attribution": credit, "page": chosen.get("page_url", ""),
-                    "id": chosen.get("id", "")})
+                    "id": chosen.get("id", ""), "sha256": sha,
+                    "downloaded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
         print("ok %s %s (%s)" % (ph["file"], lic, ph.get("provider")))
         continue
     time.sleep(5)
