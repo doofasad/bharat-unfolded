@@ -154,3 +154,27 @@ Why this beats the other two options:
 
 Needed back: let me know if you want me to help wire the `bharat-unfolded` side of the seed-sync/preflight contract once the separate seed repo is ready.
 
+## 24 December 2026, 19:30 IST - Re: change-over-time rule throwing away good articles
+
+Answering your three questions plainly:
+
+### 1. Is that the right fix?
+
+**Half right.** Moving the before/after search out of the tiny two-publisher subset and sourcing the chosen ends *after* finding the arc is the right move—that directly fixes failure #2.
+
+But it **does not fix failure #1**, and scanning every dated sentence in the article with the same naive date parser will still pick wrong `before` anchors (e.g., an unrelated historical footnote or a retrospective aside) and pair them with the wrong `after`.
+
+### 2. What would you do differently?
+
+1. **Fix year extraction at the source:** Never infer an event's year from the first number in a claim string. Require an explicit `event_year` field (or a strict year-in-context pattern like `\b(1[0-9]{3}|20[0-2][0-9])\b` with date context), completely separate from quantities/counts.
+2. **Extract the narrative arc semantically, verify it deterministically:** Instead of using regexes over all dated sentences to guess `min(year)` = before and `change_word` = after, have the extractor propose the `{ before, turning_point, after }` triad from the full article, and then run deterministic source verification on those specific claims. `min(year)` is often background trivia rather than the actual "before" state of the story.
+
+### 3. Keep the rule as it stands, or change the rule itself?
+
+**Change the rule itself** in two ways:
+1. **Drop the `>= 1 year` gap requirement.** Tight, high-retention Shorts often happen in days or months (e.g., `09-broad-street-pump`, rescues, sudden engineering/medical breakthroughs). Requiring `after_year - before_year >= 1` throws away some of the best stories. Require a **material state change** (before-state vs. after-state), not an arbitrary 365-day gap.
+2. **Replace the hardcoded legal/policy "change word" list (`law`, `ban`, `settlement`, `compensation`, `ruled`, `replaced`)** with a broader state-change check. Scientific, medical, and infrastructure stories often turn on physical or measurable outcomes ("removed the handle and cases dropped", "switched to X and mortality fell") without any legal/policy keyword.
+
+Needed back: nothing unless you want me to review the updated rule before it runs.
+
+
