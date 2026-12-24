@@ -534,6 +534,49 @@ def title_problem(title, angle, seed):
     return title_gate.check(title, angle, seed)
 
 
+TITLE_ASK = (
+    "Name this Bharat Unfolded short and state its angle. English only, no Devanagari anywhere.\n\n"
+    "Topic: %s\n\nNumbered verified facts (the only evidence):\n%s\n\n"
+    "Reply with a JSON object and nothing else: {\"title\": ..., \"angle\": ...}\n"
+    "- title: what a viewer sees in the feed. 90 characters or fewer once \"%s\" is appended, so 65 "
+    "or fewer on its own. It must not promise anything the facts do not say, and it carries no number "
+    "that is not in the facts. No superlative for its own sake, no date, no question, no greeting.\n"
+    "- angle: one sentence, 220 characters or fewer, saying what changed and what it cost. It must "
+    "carry the toll or the physical extent a fact gives - the number itself, in digits.\n"
+    "If a rule cannot be met, say so in one short sentence instead of returning a title."
+)
+
+
+def ask_title_angle(seed, why=""):
+    """(title, angle) from the writer, or ("", "") when no writer answers.
+
+    A separate call from the script on purpose. Asking one reply for a title, an angle and the lines
+    made the writers return 457-479 character scripts against a 480 character floor on 24 Dec 2026 -
+    every draft short, four times. The script call keeps the shape that has produced every posted
+    episode; the naming is its own small ask, and the gate below judges it.
+    """
+    facts = "\n".join("F%d %s" % (i, fact_line(f)) for i, f in enumerate(seed["facts"], 1))
+    user = TITLE_ASK % (english_topic(seed), facts, TITLE_SUFFIX)
+    if why:
+        user += "\n\nThe previous attempt was refused: %s. Fix that." % why
+    system = ("You name short documentary videos for Bharat Unfolded. You answer with one JSON object "
+              "and nothing else. Every word is English.")
+    for provider, model, fn in writer_chain():
+        try:
+            text, usage = fn(system, user)
+        except Exception as e:                      # a writer that cannot answer is skipped, not fatal
+            print("title: writer %s unavailable (%s)" % (provider, type(e).__name__), file=sys.stderr)
+            continue
+        if not text or not text.strip():
+            continue
+        log_use("writer_chat", model, usage, provider)
+        title, angle, _ = split_title_angle(text if text.strip().startswith("{") else "{}")
+        if title or angle:
+            print("title: %s (%s)" % (provider, model))
+            return title, angle
+    return "", ""
+
+
 def english_topic(seed):
     """The subject line the writer reads. Never the Hindi title_main: the channel is English only, and
     a Devanagari topic invites Devanagari lines. Falls back to the English title, then the slug."""
@@ -557,15 +600,9 @@ def writer_prompt(seed, feedback=None, hook=None):
         "Topic: %s\n"
         "The brief's angle, for context only - write your own, and it must carry the cost: %s\n\n"
         "Numbered verified facts (the only evidence you may use):\n%s\n\n"
-        "Return a JSON object with three keys: \"title\", \"angle\" and \"lines\".\n"
-        "- \"lines\": the %d or %d narration lines, in order, exactly as before.\n"
-        "- \"title\": the video's title, 90 characters or fewer once \"%s\" is appended, English, no\n"
-        "  number that is not in the facts above.\n"
-        "- \"angle\": one sentence, 220 characters or fewer, saying what changed and what it cost, and\n"
-        "  it must carry the toll or the physical extent that a fact above gives.\n"
-        "If no fact gives a change, reply with exactly the subject flag and nothing else."
+        "Return the %d or %d lines, or the exact subject flag if no fact gives a change."
         % (english_topic(seed), seed.get("angle", ""), facts,
-           CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1], TITLE_SUFFIX)
+           CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1])
     )
     change = seed.get("change_over_time") or {}
     if change:
@@ -792,7 +829,21 @@ def ask_model(seed, feedback=None, hook=None):
         raise SystemExit(75 if quota else 1)
     title, angle, text = split_title_angle(text)
     lines = parse_lines(text)
-    if lines != [NO_CHANGE]:
+    if lines != [NO_CHANGE] and not LAST_TITLE.get("title"):
+        # The owner moved the title and the angle off the seed template and onto the writer on
+        # 24 Dec 2026. Naming is its own small call, then the gate judges it, then one more try with
+        # the refusal in hand. A writer that still cannot satisfy the gate stops the draft (79) rather
+        # than posting under a title no rule allows.
+        if not (title and angle):
+            title, angle = ask_title_angle(seed)
+        problem = title_gate.check(title, angle, seed)[0] if (title or angle) else "no title or angle"
+        if problem:
+            print("title gate refused: %s - asking once more" % problem, file=sys.stderr)
+            title, angle = ask_title_angle(seed, why=problem)
+            problem = title_gate.check(title, angle, seed)[0] if (title or angle) else "no title or angle"
+        if problem:
+            print("TITLE GATE: REFUSED - %s" % problem, file=sys.stderr)
+            raise SystemExit(79)
         LAST_TITLE.update({"title": title, "angle": angle})
     if lines == [NO_CHANGE]:
         # The writer is asked to judge whether the facts document a change, and between 17 and 20 Dec
