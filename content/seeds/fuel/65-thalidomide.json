@@ -1,0 +1,299 @@
+{
+ "slug": "65-thalidomide",
+ "written_at": "2026-12-24T21:18:22+05:30",
+ "row": {
+  "slug": "65-thalidomide",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "medicine",
+  "title": "Thalidomide | Bharat Unfolded #Shorts",
+  "title_main": "Thalidomide",
+  "title_sub": "Medicine, 1952",
+  "angle": "The total number of infants severely harmed by thalidomide use during pregnancy is estimated at over 10,000, possibly 20,000, of whom about 40% died around the time of birth.",
+  "stamp": "",
+  "added_by": "fuel",
+  "added_on": "2026-12-24",
+  "change_before": "In 1952, thalidomide was synthesised by Chemical Industry Basel (CIBA), but was found \"to have no effect on animals\" and was discarded on that basis.",
+  "change_after": "The total number of infants severely harmed by thalidomide use during pregnancy is estimated at over 10,000, possibly 20,000, of whom about 40% died around the time of birth.",
+  "change_duration": "1952 to 1957, 5 years"
+ },
+ "facts": [
+  {
+   "claim": "The total number of infants severely harmed by thalidomide use during pregnancy is estimated at over 10,000, possibly 20,000, of whom about 40% died around the time of birth.",
+   "value": "40",
+   "unit": " %",
+   "short": "",
+   "src1_url": "https://archive.org/details/oxfordcompaniont0000unse_z0k4/page/682",
+   "src1_publisher": "Oxford University Press",
+   "src1_quote": "",
+   "src2_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2eda833b-1357-4ed4-a093-194524fcb061",
+   "src2_publisher": "DailyMed",
+   "src2_quote": "",
+   "event_year": 1957,
+   "src1_tier": "primary",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "In 1952, thalidomide was synthesised by Chemical Industry Basel (CIBA), but was found \"to have no effect on animals\" and was discarded on that basis.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "src1_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/020785s061lbl.pdf",
+   "src1_publisher": "FDA",
+   "src1_quote": "",
+   "src2_url": "https://www.drugs.com/monograph/thalidomide.html",
+   "src2_publisher": "Drugs.com",
+   "src2_quote": "",
+   "event_year": 1952,
+   "src1_tier": "primary",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "In 1956, researchers involved in clinical trials at SKF noted that, even when used in very high doses, thalidomide could not induce sleep in mice.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "src1_url": "https://chiralpedia.com/blog/thalidomide/",
+   "src1_publisher": "Chiralpedia",
+   "src1_quote": "",
+   "src2_url": "https://www.drugs.com/monograph/thalidomide.html",
+   "src2_publisher": "Drugs.com",
+   "src2_quote": "",
+   "event_year": 1956,
+   "src1_tier": "secondary",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "In late 1959, it was noticed that peripheral neuritis developed in patients who took the drug over a period of time, and it was only after this point that thalidomide ceased to be provided over the counter.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "src1_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/020785s061lbl.pdf",
+   "src1_publisher": "FDA",
+   "src1_quote": "",
+   "src2_url": "https://www.drugs.com/monograph/thalidomide.html",
+   "src2_publisher": "Drugs.com",
+   "src2_quote": "",
+   "event_year": 1959,
+   "src1_tier": "primary",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Thalidomide has been used by Brazilian physicians as the drug of choice for the treatment of severe ENL since 1965, and by 1996, at least 33 cases of thalidomide embryopathy were recorded in people born in Brazil after 1965.",
+   "value": "33",
+   "unit": "",
+   "short": "",
+   "src1_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2eda833b-1357-4ed4-a093-194524fcb061",
+   "src1_publisher": "DailyMed",
+   "src1_quote": "",
+   "src2_url": "https://www.ema.europa.eu/en/medicines/human/EPAR/thalidomide-celgene",
+   "src2_publisher": "European Medicines Agency",
+   "src2_quote": "",
+   "event_year": 1965,
+   "src1_tier": "primary",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "There are no expected pharmacokinetic interactions between thalidomide and other medicines due to its neutral effects on P-glycoprotein and the cytochrome P450 family.",
+   "value": "450",
+   "unit": "",
+   "short": "",
+   "src1_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2eda833b-1357-4ed4-a093-194524fcb061",
+   "src1_publisher": "DailyMed",
+   "src1_quote": "",
+   "src2_url": "https://www.medicines.org.uk/emc/medicine/21005",
+   "src2_publisher": "UK Electronic Medicines Compendium",
+   "src2_quote": "",
+   "event_year": null,
+   "src1_tier": "primary",
+   "src2_tier": "secondary"
+  }
+ ],
+ "photos": [
+  {
+   "file": "thalidomide_1.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Pack_of_Thalidomide_tablets.jpg",
+   "author": "Stephencdickson",
+   "licence": "CC BY-SA 4.0",
+   "subject": "Pack of Thalidomide tablets circa 2006 or later",
+   "publisher": "",
+   "policy_url": ""
+  },
+  {
+   "file": "thalidomide_2.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Kevadon_(thalidomide),_1960.jpg",
+   "author": "The U.S. Food and Drug Administration",
+   "licence": "Public domain",
+   "subject": "In 1960, the FDA received a new drug application for a sedative, thalidomide, used for yea",
+   "publisher": "",
+   "policy_url": ""
+  },
+  {
+   "file": "thalidomide_3.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:NCP14053.jpg",
+   "author": "Not specified at the source. Uploaded to flickr by Otis Hist",
+   "licence": "CC BY 2.0",
+   "subject": "Congenital malformation of the feet. Effects of maternal drugs - thalidomide. Selected by ",
+   "publisher": "",
+   "policy_url": ""
+  }
+ ],
+ "register": {
+  "slug": "65-thalidomide",
+  "title": "Thalidomide",
+  "aliases": "Thalidomide",
+  "subject_type": "medicine"
+ },
+ "media": {
+  "assets": {
+   "videos": [],
+   "photos": [
+    {
+     "kind": "photo",
+     "file": "thalidomide_1.jpg",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:Pack_of_Thalidomide_tablets.jpg",
+     "author": "Stephencdickson",
+     "licence": "CC BY-SA 4.0",
+     "subject": "Pack of Thalidomide tablets circa 2006 or later",
+     "publisher": "",
+     "policy_url": ""
+    },
+    {
+     "kind": "photo",
+     "file": "thalidomide_2.jpg",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:Kevadon_(thalidomide),_1960.jpg",
+     "author": "The U.S. Food and Drug Administration",
+     "licence": "Public domain",
+     "subject": "In 1960, the FDA received a new drug application for a sedative, thalidomide, used for yea",
+     "publisher": "",
+     "policy_url": ""
+    },
+    {
+     "kind": "photo",
+     "file": "thalidomide_3.jpg",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:NCP14053.jpg",
+     "author": "Not specified at the source. Uploaded to flickr by Otis Hist",
+     "licence": "CC BY 2.0",
+     "subject": "Congenital malformation of the feet. Effects of maternal drugs - thalidomide. Selected by ",
+     "publisher": "",
+     "policy_url": ""
+    }
+   ],
+   "illustrations": []
+  },
+  "trail": [
+   {
+    "provider": "photo",
+    "title": "File:S-Thalidomide-3D-balls.png",
+    "refused": "2119x1000 is too small to fill a vertical frame (needs 1080 on the short side)"
+   },
+   {
+    "provider": "photo",
+    "title": "File:R-thalidomide-xtal-3D-balls.png",
+    "refused": "1100x567 is too small to fill a vertical frame (needs 1080 on the short side)"
+   },
+   {
+    "provider": "photo",
+    "title": "File:Pack_of_Thalidomide_tablets.jpg",
+    "licence": "CC BY-SA 4.0"
+   },
+   {
+    "provider": "photo",
+    "title": "File:Thalidomide-structures.png",
+    "refused": "1100x594 is too small to fill a vertical frame (needs 1080 on the short side)"
+   },
+   {
+    "provider": "photo",
+    "title": "File:Thalidomide_syntehsis.png",
+    "refused": "1843x402 is too small to fill a vertical frame (needs 1080 on the short side)"
+   },
+   {
+    "provider": "photo",
+    "title": "File:Kevadon_(thalidomide),_1960.jpg",
+    "licence": "Public domain"
+   },
+   {
+    "provider": "photo",
+    "title": "File:NCP14053.jpg",
+    "licence": "CC BY 2.0"
+   }
+  ],
+  "count": 3
+ },
+ "arc": {
+  "cause": {
+   "claim": "On 1 October 1957, the company launched thalidomide and began marketing it under the trade name Contergan.",
+   "year": 1957,
+   "year_derived": false,
+   "toll": 0,
+   "extent": "",
+   "class": null,
+   "magnitude": "",
+   "sources": [
+    {
+     "url": "https://archive.org/details/oxfordcompaniont0000unse_z0k4/page/682",
+     "publisher": "Oxford University Press",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2eda833b-1357-4ed4-a093-194524fcb061",
+     "publisher": "DailyMed",
+     "tier": "secondary"
+    }
+   ]
+  },
+  "before": {
+   "claim": "In 1952, thalidomide was synthesised by Chemical Industry Basel (CIBA), but was found \"to have no effect on animals\" and was discarded on that basis.",
+   "year": 1952,
+   "year_derived": false,
+   "toll": 0,
+   "extent": "",
+   "class": null,
+   "magnitude": "",
+   "sources": [
+    {
+     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/020785s061lbl.pdf",
+     "publisher": "FDA",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.drugs.com/monograph/thalidomide.html",
+     "publisher": "Drugs.com",
+     "tier": "secondary"
+    }
+   ]
+  },
+  "consequence": {
+   "claim": "The total number of infants severely harmed by thalidomide use during pregnancy is estimated at over 10,000, possibly 20,000, of whom about 40% died around the time of birth.",
+   "year": 1957,
+   "year_derived": true,
+   "toll": 20000,
+   "extent": "",
+   "class": "lives lost",
+   "magnitude": "20000",
+   "sources": [
+    {
+     "url": "https://archive.org/details/oxfordcompaniont0000unse_z0k4/page/682",
+     "publisher": "Oxford University Press",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2eda833b-1357-4ed4-a093-194524fcb061",
+     "publisher": "DailyMed",
+     "tier": "secondary"
+    }
+   ]
+  },
+  "duration": "1952 to 1957, 5 years",
+  "y0": 1952,
+  "y1": 1957
+ },
+ "proposed": null,
+ "title_authoritative": false,
+ "angle_authoritative": false,
+ "article": {
+  "title": "Thalidomide",
+  "url": "https://en.wikipedia.org/wiki/Thalidomide",
+  "revid": 1389212860
+ },
+ "gate_spec_version": "2026-12-24.1"
+}

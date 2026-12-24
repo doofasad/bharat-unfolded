@@ -1,0 +1,241 @@
+{
+ "slug": "65-thalidomide",
+ "title": "Thalidomide | Bharat Unfolded #Shorts",
+ "title_main": "Thalidomide",
+ "title_sub": "Medicine, 1952",
+ "angle": "The total number of infants severely harmed by thalidomide use during pregnancy is estimated at over 10,000, possibly 20,000, of whom about 40% died around the time of birth.",
+ "change_over_time": {
+  "before": "In 1952, thalidomide was synthesised by Chemical Industry Basel (CIBA), but was found \"to have no effect on animals\" and was discarded on that basis.",
+  "after": "The total number of infants severely harmed by thalidomide use during pregnancy is estimated at over 10,000, possibly 20,000, of whom about 40% died around the time of birth.",
+  "duration": "1952 to 1957, 5 years"
+ },
+ "stamp": "",
+ "format": "E",
+ "gate_spec_version": "2026-12-24.1",
+ "title_authoritative": false,
+ "angle_authoritative": false,
+ "arc": {
+  "cause": {
+   "claim": "On 1 October 1957, the company launched thalidomide and began marketing it under the trade name Contergan.",
+   "year": 1957,
+   "year_derived": false,
+   "toll": 0,
+   "extent": "",
+   "class": null,
+   "magnitude": "",
+   "sources": [
+    {
+     "url": "https://archive.org/details/oxfordcompaniont0000unse_z0k4/page/682",
+     "publisher": "Oxford University Press",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2eda833b-1357-4ed4-a093-194524fcb061",
+     "publisher": "DailyMed",
+     "tier": "secondary"
+    }
+   ]
+  },
+  "before": {
+   "claim": "In 1952, thalidomide was synthesised by Chemical Industry Basel (CIBA), but was found \"to have no effect on animals\" and was discarded on that basis.",
+   "year": 1952,
+   "year_derived": false,
+   "toll": 0,
+   "extent": "",
+   "class": null,
+   "magnitude": "",
+   "sources": [
+    {
+     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/020785s061lbl.pdf",
+     "publisher": "FDA",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.drugs.com/monograph/thalidomide.html",
+     "publisher": "Drugs.com",
+     "tier": "secondary"
+    }
+   ]
+  },
+  "consequence": {
+   "claim": "The total number of infants severely harmed by thalidomide use during pregnancy is estimated at over 10,000, possibly 20,000, of whom about 40% died around the time of birth.",
+   "year": 1957,
+   "year_derived": true,
+   "toll": 20000,
+   "extent": "",
+   "class": "lives lost",
+   "magnitude": "20000",
+   "sources": [
+    {
+     "url": "https://archive.org/details/oxfordcompaniont0000unse_z0k4/page/682",
+     "publisher": "Oxford University Press",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2eda833b-1357-4ed4-a093-194524fcb061",
+     "publisher": "DailyMed",
+     "tier": "secondary"
+    }
+   ]
+  },
+  "duration": "1952 to 1957, 5 years",
+  "y0": 1952,
+  "y1": 1957
+ },
+ "facts": [
+  {
+   "claim": "The total number of infants severely harmed by thalidomide use during pregnancy is estimated at over 10,000, possibly 20,000, of whom about 40% died around the time of birth.",
+   "value": "40",
+   "unit": " %",
+   "short": "",
+   "event_year": 1957,
+   "sources": [
+    {
+     "url": "https://archive.org/details/oxfordcompaniont0000unse_z0k4/page/682",
+     "publisher": "Oxford University Press",
+     "quote": "",
+     "tier": "primary"
+    },
+    {
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2eda833b-1357-4ed4-a093-194524fcb061",
+     "publisher": "DailyMed",
+     "quote": "",
+     "tier": "primary"
+    }
+   ]
+  },
+  {
+   "claim": "In 1952, thalidomide was synthesised by Chemical Industry Basel (CIBA), but was found \"to have no effect on animals\" and was discarded on that basis.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 1952,
+   "sources": [
+    {
+     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/020785s061lbl.pdf",
+     "publisher": "FDA",
+     "quote": "",
+     "tier": "primary"
+    },
+    {
+     "url": "https://www.drugs.com/monograph/thalidomide.html",
+     "publisher": "Drugs.com",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "In 1956, researchers involved in clinical trials at SKF noted that, even when used in very high doses, thalidomide could not induce sleep in mice.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 1956,
+   "sources": [
+    {
+     "url": "https://chiralpedia.com/blog/thalidomide/",
+     "publisher": "Chiralpedia",
+     "quote": "",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.drugs.com/monograph/thalidomide.html",
+     "publisher": "Drugs.com",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "In late 1959, it was noticed that peripheral neuritis developed in patients who took the drug over a period of time, and it was only after this point that thalidomide ceased to be provided over the counter.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 1959,
+   "sources": [
+    {
+     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/020785s061lbl.pdf",
+     "publisher": "FDA",
+     "quote": "",
+     "tier": "primary"
+    },
+    {
+     "url": "https://www.drugs.com/monograph/thalidomide.html",
+     "publisher": "Drugs.com",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "Thalidomide has been used by Brazilian physicians as the drug of choice for the treatment of severe ENL since 1965, and by 1996, at least 33 cases of thalidomide embryopathy were recorded in people born in Brazil after 1965.",
+   "value": "33",
+   "unit": "",
+   "short": "",
+   "event_year": 1965,
+   "sources": [
+    {
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2eda833b-1357-4ed4-a093-194524fcb061",
+     "publisher": "DailyMed",
+     "quote": "",
+     "tier": "primary"
+    },
+    {
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/thalidomide-celgene",
+     "publisher": "European Medicines Agency",
+     "quote": "",
+     "tier": "primary"
+    }
+   ]
+  },
+  {
+   "claim": "There are no expected pharmacokinetic interactions between thalidomide and other medicines due to its neutral effects on P-glycoprotein and the cytochrome P450 family.",
+   "value": "450",
+   "unit": "",
+   "short": "",
+   "event_year": null,
+   "sources": [
+    {
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2eda833b-1357-4ed4-a093-194524fcb061",
+     "publisher": "DailyMed",
+     "quote": "",
+     "tier": "primary"
+    },
+    {
+     "url": "https://www.medicines.org.uk/emc/medicine/21005",
+     "publisher": "UK Electronic Medicines Compendium",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "thalidomide_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pack_of_Thalidomide_tablets.jpg",
+   "author": "Stephencdickson",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "thalidomide_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kevadon_(thalidomide),_1960.jpg",
+   "author": "The U.S. Food and Drug Administration",
+   "licence": "Public domain",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "thalidomide_3.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:NCP14053.jpg",
+   "author": "Not specified at the source. Uploaded to flickr by Otis Hist",
+   "licence": "CC BY 2.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}

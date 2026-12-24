@@ -1,0 +1,241 @@
+{
+ "slug": "64-great-molasses-flood",
+ "title": "Great Molasses Flood | Bharat Unfolded #Shorts",
+ "title_main": "Great Molasses Flood",
+ "title_sub": "Food, 1919",
+ "angle": "About 150 people were injured, and 21 people and several horses were killed.",
+ "change_over_time": {
+  "before": "Ground-penetrating radar was used to identify the exact location of the tank from 1919.",
+  "after": "About 150 people were injured, and 21 people and several horses were killed.",
+  "duration": "within 1919"
+ },
+ "stamp": "",
+ "format": "E",
+ "gate_spec_version": "2026-12-24.1",
+ "title_authoritative": false,
+ "angle_authoritative": false,
+ "arc": {
+  "before": {
+   "claim": "Ground-penetrating radar was used to identify the exact location of the tank from 1919.",
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "sources": [
+    {
+     "publisher": "Bright Hub",
+     "tier": "secondary",
+     "url": "https://www.brighthub.com/education/homework-tips/articles/86176.aspx"
+    },
+    {
+     "publisher": "South China Morning Post",
+     "tier": "secondary",
+     "url": "https://www.scmp.com/news/world/united-states-canada/article/2182032/great-molasses-flood-us-marks-100-years-deadly-wave"
+    }
+   ],
+   "toll": 0,
+   "year": 1919,
+   "year_derived": false
+  },
+  "cause": {
+   "claim": "In 1919 the dense wall of syrup surging from its collapsed tank initially moved fast enough to sweep people up and demolish buildings, only to settle into a more gelatinous state that kept people trapped.\"",
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "sources": [
+    {
+     "publisher": "Scientific American",
+     "tier": "secondary",
+     "url": "https://www.scientificamerican.com/article/molasses-flood-physics-science/"
+    },
+    {
+     "publisher": "www.wbur.org",
+     "tier": "secondary",
+     "url": "https://www.wbur.org/radioboston/2019/01/15/1919-molasses-flood"
+    }
+   ],
+   "toll": 0,
+   "year": 1919,
+   "year_derived": false
+  },
+  "consequence": {
+   "claim": "About 150 people were injured, and 21 people and several horses were killed.",
+   "class": "lives lost",
+   "extent": "",
+   "magnitude": "21",
+   "sources": [
+    {
+     "publisher": "edp.org",
+     "tier": "secondary",
+     "url": "https://edp.org/molpark.htm"
+    },
+    {
+     "publisher": "Scientific American",
+     "tier": "secondary",
+     "url": "https://www.scientificamerican.com/article/molasses-flood-physics-science/"
+    }
+   ],
+   "toll": 21,
+   "year": 1919,
+   "year_derived": true
+  },
+  "duration": "within 1919",
+  "y0": 1919,
+  "y1": 1919
+ },
+ "facts": [
+  {
+   "claim": "About 150 people were injured, and 21 people and several horses were killed.",
+   "value": "150",
+   "unit": " people",
+   "short": "",
+   "event_year": 1919,
+   "sources": [
+    {
+     "url": "https://edp.org/molpark.htm",
+     "publisher": "edp.org",
+     "quote": "",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.scientificamerican.com/article/molasses-flood-physics-science/",
+     "publisher": "Scientific American",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "Ground-penetrating radar was used to identify the exact location of the tank from 1919.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 1919,
+   "sources": [
+    {
+     "url": "https://www.brighthub.com/education/homework-tips/articles/86176.aspx",
+     "publisher": "Bright Hub",
+     "quote": "",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.scmp.com/news/world/united-states-canada/article/2182032/great-molasses-flood-us-marks-100-years-deadly-wave",
+     "publisher": "South China Morning Post",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "The 21 names of those who died in, or as a result of, the flood were read aloud.",
+   "value": "21",
+   "unit": "",
+   "short": "",
+   "event_year": 1919,
+   "sources": [
+    {
+     "url": "https://www.brighthub.com/education/homework-tips/articles/86176.aspx",
+     "publisher": "Bright Hub",
+     "quote": "",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.scmp.com/news/world/united-states-canada/article/2182032/great-molasses-flood-us-marks-100-years-deadly-wave",
+     "publisher": "South China Morning Post",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "In 1919 the dense wall of syrup surging from its collapsed tank initially moved fast enough to sweep people up and demolish buildings, only to settle into a more gelatinous state that kept people trapped.\"",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 1919,
+   "sources": [
+    {
+     "url": "https://www.scientificamerican.com/article/molasses-flood-physics-science/",
+     "publisher": "Scientific American",
+     "quote": "",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.wbur.org/radioboston/2019/01/15/1919-molasses-flood",
+     "publisher": "www.wbur.org",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "In 2016, a team of scientists and students at Harvard University conducted extensive studies of the disaster, gathering data from many sources, including 1919 newspaper articles, old maps, and weather reports.",
+   "value": "1919",
+   "unit": "",
+   "short": "",
+   "event_year": 2016,
+   "sources": [
+    {
+     "url": "https://zweiglist.com/the-great-boston-molasses-tank-failure-of-1919/",
+     "publisher": "Zweig List",
+     "quote": "",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.brighthub.com/education/homework-tips/articles/86176.aspx",
+     "publisher": "Bright Hub",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "The Great Molasses Flood, also known as the Boston Molasses Disaster, was a disaster that occurred on January 15, 1919, in the North End neighborhood of Boston, Massachusetts.",
+   "value": "15",
+   "unit": "",
+   "short": "",
+   "event_year": null,
+   "sources": [
+    {
+     "url": "https://www.brighthub.com/education/homework-tips/articles/86176.aspx",
+     "publisher": "Bright Hub",
+     "quote": "",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://americacomesalive.com/the-boston-molassacre/",
+     "publisher": "America Comes Alive",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "great_molasses_flood_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BostonMolassesDisaster.jpg",
+   "author": "BPL",
+   "licence": "Public domain",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "great_molasses_flood_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Boston_post-January_16,_1919,.jpg",
+   "author": "not specified",
+   "licence": "Public domain",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "great_molasses_flood_3.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Boston_1919_molasses_disaster_-_el_train_structure.jpg",
+   "author": "Unknown authorUnknown author",
+   "licence": "Public domain",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
