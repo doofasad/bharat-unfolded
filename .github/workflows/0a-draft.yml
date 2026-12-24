@@ -39,6 +39,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 50}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      # shot_rank.analyse reads every downloaded photograph with numpy, and the runner image ships
+      # without it: the photo pass died on ModuleNotFoundError on 23 and 24 Dec 2026 and the block
+      # step recorded it as "No licensed photo matched the episode", which parked a good subject.
+      # The install is what lets the photo gate answer at all.
+      - name: The image libraries the photo pass reads with
+        run: pip install --quiet pillow numpy
       - name: Pick a proposed episode (the 06:07 UTC fire is the backlog guard and stops when three or more are waiting)
         id: pick
         env:

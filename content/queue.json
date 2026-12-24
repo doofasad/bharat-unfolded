@@ -940,14 +940,11 @@
   {
    "dir": "episodes/09-broad-street-pump",
    "title": "The Pump Handle That Proved Water Carries Cholera | Bharat Unfolded #Shorts",
-   "status": "blocked",
+   "status": "proposed",
    "stages": {
     "proposed": "2026-12-23"
    },
-   "unblocked": "the two publishers now verify for every fact: the Sky HISTORY quote was refreshed to the page's current wording on 24 Dec, so the sources gate passes",
-   "reason": "No licensed photo matched the episode",
-   "blocked_at": "2026-12-24T09:24:01+05:30",
-   "blocked_stage": "reviewed"
+   "unblocked": "the two publishers now verify for every fact: the Sky HISTORY quote was refreshed to the page's current wording on 24 Dec, so the sources gate passes"
   }
  ]
 }
