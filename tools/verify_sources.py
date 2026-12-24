@@ -32,6 +32,8 @@ import sys
 import urllib.error
 import urllib.request
 
+import gate_spec
+
 UA = "Mozilla/5.0 (compatible; bharat-unfolded-check/1.0; +https://github.com/doofasad/bharat-unfolded)"
 MONTHS = ("january", "february", "march", "april", "may", "june", "july",
           "august", "september", "october", "november", "december")
@@ -103,30 +105,66 @@ def hand_checked(slug):
     return {entry["url"]: entry for entry in data.get(slug, []) if entry.get("url") and entry.get("quote")}
 
 
-def check_source(source, fact, timeout, hand=None):
+def check_source(source, fact, timeout, hand=None, anchor=""):
     url = source["url"] if isinstance(source, dict) else source
     quote = source.get("quote", "") if isinstance(source, dict) else ""
+    tier, tier_note = gate_spec.tier_of(source) if isinstance(source, dict) else ("secondary", "")
+    publisher = source.get("publisher", "") if isinstance(source, dict) else ""
     state, body = fetch(url, timeout)
     if state != "ok":
         entry = (hand or {}).get(url)
         if entry:
-            return {"url": url, "outcome": "hand_checked",
+            return {"url": url, "outcome": "hand_checked", "tier": tier, "anchor": False, "publisher": publisher,
                     "detail": "%s; read by %s via %s on %s" % (body, entry.get("confirmed_by", "?"),
                                                                entry.get("route", "?"), entry.get("confirmed_at", "?"))}
-        return {"url": url, "outcome": state, "detail": body}
+        return {"url": url, "outcome": state, "tier": tier, "anchor": False, "publisher": publisher, "detail": body}
     page = squeeze(text_of(body))
+    anchor_hit = gate_spec.carries_anchor(page, anchor) if anchor else False
     if quote:
         if squeeze(quote) in page:
-            return {"url": url, "outcome": "corroborated", "detail": "quote found"}
+            return {"url": url, "outcome": "corroborated", "tier": tier, "anchor": anchor_hit, "publisher": publisher, "detail": "quote found"}
         # a stale or paraphrased quote must not block a fact the page still carries
         found = [n for n in needles(fact) if n and n in page]
         if found:
-            return {"url": url, "outcome": "corroborated",
+            return {"url": url, "outcome": "corroborated", "tier": tier, "anchor": anchor_hit, "publisher": publisher,
                     "detail": "quote not found but figure is: " + ", ".join(found[:3])}
-        return {"url": url, "outcome": "missing", "detail": "quote not found"}
+        return {"url": url, "outcome": "missing", "tier": tier, "anchor": anchor_hit, "publisher": publisher, "detail": "quote not found"}
     found = [n for n in needles(fact) if n and n in page]
-    return {"url": url, "outcome": "corroborated" if found else "missing",
+    return {"url": url, "outcome": "corroborated" if found else "missing", "tier": tier, "anchor": anchor_hit, "publisher": publisher,
             "detail": ("found: " + ", ".join(found[:3])) if found else "figure not found"}
+
+
+SPEC = gate_spec.load()
+
+
+def path_passed(checks):
+    """Which corroboration path this fact satisfies, or (None, why).
+
+    Path A: one primary that corroborates, plus one independent source whose page loaded and names
+            the subject. The secondary does not have to repeat the figure: an archive or a paper
+            often holds the detail while the summaries do not.
+    Path B: two independent secondary publishers that each corroborate.
+    """
+    readable = ("corroborated", "missing")
+    primaries = [c for c in checks if c.get("tier") == "primary" and c["outcome"] == "corroborated"]
+    for p in primaries:
+        for other in checks:
+            if other is p or other["outcome"] not in readable:
+                continue
+            ok, why = gate_spec.independent(p, other, SPEC)
+            if not ok:
+                continue
+            if other.get("anchor"):
+                return "primary_plus_secondary", ""
+    secondaries = [c for c in checks if c.get("tier") != "primary" and c["outcome"] == "corroborated"]
+    for i, a in enumerate(secondaries):
+        for b in secondaries[i + 1:]:
+            ok, _why = gate_spec.independent(a, b, SPEC)
+            if ok:
+                return "two_secondaries", ""
+    if primaries:
+        return None, "a primary corroborates, but no independent source names the subject"
+    return None, "no path: needs a corroborated primary plus an independent source that names the subject, or two independent corroborated secondaries"
 
 
 def main():
@@ -142,10 +180,17 @@ def main():
     slug = os.path.basename(os.path.normpath(folder))
     hand = hand_checked(slug)
 
+    stale = gate_spec.stale(meta, SPEC)
+    if stale:
+        print("STALE SPEC: %s" % stale)
+        print("SOURCE CHECK: STALE (%s)" % stale)
+        return 78
+
     results = []
     failed = 0
     for fact in meta["facts"]:
-        checks = [check_source(s, fact, timeout, hand) for s in fact["sources"]]
+        anchor = gate_spec.anchor_of(meta, fact)
+        checks = [check_source(s, fact, timeout, hand, anchor) for s in fact["sources"]]
         corroborated = [c for c in checks if c["outcome"] == "corroborated"]
         unresolved = [c for c in checks if c["outcome"] not in ("corroborated", "hand_checked")]
         # His words, 15 Dec 2026: "relax on rights and accuracy bar by 50%". One source that carries
@@ -162,8 +207,11 @@ def main():
                            and re.search(r"crore|lakh|₹|\brs\b|million|billion|\bmw\b|\bgw\b|"
                                          r"\bkm\b|\bmetre|\bfeet\b|\btmc\b|acre|tonne|per cent|%",
                                          fact.get("claim", ""), re.I) is None)
-        if contradicting:
+        path, path_why = path_passed(checks)
+        if contradicting and not path:
             status = "mismatch"
+        elif path:
+            status = "corroborated"
         elif corroborated and not unresolved:
             status = "corroborated"
         elif corroborated and identifier_only:
@@ -178,13 +226,15 @@ def main():
             status = "missing"
         if status != "corroborated" and not (allow_blocked and status == "blocked"):
             failed += 1
-        results.append({"claim": fact["claim"], "value": fact.get("value", ""), "status": status, "checks": checks})
-        print("%-12s %s" % (status.upper(), fact["claim"][:80]))
+        results.append({"claim": fact["claim"], "value": fact.get("value", ""), "status": status,
+                        "path": path or "", "why": path_why, "checks": checks})
+        print("%-12s %s%s" % (status.upper(), fact["claim"][:80],
+                              ("  [" + path + "]") if path else ""))
         for c in checks:
             print("             %-12s %s (%s)" % (c["outcome"], c["url"][:95], c["detail"]))
 
     out = {"checked_at": __import__("datetime").datetime.utcnow().isoformat(timespec="seconds") + "Z",
-           "facts": results, "failed": failed}
+           "spec_version": SPEC.get("version", ""), "facts": results, "failed": failed}
     with open(os.path.join(folder, "source_check.json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
         fh.write("\n")

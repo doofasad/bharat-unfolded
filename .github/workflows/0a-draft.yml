@@ -85,6 +85,12 @@ jobs:
             4) echo 'No proposed episode with a usable seed packet.' >> "$GITHUB_STEP_SUMMARY" ;;
             *) exit "$rc" ;;
           esac
+      - name: The spec, the document and the gate code agree
+        # Cheap, no network, and it runs before anything is paid for: a gate that has drifted from the
+        # spec it claims to implement is worse than a gate that refuses.
+        if: steps.pick.outputs.episode != ''
+        run: python3 tools/gate_spec_selftest.py
+
       - name: Check the seed before the writer is paid
         # Every fact in a seed names its sources and every photograph names its Commons page, and both
         # were being checked after the writer, the reviewer and up to two revise runs had spent Gemini
@@ -138,7 +144,12 @@ jobs:
           fi
           python3 tools/seed_meta.py "$SEED" "$EP"
           echo sources > "$RUNNER_TEMP/gate"
-          python3 tools/verify_sources.py "$EP"
+          rc=0
+          python3 tools/verify_sources.py "$EP" || rc=$?
+          # 78 is a seed built against another spec version. That is not a content refusal: it burns
+          # no attempt and parks nothing, so a version bump costs rebuilds and never subjects.
+          if [ "$rc" -eq 78 ]; then echo stale_spec > "$RUNNER_TEMP/gate"; exit "$rc"; fi
+          [ "$rc" -eq 0 ] || exit "$rc"
           echo photos > "$RUNNER_TEMP/gate"
           rc=0
           python3 tools/fetch_photos.py "$EP" || rc=$?
@@ -270,6 +281,9 @@ jobs:
               printf '%s\n' "$REASON" >> "$GITHUB_STEP_SUMMARY"
               python3 tools/notify_line.py --status failed --dir "$EP" --reason "$REASON"
               exit 1 ;;
+            stale_spec)
+              printf '%s\n' "Seed built against another spec version; no attempt counted, nothing parked." >> "$GITHUB_STEP_SUMMARY"
+              exit 0 ;;
             *) printf '%s\n' "Draft infrastructure stopped at $GATE; eligible for retry" >> "$GITHUB_STEP_SUMMARY"; exit 1 ;;
           esac
           STOP=reviewed
