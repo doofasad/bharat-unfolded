@@ -43,6 +43,7 @@ MAGNITUDE_PROPER = ("अरब सागर", "अरब महासागर",
 NUM = re.compile(r"\d+(?:[.,]\d+)?")
 NO_CHANGE = "NO_SOURCED_CHANGE"
 import channel_locale as CL
+import gate_spec
 
 # The writer's language, from content/LOCALE. The owner made the channel English on 20 Dec 2026:
 # "Make it English", then "No hindi at all". The Hindi brief stays here so the path is not lost.
@@ -645,18 +646,20 @@ def _log_refusal(seed, change):
 
 
 def documented_change(seed):
-    """The fact that states a before and an after, if the seed has one.
+    """The arc the seed documents, as one line, or "" when it documents none.
 
-    Two distinct years in one claim is the shape of it: a survey and an opening, a start and a
-    completion, one estimate and a later one. This is a fact about the seed, so it is checked here
-    rather than left to a model's judgement.
+    The rule lives in tools/gate_spec.py and content/gate_spec.json: a before and an after, each with
+    an event year (stated, or read from date context and never from a count), the after strictly later
+    than the before, both about the same subject, and a state change between them. The old test wanted
+    two years inside a single claim; that threw away every arc whose two ends are separate facts, and
+    the owner dropped it on 24 Dec 2026.
     """
-    for f in seed.get("facts") or []:
-        claim = f.get("claim", "")
-        years = set(re.findall(r"\b(1[89]\d\d|20\d\d)\b", claim))
-        if len(years) >= 2:
-            return claim
-    return ""
+    problem, arc = gate_spec.arc_problem(seed)
+    if not arc:
+        print("no arc in the seed: %s" % problem, file=sys.stderr)
+        return ""
+    return "%s (%s) then %s (%s): %s" % (arc["before"], arc["before_year"], arc["after"],
+                                         arc["after_year"], arc["why"])
 
 
 def ask_model(seed, feedback=None, hook=None):
