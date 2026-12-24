@@ -1,0 +1,18 @@
+{
+ "_note": "Vendored copy of the gate spec this engine was built against. bharat-unfolded owns the canonical content/gate_spec.json; this file exists so the engine can run before that file is published, and tools/fuel_spec.py refuses to write if the published version differs from this one.",
+ "version": "2026-12-24.1",
+ "corroboration": {
+  "rule": "one authoritative primary plus one independent secondary, or two independent secondary publishers",
+  "primary": ["peer-reviewed paper or DOI", "official archive or government record",
+              "court or parliament record", "museum or institutional record"],
+  "independence": "different registrable domain, different publisher string, not both on the wire list (Reuters, AP, AFP, PTI, IANS)"
+ },
+ "change": {
+  "rule": "before, turning point, after; both ends dated by an explicit event year; after strictly later than before; no minimum gap",
+  "state_change": "a change verb, a differing figure between the ends, or a negation flip"
+ },
+ "event_year": "year-in-context only; never the first number in a claim; kept separate from value and unit",
+ "media": {"assets": 3, "min_short_side": 1080, "order": ["licensed video", "real photograph", "labelled illustration"]},
+ "seed": {"gate_spec_version": "YYYY-MM-DD.N",
+          "fields": ["facts[].sources[].tier", "facts[].event_year", "arc"]}
+}

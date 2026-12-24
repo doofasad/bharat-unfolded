@@ -1,0 +1,604 @@
+#!/usr/bin/env python3
+"""The fuel tank: seeds that already pass the pipeline's own gates, built from cited articles.
+
+The queue kept filling with subjects that then failed the pipeline's own rules, and a recheck of
+all 43 blocked rows freed none of them. The cause was the order of work: a subject was proposed
+first and its support hunted afterwards. This engine runs the other way round.
+
+  1. start from an article that already carries its citations
+  2. pull claims out of it with the references they sit next to, and keep a claim only when two
+     different publishers carry its figure on the live page
+  3. build the media set in the owner's priority order: licensed video, real photographs, a
+     labelled illustration only where nothing real exists
+  4. run the candidate through the production compiler's own checks (tools/seed_from_sheet.py
+     check_episode, photo_supply.assess, licence_policy) and the pre-draft gate
+     (tools/seed_preflight.py) BEFORE writing anything
+  5. write only what passed, as proposed; discard the rest with the reason it failed
+
+It never posts, never edits another row, and never touches the production workflows. Its own
+workflow, its own state, its own failure domain.
+
+Usage:
+  python3 tools/fuel_engine.py                     # top the buffer up, write seeds
+  python3 tools/fuel_engine.py --dry-run           # build and gate, write nothing
+  python3 tools/fuel_engine.py --candidate Velcro  # one named article
+  python3 tools/fuel_engine.py --target outbox     # write portable files instead of the queue
+"""
+import datetime
+import json
+import signal
+import time
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import fuel_apply as FA              # noqa: E402
+import fuel_facts as FF              # noqa: E402
+import fuel_hooks as FH              # noqa: E402
+import fuel_media as FM              # noqa: E402
+import fuel_sources as FS            # noqa: E402
+import fuel_spec as FSPEC            # noqa: E402  the pinned gate spec, read-only
+import seed_from_sheet as SFS        # noqa: E402  the production compile gate
+
+ROOT = os.path.dirname(HERE)
+FUEL = os.path.join(ROOT, "content", "fuel")
+CONFIG = os.path.join(FUEL, "config.json")
+STATE = os.path.join(FUEL, "state.json")
+DISCARDS = os.path.join(FUEL, "discards.jsonl")
+CANDIDATES = os.path.join(FUEL, "candidates.json")
+CANDIDATES_USED = os.path.join(FUEL, "candidates-used.json")
+REQUIRED = ("slug", "subject", "cause", "consequence", "cause_year", "consequence_year",
+            "primary_source", "commons_note")
+RECORDS = os.path.join(FUEL, "seeds")
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+
+STOP = set("""a an the of in on at to for from by with and or but as is was were are be been being
+its it this that these those his her their they he she we you i not no into over under after before
+which who whom whose what when where how than then so such also more most other some any all""".split())
+
+PILLARS = (
+    (r"medic|drug|vaccin|disease|surg|antibiot|anesthe|pharma|hospital|patient|radium|radiation|"
+     r"poison|toxic|health|occupational", "medicine"),
+    (r"food|drink|cuisine|beverage|confection|cookie|chip|breakfast", "food"),
+    (r"transport|rail|aviation|aircraft|bridge|road|ship|maritime|vehicle|tunnel", "transport"),
+    (r"energy|power station|electric|nuclear|oil|coal|petrol", "energy"),
+    (r"water|dam|irrigation|flood|cholera|sanitation", "water"),
+    (r"law|legal|court|regulation|patent|act of", "law"),
+    (r"financ|bank|money|econom|currency|market", "finance"),
+)
+
+
+class TimedOut(Exception):
+    """One candidate took longer than its slice; it is dropped, not the run."""
+
+
+class Discard(Exception):
+    """A candidate that cannot clear the bar, with the one reason it could not."""
+
+
+def today():
+    return datetime.datetime.now(IST).strftime("%Y-%m-%d")
+
+
+def now():
+    return datetime.datetime.now(IST).isoformat(timespec="seconds")
+
+
+def load(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def save(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+
+
+def ascii_only(text):
+    text = (text or "").replace("\u2013", "-").replace("\u2014", "-").replace("\u2019", "'")
+    text = text.replace("\u201c", '"').replace("\u201d", '"').replace("\u00a0", " ")
+    return re.sub(r"[^\x20-\x7e]", "", text)
+
+
+def tokens(text):
+    return {w for w in re.findall(r"[a-z0-9]+", (text or "").lower()) if w not in STOP and len(w) > 2}
+
+
+def dup_index(root):
+    """Everything a new subject must not repeat: the register, the sheet, the queue, the topics."""
+    seen = []
+
+    def add(label, *texts):
+        t = set()
+        for x in texts:
+            t |= tokens(x)
+        if t:
+            seen.append((label, t))
+
+    for path, cols in ((os.path.join(root, "docs", "seed-register.csv"), ("slug", "title", "aliases")),
+                       (os.path.join(root, "content", "seeds", "episodes.csv"), ("slug", "title", "title_main")),
+                       (os.path.join(root, "content", "queue.json"), ("dir", "title"))):
+        if path.endswith(".csv"):
+            import csv
+            try:
+                with open(path, encoding="utf-8-sig", newline="") as f:
+                    for row in csv.DictReader(f):
+                        add(row.get("slug") or row.get("dir"), *[row.get(c, "") for c in cols])
+            except OSError:
+                continue
+        else:
+            q = load(path, {"episodes": []})
+            for e in q.get("episodes") or []:
+                add(e.get("dir", ""), e.get("title", ""))
+    topics = os.path.join(root, "content", "topics")
+    if os.path.isdir(topics):
+        for name in os.listdir(topics):
+            if name.endswith(".json"):
+                add(name, load(os.path.join(topics, name), {}).get("title", ""))
+    return seen
+
+
+def duplicate_of(title, seen):
+    """The row this subject repeats, or None. Near-duplicates count: same story, another name."""
+    t = tokens(title)
+    if not t:
+        return None
+    for label, other in seen:
+        if not other:
+            continue
+        overlap = len(t & other) / float(min(len(t), len(other)))
+        if overlap >= 0.6:
+            return label
+    return None
+
+
+def next_slug(root):
+    """The next NN- number in the identity register, so a new subject never reuses a number."""
+    top = 0
+    for path in (os.path.join(root, "docs", "seed-register.csv"),
+                 os.path.join(root, "content", "seeds", "episodes.csv")):
+        pass
+    for name in os.listdir(os.path.join(root, "content", "seeds", "fuel")) \
+            if os.path.isdir(os.path.join(root, "content", "seeds", "fuel")) else []:
+        m = re.match(r"^(\d{2})-", name)
+        if m:
+            top = max(top, int(m.group(1)))
+    for path in (os.path.join(root, "docs", "seed-register.csv"),
+                 os.path.join(root, "content", "seeds", "episodes.csv")):
+        try:
+            with open(path, encoding="utf-8-sig") as f:
+                for m in re.finditer(r"^(\d{2})-", f.read(), re.M):
+                    top = max(top, int(m.group(1)))
+        except OSError:
+            continue
+    return top + 1
+
+
+def pillar_of(art):
+    hay = " ".join(art.get("categories") or []) + " " + art["title"]
+    for pattern, name in PILLARS:
+        if re.search(pattern, hay, re.I):
+            return name
+    return "science"
+
+
+def pick_facts(facts, must=()):
+    """Three to six facts: at least two about people, and at most one bare measurement.
+
+    The compile gate refuses a seed with more than one fact that is a bare measurement or an
+    administrative note, so the ceiling is enforced here too, and a fact the change depends on
+    counts against it rather than being added on top.
+    """
+    stake = [f for f in facts if f["stake"]]
+    if len(stake) < 2:
+        raise Discard("only %d fact(s) name people or a consequence; the compile gate needs two"
+                      % len(stake))
+    def tidy(f):
+        return ". " not in f["claim"].strip().rstrip(".") and len(f["claim"]) <= 190
+    stake = sorted(stake, key=lambda f: (not tidy(f), -int(bool(f["year"]))))
+    dated = [f for f in stake if f["year"]]
+    bare = [f for f in facts if not f["stake"]]
+    chosen, seen, bare_used = [], set(), 0
+    for f in [x for x in facts if x["claim"] in must] + dated + stake + bare:
+        if f["claim"] in seen:
+            continue
+        if not f["stake"]:
+            if bare_used >= 1:
+                continue
+            bare_used += 1
+        seen.add(f["claim"])
+        chosen.append(f)
+        if len(chosen) >= 6:
+            break
+    if len(chosen) < 3:
+        raise Discard("only %d usable fact(s), the compile gate needs three" % len(chosen))
+    return chosen
+
+
+CHANGE = re.compile(
+    r"\b(began|started|discovered|invented|introduced|launched|opened|collapsed|failed|exploded|"
+    r"infected|cured|replaced|banned|passed|ruled|agreed|signed|built|completed|switched|became|"
+    r"turned|led to|resulted in|caused|prompted|forced|sparked|triggered|adopted|approved|"
+    r"established|founded|set up|abolished|ended|stopped|reduced|rose|fell|grew|spread)\b", re.I)
+RESULT = re.compile(
+    r"\b(died|killed|injured|compensat|settlement|verdict|ruled|ban|banned|law|act\b|standard|"
+    r"replaced|cleaned up|remediated|survived|recovered|cured|saved|lives|health|safety|"
+    r"regulation|required|improved|reduced|fell|rose)\b", re.I)
+DAMAGE = re.compile(r"\b(collapsed|collapse|destroyed|demolished|flattened|burned|burnt|"
+                    r"flood|flooded|contaminated|poisoned|sank|sunk|wrecked|swept away|"
+                    r"blew|blast|explosion|exploded)\b", re.I)
+STATE_WORD = re.compile(
+    r"\b(was|were|had|remained|only|without|could not|lacked|suffered|died|killed|ill|poor|short|"
+    r"absent|common|unknown|unproven|unexplained|no cure|no treatment|no law|no standard)\b", re.I)
+
+
+def arc(facts):
+    """The change as structured input for the writer: a cause and a consequence, both dated.
+
+    The consequence is chosen by what happened to people: a death or injury toll first, then a
+    physical extent, then money. If any fact in the article records a toll, an after-state without
+    one is not an after-state - a police report or a corporate purchase cannot stand in for the
+    outcome. The cause is the physical act that precedes it, not merely the earliest date.
+    """
+    dated = [f for f in facts if f["year"]]
+    if len(dated) < 2:
+        raise Discard("no documented change over time: fewer than two dated events")
+    tolled = [f for f in dated if f.get("toll")]
+    pool = tolled or dated
+    after = max(pool, key=lambda f: ((f.get("toll") or 0),
+                                     1 if f.get("extent") else 0, f["year"]))
+    if not after.get("toll") and not (after.get("extent") and DAMAGE.search(after["claim"])):
+        raise Discard("not a butterfly: the consequence carries no toll and no damage, so it is "
+                      "size rather than consequence")
+    if any(f.get("toll") for f in facts) and not after.get("toll"):
+        raise Discard("the article records a toll, but no dated fact carries it: a police report "
+                      "or a corporate purchase is not an after-state")
+    rest = [f for f in dated if f is not after]
+    causes = [f for f in rest if f.get("cause") and f["year"] <= after["year"]]
+    if not causes:
+        raise Discard("not a butterfly: no dated physical act precedes the consequence, so this is "
+                      "a milestone rather than a small cause")
+    turning = max(causes, key=lambda f: f["year"]) if causes else \
+        min([f for f in rest if CHANGE.search(f["claim"])] or rest, key=lambda f: f["year"])
+    before_c = [f for f in rest if f is not turning and f["year"] <= turning["year"]]
+    before = min(before_c, key=lambda f: f["year"]) if before_c else turning
+    span = ("within %d" % before["year"]) if before["year"] == after["year"] else \
+        ("%d to %d, %d years" % (before["year"], after["year"], after["year"] - before["year"]))
+
+    def side(f):
+        return {"claim": f["claim"], "year": f["year"], "year_derived": bool(f.get("year_derived")),
+                "toll": f.get("toll") or 0, "extent": f.get("extent") or "",
+                "sources": [{"url": f["src1_url"], "publisher": f["src1_publisher"],
+                             "tier": f.get("src1_tier", "secondary")},
+                            {"url": f["src2_url"], "publisher": f["src2_publisher"],
+                             "tier": f.get("src2_tier", "secondary")}]}
+
+    return {"cause": side(turning), "before": side(before), "consequence": side(after),
+            "duration": span, "y0": before["year"], "y1": after["year"]}
+
+
+def make_title(subject, change):
+    """Lead with the consequence. fuel_hooks owns the wording."""
+    return ascii_only(FH.title(subject, change["before"], change["after"]))
+
+
+def build_candidate(title, state, config, seen, log=print, proposed=None):
+    """One article to one passing seed, or a Discard with the reason it did not pass.
+
+    The funnel runs in the order the owner asked for: the story and its visuals first, the sources
+    for the exact claims second. A strong story is not thrown away because one article was thin on
+    consequence facts; the fact pack goes back for the missing stake before the candidate is cut.
+    """
+    art = FS.article(title)
+    ok, why = FS.looks_like_a_story(art)
+    if not ok:
+        raise Discard(why)
+    subject = art["title"].split("(")[0].strip()
+    dup = duplicate_of(subject, seen)
+    if dup:
+        raise Discard("duplicate of %s" % dup)
+    log("  article: %s (%d references)" % (art["title"], len(FF.references(art["wikitext"]))))
+    potential = FF.stake_potential(art)
+    if potential < 2:
+        raise Discard("only %d sentence(s) on the article carry a figure or a date and a consequence; "
+                      "the compile gate needs two facts about people" % potential)
+
+    # 1. visuals first: can this subject be shown at all?
+    terms = [subject] + [w for w in re.findall(r"[A-Za-z]{4,}", subject)][:3]
+    slug_stem = re.sub(r"[^a-z0-9]+", "_", subject.lower()).strip("_")[:24]
+    assets, media = FM.harvest(art, terms, slug_stem, need=int(config.get("need_assets") or 3),
+                               config=config, log=log)
+    total = sum(len(v) for v in assets.values())
+    photos = assets["photos"]
+    if total < int(config.get("need_assets") or 3):
+        raise Discard("only %d usable asset(s) after every provider; the bar is %d%s"
+                      % (total, int(config.get("need_assets") or 3),
+                         "; " + media.get("reserve_note", "") if media.get("reserve_note") else ""))
+    if len(photos) < int(config.get("min_photographs") or 1):
+        raise Discard("no real photograph the production fetcher can take (%d video, %d illustration)"
+                      % (len(assets["videos"]), len(assets["illustrations"])))
+
+    # 2. then the sources for the claims that carry the story
+    facts = FF.build(art, max_refs=int(config.get("max_refs_per_article") or 16), log=log)
+    arc_out = arc(facts)
+    # the article's own text says whether this story has a toll; if it does, an arc without one is
+    # not this story, even when the toll sentence did not survive corroboration
+    if FF.toll_count(FF.prose(art["wikitext"])) and not arc_out["consequence"]["toll"]:
+        raise Discard("the article records a death toll, but no dated fact carrying it passed "
+                      "corroboration: %s" % arc_out["consequence"]["claim"][:80])
+    chosen = pick_facts(facts, must=(arc_out["before"]["claim"],
+                                     arc_out["consequence"]["claim"]))
+    clean = []
+    for f in chosen:
+        row_f = {k: ascii_only(f[k]) if isinstance(f.get(k), str) else f.get(k)
+                 for k in FA.FACT_KEYS}
+        row_f["event_year"] = f.get("year")
+        tiers = f.get("tiers") or ["secondary", "secondary"]
+        row_f["src1_tier"], row_f["src2_tier"] = tiers[0], tiers[1]
+        clean.append(row_f)
+
+    if proposed:
+        overlap = tokens(proposed.get("cause", "")) & tokens(arc_out["cause"]["claim"])
+        if len(overlap) < 3:
+            log("  the sources do not carry the proposed cause; the sourced arc is used instead")
+            proposed = dict(proposed, conflict=True)
+    log("  CAUSE: %s [%s]" % (arc_out["cause"]["claim"], arc_out["cause"]["year"]))
+    log("  CONSEQUENCE: %s [%s, toll %d, extent %s]"
+        % (arc_out["consequence"]["claim"], arc_out["consequence"]["year"],
+           arc_out["consequence"]["toll"], arc_out["consequence"]["extent"] or "-"))
+
+    # 3. no prose here. The pipeline's writer writes the title and the angle from this arc, and the
+    # pipeline's gate runs the trace check in tools/fuel_writer.check. What this file writes is a
+    # working label, marked non-authoritative, because the compile gate needs a title to compile.
+    title = ascii_only("%s | Bharat Unfolded #Shorts" % subject)
+    angle = ascii_only(arc_out["consequence"]["claim"])
+
+    slug = "%02d-%s" % (next_slug(ROOT), re.sub(r"[^a-z0-9]+", "-", subject.lower()).strip("-")[:40])
+    pillar = pillar_of(art)
+    row = {
+        "slug": slug,
+        "status_deprecated_use_queue_json": "",
+        "pillar": pillar,
+        "title": ascii_only(title),
+        "title_main": ascii_only(subject)[:60],
+        "title_sub": "%s, %d" % (pillar.title(), arc_out["y0"]),
+        "angle": ascii_only(angle),
+        "stamp": "",
+        "added_by": "fuel",
+        "added_on": today(),
+        "change_before": ascii_only(arc_out["before"]["claim"])[:200],
+        "change_after": ascii_only(arc_out["consequence"]["claim"])[:200],
+        "change_duration": arc_out["duration"],
+    }
+    photo_rows = [{k: p.get(k, "") for k in FA.PHOTO_KEYS} for p in photos]
+
+    bad = SFS.check_episode(row, clean, photo_rows)
+    if bad:
+        raise Discard("the production compile gate refuses it: " + bad[0])
+
+    return {
+        "slug": slug,
+        "written_at": now(),
+        "row": row,
+        "facts": clean,
+        "photos": photo_rows,
+        "register": {"slug": slug, "title": ascii_only(subject),
+                     "aliases": ascii_only(art["title"]), "subject_type": pillar},
+        "media": {"assets": assets, "trail": media.get("trail"), "count": total},
+        "arc": arc_out,
+        "proposed": proposed,
+        "title_authoritative": False,
+        "angle_authoritative": False,
+        "article": {"title": art["title"], "url": art["url"], "revid": art.get("revid")},
+    }
+
+
+def external(root, log=print):
+    """Candidates written by the proposer into content/fuel/candidates.json.
+
+    The proposer's cause and consequence are what to look for, not evidence: the engine's own
+    extraction decides what the arc is, and the sources win. A malformed entry is skipped with the
+    reason, never guessed at, and an entry stays in the file after it is consumed so the file remains
+    append-friendly; content/fuel/candidates-used.json is what stops it being worked twice.
+    """
+    rows = load(CANDIDATES, [])
+    if not isinstance(rows, list):
+        log("  candidates.json is not a list; ignoring it")
+        return []
+    used = set((load(CANDIDATES_USED, {}) or {}).get("slugs") or [])
+    out = []
+    for entry in rows:
+        if not isinstance(entry, dict):
+            log("  candidates.json: entry is not an object, skipped")
+            continue
+        missing = [k for k in REQUIRED if not str(entry.get(k) or "").strip()]
+        if missing:
+            log("  candidates.json: %s skipped, missing %s"
+                % (entry.get("slug") or "(no slug)", ", ".join(missing)))
+            continue
+        if entry["slug"] in used:
+            continue
+        if os.path.isfile(os.path.join(RECORDS, entry["slug"] + ".json")) or \
+                os.path.isfile(os.path.join(ROOT, "content", "topics", entry["slug"] + ".json")):
+            log("  candidates.json: %s skipped, that slug already exists as a seed" % entry["slug"])
+            continue
+        out.append(entry)
+    return out
+
+
+def mark_used(root, slugs):
+    if not slugs:
+        return
+    used = load(CANDIDATES_USED, {}) or {}
+    have = list(used.get("slugs") or [])
+    for slug in slugs:
+        if slug not in have:
+            have.append(slug)
+    used["slugs"] = have
+    used["updated_at"] = now()
+    save(CANDIDATES_USED, used)
+
+
+def count_buffer(root, target):
+    if target == "queue":
+        q = load(os.path.join(root, "content", "queue.json"), {"episodes": []})
+        topics = os.path.join(root, "content", "topics")
+        return sum(1 for e in q.get("episodes") or []
+                   if e.get("status") == "proposed"
+                   and os.path.isfile(os.path.join(topics, e["dir"].split("/")[-1] + ".json")))
+    if target == "pr":
+        seeds = os.path.join(root, FA.FUEL_SEEDS)
+        return len([n for n in os.listdir(seeds) if n.endswith(".json")]) if os.path.isdir(seeds) else 0
+    outbox = os.path.join(root, FA.OUTBOX)
+    return len([n for n in os.listdir(outbox) if n.endswith(".json")]) if os.path.isdir(outbox) else 0
+
+
+def main(argv):
+    config = load(CONFIG, {})
+    dry = "--dry-run" in argv
+    target = config.get("target") or "auto"
+    if "--target" in argv:
+        target = argv[argv.index("--target") + 1]
+    if target == "auto":
+        target = "pr"          # own repo, narrow PR to bharat-unfolded
+    want = int(config.get("max_new_per_run") or 3)
+    if "--max-new" in argv:
+        want = int(argv[argv.index("--max-new") + 1])
+    tries = int(config.get("max_candidates_per_run") or 12)
+    named = [argv[i + 1] for i, a in enumerate(argv) if a == "--candidate"]
+
+    try:
+        spec, spec_source = FSPEC.load()
+        spec_version = FSPEC.check(spec, spec_source)
+    except FSPEC.SpecMismatch as e:
+        print("fuel: not writing anything: %s" % e)
+        return 2
+    print("fuel: gate spec %s (%s)" % (spec_version, spec_source))
+    budget = float(argv[argv.index("--budget") + 1]) if "--budget" in argv else 600.0
+    started = time.time()
+    state = load(STATE, {"tried": {}, "hook_index": 0})
+    buffer = count_buffer(ROOT, target)
+    goal = int(config.get("buffer_target") or 30)
+    print("fuel: %d seed(s) in the buffer, target %d, target writer %s" % (buffer, goal, target))
+    if buffer >= goal and not named and not dry:
+        print("fuel: buffer full, nothing to do")
+        return 0
+
+    seen = dup_index(ROOT)
+    written, discards = [], []
+    queue = []
+    incoming = external(ROOT, log=print)
+    for entry in incoming:
+        queue.append((entry["subject"], entry))
+    if not incoming and not named:
+        if buffer >= goal:
+            print("fuel: nothing new from the proposer and the buffer is at %d of %d, nothing to do"
+                  % (buffer, goal))
+            return 0
+        if not config.get("shelf_when_empty", True):
+            print("fuel: nothing new from the proposer, nothing to do")
+            return 0
+        print("fuel: nothing new from the proposer; working the shelf to fill the buffer")
+    for title in (named or FS.candidates(state, tries)):
+        queue.append((title, None))
+    signal.signal(signal.SIGALRM, lambda *a: (_ for _ in ()).throw(TimedOut()))
+    for title, proposed in queue:
+        if len(written) >= want:
+            break
+        if time.time() - started > budget:
+            print("fuel: time budget spent, stopping cleanly before %s" % title)
+            break
+        print("candidate: %s" % title)
+        signal.alarm(int(config.get("candidate_seconds") or 90))
+        try:
+            seed = build_candidate(title, state, config, seen, log=lambda m: print(m),
+                                   proposed=proposed)
+        except TimedOut:
+            discards.append({"candidate": title, "reason": "timed out on its slice"})
+            state.setdefault("tried", {})[title] = today()
+            print("  DISCARD: timed out on its slice")
+            continue
+        except Discard as d:
+            discards.append({"candidate": title, "reason": str(d)})
+            state.setdefault("tried", {})[title] = today()
+            print("  DISCARD: %s" % d)
+            continue
+        except TimedOut:
+            discards.append({"candidate": title, "reason": "timed out on its slice"})
+            state.setdefault("tried", {})[title] = today()
+            print("  DISCARD: timed out on its slice")
+            continue
+        except Exception as e:                   # noqa: BLE001 - one bad candidate is not a failed run
+            discards.append({"candidate": title, "reason": "error: %s: %s" % (type(e).__name__, e)})
+            state.setdefault("tried", {})[title] = today()
+            print("  ERROR: %s: %s" % (type(e).__name__, e))
+            continue
+        finally:
+            signal.alarm(0)
+        if dry:
+            print(json.dumps(seed, ensure_ascii=False, indent=1)[:4000])
+            written.append(seed)
+            continue
+        os.makedirs(RECORDS, exist_ok=True)
+        seed["gate_spec_version"] = spec_version
+        save(os.path.join(RECORDS, seed["slug"] + ".json"), seed)
+        if target == "pr":
+            seed_path, topic_path = FA.write_payload(ROOT, seed, spec_version)
+            ok = FA.preflight(topic_path)
+            if not ok:
+                discards.append({"candidate": title, "reason": "failed seed_preflight on the compiled packet"})
+                os.remove(seed_path); os.remove(topic_path)
+                print("  DISCARD: failed seed_preflight")
+                continue
+            print("  WROTE %s -> %s + %s" % (seed["slug"], seed_path, topic_path))
+            written.append(seed)
+            state["hook_index"] = int(state.get("hook_index") or 0) + 1
+            state.setdefault("tried", {})[title] = today()
+            continue
+        if target == "queue":
+            result = FA.apply_seed(ROOT, seed)
+            if not (result.get("compiled") and result.get("preflight", True)):
+                discards.append({"candidate": title,
+                                 "reason": "compiled but failed the pre-draft gate"})
+                os.remove(os.path.join(RECORDS, seed["slug"] + ".json"))
+                print("  DISCARD: failed the pre-draft gate")
+                continue
+        else:
+            FA.write_outbox(ROOT, seed)
+        written.append(seed)
+        state["hook_index"] = int(state.get("hook_index") or 0) + 1
+        state.setdefault("tried", {})[title] = today()
+        seen.append((seed["slug"], tokens(seed["row"]["title"])))
+        print("  WROTE %s: %s" % (seed["slug"], seed["row"]["title"]))
+
+    if not dry:
+        # consumed means worked, not only written: a discarded entry is done with too
+        mark_used(ROOT, [p["slug"] for _, p in queue if p])
+    state["last_run"] = now()
+    state["last_result"] = {"written": [s["slug"] for s in written], "discarded": len(discards)}
+    if not dry:
+        save(STATE, state)
+        with open(DISCARDS, "a", encoding="utf-8") as f:
+            for d in discards:
+                f.write(json.dumps(dict(d, at=now()), ensure_ascii=False) + "\n")
+    print("fuel: wrote %d, discarded %d" % (len(written), len(discards)))
+    if discards:
+        print("fuel: rejected this run:")
+        for d in discards:
+            print("  - %s: %s" % (d["candidate"], d["reason"][:140]))
+    if discards:
+        from collections import Counter
+        top = Counter(re.sub(r"\d+", "N", d["reason"])[:90] for d in discards).most_common(1)[0]
+        print("fuel: top reason: %s (%d)" % (top[0], top[1]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

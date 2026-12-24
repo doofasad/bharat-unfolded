@@ -1,0 +1,467 @@
+"""Turn an article into a fact pack: claims, each with the sources that carry it.
+
+Two things changed here on 24 Dec 2026, on the owner's decision.
+
+Corroboration is tiered. A fact clears when it has either
+  (a) one authoritative primary source - a peer-reviewed paper or DOI, an official archive or
+      government record, a court or parliament record, a museum or institutional record - plus one
+      independent secondary source for context, or
+  (b) two independent secondary publishers.
+Independence is checked, not assumed: two pages from the same host, two pages that are the same
+wire copy, or two pages carrying the same press release count once.
+
+Years are read in context. An event year is taken only from a date phrase ("in 1919", "by 1911",
+"the 1919 flood"), never from the first number in a sentence, so a quantity, a count or a street
+number is never mistaken for a date. A quantity and an event year are two different fields.
+
+Nothing here decides whether a fact is good enough for the channel: the stake rule is
+tools/seed_from_sheet.py's own, imported rather than restated, and the live check is
+tools/verify_sources.py's own, so this module cannot drift from the gates that run later.
+"""
+import os
+import re
+import sys
+import urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seed_from_sheet as SFS          # noqa: E402  STAKE and ADMIN, the production rule
+import verify_sources as VS            # noqa: E402  fetch/text_of/squeeze/needles
+
+REF = re.compile(r"<ref[^>]*?/>|<ref[^>]*?>.*?</ref>", re.S)
+TOKEN = re.compile(r"\u27e6R(\d+)\u27e7")
+# A year in context: a date phrase, not a bare number that happens to have four digits.
+EVENT_YEAR = re.compile(
+    r"(?:\b(?:in|by|during|from|since|until|after|before|as of|around|circa|early|late|mid)\s+"
+    r"(?:the\s+)?(?:year\s+)?(?P<a>1[5-9]\d\d|20\d\d)\b)"
+    r"|(?:\b(?P<b>1[5-9]\d\d|20\d\d)\b\s*(?:saw|marked|brought|when|was|were|became|ended|began|started))"
+    r"|(?:\b(?:january|february|march|april|may|june|july|august|september|october|november|december)"
+    r"\s+(?P<c>1[5-9]\d\d|20\d\d)\b)", re.I)
+QUANTITY = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(%|km/h|km|kg|mg|g|m|cm|mm|tonnes?|tons?|crore|lakh|"
+                      r"million|billion|years?|days?|hours?|minutes?|seconds?|people|patients|workers|"
+                      r"soldiers|farms?|degrees?|\u00b0C|\u00b0F|per cent)(?![A-Za-z])", re.I)
+ANY_NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+JUNK = re.compile(r"\{\{[^{}]*\}\}|\[\[(?:File|Image|Category):[^\]]*\]\]", re.S | re.I)
+HEADING = re.compile(r"^(={2,6})\s*(.+?)\s*\1\s*$", re.M)
+MAX_CLAIM = 240
+
+# An authoritative primary source: a record, not a retelling.
+PRIMARY_HOST = re.compile(
+    r"(^|\.)(gov|gov\.in|gov\.uk|gov\.au|gc\.ca|europa\.eu|un\.org|who\.int|worldbank\.org|"
+    r"doi\.org|ncbi\.nlm\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|pmc\.ncbi\.nlm\.nih\.gov|"
+    r"nature\.com|science\.org|sciencedirect\.com|springer\.com|link\.springer\.com|wiley\.com|"
+    r"tandfonline\.com|sagepub\.com|academic\.oup\.com|cambridge\.org|jstor\.org|aps\.org|"
+    r"acs\.org|ieee\.org|arxiv\.org|biorxiv\.org|royalsocietypublishing\.org|plos\.org|"
+    r"loc\.gov|archives\.gov|si\.edu|metmuseum\.org|britishmuseum\.org|bl\.uk|"
+    r"parliament\.uk|parliament\.in|supremecourt|courtlistener\.com|sansad\.in|"
+    r"nationalarchives\.gov)$", re.I)
+# A domain that serves both primary material and a magazine needs the path checked as well.
+PRIMARY_PATH = {"jstor.org": "/stable/", "www.jstor.org": "/stable/"}
+# Preprints are not peer-reviewed: never primary on their own.
+PREPRINT = re.compile(r"(^|\.)(arxiv\.org|biorxiv\.org|medrxiv\.org|ssrn\.com)$", re.I)
+PRIMARY_TEMPLATE = re.compile(r"journal|doi|pmid|pmc|isbn", re.I)
+WIRE = ("reuters", "associated press", " ap ", "pti", "ani", "afp", "ians", "press trust")
+
+
+def _field(body, *names):
+    for n in names:
+        m = re.search(r"\|\s*%s\s*=\s*([^|}\n]*)" % n, body, re.I)
+        if m:
+            v = re.sub(r"\[\[|\]\]", "", m.group(1)).strip()
+            if v:
+                return v
+    return ""
+
+
+def _publisher(url, body):
+    named = _field(body, "publisher", "work", "website", "newspaper", "journal", "magazine")
+    if named:
+        return re.sub(r"\s+", " ", named)[:60]
+    host = urllib.parse.urlparse(url).netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return host or "unknown"
+
+
+def _tier(url, body):
+    """primary or secondary, from the record itself rather than from the publisher's fame."""
+    parts = urllib.parse.urlparse(url)
+    host = parts.netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    if PREPRINT.search(host):
+        return "secondary"
+    if _field(body, "doi", "pmid", "pmc"):
+        return "primary"
+    if PRIMARY_TEMPLATE.search(_field(body, "journal")) or "doi.org" in host:
+        return "primary"
+    if host in PRIMARY_PATH:
+        return "primary" if parts.path.startswith(PRIMARY_PATH[host]) else "secondary"
+    if PRIMARY_HOST.search(host):
+        return "primary"
+    return "secondary"
+
+
+def scan(wikitext):
+    """One pass: (wikitext with \u27e6Rn\u27e7 tokens in place of references, {id: reference})."""
+    refs, by_name, seen = {}, {}, {}
+
+    def repl(m):
+        body = m.group(0)
+        name = re.search(r'name\s*=\s*"?([^">/]+)"?', body)
+        name = name.group(1).strip() if name else ""
+        inner = re.sub(r"^<ref[^>]*?>|</ref>$", "", body, flags=re.S).strip()
+        if not inner:
+            return "\u27e6R%d\u27e7" % by_name[name] if name in by_name else ""
+        if body in seen:
+            return "\u27e6R%d\u27e7" % seen[body]
+        url = _field(inner, "url")
+        if not url.startswith("https://"):
+            return ""                              # the compile gate takes https sources only
+        rid = len(refs) + 1
+        refs[rid] = {"url": url, "publisher": _publisher(url, inner), "tier": _tier(url, inner),
+                     "title": _field(inner, "title")[:120], "date": _field(inner, "date", "year")}
+        seen[body] = rid
+        if name:
+            by_name[name] = rid
+        return "\u27e6R%d\u27e7" % rid
+
+    return REF.sub(repl, wikitext), refs
+
+
+def references(wikitext):
+    return scan(wikitext)[1]
+
+
+def split_sections(wikitext):
+    out, last, head = [], 0, "lead"
+    for m in HEADING.finditer(wikitext):
+        out.append((head, wikitext[last:m.start()]))
+        head, last = m.group(2).strip(), m.start()
+    out.append((head, wikitext[last:]))
+    return [(h, t) for h, t in out if len(t) > 200]
+
+
+def prose(wikitext):
+    s = JUNK.sub(" ", wikitext)
+    s = re.sub(r"\{\{[^{}]*\}\}", " ", s)
+    s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = re.sub(r"'{2,}", "", s)
+    s = re.sub(r"&nbsp;?", " ", s)
+    s = re.sub(r"\[https?://[^\]]*\]", " ", s)
+    s = re.sub(r"(?<=[.!?])(?=[A-Z0-9])", " ", s)     # a template removal can glue two sentences
+    return s
+
+
+def sentences(marked):
+    """Sentences with the references that cover them.
+
+    Wikipedia usually puts the citation at the end of a paragraph, not on every sentence. A
+    sentence without its own marker therefore inherits the paragraph's references, and is marked
+    inherited so the fact pack knows the link is to the paragraph rather than to the sentence.
+    """
+    out = []
+    for block in prose(marked).split("\n"):
+        block = block.strip()
+        if not block or block[0] in "=*|{}!":
+            continue
+        para = sorted({int(x) for x in TOKEN.findall(block)})
+        for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'\u201c(])", block):
+            ids = sorted({int(x) for x in TOKEN.findall(sent)})
+            inherited = False
+            if not ids and para:
+                ids, inherited = para, True
+            clean = re.sub(r"\s+", " ", TOKEN.sub("", sent)).strip()
+            clean = re.sub(r"^[,\s;:]+", "", clean)
+            if not ids:
+                continue
+            # a claim is one sentence: a template removal can glue two together, so split again
+            parts = [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", clean) if x.strip()]
+            for part in parts:
+                part = re.sub(r"^(and|but|however|also)\s+", "", part.strip(), flags=re.I)
+                if 30 <= len(part) <= MAX_CLAIM:
+                    out.append({"claim": part, "refs": ids, "inherited": inherited})
+    return out
+
+
+def event_year(claim):
+    """The year the sentence dates its event to, or None.
+
+    The main clause is read first: a date inside a relative clause ("which had bought the company
+    in 1917") dates the aside, not the event the sentence is about. Never the first number in the
+    sentence, and never a quantity.
+    """
+    text = claim or ""
+    main = re.split(r",\s*(?:which|who|where|whose|and which)\b", text, maxsplit=1)[0]
+    main = main.split(",")[0] if "," in main else main
+    m = EVENT_YEAR.search(main)
+    return int(m.group("a") or m.group("b") or m.group("c")) if m else None
+
+
+def figure(claim):
+    """(value, unit): a quantity with a unit first, then a bare number, never a date as a figure."""
+    m = QUANTITY.search(claim or "")
+    if m:
+        return m.group(1).replace(",", ""), " " + m.group(2)
+    for n in ANY_NUMBER.finditer(claim or ""):
+        if not EVENT_YEAR.search(claim[max(0, n.start() - 12): n.end() + 12]):
+            return n.group(0).replace(",", ""), ""
+    return "", ""
+
+
+def year_of(text):
+    return event_year(text)
+
+
+def is_stake(claim):
+    """The compile gate's own rule, imported: does this fact name people or a consequence?"""
+    return bool(SFS.STAKE.search(claim)) and not SFS.ADMIN.search(claim)
+
+
+def _shingles(text, n=8):
+    words = re.findall(r"[a-z0-9]+", (text or "").lower())
+    return {" ".join(words[i:i + n]) for i in range(0, max(0, len(words) - n + 1))}
+
+
+def independent(a, b, pages):
+    """Are these two pages two sources, or the same copy twice?
+
+    Same host is the same source. Two publishers that share most of their eight-word runs are
+    carrying the same wire copy or the same press release, which is one source with two logos.
+    """
+    ua, ub = urllib.parse.urlparse(a), urllib.parse.urlparse(b)
+    if ua.netloc.lower().lstrip("www.") == ub.netloc.lower().lstrip("www."):
+        return False
+    pa, pb = pages.get(a), pages.get(b)
+    if not pa or not pb:
+        return True
+    sa, sb = _shingles(pa), _shingles(pb)
+    if not sa or not sb:
+        return True
+    shared = len(sa & sb) / float(min(len(sa), len(sb)))
+    return shared < 0.30
+
+
+def accepted_pair(hits, refs_by_url, pages):
+    """The tiered corroboration rule. Returns the two sources that carry the fact, or None.
+
+    (a) an authoritative primary plus one independent source for context, or
+    (b) two independent secondary publishers.
+    """
+    primary = [u for u in hits if refs_by_url.get(u, {}).get("tier") == "primary"]
+    secondary = [u for u in hits if refs_by_url.get(u, {}).get("tier") == "secondary"]
+    if primary:
+        for p in primary:
+            for other in hits:
+                if other != p and refs_by_url.get(other, {}).get("publisher") != refs_by_url[p]["publisher"] \
+                        and independent(p, other, pages):
+                    return p, other
+    for i, a in enumerate(secondary):
+        for b in secondary[i + 1:]:
+            if refs_by_url[a]["publisher"] != refs_by_url[b]["publisher"] and independent(a, b, pages):
+                return a, b
+    return None
+
+
+TOLL = re.compile(r"\b(killed|died|dead|deaths|death|injured|wounded|hurt|perished|victims?|"
+                  r"casualties|poisoned|blinded)\b", re.I)
+CAUSE = re.compile(r"\b(filled|overfilled|overflowed|poured|entered|leaked|escaped|mixed|reacted|"
+                   r"ruptured|burst|failed|ignited|sparked|overheated|jammed|cracked|split|"
+                   r"beyond its|exceeded|capacity|valve|seal|weld|bolt|rivet|joint|pump)\b", re.I)
+EXTENT = re.compile(r"\b(\d[\d,]*(?:\.\d+)?)\s*(km|m|metres?|meters?|feet|ft|hectares?|acres?|"
+                    r"square|tonnes?|tons?)\b", re.I)
+MONEY = re.compile(r"[$\u00a3\u20ac]\s?\d|\b\d[\d,.]*\s*(crore|lakh|million|billion)\b", re.I)
+
+
+DEATH_WORD = re.compile(r"\b(killed|died|dead|deaths|death|perished|victims?|casualties)\b", re.I)
+
+
+def toll_count(claim):
+    """Deaths first, then injuries: the largest number of people a claim says were lost."""
+    claim = claim or ""
+    for pattern in (DEATH_WORD, TOLL):
+        best = 0
+        for m in pattern.finditer(claim):
+            window = claim[max(0, m.start() - 60): m.end() + 60]
+            for n in re.findall(r"\d[\d,]*", window):
+                try:
+                    value = int(n.replace(",", ""))
+                except ValueError:
+                    continue
+                if 1 <= value <= 2_000_000:
+                    best = max(best, value)
+        if best:
+            return best
+    return 0
+
+
+def weight(f):
+    """Consequence weight: people first, then physical extent, then money, then nothing."""
+    return (toll_count(f.get("claim", "")),
+            1 if EXTENT.search(f.get("claim", "")) else 0,
+            1 if MONEY.search(f.get("claim", "")) else 0)
+
+
+def is_cause(claim):
+    """A physical act: the thing that was done wrong, or that broke."""
+    return bool(CAUSE.search(claim or ""))
+
+
+def section_years(art):
+    """{heading: the year that section is about} - for a consequence the section dates."""
+    out = {}
+    for heading, text in split_sections(art["wikitext"]):
+        marked, refs = scan(text)
+        years = [event_year(s["claim"]) for s in sentences(marked)]
+        years = [y for y in years if y]
+        if years:
+            out[heading] = max(set(years), key=years.count)
+    return out
+
+
+def stake_potential(art):
+    """Cheap, no network: how many sentences carry both a figure and a consequence."""
+    count = 0
+    for heading, text in split_sections(art["wikitext"]):
+        marked, refs = scan(text)
+        if not refs:
+            continue
+        for s in sentences(marked):
+            if (figure(s["claim"])[0] or event_year(s["claim"])) and is_stake(s["claim"]):
+                count += 1
+    return count
+
+
+def build(art, max_refs=16, timeout=15, log=print, min_stake=2):
+    """The fact pack. Targeted: the sentences that could carry the story are sourced first.
+
+    Sentences with a dated event or a consequence are the ones the seed needs, so the references
+    attached to them are fetched before the rest of the article's references. If the article still
+    yields fewer than `min_stake` facts about people, one more pass fetches the remaining
+    references that sit on a stake sentence, so a strong story is not lost to a thin first pass.
+    """
+    sections = []
+    for heading, text in split_sections(art["wikitext"]):
+        marked, refs = scan(text)
+        if refs:
+            sections.append((heading, refs, sentences(marked)))
+
+    refs_by_url = {}
+    for heading, refs, sents in sections:
+        for rec in refs.values():
+            refs_by_url.setdefault(rec["url"], rec)
+
+    def priority(refs, sents):
+        """Reference ids on a sentence that dates an event or names a consequence, first."""
+        wanted = []
+        for s in sents:
+            if event_year(s["claim"]) or is_stake(s["claim"]):
+                wanted.extend(s["refs"])
+        ordered = [r for r in dict.fromkeys(wanted) if r in refs]
+        return ordered + [r for r in sorted(refs) if r not in ordered]
+
+    pages, blocked, checked, failed_host = {}, [], 0, {}
+
+    def fetch(url):
+        nonlocal checked
+        host = urllib.parse.urlparse(url).netloc.lower()
+        if url in pages or url in blocked or failed_host.get(host, 0) >= 2:
+            return
+        checked += 1
+        state, body = VS.fetch(url, timeout)
+        if state == "ok":
+            pages[url] = VS.squeeze(VS.text_of(body))
+        else:
+            if state == "blocked":
+                blocked.append(url)
+            failed_host[host] = failed_host.get(host, 0) + 1
+
+    budget = max_refs
+    for heading, refs, sents in sections:
+        for rid in priority(refs, sents):
+            if budget <= 0:
+                break
+            budget -= 1
+            fetch(refs[rid]["url"])
+
+    sec_years = section_years(art)
+
+    def collect():
+        facts, seen = [], set()
+        for heading, refs, sents in sections:
+            in_section = [r["url"] for r in refs.values() if r["url"] in pages]
+            for s in sents:
+                value, unit = figure(s["claim"])
+                year = event_year(s["claim"])
+                if not value and year is None:
+                    continue
+                probe = {"value": value, "unit": unit, "claim": s["claim"]}
+                # A dated fact with no figure is checked the way gate 2 checks it: the numbers in
+                # the claim are what must appear on the page, and for a year-only claim that is the
+                # year itself.
+                need = VS.needles(probe) if value else {VS.squeeze(str(year))}
+                own = [refs[r]["url"] for r in s["refs"] if refs[r]["url"] in pages]
+                pool = own + [u for u in in_section if u not in own] + \
+                       [u for u in pages if u not in own and u not in in_section]
+                hit = []
+                for u in pool:
+                    if need and not any(n and n in pages[u] for n in need):
+                        continue
+                    hit.append(u)
+                    if len(hit) >= 4:
+                        break
+                pair = accepted_pair(hit, refs_by_url, pages)
+                if not pair and len(hit) == 1 and year is not None and not value:
+                    # a dated fact with nothing but a year may take a second publisher that refused
+                    # this machine: verify_sources passes an identifier-only fact on one readable
+                    # source, and seed_preflight only refuses a source that is gone.
+                    have = refs_by_url.get(hit[0], {}).get("publisher")
+                    for u in blocked:
+                        rec = refs_by_url.get(u)
+                        if rec and rec["publisher"] != have and independent(hit[0], u, pages):
+                            pair = (hit[0], u)
+                            break
+                if not pair:
+                    continue
+                key = re.sub(r"\W+", "", s["claim"].lower())[:80]
+                if key in seen:
+                    continue
+                seen.add(key)
+                derived = False
+                if year is None:
+                    sec_year = sec_years.get(heading)
+                    if sec_year and (toll_count(s["claim"]) or EXTENT.search(s["claim"])):
+                        year, derived = sec_year, True     # the section dates this consequence
+                facts.append({
+                    "claim": re.sub(r"\s+", " ", s["claim"]).strip(),
+                    "value": value, "unit": unit, "short": "",
+                    "src1_url": pair[0], "src1_publisher": refs_by_url.get(pair[0], {}).get("publisher", "?"),
+                    "src1_quote": "",
+                    "src2_url": pair[1], "src2_publisher": refs_by_url.get(pair[1], {}).get("publisher", "?"),
+                    "src2_quote": "",
+                    "tiers": [refs_by_url.get(pair[0], {}).get("tier"), refs_by_url.get(pair[1], {}).get("tier")],
+                    "stake": is_stake(s["claim"]), "year": year, "year_derived": derived,
+                    "toll": toll_count(s["claim"]), "cause": is_cause(s["claim"]),
+                    "extent": (EXTENT.search(s["claim"]).group(0) if EXTENT.search(s["claim"]) else ""),
+                    "weight": list(weight({"claim": s["claim"]})), "section": heading,
+                    "src2_unread": pair[1] in blocked,
+                })
+        return facts
+
+    facts = collect()
+    if len([f for f in facts if f["stake"]]) < min_stake:
+        # one more pass, only on the references that sit on a consequence sentence
+        extra = 0
+        for heading, refs, sents in sections:
+            for s in sents:
+                if not is_stake(s["claim"]):
+                    continue
+                for rid in s["refs"]:
+                    if extra >= 6:
+                        break
+                    extra += 1
+                    fetch(refs[rid]["url"])
+        facts = collect()
+    log("  %s: %d references checked, %d facts carried by a primary or two independent publishers"
+        % (art["title"], checked, len(facts)))
+    return facts

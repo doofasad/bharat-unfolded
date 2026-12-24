@@ -1,0 +1,9 @@
+{
+ "_note": "Opening shapes for the angle a seed carries: the small cause and the large consequence in one sentence. Taken in turn, one per seed; the seed record says which shape it got.",
+ "shapes": [
+  {"id": "cause-and-effect", "template": "{cause}, and {effect}."},
+  {"id": "years-on", "template": "{cause}. {years} years on, {effect}."},
+  {"id": "by-then", "template": "{cause} - and by {y1}, {effect}."},
+  {"id": "same-story", "template": "{cause}. By {y1}, {effect}."}
+ ]
+}

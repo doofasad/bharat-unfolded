@@ -1,0 +1,22 @@
+{
+ "_note": "Settings for the fuel tank. Nothing here is a key: the engine uses free, keyless sources only.",
+ "buffer_target": 30,
+ "max_new_per_run": 3,
+ "max_candidates_per_run": 5,
+ "max_refs_per_article": 12,
+ "need_assets": 3,
+ "min_photographs": 1,
+ "allow_illustration": false,
+ "target": "auto",
+ "min_short_side": 1080,
+ "corroboration": "primary+independent secondary, or two independent secondaries",
+ "publish": "own repo; PR to bharat-unfolded limited to content/topics and content/seeds",
+ "writer_stub": {
+  "Great Molasses Flood": {
+   "title": "21 people died in a Boston wave of molasses",
+   "angle": "In 1919 a tank of molasses burst in Boston, and 21 people died."
+  }
+ },
+ "candidate_seconds": 80,
+ "shelf_when_empty": true
+}

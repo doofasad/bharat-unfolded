@@ -1,0 +1,145 @@
+"""Where the fuel tank looks: articles that already carry their citations.
+
+The supply half kept failing because a subject was proposed first and its support hunted
+afterwards. This module inverts that: a candidate is an article whose references are already on
+the page, and the facts are pulled out of it with the reference each one sits next to.
+
+Free, keyless and independent of anything outside GitHub: the English Wikipedia API and the
+Wikimedia Commons API. No model is asked for a topic here.
+
+Usage (imported by tools/fuel_engine.py):
+  art = fuel_sources.article("Saccharin")
+  titles = fuel_sources.candidates(state, limit=20)
+"""
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHELF = os.path.join(ROOT, "content", "fuel", "shelf.json")
+API = "https://en.wikipedia.org/w/api.php"
+UA = {"User-Agent": "bharat-unfolded-fuel/1.0 (https://github.com/doofasad/bharat-unfolded)"}
+# A story needs citations to stand on. Eight references is the floor at which an article has a
+# usable spread of publishers; below it the two-publisher rule has nothing to choose from.
+MIN_REFS = 8
+
+
+def api(params, tries=4):
+    """One Wikipedia API call, with the backoff a shared free endpoint needs."""
+    params = dict(params, format="json", formatversion="2")
+    url = API + "?" + urllib.parse.urlencode(params)
+    last = None
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=45) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code in (429, 500, 502, 503) and attempt < tries - 1:
+                time.sleep(8 * (attempt + 1))
+                continue
+            raise
+        except OSError as e:                      # timeouts, TLS, DNS
+            last = e
+            if attempt < tries - 1:
+                time.sleep(4 * (attempt + 1))
+                continue
+            raise
+    raise last
+
+
+def shelf():
+    try:
+        with open(SHELF, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {"shelf": [], "queries": [], "hubs": []}
+
+
+def article(title):
+    """The article as wikitext plus the bits the rest of the engine needs. None if it is not there."""
+    d = api({"action": "parse", "page": title, "prop": "wikitext|text|images|categories|revid",
+             "redirects": "1", "disableeditsection": "1", "disabletoc": "1"})
+    p = d.get("parse") or {}
+    wikitext = p.get("wikitext")
+    if not wikitext or not p.get("title"):
+        return None
+    name = p["title"]
+    return {
+        "title": name,
+        "url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(name.replace(" ", "_")),
+        "wikitext": wikitext,
+        "html": p.get("text") or "",
+        "images": p.get("images") or [],
+        "categories": [c.get("category", "") for c in p.get("categories") or []],
+        "revid": p.get("revid"),
+    }
+
+
+def ref_count(wikitext):
+    return len(re.findall(r"<ref[^>]*?/?>", wikitext))
+
+
+def looks_like_a_story(art):
+    """Cheap screen before any source is fetched. Returns (ok, why not)."""
+    if not art:
+        return False, "the article does not exist"
+    if ref_count(art["wikitext"]) < MIN_REFS:
+        return False, "only %d references on the article" % ref_count(art["wikitext"])
+    if len(art["wikitext"]) < 4000:
+        return False, "the article is too short to carry a documented change"
+    if re.search(r"\{\{disambig|\{\{hndis|\{\{surname", art["wikitext"], re.I):
+        return False, "a disambiguation page, not a story"
+    if not re.search(r"\b(1[5-9]\d\d|20\d\d)\b", art["wikitext"]):
+        return False, "no dated event on the article"
+    return True, ""
+
+
+def search_titles(query, limit=10):
+    try:
+        d = api({"action": "query", "list": "search", "srsearch": query, "srlimit": limit,
+                 "srnamespace": 0})
+    except Exception:                              # noqa: BLE001 - discovery is optional
+        return []
+    return [r["title"] for r in (d.get("query") or {}).get("search") or []]
+
+
+def hub_links(hub, limit=200):
+    try:
+        d = api({"action": "query", "prop": "links", "titles": hub, "plnamespace": 0,
+                 "pllimit": limit})
+    except Exception:                              # noqa: BLE001
+        return []
+    pages = (d.get("query") or {}).get("pages") or []
+    if not pages:
+        return []
+    return [l["title"] for l in pages[0].get("links") or []]
+
+
+def candidates(state, limit=20):
+    """Titles to try, in order: the shelf first, then whatever the searches and hubs turn up.
+
+    A title tried on an earlier run is not retried, so a run always makes progress down the shelf
+    instead of re-checking the same dead ends. Clearing content/fuel/state.json re-opens them.
+    """
+    data = shelf()
+    tried = set((state or {}).get("tried") or {})
+    out = [t for t in data.get("shelf", []) if t not in tried]
+    if len(out) < limit:
+        for q in data.get("queries", []):
+            for t in search_titles(q, 8):
+                if t not in tried and t not in out:
+                    out.append(t)
+            if len(out) >= limit * 2:
+                break
+    if len(out) < limit:
+        story = re.compile(r"accident|mistake|discover|invent|serendip|chance|error", re.I)
+        for hub in data.get("hubs", []):
+            for t in hub_links(hub):
+                if t not in tried and t not in out and story.search(t):
+                    out.append(t)
+    return out[:limit]
