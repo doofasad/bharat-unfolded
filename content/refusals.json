@@ -1,4 +1,17 @@
 {
+ "09-broad-street-pump": {
+  "attempts": 1,
+  "first": "2026-12-24T09:40:27+05:30",
+  "history": [
+   {
+    "at": "2026-12-24T09:40:27+05:30",
+    "gate": "subject_facts",
+    "reason": "Seed does not document a change over time"
+   }
+  ],
+  "parked": true,
+  "seed_sha": "f01c136a6a43d7d1d4b8f8ddd1cdbf126d563adb4d7a00cfce7881466e67f461"
+ },
  "13-sardar-sarovar-dam": {
   "attempts": 1,
   "first": "2026-12-20T19:11:27+05:30",
