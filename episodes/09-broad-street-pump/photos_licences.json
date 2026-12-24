@@ -1,0 +1,46 @@
+[
+ {
+  "file": "Snow-cholera-map-1.jpg",
+  "quality": true,
+  "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Snow-cholera-map-1.jpg/1920px-Snow-cholera-map-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg",
+  "creator": "John Snow",
+  "licence": "Public domain",
+  "attribution": "John Snow (Public domain), Wikimedia Commons",
+  "downloaded_at": "2026-12-24T04:29:51Z",
+  "sha256": "35a0311b3767922538758f1e594d1c82305213e578f37775999f3450e3dba7c7"
+ },
+ {
+  "file": "Snow-cholera-map.jpg",
+  "quality": false,
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Snow-cholera-map.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Snow-cholera-map.jpg",
+  "creator": "after John Snow",
+  "licence": "Public domain",
+  "attribution": "after John Snow (Public domain), Wikimedia Commons",
+  "downloaded_at": "2026-12-24T04:29:57Z",
+  "sha256": "c10d87d6df28038bc24370c61c2b4f9625e2e5b12a075b9b1059f5d43a1adf57"
+ },
+ {
+  "file": "John Snow.jpg",
+  "quality": false,
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/John_Snow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:John_Snow.jpg",
+  "creator": "unknown (autotype, 1856)",
+  "licence": "Public domain",
+  "attribution": "unknown (autotype, 1856) (Public domain), Wikimedia Commons",
+  "downloaded_at": "2026-12-24T04:30:02Z",
+  "sha256": "e28659a8718b0a6af9e5837cdd081c9107ae3cf2b0c65e3a4c090ac6df3364dd"
+ },
+ {
+  "file": "Pump Handle - John Snow .jpg",
+  "quality": false,
+  "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Pump_Handle_-_John_Snow_.jpg/1920px-Pump_Handle_-_John_Snow_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "commons_page": "https://commons.wikimedia.org/wiki/File:Pump_Handle_-_John_Snow_.jpg",
+  "creator": "Jamzze",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Jamzze (CC BY-SA 4.0), Wikimedia Commons",
+  "downloaded_at": "2026-12-24T04:30:07Z",
+  "sha256": "03eb334f4faba97bb2466e6ccdd2e4dc2a18ed396d201dd068ba9ba170a5e2a9"
+ }
+]

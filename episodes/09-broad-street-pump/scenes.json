@@ -1,0 +1,118 @@
+[
+ {
+  "photo": "Pump Handle - John Snow .jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Jamzze (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "Snow-cholera-map.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: after John Snow (Public domain)"
+ },
+ {
+  "photo": "John Snow.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "Photo: unknown (autotype, 1856) (Public domain)",
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0458
+  ]
+ },
+ {
+  "photo": "Snow-cholera-map-1.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "Photo: John Snow (Public domain)"
+ },
+ {
+  "photo": "Pump Handle - John Snow .jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Jamzze (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "Snow-cholera-map.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: after John Snow (Public domain)"
+ },
+ {
+  "photo": "John Snow.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "Photo: unknown (autotype, 1856) (Public domain)",
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0458
+  ]
+ },
+ {
+  "photo": "Snow-cholera-map-1.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "Photo: John Snow (Public domain)"
+ }
+]
