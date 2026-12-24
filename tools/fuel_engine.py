@@ -488,6 +488,9 @@ def mark_used(root, slugs, why=None):
     because it was worked and rejected are different things, and the file could not tell them apart -
     so a batch that was never really tried looked exactly like a batch that had been. Every entry now
     carries its reason and the date, and the reason names the gate that refused it.
+
+    This is the pipeline's change, not the producer's: it was reverted by the 22:58 tarball because that
+    copy predates it. Keep it when folding back.
     """
     if not slugs:
         return
@@ -567,8 +570,15 @@ def main(argv):
         print("fuel: nothing new from the proposer; working the shelf to fill the buffer")
     for title in (named or FS.candidates(state, tries)):
         queue.append((title, None))
-    def checkpoint(title, proposed, spent=True):
+    def checkpoint(title, proposed, spent=True, note=None):
         """Write progress after every candidate: a killed run must not spend its whole batch."""
+        if note:
+            try:
+                with open(DISCARDS, "a", encoding="utf-8") as f:
+                    f.write(json.dumps({"candidate": title, "reason": note,
+                                        "at": now()}, ensure_ascii=False) + "\n")
+            except OSError:
+                pass
         save(STATE, state)
         if proposed and spent:
             mark_used(ROOT, [proposed["slug"]], {proposed["slug"]: "written"})
@@ -603,7 +613,7 @@ def main(argv):
             discards.append({"candidate": title, "reason": str(d)})
             state.setdefault("tried", {})[title] = today()
             print("  DISCARD: %s" % d)
-            checkpoint(title, proposed)
+            checkpoint(title, proposed, note=str(d))
             continue
         except Exception as e:                   # noqa: BLE001 - one bad candidate is not a failed run
             tries = int(state.setdefault("attempts", {}).get(title, 0)) + 1
