@@ -1,0 +1,82 @@
+{
+ "checked_at": "2026-12-24T14:44:31Z",
+ "spec_version": "2026-12-24.1",
+ "facts": [
+  {
+   "claim": "Work was stopped because the reservoir would displace families, and in 2000 the Supreme Court let it resume only at a lower height.",
+   "value": "",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sardar_Sarovar_Dam",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "Wikipedia",
+     "detail": "found: 2000"
+    },
+    {
+     "url": "https://news.bbc.co.uk/2/hi/south_asia/1026355.stm",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "BBC News",
+     "detail": "found: 2000"
+    }
+   ]
+  },
+  {
+   "claim": "The Supreme Court ordered Rs 60 lakh for each family displaced by raising the dam.",
+   "value": "60",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/after-56-years-gujarat-completes-sardar-sarovar-project/article19094460.ece",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "The Hindu",
+     "detail": "found: 60"
+    },
+    {
+     "url": "https://www.business-standard.com/article/pti-stories/nca-clears-final-raising-of-sardar-sarovar-dam-117061700595_1.html",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "Business Standard",
+     "detail": "found: 60"
+    }
+   ]
+  },
+  {
+   "claim": "Started in 1961, the dam only reached its full level of 138.68 metres in 2017, 56 years later.",
+   "value": "138.68",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://www.thehindu.com/news/national/other-states/after-56-years-gujarat-completes-sardar-sarovar-project/article19094460.ece",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "The Hindu",
+     "detail": "quote not found but figure is: 138.68 metres, 138.68"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sardar_Sarovar_Dam",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "Wikipedia",
+     "detail": "quote not found but figure is: 138.68"
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}
