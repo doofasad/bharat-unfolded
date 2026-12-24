@@ -1,0 +1,273 @@
+{
+ "angle_authoritative": false,
+ "arc": {
+  "before": {
+   "claim": "On 1 July 1905, Schreiber was demoted and replaced as deputy minister and chief engineer by Matthew J Butler.",
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "sources": [
+    {
+     "publisher": "University of Toronto/Université Laval",
+     "tier": "secondary",
+     "url": "https://www.biographi.ca/en/bio/schreiber_collingwood_14E.html"
+    },
+    {
+     "publisher": "",
+     "tier": "secondary",
+     "url": ""
+    }
+   ],
+   "toll": 0,
+   "year": 1905,
+   "year_derived": false
+  },
+  "cause": {
+   "claim": "At 5:31 p.m. on 29 August 1907, minutes away from quitting time, and after four years of construction, the south arm and part of the central section of the bridge collapsed into the St.",
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "sources": [
+    {
+     "publisher": "Ottawa Citizen",
+     "tier": "secondary",
+     "url": "https://ottawacitizen.com/news/world/the-five-worst-bridge-collapses-in-canadian-history"
+    },
+    {
+     "publisher": "Indiana University Press",
+     "tier": "secondary",
+     "url": "https://books.google.com/books?id=JjdRuG7xmlwC"
+    }
+   ],
+   "toll": 0,
+   "year": 1907,
+   "year_derived": false
+  },
+  "consequence": {
+   "claim": "Of the 86 workers on the bridge that day, 75 were killed and the rest were injured, making it the world's worst bridge construction disaster.",
+   "class": "lives lost",
+   "extent": "",
+   "magnitude": "75",
+   "sources": [
+    {
+     "publisher": "University of Toronto/Université Laval",
+     "tier": "secondary",
+     "url": "https://www.biographi.ca/en/bio/schreiber_collingwood_14E.html"
+    },
+    {
+     "publisher": "SE Dawson, by order of Parliament",
+     "tier": "secondary",
+     "url": "https://archive.org/details/reportandplansa01schngoog"
+    }
+   ],
+   "toll": 75,
+   "year": 1907,
+   "year_derived": true
+  },
+  "duration": "1905 to 1907, 2 years",
+  "y0": 1905,
+  "y1": 1907
+ },
+ "article": {
+  "page_candidates": [
+   "Quebec Bridge",
+   "Victoria Bridge (Montreal)",
+   "Honoré-Mercier Bridge",
+   "St. Lawrence River",
+   "Louis-Hippolyte-La Fontaine Bridge–Tunnel"
+  ],
+  "resolved_from": "the Quebec Bridge over the St. Lawrence River",
+  "revid": 1393056566,
+  "subject": "Quebec Bridge | Bharat Unfolded #Shorts",
+  "title": "Quebec Bridge",
+  "url": "https://en.wikipedia.org/wiki/Quebec_Bridge"
+ },
+ "facts": [
+  {
+   "claim": "Of the 86 workers on the bridge that day, 75 were killed and the rest were injured, making it the world's worst bridge construction disaster.",
+   "event_year": 1907,
+   "short": "",
+   "src1_publisher": "University of Toronto/Universit Laval",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://www.biographi.ca/en/bio/schreiber_collingwood_14E.html",
+   "src2_publisher": "SE Dawson, by order of Parliament",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://archive.org/details/reportandplansa01schngoog",
+   "unit": " workers",
+   "value": "86"
+  },
+  {
+   "claim": "Of these victims, 33 (some sources say 35) were Mohawk steelworkers from the Kahnawake reserve near Montreal; they were buried at Kahnawake under crosses made of steel beams.",
+   "event_year": 1907,
+   "short": "",
+   "src1_publisher": "SE Dawson, by order of Parliament",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://archive.org/details/reportandplansa01schngoog",
+   "src2_publisher": "The New York Times",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://timesmachine.nytimes.com/timesmachine/1919/08/25/103459362.pdf",
+   "unit": "",
+   "value": "33"
+  },
+  {
+   "claim": "Schreiber was assisted until 9 July 1903 by Department bridge engineer R.",
+   "event_year": 1903,
+   "short": "",
+   "src1_publisher": "University of Toronto/Universit Laval",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://www.biographi.ca/en/bio/schreiber_collingwood_14E.html",
+   "src2_publisher": "Legion: Canada's Military History Magazine",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://legionmagazine.com/a-bridge-with-two-tragedies/",
+   "unit": "",
+   "value": ""
+  }
+ ],
+ "gate_spec_version": "2026-12-24.1",
+ "media": {
+  "assets": {
+   "illustrations": [],
+   "photos": [
+    {
+     "author": "Quintin Soloviev",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:Pont_de_Qu%C3%A9bec_2026.jpg",
+     "file": "quebec_bridge_1.jpg",
+     "kind": "photo",
+     "licence": "CC BY 4.0",
+     "policy_url": "",
+     "publisher": "",
+     "subject": "Quebec Bridge over the ice-filled Saint Lawrence River at dusk, viewed from the transmissi"
+    },
+    {
+     "author": "Blanchardb.\nOriginal uploader was Blanchardb at en.wikipedia",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:Quebec_and_Pierre-Laporte_Bridges.jpg",
+     "file": "quebec_bridge_2.jpg",
+     "kind": "photo",
+     "licence": "CC BY 3.0",
+     "policy_url": "",
+     "publisher": "",
+     "subject": "Quebec and Pierre-Laporte Bridges, seen from the North end in winter."
+    },
+    {
+     "author": "User:Sébastien Savard",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:Pont_de_Qu%C3%A9bec_vu_du_Parc_aquarium_du_Qu%C3%A9bec.JPG",
+     "file": "quebec_bridge_3.jpg",
+     "kind": "photo",
+     "licence": "CC BY-SA 2.5",
+     "policy_url": "",
+     "publisher": "",
+     "subject": "Pont de Québec vu du Parc aquarium du Québec (ville de Québec, Québec, Canada); A view of "
+    }
+   ],
+   "videos": []
+  },
+  "count": 3,
+  "trail": [
+   {
+    "licence": "CC BY 4.0",
+    "provider": "photo",
+    "title": "File:Pont_de_Québec_2026.jpg"
+   },
+   {
+    "provider": "photo",
+    "refused": "403x303 is too small to fill a vertical frame (needs 1080 on the short side)",
+    "title": "File:Quebec_Bridge_Collapse_of_1907.jpg"
+   },
+   {
+    "provider": "photo",
+    "refused": "2142x402 is too small to fill a vertical frame (needs 1080 on the short side)",
+    "title": "File:Bridges_25.png"
+   },
+   {
+    "provider": "photo",
+    "refused": "643x459 is too small to fill a vertical frame (needs 1080 on the short side)",
+    "title": "File:Quebec_Bridge_Collapse.jpg"
+   },
+   {
+    "provider": "photo",
+    "refused": "450x685 is too small to fill a vertical frame (needs 1080 on the short side)",
+    "title": "File:Quebec_Bridge_Construction_1917.JPG"
+   },
+   {
+    "licence": "CC BY 3.0",
+    "provider": "photo",
+    "title": "File:Quebec_and_Pierre-Laporte_Bridges.jpg"
+   },
+   {
+    "licence": "CC BY-SA 2.5",
+    "provider": "photo",
+    "title": "File:Pont_de_Québec_vu_du_Parc_aquarium_du_Québec.JPG"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "author": "Quintin Soloviev",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Pont_de_Qu%C3%A9bec_2026.jpg",
+   "file": "quebec_bridge_1.jpg",
+   "licence": "CC BY 4.0",
+   "policy_url": "",
+   "publisher": "",
+   "subject": "Quebec Bridge over the ice-filled Saint Lawrence River at dusk, viewed from the transmissi"
+  },
+  {
+   "author": "Blanchardb.\nOriginal uploader was Blanchardb at en.wikipedia",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Quebec_and_Pierre-Laporte_Bridges.jpg",
+   "file": "quebec_bridge_2.jpg",
+   "licence": "CC BY 3.0",
+   "policy_url": "",
+   "publisher": "",
+   "subject": "Quebec and Pierre-Laporte Bridges, seen from the North end in winter."
+  },
+  {
+   "author": "User:Sébastien Savard",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Pont_de_Qu%C3%A9bec_vu_du_Parc_aquarium_du_Qu%C3%A9bec.JPG",
+   "file": "quebec_bridge_3.jpg",
+   "licence": "CC BY-SA 2.5",
+   "policy_url": "",
+   "publisher": "",
+   "subject": "Pont de Québec vu du Parc aquarium du Québec (ville de Québec, Québec, Canada); A view of "
+  }
+ ],
+ "proposed": {
+  "cause": "The stress sheets approved on 29 March 1904, 30 June 1904 and 25 May 1905 made up the bridge members from dead-load concentrations that the finished design's actual weights later showed to be far too low, and the necessary recomputation was never made.",
+  "cause_year": 1904,
+  "commons_note": "Wikimedia Commons holds CC0 photographs of the bridge's stone pier, steel portal and walkway and CC BY-SA photographs of Pont de Québec at Quebec City.",
+  "conflict": true,
+  "consequence": "On 29 August 1907 the lower chords of the anchor arm failed and the cantilever arm fell into the river, killing 75 of the workers on the bridge.",
+  "consequence_year": 1907,
+  "primary_source": "Report of the Royal Commission on the Collapse of the Quebec Bridge, Sessional Paper, Dominion of Canada, 1907-1908",
+  "slug": "quebec-bridge-collapse-1907",
+  "subject": "Collapse of the Quebec Bridge over the St. Lawrence River, 29 August 1907"
+ },
+ "register": {
+  "aliases": "Quebec Bridge",
+  "slug": "65-quebec-bridge",
+  "subject_type": "transport",
+  "title": "Quebec Bridge"
+ },
+ "row": {
+  "added_by": "fuel",
+  "added_on": "2026-12-24",
+  "angle": "Of the 86 workers on the bridge that day, 75 were killed and the rest were injured, making it the world's worst bridge construction disaster.",
+  "change_after": "Of the 86 workers on the bridge that day, 75 were killed and the rest were injured, making it the world's worst bridge construction disaster.",
+  "change_before": "On 1 July 1905, Schreiber was demoted and replaced as deputy minister and chief engineer by Matthew J Butler.",
+  "change_duration": "1905 to 1907, 2 years",
+  "pillar": "transport",
+  "slug": "65-quebec-bridge",
+  "stamp": "",
+  "status_deprecated_use_queue_json": "",
+  "title": "Quebec Bridge | Bharat Unfolded #Shorts",
+  "title_main": "Quebec Bridge",
+  "title_sub": "Transport, 1905"
+ },
+ "slug": "65-quebec-bridge",
+ "title_authoritative": false,
+ "written_at": "2026-12-24T22:56:01+05:30"
+}

@@ -1,0 +1,162 @@
+fuel: gate spec 2026-12-24.1 (vendored)
+fuel: 1 seed(s) in the buffer, target 30, target writer pr
+candidate: Collapse of the Quebec Bridge over the St. Lawrence River, 29 August 1907
+  resolved: 'Collapse of the Quebec Bridge over the St. Lawrence River, 29 August 1907' -> 'Quebec Bridge'
+  article: Quebec Bridge (11 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Quebec Bridge: 11 references checked, 10 facts carried by a primary or two independent publishers, 1 dated event(s) on one readable source
+  the sources do not carry the proposed cause; the sourced arc is used instead
+  CAUSE: At 5:31 p.m. on 29 August 1907, minutes away from quitting time, and after four years of construction, the south arm and part of the central section of the bridge collapsed into the St. [1907]
+  CONSEQUENCE: Of the 86 workers on the bridge that day, 75 were killed and the rest were injured, making it the world's worst bridge construction disaster. [1907, toll 75, extent -]
+SEED PREFLIGHT: PASS (3 photograph(s), 4 source(s) checked)
+  WROTE 65-quebec-bridge -> /home/runner/work/bharat-unfolded/bharat-unfolded/content/seeds/fuel/65-quebec-bridge.json + /home/runner/work/bharat-unfolded/bharat-unfolded/content/topics/65-quebec-bridge.json
+candidate: Triangle Shirtwaist Factory fire, New York City, 25 March 1911
+  resolved: 'Triangle Shirtwaist Factory fire, New York City, 25 March 1911' -> 'Triangle Shirtwaist Factory fire'
+  article: Triangle Shirtwaist Factory fire (66 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Triangle Shirtwaist Factory fire: 11 references checked, 24 facts carried by a primary or two independent publishers, 1 dated event(s) on one readable source
+  DISCARD: no sourced cause: the article has no dated physical act before the consequence that survived corroboration
+candidate: Halifax Explosion, 6 December 1917
+  resolved: 'Halifax Explosion, 6 December 1917' -> 'Halifax Explosion'
+  article: Halifax Explosion (18 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Halifax Explosion: 12 references checked, 8 facts carried by a primary or two independent publishers, 2 dated event(s) on one readable source
+  DISCARD: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+candidate: Loss of the de Havilland Comet G-ALYP near Elba, 10 January 1954
+  resolved: 'Loss of the de Havilland Comet G-ALYP near Elba, 10 January 1954' -> 'BOAC Flight 781'
+  article: BOAC Flight 781 (8 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  BOAC Flight 781: 8 references checked, 0 facts carried by a primary or two independent publishers, 0 dated event(s) on one readable source
+  DISCARD: no documented change over time: fewer than two dated events in the fact pack
+candidate: Turkish Airlines Flight 981 crash at Ermenonville, 3 March 1974
+  resolved: 'Turkish Airlines Flight 981 crash at Ermenonville, 3 March 1974' -> 'Turkish Airlines Flight 981'
+  article: Turkish Airlines Flight 981 (14 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Turkish Airlines Flight 981: 9 references checked, 5 facts carried by a primary or two independent publishers, 1 dated event(s) on one readable source
+  DISCARD: no sourced cause: the article has no dated physical act before the consequence that survived corroboration
+candidate: Love Canal chemical waste emergency, Niagara Falls, New York
+  unresolved: 'Love Canal chemical waste emergency, Niagara Falls, New York' found no Wikipedia page
+  UNPROCESSED: no Wikipedia page resolved for 'Love Canal chemical waste emergency, Niagara Falls, New York' (attempt 1, comes back next run)
+candidate: Three Mile Island Unit 2 accident, 28 March 1979
+  unresolved: 'Three Mile Island Unit 2 accident, 28 March 1979' found no Wikipedia page
+  UNPROCESSED: no Wikipedia page resolved for 'Three Mile Island Unit 2 accident' (attempt 1, comes back next run)
+candidate: Hyatt Regency walkway collapse, Kansas City, 17 July 1981
+  resolved: 'Hyatt Regency walkway collapse, Kansas City, 17 July 1981' -> 'Hyatt Regency walkway collapse'
+  article: Hyatt Regency walkway collapse (23 references)
+  commons: 0 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 0 usable asset(s) after every provider; the bar is 3
+candidate: Space Shuttle Challenger launch disaster, 28 January 1986
+  resolved: 'Space Shuttle Challenger launch disaster, 28 January 1986' -> 'Space Shuttle Challenger disaster'
+  article: Space Shuttle Challenger disaster (106 references)
+  commons: 3 usable photograph(s), 0 video, 1 API call(s)
+  Space Shuttle Challenger disaster: 12 references checked, 36 facts carried by a primary or two independent publishers, 5 dated event(s) on one readable source
+  DISCARD: no sourced cause: the article has no dated physical act before the consequence that survived corroboration
+candidate: Chernobyl Unit 4 reactor explosion, 26 April 1986
+  resolved: 'Chernobyl Unit 4 reactor explosion, 26 April 1986' -> 'Chernobyl Nuclear Power Plant'
+  DISCARD: duplicate of 52-kudankulam-nuclear-power-plant
+candidate: Piper Alpha oil platform disaster, 6 July 1988
+  resolved: 'Piper Alpha oil platform disaster, 6 July 1988' -> 'Piper Alpha'
+  article: Piper Alpha (50 references)
+  commons: 1 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 1 usable asset(s) after every provider; the bar is 3
+candidate: Air France Flight 4590 Concorde crash at Gonesse, 25 July 2000
+  resolved: 'Air France Flight 4590 Concorde crash at Gonesse, 25 July 2000' -> 'Air France Flight 4590'
+  article: Air France Flight 4590 (59 references)
+  commons: 2 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 2 usable asset(s) after every provider; the bar is 3
+candidate: Space Shuttle Columbia loss, 1 February 2003
+  unresolved: 'Space Shuttle Columbia loss, 1 February 2003' found no Wikipedia page
+  UNPROCESSED: no Wikipedia page resolved for 'Space Shuttle Columbia loss' (attempt 1, comes back next run)
+candidate: Collapse of the I-35W Mississippi River bridge, Minneapolis, 1 August 2007
+  resolved: 'Collapse of the I-35W Mississippi River bridge, Minneapolis, 1 August 2007' -> 'I-35W Mississippi River bridge'
+  article: I-35W Mississippi River bridge (47 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  I-35W Mississippi River bridge: 12 references checked, 70 facts carried by a primary or two independent publishers, 3 dated event(s) on one readable source
+  DISCARD: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+candidate: Deepwater Horizon blowout and Gulf oil spill, 20 April 2010
+  resolved: 'Deepwater Horizon blowout and Gulf oil spill, 20 April 2010' -> 'Deepwater Horizon'
+  article: Deepwater Horizon (21 references)
+  commons: 2 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 2 usable asset(s) after every provider; the bar is 3
+candidate: Fukushima Daiichi nuclear accident, 11 March 2011
+  resolved: 'Fukushima Daiichi nuclear accident, 11 March 2011' -> 'Fukushima nuclear accident'
+  article: Fukushima nuclear accident (131 references)
+  UNPROCESSED: timed out on its slice, comes back next run
+candidate: Rana Plaza building collapse, Savar, Bangladesh, 24 April 2013
+  resolved: 'Rana Plaza building collapse, Savar, Bangladesh, 24 April 2013' -> 'Rana Plaza collapse'
+  article: Rana Plaza collapse (81 references)
+  commons: 1 usable photograph(s), 0 video, 1 API call(s)
+  DISCARD: only 1 usable asset(s) after every provider; the bar is 3
+candidate: Flint drinking water crisis, Michigan, 2014-2015
+  resolved: 'Flint drinking water crisis, Michigan, 2014-2015' -> 'Flint water crisis'
+  article: Flint water crisis (380 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  targeted search found a second publisher for 20: whitehouse.gov
+  Flint water crisis: 11 references checked, 80 facts carried by a primary or two independent publishers, 28 dated event(s) on one readable source
+  DISCARD: no before-state: nothing the article dates earlier than the cause describes how things stood
+candidate: Collapse of FIU pedestrian bridge over SW 8th Street, Miami, 15 March 2018
+  resolved: 'Collapse of FIU pedestrian bridge over SW 8th Street, Miami, 15 March 2018' -> 'Florida International University pedestrian bridge collapse'
+  article: Florida International University pedestrian bridge collapse (52 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  targeted search found a second publisher for 2019: Fox Business
+  Florida International University pedestrian bridge collapse: 12 references checked, 24 facts carried by a primary or two independent publishers, 1 dated event(s) on one readable source
+  DISCARD: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+candidate: Boeing 737 MAX crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302
+  resolved: 'Boeing 737 MAX crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302' -> 'Boeing 737 MAX'
+  article: Boeing 737 MAX (210 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  targeted search found a second publisher for 787: The Air Current
+  Boeing 737 MAX: 9 references checked, 123 facts carried by a primary or two independent publishers, 31 dated event(s) on one readable source
+  the sources do not carry the proposed cause; the sourced arc is used instead
+  CAUSE: The last pre-suspension fuselages entered final assembly in early January 2020. [2020]
+  CONSEQUENCE: The 737 MAX was grounded after two fatal crashes, Lion Air Flight 610 on October 29, 2018, and Ethiopian Airlines Flight 302 on March 10, 2019, in which a total of 346 died. [2020, toll 346, extent -]
+SEED PREFLIGHT: PASS (3 photograph(s), 3 source(s) checked)
+  WROTE 66-boeing-737-max -> /home/runner/work/bharat-unfolded/bharat-unfolded/content/seeds/fuel/66-boeing-737-max.json + /home/runner/work/bharat-unfolded/bharat-unfolded/content/topics/66-boeing-737-max.json
+candidate: Ignaz Semmelweis
+  resolved: 'Ignaz Semmelweis' -> 'Ignaz Semmelweis'
+  DISCARD: only 7 references on the article
+candidate: Helicobacter pylori
+  resolved: 'Helicobacter pylori' -> 'Helicobacter pylori'
+  article: Helicobacter pylori (21 references)
+  UNPROCESSED: timed out on its slice, comes back next run
+candidate: Itai-itai disease
+  resolved: 'Itai-itai disease' -> 'Itai-itai disease'
+  article: Itai-itai disease (2 references)
+  commons: 1 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 1 usable asset(s) after every provider; the bar is 3
+candidate: Chicago Fire
+  resolved: 'Chicago Fire' -> 'Chicago Fire FC'
+  article: Chicago Fire FC (90 references)
+  UNPROCESSED: timed out on its slice, comes back next run
+candidate: Kegworth air disaster
+  resolved: 'Kegworth air disaster' -> 'Kegworth air disaster'
+  article: Kegworth air disaster (5 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Kegworth air disaster: 5 references checked, 0 facts carried by a primary or two independent publishers, 1 dated event(s) on one readable source
+  DISCARD: no documented change over time: fewer than two dated events in the fact pack
+fuel: wrote 2, discarded 23
+fuel: rejected this run:
+  - Triangle Shirtwaist Factory fire, New York City, 25 March 1911: no sourced cause: the article has no dated physical act before the consequence that survived corroboration
+  - Halifax Explosion, 6 December 1917: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+  - Loss of the de Havilland Comet G-ALYP near Elba, 10 January 1954: no documented change over time: fewer than two dated events in the fact pack
+  - Turkish Airlines Flight 981 crash at Ermenonville, 3 March 1974: no sourced cause: the article has no dated physical act before the consequence that survived corroboration
+  - Love Canal chemical waste emergency, Niagara Falls, New York: unresolved: no Wikipedia page resolved for 'Love Canal chemical waste emergency, Niagara Falls, New York'
+  - Three Mile Island Unit 2 accident, 28 March 1979: unresolved: no Wikipedia page resolved for 'Three Mile Island Unit 2 accident'
+  - Hyatt Regency walkway collapse, Kansas City, 17 July 1981: only 0 usable asset(s) after every provider; the bar is 3
+  - Space Shuttle Challenger launch disaster, 28 January 1986: no sourced cause: the article has no dated physical act before the consequence that survived corroboration
+  - Chernobyl Unit 4 reactor explosion, 26 April 1986: duplicate of 52-kudankulam-nuclear-power-plant
+  - Piper Alpha oil platform disaster, 6 July 1988: only 1 usable asset(s) after every provider; the bar is 3
+  - Air France Flight 4590 Concorde crash at Gonesse, 25 July 2000: only 2 usable asset(s) after every provider; the bar is 3
+  - Space Shuttle Columbia loss, 1 February 2003: unresolved: no Wikipedia page resolved for 'Space Shuttle Columbia loss'
+  - Collapse of the I-35W Mississippi River bridge, Minneapolis, 1 August 2007: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+  - Deepwater Horizon blowout and Gulf oil spill, 20 April 2010: only 2 usable asset(s) after every provider; the bar is 3
+  - Fukushima Daiichi nuclear accident, 11 March 2011: timed out on its slice
+  - Rana Plaza building collapse, Savar, Bangladesh, 24 April 2013: only 1 usable asset(s) after every provider; the bar is 3
+  - Flint drinking water crisis, Michigan, 2014-2015: no before-state: nothing the article dates earlier than the cause describes how things stood
+  - Collapse of FIU pedestrian bridge over SW 8th Street, Miami, 15 March 2018: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+  - Ignaz Semmelweis: only 7 references on the article
+  - Helicobacter pylori: timed out on its slice
+  - Itai-itai disease: only 1 usable asset(s) after every provider; the bar is 3
+  - Chicago Fire: timed out on its slice
+  - Kegworth air disaster: no documented change over time: fewer than two dated events in the fact pack
+fuel: top reason: only N usable asset(s) after every provider; the bar is N (6)

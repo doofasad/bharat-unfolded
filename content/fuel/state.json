@@ -1,10 +1,18 @@
 {
- "hook_index": 0,
- "last_result": {
-  "discarded": 25,
-  "written": []
+ "attempts": {
+  "Love Canal chemical waste emergency, Niagara Falls, New York": 1,
+  "Space Shuttle Columbia loss, 1 February 2003": 1,
+  "Three Mile Island Unit 2 accident, 28 March 1979": 1
  },
- "last_run": "2026-12-24T22:29:27+05:30",
+ "hook_index": 2,
+ "last_result": {
+  "discarded": 23,
+  "written": [
+   "65-quebec-bridge",
+   "66-boeing-737-max"
+  ]
+ },
+ "last_run": "2026-12-24T23:10:28+05:30",
  "tried": {
   "Air France Flight 4590 Concorde crash at Gonesse, 25 July 2000": "2026-12-24",
   "Boeing 737 MAX crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302": "2026-12-24",
@@ -19,6 +27,9 @@
   "Fukushima Daiichi nuclear accident, 11 March 2011": "2026-12-24",
   "Halifax Explosion, 6 December 1917": "2026-12-24",
   "Hyatt Regency walkway collapse, Kansas City, 17 July 1981": "2026-12-24",
+  "Ignaz Semmelweis": "2026-12-24",
+  "Itai-itai disease": "2026-12-24",
+  "Kegworth air disaster": "2026-12-24",
   "Knickerbocker Theatre roof collapse": "2026-12-24",
   "Loss of the de Havilland Comet G-ALYP near Elba, 10 January 1954": "2026-12-24",
   "Love Canal chemical waste emergency, Niagara Falls, New York": "2026-12-24",

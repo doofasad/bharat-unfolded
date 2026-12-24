@@ -1,0 +1,308 @@
+{
+ "angle_authoritative": false,
+ "arc": {
+  "before": {
+   "claim": "From mid-April 2019, Boeing announced that it was temporarily cutting production of the 737 aircraft from 52 per month to 42 amid the 737 MAX groundings.",
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "sources": [
+    {
+     "publisher": "NBC News",
+     "tier": "secondary",
+     "url": "https://www.nbcnews.com/id/wbna41517601"
+    },
+    {
+     "publisher": "Leeham News",
+     "tier": "secondary",
+     "url": "https://leehamnews.com/2019/10/07/pontifications-muilenburgs-departure-wouldnt-go-far-enough/"
+    }
+   ],
+   "toll": 0,
+   "year": 2019,
+   "year_derived": false
+  },
+  "cause": {
+   "claim": "The last pre-suspension fuselages entered final assembly in early January 2020.",
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "sources": [
+    {
+     "publisher": "NBC News",
+     "tier": "secondary",
+     "url": "https://www.nbcnews.com/id/wbna41517601"
+    },
+    {
+     "publisher": "Leeham News",
+     "tier": "secondary",
+     "url": "https://leehamnews.com/2019/10/07/pontifications-muilenburgs-departure-wouldnt-go-far-enough/"
+    }
+   ],
+   "toll": 0,
+   "year": 2020,
+   "year_derived": false
+  },
+  "consequence": {
+   "claim": "The 737 MAX was grounded after two fatal crashes, Lion Air Flight 610 on October 29, 2018, and Ethiopian Airlines Flight 302 on March 10, 2019, in which a total of 346 died.",
+   "class": "lives lost",
+   "extent": "",
+   "magnitude": "346",
+   "sources": [
+    {
+     "publisher": "NBC News",
+     "tier": "secondary",
+     "url": "https://www.nbcnews.com/id/wbna41517601"
+    },
+    {
+     "publisher": "Leeham News",
+     "tier": "secondary",
+     "url": "https://leehamnews.com/2019/10/07/pontifications-muilenburgs-departure-wouldnt-go-far-enough/"
+    }
+   ],
+   "toll": 346,
+   "year": 2020,
+   "year_derived": true
+  },
+  "duration": "2019 to 2020, 1 years",
+  "y0": 2019,
+  "y1": 2020
+ },
+ "article": {
+  "page_candidates": [
+   "Boeing 737 MAX",
+   "Lion Air Flight 610",
+   "Ethiopian Airlines Flight 302",
+   "Ukraine International Airlines Flight 752",
+   "Boeing 737"
+  ],
+  "resolved_from": "Boeing 737 MAX crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302",
+  "revid": 1392248069,
+  "subject": "Boeing 737 MAX | Bharat Unfolded #Shorts",
+  "title": "Boeing 737 MAX",
+  "url": "https://en.wikipedia.org/wiki/Boeing_737_MAX"
+ },
+ "facts": [
+  {
+   "claim": "The 737 MAX was grounded after two fatal crashes, Lion Air Flight 610 on October 29, 2018, and Ethiopian Airlines Flight 302 on March 10, 2019, in which a total of 346 died.",
+   "event_year": 2020,
+   "short": "",
+   "src1_publisher": "NBC News",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://www.nbcnews.com/id/wbna41517601",
+   "src2_publisher": "Leeham News",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://leehamnews.com/2019/10/07/pontifications-muilenburgs-departure-wouldnt-go-far-enough/",
+   "unit": "",
+   "value": "737"
+  },
+  {
+   "claim": "From mid-April 2019, Boeing announced that it was temporarily cutting production of the 737 aircraft from 52 per month to 42 amid the 737 MAX groundings.",
+   "event_year": 2019,
+   "short": "",
+   "src1_publisher": "NBC News",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://www.nbcnews.com/id/wbna41517601",
+   "src2_publisher": "Leeham News",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://leehamnews.com/2019/10/07/pontifications-muilenburgs-departure-wouldnt-go-far-enough/",
+   "unit": "",
+   "value": "737"
+  },
+  {
+   "claim": "In November 2022, Boeing announced expected delays to the certification of the MAX 7 and MAX 10, then expected in early 2023 and early 2024 respectively.",
+   "event_year": 2022,
+   "short": "",
+   "src1_publisher": "NBC News",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://www.nbcnews.com/id/wbna41517601",
+   "src2_publisher": "Leeham News",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://leehamnews.com/2019/10/07/pontifications-muilenburgs-departure-wouldnt-go-far-enough/",
+   "unit": "",
+   "value": "7"
+  },
+  {
+   "claim": "In 2022, Southwest announced that it would take early delivery of its MAX 8 orders to make up for the delay of the MAX 7.",
+   "event_year": 2022,
+   "short": "",
+   "src1_publisher": "NBC News",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://www.nbcnews.com/id/wbna41517601",
+   "src2_publisher": "Leeham News",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://leehamnews.com/2019/10/07/pontifications-muilenburgs-departure-wouldnt-go-far-enough/",
+   "unit": "",
+   "value": "8"
+  },
+  {
+   "claim": "In September 2021, Ryanair failed to reach an agreement with Boeing over an order of MAX 10s, citing cost as a primary concern.",
+   "event_year": 2021,
+   "short": "",
+   "src1_publisher": "NBC News",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://www.nbcnews.com/id/wbna41517601",
+   "src2_publisher": "CAPA Centre for Aviation",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://centreforaviation.com/insights/analysis/most-airlines-taking-cautious-approach-to-next-gen-aircraft-49535",
+   "unit": "",
+   "value": "10"
+  },
+  {
+   "claim": "In March 2010, the estimated cost to re-engine the 737, according to Mike Bair, Boeing Commercial Airplanes' vice president of business strategy and marketing, would be , including the CFM engine development.",
+   "event_year": 2010,
+   "short": "",
+   "src1_publisher": "Leeham News",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://leehamnews.com/2019/10/07/pontifications-muilenburgs-departure-wouldnt-go-far-enough/",
+   "src2_publisher": "NBC News",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://www.nbcnews.com/id/wbna41517601",
+   "unit": "",
+   "value": "737"
+  }
+ ],
+ "gate_spec_version": "2026-12-24.1",
+ "media": {
+  "assets": {
+   "illustrations": [],
+   "photos": [
+    {
+     "author": "KirkXWB",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:Alaska_737_Max_9.jpg",
+     "file": "boeing_737_max_1.jpg",
+     "kind": "photo",
+     "licence": "CC BY-SA 4.0",
+     "policy_url": "",
+     "publisher": "",
+     "subject": "Alaska Airlines Boeing 737 MAX 9, registered N960AK, over Seattle-Tacoma Int'l Airport."
+    },
+    {
+     "author": "Aka The Beav from Seattle, Washington",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:Boeing_737_MAX_(23514088802).jpg",
+     "file": "boeing_737_max_2.jpg",
+     "kind": "photo",
+     "licence": "CC BY 2.0",
+     "policy_url": "",
+     "publisher": "",
+     "subject": "Boeing 737 MAX roll-out"
+    },
+    {
+     "author": "Md Shaifuzzaman Ayon",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:9M-LRF_-_Boeing_737-8_MAX_-_Batik_Air_Malaysia_-_42994_-_VGHS.jpg",
+     "file": "boeing_737_max_3.jpg",
+     "kind": "photo",
+     "licence": "CC BY-SA 4.0",
+     "policy_url": "",
+     "publisher": "",
+     "subject": "9M-LRF | Boeing 737-8 MAX | Batik Air Malaysia | 42994 | VGHS."
+    }
+   ],
+   "videos": []
+  },
+  "count": 3,
+  "trail": [
+   {
+    "provider": "photo",
+    "refused": "2000x545 is too small to fill a vertical frame (needs 1080 on the short side)",
+    "title": "File:737_MAX_logo.png"
+   },
+   {
+    "licence": "CC BY-SA 4.0",
+    "provider": "photo",
+    "title": "File:Alaska_737_Max_9.jpg"
+   },
+   {
+    "provider": "photo",
+    "refused": "1290x393 is too small to fill a vertical frame (needs 1080 on the short side)",
+    "title": "File:737MAX_ILA_2012.png"
+   },
+   {
+    "licence": "CC BY 2.0",
+    "provider": "photo",
+    "title": "File:Boeing_737_MAX_(23514088802).jpg"
+   },
+   {
+    "licence": "CC BY-SA 4.0",
+    "provider": "photo",
+    "title": "File:9M-LRF_-_Boeing_737-8_MAX_-_Batik_Air_Malaysia_-_42994_-_VGHS.jpg"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "author": "KirkXWB",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Alaska_737_Max_9.jpg",
+   "file": "boeing_737_max_1.jpg",
+   "licence": "CC BY-SA 4.0",
+   "policy_url": "",
+   "publisher": "",
+   "subject": "Alaska Airlines Boeing 737 MAX 9, registered N960AK, over Seattle-Tacoma Int'l Airport."
+  },
+  {
+   "author": "Aka The Beav from Seattle, Washington",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Boeing_737_MAX_(23514088802).jpg",
+   "file": "boeing_737_max_2.jpg",
+   "licence": "CC BY 2.0",
+   "policy_url": "",
+   "publisher": "",
+   "subject": "Boeing 737 MAX roll-out"
+  },
+  {
+   "author": "Md Shaifuzzaman Ayon",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:9M-LRF_-_Boeing_737-8_MAX_-_Batik_Air_Malaysia_-_42994_-_VGHS.jpg",
+   "file": "boeing_737_max_3.jpg",
+   "licence": "CC BY-SA 4.0",
+   "policy_url": "",
+   "publisher": "",
+   "subject": "9M-LRF | Boeing 737-8 MAX | Batik Air Malaysia | 42994 | VGHS."
+  }
+ ],
+ "proposed": {
+  "cause": "MCAS was designed to use input from a single angle-of-attack sensor only, so when the Lion Air sensor replaced on 28 October 2018 carried an undetected 21-degree bias, the system repeatedly pushed the nose down on false readings.",
+  "cause_year": 2018,
+  "commons_note": "Wikimedia Commons holds CC BY-SA photographs of grounded Boeing 737 MAX aircraft, including aircraft parked near Boeing Field in April 2019.",
+  "conflict": true,
+  "consequence": "Lion Air Flight 610 crashed on 29 October 2018 and Ethiopian Airlines Flight 302 crashed on 10 March 2019 with the same fault, killing 346 people in all.",
+  "consequence_year": 2019,
+  "primary_source": "KNKT.18.10.35.04, Final Report on Lion Air JT610, National Transportation Safety Committee of Indonesia, 2019, and National Transportation Safety Board press release of 26 September 2019 recording 346 deaths in the two accidents",
+  "slug": "boeing-737-max-mcas-2018-2019",
+  "subject": "Boeing 737 MAX crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302"
+ },
+ "register": {
+  "aliases": "Boeing 737 MAX",
+  "slug": "66-boeing-737-max",
+  "subject_type": "transport",
+  "title": "Boeing 737 MAX"
+ },
+ "row": {
+  "added_by": "fuel",
+  "added_on": "2026-12-24",
+  "angle": "The 737 MAX was grounded after two fatal crashes, Lion Air Flight 610 on October 29, 2018, and Ethiopian Airlines Flight 302 on March 10, 2019, in which a total of 346 died.",
+  "change_after": "The 737 MAX was grounded after two fatal crashes, Lion Air Flight 610 on October 29, 2018, and Ethiopian Airlines Flight 302 on March 10, 2019, in which a total of 346 died.",
+  "change_before": "From mid-April 2019, Boeing announced that it was temporarily cutting production of the 737 aircraft from 52 per month to 42 amid the 737 MAX groundings.",
+  "change_duration": "2019 to 2020, 1 years",
+  "pillar": "transport",
+  "slug": "66-boeing-737-max",
+  "stamp": "",
+  "status_deprecated_use_queue_json": "",
+  "title": "Boeing 737 MAX | Bharat Unfolded #Shorts",
+  "title_main": "Boeing 737 MAX",
+  "title_sub": "Transport, 2019"
+ },
+ "slug": "66-boeing-737-max",
+ "title_authoritative": false,
+ "written_at": "2026-12-24T23:07:15+05:30"
+}
