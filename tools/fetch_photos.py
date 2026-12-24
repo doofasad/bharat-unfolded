@@ -15,7 +15,44 @@ from commons_api import ALLOW, MIN_SHORT_SIDE, UA, THUMB, api, is_quality  # noq
 
 
 bad = []; rec = []
+import media_provider                                    # noqa: E402  the seam for a second source
 for ph in meta["photos"]:
+    # A record that names a provider other than Commons is resolved through the seam: the provider
+    # searches, media_provider.accept() applies the bar, and the licence recorded is the one the
+    # provider's own record states. A Commons record keeps the path it always had.
+    if (ph.get("provider") or "commons").lower() != "commons":
+        try:
+            mod = media_provider.load(ph.get("provider"))
+            cands = mod.search(ph.get("query") or ph.get("file", ""), media_provider.MIN_SHORT_SIDE)
+        except media_provider.ProviderUnavailable as e:
+            print("FAIL: %s unavailable (%s); retry the episode" % (ph.get("provider"), e), file=sys.stderr)
+            sys.exit(75)
+        except media_provider.ProviderRefused as e:
+            bad.append("%s: %s" % (ph["file"], e)); continue
+        chosen = None
+        for cand in cands:
+            why = media_provider.accept(cand)
+            if why:
+                print("note: %s candidate %s refused: %s" % (ph.get("provider"), cand.get("id"), why))
+                continue
+            chosen = cand; break
+        if not chosen:
+            bad.append("%s: %s returned nothing that passes the bar" % (ph["file"], ph.get("provider")))
+            continue
+        dest = os.path.join(out, ph["file"])
+        try:
+            mod.fetch(chosen, dest)
+        except media_provider.ProviderUnavailable as e:
+            print("FAIL: %s could not deliver %s (%s); retry the episode" % (ph.get("provider"), ph["file"], e), file=sys.stderr)
+            sys.exit(75)
+        except media_provider.ProviderRefused as e:
+            bad.append("%s: %s" % (ph["file"], e)); continue
+        lic, lic_url, credit = mod.licence_of(chosen)
+        rec.append({"file": ph["file"], "provider": ph.get("provider"), "licence": lic,
+                    "licence_url": lic_url, "attribution": credit, "page": chosen.get("page_url", ""),
+                    "id": chosen.get("id", "")})
+        print("ok %s %s (%s)" % (ph["file"], lic, ph.get("provider")))
+        continue
     time.sleep(5)
     page = ph.get("page")
     if not page: bad.append(f"{ph['file']}: no Commons page"); continue
