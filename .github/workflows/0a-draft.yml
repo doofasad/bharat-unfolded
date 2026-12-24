@@ -30,10 +30,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   draft:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/proof/')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
+      PROOF: "1"
       NOTION_PAGE_ID: 4327b83d-09cc-8148-bb96-d39e11ecf932
       NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
     steps:
@@ -73,7 +74,7 @@ jobs:
           # checkout where the subject is still open.
           if [ -n "$(git status --porcelain -- content/queue.json content/refusals.json)" ]; then
             git add content/queue.json content/refusals.json
-            bash tools/persist_git.sh 'seeds: park the subjects that cannot compile' \
+            [ "${PROOF:-0}" = 1 ] || bash tools/persist_git.sh 'seeds: park the subjects that cannot compile' \
               || echo 'Seed park not pushed this run; the next pick recomputes it.' >> "$GITHUB_STEP_SUMMARY"
           fi
           rc=0
@@ -110,10 +111,10 @@ jobs:
           if [ "$rc" -ne 0 ]; then
             WHY="$(printf '%s\n' "$OUT" | grep -m1 '^FAIL:' | sed 's/^FAIL: *//')"
             [ -n "$WHY" ] || WHY="the seed packet does not survive its preflight"
-            python3 tools/episode_state.py block "$EP" "$WHY" proposed || true
+            [ "${PROOF:-0}" = 1 ] || python3 tools/episode_state.py block "$EP" "$WHY" proposed || true
             if [ -n "$(git status --porcelain -- content/queue.json)" ]; then
               git add content/queue.json
-              bash tools/persist_git.sh 'seeds: block a subject that fails the preflight' \
+              [ "${PROOF:-0}" = 1 ] || bash tools/persist_git.sh 'seeds: block a subject that fails the preflight' \
                 || echo 'Preflight block not pushed this run.' >> "$GITHUB_STEP_SUMMARY"
             fi
             echo "episode=" >> "$GITHUB_OUTPUT"
@@ -188,7 +189,7 @@ jobs:
             0) ;;
             *) exit "$rc" ;;
           esac
-          bash tools/checkpoint.sh "$EP" written
+          [ "${PROOF:-0}" = 1 ] || bash tools/checkpoint.sh "$EP" written
       - name: Review, validate sources and fetch photos
         id: review
         continue-on-error: true
@@ -231,7 +232,7 @@ jobs:
           done
           # Sources and photographs were checked before the writer ran; nothing to redo here.
           # The accepted rewrite, if any, is what the reviewed SHA binds.
-          bash tools/checkpoint.sh "$EP" reviewed
+          [ "${PROOF:-0}" = 1 ] || bash tools/checkpoint.sh "$EP" reviewed
       - name: Shadow run of the taste generator and critic beside the reviewer
         # The owner asked for the old reviewer and the new critic to run side by side for the next
         # few episodes and both verdicts logged, so the places they disagree are visible before the
@@ -279,7 +280,7 @@ jobs:
               # subject, so the run goes red and the subject is retried on the next fire.
               REASON='No writer produced a script: quota, a refusal, or a reply that was not a script. Not a script rejection; the subject is retried.'
               printf '%s\n' "$REASON" >> "$GITHUB_STEP_SUMMARY"
-              python3 tools/notify_line.py --status failed --dir "$EP" --reason "$REASON"
+              [ "${PROOF:-0}" = 1 ] || python3 tools/notify_line.py --status failed --dir "$EP" --reason "$REASON"
               exit 1 ;;
             stale_spec)
               printf '%s\n' "Seed built against another spec version; no attempt counted, nothing parked." >> "$GITHUB_STEP_SUMMARY"
@@ -301,15 +302,15 @@ jobs:
           RESULT=$(python3 tools/refusals.py record --slug "$(basename "$EP")" --gate "$GATE" --reason "$REASON")
           printf '%s\n' "$RESULT" | tee -a "$GITHUB_STEP_SUMMARY"
           if printf '%s' "$RESULT" | grep -q '^parked'; then
-            python3 tools/episode_state.py block "$EP" "$REASON" "$STOP"
+            [ "${PROOF:-0}" = 1 ] || python3 tools/episode_state.py block "$EP" "$REASON" "$STOP"
             git add content/queue.json content/refusals.json
-            bash tools/persist_git.sh "blocked: $EP at $GATE"
-            python3 tools/notify_line.py --status failed --dir "$EP" --reason "$REASON"
-            python3 tools/timeline_notion.py || echo 'Dashboard refresh pending; queue is the source of truth.' >> "$GITHUB_STEP_SUMMARY"
+            [ "${PROOF:-0}" = 1 ] || bash tools/persist_git.sh "blocked: $EP at $GATE"
+            [ "${PROOF:-0}" = 1 ] || python3 tools/notify_line.py --status failed --dir "$EP" --reason "$REASON"
+            [ "${PROOF:-0}" = 1 ] || python3 tools/timeline_notion.py || echo 'Dashboard refresh pending; queue is the source of truth.' >> "$GITHUB_STEP_SUMMARY"
           else
             ATT=$(printf '%s' "$RESULT" | sed -n 's/^attempt \([0-9]*\) of.*/\1/p')
             git add content/refusals.json
-            bash tools/persist_git.sh "refused: $EP at $GATE, attempt ${ATT:-?} of 3" \
+            [ "${PROOF:-0}" = 1 ] || bash tools/persist_git.sh "refused: $EP at $GATE, attempt ${ATT:-?} of 3" \
               || echo 'Refusal count not pushed this run; the next failure starts from the old count.' >> "$GITHUB_STEP_SUMMARY"
-            python3 tools/notify_line.py --status retry --dir "$EP" --attempt "${ATT:-1}" --max 3 --reason "$REASON"
+            [ "${PROOF:-0}" = 1 ] || python3 tools/notify_line.py --status retry --dir "$EP" --attempt "${ATT:-1}" --max 3 --reason "$REASON"
           fi
