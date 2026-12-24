@@ -955,6 +955,15 @@
    "approved_script_sha256": "49306499812eeb3ce0603b31d3ee740bfdafa73d9c84285975f41ac4de0c16ca",
    "posted_at": "2026-12-24T18:37:13+05:30",
    "video_url": "https://youtu.be/XoF1TNICMto"
+  },
+  {
+   "dir": "episodes/64-thalidomide",
+   "title": "Thalidomide",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2026-12-24T21:25:58+05:30"
+   },
+   "awaiting_title": true
   }
  ]
 }
