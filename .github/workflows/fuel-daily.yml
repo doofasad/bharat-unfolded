@@ -46,6 +46,12 @@ jobs:
       - name: dependencies
         run: pip install --quiet pillow numpy
 
+      - name: The engine still has the pipeline's changes
+        # The engine is written elsewhere and arrives as a tarball. Twice it arrived with the used-list
+        # reasons reverted, because the copy it was cut from predated them. This fails instead of
+        # letting that pass silently.
+        run: python3 tools/fuel_engine_selftest.py
+
       - name: work the candidates and the shelf
         id: fuel
         run: |

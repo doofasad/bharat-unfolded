@@ -272,20 +272,100 @@ def usable_state(f):
     return True
 
 
-def arc(facts):
+WARNING = re.compile(r"\b(warned|warnings?|wrote (?:repeatedly|again|to)|raised (?:concerns?|"
+                     r"objections?)|concerns? (?:were|was) raised|complained|alerted|flagged|"
+                     r"protested|objected|recommended|advised|pointed out|requested (?:that|"
+                     r"changes?)|urged|insisted|cabled|telegraphed)\b", re.I)
+IGNORED = re.compile(r"\b(ignored|dismissed|not passed on|never passed|failed to (?:act|forward|"
+                     r"inform|report|stop)|did not act|took no action|\bminor\b|no cause for "
+                     r"concern|overruled|rejected|brushed (?:off|aside)|disregarded|unheeded|"
+                     r"downplayed|paid no attention)\b", re.I)
+ADMIN = re.compile(r"\b(demoted|replaced as|appointed|promoted|resigned|elected|hired|laid off|"
+                   r"cut production|production cut|purchased|acquired|sold|merged|renamed|"
+                   r"reorganized|restructured|takeover|bought|compensated|settled)\b", re.I)
+CONDITION = re.compile(r"\b(design|load|weight|span|crew|staffing|capacity|condition|structure|"
+                       r"structural|material|steel|rivets?|concrete|training|pressure|valve|"
+                       r"system|plan|schedule|budget|inspection|maintenance|standard|procedure|"
+                       r"permit|licence|license|supervision|safety|weather|temperature|wind|rain|"
+                       r"water|soil|foundation|pipe|tank|reactor|seal|weld|bolts?|gusset|foam|"
+                       r"insulation|alarm|backup|corrosion|treated|untreated|flow|sandwich|"
+                       r"traffic|speed|height|depth|stock|supply|reserve)\b", re.I)
+STOP = set("""the and for with from that this were was had has have are been being into onto over
+under after before during while when where which who whom whose their there these those they them
+its not but also than then more most less least about above below between through against
+said says would could should will shall may might must can did does done made make makes""".split())
+
+
+def _words(text):
+    return set(w.lower() for w in re.findall(r"[A-Za-z][A-Za-z-]{3,}", text or "")
+               if w.lower() not in STOP)
+
+
+def anchored(fact, after, subject):
+    """Does the cause share the subject with the consequence it is supposed to explain?"""
+    here = _words(fact["claim"])
+    there = _words(after["claim"]) | _words(subject or "")
+    return bool(here & there)
+
+
+def same_event(a, b):
+    """Two sentences about the same event: one cannot be the cause of the other."""
+    wa, wb = _words(a["claim"]), _words(b["claim"])
+    if not wa or not wb:
+        return False
+    return len(wa & wb) / float(min(len(wa), len(wb))) >= 0.5
+
+
+def warning_pair(rest, after, subject):
+    """The shape this channel is made of: someone warned, and the warning was not acted on.
+
+    Returns (warning_fact, failure_fact) or None. The failure is the cause; the warning is kept
+    beside it, because the story is the pair and not either sentence alone.
+    """
+    warned = [f for f in rest if WARNING.search(f["claim"]) and not f.get("toll")]
+    failed = [f for f in rest if IGNORED.search(f["claim"]) and not f.get("toll")]
+    best = None
+    for w in warned:
+        for x in failed:
+            if w is x:
+                continue
+            if x["year"] > after["year"]:
+                continue
+            if not (anchored(x, after, subject) or anchored(w, after, subject)):
+                continue
+            score = (w["year"] <= x["year"], bool(w.get("corroborated", True)),
+                     bool(x.get("corroborated", True)), x["year"])
+            if best is None or score > best[0]:
+                best = (score, w, x)
+    return (best[1], best[2]) if best else None
+
+
+STATE_VERB = re.compile(r"\b(called for|specified|required|designed|built|constructed|used|"
+                        r"carried|ran|allowed|permitted|consisted|comprised|measured|weighed|"
+                        r"stood|sat|lay|held|contained|operated|relied on|depended on)\b", re.I)
+
+
+def condition_state(fact):
+    """A before-state is how the thing stood: its design, load, crew, condition. Not a promotion."""
+    claim = fact.get("claim") or ""
+    if ADMIN.search(claim):
+        return False
+    if not (STATE_WORD_ARC.search(claim) or STATE_VERB.search(claim)):
+        return False
+    return bool(CONDITION.search(claim))
+
+
+def arc(facts, subject=""):
     """The change as structured input for the writer: a cause and a consequence, both dated.
 
-    The consequence is chosen by what happened to people: a death or injury toll first, then a
-    physical extent, then money. If any fact in the article records a toll, an after-state without
-    one is not an after-state - a police report or a corporate purchase cannot stand in for the
-    outcome. The cause is the physical act that precedes it, not merely the earliest date.
+    Three rules are hard, because a seed that breaks them is worse than no seed: the cause is
+    dated at or before the consequence, the before-state strictly before the cause, and each side
+    has to be about the same thing as the other.
     """
     dated = [f for f in facts if f["year"]]
     if len(dated) < 2:
         raise Discard("no documented change over time: fewer than two dated events in the fact "
                       "pack")
-    # corroborated facts first: the seed publishes only those, but the change test is measured on
-    # the fact pack, not on how much prose the article happened to date
     ordered = [f for f in dated if f.get("corroborated", True)] + \
               [f for f in dated if not f.get("corroborated", True)]
     scored = [(f.get("consequence") or (None, "", 0), f) for f in ordered]
@@ -297,20 +377,35 @@ def arc(facts):
                                             cf[1]["year"]), reverse=True)
     after = ranked[0][1]
     rest = [f for f in ordered if f is not after]
-    # the cause has to be the cause. A sentence that happens to survive is not one, and a seed
-    # built on a bystander sentence is worse than no seed.
-    causes = [f for f in rest if f.get("cause") and f["year"] <= after["year"]
-              and not f.get("toll") and usable_cause(f)]
-    if not causes:
-        raise Discard("no sourced cause: the article has no dated physical act before the "
-                      "consequence that survived corroboration")
-    turning = max(causes, key=lambda f: (f["year"], f.get("corroborated", True)))
-    before_c = [f for f in rest if f is not turning and f["year"] < turning["year"]
-                and usable_state(f)]
+
+    warning = None
+    pair = warning_pair(rest, after, subject)
+    if pair:
+        warning, turning = pair
+    else:
+        physical = [f for f in rest if f.get("cause") and usable_cause(f)
+                    and not same_event(f, after)]
+        later = [f for f in physical if f["year"] > after["year"]]
+        causes = [f for f in physical if f["year"] <= after["year"]
+                  and anchored(f, after, subject)]
+        if not causes:
+            if later:
+                raise Discard("cause follows consequence: the only physical act the article dates "
+                              "is in %d, after the consequence in %d"
+                              % (min(f["year"] for f in later), after["year"]))
+            raise Discard("no sourced cause: the article has no dated physical act before the "
+                          "consequence that survived corroboration")
+        turning = max(causes, key=lambda f: (f["year"], f.get("corroborated", True)))
+
+    before_c = [f for f in rest if f is not turning and f is not warning
+                and f["year"] < turning["year"] and condition_state(f)]
     if not before_c:
-        raise Discard("no before-state: nothing the article dates earlier than the cause "
-                      "describes how things stood")
-    # the before-state is dated by its own event, not by the section it sits in
+        earlier = [f for f in rest if f is not turning and f["year"] < turning["year"]]
+        if earlier:
+            raise Discard("before is not a condition: nothing dated before the cause in %d "
+                          "describes how the thing stood" % turning["year"])
+        raise Discard("before is not before the cause: nothing is dated earlier than the cause "
+                      "in %d" % turning["year"])
     before = min(before_c, key=lambda f: (bool(f.get("year_derived")), -f["year"],
                                           not f.get("corroborated", True)))
     span = ("within %d" % before["year"]) if before["year"] == after["year"] else \
@@ -326,8 +421,12 @@ def arc(facts):
                             {"url": f["src2_url"], "publisher": f["src2_publisher"],
                              "tier": f.get("src2_tier", "secondary")}]}
 
-    return {"cause": side(turning), "before": side(before), "consequence": side(after),
-            "duration": span, "y0": before["year"], "y1": after["year"]}
+    out = {"cause": side(turning), "before": side(before), "consequence": side(after),
+           "duration": span, "y0": before["year"], "y1": after["year"]}
+    if warning is not None:
+        out["warning"] = side(warning)
+        out["pattern"] = "warning ignored"
+    return out
 
 
 def make_title(subject, change):
@@ -373,7 +472,7 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
 
     # 2. then the sources for the claims that carry the story
     facts = FF.build(art, max_refs=int(config.get("max_refs_per_article") or 16), log=log)
-    arc_out = arc(facts)
+    arc_out = arc(facts, subject=subject)
     # the article's own text says whether this story has a toll; if it does, an arc without one is
     # not this story, even when the toll sentence did not survive corroboration
     if FF.toll_count(FF.prose(art["wikitext"])) and not arc_out["consequence"]["toll"]:
@@ -486,11 +585,13 @@ def mark_used(root, slugs, why=None):
 
     The owner's point, 24 Dec 2026: a slug consumed because a seed was written and a slug consumed
     because it was worked and rejected are different things, and the file could not tell them apart -
-    so a batch that was never really tried looked exactly like a batch that had been. Every entry now
+    so a batch that was never really tried looked exactly like a batch that had been. Every entry
     carries its reason and the date, and the reason names the gate that refused it.
 
-    This is the pipeline's change, not the producer's: it was reverted by the 22:58 tarball because that
-    copy predates it. Keep it when folding back.
+    PIPELINE CHANGE, not the producer's. It has been reverted twice by tarballs cut from a copy that
+    predates it (22:58 and 23:20), so tools/fuel_engine_selftest.py now asserts it and the fuel-daily
+    workflow runs that test before the engine. A fold-back that drops it fails a check instead of
+    quietly losing the reasons.
     """
     if not slugs:
         return

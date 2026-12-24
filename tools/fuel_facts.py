@@ -410,6 +410,13 @@ def first_figure(claim):
     return str(int(nums[0][0]))
 
 
+WARN_SENT = re.compile(r"\b(warned|warnings?|wrote (?:repeatedly|again|to)|raised (?:concerns?|"
+                       r"objections?)|complained|alerted|flagged|objected|advised|urged|insisted|"
+                       r"pointed out|requested (?:that|changes?))\b", re.I)
+IGNORE_SENT = re.compile(r"\b(ignored|dismissed|not passed on|never passed|failed to (?:act|"
+                         r"forward|inform|report|stop)|did not act|took no action|\bminor\b|"
+                         r"no cause for concern|overruled|brushed (?:off|aside)|disregarded|"
+                         r"unheeded|downplayed)\b", re.I)
 SAVED = re.compile(r"\b(saved|lives saved|deaths? fell|deaths? dropped|mortality (?:fell|dropped)|"
                   r"eradicated|eliminated|wiped out)\b", re.I)
 BANNED = re.compile(r"\b(banned|prohibited|outlawed|withdrawn|recalled|phased out|discontinued|"
@@ -598,13 +605,22 @@ def build(art, max_refs=16, timeout=10, log=print, min_stake=2):
             for s in sents:
                 value, unit = figure(s["claim"])
                 year = event_year(s["claim"])
-                if not value and year is None:
+                # a sentence that records a warning or a failure to act is the story this
+                # channel is made of, and it carries neither a figure nor always a date
+                pattern_sentence = bool(WARN_SENT.search(s["claim"])
+                                        or IGNORE_SENT.search(s["claim"]))
+                if not value and year is None and not pattern_sentence:
                     continue
                 probe = {"value": value, "unit": unit, "claim": s["claim"]}
                 # A dated fact with no figure is checked the way gate 2 checks it: the numbers in
                 # the claim are what must appear on the page, and for a year-only claim that is the
                 # year itself.
-                need = VS.needles(probe) if value else {VS.squeeze(str(year))}
+                if value:
+                    need = VS.needles(probe)
+                elif year is None:
+                    need = set()               # a pattern sentence: its own references carry it
+                else:
+                    need = {VS.squeeze(str(year))}
                 own = [refs[r]["url"] for r in s["refs"] if refs[r]["url"] in pages]
                 pool = own + [u for u in in_section if u not in own] + \
                        [u for u in pages if u not in own and u not in in_section]
@@ -647,6 +663,9 @@ def build(art, max_refs=16, timeout=10, log=print, min_stake=2):
                     continue
                 seen.add(key)
                 derived = False
+                if year is None and pattern_sentence:
+                    year = sec_years.get(heading)
+                    derived = year is not None
                 if year is None:
                     sec_year = sec_years.get(heading)
                     if sec_year and (toll_count(s["claim"]) or EXTENT.search(s["claim"])):
