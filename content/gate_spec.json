@@ -1,0 +1,186 @@
+{
+ "version": "2026-12-24.1",
+ "status": "approved",
+ "approved_by": "the owner, 24 December 2026: 'Yes to all three', relayed through the Instinct main agent",
+ "canonical": "content/gate_spec.json is the machine copy and the only source of thresholds; docs/GATE_SPEC.md is the same rule in prose. tools/gate_spec_selftest.py fails the build if the two versions differ or if the gate code stops matching a value here.",
+ "who_edits": "the pipeline side only. A producer never writes this file; it reads it and pins the version into each seed.",
+ "corroboration": {
+  "paths": {
+   "primary_plus_secondary": {
+    "requires": {
+     "primary_min": 1,
+     "secondary_min": 1
+    },
+    "primary_must_corroborate": true,
+    "secondary_must": [
+     "be_live",
+     "be_independent",
+     "carry_subject_anchor"
+    ]
+   },
+   "two_secondaries": {
+    "requires": {
+     "secondary_min": 2
+    },
+    "each_must_corroborate": true
+   }
+  },
+  "primary_classes": [
+   "peer_reviewed_paper_or_doi",
+   "official_archive_or_government_record",
+   "court_or_parliament_record",
+   "museum_or_institutional_record"
+  ],
+  "independence": {
+   "different_registrable_domain": true,
+   "different_publisher_string": true,
+   "wire_list": [
+    "reuters",
+    "associated press",
+    "ap",
+    "afp",
+    "pti",
+    "ians"
+   ],
+   "note": "two secondaries on the wire list never count as independent of each other, and neither does the same story re-published under two mastheads."
+  },
+  "corroborate_means": "the live page carries the source's quoted sentence, or the fact's figure, after case-folding and whitespace normalisation. A page that refuses this machine is blocked, not missing; a recorded hand-check may stand in for one source but never for both."
+ },
+ "change": {
+  "year_gap_minimum_years": 0,
+  "note_on_gap": "the former one-year gap is dropped. An eight-day arc is a change: 09-broad-street-pump runs 31 August to 8 September 1854.",
+  "arc_required": [
+   "before",
+   "after"
+  ],
+  "turning_point": "optional",
+  "ordering": "after is strictly later than before on the best date the two ends carry: year first, then month and day when both ends state them.",
+  "same_subject_anchor": true,
+  "state_change_predicate": {
+   "any_of": [
+    "change_verb",
+    "differing_figure",
+    "negation_flip"
+   ],
+   "change_verbs": [
+    "became",
+    "become",
+    "turned",
+    "turns",
+    "dropped",
+    "drops",
+    "fell",
+    "falls",
+    "rose",
+    "rises",
+    "ended",
+    "ends",
+    "began",
+    "begins",
+    "started",
+    "starts",
+    "stopped",
+    "stops",
+    "switched",
+    "switches",
+    "moved",
+    "moves",
+    "replaced",
+    "replaces",
+    "removed",
+    "removes",
+    "introduced",
+    "introduces",
+    "opened",
+    "opens",
+    "closed",
+    "closes",
+    "banned",
+    "bans",
+    "allowed",
+    "allows",
+    "required",
+    "requires",
+    "ruled",
+    "rules",
+    "settled",
+    "settles",
+    "paid",
+    "pays",
+    "compensated",
+    "compensates",
+    "doubled",
+    "doubles",
+    "halved",
+    "halves",
+    "cut",
+    "cuts",
+    "grew",
+    "grows",
+    "shrank",
+    "shrinks",
+    "collapsed",
+    "collapses",
+    "survived",
+    "survives",
+    "was replaced",
+    "were replaced",
+    "no longer"
+   ],
+   "differing_figure": "a number in the after end that does not appear in the before end, with its unit",
+   "negation_flip": "one end negates what the other asserts (not, never, no longer, none)"
+  }
+ },
+ "year_extraction": {
+  "order": [
+   "stated_event_year",
+   "year_in_context"
+  ],
+  "stated_event_year": "the fact's own event_year field. It is the year of the event the claim states, never a quantity and never a year mentioned as background.",
+  "year_in_context": {
+   "pattern": "(?:in|by|since|until|from|during|of|after|before)\\s+(1[0-9]{3}|20[0-2][0-9])",
+   "also": "a month name adjacent to a four-digit year, either order"
+  },
+  "never": [
+   "the first number printed in a claim",
+   "a number that is part of a quantity, a count, an amount or a measurement",
+   "a year with no date context around it"
+  ],
+  "worked_example": "'119 residents brought a class-action lawsuit' has no event year. The 119 is a count, and taking it as the year is the defect this rule removes."
+ },
+ "schema": {
+  "seed_fields_added": [
+   "gate_spec_version",
+   "arc"
+  ],
+  "fact_fields_added": [
+   "event_year"
+  ],
+  "source_fields_added": [
+   "tier"
+  ],
+  "tier_values": [
+   "primary",
+   "secondary"
+  ],
+  "derivation": "when a field is absent the gate derives it with the same rules here and records in source_check.json whether each value was stated or derived. A seed that states its fields is checked on what it states."
+ },
+ "staleness": {
+  "seed_field": "gate_spec_version",
+  "mismatch": "refused with 'built against spec X, the pipeline is on Y'",
+  "counts_as_attempt": false,
+  "parks_subject": false
+ },
+ "unchanged_by_this_spec": [
+  "licence_policy",
+  "photo_supply",
+  "stake_counts",
+  "reviewer",
+  "shape",
+  "duration_band",
+  "one_post_per_day",
+  "upload_ledger",
+  "posting_window"
+ ],
+ "principle": "a gate is not loosened to make a subject pass. Every change here was approved by the owner on 24 December 2026 and is written down so the gate can be checked against it."
+}
