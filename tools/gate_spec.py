@@ -92,9 +92,20 @@ def anchor_of(seed, fact=None):
 
 
 def carries_anchor(page_text, anchor):
+    """Does the page name the subject?
+
+    The anchor is a title, so it often carries more than the subject does ("Broad Street, 1854"). The
+    phrase before the first comma is the part a page about the subject will carry; failing that, every
+    word of four letters or more has to appear.
+    """
     if not anchor:
         return False
-    return squeeze(anchor) in squeeze(page_text)
+    page = squeeze(page_text)
+    core = squeeze(str(anchor).split(",")[0])
+    if core and core in page:
+        return True
+    words = [w for w in re.split(r"[^\w]+", str(anchor).casefold()) if len(w) >= 4]
+    return bool(words) and all(w in page for w in words)
 
 
 YEAR_CTX = re.compile(r"(?:in|by|since|until|from|during|of|after|before)\s+(1[0-9]{3}|20[0-2][0-9])\b", re.I)

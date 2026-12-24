@@ -25,6 +25,12 @@ def main(seed_path, episode_dir):
         return 1
     os.makedirs(episode_dir, exist_ok=True)
     json.dump({"title": seed.get("title", ""),
+               # the subject the sources have to be about, for the primary-plus-secondary path: the
+               # title_main is the short name a page about the subject will carry ("Broad Street")
+               "title_main": seed.get("title_main", ""),
+               "slug": seed.get("slug", ""),
+               "gate_spec_version": seed.get("gate_spec_version", ""),
+               "arc": seed.get("arc") or {},
                "facts": seed.get("facts") or [],
                "photos": seed.get("photos") or []},
               open(dest, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

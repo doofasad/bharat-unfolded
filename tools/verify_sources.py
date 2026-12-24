@@ -109,27 +109,28 @@ def check_source(source, fact, timeout, hand=None, anchor=""):
     url = source["url"] if isinstance(source, dict) else source
     quote = source.get("quote", "") if isinstance(source, dict) else ""
     tier, tier_note = gate_spec.tier_of(source) if isinstance(source, dict) else ("secondary", "")
+    publisher = source.get("publisher", "") if isinstance(source, dict) else ""
     state, body = fetch(url, timeout)
     if state != "ok":
         entry = (hand or {}).get(url)
         if entry:
-            return {"url": url, "outcome": "hand_checked", "tier": tier, "anchor": False,
+            return {"url": url, "outcome": "hand_checked", "tier": tier, "anchor": False, "publisher": publisher,
                     "detail": "%s; read by %s via %s on %s" % (body, entry.get("confirmed_by", "?"),
                                                                entry.get("route", "?"), entry.get("confirmed_at", "?"))}
-        return {"url": url, "outcome": state, "tier": tier, "anchor": False, "detail": body}
+        return {"url": url, "outcome": state, "tier": tier, "anchor": False, "publisher": publisher, "detail": body}
     page = squeeze(text_of(body))
     anchor_hit = gate_spec.carries_anchor(page, anchor) if anchor else False
     if quote:
         if squeeze(quote) in page:
-            return {"url": url, "outcome": "corroborated", "tier": tier, "anchor": anchor_hit, "detail": "quote found"}
+            return {"url": url, "outcome": "corroborated", "tier": tier, "anchor": anchor_hit, "publisher": publisher, "detail": "quote found"}
         # a stale or paraphrased quote must not block a fact the page still carries
         found = [n for n in needles(fact) if n and n in page]
         if found:
-            return {"url": url, "outcome": "corroborated", "tier": tier, "anchor": anchor_hit,
+            return {"url": url, "outcome": "corroborated", "tier": tier, "anchor": anchor_hit, "publisher": publisher,
                     "detail": "quote not found but figure is: " + ", ".join(found[:3])}
-        return {"url": url, "outcome": "missing", "tier": tier, "anchor": anchor_hit, "detail": "quote not found"}
+        return {"url": url, "outcome": "missing", "tier": tier, "anchor": anchor_hit, "publisher": publisher, "detail": "quote not found"}
     found = [n for n in needles(fact) if n and n in page]
-    return {"url": url, "outcome": "corroborated" if found else "missing", "tier": tier, "anchor": anchor_hit,
+    return {"url": url, "outcome": "corroborated" if found else "missing", "tier": tier, "anchor": anchor_hit, "publisher": publisher,
             "detail": ("found: " + ", ".join(found[:3])) if found else "figure not found"}
 
 
