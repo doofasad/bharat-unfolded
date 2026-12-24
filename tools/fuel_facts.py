@@ -18,10 +18,12 @@ Nothing here decides whether a fact is good enough for the channel: the stake ru
 tools/seed_from_sheet.py's own, imported rather than restated, and the live check is
 tools/verify_sources.py's own, so this module cannot drift from the gates that run later.
 """
+import json
 import os
 import re
 import sys
 import urllib.parse
+import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seed_from_sheet as SFS          # noqa: E402  STAKE and ADMIN, the production rule
@@ -361,6 +363,57 @@ def section_years(art):
     return out
 
 
+SEARCH = "https://en.wikipedia.org/w/api.php"
+
+
+def _wiki_search(query, limit=3, timeout=20):
+    """One Wikipedia full-text search. Used only to find a page that carries a specific figure."""
+    params = {"action": "query", "list": "search", "srsearch": query, "srlimit": limit,
+              "srnamespace": 0, "format": "json", "formatversion": 2}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(
+                SEARCH + "?" + urllib.parse.urlencode(params),
+                headers={"User-Agent": "bharat-unfolded-fuel/1.0"}), timeout=timeout) as r:
+            return [x["title"] for x in (json.load(r).get("query") or {}).get("search") or []]
+    except Exception:                              # noqa: BLE001 - a search that fails is a miss
+        return []
+
+
+def targeted_second(claim, figure, exclude_publisher="", timeout=15):
+    """One search for the claim's own figure, then the references of the sentences that carry it.
+
+    For a consequence sentence that failed on its own references: a scale claim usually lives in the
+    thin part of an article with one source behind it. One search, no loop, and the publisher found
+    has to carry the same figure on the live page, not a similar claim in other words.
+    """
+    if not figure:
+        return None
+    words = " ".join(re.findall(r"[A-Za-z]{4,}", claim)[:6])
+    for title in _wiki_search('"%s" %s' % (figure, words), limit=2, timeout=timeout)[:1]:
+        try:
+            d = json.load(urllib.request.urlopen(urllib.request.Request(
+                SEARCH + "?" + urllib.parse.urlencode(
+                    {"action": "parse", "page": title, "prop": "wikitext", "format": "json",
+                     "formatversion": 2, "redirects": "1"}),
+                headers={"User-Agent": "bharat-unfolded-fuel/1.0"}), timeout=timeout))
+        except Exception:                          # noqa: BLE001
+            continue
+        marked, refs = scan(((d.get("parse") or {}).get("wikitext") or ""))
+        for sent in sentences(marked):
+            if figure not in sent["claim"]:
+                continue
+            for rid in sent["refs"][:2]:
+                rec = refs.get(rid)
+                if not rec or rec["publisher"] == exclude_publisher:
+                    continue
+                state, body = VS.fetch(rec["url"], timeout)
+                if state != "ok":
+                    continue
+                if VS.squeeze(figure) in VS.squeeze(VS.text_of(body)):
+                    return rec["url"], rec["publisher"]
+    return None
+
+
 def stake_potential(art):
     """Cheap, no network: how many sentences carry both a figure and a consequence."""
     count = 0
@@ -374,7 +427,7 @@ def stake_potential(art):
     return count
 
 
-def build(art, max_refs=16, timeout=15, log=print, min_stake=2):
+def build(art, max_refs=16, timeout=10, log=print, min_stake=2):
     """The fact pack. Targeted: the sentences that could carry the story are sourced first.
 
     Sentences with a dated event or a consequence are the ones the seed needs, so the references
@@ -429,6 +482,7 @@ def build(art, max_refs=16, timeout=15, log=print, min_stake=2):
             fetch(refs[rid]["url"])
 
     sec_years = section_years(art)
+    targeted = [2]        # at most two targeted searches per article, one per consequence
 
     def collect():
         facts, seen = [], set()
@@ -455,6 +509,20 @@ def build(art, max_refs=16, timeout=15, log=print, min_stake=2):
                     if len(hit) >= 4:
                         break
                 pair = accepted_pair(hit, refs_by_url, pages)
+                if not pair and consequence(s["claim"]) and targeted[0] > 0:
+                    cls, magnitude, _rank = consequence(s["claim"])
+                    claim_figure = magnitude or value or (str(year) if year else "")
+                    exclude = refs_by_url.get(hit[0], {}).get("publisher", "") if hit else ""
+                    targeted[0] -= 1
+                    found = targeted_second(s["claim"], claim_figure, exclude_publisher=exclude,
+                                            timeout=timeout)
+                    if found:
+                        url, publisher = found
+                        refs_by_url[url] = {"url": url, "publisher": publisher, "tier": "secondary"}
+                        pages.setdefault(url, "")
+                        pair = ((hit[0] if hit else url), url)
+                        log("  targeted search found a second publisher for %s: %s"
+                            % (claim_figure, publisher))
                 if not pair and len(hit) == 1 and year is not None and not value:
                     # a dated fact with nothing but a year may take a second publisher that refused
                     # this machine: verify_sources passes an identifier-only fact on one readable

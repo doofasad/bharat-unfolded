@@ -162,14 +162,12 @@ def duplicate_of(title, seen):
 def next_slug(root):
     """The next NN- number in the identity register, so a new subject never reuses a number."""
     top = 0
-    for path in (os.path.join(root, "docs", "seed-register.csv"),
-                 os.path.join(root, "content", "seeds", "episodes.csv")):
-        pass
-    for name in os.listdir(os.path.join(root, "content", "seeds", "fuel")) \
-            if os.path.isdir(os.path.join(root, "content", "seeds", "fuel")) else []:
-        m = re.match(r"^(\d{2})-", name)
-        if m:
-            top = max(top, int(m.group(1)))
+    for shelf in ("content/seeds/fuel", "content/fuel/seeds"):
+        d = os.path.join(root, shelf)
+        for name in (os.listdir(d) if os.path.isdir(d) else []):
+            m = re.match(r"^(\d{2})-", name)
+            if m:
+                top = max(top, int(m.group(1)))
     for path in (os.path.join(root, "docs", "seed-register.csv"),
                  os.path.join(root, "content", "seeds", "episodes.csv")):
         try:
