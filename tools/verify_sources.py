@@ -114,7 +114,9 @@ def needles(fact):
             if year:
                 out.add("%s %s" % (month, year.group(0)))
                 out.add("%s %s" % (year.group(0), month))
-    return {squeeze(x) for x in out if x}
+    # A number pulled out of a sentence arrives with the full stop attached ("2000."), and a needle
+    # with a trailing period can never be found on a page. Found while proving the year-only refusal.
+    return {squeeze(x).rstrip(".,") for x in out if x}
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -199,6 +201,26 @@ def path_passed(checks):
     return None, "no path: needs a corroborated primary plus an independent source that names the subject, or two independent corroborated secondaries"
 
 
+YEAR_ONLY = re.compile(r"^(1[89]|20)\d\d$")
+
+
+def evidence(checks):
+    """What actually carried this fact: a quote, a figure, a year, or nothing.
+
+    The owner's call, 24 Dec 2026: a four-digit year is not evidence that a claim is true, it is
+    evidence that a year appears on a page. A quote or a distinctive figure with a unit will do; a year
+    alone will not. Facts that are nothing but a date now need the sentence that states it.
+    """
+    if any(c.get("checked") == "quote" and c["outcome"] == "corroborated" for c in checks):
+        return "quote"
+    found = [str(n).strip() for c in checks if c["outcome"] == "corroborated" for n in (c.get("found") or [])]
+    if not found:
+        return "none"
+    if all(YEAR_ONLY.match(n) for n in found):
+        return "year"
+    return "figure"
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -237,6 +259,14 @@ def main():
             continue
         anchor = gate_spec.anchor_of(meta, fact)
         checks = [check_source(s, fact, timeout, hand, anchor) for s in fact["sources"]]
+        if evidence(checks) == "year":
+            failed += 1
+            results.append({"claim": fact["claim"], "value": fact.get("value", ""), "status": "uncheckable",
+                            "path": "", "why": "the only thing to check is a year, which is not evidence",
+                            "checks": checks})
+            print("UNCHECKABLE  %s" % fact["claim"][:80])
+            print("             the only thing to check is a year, which is not evidence")
+            continue
         corroborated = [c for c in checks if c["outcome"] == "corroborated"]
         unresolved = [c for c in checks if c["outcome"] not in ("corroborated", "hand_checked")]
         # His words, 15 Dec 2026: "relax on rights and accuracy bar by 50%". One source that carries

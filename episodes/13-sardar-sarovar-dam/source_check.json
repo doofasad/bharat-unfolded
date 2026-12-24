@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-24T14:44:31Z",
+ "checked_at": "2026-12-24T14:49:05Z",
  "spec_version": "2026-12-24.1",
  "facts": [
   {
@@ -15,7 +15,11 @@
      "tier": "secondary",
      "anchor": false,
      "publisher": "Wikipedia",
-     "detail": "found: 2000"
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "the construction of the dam began in 1987, but the project was stalled by the supreme court of india in 1995, in the bac"
+     ]
     },
     {
      "url": "https://news.bbc.co.uk/2/hi/south_asia/1026355.stm",
@@ -23,7 +27,11 @@
      "tier": "secondary",
      "anchor": false,
      "publisher": "BBC News",
-     "detail": "found: 2000"
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "the court ruled that the height of the dam could be raised to 90 metres and no higher, until cleared by an environmental"
+     ]
     }
    ]
   },
@@ -35,20 +43,28 @@
    "why": "",
    "checks": [
     {
-     "url": "https://www.thehindu.com/news/national/other-states/after-56-years-gujarat-completes-sardar-sarovar-project/article19094460.ece",
+     "url": "https://www.livelaw.in/sc-orders-rs-60-lakh-compensation-narmada-project-oustees",
      "outcome": "corroborated",
      "tier": "secondary",
      "anchor": false,
-     "publisher": "The Hindu",
-     "detail": "found: 60"
+     "publisher": "LiveLaw",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "a three-judge bench headed by chief justice j s khehar ordered compensation of rs 60 lakh per family for two hectares of"
+     ]
     },
     {
-     "url": "https://www.business-standard.com/article/pti-stories/nca-clears-final-raising-of-sardar-sarovar-dam-117061700595_1.html",
+     "url": "https://www.hindustantimes.com/india-news/sc-gives-narmada-oustees-rs-60-lakh-and-2-months-time/story-czzOAH2mbFV9gsalRsdHZK.html",
      "outcome": "corroborated",
      "tier": "secondary",
      "anchor": false,
-     "publisher": "Business Standard",
-     "detail": "found: 60"
+     "publisher": "Hindustan Times",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "a bench headed by chief justice js khehar ordered payment of rs 60 lakh each to 681 families in madhya pradesh who did n"
+     ]
     }
    ]
   },
@@ -65,7 +81,11 @@
      "tier": "secondary",
      "anchor": false,
      "publisher": "The Hindu",
-     "detail": "quote not found but figure is: 138.68 metres, 138.68"
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "in its meeting held on friday, the nca permitted increasing the dam’s height by lowering of 30 gates and impounding of w"
+     ]
     },
     {
      "url": "https://en.wikipedia.org/wiki/Sardar_Sarovar_Dam",
@@ -73,7 +93,11 @@
      "tier": "secondary",
      "anchor": false,
      "publisher": "Wikipedia",
-     "detail": "quote not found but figure is: 138.68"
+     "detail": "quote not found but figure is: 138.68",
+     "checked": "figure",
+     "found": [
+      "138.68"
+     ]
     }
    ]
   }
