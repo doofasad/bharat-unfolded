@@ -14,6 +14,7 @@ Env:   GEMINI_API_KEY              Gemini key, the first writer
        WRITER_PROVIDER             force one provider (proof runs only)
        FAKE_LINES=/tmp/lines.json  skip the model and use these lines (local tests)
 """
+import datetime
 import json
 import os
 import re
