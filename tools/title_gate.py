@@ -84,14 +84,29 @@ def _units_after(text):
 
 
 def _fact_units(seed):
-    """{number: set(units)} for the numbers the seed states."""
+    """{number: set(units)} for the numbers the seed states.
+
+    A fact carries one unit field and often more than one measurement: "138.68 metres in 2017, 56
+    years later" states a height and an elapsed span. The unit field belongs to the number in it, and
+    every other number takes the unit the claim itself puts after it. Without that, a title saying
+    "56 years" was refused because the fact's unit field says metres - a false refusal, and the kind
+    that would have blocked this subject every fire.
+    """
     out = {}
     for f in seed.get("facts") or []:
+        claim = str(f.get("claim", ""))
         unit = str(f.get("unit", "")).strip().lower()
-        for n in _numbers(str(f.get("value", ""))) | _numbers(str(f.get("claim", ""))):
+        numbers = _numbers(str(f.get("value", ""))) | _numbers(claim) | _numbers(unit)
+        for n in numbers:
             out.setdefault(n, set())
-            if unit:
+        if unit:
+            # The unit field belongs to the fact's own measurement, not to every number the claim
+            # mentions: a fact whose unit is "metres" also says "56 years later", and giving metres to
+            # the 56 is how a correct title got refused.
+            for n in (_numbers(unit) or _numbers(str(f.get("value", "")))):
                 out[n].add(unit)
+        for n, u in _units_after(claim):
+            out.setdefault(n, set()).add(u)
     return out
 
 
