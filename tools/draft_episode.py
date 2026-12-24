@@ -41,6 +41,11 @@ MAGNITUDE_EN = ("hundred", "thousand", "lakh", "lakhs", "crore", "crores", "mill
 # अरब सागर, and the whole 16:00 slot drafted nothing.
 MAGNITUDE_PROPER = ("अरब सागर", "अरब महासागर", "अरब देश", "अरब अमीरात")
 NUM = re.compile(r"\d+(?:[.,]\d+)?")
+# A year is a date, not a measurement: the number ceiling on 22 Dec 2026 counts what a line measures
+# and leaves dates out of it. Referenced by check_lines since then but never defined, which stayed
+# invisible while the scripts carried their numbers in words; the first script with digits in it
+# (13-sardar-sarovar-dam, 24 Dec 2026) died on the NameError instead of being checked.
+YEAR = re.compile(r"\d{4}")
 NO_CHANGE = "NO_SOURCED_CHANGE"
 import channel_locale as CL
 import gate_spec

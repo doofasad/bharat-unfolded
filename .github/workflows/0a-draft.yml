@@ -89,7 +89,11 @@ jobs:
         # Cheap, no network, and it runs before anything is paid for: a gate that has drifted from the
         # spec it claims to implement is worse than a gate that refuses.
         if: steps.pick.outputs.episode != ''
-        run: python3 tools/gate_spec_selftest.py
+        # lint_names is here because a NameError in the line checks cost a writer call on 24 Dec 2026:
+        # a constant referenced but never defined, invisible until a script carried a digit.
+        run: |
+          python3 tools/gate_spec_selftest.py
+          python3 tools/lint_names.py tools/*.py
 
       - name: Check the seed before the writer is paid
         # Every fact in a seed names its sources and every photograph names its Commons page, and both
