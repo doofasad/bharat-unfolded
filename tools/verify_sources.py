@@ -150,16 +150,20 @@ def check_source(source, fact, timeout, hand=None, anchor=""):
     anchor_hit = gate_spec.carries_anchor(page, anchor) if anchor else False
     if quote:
         if squeeze(quote) in page:
-            return {"url": url, "outcome": "corroborated", "tier": tier, "anchor": anchor_hit, "publisher": publisher, "detail": "quote found"}
+            return {"url": url, "outcome": "corroborated", "tier": tier, "anchor": anchor_hit, "publisher": publisher,
+                    "detail": "quote found", "checked": "quote", "found": [squeeze(quote)[:120]]}
         # a stale or paraphrased quote must not block a fact the page still carries
         found = [n for n in needles(fact) if n and n in page]
         if found:
             return {"url": url, "outcome": "corroborated", "tier": tier, "anchor": anchor_hit, "publisher": publisher,
-                    "detail": "quote not found but figure is: " + ", ".join(found[:3])}
-        return {"url": url, "outcome": "missing", "tier": tier, "anchor": anchor_hit, "publisher": publisher, "detail": "quote not found"}
+                    "detail": "quote not found but figure is: " + ", ".join(found[:3]),
+                    "checked": "figure", "found": found[:3]}
+        return {"url": url, "outcome": "missing", "tier": tier, "anchor": anchor_hit, "publisher": publisher,
+                "detail": "quote not found", "checked": "quote", "found": []}
     found = [n for n in needles(fact) if n and n in page]
     return {"url": url, "outcome": "corroborated" if found else "missing", "tier": tier, "anchor": anchor_hit, "publisher": publisher,
-            "detail": ("found: " + ", ".join(found[:3])) if found else "figure not found"}
+            "detail": ("found: " + ", ".join(found[:3])) if found else "figure not found",
+            "checked": "figure", "found": found[:3]}
 
 
 SPEC = gate_spec.load()
@@ -217,6 +221,20 @@ def main():
     results = []
     failed = 0
     for fact in meta["facts"]:
+        # A fact with no quote and no figure had nothing for this gate to check: it was passing on the
+        # strength of its source list alone. 13-sardar-sarovar-dam's compensation fact reached a title
+        # that way on 24 Dec 2026 - two publishers named, both quote fields empty, and an ambiguous
+        # sentence nobody had read against a page.
+        has_quote = any(isinstance(x, dict) and str(x.get("quote") or "").strip() for x in fact["sources"])
+        has_figure = bool(str(fact.get("value") or "").strip() or str(fact.get("unit") or "").strip()
+                          or re.search(r"\d", str(fact.get("claim") or "")))
+        if not has_quote and not has_figure:
+            failed += 1
+            results.append({"claim": fact["claim"], "value": fact.get("value", ""), "status": "uncheckable",
+                            "path": "", "why": "fact carries no quote and no figure to check", "checks": []})
+            print("UNCHECKABLE  %s" % fact["claim"][:80])
+            print("             fact carries no quote and no figure to check")
+            continue
         anchor = gate_spec.anchor_of(meta, fact)
         checks = [check_source(s, fact, timeout, hand, anchor) for s in fact["sources"]]
         corroborated = [c for c in checks if c["outcome"] == "corroborated"]
@@ -259,7 +277,8 @@ def main():
         print("%-12s %s%s" % (status.upper(), fact["claim"][:80],
                               ("  [" + path + "]") if path else ""))
         for c in checks:
-            print("             %-12s %s (%s)" % (c["outcome"], c["url"][:95], c["detail"]))
+            print("             %-12s %s (%s%s)" % (c["outcome"], c["url"][:95], c["detail"],
+                                                    ("; checked " + c["checked"]) if c.get("checked") else ""))
 
     out = {"checked_at": __import__("datetime").datetime.utcnow().isoformat(timespec="seconds") + "Z",
            "spec_version": SPEC.get("version", ""), "facts": results, "failed": failed}
