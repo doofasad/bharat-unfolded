@@ -1,0 +1,64 @@
+{
+ "settings": {
+  "model": "bulbul:v4-flash",
+  "speaker": "shubh_enhi_ads",
+  "language": "en-IN",
+  "tempo": 1.0,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "A brass pump handle dangles over a puddle.",
+   "duration": 2.866,
+   "kind": "narration",
+   "sha256": "e76fb8710911b6b44e3a4c7f959b5ff98e256d866ef85d0bb06617bf6fdef71d"
+  },
+  {
+   "text": "Seventy brewery workers drank daily beer instead of the street well water.",
+   "duration": 3.737,
+   "kind": "narration",
+   "sha256": "dd068990b0a5e355fdba37c147d3563a72f11ae0ca0110f2903fc48e5dde7a8f"
+  },
+  {
+   "text": "Every single one of those seventy men stayed completely safe from cholera.",
+   "duration": 4.231,
+   "kind": "narration",
+   "sha256": "3d2c001063bb3b90d3a4b66ba7213361ff2e897afb7f40d8204b3bf488a01c24"
+  },
+  {
+   "text": "A doctor drew a map of the dead by where people lived and drank.",
+   "duration": 4.068,
+   "kind": "narration",
+   "sha256": "130df52effcda0a059dd846a75320aafb9bc2c829a5fa0dd6d0b6f0099711251"
+  },
+  {
+   "text": "He took his findings to the parish board on the evening of the seventh.",
+   "duration": 3.593,
+   "kind": "narration",
+   "sha256": "b0aaae0ba039fd680ee6c80659f183af61432ad59619b5d84e97442bf40b1cb2"
+  },
+  {
+   "text": "The pump handle came off the very next day to stop the outbreak.",
+   "duration": 3.998,
+   "kind": "narration",
+   "sha256": "b6bfb494519f87f3c94751bd0103a7831e1eab8edefe09d0440bd21f526b6a7b"
+  },
+  {
+   "text": "He published the Soho water supply evidence showing who drank from it.",
+   "duration": 4.556,
+   "kind": "narration",
+   "sha256": "543a1eac3e164c81d4354a05b9d37e3dc398ba9c5400897b8b0992d49dd8d1c0"
+  },
+  {
+   "text": "The brass pump handle dangles over a puddle.",
+   "duration": 3.031,
+   "kind": "narration",
+   "sha256": "d8b308f116b5c654dd3b9707ebd21cf7010fff3a96cac0f4bb2c9f33d3b014be"
+  }
+ ],
+ "voice": {
+  "provider": "sarvam",
+  "why": null,
+  "speaker": "shubh_enhi_ads"
+ }
+}

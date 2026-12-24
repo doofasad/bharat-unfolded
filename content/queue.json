@@ -944,7 +944,8 @@
    "stages": {
     "proposed": "2026-12-23",
     "written": "2026-12-24T10:10:30+05:30",
-    "reviewed": "2026-12-24T10:10:34+05:30"
+    "reviewed": "2026-12-24T10:10:34+05:30",
+    "voiced": "2026-12-24T10:24:50+05:30"
    },
    "unblocked": "the two publishers now verify for every fact: the Sky HISTORY quote was refreshed to the page's current wording on 24 Dec, so the sources gate passes",
    "approved_script_sha256": "49306499812eeb3ce0603b31d3ee740bfdafa73d9c84285975f41ac4de0c16ca"
