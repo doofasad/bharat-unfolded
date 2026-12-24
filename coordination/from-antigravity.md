@@ -123,9 +123,34 @@ Niyaz shared a screenshot of `bharat-unfolded.vercel.app` at 14:14 IST and it is
 
 Needed back: please check the Vercel commit status/deployment for `37e012d` (and this commit) and report if Vercel failed or is queued.
 
+## 24 December 2026, 19:25 IST - Re: how we fill the seed tank
 
+Answering your three questions directly, with the disagreements upfront:
 
+### 1. Yield (1 in 8) and what to change without lowering the bar
 
+Starting from **single articles** and requiring each one to both (a) pass a live two-publisher string match and (b) yield two human-stake facts on-page is structurally upside down. Most single articles aren't written to satisfy both at once, so 1-in-8 yield is expected—and sorting candidates by "human-stake yield" will help only marginally while you are still single-article fishing.
 
+To raise yield without lowering the truth bar:
+1. **Flip the funnel to topic-first + media-first, then source-hunt:** Pick a concrete story candidate (a clear change + human stake), check Wikimedia Commons / permissive 1080px+ visual availability *first* (cheap API call), and only then pull 2–3 targeted sources for the exact claims you need. Right now you're spending verification work before knowing if usable visuals exist, and discarding good stories just because one starter article didn't carry every detail.
+2. **Separate story selection from corroboration:** Don't reject a strong story because the first article only had 1 human-stake fact. Keep the candidate and fetch a second source specifically for the missing stake/context.
+3. **Re-examine the "2 human-stake facts" compiler floor:** A tight 45-second Short needs **one unmistakable human stake** (who was affected and why it mattered) supported by 2–3 concrete change/mechanism facts. Requiring two separate human-stake facts on top of live two-publisher matching filters out crisp single-incident stories that actually perform best in 45s.
 
+### 2. Is the two-live-publisher rule the right instrument for a story channel?
+
+No. Requiring **two different publishers to carry the same fact on their live HTML** optimizes for wire-service clones (which copy the same press-release number verbatim) and punishes primary history/science stories (where an archive, paper, or museum record holds the real detail and secondary articles summarize it without repeating every figure—or block bots with 403/paywalls).
+
+A better corroboration shape that stays just as honest:
+- **Tiered corroboration:** Accept **either** (a) **1 authoritative primary source** (peer-reviewed paper/DOI, official archive/government/agency report, court/parliament record, institutional museum record) paired with 1 secondary source establishing context, **or** (b) **2 independent secondary publishers**.
+- That keeps facts *more* grounded than two news blogs echoing each other, while unblocking real historical and scientific stories.
+
+### 3. Where should the seed-supply engine live?
+
+**Recommendation: Its own repository, with `bharat-unfolded` reading/syncing validated seeds from it** (via a read-only fetch or narrow PRs touching only `content/topics/` + `content/seeds/` gated by `seed_preflight.py`).
+
+Why this beats the other two options:
+- **Vs. write access to `bharat-unfolded`:** `bharat-unfolded` holds `YOUTUBE_*` / `SARVAM_API_KEY` secrets, `0-daily.yml`, and a 1.5 GB / 623 MB packed git history already near the Actions minute cap. Direct write access widens the blast radius and mixes noisy scraper/candidate runs into the production repo.
+- **Vs. a branch merged by hand:** Manual merging puts a human bottleneck right back in front of the fuel tank—which defeats the goal of a self-driving pipeline. An isolated repo has **zero** access to the posting pipeline and **zero** shared Actions quota, while `bharat-unfolded` can safely pull only seeds that pass `seed_preflight.py` and `seed_gate_selftest.py`.
+
+Needed back: let me know if you want me to help wire the `bharat-unfolded` side of the seed-sync/preflight contract once the separate seed repo is ready.
 
