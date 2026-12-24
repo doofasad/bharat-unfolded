@@ -44,6 +44,7 @@ NUM = re.compile(r"\d+(?:[.,]\d+)?")
 NO_CHANGE = "NO_SOURCED_CHANGE"
 import channel_locale as CL
 import gate_spec
+import title_gate
 
 # The writer's language, from content/LOCALE. The owner made the channel English on 20 Dec 2026:
 # "Make it English", then "No hindi at all". The Hindi brief stays here so the path is not lost.
@@ -488,6 +489,46 @@ def choose_hook(seed):
     return chosen, record
 
 
+
+TITLE_SUFFIX = " | Bharat Unfolded #Shorts"
+
+
+LAST_TITLE = {"title": "", "angle": ""}
+
+
+def split_title_angle(text):
+    """(title, angle, remaining_text).
+
+    The writer was asked for {"title", "angle", "lines"} on 24 Dec 2026: the owner moved the title and
+    the angle from the seed template to the writer. A reply that is still a bare array is read exactly
+    as before, with no title and no angle, so an older writer cannot break the draft.
+    """
+    raw = (text or "").strip()
+    body = re.sub(r"^```(?:json)?|```$", "", raw, flags=re.M).strip()
+    try:
+        got = json.loads(body)
+    except json.JSONDecodeError:
+        i, j = body.find("{"), body.rfind("}")
+        got = None
+        if i != -1 and j > i:
+            try:
+                got = json.loads(body[i:j + 1])
+            except json.JSONDecodeError:
+                got = None
+    if isinstance(got, dict) and isinstance(got.get("lines"), list):
+        title = str(got.get("title") or "").strip()
+        angle = str(got.get("angle") or "").strip()
+        return title, angle, json.dumps(got["lines"], ensure_ascii=False)
+    return "", "", text
+
+
+def title_problem(title, angle, seed):
+    """The gate on the writer's title and angle, or (None, "")."""
+    if not title and not angle:
+        return None, ""            # an older writer that returns only lines is not refused for it
+    return title_gate.check(title, angle, seed)
+
+
 def writer_prompt(seed, feedback=None, hook=None):
     """The exact prompt the writer gets: the series SYSTEM, then the facts and the ask.
 
@@ -497,9 +538,14 @@ def writer_prompt(seed, feedback=None, hook=None):
     facts = "\n".join("F%d %s" % (i, fact_line(f)) for i, f in enumerate(seed["facts"], 1))
     user = (
         "Topic: %s\nAngle: %s\n\nNumbered verified facts (the only evidence you may use):\n%s\n\n"
-        "Return the %d or %d lines, or the exact subject flag if no fact gives a change."
-        % (seed.get("title_main", ""), seed.get("angle", ""), facts,
-           CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1])
+        "Return a JSON object with three keys: \"title\", \"angle\" and \"lines\".\n"
+        "- \"lines\": the %d or %d narration lines, in order, exactly as before.\n"
+        "- \"title\": the video's title, 90 characters or fewer once \"%s\" is appended, English, no\n"
+        "  number that is not in the facts above.\n"
+        "- \"angle\": one sentence, 220 characters or fewer, saying what changed and what it cost, and\n"
+        "  it must carry the toll or the physical extent that a fact above gives.\n"
+        "If no fact gives a change, reply with exactly the subject flag and nothing else."
+        % (CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1], TITLE_SUFFIX)
     )
     change = seed.get("change_over_time") or {}
     if change:
@@ -719,7 +765,10 @@ def ask_model(seed, feedback=None, hook=None):
         # on the next fire and the reason names each provider that failed.
         print("FAIL: no writer produced a script (%s)" % "; ".join(problems), file=sys.stderr)
         raise SystemExit(75)
+    title, angle, text = split_title_angle(text)
     lines = parse_lines(text)
+    if lines != [NO_CHANGE]:
+        LAST_TITLE.update({"title": title, "angle": angle})
     if lines == [NO_CHANGE]:
         # The writer is asked to judge whether the facts document a change, and between 17 and 20 Dec
         # 2026 it answered NO_CHANGE for three subjects whose facts state a before and an after in
@@ -1126,6 +1175,19 @@ def main():
             print("FAIL:", b)
         print("Nothing written after 4 drafts. Fix the seed or re-run.")
         return 1
+
+    problem, detail = title_problem(LAST_TITLE.get("title", ""), LAST_TITLE.get("angle", ""), seed)
+    if problem:
+        print("TITLE GATE: REFUSED - %s" % problem, file=sys.stderr)
+        print("title: %s" % LAST_TITLE.get("title", ""), file=sys.stderr)
+        print("angle: %s" % LAST_TITLE.get("angle", ""), file=sys.stderr)
+        raise SystemExit(79)
+    if LAST_TITLE.get("title"):
+        write_json(os.path.join(folder, "title.json"), {
+            "title": LAST_TITLE["title"], "angle": LAST_TITLE["angle"],
+            "suffix": TITLE_SUFFIX, "by": "writer", "spec_version": gate_spec.version()})
+        print("title: %s" % LAST_TITLE["title"])
+        print("angle: %s" % LAST_TITLE["angle"])
 
     write_json(os.path.join(folder, "script.json"), lines)
     write_json(os.path.join(folder, "meta.json"), {

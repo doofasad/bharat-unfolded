@@ -185,6 +185,9 @@ jobs:
             75) echo gemini_quota > "$RUNNER_TEMP/gate"; exit "$rc" ;;
             76) echo subject_facts > "$RUNNER_TEMP/gate"; exit "$rc" ;;
             77) echo precheck > "$RUNNER_TEMP/gate"; exit "$rc" ;;
+          # 79: the writer's own title or angle broke a rule. That is a script refusal, not a broken
+          # pipeline, so it is retryable and the reason names the rule.
+          79) echo title > "$RUNNER_TEMP/gate"; exit "$rc" ;;
             0) ;;
             *) exit "$rc" ;;
           esac
@@ -267,6 +270,7 @@ jobs:
           case "$GATE" in
             validate) REASON='Script broke a format or length rule' ;;
             review) REASON='Reviewer found a claim the facts do not support' ;;
+            title) REASON='The writer\'s title or angle broke a rule' ;;
             sources) REASON='A fact rests on fewer than two publishers' ;;
             photos) REASON='No licensed photo matched the episode' ;;
             subject_facts) REASON='Seed does not document a change over time' ;;
