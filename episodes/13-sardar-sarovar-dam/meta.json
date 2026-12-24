@@ -10,10 +10,10 @@
  "format": "E",
  "facts": [
   {
-   "claim": "Work was stopped because the reservoir would displace families, and in 2000 the Supreme Court let it resume only at a lower height.",
+   "claim": "The Supreme Court stopped work on the dam in 1995 over the families it would displace, and in 2000 it let work resume at a lower height.",
    "value": "",
    "unit": "",
-   "short": "stopped over displacement",
+   "short": "court stopped it over displacement",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Sardar_Sarovar_Dam",
