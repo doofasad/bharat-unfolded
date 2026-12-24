@@ -1,19 +1,6 @@
 {
   "episodes": [
     {
-      "slug": "37-brihadeeswara-temple",
-      "title": "Brihadeeswara Temple: 80 Tonnes on Top",
-      "status": "posted",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": "2026-12-13T10:01:43+05:30",
-        "reviewed": "2026-12-13T10:01:43+05:30",
-        "voiced": "2026-12-14T13:15:11+05:30",
-        "built": "2026-12-14T13:19:44+05:30",
-        "posted": "2026-12-23T18:32:35+05:30"
-      }
-    },
-    {
       "slug": "09-broad-street-pump",
       "title": "The Pump Handle That Proved Water Carries Cholera",
       "status": "blocked",
@@ -25,8 +12,21 @@
         "built": null,
         "posted": null
       },
-      "reason": "A fact rests on fewer than two publishers",
+      "reason": "No licensed photo matched the episode",
       "blocked_stage": "reviewed"
+    },
+    {
+      "slug": "37-brihadeeswara-temple",
+      "title": "Brihadeeswara Temple: 80 Tonnes on Top",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-13T10:01:43+05:30",
+        "reviewed": "2026-12-13T10:01:43+05:30",
+        "voiced": "2026-12-14T13:15:11+05:30",
+        "built": "2026-12-14T13:19:44+05:30",
+        "posted": "2026-12-23T18:32:35+05:30"
+      }
     },
     {
       "slug": "38-pir-panjal-tunnel",
