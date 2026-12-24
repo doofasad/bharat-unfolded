@@ -1,0 +1,92 @@
+{
+ "episode": "13-sardar-sarovar-dam",
+ "verdict": "pass",
+ "score": 76,
+ "pass_score": 60,
+ "attempt": 1,
+ "reviewed_at": "2026-12-24T20:15:04+05:30",
+ "script_sha": "4aefe16f6c403a34",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Inject the Supreme Court's Rs 60 lakh compensation order and the 56-year wait into the opening and middle lines to foreground the human cost rather than reciting the reservoir's staged climb."
+ },
+ "deductions": {
+  "model:spec": 8,
+  "model:dry": 8,
+  "model:loop": 8
+ },
+ "flags": [
+  {
+   "line": 8,
+   "kind": "no_loop",
+   "why": "the closing line does not return to the opening beat: A river spills over a barren plain, water everywhere."
+  },
+  {
+   "line": 1,
+   "kind": "model:no_hook",
+   "why": "line 1 labels the project like a news headline and lacks a physical contradiction or surprise in five to nine words"
+  },
+  {
+   "line": 5,
+   "kind": "model:spec",
+   "why": "line 5 strings together the reservoir climbing by stages as a property without stating who was affected or why it mattered"
+  },
+  {
+   "line": 7,
+   "kind": "model:dry",
+   "why": "line 7 states a general consequence of the dam without conveying the human cost or the Supreme Court order that the angle requires"
+  },
+  {
+   "line": 8,
+   "kind": "model:loop",
+   "why": "line 8 returns to the opening image but does not hand back to the contradiction or question in line 1 to close the loop"
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 76,
+   "verdict": "pass",
+   "deductions": {
+    "model:spec": 8,
+    "model:dry": 8,
+    "model:loop": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Inject the Supreme Court's Rs 60 lakh compensation order and the 56-year wait into the opening and middle lines to foreground the human cost rather than reciting the reservoir's staged climb."
+   },
+   "flags": [
+    {
+     "line": 8,
+     "kind": "no_loop",
+     "why": "the closing line does not return to the opening beat: A river spills over a barren plain, water everywhere."
+    },
+    {
+     "line": 1,
+     "kind": "model:no_hook",
+     "why": "line 1 labels the project like a news headline and lacks a physical contradiction or surprise in five to nine words"
+    },
+    {
+     "line": 5,
+     "kind": "model:spec",
+     "why": "line 5 strings together the reservoir climbing by stages as a property without stating who was affected or why it mattered"
+    },
+    {
+     "line": 7,
+     "kind": "model:dry",
+     "why": "line 7 states a general consequence of the dam without conveying the human cost or the Supreme Court order that the angle requires"
+    },
+    {
+     "line": 8,
+     "kind": "model:loop",
+     "why": "line 8 returns to the opening image but does not hand back to the contradiction or question in line 1 to close the loop"
+    }
+   ],
+   "script_sha": "4aefe16f6c403a34",
+   "at": "2026-12-24T20:15:04+05:30"
+  }
+ ]
+}
