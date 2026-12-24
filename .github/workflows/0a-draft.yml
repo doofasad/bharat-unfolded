@@ -47,6 +47,28 @@ jobs:
       # The install is what lets the photo gate answer at all.
       - name: The image libraries the photo pass reads with
         run: pip install --quiet pillow numpy
+      - name: Create a queue row for any seed the fuel engine wrote
+        # The contract: the engine writes the seed and the compiled packet and never a queue row; the
+        # pipeline creates it at merge time. This is that step. Without it a seed the engine wrote sits
+        # in content/topics with no row and is never drafted, which is how the whole fuel line ended in
+        # a directory nobody reads. Idempotent by construction: a packet that already has a row is left
+        # alone, so a second run adds nothing. A packet with no seed behind it, or with a stale
+        # gate_spec_version, is refused with the reason recorded in content/fuel/ingest.json.
+        run: |
+          set -euo pipefail
+          python3 tools/fuel_ingest.py
+          if git diff --quiet -- content/queue.json; then
+            echo "no new rows" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/queue.json content/fuel/ingest.json
+          git commit -m "queue: a row for each seed the fuel engine wrote"
+          for i in 1 2 3; do
+            git push && break || { git pull --rebase --autostash || true; sleep 5; }
+          done
+
       - name: Pick a proposed episode (the 06:07 UTC fire is the backlog guard and stops when three or more are waiting)
         id: pick
         env:
