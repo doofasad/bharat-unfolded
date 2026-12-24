@@ -1,0 +1,35 @@
+{
+ "hook_index": 0,
+ "last_result": {
+  "discarded": 25,
+  "written": []
+ },
+ "last_run": "2026-12-24T22:29:27+05:30",
+ "tried": {
+  "Air France Flight 4590 Concorde crash at Gonesse, 25 July 2000": "2026-12-24",
+  "Boeing 737 MAX crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302": "2026-12-24",
+  "Chernobyl Unit 4 reactor explosion, 26 April 1986": "2026-12-24",
+  "Cleveland East Ohio Gas explosion": "2026-12-24",
+  "Collapse of FIU pedestrian bridge over SW 8th Street, Miami, 15 March 2018": "2026-12-24",
+  "Collapse of the I-35W Mississippi River bridge, Minneapolis, 1 August 2007": "2026-12-24",
+  "Collapse of the Quebec Bridge over the St. Lawrence River, 29 August 1907": "2026-12-24",
+  "Deepwater Horizon blowout and Gulf oil spill, 20 April 2010": "2026-12-24",
+  "Flint drinking water crisis, Michigan, 2014-2015": "2026-12-24",
+  "Flixborough disaster": "2026-12-24",
+  "Fukushima Daiichi nuclear accident, 11 March 2011": "2026-12-24",
+  "Halifax Explosion, 6 December 1917": "2026-12-24",
+  "Hyatt Regency walkway collapse, Kansas City, 17 July 1981": "2026-12-24",
+  "Knickerbocker Theatre roof collapse": "2026-12-24",
+  "Loss of the de Havilland Comet G-ALYP near Elba, 10 January 1954": "2026-12-24",
+  "Love Canal chemical waste emergency, Niagara Falls, New York": "2026-12-24",
+  "New London School explosion": "2026-12-24",
+  "Oppau explosion": "2026-12-24",
+  "Piper Alpha oil platform disaster, 6 July 1988": "2026-12-24",
+  "Rana Plaza building collapse, Savar, Bangladesh, 24 April 2013": "2026-12-24",
+  "Space Shuttle Challenger launch disaster, 28 January 1986": "2026-12-24",
+  "Space Shuttle Columbia loss, 1 February 2003": "2026-12-24",
+  "Three Mile Island Unit 2 accident, 28 March 1979": "2026-12-24",
+  "Triangle Shirtwaist Factory fire, New York City, 25 March 1911": "2026-12-24",
+  "Turkish Airlines Flight 981 crash at Ermenonville, 3 March 1974": "2026-12-24"
+ }
+}

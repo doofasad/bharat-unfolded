@@ -1,0 +1,86 @@
+fuel: gate spec 2026-12-24.1 (vendored)
+fuel: 1 seed(s) in the buffer, target 30, target writer pr
+candidate: Collapse of the Quebec Bridge over the St. Lawrence River, 29 August 1907
+  DISCARD: the article does not exist
+candidate: Triangle Shirtwaist Factory fire, New York City, 25 March 1911
+  DISCARD: the article does not exist
+candidate: Halifax Explosion, 6 December 1917
+  DISCARD: the article does not exist
+candidate: Loss of the de Havilland Comet G-ALYP near Elba, 10 January 1954
+  DISCARD: the article does not exist
+candidate: Turkish Airlines Flight 981 crash at Ermenonville, 3 March 1974
+  DISCARD: the article does not exist
+candidate: Love Canal chemical waste emergency, Niagara Falls, New York
+  DISCARD: the article does not exist
+candidate: Three Mile Island Unit 2 accident, 28 March 1979
+  DISCARD: the article does not exist
+candidate: Hyatt Regency walkway collapse, Kansas City, 17 July 1981
+  DISCARD: the article does not exist
+candidate: Space Shuttle Challenger launch disaster, 28 January 1986
+  DISCARD: the article does not exist
+candidate: Chernobyl Unit 4 reactor explosion, 26 April 1986
+  DISCARD: the article does not exist
+candidate: Piper Alpha oil platform disaster, 6 July 1988
+  DISCARD: the article does not exist
+candidate: Air France Flight 4590 Concorde crash at Gonesse, 25 July 2000
+  DISCARD: the article does not exist
+candidate: Space Shuttle Columbia loss, 1 February 2003
+  DISCARD: the article does not exist
+candidate: Collapse of the I-35W Mississippi River bridge, Minneapolis, 1 August 2007
+  DISCARD: the article does not exist
+candidate: Deepwater Horizon blowout and Gulf oil spill, 20 April 2010
+  DISCARD: the article does not exist
+candidate: Fukushima Daiichi nuclear accident, 11 March 2011
+  DISCARD: the article does not exist
+candidate: Rana Plaza building collapse, Savar, Bangladesh, 24 April 2013
+  DISCARD: the article does not exist
+candidate: Flint drinking water crisis, Michigan, 2014-2015
+  DISCARD: the article does not exist
+candidate: Collapse of FIU pedestrian bridge over SW 8th Street, Miami, 15 March 2018
+  DISCARD: the article does not exist
+candidate: Boeing 737 MAX crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302
+  DISCARD: the article does not exist
+candidate: New London School explosion
+  article: New London School explosion (19 references)
+  commons: 1 usable photograph(s), 0 video, 1 API call(s)
+  DISCARD: only 1 usable asset(s) after every provider; the bar is 3
+candidate: Cleveland East Ohio Gas explosion
+  DISCARD: only 7 references on the article
+candidate: Flixborough disaster
+  article: Flixborough disaster (10 references)
+  commons: 0 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 0 usable asset(s) after every provider; the bar is 3
+candidate: Oppau explosion
+  article: Oppau explosion (7 references)
+  commons: 0 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 0 usable asset(s) after every provider; the bar is 3
+candidate: Knickerbocker Theatre roof collapse
+  DISCARD: the article does not exist
+fuel: wrote 0, discarded 25
+fuel: rejected this run:
+  - Collapse of the Quebec Bridge over the St. Lawrence River, 29 August 1907: the article does not exist
+  - Triangle Shirtwaist Factory fire, New York City, 25 March 1911: the article does not exist
+  - Halifax Explosion, 6 December 1917: the article does not exist
+  - Loss of the de Havilland Comet G-ALYP near Elba, 10 January 1954: the article does not exist
+  - Turkish Airlines Flight 981 crash at Ermenonville, 3 March 1974: the article does not exist
+  - Love Canal chemical waste emergency, Niagara Falls, New York: the article does not exist
+  - Three Mile Island Unit 2 accident, 28 March 1979: the article does not exist
+  - Hyatt Regency walkway collapse, Kansas City, 17 July 1981: the article does not exist
+  - Space Shuttle Challenger launch disaster, 28 January 1986: the article does not exist
+  - Chernobyl Unit 4 reactor explosion, 26 April 1986: the article does not exist
+  - Piper Alpha oil platform disaster, 6 July 1988: the article does not exist
+  - Air France Flight 4590 Concorde crash at Gonesse, 25 July 2000: the article does not exist
+  - Space Shuttle Columbia loss, 1 February 2003: the article does not exist
+  - Collapse of the I-35W Mississippi River bridge, Minneapolis, 1 August 2007: the article does not exist
+  - Deepwater Horizon blowout and Gulf oil spill, 20 April 2010: the article does not exist
+  - Fukushima Daiichi nuclear accident, 11 March 2011: the article does not exist
+  - Rana Plaza building collapse, Savar, Bangladesh, 24 April 2013: the article does not exist
+  - Flint drinking water crisis, Michigan, 2014-2015: the article does not exist
+  - Collapse of FIU pedestrian bridge over SW 8th Street, Miami, 15 March 2018: the article does not exist
+  - Boeing 737 MAX crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302: the article does not exist
+  - New London School explosion: only 1 usable asset(s) after every provider; the bar is 3
+  - Cleveland East Ohio Gas explosion: only 7 references on the article
+  - Flixborough disaster: only 0 usable asset(s) after every provider; the bar is 3
+  - Oppau explosion: only 0 usable asset(s) after every provider; the bar is 3
+  - Knickerbocker Theatre roof collapse: the article does not exist
+fuel: top reason: the article does not exist (21)
