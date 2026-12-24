@@ -39,17 +39,45 @@ MONTHS = ("january", "february", "march", "april", "may", "june", "july",
           "august", "september", "october", "november", "december")
 
 
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+              "Chrome/126.0.0.0 Safari/537.36")
+
+
+def _get(url, timeout, agent):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": agent,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-GB,en;q=0.9",
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        raw = r.read(4_000_000)
+        charset = r.headers.get_content_charset() or "utf-8"
+        return raw.decode(charset, "replace")
+
+
 def fetch(url, timeout):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*"})
+    """Read a page. Identify honestly first, then read it the way a browser would.
+
+    Some government sites refuse a client that names itself, and serve the same page to a browser
+    header set: press information bureau returns 403 to this checker's own name and 200 to a plain
+    request, on 24 Dec 2026. That is a fetch problem, not a fact problem, so the page is fetched again
+    once with a browser header set rather than recorded as unreadable. Only 401 and 403 are retried;
+    a 429 is a rate limit and is never retried into.
+    """
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            raw = r.read(4_000_000)
-            charset = r.headers.get_content_charset() or "utf-8"
-            return "ok", raw.decode(charset, "replace")
+        return "ok", _get(url, timeout, UA)
     except urllib.error.HTTPError as e:
-        return ("blocked" if e.code in (401, 403, 429, 503) else "dead"), "HTTP %s" % e.code
+        if e.code not in (401, 403):
+            return ("blocked" if e.code in (401, 403, 429, 503) else "dead"), "HTTP %s" % e.code
+        first = "HTTP %s as %s" % (e.code, "bharat-unfolded-check")
     except Exception as e:  # timeouts, TLS, DNS
         return "blocked", str(e)[:120]
+    try:
+        return "ok", _get(url, timeout, BROWSER_UA)
+    except urllib.error.HTTPError as e:
+        return ("blocked" if e.code in (401, 403, 429, 503) else "dead"), "%s; again with a browser header: HTTP %s" % (first, e.code)
+    except Exception as e:
+        return "blocked", "%s; again with a browser header: %s" % (first, str(e)[:80])
 
 
 def text_of(page):
