@@ -22,6 +22,8 @@ jobs:
         with: {fetch-depth: 20}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - name: The image libraries the photo pass reads with
+        run: pip install --quiet pillow numpy
       - name: Review, validate sources and fetch photos
         env:
           EP: ${{ inputs.episode }}

@@ -9,6 +9,10 @@ jobs:
     permissions: {contents: write}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: The image libraries the photo pass reads with
+        run: pip install --quiet pillow numpy
       - run: python3 tools/fetch_photos.py "episodes/${{ inputs.episode }}"
       - name: Commit downloaded photos
         run: |
