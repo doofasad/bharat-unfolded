@@ -194,6 +194,7 @@ def pick_facts(facts, must=()):
     administrative note, so the ceiling is enforced here too, and a fact the change depends on
     counts against it rather than being added on top.
     """
+    facts = [f for f in facts if f.get("corroborated", True)]
     stake = [f for f in facts if f["stake"]]
     if len(stake) < 2:
         raise Discard("only %d fact(s) name people or a consequence; the compile gate needs two"
@@ -237,6 +238,36 @@ STATE_WORD = re.compile(
     r"absent|common|unknown|unproven|unexplained|no cure|no treatment|no law|no standard)\b", re.I)
 
 
+SUBORDINATE = re.compile(r"^\s*(because|although|though|while|whereas|if|when|since|as)\b", re.I)
+RESEARCH = re.compile(r"\b(radar|survey|archaeolog\w*|researchers?|historians?|study|studies|"
+                      r"excavation|investigat\w*|identified|analysis|analysed|reported|records? show|"
+                      r"estimates?)\b", re.I)
+STATE_WORD_ARC = re.compile(r"\b(was|were|had|stood|held|contained|operated|remained|served|"
+                            r"housed|carried|only|no|without|lacked)\b", re.I)
+
+
+def usable_cause(f):
+    """A cause sentence states a physical act in its own main clause, and is not cut in half."""
+    c = (f.get("claim") or "").strip()
+    if len(c) < 20 or len(c) > 240:
+        return False
+    if SUBORDINATE.match(c):
+        return False
+    if re.search(r"\b[A-Z]\.$", c):
+        return False
+    return True
+
+
+def usable_state(f):
+    """A before-state describes how things stood, not a later study of them."""
+    c = (f.get("claim") or "").strip()
+    if not STATE_WORD_ARC.search(c):
+        return False
+    if RESEARCH.search(c) and not re.search(r"\b(was|were|had|stood|held|contained)\b", c, re.I):
+        return False
+    return True
+
+
 def arc(facts):
     """The change as structured input for the writer: a cause and a consequence, both dated.
 
@@ -247,24 +278,37 @@ def arc(facts):
     """
     dated = [f for f in facts if f["year"]]
     if len(dated) < 2:
-        raise Discard("no documented change over time: fewer than two dated events")
-    scored = [(f.get("consequence") or (None, "", 0), f) for f in dated]
+        raise Discard("no documented change over time: fewer than two dated events in the fact "
+                      "pack")
+    # corroborated facts first: the seed publishes only those, but the change test is measured on
+    # the fact pack, not on how much prose the article happened to date
+    ordered = [f for f in dated if f.get("corroborated", True)] + \
+              [f for f in dated if not f.get("corroborated", True)]
+    scored = [(f.get("consequence") or (None, "", 0), f) for f in ordered]
     scored = [(c, f) for c, f in scored if c[0]]
     if not scored:
         raise Discard("not a butterfly: no dated fact states a large consequence (a toll, lives "
                       "saved, a ban, adoption at a stated scale, or a changed place)")
-    ranked = sorted(scored, key=lambda cf: (cf[0][2], cf[1]["year"]), reverse=True)
+    ranked = sorted(scored, key=lambda cf: (cf[0][2], cf[1].get("corroborated", True),
+                                            cf[1]["year"]), reverse=True)
     after = ranked[0][1]
-    rest = [f for f in dated if f is not after]
+    rest = [f for f in ordered if f is not after]
     # the cause has to be the cause. A sentence that happens to survive is not one, and a seed
     # built on a bystander sentence is worse than no seed.
-    causes = [f for f in rest if f.get("cause") and f["year"] <= after["year"] and not f.get("toll")]
+    causes = [f for f in rest if f.get("cause") and f["year"] <= after["year"]
+              and not f.get("toll") and usable_cause(f)]
     if not causes:
         raise Discard("no sourced cause: the article has no dated physical act before the "
                       "consequence that survived corroboration")
-    turning = max(causes, key=lambda f: f["year"])
-    before_c = [f for f in rest if f is not turning and f["year"] <= turning["year"]]
-    before = min(before_c, key=lambda f: f["year"]) if before_c else turning
+    turning = max(causes, key=lambda f: (f["year"], f.get("corroborated", True)))
+    before_c = [f for f in rest if f is not turning and f["year"] < turning["year"]
+                and usable_state(f)]
+    if not before_c:
+        raise Discard("no before-state: nothing the article dates earlier than the cause "
+                      "describes how things stood")
+    # the before-state is dated by its own event, not by the section it sits in
+    before = min(before_c, key=lambda f: (bool(f.get("year_derived")), -f["year"],
+                                          not f.get("corroborated", True)))
     span = ("within %d" % before["year"]) if before["year"] == after["year"] else \
         ("%d to %d, %d years" % (before["year"], after["year"], after["year"] - before["year"]))
 

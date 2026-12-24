@@ -195,9 +195,28 @@ def event_year(claim):
     """
     text = claim or ""
     main = re.split(r",\s*(?:which|who|where|whose|and which)\b", text, maxsplit=1)[0]
-    main = main.split(",")[0] if "," in main else main
-    m = EVENT_YEAR.search(main)
-    return int(m.group("a") or m.group("b") or m.group("c")) if m else None
+    # the first clause first, then the whole main clause: "The first container ship, Ideal X,
+    # sailed in 1956" dates its event after the comma, and dropping the tail lost the date
+    # "was used to identify the tank from 1919" dates the source range, not the event: a from/
+    # since/until phrase after the opening clause is not this sentence's date
+    def drop_ranges(part):
+        out, last = [], 0
+        for m in re.finditer(r"\b(?:from|since|until|as of)\s+(?:the\s+)?(?:year\s+)?"
+                             r"(?:1[5-9]\d\d|20\d\d)\b", part, re.I):
+            if m.start() == 0:
+                continue
+            out.append(part[last:m.start()])
+            last = m.end()
+        out.append(part[last:])
+        return "".join(out)
+
+    # asides removed, so "The plant, which bought the site in 1917, closed in 1962" dates 1962
+    stripped = re.sub(r",\s*(?:which|who|whose|where)\b[^,]*", "", text)
+    for part in (main.split(",")[0], stripped):
+        m = EVENT_YEAR.search(part)
+        if m:
+            return int(m.group("a") or m.group("b") or m.group("c"))
+    return None
 
 
 def figure(claim):
@@ -281,25 +300,114 @@ MONEY = re.compile(r"[$\u00a3\u20ac]\s?\d|\b\d[\d,.]*\s*(crore|lakh|million|bill
 DEATH_WORD = re.compile(r"\b(killed|died|dead|deaths|death|perished|victims?|casualties)\b", re.I)
 
 
+INJURY_WORD = re.compile(r"\b(injured|injuries|wounded|hurt|sickened|displaced|homeless|"
+                        r"affected|evacuated)\b", re.I)
+HEDGE = re.compile(r"\b(possibly|up to|as many as|nearly|almost|some|at most|"
+                    r"an estimated maximum of|no more than)\b", re.I)
+
+
+def _numbers(claim):
+    """[(value, hedge_phrase_or_None, is_year)] for every number in a claim."""
+    out = []
+    for m in re.finditer(r"\d[\d,]*(?:\.\d+)?", claim or ""):
+        raw = m.group(0).rstrip(".,")
+        digits = raw.replace(",", "")
+        try:
+            val = float(digits)
+        except ValueError:
+            continue
+        if digits.isdigit() and len(digits) == 4 and 1500 <= val <= 2099:
+            # a year is not a toll, but "1,549 people died" is a count: a comma or a death word
+            # right before the number makes it a figure, not a date
+            near = (claim or "")[max(0, m.start() - 40): m.start()]
+            if "," not in raw and not DEATH_WORD.search(near):
+                out.append((val, None, True, m.start()))
+                continue
+        post = claim[m.end(): m.end() + 14].lower()
+        scale = 1
+        for word, mult in (("billion", 10**9), ("million", 10**6), ("crore", 10**7),
+                           ("lakh", 10**5), ("thousand", 10**3)):
+            if word in post:
+                scale = mult
+                break
+        val *= scale
+        pre = claim[max(0, m.start() - 26): m.start()]
+        h = HEDGE.search(pre)
+        out.append((val, h.group(0).lower() if h else None, False, m.start()))
+    return out
+
+
+def hedge_note(claim):
+    """The hedge a source put on a number, kept in the fact record beside the floor we publish."""
+    for val, hedge, is_year, _pos in _numbers(claim):
+        if hedge and not is_year:
+            return "%s %d" % (hedge, val)
+    return ""
+
+
+def _clause_bounds(text, pos):
+    """(start, end) of the clause that holds pos: commas, semicolons and a joining 'and' split."""
+    start = 0
+    for m in re.finditer(r",\s*and\b|[,;]", text):
+        if m.end() <= pos:
+            start = m.end()
+        elif m.start() >= pos:
+            return start, m.start()
+    return start, len(text)
+
+
+def _is_death_figure(text, pos):
+    """Is the number at pos a death figure rather than an injury or damage figure?
+
+    Scoped to the clause first: "150 people were injured, and 21 were killed" has one of each, and
+    a whole-sentence reading would give the toll as 150. Falls back to the sentence when the clause
+    names neither, so a sentence that splits its death word across a comma still counts.
+    """
+    a, b = _clause_bounds(text, pos)
+    for scope, offset in ((text[a:b], pos - a), (text, pos)):
+        death = [min(abs(m.start() - offset), abs(m.end() - offset))
+                 for m in DEATH_WORD.finditer(scope)]
+        hurt = [min(abs(m.start() - offset), abs(m.end() - offset))
+                for m in INJURY_WORD.finditer(scope)]
+        if death or hurt:
+            if not death:
+                return False
+            if not hurt:
+                return True
+            return min(death) <= min(hurt)
+    return True
+
+
 def toll_count(claim):
-    """Deaths first, then injuries: the largest number of people a claim says were lost."""
+    """The defensible floor of the deaths a claim reports: a hedged figure never raises it."""
     claim = claim or ""
     for pattern in (DEATH_WORD, TOLL):
-        best = 0
+        vals = []
         for m in pattern.finditer(claim):
-            window = claim[max(0, m.start() - 60): m.end() + 60]
-            for n in re.findall(r"\d[\d,]*", window):
-                try:
-                    value = int(n.replace(",", ""))
-                except ValueError:
+            window_start = max(0, m.start() - 60)
+            window = claim[window_start: m.end() + 60]
+            for val, hedge, is_year, pos in _numbers(window):
+                if is_year:
                     continue
-                if 1500 <= value <= 2099 and len(n.replace(",", "")) == 4:
-                    continue                      # a year is not a death toll
-                if 1 <= value <= 2_000_000:
-                    best = max(best, value)
-        if best:
-            return best
+                if not _is_death_figure(window, pos):
+                    continue                  # an injury figure is not a death toll
+                if 1 <= val <= 2_000_000:
+                    vals.append((val, hedge))
+        if vals:
+            solid = [v for v, h in vals if not h]
+            return int(max(solid) if solid else min(v for v, _h in vals))
     return 0
+
+
+def first_figure(claim):
+    """The first unhedged number in a claim, else the first number at all."""
+    nums = [(v, h) for v, h, y, _p in _numbers(claim) if not y]
+    if not nums:
+        return ""
+    for val, hedge in nums:
+        if not hedge:
+            return str(int(val))
+    return str(int(nums[0][0]))
 
 
 SAVED = re.compile(r"\b(saved|lives saved|deaths? fell|deaths? dropped|mortality (?:fell|dropped)|"
@@ -326,16 +434,15 @@ def consequence(claim):
     if toll:
         return ("lives lost", str(toll), 5)
     if SAVED.search(claim):
-        m = ANY_NUMBER.search(claim)
-        if m:
-            return ("lives saved", m.group(0).replace(",", ""), 4)
+        fig = first_figure(claim)
+        if fig:
+            return ("lives saved", fig, 4)
     if EXTENT.search(claim) and DAMAGE.search(claim):
         return ("place changed", EXTENT.search(claim).group(0), 3)
     if BANNED.search(claim):
         return ("banned or withdrawn", "", 3)
     if SCALE.search(claim):
-        m = ANY_NUMBER.search(claim)
-        return ("adopted at scale", m.group(0).replace(",", "") if m else "", 2)
+        return ("adopted at scale", first_figure(claim), 2)
     return None
 
 
@@ -533,8 +640,8 @@ def build(art, max_refs=16, timeout=10, log=print, min_stake=2):
                         if rec and rec["publisher"] != have and independent(hit[0], u, pages):
                             pair = (hit[0], u)
                             break
-                if not pair:
-                    continue
+                if not pair and not hit:
+                    continue                     # no readable source at all
                 key = re.sub(r"\W+", "", s["claim"].lower())[:80]
                 if key in seen:
                     continue
@@ -545,24 +652,29 @@ def build(art, max_refs=16, timeout=10, log=print, min_stake=2):
                     if sec_year and (toll_count(s["claim"]) or EXTENT.search(s["claim"])):
                         year, derived = sec_year, True     # the section dates this consequence
                 facts.append({
-                    "claim": re.sub(r"\s+", " ", s["claim"]).strip(),
+                    "claim": re.sub(r"\s+", " ", s["claim"]).strip().strip('"\'\u201c\u201d\u2018\u2019\u00ab\u00bb').strip(),
                     "value": value, "unit": unit, "short": "",
-                    "src1_url": pair[0], "src1_publisher": refs_by_url.get(pair[0], {}).get("publisher", "?"),
+                    "src1_url": (pair or (hit[0], None))[0],
+                    "src1_publisher": refs_by_url.get((pair or (hit[0], None))[0], {}).get("publisher", "?"),
                     "src1_quote": "",
-                    "src2_url": pair[1], "src2_publisher": refs_by_url.get(pair[1], {}).get("publisher", "?"),
+                    "src2_url": pair[1] if pair else "",
+                    "src2_publisher": refs_by_url.get(pair[1], {}).get("publisher", "?") if pair else "",
                     "src2_quote": "",
-                    "tiers": [refs_by_url.get(pair[0], {}).get("tier"), refs_by_url.get(pair[1], {}).get("tier")],
+                    "corroborated": bool(pair),
+                    "tiers": [refs_by_url.get((pair or (hit[0], None))[0], {}).get("tier"),
+                              refs_by_url.get(pair[1], {}).get("tier") if pair else None],
                     "stake": is_stake(s["claim"]), "year": year, "year_derived": derived,
                     "toll": toll_count(s["claim"]), "cause": is_cause(s["claim"]),
                     "consequence": consequence(s["claim"]),
+                    "hedge": hedge_note(s["claim"]),
                     "extent": (EXTENT.search(s["claim"]).group(0) if EXTENT.search(s["claim"]) else ""),
                     "weight": list(weight({"claim": s["claim"]})), "section": heading,
-                    "src2_unread": pair[1] in blocked,
+                    "src2_unread": bool(pair) and pair[1] in blocked,
                 })
         return facts
 
     facts = collect()
-    if len([f for f in facts if f["stake"]]) < min_stake:
+    if len([f for f in facts if f["stake"] and f["corroborated"]]) < min_stake:
         # one more pass, only on the references that sit on a consequence sentence
         extra = 0
         for heading, refs, sents in sections:
@@ -575,6 +687,8 @@ def build(art, max_refs=16, timeout=10, log=print, min_stake=2):
                     extra += 1
                     fetch(refs[rid]["url"])
         facts = collect()
-    log("  %s: %d references checked, %d facts carried by a primary or two independent publishers"
-        % (art["title"], checked, len(facts)))
+    log("  %s: %d references checked, %d facts carried by a primary or two independent publishers, "
+        "%d dated event(s) on one readable source"
+        % (art["title"], checked, len([f for f in facts if f["corroborated"]]),
+           len([f for f in facts if f["year"] and not f["corroborated"]])))
     return facts
