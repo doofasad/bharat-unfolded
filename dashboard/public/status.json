@@ -6,7 +6,7 @@
       "status": "proposed",
       "stages": {
         "proposed": "2026-12-23",
-        "written": "2026-12-24T10:00:12+05:30",
+        "written": "2026-12-24T10:10:30+05:30",
         "reviewed": null,
         "voiced": null,
         "built": null,
@@ -580,9 +580,9 @@
     }
   ],
   "sarvam_credits": {
-    "balance_left": 71.24,
-    "daily_burn": 1.85,
-    "days_left": 38.5,
+    "balance_left": 71.28,
+    "daily_burn": 1.84,
+    "days_left": 38.7,
     "as_of": "2026-12-10T16:27:00+05:30"
   }
 }
