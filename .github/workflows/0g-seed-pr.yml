@@ -1,0 +1,87 @@
+name: 0g-seed-pr
+
+# The seed-supply engine hands seeds over as narrow pull requests. This is the gate on that handover:
+# cheap, deterministic, no model calls, and it names the clause that refused a seed so the producer can
+# fix it without asking anyone. Merging stays a person's decision, and the queue entry is created by the
+# pipeline at merge time, never by the PR.
+
+on:
+  pull_request:
+    paths:
+      - "content/seeds/fuel/**"
+      - "content/topics/**"
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "PR number to check by hand"
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+
+      - name: The image libraries the photo check reads with
+        run: pip install --quiet pillow numpy
+
+      - name: The spec, the document and the gate code agree
+        run: python3 tools/gate_spec_selftest.py
+
+      - name: Only seed files may arrive this way
+        run: |
+          set -euo pipefail
+          BASE="${{ github.event.pull_request.base.sha }}"
+          git fetch -q origin "$BASE" || true
+          CHANGED="$(git diff --name-only "$BASE"...HEAD)"
+          echo "$CHANGED" | sed 's/^/changed: /'
+          BAD="$(echo "$CHANGED" | grep -v -E '^(content/seeds/fuel/|content/topics/)' || true)"
+          if [ -n "$BAD" ]; then
+            printf 'This PR touches files a seed PR may not touch:\n%s\n' "$BAD"
+            exit 1
+          fi
+
+      - name: Preflight every changed seed
+        id: preflight
+        run: |
+          set -euo pipefail
+          BASE="${{ github.event.pull_request.base.sha }}"
+          CHANGED="$(git diff --name-only "$BASE"...HEAD -- 'content/topics/*.json' 'content/seeds/fuel/*.json')"
+          if [ -z "$CHANGED" ]; then echo "no seed files changed"; exit 0; fi
+          rc=0
+          for f in $CHANGED; do
+            echo "== $f"
+            case "$f" in
+              content/topics/*.json)
+                python3 tools/fuel_seed_check.py "$f" || rc=1
+                python3 tools/seed_preflight.py "$f" || rc=1
+                ;;
+              content/seeds/fuel/*.json)
+                python3 tools/fuel_seed_check.py "$f" || rc=1
+                ;;
+            esac
+          done
+          exit "$rc"
+
+      - name: Say the result on the PR
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ "${{ steps.preflight.outcome }}" = "success" ]; then
+            BODY="Seed check passed. A person still merges this: the pipeline creates the queue entry at merge time, never the PR."
+          else
+            BODY="Seed check failed. The clause is named in the job log; fix it on this branch and push again. Nothing enters the queue and no drafting attempt is counted."
+          fi
+          gh pr comment "${{ github.event.pull_request.number }}" --body "$BODY" || true
