@@ -147,6 +147,19 @@ def check_source(source, fact, timeout, hand=None, anchor=""):
             return {"url": url, "outcome": "hand_checked", "tier": tier, "anchor": False, "publisher": publisher,
                     "detail": "%s; read by %s via %s on %s" % (body, entry.get("confirmed_by", "?"),
                                                                entry.get("route", "?"), entry.get("confirmed_at", "?"))}
+        # The owner's call, 24 Dec 2026: an unreadable source is not a missing source. A publisher that
+        # refuses this machine has not failed to corroborate the fact, it has failed to answer us. 401,
+        # 403 and 410 after an honest user agent and one browser-header retry are recorded as
+        # "unreadable" with the code and the date - never as verified, and never with a quote, because
+        # nothing was read. A fact still needs one source that carries it by quote; if the only
+        # readable source is the one that refuses us, the fact stays blocked.
+        code = re.search(r"HTTP (\d{3})", body or "")
+        if code and code.group(1) in ("401", "403", "410"):
+            return {"url": url, "outcome": "unreadable", "tier": tier, "anchor": False, "publisher": publisher,
+                    "detail": "the publisher answered HTTP %s and the page was not read" % code.group(1),
+                    "code": int(code.group(1)),
+                    "date": __import__("datetime").datetime.utcnow().strftime("%Y-%m-%d"),
+                    "checked": "unreadable"}
         return {"url": url, "outcome": state, "tier": tier, "anchor": False, "publisher": publisher, "detail": body}
     page = squeeze(text_of(body))
     anchor_hit = gate_spec.carries_anchor(page, anchor) if anchor else False
@@ -284,6 +297,14 @@ def main():
                                          r"\bkm\b|\bmetre|\bfeet\b|\btmc\b|acre|tonne|per cent|%",
                                          fact.get("claim", ""), re.I) is None)
         path, path_why = path_passed(checks)
+        if not path and not contradicting:
+            quoted = [c for c in checks if c["outcome"] == "corroborated" and c.get("checked") == "quote"]
+            unreadable = [c for c in checks if c["outcome"] == "unreadable"]
+            if quoted and unreadable and len(quoted) + len(unreadable) == len(checks):
+                path = "one_quote_plus_unreadable"
+                path_why = ("carried by a quote from %s; %s answered HTTP %s and was not read"
+                            % (quoted[0]["publisher"] or quoted[0]["url"], unreadable[0]["publisher"] or unreadable[0]["url"],
+                               unreadable[0].get("code", "?")))
         if contradicting and not path:
             status = "mismatch"
         elif path:
