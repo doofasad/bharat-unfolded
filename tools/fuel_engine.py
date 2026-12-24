@@ -585,13 +585,11 @@ def mark_used(root, slugs, why=None):
 
     The owner's point, 24 Dec 2026: a slug consumed because a seed was written and a slug consumed
     because it was worked and rejected are different things, and the file could not tell them apart -
-    so a batch that was never really tried looked exactly like a batch that had been. Every entry
-    carries its reason and the date, and the reason names the gate that refused it.
+    so a batch that was never really tried looked exactly like a batch that had been.
 
-    PIPELINE CHANGE, not the producer's. It has been reverted twice by tarballs cut from a copy that
-    predates it (22:58 and 23:20), so tools/fuel_engine_selftest.py now asserts it and the fuel-daily
-    workflow runs that test before the engine. A fold-back that drops it fails a check instead of
-    quietly losing the reasons.
+    PIPELINE CHANGE, not the producer's. Reverted three times by tarballs cut from a copy that predates
+    it (22:58, 23:20, 23:40). tools/fuel_engine_selftest.py asserts it and the fuel-daily workflow runs
+    that test before the engine, so a fold-back now fails a check instead of losing the reasons.
     """
     if not slugs:
         return

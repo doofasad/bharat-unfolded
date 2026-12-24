@@ -378,7 +378,9 @@ def toll_count(claim):
                     continue
                 mnum = re.match(r"\d[\d,]*(?:\.\d+)?", window[pos:])
                 after = pos + (mnum.end() if mnum else 0)
-                tail = window[after: after + 24]
+                # the phrase this number belongs to: a death word after the next comma or
+                # number is another figure's verb, not this one's
+                tail = re.split(r"[,;]|\d", window[after: after + 28])[0]
                 if re.match(r"\s*(?:%|per cent|percent)", tail, re.I):
                     continue                  # a rate is not a count
                 if not _is_death_figure(window, pos):
@@ -417,6 +419,9 @@ IGNORE_SENT = re.compile(r"\b(ignored|dismissed|not passed on|never passed|faile
                          r"forward|inform|report|stop)|did not act|took no action|\bminor\b|"
                          r"no cause for concern|overruled|brushed (?:off|aside)|disregarded|"
                          r"unheeded|downplayed)\b", re.I)
+NOT_A_CONSEQUENCE = re.compile(r"\b(naming citation|named after|commemorat\w*|memorial|"
+                             r"posthumously|asteroid|plaque|statue|museum was|stamp|"
+                             r"documentary|film was|book was)\b", re.I)
 SAVED = re.compile(r"\b(saved|lives saved|deaths? fell|deaths? dropped|mortality (?:fell|dropped)|"
                   r"eradicated|eliminated|wiped out)\b", re.I)
 BANNED = re.compile(r"\b(banned|prohibited|outlawed|withdrawn|recalled|phased out|discontinued|"
@@ -437,8 +442,10 @@ def consequence(claim):
     class needs the sourced sentence to state the scale, and a number wherever the source gives one.
     """
     claim = claim or ""
+    if NOT_A_CONSEQUENCE.search(claim):
+        return None                            # a commemoration is not an outcome
     toll = toll_count(claim)
-    if toll:
+    if toll >= 5:                              # one death is a tragedy, not a large consequence
         return ("lives lost", str(toll), 5)
     if SAVED.search(claim):
         fig = first_figure(claim)
