@@ -520,10 +520,14 @@ def split_title_angle(text):
                 got = json.loads(body[i:j + 1])
             except json.JSONDecodeError:
                 got = None
-    if isinstance(got, dict) and isinstance(got.get("lines"), list):
+    if isinstance(got, dict) and any(k in got for k in ("lines", "title", "angle")):
+        # A naming reply carries title and angle and no lines; a script reply carries lines. Read both.
+        # On 24 Dec 2026 the naming call's own answer was thrown away here because it had no "lines"
+        # key, and the run reported "no title or angle" as if the writer had said nothing.
         title = str(got.get("title") or "").strip()
         angle = str(got.get("angle") or "").strip()
-        return title, angle, json.dumps(got["lines"], ensure_ascii=False)
+        lines = got.get("lines")
+        return title, angle, (json.dumps(lines, ensure_ascii=False) if isinstance(lines, list) else text)
     return "", "", text
 
 
