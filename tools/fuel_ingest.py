@@ -61,11 +61,25 @@ def ingest(root=".", dry=False):
                                                     % (version or "(none)", spec)})
             continue                                   # 3. stale packet
         title = str(packet.get("title") or "").strip()
+        awaiting = False
+        if not packet.get("title_authoritative"):
+            # A packet whose title is not authoritative carries a working label, not the episode's
+            # name. The owner's call, 24 Dec 2026: do not let a working label reach the dashboard as
+            # if it were the episode. The row is titled from the subject line instead and flagged
+            # until the writer's own title replaces it.
+            subject = str(packet.get("title_main") or "").strip()
+            if not subject or not subject.isascii():
+                subject = slug.replace("-", " ").replace("_", " ").strip()
+                subject = subject[:1].upper() + subject[1:] if subject else ""
+            if subject:
+                title, awaiting = subject, True
         if not title:
-            refused.append({"slug": slug, "reason": "packet carries no title"})
+            refused.append({"slug": slug, "reason": "packet carries no title and no subject line"})
             continue
         row = {"dir": directory, "title": title, "status": "proposed",
                "stages": {"proposed": ES.now()}}
+        if awaiting:
+            row["awaiting_title"] = True
         added.append(row)
         have.add(ES.key(directory))
         if not dry:
