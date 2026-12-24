@@ -529,6 +529,18 @@ def title_problem(title, angle, seed):
     return title_gate.check(title, angle, seed)
 
 
+def english_topic(seed):
+    """The subject line the writer reads. Never the Hindi title_main: the channel is English only, and
+    a Devanagari topic invites Devanagari lines. Falls back to the English title, then the slug."""
+    main = (seed.get("title_main") or "").strip()
+    if main and main.isascii():
+        return main
+    t = re.sub(r"\s*\|\s*Bharat Unfolded.*$", "", (seed.get("title") or "")).strip()
+    if t and t.isascii():
+        return t
+    return (seed.get("slug") or "").replace("-", " ").title()
+
+
 def writer_prompt(seed, feedback=None, hook=None):
     """The exact prompt the writer gets: the series SYSTEM, then the facts and the ask.
 
@@ -537,7 +549,9 @@ def writer_prompt(seed, feedback=None, hook=None):
     """
     facts = "\n".join("F%d %s" % (i, fact_line(f)) for i, f in enumerate(seed["facts"], 1))
     user = (
-        "Topic: %s\nAngle: %s\n\nNumbered verified facts (the only evidence you may use):\n%s\n\n"
+        "Topic: %s\n"
+        "The brief's angle, for context only - write your own, and it must carry the cost: %s\n\n"
+        "Numbered verified facts (the only evidence you may use):\n%s\n\n"
         "Return a JSON object with three keys: \"title\", \"angle\" and \"lines\".\n"
         "- \"lines\": the %d or %d narration lines, in order, exactly as before.\n"
         "- \"title\": the video's title, 90 characters or fewer once \"%s\" is appended, English, no\n"
@@ -545,7 +559,8 @@ def writer_prompt(seed, feedback=None, hook=None):
         "- \"angle\": one sentence, 220 characters or fewer, saying what changed and what it cost, and\n"
         "  it must carry the toll or the physical extent that a fact above gives.\n"
         "If no fact gives a change, reply with exactly the subject flag and nothing else."
-        % (CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1], TITLE_SUFFIX)
+        % (english_topic(seed), seed.get("angle", ""), facts,
+           CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1], TITLE_SUFFIX)
     )
     change = seed.get("change_over_time") or {}
     if change:
@@ -764,7 +779,12 @@ def ask_model(seed, feedback=None, hook=None):
         # Every writer refused. That is infrastructure, not a script rejection: the episode is retried
         # on the next fire and the reason names each provider that failed.
         print("FAIL: no writer produced a script (%s)" % "; ".join(problems), file=sys.stderr)
-        raise SystemExit(75)
+        # Quota and an outage are infrastructure: retry on the next fire (75). A fault in this file is
+        # not, and on 24 Dec 2026 a TypeError in the prompt builder was reported as a Gemini quota
+        # block, which would have waited for a quota that was never the problem. Name it as a fault.
+        quota = ("quota" in " ".join(problems).lower() or "rate" in " ".join(problems).lower()
+                 or "503" in " ".join(problems) or "timeout" in " ".join(problems).lower())
+        raise SystemExit(75 if quota else 1)
     title, angle, text = split_title_angle(text)
     lines = parse_lines(text)
     if lines != [NO_CHANGE]:
@@ -1194,9 +1214,11 @@ def main():
         # the owner asked for 4K from the episode after Atal Setu; 04 keeps 1080x1920 because it is
         # already rendered and posts that way
         "scale": 2,
-        "title": seed["title"],
-        # the brief's angle travels with the episode so the reviewer can check the script delivers it
-        "angle": seed.get("angle", ""),
+        # The writer owns the title and the angle from 24 Dec 2026 (the owner's call). The seed's
+        # title stays as the fallback for an episode written before this change.
+        "title": (LAST_TITLE["title"] + TITLE_SUFFIX) if LAST_TITLE.get("title") else seed["title"],
+        # the angle travels with the episode so the reviewer can check the script delivers it
+        "angle": LAST_TITLE.get("angle") or seed.get("angle", ""),
         "change_over_time": seed.get("change_over_time", {}),
         "format": seed.get("format", "E"),
         "facts": seed["facts"],
