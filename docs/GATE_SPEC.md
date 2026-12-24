@@ -1,0 +1,94 @@
+# The source and change rule, version 2026-12-24.1
+
+Approved by the owner on 24 December 2026 ("Yes to all three", relayed through the Instinct main
+agent). `content/gate_spec.json` holds the same rule for machines and is the only place a threshold
+lives. `tools/gate_spec_selftest.py` fails if the two versions differ or if the gate code stops
+matching a value here.
+
+Two principles sit above every line below. A gate is not loosened to make a subject pass. And the
+gate stays with the pipeline: a producer reads this spec, it never writes it.
+
+## 1. Corroboration is tiered
+
+A fact passes when **either** path holds.
+
+**Path A: one authoritative primary plus one independent secondary.**
+- The primary is one of: a peer-reviewed paper or DOI, an official archive or government record, a
+  court or parliament record, or a museum or institutional record.
+- The primary must corroborate the fact on its live page: the page carries the source's quoted
+  sentence, or the fact's figure, after case-folding and whitespace normalisation.
+- The secondary must be live, independent of the primary, and carry the fact's subject anchor. It does
+  not have to repeat the figure. This is the whole point of the path: an archive or a paper often holds
+  the detail while the summaries around it do not repeat it.
+
+**Path B: two independent secondary publishers.**
+- Each must corroborate the fact on its live page, by quote or figure.
+
+**Independence** means a different registrable domain, a different publisher string, and not both on
+the wire list (`reuters`, `associated press`, `ap`, `afp`, `pti`, `ians`). The same story re-published
+under two mastheads is one publisher, not two.
+
+**A page that refuses this machine** is `blocked`, which proves nothing either way. A recorded
+hand-check may stand in for one source; it can never be both, so two hand-checks and nothing readable
+still fails.
+
+## 2. The change is an arc, not a year gap
+
+The former requirement, two dated facts at least one year apart, is dropped. It would have refused
+`09-broad-street-pump`, whose arc runs from 31 August to 8 September 1854.
+
+A seed carries an arc: `before` and `after`, each a claim with its own sources and its own event year.
+A `turning_point` may sit between them. The arc is accepted when all of these hold:
+
+1. Both ends carry an event year under section 3, stated or derived.
+2. `after` is strictly later than `before` on the best date the two ends carry: year first, then month
+   and day where both ends state them.
+3. Both ends name the same subject anchor.
+4. A **state change** is present: at least one of
+   - a change verb from the grammar in the spec file (`became`, `dropped`, `fell`, `switched`,
+     `replaced`, `removed`, `banned`, `allowed`, `ruled`, `settled`, `compensated`, `doubled`, `halved`,
+     `no longer`, and the rest of the list there),
+   - a differing figure: a number in `after`, with its unit, that does not appear in `before`,
+   - a negation flip: one end negates what the other asserts.
+
+A model may propose the arc. Its acceptance is decided in code by the four tests above, not by the
+model's confidence.
+
+## 3. A year comes from the event, never from a count
+
+The year is taken from the fact's own `event_year` field when it states one. Otherwise it is read from
+date context: `in|by|since|until|from|during|of|after|before` followed by a four-digit year, or a month
+name adjacent to a four-digit year.
+
+It is never the first number printed in a claim, never a count, an amount or a measurement, and never a
+year with no date context around it.
+
+The defect this removes: a sentence like "119 residents brought a class-action lawsuit" has no event
+year, and taking the 119 for a year put the wrong anchor at one end of an arc.
+
+## 4. What a seed carries
+
+Added to the seed schema, and owned by the pipeline side:
+
+- each source: `tier`, either `primary` or `secondary`, beside `url`, `publisher`, `quote`;
+- each fact: `event_year`, an integer or null, kept separate from `value` and `unit`;
+- each seed: `arc` with `before`, optional `turning_point`, and `after`, each carrying `claim`,
+  `event_year` and `sources`; and `gate_spec_version`, for example `2026-12-24.1`.
+
+Seeds written before this spec carry none of it. When a field is absent the gate derives it by the same
+rules here and records in `source_check.json` whether each value was stated or derived. A refusal says
+which. A seed that states its fields is checked on what it states.
+
+## 5. Staleness
+
+A seed whose `gate_spec_version` is not the current version is stale. It is refused with
+`built against spec X, the pipeline is on Y`. That refusal burns no attempt and parks no subject: a
+version bump costs rebuilds, never subjects. A producer re-checks its own buffer against the current
+spec on every run and marks a stale seed for rebuild rather than shipping it.
+
+## 6. What this spec does not change
+
+Licence policy, photo supply, the two-facts-about-people floor, the reviewer, the shape and duration
+bands, the one-post-per-day guard, the upload ledger and the posting window all stay exactly as they
+are. This spec changes how a fact is corroborated, how a change is proven, and how a year is read.
+Nothing else.
