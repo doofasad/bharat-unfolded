@@ -1,7 +1,9 @@
 {
  "title": "Sardar Sarovar Dam: 56 Years to Reach 138.68m Height",
- "angle": "After 56 years the dam finally reached 138.68m, but raising it cost families Rs 60 lakh each as ordered by the Supreme Court.",
+ "angle": "The gates closed only after the court ordered 60 lakh rupees paid to families still owed land.",
  "suffix": " | Bharat Unfolded #Shorts",
- "by": "writer",
- "spec_version": "2026-12-24.1"
+ "by": "writer, direction corrected by instinct on the owner's instruction",
+ "spec_version": "2026-12-24.1",
+ "cost_source": "the toll of 60 came from fact F2",
+ "correction": "24 Dec 2026: the writer's angle said 'raising it cost families Rs 60 lakh each', which reads as the families paying. The order was compensation paid to them (LiveLaw 9 Feb 2017; Hindustan Times). The sentence was rewritten; the gate cannot tell the two apart."
 }

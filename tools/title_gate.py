@@ -110,6 +110,18 @@ def _fact_units(seed):
     return out
 
 
+def _where(seed, number, consequence):
+    """Which fact the toll or extent came from, so a reading that reaches past the consequence sentence
+    is on the record instead of silent. The owner asked for exactly this on 24 Dec 2026: keep the
+    looser reading, but show which fact supplied the number. It must not widen further."""
+    if number and number in _numbers(consequence):
+        return "the consequence itself"
+    for i, f in enumerate(seed.get("facts") or [], 1):
+        if number in _numbers(str(f.get("claim", ""))):
+            return "fact F%d" % i
+    return "no fact (the consequence)"
+
+
 def check(title, angle, seed):
     """(problem, detail) or (None, "") when the title and angle may be used."""
     title = (title or "").strip()
@@ -157,12 +169,17 @@ def check(title, angle, seed):
     toll = re.search(r"(\d[\d,]*)\s*(?:people|persons|workers|villagers|residents|families|died|killed|deaths|lakh|crore|million|rupees|rs\b)",
                      corpus, re.I)
     extent = re.search(r"(\d[\d,.]*)\s*(?:km|kilometres|metres|feet|ft|storeys|square)", corpus, re.I)
+    note = ""
     if toll:
-        if toll.group(1).replace(",", "") not in _numbers(angle):
+        number = toll.group(1).replace(",", "")
+        if number not in _numbers(angle):
             return "the angle does not carry the toll of %s" % toll.group(1), ""
+        note = "the toll of %s came from %s" % (toll.group(1), _where(seed, number, consequence))
     elif extent:
-        if extent.group(1).replace(",", "") not in _numbers(angle):
+        number = extent.group(1).replace(",", "").rstrip(".")
+        if number not in _numbers(angle):
             return "the angle does not carry the extent (%s)" % extent.group(1), ""
+        note = "the extent of %s came from %s" % (extent.group(1), _where(seed, number, consequence))
     elif consequence:
         return "the consequence carries neither a toll nor an extent", consequence
 
@@ -174,7 +191,7 @@ def check(title, angle, seed):
             if units and unit not in units and not any(unit in u or u in unit for u in units):
                 return "%s puts %s with %s, the fact says %s" % (
                     label, number, unit, ", ".join(sorted(units)) or "no unit"), ""
-    return None, ""
+    return None, note
 
 
 def main():

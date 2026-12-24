@@ -547,6 +547,9 @@ TITLE_ASK = (
     "that is not in the facts. No superlative for its own sake, no date, no question, no greeting.\n"
     "- angle: one sentence, 220 characters or fewer, saying what changed and what it cost. It must "
     "carry the toll or the physical extent a fact gives - the number itself, in digits.\n"
+    "  If a fact is about money or compensation, say who paid whom, in that direction. 'Cost families "
+    "60 lakh' and 'paid families 60 lakh' both trace to the same number and only one of them is true; "
+    "the gate cannot tell them apart, so get it right.\n"
     "If a rule cannot be met, say so in one short sentence instead of returning a title."
 )
 
@@ -1265,9 +1268,15 @@ def main():
     if LAST_TITLE.get("title"):
         write_json(os.path.join(folder, "title.json"), {
             "title": LAST_TITLE["title"], "angle": LAST_TITLE["angle"],
-            "suffix": TITLE_SUFFIX, "by": "writer", "spec_version": gate_spec.version()})
+            "suffix": TITLE_SUFFIX, "by": "writer", "spec_version": gate_spec.version(),
+            # Which fact the toll or extent came from. The gate may reach past the consequence
+            # sentence to a fact behind it (the owner's call, 24 Dec 2026); this is how that reading
+            # stays visible instead of silent.
+            "cost_source": detail or ""})
         print("title: %s" % LAST_TITLE["title"])
         print("angle: %s" % LAST_TITLE["angle"])
+        if detail:
+            print("cost: %s" % detail)
 
     write_json(os.path.join(folder, "script.json"), lines)
     write_json(os.path.join(folder, "meta.json"), {
