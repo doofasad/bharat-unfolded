@@ -11,7 +11,6 @@ Usage:
 import datetime
 import json
 import os
-import sys
 import re
 import sys
 import urllib.parse
@@ -30,18 +29,28 @@ def parse(text):
     return written, discarded, (top[-1] if top else "")
 
 
+def _chat(token=""):
+    """TELEGRAM_CHAT_ID, else the chat review_loop already knows, as the pipeline repo does it.
+
+    review_loop.telegram_chat_id takes the bot token - it needs it to ask the bot which chat spoke
+    last when nothing is cached - so the token is passed through. Without it the call raises, the
+    except swallows it, and the report step goes quiet for every run, which looks like a working
+    pipeline and is not one.
+    """
+    chat = os.environ.get("TELEGRAM_CHAT_ID")
+    if chat:
+        return chat
+    try:
+        import review_loop
+        found = review_loop.telegram_chat_id(token) if token else review_loop.telegram_chat_id()
+        return found[0] if isinstance(found, tuple) else found
+    except Exception:                              # noqa: BLE001 - no bot is not a failure
+        return ""
+
+
 def send(line):
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
-    # TELEGRAM_CHAT_ID is not set in this repository. The other tools already know where the chat is:
-    # review_loop.telegram_chat_id reads the environment, then content/telegram.json, then the last
-    # chat that spoke to the bot. Reuse that instead of asking for a new secret.
-    chat = os.environ.get("TELEGRAM_CHAT_ID")
-    if not chat and token:
-        try:
-            import review_loop
-            chat, _how = review_loop.telegram_chat_id(token)
-        except Exception as e:
-            print("fuel: no chat id (%s)" % type(e).__name__, file=sys.stderr)
+    chat = _chat(token)
     if not token or not chat:
         return False
     data = urllib.parse.urlencode({"chat_id": chat, "text": line, "disable_web_page_preview": "true"}).encode()

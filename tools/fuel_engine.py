@@ -250,31 +250,31 @@ def arc(facts):
     dated = [f for f in facts if f["year"]]
     if len(dated) < 2:
         raise Discard("no documented change over time: fewer than two dated events")
-    tolled = [f for f in dated if f.get("toll")]
-    pool = tolled or dated
-    after = max(pool, key=lambda f: ((f.get("toll") or 0),
-                                     1 if f.get("extent") else 0, f["year"]))
-    if not after.get("toll") and not (after.get("extent") and DAMAGE.search(after["claim"])):
-        raise Discard("not a butterfly: the consequence carries no toll and no damage, so it is "
-                      "size rather than consequence")
-    if any(f.get("toll") for f in facts) and not after.get("toll"):
-        raise Discard("the article records a toll, but no dated fact carries it: a police report "
-                      "or a corporate purchase is not an after-state")
+    scored = [(f.get("consequence") or (None, "", 0), f) for f in dated]
+    scored = [(c, f) for c, f in scored if c[0]]
+    if not scored:
+        raise Discard("not a butterfly: no dated fact states a large consequence (a toll, lives "
+                      "saved, a ban, adoption at a stated scale, or a changed place)")
+    ranked = sorted(scored, key=lambda cf: (cf[0][2], cf[1]["year"]), reverse=True)
+    after = ranked[0][1]
     rest = [f for f in dated if f is not after]
-    causes = [f for f in rest if f.get("cause") and f["year"] <= after["year"]]
+    # the cause has to be the cause. A sentence that happens to survive is not one, and a seed
+    # built on a bystander sentence is worse than no seed.
+    causes = [f for f in rest if f.get("cause") and f["year"] <= after["year"] and not f.get("toll")]
     if not causes:
-        raise Discard("not a butterfly: no dated physical act precedes the consequence, so this is "
-                      "a milestone rather than a small cause")
-    turning = max(causes, key=lambda f: f["year"]) if causes else \
-        min([f for f in rest if CHANGE.search(f["claim"])] or rest, key=lambda f: f["year"])
+        raise Discard("no sourced cause: the article has no dated physical act before the "
+                      "consequence that survived corroboration")
+    turning = max(causes, key=lambda f: f["year"])
     before_c = [f for f in rest if f is not turning and f["year"] <= turning["year"]]
     before = min(before_c, key=lambda f: f["year"]) if before_c else turning
     span = ("within %d" % before["year"]) if before["year"] == after["year"] else \
         ("%d to %d, %d years" % (before["year"], after["year"], after["year"] - before["year"]))
 
     def side(f):
+        cls = f.get("consequence") or (None, "", 0)
         return {"claim": f["claim"], "year": f["year"], "year_derived": bool(f.get("year_derived")),
                 "toll": f.get("toll") or 0, "extent": f.get("extent") or "",
+                "class": cls[0], "magnitude": cls[1],
                 "sources": [{"url": f["src1_url"], "publisher": f["src1_publisher"],
                              "tier": f.get("src1_tier", "secondary")},
                             {"url": f["src2_url"], "publisher": f["src2_publisher"],
@@ -305,10 +305,6 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
     if dup:
         raise Discard("duplicate of %s" % dup)
     log("  article: %s (%d references)" % (art["title"], len(FF.references(art["wikitext"]))))
-    potential = FF.stake_potential(art)
-    if potential < 2:
-        raise Discard("only %d sentence(s) on the article carry a figure or a date and a consequence; "
-                      "the compile gate needs two facts about people" % potential)
 
     # 1. visuals first: can this subject be shown at all?
     terms = [subject] + [w for w in re.findall(r"[A-Za-z]{4,}", subject)][:3]

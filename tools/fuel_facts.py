@@ -267,7 +267,10 @@ TOLL = re.compile(r"\b(killed|died|dead|deaths|death|injured|wounded|hurt|perish
                   r"casualties|poisoned|blinded)\b", re.I)
 CAUSE = re.compile(r"\b(filled|overfilled|overflowed|poured|entered|leaked|escaped|mixed|reacted|"
                    r"ruptured|burst|failed|ignited|sparked|overheated|jammed|cracked|split|"
-                   r"beyond its|exceeded|capacity|valve|seal|weld|bolt|rivet|joint|pump)\b", re.I)
+                   r"beyond its|exceeded|capacity|valve|seal|weld|bolt|rivet|joint|pump|started|"
+                   r"began|spread|locked|blocked|painted|dipped|stored|installed|wired|fitted|"
+                   r"loaded|packed|hung|lit|dropped|struck|switched|collapsed|gave way|"
+                   r"shattered|crushed|swept|tore|torn|broke|snapped|gave out)\b", re.I)
 EXTENT = re.compile(r"\b(\d[\d,]*(?:\.\d+)?)\s*(km|m|metres?|meters?|feet|ft|hectares?|acres?|"
                     r"square|tonnes?|tons?)\b", re.I)
 MONEY = re.compile(r"[$\u00a3\u20ac]\s?\d|\b\d[\d,.]*\s*(crore|lakh|million|billion)\b", re.I)
@@ -288,11 +291,50 @@ def toll_count(claim):
                     value = int(n.replace(",", ""))
                 except ValueError:
                     continue
+                if 1500 <= value <= 2099 and len(n.replace(",", "")) == 4:
+                    continue                      # a year is not a death toll
                 if 1 <= value <= 2_000_000:
                     best = max(best, value)
         if best:
             return best
     return 0
+
+
+SAVED = re.compile(r"\b(saved|lives saved|deaths? fell|deaths? dropped|mortality (?:fell|dropped)|"
+                  r"eradicated|eliminated|wiped out)\b", re.I)
+BANNED = re.compile(r"\b(banned|prohibited|outlawed|withdrawn|recalled|phased out|discontinued|"
+                    r"made illegal)\b", re.I)
+SCALE = re.compile(r"\b(billions?|millions? of|worldwide|world-wide|industry-wide|globally|"
+                   r"in \d+ countries|mass-produced|every [A-Z][a-z]+ mission)\b", re.I)
+DAMAGE = re.compile(r"\b(collapsed|collapse|destroyed|demolished|flattened|burned|burnt|flood|"
+                    r"flooded|contaminated|poisoned|sank|sunk|wrecked|swept away|blew|blast|"
+                    r"explosion|exploded)\b", re.I)
+
+
+def consequence(claim):
+    """(class, magnitude, rank) for a claim that states a large, documented consequence, or None.
+
+    The channel is a small cause behind a famous outcome, so a disaster is one shape of it and not
+    the only one. A toll, lives saved, a ban or withdrawal, adoption at a stated scale, and a
+    physically changed place all count. "It became popular" with nothing behind it does not: every
+    class needs the sourced sentence to state the scale, and a number wherever the source gives one.
+    """
+    claim = claim or ""
+    toll = toll_count(claim)
+    if toll:
+        return ("lives lost", str(toll), 5)
+    if SAVED.search(claim):
+        m = ANY_NUMBER.search(claim)
+        if m:
+            return ("lives saved", m.group(0).replace(",", ""), 4)
+    if EXTENT.search(claim) and DAMAGE.search(claim):
+        return ("place changed", EXTENT.search(claim).group(0), 3)
+    if BANNED.search(claim):
+        return ("banned or withdrawn", "", 3)
+    if SCALE.search(claim):
+        m = ANY_NUMBER.search(claim)
+        return ("adopted at scale", m.group(0).replace(",", "") if m else "", 2)
+    return None
 
 
 def weight(f):
@@ -355,7 +397,9 @@ def build(art, max_refs=16, timeout=15, log=print, min_stake=2):
         """Reference ids on a sentence that dates an event or names a consequence, first."""
         wanted = []
         for s in sents:
-            if event_year(s["claim"]) or is_stake(s["claim"]):
+            # the sentences that could carry the story are sourced first: a dated event, a
+            # consequence of any class, or a consequence for people
+            if event_year(s["claim"]) or is_stake(s["claim"]) or consequence(s["claim"]):
                 wanted.extend(s["refs"])
         ordered = [r for r in dict.fromkeys(wanted) if r in refs]
         return ordered + [r for r in sorted(refs) if r not in ordered]
@@ -442,6 +486,7 @@ def build(art, max_refs=16, timeout=15, log=print, min_stake=2):
                     "tiers": [refs_by_url.get(pair[0], {}).get("tier"), refs_by_url.get(pair[1], {}).get("tier")],
                     "stake": is_stake(s["claim"]), "year": year, "year_derived": derived,
                     "toll": toll_count(s["claim"]), "cause": is_cause(s["claim"]),
+                    "consequence": consequence(s["claim"]),
                     "extent": (EXTENT.search(s["claim"]).group(0) if EXTENT.search(s["claim"]) else ""),
                     "weight": list(weight({"claim": s["claim"]})), "section": heading,
                     "src2_unread": pair[1] in blocked,

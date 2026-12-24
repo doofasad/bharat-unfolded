@@ -107,18 +107,18 @@ def check(title, angle, facts, arc):
             if n.replace(",", "") not in known:
                 bad.append("%s says %s, which is in no fact in the seed" % (label, n))
 
-    # the angle must carry the cost
+    # the angle must carry the consequence's own magnitude
     cons = arc.get("consequence") or {}
     toll = cons.get("toll") or 0
-    extent = (cons.get("extent") or "").strip()
+    magnitude = str(cons.get("magnitude") or "").strip()
+    cls = cons.get("class") or ""
     if toll:
         if not any(n.replace(",", "") == str(toll) for n in NUMBER.findall(angle)):
             bad.append("the angle does not carry the toll of %d" % toll)
-    elif extent:
-        if extent.split()[0] not in angle:
-            bad.append("the angle does not carry the extent (%s)" % extent)
-    else:
-        bad.append("the consequence carries neither a toll nor an extent")
+    elif magnitude and magnitude.replace(",", "") not in angle.replace(",", ""):
+        bad.append("the angle does not carry the %s (%s)" % (cls or "magnitude", magnitude))
+    elif not magnitude and cls not in ("banned or withdrawn",):
+        bad.append("the consequence (%s) carries no magnitude for the angle to state" % (cls or "?"))
     return bad
 
 

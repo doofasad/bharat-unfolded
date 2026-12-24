@@ -135,11 +135,13 @@ def _titles_geosearch(art):
             if PHOTO_OK.search(g.get("title", ""))]
 
 
-def _titles_search(terms):
+def _titles_search(terms, pattern=None):
+    """One Commons search. No looping: if this does not find it, the subject is not there."""
+    pattern = pattern or PHOTO_OK
     d = _commons({"action": "query", "generator": "search",
                   "gsrsearch": " ".join(terms[:4]), "gsrnamespace": 6, "gsrlimit": 20})
     return [p.get("title", "") for p in ((d.get("query") or {}).get("pages") or [])
-            if PHOTO_OK.search(p.get("title", ""))]
+            if pattern.search(p.get("title", ""))]
 
 
 def illustration(subject, config, slug_stem, index):
@@ -173,62 +175,59 @@ def illustration(subject, config, slug_stem, index):
 
 
 def harvest(art, terms, slug_stem, need=3, config=None, log=print):
-    """({videos, photos, illustrations}, trail) in the owner's priority order.
+    """({videos, photos, illustrations}, trail) in the owner's priority order, cheaply.
 
-    The size floor is the fuel tank's own and it is stricter than the build gate's 640 px: a
-    photograph that clears 1080 on its short side fills a 1080x1920 frame without upscaling, so a
-    seed that passes here cannot be refused later for being too small.
+    One search for the subject, one for the event terms, and the files the article already carries.
+    Nothing is iterated: if those do not produce three usable assets the subject has no picture on
+    Commons, and more queries will not find one. Every Commons API call is counted and reported, so
+    the cost of a dead candidate is visible in the log.
     """
     floor = int((config or {}).get("min_short_side") or 0)
     if floor:
         CA.MIN_SHORT_SIDE = floor
+    calls = {"n": 0}
+    real_commons = _commons
+
+    def counted(params, tries=3):
+        calls["n"] += 1
+        return real_commons(params, tries)
+
+    globals()["_commons"] = counted
     assets = {"videos": [], "photos": [], "illustrations": []}
     trail = []
-
-    def take(kind, titles, limit):
-        got = 0
-        for title in titles:
-            if len(assets[kind]) >= limit:
-                break
-            if any(title == t.get("title") for t in trail):
-                continue
-            row, why = inspect(title, slug_stem, len(assets[kind]) + 1, kind)
+    try:
+        video_files = _titles_article(art, VIDEO_OK)
+        if not video_files:
+            video_files = _titles_search(terms[:3], pattern=VIDEO_OK)
+        for title in video_files[:4]:
+            row, why = inspect(title, slug_stem, len(assets["videos"]) + 1, "video")
             if row:
-                assets[kind].append(row)
-                trail.append({"provider": kind, "title": title, "licence": row["licence"]})
-                got += 1
+                assets["videos"].append(row)
+                trail.append({"provider": "video", "title": title, "licence": row["licence"]})
             elif why:
-                trail.append({"provider": kind, "title": title, "refused": why})
-        log("  %s: %d usable (%d of %d assets so far)"
-            % (kind, got, sum(len(v) for v in assets.values()), need))
-        return got
+                trail.append({"provider": "video", "title": title, "refused": why})
 
-    take("videos", _titles_video(art, terms), 2)
-    for name, titles in (("article-images", _titles_article(art, PHOTO_OK)),
-                         ("commons-category", _titles_category(art)),
-                         ("commons-geosearch", _titles_geosearch(art)),
-                         ("commons-search", _titles_search(terms))):
-        if sum(len(v) for v in assets.values()) >= need:
-            break
-        got = 0
-        for title in titles:
+        candidates = _titles_article(art, PHOTO_OK)[:8]
+        candidates += [t for t in _titles_search(terms[:4]) if t not in candidates]
+        for title in candidates:
             if len(assets["photos"]) >= 5 or sum(len(v) for v in assets.values()) >= need:
                 break
             row, why = inspect(title, slug_stem, len(assets["photos"]) + 1, "photo")
             if row:
                 assets["photos"].append(row)
-                trail.append({"provider": name, "title": title, "licence": row["licence"]})
-                got += 1
+                trail.append({"provider": "photo", "title": title, "licence": row["licence"]})
             elif why:
-                trail.append({"provider": name, "title": title, "refused": why})
-        log("  %s: %d usable (%d of %d assets so far)"
-            % (name, got, sum(len(v) for v in assets.values()), need))
-    if sum(len(v) for v in assets.values()) < need:
-        row, why = illustration(" ".join(terms[:4]), config, slug_stem, 1)
-        if row:
-            assets["illustrations"].append(row)
-            trail.append({"provider": "illustration", "title": row["prompt"], "licence": row["licence"]})
-            log("  illustration: 1 (%d assets)" % sum(len(v) for v in assets.values()))
-        else:
-            trail.append({"provider": "illustration", "refused": why})
-    return assets, {"trail": trail}
+                trail.append({"provider": "photo", "title": title, "refused": why})
+        log("  commons: %d usable photograph(s), %d video, %d API call(s)"
+            % (len(assets["photos"]), len(assets["videos"]), calls["n"]))
+        if sum(len(v) for v in assets.values()) < need:
+            row, why = illustration(" ".join(terms[:4]), config, slug_stem, 1)
+            if row:
+                assets["illustrations"].append(row)
+                trail.append({"provider": "illustration", "title": row["prompt"],
+                              "licence": row["licence"]})
+            else:
+                trail.append({"provider": "illustration", "refused": why})
+    finally:
+        globals()["_commons"] = real_commons
+    return assets, {"trail": trail, "commons_calls": calls["n"]}
