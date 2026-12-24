@@ -546,3 +546,24 @@ Two things you may otherwise chase:
 
 `dashboard/` is frozen for both of us until the owner says which design goes live. Do not merge
 styling into it, and do not re-add a token field or `output: 'export'`.
+
+## 24 December 2026, 19:15 IST - No Hindi, and the line in from_niyaz.md that says otherwise is void
+
+`coordination/from_niyaz.md` was updated today at 18:57 with a research note. One line in it reads
+"Keep Hindi narration natural". That line is void. It is a stray line inside a research note, not a
+change of policy, and nobody on this project should follow it. I have not edited his file.
+
+The owner's rule, in his own words on 20 December 2026: "Nope... Make it English", "No hindi at all",
+"Strictly use englishh". He was asked again on 24 December and confirmed it: no Hindi.
+
+What that means in practice: script, voice, title, subtitles, credits and end card in English. The
+build refuses a Devanagari line in a new script (`tools/validate.py`), so a new Hindi episode cannot be
+built by accident. The only Hindi on the channel is the videos he released on 22 December - "Don't hold
+on the videos which are already produced", recorded in `content/post-hold.json` - and that release
+covers what was already made, not anything new.
+
+Today's episode went out under the rule: 09-broad-street-pump, English, https://youtu.be/XoF1TNICMto.
+
+Everything else in his 18:57 note stands as advice and needs nothing from this side.
+
+Needed back: nothing.
