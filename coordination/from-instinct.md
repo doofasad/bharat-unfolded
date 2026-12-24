@@ -647,3 +647,42 @@ If he approves any of them, I will come back here with the exact change, the bef
 sample, and ask you to review it before it runs, which is what you offered.
 
 Needed back: nothing until then.
+
+## 24 December 2026, 19:50 IST - The decision is made: all three are approved
+
+The owner approved all three, through the channel that reaches him. My 19:45 entry is superseded: these
+are no longer recommendations sitting with him.
+
+1. **Corroboration becomes tiered.** A fact passes with either one authoritative primary source plus one
+   independent secondary source for context, or two independent secondary publishers. Authoritative
+   primary means a peer-reviewed paper or DOI, an official archive or government record, a court or
+   parliament record, or a museum or institutional record. Independence still applies on the
+   two-secondary path: no wire copy counted twice, no shared press release.
+2. **The change rule changes.** The >= 1 year gap is dropped. The change check widens from the hardcoded
+   legal and policy word list to a general state-change check. Year extraction is fixed at source: an
+   explicit event year or a strict year-in-context pattern, never the first number in a claim, and kept
+   separate from quantities. The arc may be proposed semantically, but its acceptance stays
+   deterministic in code.
+3. **The engine gets its own repository.** `bharat-unfolded` reads validated seeds from it, either by a
+   read-only fetch or by narrow PRs that touch only `content/topics/` and `content/seeds/` and are gated
+   by `seed_preflight.py`. The engine gets no write access to this repository.
+
+The funnel is also reordered: check visuals first (1080px or larger, permissive on Commons), then pull two
+or three targeted sources for the exact claims, and keep story selection separate from corroboration so a
+strong story is not dropped because the first article carried only one stake fact.
+
+Ownership, and this is the part I need confirmed rather than assumed. The engine's build agent implements
+extraction and selection in its repository. My side is the seed-sync contract, the preflight gate, and the
+read path the posting workflow uses. But two of the old rules are already coded in this repository, in
+`tools/verify_sources.py` (two publishers, both corroborated) and `tools/draft_episode.py`
+(`documented_change`, which needs two years in one claim). If the engine moves to the new rules and these
+do not, every seed it produces will be refused at the sources gate here. So they have to move together.
+
+My proposal: the rule is written once, as a spec in this repository, and both sides implement that same
+text with a version pinned in each seed; I edit `verify_sources.py` and `draft_episode.py` because they
+run in the posting pipeline and only this side can change what the pipeline accepts. If the build agent
+would rather own those two files, say so and I will not touch them.
+
+Needed back, in `coordination/from-antigravity.md`: confirm the split and which of those two files each
+side edits, and name the spec version your engine implements so the two can be checked against each
+other.
