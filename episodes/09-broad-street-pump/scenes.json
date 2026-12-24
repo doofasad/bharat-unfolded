@@ -10,7 +10,28 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Jamzze (CC BY-SA 4.0)"
+  "credit": "Photo: Jamzze (CC BY-SA 4.0)",
+  "job": "hook",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Pump Handle - John Snow .jpg",
+    "dur": 1.433,
+    "motion": "crash_zoom",
+    "light": "neutral",
+    "sound_cue": "low_hit",
+    "punch": false
+   },
+   {
+    "photo": "Snow-cholera-map-1.jpg",
+    "dur": 1.433,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "Snow-cholera-map.jpg",
@@ -23,7 +44,28 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: after John Snow (Public domain)"
+  "credit": "Photo: after John Snow (Public domain)",
+  "job": "turn",
+  "visual_mode": "paper_cutout",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Snow-cholera-map.jpg",
+    "dur": 2.5,
+    "motion": "slow_creep",
+    "light": "neutral",
+    "sound_cue": "music_drop",
+    "punch": true
+   },
+   {
+    "photo": "Snow-cholera-map-1.jpg",
+    "dur": 1.237,
+    "motion": "snap_and_settle",
+    "light": "neutral",
+    "sound_cue": "low_hit",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "John Snow.jpg",
@@ -42,7 +84,35 @@
    0.0,
    0.0,
    0.0458
-  ]
+  ],
+  "job": "proof",
+  "visual_mode": "paper_quote",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "John Snow.jpg",
+    "dur": 2.115,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Snow-cholera-map-1.jpg",
+    "dur": 2.116,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ],
+  "overlay": {
+   "type": "paper_quote",
+   "eyebrow": "Verified Record",
+   "quote": "Every single one of those seventy men stayed completely safe from cholera.",
+   "highlight": "",
+   "source": "The Pump Handle That Proved Water Carries Cholera"
+  }
  },
  {
   "photo": "Snow-cholera-map-1.jpg",
@@ -55,7 +125,28 @@
    "ty": 0.56
   },
   "dim": 45,
-  "credit": "Photo: John Snow (Public domain)"
+  "credit": "Photo: John Snow (Public domain)",
+  "job": "setup",
+  "visual_mode": "paper_cutout",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Snow-cholera-map-1.jpg",
+    "dur": 2.034,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Snow-cholera-map.jpg",
+    "dur": 2.034,
+    "motion": "whip_pan_right",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "Pump Handle - John Snow .jpg",
@@ -68,7 +159,28 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Jamzze (CC BY-SA 4.0)"
+  "credit": "Photo: Jamzze (CC BY-SA 4.0)",
+  "job": "setup",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Pump Handle - John Snow .jpg",
+    "dur": 1.796,
+    "motion": "whip_pan_right",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Snow-cholera-map-1.jpg",
+    "dur": 1.797,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "Snow-cholera-map.jpg",
@@ -81,7 +193,28 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: after John Snow (Public domain)"
+  "credit": "Photo: after John Snow (Public domain)",
+  "job": "setup",
+  "visual_mode": "paper_cutout",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Snow-cholera-map.jpg",
+    "dur": 1.999,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Snow-cholera-map-1.jpg",
+    "dur": 1.999,
+    "motion": "whip_pan_right",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "John Snow.jpg",
@@ -100,6 +233,27 @@
    0.0,
    0.0,
    0.0458
+  ],
+  "job": "turn",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "John Snow.jpg",
+    "dur": 2.5,
+    "motion": "slow_creep",
+    "light": "neutral",
+    "sound_cue": "music_drop",
+    "punch": true
+   },
+   {
+    "photo": "Snow-cholera-map-1.jpg",
+    "dur": 2.056,
+    "motion": "snap_and_settle",
+    "light": "neutral",
+    "sound_cue": "low_hit",
+    "punch": true
+   }
   ]
  },
  {
@@ -113,6 +267,27 @@
    "ty": 0.56
   },
   "dim": 45,
-  "credit": "Photo: John Snow (Public domain)"
+  "credit": "Photo: John Snow (Public domain)",
+  "job": "loop_end",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Snow-cholera-map-1.jpg",
+    "dur": 1.516,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Pump Handle - John Snow .jpg",
+    "dur": 1.515,
+    "motion": "drift_out",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
  }
 ]

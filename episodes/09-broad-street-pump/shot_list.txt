@@ -1,0 +1,58 @@
+The Pump Handle That Proved Water Carries Cholera | Bharat Unfolded #Shorts - 30.1 seconds, 8 scenes, 16 shots
+
+Scene 1  clean_archival  (light: neutral)
+  line: A brass pump handle dangles over a puddle.
+  shot 1.1   1.4 s  crash_zoom      no punch
+             photo: Pump Handle - John Snow .jpg
+  shot 1.2   1.4 s  whip_pan_left   punch cut 0.2 s
+             photo: Snow-cholera-map-1.jpg
+
+Scene 2  paper_cutout  (light: neutral)
+  line: Seventy brewery workers drank daily beer instead of the street well water.
+  shot 2.1   2.5 s  slow_creep      punch cut 0.2 s
+             photo: Snow-cholera-map.jpg
+  shot 2.2   1.2 s  snap_and_settle  punch cut 0.2 s
+             photo: Snow-cholera-map-1.jpg
+
+Scene 3  paper_quote  (light: neutral)
+  line: Every single one of those seventy men stayed completely safe from cholera.
+  shot 3.1   2.1 s  push_in         punch cut 0.2 s
+             photo: John Snow.jpg
+  shot 3.2   2.1 s  push_in         punch cut 0.2 s
+             photo: Snow-cholera-map-1.jpg
+
+Scene 4  paper_cutout  (light: neutral)
+  line: A doctor drew a map of the dead by where people lived and drank.
+  shot 4.1   2.0 s  whip_pan_left   punch cut 0.2 s
+             photo: Snow-cholera-map-1.jpg
+  shot 4.2   2.0 s  whip_pan_right  punch cut 0.2 s
+             photo: Snow-cholera-map.jpg
+
+Scene 5  clean_archival  (light: neutral)
+  line: He took his findings to the parish board on the evening of the seventh.
+  shot 5.1   1.8 s  whip_pan_right  punch cut 0.2 s
+             photo: Pump Handle - John Snow .jpg
+  shot 5.2   1.8 s  whip_pan_left   punch cut 0.2 s
+             photo: Snow-cholera-map-1.jpg
+
+Scene 6  paper_cutout  (light: neutral)
+  line: The pump handle came off the very next day to stop the outbreak.
+  shot 6.1   2.0 s  whip_pan_left   punch cut 0.2 s
+             photo: Snow-cholera-map.jpg
+  shot 6.2   2.0 s  whip_pan_right  punch cut 0.2 s
+             photo: Snow-cholera-map-1.jpg
+
+Scene 7  clean_archival  (light: neutral)
+  line: He published the Soho water supply evidence showing who drank from it.
+  shot 7.1   2.5 s  slow_creep      punch cut 0.2 s
+             photo: John Snow.jpg
+  shot 7.2   2.1 s  snap_and_settle  punch cut 0.2 s
+             photo: Snow-cholera-map-1.jpg
+
+Scene 8  clean_archival  (light: neutral)
+  line: The brass pump handle dangles over a puddle.
+  shot 8.1   1.5 s  push_in         punch cut 0.2 s
+             photo: Snow-cholera-map-1.jpg
+  shot 8.2   1.5 s  drift_out       punch cut 0.2 s
+             photo: Pump Handle - John Snow .jpg
+
