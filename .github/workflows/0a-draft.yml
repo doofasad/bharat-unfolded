@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   draft:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/proof/')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -113,6 +113,11 @@ jobs:
             echo "episode=" >> "$GITHUB_OUTPUT"
           fi
       - name: Check the sources and fetch the photographs before the writer is paid
+        id: gate
+        # A fact with one publisher or a photograph the licence refuses is an outcome, not a broken
+        # pipeline: the block is recorded below, in the queue and in refusals.json, and the run stays
+        # green. Red is kept for a crash or an outage, which is what the record step exits 1 for.
+        continue-on-error: true
         # verify_sources.py and fetch_photos.py used to run after the writer, the reviewer and up to
         # two revise runs, so a dead URL or a photograph that cannot fill a frame was found at the far
         # end of the draft, after the Gemini calls (audit findings 10 and 11, 22 Dec 2026). Both read
@@ -141,7 +146,11 @@ jobs:
           [ "$rc" -eq 0 ] || exit "$rc"
 
       - name: Write with Gemini
-        if: steps.pick.outputs.episode != ''
+        id: writer
+        continue-on-error: true
+        # The writer only runs when the sources and photographs passed; a refused seed must not buy a
+        # Gemini call.
+        if: steps.pick.outputs.episode != '' && steps.gate.outcome == 'success'
         env:
           EP: ${{ steps.pick.outputs.episode }}
           WRITER_PROVIDER: ${{ inputs.writer }}
@@ -170,7 +179,9 @@ jobs:
           esac
           bash tools/checkpoint.sh "$EP" written
       - name: Review, validate sources and fetch photos
-        if: steps.pick.outputs.episode != ''
+        id: review
+        continue-on-error: true
+        if: steps.pick.outputs.episode != '' && steps.gate.outcome == 'success' && steps.writer.outcome == 'success'
         env:
           EP: ${{ steps.pick.outputs.episode }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -215,7 +226,7 @@ jobs:
         # few episodes and both verdicts logged, so the places they disagree are visible before the
         # critic is allowed to refuse work. It writes variants.json and verdicts.json and never
         # changes the episode or the queue: continue-on-error, no checkpoint, no block.
-        if: steps.pick.outputs.episode != ''
+        if: steps.pick.outputs.episode != '' && steps.review.outcome == 'success'
         continue-on-error: true
         env:
           EP: ${{ steps.pick.outputs.episode }}
@@ -232,7 +243,10 @@ jobs:
           tail -1 content/verdicts/log.jsonl >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Record a block after a content failure
-        if: failure() && steps.pick.outputs.episode != ''
+        # continue-on-error on the three gated steps keeps their outcome but not their conclusion, so
+        # the trigger is the outcome. Everything the step did before this change still happens: the
+        # block, the refusal count, the push and the one-line notice.
+        if: ${{ steps.pick.outputs.episode != '' && (steps.gate.outcome == 'failure' || steps.writer.outcome == 'failure' || steps.review.outcome == 'failure') }}
         env:
           EP: ${{ steps.pick.outputs.episode }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -250,11 +264,13 @@ jobs:
               REASON='Seed cannot pass the gates: fewer than two facts about people, or more than one bare measurement'
               STOP=written ;;
             gemini_quota)
+              # No writer answered at all. That is an outage or a spent quota, not a judgement on the
+              # subject, so the run goes red and the subject is retried on the next fire.
               REASON='No writer produced a script: quota, a refusal, or a reply that was not a script. Not a script rejection; the subject is retried.'
               printf '%s\n' "$REASON" >> "$GITHUB_STEP_SUMMARY"
               python3 tools/notify_line.py --status failed --dir "$EP" --reason "$REASON"
-              exit 0 ;;
-            *) printf '%s\n' "Draft infrastructure stopped at $GATE; eligible for retry" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
+              exit 1 ;;
+            *) printf '%s\n' "Draft infrastructure stopped at $GATE; eligible for retry" >> "$GITHUB_STEP_SUMMARY"; exit 1 ;;
           esac
           STOP=reviewed
           if [ "$GATE" = subject_facts ]; then STOP=written; fi
