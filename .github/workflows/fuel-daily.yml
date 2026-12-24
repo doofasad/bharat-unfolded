@@ -1,0 +1,86 @@
+name: fuel-daily
+
+# The seed-supply engine, once a day, so a vetted batch is waiting before the pipeline's 09:37 IST
+# draft. It writes seeds and nothing else: no queue row, no post, no gate file.
+#
+# Cheap by design. With nothing new from the proposer and the buffer already at target, it exits in
+# seconds and says so. With new entries in content/fuel/candidates.json it works them, records the
+# gate that killed each one, and commits what passed.
+#
+# 01:00 UTC = 06:30 IST.
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      max_new:
+        description: "seeds to write this run"
+        default: "5"
+      budget:
+        description: "seconds of work before the run stops cleanly"
+        default: "900"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: bharat-fuel
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Kolkata
+
+jobs:
+  fuel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: dependencies
+        run: pip install --quiet pillow numpy
+
+      - name: work the candidates and the shelf
+        id: fuel
+        run: |
+          set -o pipefail
+          python3 -u tools/fuel_engine.py \
+            --max-new "${{ github.event.inputs.max_new || '5' }}" \
+            --budget "${{ github.event.inputs.budget || '900' }}" 2>&1 | tee /tmp/fuel.log
+          echo "written=$(grep -c '  WROTE ' /tmp/fuel.log || true)" >> "$GITHUB_OUTPUT"
+
+      - name: every rejection, with its gate, in the run summary
+        if: always()
+        run: |
+          {
+            echo "## fuel run $(date -u +%FT%TZ)"
+            echo
+            grep -E '^(candidate:|  DISCARD:|  WROTE |fuel: )' /tmp/fuel.log || true
+          } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p content/fuel/runs
+          cp /tmp/fuel.log "content/fuel/runs/$(date -u +%F)-${{ github.run_id }}.log"
+
+      - name: commit what it wrote
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/seeds/fuel content/topics content/fuel 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing written"; exit 0; fi
+          git commit -m "fuel: $(date -u +%F) seeds"
+          for i in 1 2 3; do
+            git push && break || { git pull --rebase --autostash || true; sleep 5; }
+          done
+
+      - name: one line, only when it added a batch or failed
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 tools/fuel_report.py --log /tmp/fuel.log --status "${{ job.status }}"
