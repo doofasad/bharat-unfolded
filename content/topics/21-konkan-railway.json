@@ -13,15 +13,15 @@
  "format": "E",
  "facts": [
   {
-   "claim": "Land for the line was taken from tens of thousands of families who had held it for generations.",
-   "value": "",
-   "unit": "",
-   "short": "land from families",
+   "claim": "Land for the line was acquired from about 43,000 landowners.",
+   "value": "43,000",
+   "unit": "landowners",
+   "short": "43,000 landowners",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Konkan_Railway",
      "publisher": "Wikipedia",
-     "quote": ""
+     "quote": "A major challenge was land acquisition from about 43,000 landowners."
     },
     {
      "url": "https://konkanrailway.com/en/land_acquisition",

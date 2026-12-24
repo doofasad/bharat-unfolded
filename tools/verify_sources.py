@@ -58,26 +58,36 @@ def _get(url, timeout, agent):
 def fetch(url, timeout):
     """Read a page. Identify honestly first, then read it the way a browser would.
 
-    Some government sites refuse a client that names itself, and serve the same page to a browser
-    header set: press information bureau returns 403 to this checker's own name and 200 to a plain
-    request, on 24 Dec 2026. That is a fetch problem, not a fact problem, so the page is fetched again
-    once with a browser header set rather than recorded as unreadable. Only 401 and 403 are retried;
-    a 429 is a rate limit and is never retried into.
+    Some government sites refuse a client that names itself and serve the same page to a browser header
+    set: press information bureau returned 403 to this checker's own name and 200 to a plain request on
+    24 Dec 2026. That is a fetch problem, not a fact problem, so every refusal is tried once more with a
+    browser header set rather than being recorded as a fact that failed.
+
+    The distinction the owner drew on 24 Dec 2026 is answered versus not answered, not the status code
+    that did it. A 401, 403, 410, a 5xx, a timeout or a refused connection, after that one retry, all
+    come back as "unreadable" - the publisher did not answer us, which is not the same as the publisher
+    saying the fact is wrong. A 429 is a rate limit and is never retried into; a 404 is a page that is
+    gone, which is a real problem with the seed and stays "dead".
     """
-    try:
-        return "ok", _get(url, timeout, UA)
-    except urllib.error.HTTPError as e:
-        if e.code not in (401, 403):
-            return ("blocked" if e.code in (401, 403, 429, 503) else "dead"), "HTTP %s" % e.code
-        first = "HTTP %s as %s" % (e.code, "bharat-unfolded-check")
-    except Exception as e:  # timeouts, TLS, DNS
-        return "blocked", str(e)[:120]
-    try:
-        return "ok", _get(url, timeout, BROWSER_UA)
-    except urllib.error.HTTPError as e:
-        return ("blocked" if e.code in (401, 403, 429, 503) else "dead"), "%s; again with a browser header: HTTP %s" % (first, e.code)
-    except Exception as e:
-        return "blocked", "%s; again with a browser header: %s" % (first, str(e)[:80])
+    first = None
+    for agent in (UA, BROWSER_UA):
+        try:
+            return "ok", _get(url, timeout, agent)
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                return "blocked", "HTTP 429 as %s (rate limited; not retried)" % "bharat-unfolded-check"
+            if e.code in (401, 403, 410) or e.code >= 500:
+                if first is None:
+                    first = "HTTP %s as bharat-unfolded-check" % e.code
+                    continue
+                return "unreadable", "%s; again with a browser header: HTTP %s" % (first, e.code)
+            return "dead", "HTTP %s" % e.code
+        except Exception as e:                      # timeouts, TLS, DNS, refused connections
+            if first is None:
+                first = str(e)[:120] or type(e).__name__
+                continue
+            return "unreadable", "%s; again with a browser header: %s" % (first, (str(e)[:80] or type(e).__name__))
+    return "unreadable", first or "no answer"
 
 
 def text_of(page):
@@ -154,10 +164,10 @@ def check_source(source, fact, timeout, hand=None, anchor=""):
         # nothing was read. A fact still needs one source that carries it by quote; if the only
         # readable source is the one that refuses us, the fact stays blocked.
         code = re.search(r"HTTP (\d{3})", body or "")
-        if code and code.group(1) in ("401", "403", "410"):
+        if state == "unreadable":
             return {"url": url, "outcome": "unreadable", "tier": tier, "anchor": False, "publisher": publisher,
-                    "detail": "the publisher answered HTTP %s and the page was not read" % code.group(1),
-                    "code": int(code.group(1)),
+                    "detail": "the publisher did not answer and the page was not read (%s)" % (body or "no answer"),
+                    "code": int(code.group(1)) if code else None,
                     "date": __import__("datetime").datetime.utcnow().strftime("%Y-%m-%d"),
                     "checked": "unreadable"}
         return {"url": url, "outcome": state, "tier": tier, "anchor": False, "publisher": publisher, "detail": body}

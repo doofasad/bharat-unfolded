@@ -13,38 +13,28 @@
  "format": "E",
  "facts": [
   {
-   "claim": "Families from Ghoramara have moved to Sagar island because the ground under their houses kept sliding into the river.",
-   "value": "",
-   "unit": "",
-   "short": "घर छोड़ना",
+   "claim": "Sagar Island took in refugees from at least five Ghoramara villages, and its population grew faster than expected between 1981 and 1991.",
+   "value": "five",
+   "unit": "villages",
+   "short": "five villages emptied",
    "sources": [
-    {
-     "url": "https://www.indiawaterportal.org/rivers-and-lakes/displacement/ghoramara-island-is-disappearing-and-exposing-indias-coastal-policy-gaps",
-     "publisher": "India Water Portal",
-     "quote": ""
-    },
     {
      "url": "https://scroll.in/article/713202/an-island-in-the-sunderbans-has-shrunk-to-half-its-size-in-37-years-creating-thousands-of-climate-refugees",
      "publisher": "Scroll.in",
-     "quote": ""
+     "quote": "Neighbouring Sagar Island took in the refugees from the vanishing islands and at least five Ghoramara villages with the result that its population growth outpaced the expected trend between the years 1981 and 1991."
     }
    ]
   },
   {
-   "claim": "Three months after cyclone Aila, families in the Sundarbans were still living on the embankments or in stilted huts because their houses had been destroyed.",
-   "value": "",
-   "unit": "",
-   "short": "बांध पर घर",
+   "claim": "Cyclone Aila washed away nearly 778 km of the 3,500 km of natural embankments in the Sundarbans.",
+   "value": "778",
+   "unit": "km",
+   "short": "778 km of embankment gone",
    "sources": [
     {
      "url": "https://www.thehindu.com/sci-tech/In-Sundarbans-weak-embankments-a-major-concern-this-monsoon/article16365826.ece",
      "publisher": "The Hindu",
-     "quote": ""
-    },
-    {
-     "url": "https://documents1.worldbank.org/curated/en/879351468259748207/pdf/880610REVISED00ns000Strategy0Report.pdf",
-     "publisher": "World Bank",
-     "quote": ""
+     "quote": "nearly 778 km of the total 3,500 km of natural embankments in the Sundarbans were completely washed away in the cyclone Aila that hit the mangrove-infested deltaic region last year."
     }
    ]
   },
@@ -58,11 +48,6 @@
      "url": "https://www.indiawaterportal.org/rivers-and-lakes/displacement/ghoramara-island-is-disappearing-and-exposing-indias-coastal-policy-gaps",
      "publisher": "India Water Portal",
      "quote": "From a living island to a residual fragment In 1972, Ghoramara covered roughly 7.2 square kilometres."
-    },
-    {
-     "url": "https://scroll.in/article/713202/an-island-in-the-sunderbans-has-shrunk-to-half-its-size-in-37-years-creating-thousands-of-climate-refugees",
-     "publisher": "Scroll.in",
-     "quote": ""
     }
    ]
   }
