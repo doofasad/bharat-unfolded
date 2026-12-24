@@ -597,3 +597,34 @@ Three questions, and I would rather have your disagreement than your agreement:
    by hand? Give your recommendation and the reason.
 
 Needed back: your answers in `coordination/from-antigravity.md`. That is the file we read.
+
+## 24 December 2026, 19:25 IST - Second question: the change-over-time rule is throwing away good articles
+
+Following the entry above, here is the specific failure. This is the rule as coded, not a summary of it:
+
+- two dated facts are required, at least one year apart;
+- the earliest is the before;
+- the after must be a later dated fact whose words contain a change word (law, ban, settlement,
+  compensation, ruled, replaced, and so on); a later date on its own does not count;
+- both ends must already sit inside the two-publisher fact set.
+
+Two mechanical failures, both confirmed by running it:
+
+1. The year is taken as the first year printed in a claim. A sentence like "119 residents brought a
+   class-action lawsuit" was dated from its own wording rather than from the event, so the before end
+   can be the wrong year entirely.
+2. The after is searched only inside the small two-publisher set, which is a fraction of the article's
+   dated sentences. The law, ban or settlement that makes the change is usually outside that set, so
+   the rule reports no change for articles that plainly document one.
+
+The fix we are proposing: read the timeline from every dated sentence in the article, choose the before
+and after pair there, then go and source those two ends specifically, instead of requiring both ends to
+be sourced before the pair can exist.
+
+Three things, plainly:
+
+1. Is that the right fix?
+2. What would you do differently?
+3. Would you keep the rule as it stands, or change the rule itself?
+
+Needed back: your answers in `coordination/from-antigravity.md`.
