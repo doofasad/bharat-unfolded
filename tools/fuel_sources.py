@@ -143,3 +143,71 @@ def candidates(state, limit=20):
                 if t not in tried and t not in out and story.search(t):
                     out.append(t)
     return out[:limit]
+
+SUBARTICLE = re.compile(r"^(list of|timeline of|individual involvement|aftermath of|cultural|"
+                        r"legal|social|economic|health effects|reactions|investigation into)\b", re.I)
+EVENT_WORDS = re.compile(r"\b(collapse|disaster|accident|fire|explosion|crisis|crash|flood|"
+                         r"spill|blowout|loss|sinking|epidemic|outbreak|strike|riot|massacre|"
+                         r"derailment|derail|meltdown|poisoning|scandal|failure)\b", re.I)
+
+
+def clean_subject(subject):
+    """A proposer's subject string with its date and description taken off.
+
+    Wabi sends "Halifax Explosion, 6 December 1917" or "Collapse of the Quebec Bridge over the
+    St. Lawrence River, 29 August 1907": the page name is the head, not the whole line.
+    """
+    text = (subject or "").strip().strip('"')
+    text = re.sub(r"\s*\([^)]*\)\s*$", "", text)
+    text = re.sub(r",?\s*(?:on\s+)?\d{1,2}\s+"
+                  r"(?:january|february|march|april|may|june|july|august|september|october|"
+                  r"november|december)\s+\d{4}\s*$", "", text, flags=re.I)
+    text = re.sub(r",?\s*(?:in\s+|on\s+)?\d{4}\s*$", "", text)
+    text = re.sub(r"^(?:the\s+)?(?:collapse|sinking of|sinking|fire at|fire|explosion at|"
+                  r"explosion|discovery of|invention of|introduction of|ban on|construction of|"
+                  r"opening of|launch of)\s+(?:of\s+)?", "", text, flags=re.I)
+    return text.strip(" ,;:-")
+
+
+def resolve_page(subject, log=print):
+    """The Wikipedia page a proposer's subject names, found by search, never assumed."""
+    query = clean_subject(subject)
+    if not query:
+        return {"page": "", "query": query, "candidates": []}
+    hits = search_titles(query, limit=5)
+    # an event word in the subject is the difference between "Hyatt Regency" the hotel and
+    # "Hyatt Regency walkway collapse" the disaster
+    events = set(w.lower() for w in EVENT_WORDS.findall(subject or ""))
+    words = set(w.lower() for w in re.findall(r"[A-Za-z]{4,}", query))
+    best, best_score = "", -1
+    for rank, title in enumerate(hits):
+        art = article(title)
+        if not art:
+            continue
+        if re.search(r"\{\{disambig|\{\{hndis|\{\{surname", art["wikitext"], re.I):
+            continue
+        low = title.lower()
+        # search rank leads: the top hit is what the subject names. An event word in the title
+        # breaks a near-tie ("Hyatt Regency" vs "Hyatt Regency walkway collapse").
+        score = (5 - rank) * 2.0
+        if events and any(w in low for w in events):
+            score += 3.0
+        score += 0.5 * len(words & set(w.lower() for w in re.findall(r"[A-Za-z]{4,}", title)))
+        if SUBARTICLE.match(title):
+            score -= 4.0                     # a sub-article is not the event's page
+        score -= 0.2 * len(title.split())
+        if score > best_score:
+            best, best_score = title, score
+    if best:
+        log("  resolved: %r -> %r" % (subject, best))
+        return {"page": best, "query": query, "candidates": hits}
+    head = re.split(r"\b(?:over|at|in|on|of)\b", query)[0].strip() or query
+    if head != query:
+        for title in search_titles(head, limit=5):
+            art = article(title)
+            if art and not re.search(r"\{\{disambig|\{\{hndis|\{\{surname",
+                                     art["wikitext"], re.I):
+                log("  resolved: %r -> %r (head words)" % (subject, title))
+                return {"page": title, "query": head, "candidates": [title]}
+    log("  unresolved: %r found no Wikipedia page" % subject)
+    return {"page": "", "query": query, "candidates": hits}

@@ -74,6 +74,10 @@ class TimedOut(Exception):
     """One candidate took longer than its slice; it is dropped, not the run."""
 
 
+class Unresolved(Exception):
+    """The subject did not resolve to a page. Unprocessed, not spent: it comes back next run."""
+
+
 class Discard(Exception):
     """A candidate that cannot clear the bar, with the one reason it could not."""
 
@@ -338,7 +342,11 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
     for the exact claims second. A strong story is not thrown away because one article was thin on
     consequence facts; the fact pack goes back for the missing stake before the candidate is cut.
     """
-    art = FS.article(title)
+    # a proposer's subject carries a date and a description; the page name is found by search
+    resolved = FS.resolve_page(title)
+    if not resolved["page"]:
+        raise Unresolved("no Wikipedia page resolved for %r" % resolved["query"])
+    art = FS.article(resolved["page"])
     ok, why = FS.looks_like_a_story(art)
     if not ok:
         raise Discard(why)
@@ -434,7 +442,9 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
         "proposed": proposed,
         "title_authoritative": False,
         "angle_authoritative": False,
-        "article": {"title": art["title"], "url": art["url"], "revid": art.get("revid")},
+        "article": {"title": art["title"], "url": art["url"], "revid": art.get("revid"),
+                    "subject": title, "resolved_from": resolved["query"],
+                    "page_candidates": resolved["candidates"][:5]},
     }
 
 
@@ -471,14 +481,24 @@ def external(root, log=print):
     return out
 
 
-def mark_used(root, slugs):
+def mark_used(root, slugs, why=None):
+    """Spend a candidate, and say why it was spent.
+
+    The owner's point, 24 Dec 2026: a slug consumed because a seed was written and a slug consumed
+    because it was worked and rejected are different things, and the file could not tell them apart -
+    so a batch that was never really tried looked exactly like a batch that had been. Every entry now
+    carries its reason and the date, and the reason names the gate that refused it.
+    """
     if not slugs:
         return
     used = load(CANDIDATES_USED, {}) or {}
     have = list(used.get("slugs") or [])
+    reasons = used.setdefault("why", {})
     for slug in slugs:
         if slug not in have:
             have.append(slug)
+        if why and slug in why:
+            reasons[slug] = {"at": now(), "reason": str(why[slug])[:200]}
     used["slugs"] = have
     used["updated_at"] = now()
     save(CANDIDATES_USED, used)
@@ -531,6 +551,7 @@ def main(argv):
 
     seen = dup_index(ROOT)
     written, discards = [], []
+    unprocessed = set()
     queue = []
     incoming = external(ROOT, log=print)
     for entry in incoming:
@@ -546,6 +567,12 @@ def main(argv):
         print("fuel: nothing new from the proposer; working the shelf to fill the buffer")
     for title in (named or FS.candidates(state, tries)):
         queue.append((title, None))
+    def checkpoint(title, proposed, spent=True):
+        """Write progress after every candidate: a killed run must not spend its whole batch."""
+        save(STATE, state)
+        if proposed and spent:
+            mark_used(ROOT, [proposed["slug"]], {proposed["slug"]: "written"})
+
     signal.signal(signal.SIGALRM, lambda *a: (_ for _ in ()).throw(TimedOut()))
     for title, proposed in queue:
         if len(written) >= want:
@@ -558,25 +585,38 @@ def main(argv):
         try:
             seed = build_candidate(title, state, config, seen, log=lambda m: print(m),
                                    proposed=proposed)
+        except Unresolved as u:
+            tries = int(state.setdefault("attempts", {}).get(title, 0)) + 1
+            state["attempts"][title] = tries
+            unprocessed.add(title)
+            discards.append({"candidate": title, "reason": "unresolved: %s" % u})
+            print("  UNPROCESSED: %s (attempt %d, comes back next run)" % (u, tries))
+            checkpoint(title, proposed, spent=False)
+            continue
         except TimedOut:
+            unprocessed.add(title)
             discards.append({"candidate": title, "reason": "timed out on its slice"})
-            state.setdefault("tried", {})[title] = today()
-            print("  DISCARD: timed out on its slice")
+            print("  UNPROCESSED: timed out on its slice, comes back next run")
+            checkpoint(title, proposed, spent=False)
             continue
         except Discard as d:
             discards.append({"candidate": title, "reason": str(d)})
             state.setdefault("tried", {})[title] = today()
             print("  DISCARD: %s" % d)
-            continue
-        except TimedOut:
-            discards.append({"candidate": title, "reason": "timed out on its slice"})
-            state.setdefault("tried", {})[title] = today()
-            print("  DISCARD: timed out on its slice")
+            checkpoint(title, proposed)
             continue
         except Exception as e:                   # noqa: BLE001 - one bad candidate is not a failed run
+            tries = int(state.setdefault("attempts", {}).get(title, 0)) + 1
+            state["attempts"][title] = tries
             discards.append({"candidate": title, "reason": "error: %s: %s" % (type(e).__name__, e)})
-            state.setdefault("tried", {})[title] = today()
-            print("  ERROR: %s: %s" % (type(e).__name__, e))
+            if tries < int(config.get("attempts_before_spent") or 3):
+                unprocessed.add(title)
+                print("  ERROR: %s: %s (attempt %d, comes back next run)"
+                      % (type(e).__name__, e, tries))
+            else:
+                state.setdefault("tried", {})[title] = today()
+                print("  ERROR: %s: %s (attempt %d, spent)" % (type(e).__name__, e, tries))
+            checkpoint(title, proposed, spent=title in state.get("tried", {}))
             continue
         finally:
             signal.alarm(0)
@@ -599,6 +639,7 @@ def main(argv):
             written.append(seed)
             state["hook_index"] = int(state.get("hook_index") or 0) + 1
             state.setdefault("tried", {})[title] = today()
+            checkpoint(title, proposed)
             continue
         if target == "queue":
             result = FA.apply_seed(ROOT, seed)
@@ -615,10 +656,20 @@ def main(argv):
         state.setdefault("tried", {})[title] = today()
         seen.append((seed["slug"], tokens(seed["row"]["title"])))
         print("  WROTE %s: %s" % (seed["slug"], seed["row"]["title"]))
+        checkpoint(title, proposed)
 
     if not dry:
         # consumed means worked, not only written: a discarded entry is done with too
-        mark_used(ROOT, [p["slug"] for _, p in queue if p])
+        reasons = {}
+        for title, p in queue:
+            if not p or p["slug"] in unprocessed:
+                continue
+            if any(w.get("slug") == p["slug"] for w in written):
+                reasons[p["slug"]] = "written: a seed"
+            else:
+                hit = next((d["reason"] for d in discards if d["candidate"] == title), "")
+                reasons[p["slug"]] = ("rejected: " + hit) if hit else "rejected"
+        mark_used(ROOT, list(reasons), reasons)
     state["last_run"] = now()
     state["last_result"] = {"written": [s["slug"] for s in written], "discarded": len(discards)}
     if not dry:

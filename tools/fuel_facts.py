@@ -197,19 +197,6 @@ def event_year(claim):
     main = re.split(r",\s*(?:which|who|where|whose|and which)\b", text, maxsplit=1)[0]
     # the first clause first, then the whole main clause: "The first container ship, Ideal X,
     # sailed in 1956" dates its event after the comma, and dropping the tail lost the date
-    # "was used to identify the tank from 1919" dates the source range, not the event: a from/
-    # since/until phrase after the opening clause is not this sentence's date
-    def drop_ranges(part):
-        out, last = [], 0
-        for m in re.finditer(r"\b(?:from|since|until|as of)\s+(?:the\s+)?(?:year\s+)?"
-                             r"(?:1[5-9]\d\d|20\d\d)\b", part, re.I):
-            if m.start() == 0:
-                continue
-            out.append(part[last:m.start()])
-            last = m.end()
-        out.append(part[last:])
-        return "".join(out)
-
     # asides removed, so "The plant, which bought the site in 1917, closed in 1962" dates 1962
     stripped = re.sub(r",\s*(?:which|who|whose|where)\b[^,]*", "", text)
     for part in (main.split(",")[0], stripped):
@@ -382,20 +369,33 @@ def toll_count(claim):
     """The defensible floor of the deaths a claim reports: a hedged figure never raises it."""
     claim = claim or ""
     for pattern in (DEATH_WORD, TOLL):
-        vals = []
+        direct, broad = [], []
         for m in pattern.finditer(claim):
             window_start = max(0, m.start() - 60)
             window = claim[window_start: m.end() + 60]
             for val, hedge, is_year, pos in _numbers(window):
                 if is_year:
                     continue
+                mnum = re.match(r"\d[\d,]*(?:\.\d+)?", window[pos:])
+                after = pos + (mnum.end() if mnum else 0)
+                tail = window[after: after + 24]
+                if re.match(r"\s*(?:%|per cent|percent)", tail, re.I):
+                    continue                  # a rate is not a count
                 if not _is_death_figure(window, pos):
                     continue                  # an injury figure is not a death toll
-                if 1 <= val <= 2_000_000:
-                    vals.append((val, hedge))
-        if vals:
-            solid = [v for v, h in vals if not h]
-            return int(max(solid) if solid else min(v for v, _h in vals))
+                if not (1 <= val <= 2_000_000):
+                    continue
+                broad.append((val, hedge))
+                if DEATH_WORD.search(tail):
+                    direct.append((val, hedge))
+        # an unhedged figure always beats a hedged one, in the closer pool first
+        for pool in (direct, broad):
+            solid = [v for v, h in pool if not h]
+            if solid:
+                return int(max(solid))
+        for pool in (direct, broad):
+            if pool:
+                return int(min(v for v, _h in pool))
     return 0
 
 
