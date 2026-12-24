@@ -1,51 +1,39 @@
 {
- "date": "2026-12-23",
- "generated_at": "2026-12-23T19:36:29+05:30",
+ "date": "2026-12-24",
+ "generated_at": "2026-12-24T19:35:39+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
    "at": "17:40",
    "state": "late",
-   "run": 51337948431,
-   "run_at": "2026-12-23T18:28:10+05:30"
+   "run": 51589742549,
+   "run_at": "2026-12-24T18:27:34+05:30"
   }
  ],
  "missed": [],
  "missed_before_post": [],
  "runs": [
   {
-   "id": 51238912968,
-   "at": "2026-12-23T09:04:40+05:30",
+   "id": 51512287120,
+   "at": "2026-12-24T10:19:14+05:30",
    "event": "workflow_dispatch",
    "conclusion": "success"
   },
   {
-   "id": 51258567866,
-   "at": "2026-12-23T11:11:43+05:30",
-   "event": "workflow_dispatch",
-   "conclusion": "failure"
-  },
-  {
-   "id": 51261693568,
-   "at": "2026-12-23T11:31:44+05:30",
-   "event": "workflow_dispatch",
-   "conclusion": "success"
-  },
-  {
-   "id": 51337948431,
-   "at": "2026-12-23T18:28:10+05:30",
+   "id": 51589742549,
+   "at": "2026-12-24T18:27:34+05:30",
    "event": "schedule",
    "conclusion": "success"
   }
  ],
  "posted": {
-  "dir": "episodes/37-brihadeeswara-temple",
-  "at": "2026-12-23T18:32:35+05:30",
-  "video": "https://youtu.be/sZuHjeKAWb8"
+  "dir": "episodes/09-broad-street-pump",
+  "at": "2026-12-24T18:37:13+05:30",
+  "video": "https://youtu.be/XoF1TNICMto"
  },
  "posted_by_run": {
-  "id": 51337948431,
-  "at": "2026-12-23T18:28:10+05:30",
+  "id": 51589742549,
+  "at": "2026-12-24T18:27:34+05:30",
   "event": "schedule"
  },
  "recovered": false,
