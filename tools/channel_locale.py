@@ -7,6 +7,7 @@ back to Hindi is one file, not a hunt through the tools.
 
 content/LOCALE holds one word, "en" or "hi". BU_LANG overrides it for a single run.
 """
+import math
 import os
 import re
 
@@ -65,12 +66,35 @@ CAPTION = {
 # chars and seconds are the same measurement twice: two episodes with known durations ran at 15.8 and
 # 16.2 characters per second of finished video, so 16 characters a second is the bridge between them.
 # chars_ask is what the writer aims at; chars and seconds are what the validator accepts.
+#
+# The character band is now derived from the seconds band rather than written down beside it, and it
+# carries margin at both ends. 480 to 880 was 30 to 55 seconds exactly at 16 characters a second,
+# which put a script that passed this gate on the voice gate's own floor: on 25 Dec 2026 episode 13
+# passed at 492 characters and then voiced to 29.9 s, a tenth of a second under the 30 s floor, after
+# the voice, the render and the overlays had all been paid for. A floor a passing script can fall
+# through is not a floor. The band uses the fastest measured rate at the lower end and the slowest at
+# the upper, with 8 and 6 per cent of margin, so anything this gate accepts clears the voice gate
+# whatever pace the voice turns out to have. tools/shape_selftest.py proves it, including that the old
+# band would have failed it.
+CPS = (15.8, 16.4)          # characters per second of finished narration, measured on two episodes
+SECONDS = (30, 55)          # the owner's band, 22 Dec 2026: 45 s target, 30 to 55 accepted
+
+
+def chars_band(seconds=SECONDS, cps=CPS, floor_margin=1.08, ceil_margin=0.94):
+    """The character band that keeps a script inside the seconds band, with margin at both ends."""
+    lo = math.ceil(seconds[0] * cps[1] * floor_margin / 10.0) * 10
+    hi = math.floor(seconds[1] * cps[0] * ceil_margin / 10.0) * 10
+    return int(lo), int(hi)
+
+
+CHARS = chars_band()
+
 SHAPE = {
-    "hi": {"lines_ask": (8, 9), "lines": (6, 12), "chars_ask": (600, 720), "chars": (480, 880),
-           "seconds": (30, 55), "target_seconds": 45, "hook_max": 60, "line_max": 120,
+    "hi": {"lines_ask": (8, 9), "lines": (6, 12), "chars_ask": (600, 720), "chars": CHARS,
+           "seconds": SECONDS, "target_seconds": 45, "hook_max": 60, "line_max": 120,
            "line_min": 40, "question_hook": True},
-    "en": {"lines_ask": (8, 9), "lines": (6, 12), "chars_ask": (600, 720), "chars": (480, 880),
-           "seconds": (30, 55), "target_seconds": 45, "hook_max": 90, "line_max": 120,
+    "en": {"lines_ask": (8, 9), "lines": (6, 12), "chars_ask": (600, 720), "chars": CHARS,
+           "seconds": SECONDS, "target_seconds": 45, "hook_max": 90, "line_max": 120,
            "line_min": 40, "question_hook": True},
 }[LANG]
 

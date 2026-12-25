@@ -1,0 +1,22 @@
+name: 9-shape-proof
+
+# On 25 Dec 2026 episode 13 passed the character gate at 492 characters and then voiced to 29.9 s
+# against a 30 s floor, after the voice and the render had been paid for. The two bands were the same
+# band written down twice, and they had drifted onto each other. This runs tools/shape_selftest.py,
+# which proves an eight-line script at the character floor clears the seconds floor with margin, that
+# validate.py enforces it, and that the old 480 to 880 band fails the same checks.
+on:
+  push:
+    branches: [shape-margin-proof]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Prove the character band cannot disagree with the seconds band
+        run: python3 tools/shape_selftest.py
