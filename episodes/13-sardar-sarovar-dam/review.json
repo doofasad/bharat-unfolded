@@ -3,13 +3,13 @@
  "verdict": "pass",
  "score": 74,
  "pass_score": 60,
- "attempt": 2,
- "reviewed_at": "2026-12-24T20:20:50+05:30",
- "script_sha": "8a3d1da8eb02340d",
+ "attempt": 3,
+ "reviewed_at": "2026-12-25T18:38:07+05:30",
+ "script_sha": "86cfa156aa833e8f",
  "owner_override": null,
  "model": {
   "model": "sarvam-105b",
-  "summary": "Rewrite line 1 as a physical contradiction and carry the brief's angle about the court-ordered compensation blocking the gates until the families were paid, so the story centers on the human obstacle rather than the reservoir's height."
+  "summary": "Rewrite line 1 as a physical contradiction or problem in five to nine words, and make line 7 carry the brief's angle about the court-ordered compensation being the final condition for closing the gates."
  },
  "deductions": {
   "model:dry": 8,
@@ -25,22 +25,22 @@
   {
    "line": 1,
    "kind": "model:no_opening",
-   "why": "line 1 is a neutral descriptive statement rather than a hook showing a physical thing or a contradiction in five to nine words"
+   "why": "The first line is a neutral visual description rather than a hook showing a physical contradiction or a wrong premise in five to nine words."
   },
   {
    "line": 5,
    "kind": "model:dry",
-   "why": "line 5 lists a property of the reservoir without stating a problem, obstacle, or person affected, giving no reason to keep watching"
+   "why": "The line merely describes a process without conveying the obstacle, the affected people, or the consequence of the court orders."
   },
   {
    "line": 7,
    "kind": "model:off_angle",
-   "why": "the script never delivers the brief's angle about the court ordering compensation before the gates closed, instead recasting a generic benefit of the dam"
+   "why": "The line misses the brief's angle about the court-ordered compensation being the condition that finally allowed the gates to close."
   },
   {
    "line": 8,
    "kind": "model:loop",
-   "why": "line 8 repeats line 1 instead of returning to the opening contradiction to close the loop"
+   "why": "The last line repeats the opening description instead of returning to the initial contradiction or question to close the loop."
   }
  ],
  "history": [
@@ -131,6 +131,50 @@
    ],
    "script_sha": "8a3d1da8eb02340d",
    "at": "2026-12-24T20:20:50+05:30"
+  },
+  {
+   "attempt": 3,
+   "score": 74,
+   "verdict": "pass",
+   "deductions": {
+    "model:dry": 8,
+    "model:off_angle": 10,
+    "model:loop": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Rewrite line 1 as a physical contradiction or problem in five to nine words, and make line 7 carry the brief's angle about the court-ordered compensation being the final condition for closing the gates."
+   },
+   "flags": [
+    {
+     "line": 8,
+     "kind": "no_loop",
+     "why": "the closing line does not return to the opening beat: A river spills over a barren plain, water everywhere."
+    },
+    {
+     "line": 1,
+     "kind": "model:no_opening",
+     "why": "The first line is a neutral visual description rather than a hook showing a physical contradiction or a wrong premise in five to nine words."
+    },
+    {
+     "line": 5,
+     "kind": "model:dry",
+     "why": "The line merely describes a process without conveying the obstacle, the affected people, or the consequence of the court orders."
+    },
+    {
+     "line": 7,
+     "kind": "model:off_angle",
+     "why": "The line misses the brief's angle about the court-ordered compensation being the condition that finally allowed the gates to close."
+    },
+    {
+     "line": 8,
+     "kind": "model:loop",
+     "why": "The last line repeats the opening description instead of returning to the initial contradiction or question to close the loop."
+    }
+   ],
+   "script_sha": "86cfa156aa833e8f",
+   "at": "2026-12-25T18:38:07+05:30"
   }
  ]
 }
