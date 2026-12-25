@@ -1,0 +1,64 @@
+{
+ "settings": {
+  "model": "bulbul:v4-flash",
+  "speaker": "shubh_enhi_ads",
+  "language": "en-IN",
+  "tempo": 1.0,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "A river spills over a barren plain, water everywhere.",
+   "duration": 3.269,
+   "kind": "narration",
+   "sha256": "752bfe2d7fad621b49034b7224358c93d9e2fe26a79d2d8346b03dc3b5b191fb"
+  },
+  {
+   "text": "Work began, then the court stopped it over the families it would displace.",
+   "duration": 4.309,
+   "kind": "narration",
+   "sha256": "216abfda5e981fe70afa25342c3bcb85a38732fa9f258d14468e12a7f0913013"
+  },
+  {
+   "text": "In 2000 the court let the work resume, but only at a lower height.",
+   "duration": 4.071,
+   "kind": "narration",
+   "sha256": "58a72a853b7ec0a23c96d51ba26b1112061c3a485af9fc07875bff83410aeae9"
+  },
+  {
+   "text": "Every family forced out by the rising water was ordered Rs 60 lakh in compensation.",
+   "duration": 5.666,
+   "kind": "narration",
+   "sha256": "012cbdaa41d5aa4bad9ac3d1578e096db0c1372ecf866d405241a1197a33ec71"
+  },
+  {
+   "text": "The reservoir climbed by stages over many years of waiting and court orders.",
+   "duration": 4.554,
+   "kind": "narration",
+   "sha256": "f539c96688235cecd1f70b269d69e0140f6131f401cbc813cf874bd7a4dab1ac"
+  },
+  {
+   "text": "The final full level was reached only after more than half a century of work.",
+   "duration": 4.073,
+   "kind": "narration",
+   "sha256": "cd5a7b5f070cef70a3ad209a7818881108dc2b41dede38072d67d84adac841a2"
+  },
+  {
+   "text": "A dam now holds back the flow that used to run straight to the sea.",
+   "duration": 3.431,
+   "kind": "narration",
+   "sha256": "6a4a6cfef9204c410b2ec180a7f9cc33b8975e7769ce5c4b62dd4e97ced55822"
+  },
+  {
+   "text": "A river spills over a barren plain, water everywhere.",
+   "duration": 3.272,
+   "kind": "narration",
+   "sha256": "84d6da76175482da4aae1d933d26a2cfb5e8478947320509deb99a3d6f2b5fc8"
+  }
+ ],
+ "voice": {
+  "provider": "sarvam",
+  "why": null,
+  "speaker": "shubh_enhi_ads"
+ }
+}
