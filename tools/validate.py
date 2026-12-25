@@ -10,8 +10,11 @@ bad = []
 n = sum(len(x) for x in script)
 print("script lines:", len(script), "characters:", n)
 # The character band comes from channel_locale.SHAPE: the owner set 45 seconds as the target on
-# 22 Dec 2026, accepted 30 to 55, and that is 480 to 880 characters at the measured 16 characters a
-# second. It used to be written here as 720 to 950, which drifted from the brief and the reviser.
+# 22 Dec 2026 and accepted 30 to 55 seconds. The characters are derived from those seconds with margin
+# at both ends (channel_locale.chars_band), because 480 to 880 was the seconds band exactly at the
+# measured 16 characters a second: episode 13 passed at 492 characters on 25 Dec 2026 and then voiced
+# to 29.9 s, a tenth under the floor. It used to be written here as 720 to 950, which drifted from the
+# brief and the reviser.
 _lo, _hi = CL.SHAPE["chars"]
 if not _lo <= n <= _hi: bad.append(f"script length {n} outside {_lo}-{_hi}")
 for f in meta["facts"]:
