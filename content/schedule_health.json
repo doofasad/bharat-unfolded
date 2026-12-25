@@ -1,40 +1,52 @@
 {
- "date": "2026-12-24",
- "generated_at": "2026-12-24T19:35:39+05:30",
+ "date": "2026-12-25",
+ "generated_at": "2026-12-25T19:27:45+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
    "at": "17:40",
    "state": "late",
-   "run": 51589742549,
-   "run_at": "2026-12-24T18:27:34+05:30"
+   "run": 51788097471,
+   "run_at": "2026-12-25T18:23:10+05:30"
   }
  ],
  "missed": [],
  "missed_before_post": [],
  "runs": [
   {
-   "id": 51512287120,
-   "at": "2026-12-24T10:19:14+05:30",
-   "event": "workflow_dispatch",
-   "conclusion": "success"
+   "id": 51788097471,
+   "at": "2026-12-25T18:23:10+05:30",
+   "event": "schedule",
+   "conclusion": "failure"
   },
   {
-   "id": 51589742549,
-   "at": "2026-12-24T18:27:34+05:30",
-   "event": "schedule",
+   "id": 51790120579,
+   "at": "2026-12-25T18:39:50+05:30",
+   "event": "workflow_dispatch",
+   "conclusion": "failure"
+  },
+  {
+   "id": 51790777137,
+   "at": "2026-12-25T18:45:04+05:30",
+   "event": "workflow_dispatch",
+   "conclusion": "failure"
+  },
+  {
+   "id": 51791579697,
+   "at": "2026-12-25T18:51:35+05:30",
+   "event": "workflow_dispatch",
    "conclusion": "success"
   }
  ],
  "posted": {
-  "dir": "episodes/09-broad-street-pump",
-  "at": "2026-12-24T18:37:13+05:30",
-  "video": "https://youtu.be/XoF1TNICMto"
+  "dir": "episodes/13-sardar-sarovar-dam",
+  "at": "2026-12-25T18:59:41+05:30",
+  "video": "https://youtu.be/xihtbeuLs3E"
  },
  "posted_by_run": {
-  "id": 51589742549,
-  "at": "2026-12-24T18:27:34+05:30",
-  "event": "schedule"
+  "id": 51791579697,
+  "at": "2026-12-25T18:51:35+05:30",
+  "event": "workflow_dispatch"
  },
  "recovered": false,
  "day_lost": false,
