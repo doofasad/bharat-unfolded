@@ -212,6 +212,19 @@
   "parked": true,
   "seed_sha": "3e14f8198bc4c1c0c66dbc0c714a645a2595da4815c7c9388249a26927006ab0"
  },
+ "64-thalidomide": {
+  "attempts": 1,
+  "first": "2026-12-25T10:47:15+05:30",
+  "history": [
+   {
+    "at": "2026-12-25T10:47:15+05:30",
+    "gate": "sources",
+    "reason": "A fact rests on fewer than two publishers"
+   }
+  ],
+  "parked": true,
+  "seed_sha": "7c2d898ad2beb2602984d27fd5b2e51644348e82009aee0dc7c167876e61d538"
+ },
  "66-pigeon-hiss-cmb": {
   "attempts": 1,
   "first": "2026-12-20T19:24:53+05:30",

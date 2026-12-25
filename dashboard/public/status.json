@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "slug": "64-thalidomide",
+      "title": "Thalidomide",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-24T21:25:58+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "A fact rests on fewer than two publishers",
+      "blocked_stage": "reviewed"
+    },
+    {
       "slug": "09-broad-street-pump",
       "title": "The Pump Handle That Proved Water Carries Cholera",
       "status": "posted",
