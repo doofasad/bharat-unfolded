@@ -144,7 +144,14 @@
     "sound_cue": "none",
     "punch": true
    }
-  ]
+  ],
+  "overlay": {
+   "type": "paper_quote",
+   "eyebrow": "Verified Record",
+   "quote": "Smallpox was the thing to avoid. It killed three people in ten and scarred most of the rest.",
+   "highlight": "",
+   "source": "A Milkmaid's Sore Ended Smallpox"
+  }
  },
  {
   "photo": "Dr Jenner performing his first vaccination, 1796 Wellcome M0000144.jpg",
@@ -357,7 +364,7 @@
    "type": "word_origin",
    "root": "VACCA",
    "word": "VACCINATION",
-   "gloss": "Latin for cow"
+   "gloss": ""
   },
   "job": "setup",
   "visual_mode": "motion_insert",

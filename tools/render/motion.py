@@ -187,7 +187,7 @@ def _word_origin(spec, t, dur, W, H, u, fp):
 
     if grow > 0:
         fw = _fit(fp, word, 900 * u, 190 * u, probe)
-        wy = (770 + 40 * (1 - grow)) * u
+        wy = (700 + 40 * (1 - grow)) * u
         total_w = d.textlength(word, font=fw)
         x = (W - total_w) / 2.0
         for i, ch in enumerate(word):
@@ -201,7 +201,7 @@ def _word_origin(spec, t, dur, W, H, u, fp):
     ga = _p4out(_seg(t, 1.95, 2.25))
     if ga > 0 and gloss:
         fg = _font(fp, 56 * u)
-        _centred(d, 960 * u, gloss, fg, SOFT if ga > 0.5 else DIM, W)
+        _centred(d, 880 * u, gloss, fg, SOFT if ga > 0.5 else DIM, W)
     return img
 
 
@@ -216,7 +216,7 @@ def _bar_compare(spec, t, dur, W, H, u, fp):
     d = ImageDraw.Draw(img)
     vals = [float(left.get("value", 30)), float(right.get("value", 70))]
     top = 430.0 * u
-    bottom = 980.0 * u
+    bottom = 900.0 * u
     for i, (v, side) in enumerate(zip(vals, (left, right))):
         cx = W * (0.30 if i == 0 else 0.70)
         g = _p4out(_seg(t, 0.15 + i * 0.12, 0.95 + i * 0.12))

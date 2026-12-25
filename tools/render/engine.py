@@ -183,6 +183,10 @@ def caption(img,I,t,sc=None):
     # word is set at display size in the same layer and the chunk steps out of the way; the two are
     # never on screen together, so this stays one layer and not a second graphic.
     pr=((sc or {}).get("promote") or {}) if MOTION_ON else {}
+    # On a paper insert the caption cannot be white with a black outline: it goes to the ink colour
+    # with no outline, which is what he asked for (25 Dec). Amber does not survive on cream either,
+    # so on paper the accent stays in the graphic and the type is ink throughout.
+    paper = bool((sc or {}).get("kind")=="motion" and MOTION_ON)
     if pr.get("text") and float(pr.get("from",0))<=t<float(pr.get("to",0)):
         probe=ImageDraw.Draw(Image.new("RGBA",(8,8)))
         import engine_geometry as _GP
@@ -198,12 +202,10 @@ def caption(img,I,t,sc=None):
         pop=0.94+0.06*ease(min(1.0,max(0.0,(t-float(pr.get("from",0)))/0.18)))
         f=F(int(size*pop))
         w=dd.textlength(pr["text"],font=f)
-        dd.text(((W-w)//2,px(_GP.CAPTION_Y)-f.size*0.62),pr["text"],font=f,fill=(255,178,20,255))
+        dd.text(((W-w)//2,px(_GP.CAPTION_Y)-f.size*0.62),pr["text"],font=f,fill=(23,19,14,255) if paper else (255,178,20,255))
         return Image.alpha_composite(img.convert("RGBA"),ov)
     # Rule 3, other side of the same coin: an insert with no promoted word carries its own type, so
     # the caption steps out for that scene rather than putting a second text block on the frame.
-    if (sc or {}).get("kind")=="motion" and MOTION_ON and not pr.get("text"):
-        return img
     words=[w for w in S[I].split() if w]
     if not words: return img
     wins=chunks(words)
@@ -239,6 +241,8 @@ def caption(img,I,t,sc=None):
         ws,sw,_=lay(l); x=max(px(70),(W-px(60)-lws[li])/2); cy=y+li*lh
         for wd,w in zip(l,ws):
             key=any(k.lower() in wd.lower() for k in KEY) or any(ch.isdigit() for ch in wd)
+            if paper:
+                dd.text((x,cy),wd,font=f,fill=(23,19,14,255)); x+=w+sw; continue
             col=(255,178,20,255) if key else (255,255,255,255)
             for ox,oy in ((-3,-3),(3,-3),(-3,3),(3,3),(0,5)):
                 dd.text((x+px(ox),cy+px(oy)),wd,font=f,fill=(0,0,0,225))
