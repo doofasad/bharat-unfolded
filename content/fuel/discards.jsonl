@@ -46,3 +46,12 @@
 {"candidate": "Itai-itai disease", "reason": "only 1 usable asset(s) after every provider; the bar is 3", "at": "2026-12-24T23:10:28+05:30"}
 {"candidate": "Chicago Fire", "reason": "timed out on its slice", "at": "2026-12-24T23:10:28+05:30"}
 {"candidate": "Kegworth air disaster", "reason": "no documented change over time: fewer than two dated events in the fact pack", "at": "2026-12-24T23:10:28+05:30"}
+{"candidate": "Helicobacter pylori", "reason": "not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)", "at": "2026-12-25T07:23:07+05:30"}
+{"candidate": "Ocean Ranger", "reason": "no sourced cause: the article has no dated physical act before the consequence that survived corroboration", "at": "2026-12-25T07:24:53+05:30"}
+{"candidate": "Minamata disease", "reason": "no sourced cause: the article has no dated physical act before the consequence that survived corroboration", "at": "2026-12-25T07:25:51+05:30"}
+{"candidate": "Radium Girls", "reason": "only 2 usable asset(s) after every provider; the bar is 3", "at": "2026-12-25T07:26:12+05:30"}
+{"candidate": "Helicobacter pylori", "reason": "not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)", "at": "2026-12-25T07:26:12+05:30"}
+{"candidate": "Chicago Fire", "reason": "timed out on its slice", "at": "2026-12-25T07:26:12+05:30"}
+{"candidate": "Ocean Ranger", "reason": "no sourced cause: the article has no dated physical act before the consequence that survived corroboration", "at": "2026-12-25T07:26:12+05:30"}
+{"candidate": "Minamata disease", "reason": "no sourced cause: the article has no dated physical act before the consequence that survived corroboration", "at": "2026-12-25T07:26:12+05:30"}
+{"candidate": "Radium Girls", "reason": "only 2 usable asset(s) after every provider; the bar is 3", "at": "2026-12-25T07:26:12+05:30"}

@@ -1,0 +1,38 @@
+fuel: gate spec 2026-12-24.1 (vendored)
+fuel: 3 seed(s) in the buffer, target 30, target writer pr
+fuel: nothing new from the proposer; working the shelf to fill the buffer
+candidate: Helicobacter pylori
+  resolved: 'Helicobacter pylori' -> 'Helicobacter pylori'
+  article: Helicobacter pylori (21 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Helicobacter pylori: 12 references checked, 16 facts carried by a primary or two independent publishers, 2 dated event(s) on one readable source
+  DISCARD: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+candidate: Chicago Fire
+  resolved: 'Chicago Fire' -> 'Chicago Fire FC'
+  article: Chicago Fire FC (90 references)
+  UNPROCESSED: timed out on its slice, comes back next run
+candidate: Ocean Ranger
+  resolved: 'Ocean Ranger' -> 'Ocean Ranger'
+  article: Ocean Ranger (9 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Ocean Ranger: 8 references checked, 10 facts carried by a primary or two independent publishers, 1 dated event(s) on one readable source
+  DISCARD: no sourced cause: the article has no dated physical act before the consequence that survived corroboration
+candidate: Minamata disease
+  resolved: 'Minamata disease' -> 'Minamata disease'
+  article: Minamata disease (9 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Minamata disease: 9 references checked, 0 facts carried by a primary or two independent publishers, 5 dated event(s) on one readable source
+  DISCARD: no sourced cause: the article has no dated physical act before the consequence that survived corroboration
+candidate: Radium Girls
+  resolved: 'Radium Girls' -> 'Radium Girls'
+  article: Radium Girls (40 references)
+  commons: 2 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 2 usable asset(s) after every provider; the bar is 3
+fuel: wrote 0, discarded 5
+fuel: rejected this run:
+  - Helicobacter pylori: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+  - Chicago Fire: timed out on its slice
+  - Ocean Ranger: no sourced cause: the article has no dated physical act before the consequence that survived corroboration
+  - Minamata disease: no sourced cause: the article has no dated physical act before the consequence that survived corroboration
+  - Radium Girls: only 2 usable asset(s) after every provider; the bar is 3
+fuel: top reason: no sourced cause: the article has no dated physical act before the consequence that surviv (2)
