@@ -46,6 +46,16 @@ ImageDraw.Draw=lambda im,*a,**k:_D(im)
 
 _META=json.load(open(os.path.join(d,"meta.json"),encoding="utf-8"))
 K=SP.scale_of(_META)
+# --- animated inserts -----------------------------------------------------------------------------
+# His word, 25 Dec 2026: "we can use animations in between wherever required". One switch, default
+# off: with it off an episode renders exactly as it did before this file knew about inserts, and a
+# scene of kind "motion" falls back to its own still. The rules the inserts obey are docs/STYLE.md.
+try:
+    _PCFG = json.load(open(os.path.join(ROOT, "content", "production_config.json"), encoding="utf-8"))
+except (OSError, ValueError):
+    _PCFG = {}
+MOTION_ON = os.environ.get("BU_MOTION_INSERTS") == "1" or bool(_PCFG.get("enable_motion_inserts"))
+import motion as _motion
 W,H=SP.size(_META); FPS=SP.FPS
 def px(v): return SP.px(v,K)
 S=json.load(open(os.path.join(d,"script.json"),encoding="utf-8"))+[None]
@@ -160,7 +170,7 @@ def chunks(words, ceil=3):
     return wins
 
 
-def caption(img,I,t):
+def caption(img,I,t,sc=None):
     """Condensed captions: two or three words at a time, the phrase that carries the point.
 
     His spec, 14 Dec 2026: minimal subtitles, smaller than 42px, no black band, and only one text
@@ -169,6 +179,31 @@ def caption(img,I,t):
     the brief asks for every couple of seconds.
     """
     if not S[I]: return img
+    # Rule 3 (docs/STYLE.md): the caption is the only text layer. On the beat a word earns it, that
+    # word is set at display size in the same layer and the chunk steps out of the way; the two are
+    # never on screen together, so this stays one layer and not a second graphic.
+    pr=((sc or {}).get("promote") or {}) if MOTION_ON else {}
+    if pr.get("text") and float(pr.get("from",0))<=t<float(pr.get("to",0)):
+        probe=ImageDraw.Draw(Image.new("RGBA",(8,8)))
+        import engine_geometry as _GP
+        maxw=2*(px(_GP.CAPTION_RIGHT)-W//2)-px(40)
+        size=int(190*K)
+        f=None
+        while size>60:
+            f=F(size)
+            if probe.textlength(pr["text"],font=f)<=maxw: break
+            size-=6
+        f=f or F(72*K)
+        ov=Image.new("RGBA",(W,H),(0,0,0,0)); dd=ImageDraw.Draw(ov)
+        pop=0.94+0.06*ease(min(1.0,max(0.0,(t-float(pr.get("from",0)))/0.18)))
+        f=F(int(size*pop))
+        w=dd.textlength(pr["text"],font=f)
+        dd.text(((W-w)//2,px(_GP.CAPTION_Y)-f.size*0.62),pr["text"],font=f,fill=(255,178,20,255))
+        return Image.alpha_composite(img.convert("RGBA"),ov)
+    # Rule 3, other side of the same coin: an insert with no promoted word carries its own type, so
+    # the caption steps out for that scene rather than putting a second text block on the frame.
+    if (sc or {}).get("kind")=="motion" and MOTION_ON and not pr.get("text"):
+        return img
     words=[w for w in S[I].split() if w]
     if not words: return img
     wins=chunks(words)
@@ -217,6 +252,7 @@ def credit(img,text):
     return Image.alpha_composite(img,ov)
 
 sc=SC[I]; dur=D[I]
+_MS = sc.get("spec") if (sc.get("kind")=="motion" and MOTION_ON and (sc.get("spec") or {}).get("type") in getattr(_motion,"TYPES",{})) else None
 ph=sc.get("photo")
 # Commons files carry EXIF orientation (this series already shipped one photo sideways because of it),
 # and PIL does not apply the tag on its own.
@@ -267,7 +303,15 @@ for fr in range(n):
     t=fr/FPS; p=fr/max(n-1,1)
     sbs=sc.get("sub_beats") or []
     light=sc.get("light","neutral")
-    if sbs:
+    if _MS is not None:
+        # an insert is a scene like any other: same caption, same credit, same gates
+        im=_motion.render(_MS,t,dur,W,H,K,_LAT).convert("RGBA")
+        # the insert keeps moving under its own type: a slow push-in, the same grammar the stills
+        # use, so a settled graphic is never a frozen frame (frame_gate measures this)
+        _z=1.0+0.085*(t/max(dur,0.1))
+        _cw,_ch=int(W/_z),int(H/_z)
+        im=im.crop(((W-_cw)//2,(H-_ch)//2,(W-_cw)//2+_cw,(H-_ch)//2+_ch)).resize((W,H),Image.LANCZOS)
+    elif sbs:
         acc,sb=0.0,sbs[-1]
         for cand in sbs:
             if t<=acc+cand["dur"]: sb=cand; break
@@ -293,15 +337,16 @@ for fr in range(n):
             im=kb(im0,p,pres["z0"],pres["z1"],pres["fx"],pres["fy"],pres["tx"],pres["ty"]).convert("RGBA")
         else:
             im=kb(im0,p,k["z0"],k["z1"],k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA")
-    if sc.get("sepia"):
-        g=ImageOps.colorize(im.convert("L"),"#241a10","#f2e3c2").convert("RGBA")
-        im=Image.blend(im,g,sc["sepia"])
-        im=ImageEnhance.Contrast(im).enhance(2.0)
-    else:
-        im=ImageEnhance.Contrast(im).enhance(1.2)
-    im=dim(im,sc.get("dim",40),light=light)
-    im=caption(im,I,t)
-    im=credit(im,sc.get("credit"))
+    if _MS is None:
+        if sc.get("sepia"):
+            g=ImageOps.colorize(im.convert("L"),"#241a10","#f2e3c2").convert("RGBA")
+            im=Image.blend(im,g,sc["sepia"])
+            im=ImageEnhance.Contrast(im).enhance(2.0)
+        else:
+            im=ImageEnhance.Contrast(im).enhance(1.2)
+        im=dim(im,sc.get("dim",40),light=light)
+    im=caption(im,I,t,sc)
+    im=credit(im,None if _MS is not None else sc.get("credit"))
     a=1.0                     # no fade from black: frame one at 0.0s is the picture
     arr=np.asarray(im.convert("RGB"))
     if a<1: arr=(arr*a).astype(np.uint8)

@@ -10,5 +10,6 @@
   "enable_overlays": true,
   "enable_broll": true,
   "enable_sound_cues": true,
-  "music_volume": 0.14
+  "music_volume": 0.14,
+  "enable_motion_inserts": false
 }

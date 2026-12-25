@@ -152,5 +152,16 @@
   "title": "Documentary",
   "author": "AtlasAudio",
   "licence": "Pixabay Content License"
- }
+ },
+ "inserts": [
+  {
+   "line": 7,
+   "spec": {
+    "type": "word_origin",
+    "root": "VACCA",
+    "word": "VACCINATION",
+    "gloss": "Latin for cow"
+   }
+  }
+ ]
 }
