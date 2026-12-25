@@ -1,0 +1,60 @@
+Sardar Sarovar Dam: 56 Years to Reach 138.68m Height | Bharat Unfolded #Shorts - 32.6 seconds, 8 scenes, 17 shots
+
+Scene 1  clean_archival  (light: neutral)
+  line: A river spills over a barren plain, water everywhere.
+  shot 1.1   1.6 s  crash_zoom      no punch
+             photo: Sardar Sarovar Dam 2006, India.jpg
+  shot 1.2   1.6 s  whip_pan_left   punch cut 0.2 s
+             photo: Sardar sarovar - panoramio.jpg
+
+Scene 2  paper_cutout  (light: neutral)
+  line: Work began, then the court stopped it over the families it would displace.
+  shot 2.1   2.2 s  whip_pan_left   punch cut 0.2 s
+             photo: Sardar sarovar - panoramio.jpg
+  shot 2.2   2.2 s  whip_pan_right  punch cut 0.2 s
+             photo: Sardar Sarovar Dam from the feet of the Statue.jpg
+
+Scene 3  paper_quote  (light: neutral)
+  line: In 2000 the court let the work resume, but only at a lower height.
+  shot 3.1   2.0 s  push_in         punch cut 0.2 s
+             photo: Sardar Sarovar Dam from the feet of the Statue.jpg
+  shot 3.2   2.0 s  push_in         punch cut 0.2 s
+             photo: Sardar sarovar - panoramio.jpg
+
+Scene 4  clean_archival  (light: neutral)
+  line: Every family forced out by the rising water was ordered Rs 60 lakh in compensation.
+  shot 4.1   1.9 s  whip_pan_left   punch cut 0.2 s
+             photo: Sardar Sarovar Dam 2006, India.jpg
+  shot 4.2   1.9 s  whip_pan_right  punch cut 0.2 s
+             photo: Sardar sarovar - panoramio.jpg
+  shot 4.3   1.9 s  whip_pan_left   punch cut 0.2 s
+             photo: Sardar Sarovar Dam 2006, India.jpg
+
+Scene 5  clean_archival  (light: neutral)
+  line: The reservoir climbed by stages over many years of waiting and court orders.
+  shot 5.1   2.3 s  whip_pan_right  punch cut 0.2 s
+             photo: Sardar sarovar - panoramio.jpg
+  shot 5.2   2.3 s  whip_pan_left   punch cut 0.2 s
+             photo: Sardar Sarovar Dam from the feet of the Statue.jpg
+
+Scene 6  paper_quote  (light: neutral)
+  line: The final full level was reached only after more than half a century of work.
+  shot 6.1   2.0 s  push_in         punch cut 0.2 s
+             photo: Sardar Sarovar Dam from the feet of the Statue.jpg
+  shot 6.2   2.0 s  push_in         punch cut 0.2 s
+             photo: Sardar sarovar - panoramio.jpg
+
+Scene 7  clean_archival  (light: neutral)
+  line: A dam now holds back the flow that used to run straight to the sea.
+  shot 7.1   2.3 s  slow_creep      punch cut 0.2 s
+             photo: Sardar Sarovar Dam 2006, India.jpg
+  shot 7.2   1.1 s  snap_and_settle  punch cut 0.2 s
+             photo: Sardar sarovar - panoramio.jpg
+
+Scene 8  clean_archival  (light: neutral)
+  line: A river spills over a barren plain, water everywhere.
+  shot 8.1   1.6 s  push_in         punch cut 0.2 s
+             photo: Sardar sarovar - panoramio.jpg
+  shot 8.2   1.6 s  drift_out       punch cut 0.2 s
+             photo: Sardar Sarovar Dam 2006, India.jpg
+

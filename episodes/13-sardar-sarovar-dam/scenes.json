@@ -10,7 +10,28 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: AceFighter19 (Public domain)"
+  "credit": "Photo: AceFighter19 (Public domain)",
+  "job": "hook",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Sardar Sarovar Dam 2006, India.jpg",
+    "dur": 1.634,
+    "motion": "crash_zoom",
+    "light": "neutral",
+    "sound_cue": "low_hit",
+    "punch": false
+   },
+   {
+    "photo": "Sardar sarovar - panoramio.jpg",
+    "dur": 1.635,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "Sardar sarovar - panoramio.jpg",
@@ -23,7 +44,28 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: chirayumistry (CC BY 3.0)"
+  "credit": "Photo: chirayumistry (CC BY 3.0)",
+  "job": "setup",
+  "visual_mode": "paper_cutout",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Sardar sarovar - panoramio.jpg",
+    "dur": 2.154,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Sardar Sarovar Dam from the feet of the Statue.jpg",
+    "dur": 2.155,
+    "motion": "whip_pan_right",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "Sardar Sarovar Dam from the feet of the Statue.jpg",
@@ -36,7 +78,35 @@
    "ty": 0.52
   },
   "dim": 45,
-  "credit": "Photo: Veera.sj (CC0)"
+  "credit": "Photo: Veera.sj (CC0)",
+  "job": "proof",
+  "visual_mode": "paper_quote",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Sardar Sarovar Dam from the feet of the Statue.jpg",
+    "dur": 2.035,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Sardar sarovar - panoramio.jpg",
+    "dur": 2.036,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ],
+  "overlay": {
+   "type": "paper_quote",
+   "eyebrow": "Verified Record",
+   "quote": "In 2000 the court let the work resume, but only at a lower height.",
+   "highlight": "2000",
+   "source": "Sardar Sarovar Dam: 56 Years to Reach 138.68m Height"
+  }
  },
  {
   "photo": "Sardar Sarovar Dam 2006, India.jpg",
@@ -49,7 +119,36 @@
    "ty": 0.56
   },
   "dim": 45,
-  "credit": "Photo: AceFighter19 (Public domain)"
+  "credit": "Photo: AceFighter19 (Public domain)",
+  "job": "setup",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Sardar Sarovar Dam 2006, India.jpg",
+    "dur": 1.889,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Sardar sarovar - panoramio.jpg",
+    "dur": 1.889,
+    "motion": "whip_pan_right",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   },
+   {
+    "photo": "Sardar Sarovar Dam 2006, India.jpg",
+    "dur": 1.888,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "Sardar sarovar - panoramio.jpg",
@@ -62,7 +161,28 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: chirayumistry (CC BY 3.0)"
+  "credit": "Photo: chirayumistry (CC BY 3.0)",
+  "job": "setup",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Sardar sarovar - panoramio.jpg",
+    "dur": 2.277,
+    "motion": "whip_pan_right",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Sardar Sarovar Dam from the feet of the Statue.jpg",
+    "dur": 2.277,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "Sardar Sarovar Dam from the feet of the Statue.jpg",
@@ -75,7 +195,35 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Veera.sj (CC0)"
+  "credit": "Photo: Veera.sj (CC0)",
+  "job": "proof",
+  "visual_mode": "paper_quote",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Sardar Sarovar Dam from the feet of the Statue.jpg",
+    "dur": 2.036,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Sardar sarovar - panoramio.jpg",
+    "dur": 2.037,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ],
+  "overlay": {
+   "type": "paper_quote",
+   "eyebrow": "Verified Record",
+   "quote": "The final full level was reached only after more than half a century of work.",
+   "highlight": "",
+   "source": "Sardar Sarovar Dam: 56 Years to Reach 138.68m Height"
+  }
  },
  {
   "photo": "Sardar Sarovar Dam 2006, India.jpg",
@@ -88,7 +236,28 @@
    "ty": 0.52
   },
   "dim": 45,
-  "credit": "Photo: AceFighter19 (Public domain)"
+  "credit": "Photo: AceFighter19 (Public domain)",
+  "job": "turn",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Sardar Sarovar Dam 2006, India.jpg",
+    "dur": 2.333,
+    "motion": "slow_creep",
+    "light": "neutral",
+    "sound_cue": "music_drop",
+    "punch": true
+   },
+   {
+    "photo": "Sardar sarovar - panoramio.jpg",
+    "dur": 1.098,
+    "motion": "snap_and_settle",
+    "light": "neutral",
+    "sound_cue": "low_hit",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "Sardar sarovar - panoramio.jpg",
@@ -101,6 +270,27 @@
    "ty": 0.56
   },
   "dim": 45,
-  "credit": "Photo: chirayumistry (CC BY 3.0)"
+  "credit": "Photo: chirayumistry (CC BY 3.0)",
+  "job": "loop_end",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Sardar sarovar - panoramio.jpg",
+    "dur": 1.636,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Sardar Sarovar Dam 2006, India.jpg",
+    "dur": 1.636,
+    "motion": "drift_out",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
  }
 ]
