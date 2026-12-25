@@ -1,0 +1,22 @@
+name: 9-voice-reuse-proof
+
+# On 25 Dec 2026 episode 13 failed the voice step twice for the same reason: the first run left its
+# audio in the folder and no manifest (the manifest was written only after the length band passed), so
+# the second run kept 29.9 s of audio made from a 492-character script against a 549-character one.
+# This runs tools/voice_reuse_selftest.py, which proves the voice step keeps audio only when a
+# manifest entry says which text made it, and voices again whatever no record vouches for.
+on:
+  push:
+    branches: [voice-manifest-proof]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Prove the voice step cannot keep unrecorded audio
+        run: python3 tools/voice_reuse_selftest.py
