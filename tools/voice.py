@@ -17,6 +17,7 @@ import datetime, hashlib, json, os, re, shutil, subprocess, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from draft_episode import is_end_card, narration_indices, CLOSER   # one definition of the end card
 import channel_locale as CL
+from voice_plan import segment_plan
 
 d = sys.argv[1]
 force = "--force" in sys.argv
@@ -200,18 +201,21 @@ mp = os.path.join(d, "voice_manifest.json")
 man = json.load(open(mp)) if os.path.exists(mp) else {"settings": SETTINGS, "segments": []}
 man["settings"] = SETTINGS
 segs = man.get("segments", [])
-stale = [i for i, seg in enumerate(segs) if i < len(narr) and seg.get("text") != narr[i]]
+stale, no_record = segment_plan(narr, segs, out)
 if stale and not force:
     print("FAIL: text changed for segments", stale, "- script approval and --force needed to regenerate")
     sys.exit(1)
+for i in no_record:
+    print("regenerate seg%d: the audio is there and no manifest entry says which text made it" % i)
+
 
 durs, entries = [], []
 for i, line in enumerate(narr):
     raw = os.path.join(out, "raw%d.wav" % i); seg = os.path.join(out, "seg%d.wav" % i)
-    if os.path.exists(seg) and i not in stale and not force:
+    if os.path.exists(seg) and i not in stale and i not in no_record and not force:
         print("keep", seg)
     else:
-        if not os.path.exists(raw) or force or i in stale:
+        if not os.path.exists(raw) or force or i in stale or i in no_record:
             print("tts line", i, len(line), "chars"); tts(line, raw)
         # The pace is the channel voice's own: 0.92 for Hindi, 1.0 for the English voice the owner
         # approved. It was hard-coded to 0.92, which slowed the first English episode by 8 percent.
@@ -276,12 +280,16 @@ if CL.EN:
     if os.path.exists(stale_card):
         os.remove(stale_card)
         print("end card: removed the stale Hindi outro segment")
-    assert_band(durs)
+    # The record of what was voiced is written before the band check, not after it. A run that fails
+    # the band still leaves its audio in the folder; without the manifest the next run cannot tell
+    # which text made that audio, and on 25 Dec 2026 it kept 29.9 s of audio from a 492-character
+    # script against a 549-character one. The band is still the gate: it exits non-zero below.
     man["segments"] = entries
     man["voice"] = dict(VOICE_USED, speaker=(KOKORO_VOICE if VOICE_USED["provider"] == "kokoro"
                                              else CL.VOICE["speaker"]))
     json.dump(man, open(mp, "w"), ensure_ascii=False, indent=1)
     json.dump(durs, open(os.path.join(d, "durs.json"), "w"))
+    assert_band(durs)
     print("voice: %s%s" % (VOICE_USED["provider"] or "sarvam",
                            " (%s)" % VOICE_USED["why"] if VOICE_USED["why"] else ""))
     print("segments %d (narration only, no end card), voiced chars this run %d"
