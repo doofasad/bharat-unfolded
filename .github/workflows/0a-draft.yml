@@ -116,6 +116,7 @@ jobs:
         run: |
           python3 tools/gate_spec_selftest.py
           python3 tools/lint_names.py tools/*.py
+          python3 tools/lint_workflows.py
 
       - name: Check the seed before the writer is paid
         # Every fact in a seed names its sources and every photograph names its Commons page, and both
@@ -296,7 +297,7 @@ jobs:
           case "$GATE" in
             validate) REASON='Script broke a format or length rule' ;;
             review) REASON='Reviewer found a claim the facts do not support' ;;
-            title) REASON='The writer\'s title or angle broke a rule' ;;
+            title) REASON="The writer's title or angle broke a rule" ;;
             sources) REASON='A fact rests on fewer than two publishers' ;;
             photos) REASON='No licensed photo matched the episode' ;;
             subject_facts) REASON='Seed does not document a change over time' ;;
