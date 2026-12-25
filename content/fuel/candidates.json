@@ -198,5 +198,45 @@
     "consequence_year": 2019,
     "primary_source": "KNKT.18.10.35.04, Final Report on Lion Air JT610, National Transportation Safety Committee of Indonesia, 2019, and National Transportation Safety Board press release of 26 September 2019 recording 346 deaths in the two accidents",
     "commons_note": "Wikimedia Commons holds CC BY-SA photographs of grounded Boeing 737 MAX aircraft, including aircraft parked near Boeing Field in April 2019."
+  },
+  {
+    "slug": "bhopal-mic-tank-water-1984",
+    "subject": "Bhopal gas leak from the Union Carbide methyl isocyanate plant",
+    "cause": "On the night of 2-3 December 1984, water entered Tank 610 holding methyl isocyanate at the Union Carbide plant in Bhopal, triggering a runaway reaction.",
+    "consequence": "About 40 tonnes of toxic gas escaped over Bhopal, conservatively killing about 2,500 people in the first days and affecting about 500,000 people.",
+    "cause_year": 1984,
+    "consequence_year": 1984,
+    "primary_source": "Technical Report on Population Based Long-Term Epidemiological Studies (1985-1994), Bhopal Gas Disaster Research Centre / Indian Council of Medical Research (2010)",
+    "commons_note": "Category:Bhopal plant has many files at 2,200x1,650 and 1,650x2,200 showing the actual plant; Category:Bhopal memorial has memorial images at 4,948x3,280 and 3,280x4,948; also Union Carbide pesticide factory, Bhopal, 1985 at 1,733x1,061."
+  },
+  {
+    "slug": "jallianwala-dyer-order-1919",
+    "subject": "Jallianwala Bagh massacre in Amritsar",
+    "cause": "On 13 April 1919, Brigadier-General Reginald Dyer ordered his troops to fire on the crowd in Jallianwala Bagh without warning to disperse.",
+    "consequence": "Troops fired for about ten minutes, killing 379 people on the Hunter Committee figure, with roughly three times as many injured.",
+    "cause_year": 1919,
+    "consequence_year": 1919,
+    "primary_source": "Report of the Disorders Inquiry Committee (Hunter Committee), Government of India, 1920; Minutes of Evidence held at UK Parliamentary Archives DAV/123",
+    "commons_note": "Category:Jallianwala Bagh massacre has 52 files, dozens at 3,000-6,000px showing bullet-marked walls, memorial and the bagh itself, e.g. 6,000x4,000, 4,240x3,732, 4,176x2,784."
+  },
+  {
+    "slug": "radcliffe-sole-decision-1947",
+    "subject": "Radcliffe Award dividing Punjab and Bengal between India and Pakistan",
+    "cause": "With the boundary commission members deadlocked, chairman Cyril Radcliffe gave his own sole decision on 12 August 1947, without attending the public sittings or making a local inspection.",
+    "consequence": "Published on 17 August 1947, two days after independence, the line split Punjab and Bengal, and over 15 million people migrated across the new borders in the months around August 1947.",
+    "cause_year": 1947,
+    "consequence_year": 1947,
+    "primary_source": "Reports of the Bengal and Punjab Boundary Commissions (Radcliffe Award), Gazette of India Extraordinary, Government of India, 17 August 1947, Notification F.68/47-R (awards dated 12-13 August 1947)",
+    "commons_note": "Category:Partition of India includes 'Millions fled across the border to the other country.jpg' at 6,000x4,000 under CC BY 2.0, 'A luggage carrier during Partition of India.jpg' at 1,905x1,886 under CC BY-SA 4.0 and 'Migration from India - panoramio.jpg' at 1,632x1,224 under CC BY-SA 3.0, showing refugees fleeing across the border."
+  },
+  {
+    "slug": "chorabari-lake-breach-kedarnath-2013",
+    "subject": "Chorabari Lake outburst flood at Kedarnath",
+    "cause": "Heavy rain from 10-17 June 2013 and snowmelt filled Chorabari Lake above Kedarnath until its moraine dam breached on the morning of 17 June 2013.",
+    "consequence": "The resulting debris flow through Kedarnath killed more than 6,000 people and washed away about 120 buildings around the shrine.",
+    "cause_year": 2013,
+    "consequence_year": 2013,
+    "primary_source": "Allen, Rastner, Arora, Huggel and Stoffel, 'Lake outburst and debris flow disaster at Kedarnath, June 2013', Landslides (2015), DOI 10.1007/s10346-015-0584-3; Bhambri et al., Natural Hazards, DOI 10.1007/s11069-015-2033-y",
+    "commons_note": "Wikimedia Commons holds 'Temple in the aftermath of the flood.jpg' at 3,264x2,448, 'Bhim shila, Kedarnath temple, Uttrakhand.jpg' at 5,356x3,974 and 'Kedarnath town 01.jpg' at 5,184x3,456, all CC BY-SA 4.0, showing the actual temple, the boulder that stopped the debris flow behind the shrine and the town."
   }
 ]
