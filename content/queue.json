@@ -510,7 +510,7 @@
   {
    "dir": "episodes/13-sardar-sarovar-dam",
    "title": "Sardar Sarovar Dam: 56 Years to Reach 138.68m Height | Bharat Unfolded #Shorts",
-   "status": "blocked",
+   "status": "proposed",
    "stages": {
     "proposed": "2026-12-09",
     "written": "2026-12-24T20:15:00+05:30",
@@ -521,10 +521,7 @@
    "archive_reason": "pre-pivot backlog: Hindi-era infrastructure seeds, superseded by the book order",
    "unblocked": "refused only for the year gap that the owner dropped on 24 Dec: its arc is \"construction started in 1961 ... the dam was stopped in 1994\" and its sources verify with four publishers",
    "approved_script_sha256": "1c12aa6adefaeaf03046e4e4cb87b42be2cbf359fb3baca0c1a1d3acbcaf1d85",
-   "title_note": "the writer's title; the seed's template title is no longer used (24 Dec 2026)",
-   "reason": "Reviewer found a claim the facts do not support",
-   "blocked_at": "2026-12-25T18:35:34+05:30",
-   "blocked_stage": "reviewed"
+   "title_note": "the writer's title; the seed's template title is no longer used (24 Dec 2026)"
   },
   {
    "dir": "episodes/16-kaleshwaram",
