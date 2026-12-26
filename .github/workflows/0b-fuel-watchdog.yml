@@ -12,7 +12,7 @@ name: 0b-fuel-watchdog
 # nothing today all stand the watch down, so this never doubles a fire that is merely late.
 on:
   schedule:
-    - cron: '10 2 * * *'      # 02:10 UTC = 07:40 IST, 70 minutes after the 06:30 fire
+    - cron: '10 2 * * 6'      # Saturdays 07:40 IST, 70 minutes after the 06:30 fire
   workflow_dispatch:
 permissions:
   contents: read

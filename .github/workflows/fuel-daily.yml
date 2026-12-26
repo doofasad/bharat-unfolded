@@ -11,7 +11,7 @@ name: fuel-daily
 
 on:
   schedule:
-    - cron: '0 1 * * *'
+    - cron: '0 1 * * 6'        # Saturdays 06:30 IST, three hours before the weekly draft fire
   workflow_dispatch:
     inputs:
       max_new:

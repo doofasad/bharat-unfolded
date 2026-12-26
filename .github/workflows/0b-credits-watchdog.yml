@@ -10,7 +10,7 @@ name: 0b-credits-watchdog
 # it down, a dropped fire is dispatched, and an unreadable run list stands down rather than guessing.
 on:
   schedule:
-    - cron: '35 4 * * *'      # 04:35 UTC = 10:05 IST, 58 minutes after the 09:07 credits fire
+    - cron: '35 4 * * 0'      # Sundays 10:05 IST, 58 minutes after the 09:07 credits fire
   workflow_dispatch:
 permissions:
   contents: read

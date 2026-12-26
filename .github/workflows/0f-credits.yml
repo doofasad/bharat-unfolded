@@ -15,7 +15,7 @@ name: 0f-credits
 
 on:
   schedule:
-    - cron: '37 3 * * *'     # 03:37 UTC = 09:07 IST, the daily line (alerts ride on manual dispatch)
+    - cron: '37 3 * * 0'     # Sundays 09:07 IST, the weekly line (alerts ride on manual dispatch)
   workflow_dispatch:
     inputs:
       mode:

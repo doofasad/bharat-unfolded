@@ -25,9 +25,9 @@ name: 0b-daily watchdog
 
 on:
   schedule:
-    - cron: '52 4 * * *'       # 04:52 UTC = 10:22 IST, the first draft watch (45 min after the fire)
-    - cron: '22 5 * * *'       # 05:22 UTC = 10:52 IST, the draft watch
-    - cron: '10 13 * * *'      # 13:10 UTC = 18:40 IST, the one post watch
+    - cron: '52 4 * * 6'       # Saturdays 10:22 IST, the first draft watch (45 min after the fire)
+    - cron: '22 5 * * 6'       # Saturdays 10:52 IST, the draft watch
+    - cron: '10 13 * * 0'      # Sundays 18:40 IST, the one post watch
     # 13:55, 14:40, 15:25 and 16:42 are off until 1 January 2027: 196 Actions minutes left for nine
     # days. This watch dispatches a post only when no run happened, so it is the retry after a real
     # failure and the reason the six fixed fires on 0-daily could be switched off.

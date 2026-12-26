@@ -11,7 +11,9 @@ name: 0a-draft
 # Do not add a second chance 20 minutes after a fire.
 on:
   schedule:
-    - cron: '7 4 * * *'        # 04:07 UTC = 09:37 IST, the one draft fire
+    - cron: '7 4 * * 6'        # Saturdays 04:07 UTC = 09:37 IST, the one draft fire of the week
+    # Saturday, not Sunday, so a draft that fails its gates leaves a day to fix it before the
+    # Sunday 17:40 post slot rather than the hour.
     # The 06:07 backlog guard, the 07:37 and the 10:07 fires are off until 1 January 2027: 196
     # Actions minutes are left for nine days and each fire cost a runner. The 04:07 fire still
     # drafts, and the 06:07 guard only ever stopped a draft that was already unnecessary.
