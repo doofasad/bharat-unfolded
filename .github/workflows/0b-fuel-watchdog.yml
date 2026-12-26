@@ -1,0 +1,34 @@
+name: 0b-fuel-watchdog
+
+# On 26 Dec 2026 the 06:30 IST fuel fire produced no run at all, and the day started with an empty
+# shelf and nothing to write at 09:37. The posting side has had a watchdog for exactly this since
+# 13 Dec (0b-daily watchdog); the fuel side had none. This is that idea for the fuel line, on its own
+# schedule so a drop in one cron is not a drop in the other.
+#
+# It asks two questions, both from the repository and the run list:
+#   did the engine run today?    content/fuel/state.json says when it last did
+#   did a fuel run start today?  the run list says so even when the run wrote nothing
+# A dropped fire is dispatched. A late fire, a run that is in progress or a run that already wrote
+# nothing today all stand the watch down, so this never doubles a fire that is merely late.
+on:
+  schedule:
+    - cron: '10 2 * * *'      # 02:10 UTC = 07:40 IST, 70 minutes after the 06:30 fire
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: fuel-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prove the decision before trusting it
+        run: python3 tools/fuel_watch_selftest.py
+      - name: Dispatch the fuel fire if it was dropped
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/fuel_watch.py --dispatch
