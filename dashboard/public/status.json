@@ -8,7 +8,7 @@
         "proposed": "2026-12-09",
         "written": null,
         "reviewed": "2026-12-26T10:06:02+05:30",
-        "voiced": null,
+        "voiced": "2026-12-26T11:34:05+05:30",
         "built": null,
         "posted": null
       }
@@ -597,9 +597,9 @@
     }
   ],
   "sarvam_credits": {
-    "balance_left": 66.46,
-    "daily_burn": 1.61,
-    "days_left": 41.3,
+    "balance_left": 64.83,
+    "daily_burn": 2.15,
+    "days_left": 30.2,
     "as_of": "2026-12-10T16:27:00+05:30"
   }
 }

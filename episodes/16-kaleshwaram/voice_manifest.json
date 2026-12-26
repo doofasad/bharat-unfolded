@@ -1,0 +1,64 @@
+{
+ "settings": {
+  "model": "bulbul:v4-flash",
+  "speaker": "shubh_enhi_ads",
+  "language": "en-IN",
+  "tempo": 1.0,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "A river is pushed up a hillside.",
+   "duration": 2.069,
+   "kind": "narration",
+   "sha256": "097f62e442defcd11921d72d8ee6d77f47f470bddee1076044b7f94a7d9503cb"
+  },
+  {
+   "text": "Pumps drive the Godavari up to a dry plateau that the monsoon rain never reached.",
+   "duration": 4.937,
+   "kind": "narration",
+   "sha256": "db084bf799d31046b098de7eb06cdb9a02aca8f16d3de3aceea966dad618cf89"
+  },
+  {
+   "text": "The water climbs 500 metres in stages through barrages, canals and tunnels cut into rock.",
+   "duration": 5.671,
+   "kind": "narration",
+   "sha256": "e77a0c6a144d571e2fe8b87d221e863886fad49a5fb86bca978485b825bf3ae6"
+  },
+  {
+   "text": "In one flood the barrage took more water than it had ever been built to hold back.",
+   "duration": 5.198,
+   "kind": "narration",
+   "sha256": "72306ed9a02a8d6748b256b57c68579ca73648041bfeb0f90a67108887d9bd84"
+  },
+  {
+   "text": "Its piers sank into the ground beneath them, and the road that crossed it sagged.",
+   "duration": 5.83,
+   "kind": "narration",
+   "sha256": "bb91f06816e4a30ff4d3203f355c458a66172f3a9352035b71ebf9b1414a81c5"
+  },
+  {
+   "text": "The scheme that lifted a river into the hills simply stopped lifting anything at all.",
+   "duration": 4.467,
+   "kind": "narration",
+   "sha256": "c67dfe88dc8b2c1bc677efacfd1911833c57b3e1d10846502c0fe68ff0a4025b"
+  },
+  {
+   "text": "All three of its barrages have been out of service ever since.",
+   "duration": 3.677,
+   "kind": "narration",
+   "sha256": "59f62901a089e2061811988c86a22209650381ecbb2181b3a66d8ac5ffb7fc49"
+  },
+  {
+   "text": "A river is pushed up a hillside.",
+   "duration": 1.911,
+   "kind": "narration",
+   "sha256": "63e1b7c454dc054ecda5f28347b73b6e5486c9ae7087ec71f1fe521e6047bb2c"
+  }
+ ],
+ "voice": {
+  "provider": "sarvam",
+  "why": null,
+  "speaker": "shubh_enhi_ads"
+ }
+}
