@@ -27,10 +27,13 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from commons_api import ALLOW, MIN_SHORT_SIDE
+import banned_media as BM
 
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "bharat-unfolded-photo-fill/1 (dafasad1@gmail.com)"}
 
+POLITICAL = re.compile(r"(minister|chief minister|prime minister|president|governor|\bmla\b|\bmp\b|"
+                       r"inaugurat|dedicat|foundation stone|flagging off)", re.I)
 PHOTOS = os.path.join(ROOT, "content", "seeds", "photos.csv")
 HEAD = ["slug", "file", "commons_page", "author", "licence", "subject", "publisher", "policy_url"]
 
@@ -69,6 +72,21 @@ def keep(page):
     if not ALLOW.search(lic):
         return None
     title = page.get("title", "")
+    # The owner's hardest rule: no political figure appears in a video. Checked here, at the point a
+    # photograph is chosen, because a set of minister-at-the-inauguration photographs is what a search
+    # for an Indian infrastructure subject returns first and none of it may be used.
+    desc = ""
+    try:
+        desc = re.sub(r"<[^>]+>", "", ((info.get("extmetadata") or {}).get("ImageDescription") or {}).get("value", ""))
+    except Exception:
+        desc = ""
+    if BM.banned_text_hit(title, desc):
+        return None
+    # banned_media names only the figures someone listed; the owner's rule is "no political figure".
+    # A photograph whose own title is an office-holder at an inauguration is refused by role, which
+    # does not need a list of every politician in the country to stay true.
+    if POLITICAL.search(title) or POLITICAL.search(desc):
+        return None
     name = title.split(":", 1)[-1].replace(" ", "_")
     return {"file": name,
             # The page URL is built from the file name, not from the title as returned: a title that

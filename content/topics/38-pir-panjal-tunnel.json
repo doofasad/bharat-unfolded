@@ -82,21 +82,28 @@
  ],
  "photos": [
   {
-   "file": "pir_panjal_rail_tunnel_medium.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Pir_Panjal_Rail_Tunnel_%28Medium%29.jpg",
+   "file": "Banihal_hill.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Banihal_hill.jpg",
+   "author": "Owais khursheed",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Pir_Panjal_Rail_Tunnel_(Medium).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pir_Panjal_Rail_Tunnel_(Medium).jpg",
    "author": "Pragsl",
    "licence": "CC BY-SA 4.0",
    "source": "Wikimedia Commons"
   },
   {
-   "file": "pir_panjal_railway_tunnel.jpg",
+   "file": "Pir_panjal_railway_tunnel.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Pir_panjal_railway_tunnel.jpg",
    "author": "Owais khursheed",
    "licence": "CC BY-SA 4.0",
    "source": "Wikimedia Commons"
   },
   {
-   "file": "pir_panjal_tunnel.jpg",
+   "file": "Pir_panjal_tunnel.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Pir_panjal_tunnel.jpg",
    "author": "Owais khursheed",
    "licence": "CC BY-SA 4.0",
