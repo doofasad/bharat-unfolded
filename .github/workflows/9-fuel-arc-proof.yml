@@ -1,0 +1,22 @@
+name: 9-fuel-arc-proof
+
+# The arc assembly has to refuse a cause that cannot produce the consequence. Until 26 Dec 2026 it
+# only asked whether the two sentences shared a word, so a plant's opening date explained the gas that
+# killed 2,500 people. tools/fuel_engine_selftest.py proves the refusal, proves a physical act still
+# assembles, and proves a stated-scale displacement counts as a consequence while an unquantified one
+# does not. fuel-daily runs the same file before the engine, so a fold-back cannot lose it silently.
+on:
+  push:
+    branches: [fuel-arc-plausible]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Prove the arc assembly refuses a cause that explains nothing
+        run: python3 tools/fuel_engine_selftest.py

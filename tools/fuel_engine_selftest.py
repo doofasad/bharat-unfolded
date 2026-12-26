@@ -50,5 +50,58 @@ finally:
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fuel_engine.py"), encoding="utf-8").read()
 check("the engine has a warning-ignored shape", "warning" in src.lower())
 
+# 3. a cause has to be able to produce the consequence (26 Dec 2026)
+#
+# anchored() only asked whether two sentences share a word, so a plant opening date explained the gas
+# that killed 2,500 people: both sentences say "plant". The old assembly accepted the arc below; the
+# new one refuses it. That is the check this file exists for: if a fold-back from the producer removes
+# it, this fails and fuel-daily stops before writing a seed built on a sentence that explains nothing.
+
+
+def fact(claim, year, cause=False, cons=None, toll=0, corr=True):
+    return {"claim": claim, "year": year, "cause": cause, "consequence": cons, "toll": toll,
+            "corroborated": corr, "extent": "", "year_derived": False,
+            "src1_url": "https://a.invalid/1", "src1_publisher": "A",
+            "src2_url": "https://b.invalid/2", "src2_publisher": "B"}
+
+
+opening = [
+    fact("The Bhopal plant began production of methyl isocyanate in 1980.", 1980, cause=True),
+    fact("Water entered a tank at the Bhopal plant, and the gas that escaped killed about 2,500 "
+         "people in Bhopal.", 1984, cause=True, cons=("lives lost", "2500", 5), toll=2500),
+    fact("The plant's tank was designed to hold methyl isocyanate under pressure.", 1970),
+]
+try:
+    bad = E.arc(opening, subject="Bhopal disaster")
+    check("an opening date is refused as the cause of the disaster", False,
+          "assembled cause: " + bad["cause"]["claim"])
+except E.Discard as d:
+    check("an opening date is refused as the cause of the disaster",
+          "no plausible cause" in str(d), str(d))
+
+physical = [
+    fact("Water entered a tank holding methyl isocyanate at the Bhopal plant on the night of "
+         "2 December 1984.", 1984, cause=True),
+    fact("The gas that escaped from the Bhopal plant killed about 2,500 people and affected 500,000.",
+         1984, cause=True, cons=("lives lost", "2500", 5), toll=2500),
+    fact("The plant's tank was designed to hold methyl isocyanate under pressure.", 1970),
+]
+try:
+    good = E.arc(physical, subject="Bhopal disaster")
+    check("a physical act before the consequence still assembles an arc",
+          good["cause"]["year"] == 1984 and good["before"]["year"] == 1970,
+          str(good["cause"]["year"]) + "/" + str(good["before"]["year"]))
+except E.Discard as d:
+    check("a physical act before the consequence still assembles an arc", False, str(d))
+
+# 4. a stated-scale displacement is a changed place (the Radcliffe line, 26 Dec 2026)
+radcliffe = ("Published on 17 August 1947, two days after independence, the line split Punjab and "
+             "Bengal, and over 15 million people migrated across the new borders in the months "
+             "around August 1947.")
+check("a figure of people driven out counts as a consequence",
+      E.FF.consequence(radcliffe) is not None, str(E.FF.consequence(radcliffe)))
+check("a migration with no figure behind it still does not",
+      E.FF.consequence("Many people migrated across the new borders afterwards.") is None)
+
 print("FUEL ENGINE SELFTEST: %s" % ("FAIL" if fails else "PASS"))
 sys.exit(1 if fails else 0)
