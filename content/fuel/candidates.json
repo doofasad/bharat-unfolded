@@ -238,5 +238,45 @@
     "consequence_year": 2013,
     "primary_source": "Allen, Rastner, Arora, Huggel and Stoffel, 'Lake outburst and debris flow disaster at Kedarnath, June 2013', Landslides (2015), DOI 10.1007/s10346-015-0584-3; Bhambri et al., Natural Hazards, DOI 10.1007/s11069-015-2033-y",
     "commons_note": "Wikimedia Commons holds 'Temple in the aftermath of the flood.jpg' at 3,264x2,448, 'Bhim shila, Kedarnath temple, Uttrakhand.jpg' at 5,356x3,974 and 'Kedarnath town 01.jpg' at 5,184x3,456, all CC BY-SA 4.0, showing the actual temple, the boulder that stopped the debris flow behind the shrine and the town."
+  },
+  {
+    "slug": "grenfell-acm-cladding-2012-2017",
+    "subject": "Grenfell Tower fire, North Kensington, London, 14 June 2017",
+    "cause": "The refurbishment carried out between 2012 and 2016 over-clad every storey with aluminium composite rainscreen panels whose core was 3mm of polyethylene, a highly combustible material that acted as fuel once fire reached the facade.",
+    "consequence": "In the early hours of 14 June 2017 a kitchen fire in Flat 16 escaped into that cladding and engulfed the tower, killing 72 people.",
+    "cause_year": 2012,
+    "consequence_year": 2017,
+    "primary_source": "Grenfell Tower Inquiry Phase 1 Report (HC 49-I, October 2019), Chapter 1 and Chapter 6, and Phase 2 Report (September 2024), presented to Parliament, UK Government",
+    "commons_note": "Wikimedia Commons holds 'Grenfell Tower fire.jpg' at 1,432x2,048 under CC BY 4.0, 'Grenfell Tower fire (wider view).jpg' at 2,048x1,536 under CC BY 4.0, '20170614-grenfell-tower-inferno-smouldering.jpg' at 3,264x2,448 under CC BY-SA 4.0, and the pre-fire tower at 3,672x4,896 under CC BY-SA 2.0, all showing the actual tower."
+  },
+  {
+    "slug": "lac-megantic-handbrakes-2013",
+    "subject": "Lac-Mégantic rail disaster, Quebec, 6 July 2013",
+    "cause": "On the evening of 5 July 2013 the unattended oil train was parked on a descending grade at Nantes secured only by hand brakes that had not been effectiveness-tested and that provided only 48,600 pounds of retarding force, far less than its air brakes had been supplying.",
+    "consequence": "After the lead locomotive was shut down following an engine fire, the train rolled 7.2 miles into Lac-Mégantic and derailed at 65 mph, spilling about 6 million litres of crude oil and killing 47 people.",
+    "cause_year": 2013,
+    "consequence_year": 2013,
+    "primary_source": "Transportation Safety Board of Canada, Railway Investigation Report R13D0054, Runaway and main-track derailment of Montreal, Maine & Atlantic Railway freight train MMA-002 at Lac-Mégantic, 6 July 2013 (published 19 August 2014)",
+    "commons_note": "Wikimedia Commons holds 'Mégantic déraillement-2.JPG' at 3,072x2,304, 'Mégantic déraillement-3.jpg' at 2,560x1,920 and 'Mégantic déraillement-4.JPG' at 3,072x2,304, all CC BY-SA 3.0, showing the fenced red zone, the damaged town centre and oil cleanup on the lakeshore a week after the derailment."
+  },
+  {
+    "slug": "estonia-bow-visor-1994",
+    "subject": "Sinking of the ferry MS Estonia in the Baltic Sea, 28 September 1994",
+    "cause": "Shortly after 01:00 on 28 September 1994 wave impacts exceeded the strength of the bow visor's locking devices and hinges, which had no safety margin and had not been designed for realistic wave loads, and the visor tore away and forced the bow ramp open.",
+    "consequence": "Water flooded the car deck and the ferry capsized and sank, killing 852 of the 989 people on board.",
+    "cause_year": 1994,
+    "consequence_year": 1994,
+    "primary_source": "Final Report on the sinking of MV Estonia on 28 September 1994, Joint Accident Investigation Commission (Estonia, Finland and Sweden), December 1997, Chapters 20-21 Findings and Conclusions",
+    "commons_note": "Wikimedia Commons holds 'Viking Sally 002.jpg' at 6,000x3,958 under CC BY-SA 4.0 showing the same ship in Stockholm before her sale and rename to Estonia, 'Estonia bow visor 01.jpg' at 4,032x2,382 under CC BY-SA 4.0 showing the recovered visor at Muskö, and 'Estonia ferry2.jpg' at 2,310x1,531 in the public domain showing a liferaft from MS Estonia."
+  },
+  {
+    "slug": "vajont-reservoir-inflow-1960-1963",
+    "subject": "Vajont Dam landslide and flood, Italy, 9 October 1963",
+    "cause": "The filling and drawdown of the new Vajont reservoir in 1960-1963 drove groundwater rapidly into the northern slope of Mount Toc above its clay interbeds, reducing shear strength along the basal rupture zone.",
+    "consequence": "On 9 October 1963 about 270 million cubic metres of rock slid into the reservoir, sent a wave over the dam and destroyed Longarone and nearby villages, killing 1,917 people.",
+    "cause_year": 1960,
+    "consequence_year": 1963,
+    "primary_source": "Bolla, Paronuzzi et al., 'Mineralogical and Geotechnical Characterization of the Clay Layers within the Basal Shear Zone of the 1963 Vajont Landslide', Geosciences 2020, DOI 10.3390/geosciences10090360; Dipartimento della Protezione Civile (Italian Government), 'The Vajont landslide'",
+    "commons_note": "Wikimedia Commons holds 'Diga del Vajont vista da Erto.jpg' at 3,872x2,592 and 'Longarone Vajont-Staumauer 1.jpg' at 3,280x4,928, both CC BY-SA 4.0, plus 'SETAF-AF remembers Vajont Dam (8062153).jpg' at 6,056x4,037 in the public domain, showing the actual dam."
   }
 ]
