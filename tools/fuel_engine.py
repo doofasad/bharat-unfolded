@@ -308,6 +308,38 @@ def anchored(fact, after, subject):
     return bool(here & there)
 
 
+# An act that opens, renames, sells or staffs a thing is not the act that broke it. These sentences
+# reach the cause classifier on their verbs (began, started, opened) and then explain nothing: a plant
+# opening in 1980 is not why gas escaped from it in 1984. On 25 Dec 2026 four of ten discarded
+# candidates died on "no sourced cause" and the arcs that were assembled had this shape.
+ADMIN_CAUSE = re.compile(r"\b(renamed|appointed|promoted|demoted|acquired|purchased|sold|merged|"
+                         r"hired|laid off|elected|resigned|compensated|settled|awarded|inaugurated|"
+                         r"incorporated|founded|established|opened|commenced (?:commercial )?"
+                         r"(?:operations|production)|began (?:commercial )?(?:operations|production)|"
+                         r"started (?:commercial )?(?:operations|production)|cut production|"
+                         r"expanded|expanding|doubled (?:its )?(?:capacity|output))\b", re.I)
+
+
+def explains(cause, after, subject):
+    """Can this dated act actually produce this consequence? Returns (ok, why not).
+
+    anchored() only asks whether two sentences are about the same thing, and that is how an opening
+    date becomes the cause of a disaster: both mention the plant, so the plant opening explains the
+    gas that killed 2,500 people. Plausibility is three refusals, and none of them is a new bar on
+    the story: the act has to be physical rather than administrative, it cannot be the consequence
+    restated, and it has to be about the same thing as the consequence.
+    """
+    claim = cause.get("claim") or ""
+    if ADMIN_CAUSE.search(claim):
+        return False, "an administrative act (opening, renaming, sale or staffing), not the act " \
+                      "that produced the consequence"
+    if same_event(cause, after):
+        return False, "the cause is the consequence restated"
+    if not anchored(cause, after, subject):
+        return False, "the cause is about something else than the consequence"
+    return True, ""
+
+
 def same_event(a, b):
     """Two sentences about the same event: one cannot be the cause of the other."""
     wa, wb = _words(a["claim"]), _words(b["claim"])
@@ -387,8 +419,13 @@ def arc(facts, subject=""):
                     and not same_event(f, after)]
         later = [f for f in physical if f["year"] > after["year"]]
         causes = [f for f in physical if f["year"] <= after["year"]
-                  and anchored(f, after, subject)]
+                  and explains(f, after, subject)[0]]
         if not causes:
+            topical = [f for f in physical if f["year"] <= after["year"]
+                       and anchored(f, after, subject)]
+            if topical:
+                raise Discard("no plausible cause: every dated act before the consequence in %d is "
+                              "%s" % (after["year"], explains(topical[0], after, subject)[1]))
             if later:
                 raise Discard("cause follows consequence: the only physical act the article dates "
                               "is in %d, after the consequence in %d"

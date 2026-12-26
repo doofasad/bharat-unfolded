@@ -424,6 +424,14 @@ NOT_A_CONSEQUENCE = re.compile(r"\b(naming citation|named after|commemorat\w*|me
                              r"documentary|film was|book was)\b", re.I)
 SAVED = re.compile(r"\b(saved|lives saved|deaths? fell|deaths? dropped|mortality (?:fell|dropped)|"
                   r"eradicated|eliminated|wiped out)\b", re.I)
+# A stated number of people driven out of their homes is a changed place, which is one of the classes
+# the owner's definition allows. Until 26 Dec 2026 only "millions of" matched, so the Radcliffe line -
+# "over 15 million people migrated across the new borders" - was refused as "not a butterfly" even
+# though it states its own scale. The figure is still required: a migration with no number behind it
+# is not a large consequence, it is a sentence.
+DISPLACED = re.compile(r"\b(\d[\d,.]*)\s*(million|thousand|lakh|crore)?\s*(?:people\s+)?"
+                       r"(?:migrated|fled|were displaced|displaced|evacuated|left their homes|"
+                       r"lost their homes)\b", re.I)
 BANNED = re.compile(r"\b(banned|prohibited|outlawed|withdrawn|recalled|phased out|discontinued|"
                     r"made illegal)\b", re.I)
 SCALE = re.compile(r"\b(billions?|millions? of|worldwide|world-wide|industry-wide|globally|"
@@ -451,6 +459,9 @@ def consequence(claim):
         fig = first_figure(claim)
         if fig:
             return ("lives saved", fig, 4)
+    moved = DISPLACED.search(claim)
+    if moved:
+        return ("place changed", moved.group(0)[:48], 3)
     if EXTENT.search(claim) and DAMAGE.search(claim):
         return ("place changed", EXTENT.search(claim).group(0), 3)
     if BANNED.search(claim):
