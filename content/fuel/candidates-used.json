@@ -25,16 +25,10 @@
   "columbia-foam-strike-2003",
   "fukushima-tsunami-warning-2008-2011",
   "radcliffe-sole-decision-1947",
-  "chorabari-lake-breach-kedarnath-2013",
-  "bhopal-mic-tank-water-1984",
-  "jallianwala-dyer-order-1919"
+  "chorabari-lake-breach-kedarnath-2013"
  ],
  "updated_at": "2026-12-26T07:17:43+05:30",
  "why": {
-  "bhopal-mic-tank-water-1984": {
-   "at": "2026-12-26T07:17:43+05:30",
-   "reason": "rejected: before is not a condition: nothing dated before the cause in 1984 describes how the thing stood"
-  },
   "boeing-737-max-mcas-2018-2019": {
    "at": "2026-12-24T23:10:28+05:30",
    "reason": "rejected"
@@ -94,10 +88,6 @@
   "i35w-gusset-plate-1965-2007": {
    "at": "2026-12-24T23:10:28+05:30",
    "reason": "rejected: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)"
-  },
-  "jallianwala-dyer-order-1919": {
-   "at": "2026-12-26T07:17:43+05:30",
-   "reason": "rejected: timed out on its slice"
   },
   "love-canal-1953-1978": {
    "at": "2026-12-24T23:10:28+05:30",
