@@ -1,0 +1,50 @@
+fuel: gate spec 2026-12-24.1 (vendored)
+fuel: 3 seed(s) in the buffer, target 30, target writer pr
+candidate: Bhopal gas leak from the Union Carbide methyl isocyanate plant
+  resolved: 'Bhopal gas leak from the Union Carbide methyl isocyanate plant' -> 'Bhopal disaster'
+  article: Bhopal disaster (53 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Bhopal disaster: 12 references checked, 14 facts carried by a primary or two independent publishers, 16 dated event(s) on one readable source
+  DISCARD: before is not a condition: nothing dated before the cause in 1984 describes how the thing stood
+candidate: Jallianwala Bagh massacre in Amritsar
+  resolved: 'Jallianwala Bagh massacre in Amritsar' -> 'Jallianwala Bagh massacre'
+  article: Jallianwala Bagh massacre (52 references)
+  UNPROCESSED: timed out on its slice, comes back next run
+candidate: Johnstown Flood
+  resolved: 'Johnstown Flood' -> 'Johnstown Flood'
+  article: Johnstown Flood (37 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Johnstown Flood: 11 references checked, 10 facts carried by a primary or two independent publishers, 1 dated event(s) on one readable source
+  DISCARD: no sourced cause: the article has no dated physical act before the consequence that survived corroboration
+candidate: Bhopal disaster
+  resolved: 'Bhopal disaster' -> 'Bhopal disaster'
+  article: Bhopal disaster (53 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Bhopal disaster: 12 references checked, 14 facts carried by a primary or two independent publishers, 16 dated event(s) on one readable source
+  DISCARD: before is not a condition: nothing dated before the cause in 1984 describes how the thing stood
+candidate: Saccharin
+  resolved: 'Saccharin' -> 'Saccharin'
+  article: Saccharin (26 references)
+  UNPROCESSED: timed out on its slice, comes back next run
+candidate: Post-it note
+  resolved: 'Post-it note' -> 'Post-it note'
+  article: Post-it note (42 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Post-it note: 16 references checked, 25 facts carried by a primary or two independent publishers, 2 dated event(s) on one readable source
+  DISCARD: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+candidate: Polytetrafluoroethylene
+  resolved: 'Polytetrafluoroethylene' -> 'Polytetrafluoroethylene'
+  article: Polytetrafluoroethylene (54 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Polytetrafluoroethylene: 17 references checked, 16 facts carried by a primary or two independent publishers, 1 dated event(s) on one readable source
+  DISCARD: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+fuel: wrote 0, discarded 7
+fuel: rejected this run:
+  - Bhopal gas leak from the Union Carbide methyl isocyanate plant: before is not a condition: nothing dated before the cause in 1984 describes how the thing stood
+  - Jallianwala Bagh massacre in Amritsar: timed out on its slice
+  - Johnstown Flood: no sourced cause: the article has no dated physical act before the consequence that survived corroboration
+  - Bhopal disaster: before is not a condition: nothing dated before the cause in 1984 describes how the thing stood
+  - Saccharin: timed out on its slice
+  - Post-it note: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+  - Polytetrafluoroethylene: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+fuel: top reason: before is not a condition: nothing dated before the cause in N describes how the thing sto (2)
