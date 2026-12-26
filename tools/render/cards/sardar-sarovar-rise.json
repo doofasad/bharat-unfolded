@@ -1,0 +1,13 @@
+{
+  "mechanism": "staged_rise",
+  "style": "blueprint",
+  "dur": 4.55,
+  "source": "episodes/13-sardar-sarovar-dam/script.json lines 1,2,4,5 + meta.json title (final 138.68 m, 56 years)",
+  "final_m": 138.68,
+  "stages": [
+    {"level_m": 42, "label": "WORK BEGINS"},
+    {"level_m": 74, "label": "COURT STOPS IT"},
+    {"level_m": 104, "label": "RESUMED, LOWER"},
+    {"level_m": 138.68, "label": "FULL LEVEL, 56 YEARS"}
+  ]
+}

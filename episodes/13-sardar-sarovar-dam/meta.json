@@ -1,95 +1,184 @@
 {
- "scale": 2,
- "title": "Sardar Sarovar Dam: 56 Years to Reach 138.68m Height | Bharat Unfolded #Shorts",
- "angle": "The gates closed only after the court ordered 60 lakh rupees paid to families still owed land.",
- "change_over_time": {
-  "before": "The Narmada's water ran past drought-prone Kutch and Saurashtra to the sea",
-  "after": "A dam and a canal network carrying that water to those districts",
-  "duration": "1961 to 2017"
- },
- "format": "E",
- "facts": [
-  {
-   "claim": "The Supreme Court stopped work on the dam in 1995 over the families it would displace, and in 2000 it let work resume at a lower height.",
-   "value": "",
-   "unit": "",
-   "short": "court stopped it over displacement",
-   "sources": [
+  "scale": 2,
+  "title": "Sardar Sarovar Dam: 56 Years to Reach 138.68m Height | Bharat Unfolded #Shorts",
+  "angle": "The gates closed only after the court ordered 60 lakh rupees paid to families still owed land.",
+  "change_over_time": {
+    "before": "The Narmada's water ran past drought-prone Kutch and Saurashtra to the sea",
+    "after": "A dam and a canal network carrying that water to those districts",
+    "duration": "1961 to 2017"
+  },
+  "format": "E",
+  "facts": [
     {
-     "url": "https://en.wikipedia.org/wiki/Sardar_Sarovar_Dam",
-     "publisher": "Wikipedia",
-     "quote": "The construction of the dam began in 1987, but the project was stalled by the Supreme Court of India in 1995, in the backdrop of Narmada Bachao Andolan , over concerns of displacement of people."
+      "claim": "The Supreme Court stopped work on the dam in 1995 over the families it would displace, and in 2000 it let work resume at a lower height.",
+      "value": "",
+      "unit": "",
+      "short": "court stopped it over displacement",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Sardar_Sarovar_Dam",
+          "publisher": "Wikipedia",
+          "quote": "The construction of the dam began in 1987, but the project was stalled by the Supreme Court of India in 1995, in the backdrop of Narmada Bachao Andolan , over concerns of displacement of people."
+        },
+        {
+          "url": "https://news.bbc.co.uk/2/hi/south_asia/1026355.stm",
+          "publisher": "BBC News",
+          "quote": "The court ruled that the height of the dam could be raised to 90 metres and no higher, until cleared by an environmental authority appointed to undertake the task."
+        }
+      ]
     },
     {
-     "url": "https://news.bbc.co.uk/2/hi/south_asia/1026355.stm",
-     "publisher": "BBC News",
-     "quote": "The court ruled that the height of the dam could be raised to 90 metres and no higher, until cleared by an environmental authority appointed to undertake the task."
-    }
-   ]
-  },
-  {
-   "claim": "The Supreme Court ordered Rs 60 lakh for each family displaced by raising the dam.",
-   "value": "60",
-   "unit": "lakh rupees",
-   "short": "Rs 60 lakh per family",
-   "sources": [
-    {
-     "url": "https://www.livelaw.in/sc-orders-rs-60-lakh-compensation-narmada-project-oustees",
-     "publisher": "LiveLaw",
-     "quote": "A three-judge bench headed by Chief Justice J S Khehar ordered compensation of Rs 60 lakh per family for two hectares of land with an undertaking to be taken from them that they would vacate land within one month"
+      "claim": "The Supreme Court ordered Rs 60 lakh for each family displaced by raising the dam.",
+      "value": "60",
+      "unit": "lakh rupees",
+      "short": "Rs 60 lakh per family",
+      "sources": [
+        {
+          "url": "https://www.livelaw.in/sc-orders-rs-60-lakh-compensation-narmada-project-oustees",
+          "publisher": "LiveLaw",
+          "quote": "A three-judge bench headed by Chief Justice J S Khehar ordered compensation of Rs 60 lakh per family for two hectares of land with an undertaking to be taken from them that they would vacate land within one month"
+        },
+        {
+          "url": "https://www.hindustantimes.com/india-news/sc-gives-narmada-oustees-rs-60-lakh-and-2-months-time/story-czzOAH2mbFV9gsalRsdHZK.html",
+          "publisher": "Hindustan Times",
+          "quote": "A bench headed by Chief Justice JS Khehar ordered payment of Rs 60 lakh each to 681 families in Madhya Pradesh who did not receive compensation towards purchase of land in lieu of the property they lost"
+        }
+      ]
     },
     {
-     "url": "https://www.hindustantimes.com/india-news/sc-gives-narmada-oustees-rs-60-lakh-and-2-months-time/story-czzOAH2mbFV9gsalRsdHZK.html",
-     "publisher": "Hindustan Times",
-     "quote": "A bench headed by Chief Justice JS Khehar ordered payment of Rs 60 lakh each to 681 families in Madhya Pradesh who did not receive compensation towards purchase of land in lieu of the property they lost"
+      "claim": "Started in 1961, the dam only reached its full level of 138.68 metres in 2017, 56 years later.",
+      "value": "138.68",
+      "unit": "metres",
+      "short": "56 years to full level",
+      "sources": [
+        {
+          "url": "https://www.thehindu.com/news/national/other-states/after-56-years-gujarat-completes-sardar-sarovar-project/article19094460.ece",
+          "publisher": "The Hindu",
+          "quote": "In its meeting held on Friday, the NCA permitted increasing the dam’s height by lowering of 30 gates and impounding of water in the reservoir upto its Full Reservoir Level (FRL) of EL 138.68 metres."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Sardar_Sarovar_Dam",
+          "publisher": "Wikipedia",
+          "quote": "In its meeting held on Friday, the NCA permitted increasing the dam's height by lowering of 30 gates and impounding of water in the reservoir upto its Full Reservoir Level (FRL) of EL 138.68 metres."
+        }
+      ]
     }
-   ]
-  },
-  {
-   "claim": "Started in 1961, the dam only reached its full level of 138.68 metres in 2017, 56 years later.",
-   "value": "138.68",
-   "unit": "metres",
-   "short": "56 years to full level",
-   "sources": [
+  ],
+  "photos": [
     {
-     "url": "https://www.thehindu.com/news/national/other-states/after-56-years-gujarat-completes-sardar-sarovar-project/article19094460.ece",
-     "publisher": "The Hindu",
-     "quote": "In its meeting held on Friday, the NCA permitted increasing the dam’s height by lowering of 30 gates and impounding of water in the reservoir upto its Full Reservoir Level (FRL) of EL 138.68 metres."
+      "file": "Sardar sarovar - panoramio.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Sardar_sarovar_-_panoramio.jpg",
+      "author": "chirayumistry",
+      "licence": "CC BY 3.0",
+      "source": "Wikimedia Commons"
     },
     {
-     "url": "https://en.wikipedia.org/wiki/Sardar_Sarovar_Dam",
-     "publisher": "Wikipedia",
-     "quote": "In its meeting held on Friday, the NCA permitted increasing the dam's height by lowering of 30 gates and impounding of water in the reservoir upto its Full Reservoir Level (FRL) of EL 138.68 metres."
+      "file": "Sardar Sarovar Dam from the feet of the Statue.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Sardar_Sarovar_Dam_from_the_feet_of_the_Statue.jpg",
+      "author": "Veera.sj",
+      "licence": "CC0",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "file": "Sardar Sarovar Dam 2006, India.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Sardar_Sarovar_Dam_2006,_India.jpg",
+      "author": "AceFighter19",
+      "licence": "Public domain",
+      "source": "Wikimedia Commons"
     }
-   ]
-  }
- ],
- "photos": [
-  {
-   "file": "Sardar sarovar - panoramio.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Sardar_sarovar_-_panoramio.jpg",
-   "author": "chirayumistry",
-   "licence": "CC BY 3.0",
-   "source": "Wikimedia Commons"
+  ],
+  "music": {
+    "title": "Documentary",
+    "author": "AtlasAudio",
+    "licence": "Pixabay Content License"
   },
-  {
-   "file": "Sardar Sarovar Dam from the feet of the Statue.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Sardar_Sarovar_Dam_from_the_feet_of_the_Statue.jpg",
-   "author": "Veera.sj",
-   "licence": "CC0",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "Sardar Sarovar Dam 2006, India.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Sardar_Sarovar_Dam_2006,_India.jpg",
-   "author": "AceFighter19",
-   "licence": "Public domain",
-   "source": "Wikimedia Commons"
-  }
- ],
- "music": {
-  "title": "Documentary",
-  "author": "AtlasAudio",
-  "licence": "Pixabay Content License"
- }
+  "diagrams": [
+    {
+      "line": 4,
+      "spec": {
+        "mechanism": "staged_rise",
+        "style": "blueprint",
+        "dur": 4.55,
+        "source": "episodes/13-sardar-sarovar-dam/script.json lines 1,2,4,5 + meta.json title (final 138.68 m, 56 years)",
+        "final_m": 138.68,
+        "stages": [
+          {
+            "level_m": 42,
+            "label": "WORK BEGINS"
+          },
+          {
+            "level_m": 74,
+            "label": "COURT STOPS IT"
+          },
+          {
+            "level_m": 104,
+            "label": "RESUMED, LOWER"
+          },
+          {
+            "level_m": 138.68,
+            "label": "FULL LEVEL, 56 YEARS"
+          }
+        ]
+      }
+    }
+  ],
+  "assets": [
+    {
+      "name": "Sardar sarovar - panoramio.jpg",
+      "licence": "CC BY 3.0",
+      "source": ""
+    },
+    {
+      "name": "Sardar Sarovar Dam from the feet of the Statue.jpg",
+      "licence": "CC0",
+      "source": ""
+    },
+    {
+      "name": "Sardar Sarovar Dam 2006, India.jpg",
+      "licence": "Public domain",
+      "source": ""
+    }
+  ],
+  "storyboard": [
+    {
+      "beat": "hook",
+      "shot": "photo",
+      "understand": "A huge river crossing a dry plain, and the water is going to waste"
+    },
+    {
+      "beat": "turn",
+      "shot": "photo",
+      "understand": "Work started and was stopped by a court, over the families it would displace"
+    },
+    {
+      "beat": "turn",
+      "shot": "photo",
+      "understand": "In 2000 the court allowed a lower dam, not the planned one"
+    },
+    {
+      "beat": "proof",
+      "shot": "photo",
+      "understand": "Displaced families were ordered Rs 60 lakh each"
+    },
+    {
+      "beat": "mechanism",
+      "shot": "diagram",
+      "understand": "The reservoir did not fill at once: it stepped up stage by stage, each step after a wait and a court order"
+    },
+    {
+      "beat": "consequence",
+      "shot": "photo",
+      "understand": "Full level took more than half a century"
+    },
+    {
+      "beat": "consequence",
+      "shot": "photo",
+      "understand": "The dam now holds water that used to run to the sea"
+    },
+    {
+      "beat": "close",
+      "shot": "photo",
+      "understand": "Back to the opening image, so the film loops"
+    }
+  ]
 }

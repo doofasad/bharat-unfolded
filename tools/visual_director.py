@@ -13,6 +13,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "render"))
+import diagram  # noqa: E402  the diagram-card validator and renderer
+
 MAX_HOLD = 2.5
 NUM_RE = re.compile(r"\b\d[\d,.\-]*\b")
 YEAR_RE = re.compile(r"\b(?:1[5-9]\d\d|20\d\d)\b")
@@ -94,6 +97,29 @@ def _camera_and_sound(i, k, n_cuts, line, job):
 WORD_NUMS = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "hundred", "thousand", "million")
 
 
+WORD_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+            "eight": 8, "nine": 9, "ten": 10, "twenty": 20, "thirty": 30, "fifty": 50}
+_NUM = "(" + "|".join(list(WORD_NUM) + [r"\d+"]) + ")"
+IN_RE = re.compile(r"\b" + _NUM + r"\s+(?:people\s+|of\s+)?(?:in|out\s+of)\s+" + _NUM + r"\b", re.I)
+# A quantity the line carries can be counted on screen; that is the one insert this file can derive
+# on its own. Anything else (a word's origin, a mechanism) needs the seed to say what it means, so
+# it arrives as an explicit hint in meta.json "inserts" and is never guessed here.
+
+
+def _derived_insert(line):
+    m = IN_RE.search(line)
+    if not m:
+        return None
+    a, b = m.group(1).lower(), m.group(2).lower()
+    v = WORD_NUM.get(a, None) if not a.isdigit() else int(a)
+    t = WORD_NUM.get(b, None) if not b.isdigit() else int(b)
+    if not v or not t or v >= t or t > 24:
+        return None
+    return {"type": "unit_chart", "value": v, "total": t,
+            "label": "IN %s" % b.upper() if not b.isdigit() else "IN %d" % t,
+            "promote": {"text": a.upper(), "from": 1.0, "to": 2.2}}
+
+
 def _mode_for(idx, total_lines, line):
     if idx == 0 or idx == total_lines - 1:
         return "clean_archival"
@@ -135,6 +161,27 @@ def plan_episode(ep_dir):
     last_mode = None
     last_photo = None
     out = []
+    allow_motion = (os.environ.get("BU_MOTION_INSERTS") == "1") if "BU_MOTION_INSERTS" in os.environ \
+        else bool(pcfg.get("enable_motion_inserts", False))
+    hints = {}
+    for h in (meta.get("inserts") or []):
+        try:
+            hints[int(h["line"])] = dict(h["spec"])
+        except (KeyError, TypeError, ValueError):
+            continue
+    diagram_hints = {}
+    for h in (meta.get("diagrams") or []):
+        try:
+            spec = dict(h["spec"])
+            errs = diagram.validate(spec)
+            if errs:
+                print("  diagram line %s rejected: %s" % (h.get("line"), "; ".join(errs)))
+                continue
+            diagram_hints[int(h["line"])] = spec
+        except (KeyError, TypeError, ValueError):
+            continue
+    inserts_used = []
+    last_insert = -9
 
     for i in range(n_story):
         sc = dict(story_scenes[i])
@@ -146,6 +193,29 @@ def plan_episode(ep_dir):
             mode = "clean_archival"
         if mode == last_mode and mode in ("paper_quote", "svg_timeline"):
             mode = "clean_archival"
+
+        # Animated inserts (docs/STYLE.md). Off unless the switch is on; at most two per episode,
+        # never on the hook or the loop-ending line, never two in a row.
+        # A diagram card (docs/STYLE.md): a script line that explains a mechanism gets a drawn card
+        # instead of a still with a pan. The card must pass diagram.validate() first, or the beat
+        # keeps its photograph -- a diagram that cannot be made correct is worse than a photo.
+        if allow_motion and i != 0 and i != n_story - 1 and (i - last_insert) > 1 and len(inserts_used) < 2 \
+                and i in diagram_hints:
+            insert_spec = {"type": "diagram", "spec": diagram_hints[i]}
+            mode = "motion_insert"
+            inserts_used.append(i)
+            last_insert = i
+        elif allow_motion and i != 0 and i != n_story - 1 and (i - last_insert) > 1 and len(inserts_used) < 2:
+            spec = hints.get(i) or _derived_insert(script[i])
+            if spec:
+                mode = "motion_insert"
+                insert_spec = spec
+                inserts_used.append(i)
+                last_insert = i
+            else:
+                insert_spec = None
+        else:
+            insert_spec = None
 
         job = _job_for(i, n_story, script[i], mode)
         use_broll = (broll_files and broll_idx < len(broll_files) and job == "setup"
@@ -177,6 +247,15 @@ def plan_episode(ep_dir):
         if use_broll:
             broll_idx += 1
 
+        if insert_spec:
+            sc["kind"] = "motion"
+            sc["spec"] = insert_spec
+            # one promotion per episode, on the first insert only (rule 3)
+            pr = insert_spec.pop("promote", None)
+            if pr and len(inserts_used) == 1:
+                sc["promote"] = pr
+                # the insert's own count steps aside for the same window, so one thing is the hero
+                insert_spec["quiet"] = [0, 1e9]   # the promoted word is the insert's only type
         sc["job"] = job
         sc["visual_mode"] = mode
         sc["light"] = _light_for(meta, script[i])
