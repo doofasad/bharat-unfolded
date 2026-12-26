@@ -4,6 +4,12 @@ One list, used twice: fetch_photos.py refuses a candidate at fetch time, and
 quality_gate.py refuses a built file whose frames still contain one. The list
 lives in content/media/banned_media.json.
 
+The name list is one wall; the other is the role rule below, added on the owner's decision of
+26 Dec 2026 ("State the rule as a role, not a name list"): an office holder at an inauguration is
+refused whoever they are, because a list only covers the people someone thought of and goes stale
+as governments change. Both walls stay: fetch_photos.py refuses at fetch time, quality_gate.py
+refuses a built frame, and the role rule applies at both.
+
 Each entry keeps a 64x64 greyscale fingerprint of the photograph under several
 crops rather than the photograph itself, so the repository never stores the
 image. A frame matches when its normalised correlation against any crop of a
@@ -90,14 +96,31 @@ def load(path=LIST_PATH):
     return data
 
 
+# The owner's rule is "no political figure appears in a video", so the rule is stated as the role a
+# person holds rather than as a list of names. A list only ever covers the people someone thought of,
+# and it goes stale as governments change; a role covers whoever holds it. Owner's decision, 26 Dec
+# 2026, relayed by main: "State the rule as a role, not a name list. Do not grow the name list."
+# These are the words a Commons title or description uses when the photograph is of the office holder
+# at an inauguration, which is what a search for Indian infrastructure returns first.
+import re
+
+ROLE = re.compile(r"\b(union minister|chief minister|prime minister|deputy chief minister|"
+                  r"minister of state|state minister|president of india|vice president|"
+                  r"governor of|lieutenant governor|\bmla\b|\bmp\b|member of parliament|"
+                  r"member of the legislative assembly|flagging off|foundation stone|"
+                  r"dedicating|dedicated by|inaugurated by|unveiling the)\b", re.I)
+
+
 def banned_text_hit(*texts, path=LIST_PATH):
-    """True when a candidate's author/title/description names a banned figure."""
+    """The banned figure, or the office held, that a candidate's author/title/description names."""
     data = load(path)
-    import re as _re
-    hay = _re.sub(r"[_\-]+", " ", " ".join(t or "" for t in texts).lower())
+    hay = re.sub(r"[_\-]+", " ", " ".join(t or "" for t in texts).lower())
     for fig in data.get("figures", []):
         if fig.lower() in hay:
             return fig
+    role = ROLE.search(hay)
+    if role:
+        return "an office holder (%s)" % role.group(0)
     return None
 
 
