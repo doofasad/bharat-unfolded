@@ -3,13 +3,13 @@
     {
       "slug": "16-kaleshwaram",
       "title": "Kaleshwaram: A River Pushed 500 Metres Uphill",
-      "status": "proposed",
+      "status": "built",
       "stages": {
         "proposed": "2026-12-09",
         "written": null,
         "reviewed": "2026-12-26T10:06:02+05:30",
         "voiced": "2026-12-26T11:34:05+05:30",
-        "built": null,
+        "built": "2026-12-26T11:36:56+05:30",
         "posted": null
       }
     },

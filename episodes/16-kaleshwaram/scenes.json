@@ -13,23 +13,15 @@
   "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
   "job": "hook",
   "visual_mode": "clean_archival",
-  "light": "neutral",
+  "light": "warm_lamp",
   "sub_beats": [
    {
     "photo": "Lakshmi_pumphouse_aerial_view.png",
-    "dur": 2.1,
+    "dur": 2.069,
     "motion": "crash_zoom",
-    "light": "neutral",
+    "light": "warm_lamp",
     "sound_cue": "low_hit",
     "punch": false
-   },
-   {
-    "photo": "Canal_near_Lakshmi_pump_house.png",
-    "dur": 2.1,
-    "motion": "whip_pan_left",
-    "light": "neutral",
-    "sound_cue": "whoosh",
-    "punch": true
    }
   ]
  },
@@ -45,23 +37,23 @@
   },
   "dim": 45,
   "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
-  "job": "setup",
+  "job": "tension",
   "visual_mode": "paper_cutout",
-  "light": "neutral",
+  "light": "warm_lamp",
   "sub_beats": [
    {
     "photo": "Canal_near_Lakshmi_pump_house.png",
-    "dur": 2.1,
-    "motion": "whip_pan_left",
-    "light": "neutral",
-    "sound_cue": "whoosh",
+    "dur": 2.468,
+    "motion": "slow_creep",
+    "light": "warm_lamp",
+    "sound_cue": "music_drop",
     "punch": true
    },
    {
-    "photo": "A_canal_of_Kaleshwaram_project.png",
-    "dur": 2.1,
-    "motion": "whip_pan_right",
-    "light": "neutral",
+    "photo": "Lakshmi_pumphouse_aerial_view.png",
+    "dur": 2.469,
+    "motion": "pendulum",
+    "light": "warm_lamp",
     "sound_cue": "none",
     "punch": true
    }
@@ -81,25 +73,40 @@
   "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
   "job": "proof",
   "visual_mode": "paper_quote",
-  "light": "neutral",
+  "light": "cold_screen",
   "sub_beats": [
    {
     "photo": "A_canal_of_Kaleshwaram_project.png",
-    "dur": 2.1,
+    "dur": 1.89,
     "motion": "push_in",
-    "light": "neutral",
+    "light": "cold_screen",
     "sound_cue": "whoosh",
     "punch": true
    },
    {
-    "photo": "A_canal_of_Kaleshwaram_project.png",
-    "dur": 2.1,
+    "photo": "Lakshmi_pumphouse_aerial_view.png",
+    "dur": 1.89,
     "motion": "push_in",
-    "light": "neutral",
+    "light": "cold_screen",
+    "sound_cue": "none",
+    "punch": true
+   },
+   {
+    "photo": "A_canal_of_Kaleshwaram_project.png",
+    "dur": 1.891,
+    "motion": "push_in",
+    "light": "cold_screen",
     "sound_cue": "none",
     "punch": true
    }
-  ]
+  ],
+  "overlay": {
+   "type": "paper_quote",
+   "eyebrow": "Verified Record",
+   "quote": "The water climbs 500 metres in stages through barrages, canals and tunnels cut into rock.",
+   "highlight": "500",
+   "source": "Kaleshwaram: A River Pushed 500 Metres Uphill"
+  }
  },
  {
   "photo": "Lakshmi_Pumphouse.png",
@@ -113,23 +120,31 @@
   },
   "dim": 45,
   "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
-  "job": "setup",
+  "job": "tension",
   "visual_mode": "clean_archival",
-  "light": "neutral",
+  "light": "warm_lamp",
   "sub_beats": [
    {
     "photo": "Lakshmi_Pumphouse.png",
-    "dur": 2.1,
-    "motion": "whip_pan_left",
-    "light": "neutral",
-    "sound_cue": "whoosh",
+    "dur": 1.733,
+    "motion": "slow_creep",
+    "light": "warm_lamp",
+    "sound_cue": "music_drop",
     "punch": true
    },
    {
     "photo": "Lakshmi_pumphouse_aerial_view.png",
-    "dur": 2.1,
-    "motion": "whip_pan_right",
-    "light": "neutral",
+    "dur": 1.733,
+    "motion": "pendulum",
+    "light": "warm_lamp",
+    "sound_cue": "none",
+    "punch": true
+   },
+   {
+    "photo": "Lakshmi_Pumphouse.png",
+    "dur": 1.732,
+    "motion": "pendulum",
+    "light": "warm_lamp",
     "sound_cue": "none",
     "punch": true
    }
@@ -149,21 +164,29 @@
   "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
   "job": "setup",
   "visual_mode": "clean_archival",
-  "light": "neutral",
+  "light": "warm_lamp",
   "sub_beats": [
    {
     "photo": "Lakshmi_pumphouse_aerial_view.png",
-    "dur": 2.1,
+    "dur": 1.943,
     "motion": "whip_pan_right",
-    "light": "neutral",
+    "light": "warm_lamp",
     "sound_cue": "whoosh",
     "punch": true
    },
    {
     "photo": "Canal_near_Lakshmi_pump_house.png",
-    "dur": 2.1,
+    "dur": 1.943,
     "motion": "whip_pan_left",
-    "light": "neutral",
+    "light": "warm_lamp",
+    "sound_cue": "none",
+    "punch": true
+   },
+   {
+    "photo": "Lakshmi_pumphouse_aerial_view.png",
+    "dur": 1.944,
+    "motion": "whip_pan_right",
+    "light": "warm_lamp",
     "sound_cue": "none",
     "punch": true
    }
@@ -181,23 +204,23 @@
   },
   "dim": 45,
   "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
-  "job": "proof",
-  "visual_mode": "paper_quote",
-  "light": "neutral",
+  "job": "setup",
+  "visual_mode": "paper_cutout",
+  "light": "warm_lamp",
   "sub_beats": [
    {
     "photo": "Canal_near_Lakshmi_pump_house.png",
-    "dur": 2.1,
-    "motion": "push_in",
-    "light": "neutral",
+    "dur": 2.233,
+    "motion": "whip_pan_left",
+    "light": "warm_lamp",
     "sound_cue": "whoosh",
     "punch": true
    },
    {
-    "photo": "A_canal_of_Kaleshwaram_project.png",
-    "dur": 2.1,
-    "motion": "push_in",
-    "light": "neutral",
+    "photo": "Lakshmi_pumphouse_aerial_view.png",
+    "dur": 2.234,
+    "motion": "whip_pan_right",
+    "light": "warm_lamp",
     "sound_cue": "none",
     "punch": true
    }
@@ -215,27 +238,34 @@
   },
   "dim": 45,
   "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
-  "job": "turn",
-  "visual_mode": "clean_archival",
-  "light": "neutral",
+  "job": "proof",
+  "visual_mode": "paper_quote",
+  "light": "warm_lamp",
   "sub_beats": [
    {
     "photo": "A_canal_of_Kaleshwaram_project.png",
-    "dur": 2.1,
-    "motion": "slow_creep",
-    "light": "neutral",
-    "sound_cue": "music_drop",
+    "dur": 1.839,
+    "motion": "push_in",
+    "light": "warm_lamp",
+    "sound_cue": "whoosh",
     "punch": true
    },
    {
-    "photo": "Lakshmi_Pumphouse.png",
-    "dur": 2.1,
-    "motion": "snap_and_settle",
-    "light": "neutral",
-    "sound_cue": "low_hit",
+    "photo": "Lakshmi_pumphouse_aerial_view.png",
+    "dur": 1.838,
+    "motion": "push_in",
+    "light": "warm_lamp",
+    "sound_cue": "none",
     "punch": true
    }
-  ]
+  ],
+  "overlay": {
+   "type": "paper_quote",
+   "eyebrow": "Verified Record",
+   "quote": "All three of its barrages have been out of service ever since.",
+   "highlight": "",
+   "source": "Kaleshwaram: A River Pushed 500 Metres Uphill"
+  }
  },
  {
   "photo": "Lakshmi_pumphouse_aerial_view.png",
@@ -251,21 +281,13 @@
   "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
   "job": "loop_end",
   "visual_mode": "clean_archival",
-  "light": "neutral",
+  "light": "warm_lamp",
   "sub_beats": [
    {
     "photo": "Lakshmi_pumphouse_aerial_view.png",
-    "dur": 2.1,
-    "motion": "push_in",
-    "light": "neutral",
-    "sound_cue": "whoosh",
-    "punch": true
-   },
-   {
-    "photo": "Lakshmi_pumphouse_aerial_view.png",
-    "dur": 2.1,
+    "dur": 1.911,
     "motion": "drift_out",
-    "light": "neutral",
+    "light": "warm_lamp",
     "sound_cue": "none",
     "punch": true
    }

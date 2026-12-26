@@ -1,0 +1,60 @@
+Kaleshwaram: A River Pushed 500 Metres Uphill | Bharat Unfolded #Shorts - 33.8 seconds, 8 scenes, 17 shots
+
+Scene 1  clean_archival  (light: warm_lamp)
+  line: A river is pushed up a hillside.
+  shot 1.1   2.1 s  crash_zoom      no punch
+             photo: Lakshmi_pumphouse_aerial_view.png
+
+Scene 2  paper_cutout  (light: warm_lamp)
+  line: Pumps drive the Godavari up to a dry plateau that the monsoon rain never reached.
+  shot 2.1   2.5 s  slow_creep      punch cut 0.2 s
+             photo: Canal_near_Lakshmi_pump_house.png
+  shot 2.2   2.5 s  pendulum        punch cut 0.2 s
+             photo: Lakshmi_pumphouse_aerial_view.png
+
+Scene 3  paper_quote  (light: cold_screen)
+  line: The water climbs 500 metres in stages through barrages, canals and tunnels cut into rock.
+  shot 3.1   1.9 s  push_in         punch cut 0.2 s
+             photo: A_canal_of_Kaleshwaram_project.png
+  shot 3.2   1.9 s  push_in         punch cut 0.2 s
+             photo: Lakshmi_pumphouse_aerial_view.png
+  shot 3.3   1.9 s  push_in         punch cut 0.2 s
+             photo: A_canal_of_Kaleshwaram_project.png
+
+Scene 4  clean_archival  (light: warm_lamp)
+  line: In one flood the barrage took more water than it had ever been built to hold back.
+  shot 4.1   1.7 s  slow_creep      punch cut 0.2 s
+             photo: Lakshmi_Pumphouse.png
+  shot 4.2   1.7 s  pendulum        punch cut 0.2 s
+             photo: Lakshmi_pumphouse_aerial_view.png
+  shot 4.3   1.7 s  pendulum        punch cut 0.2 s
+             photo: Lakshmi_Pumphouse.png
+
+Scene 5  clean_archival  (light: warm_lamp)
+  line: Its piers sank into the ground beneath them, and the road that crossed it sagged.
+  shot 5.1   1.9 s  whip_pan_right  punch cut 0.2 s
+             photo: Lakshmi_pumphouse_aerial_view.png
+  shot 5.2   1.9 s  whip_pan_left   punch cut 0.2 s
+             photo: Canal_near_Lakshmi_pump_house.png
+  shot 5.3   1.9 s  whip_pan_right  punch cut 0.2 s
+             photo: Lakshmi_pumphouse_aerial_view.png
+
+Scene 6  paper_cutout  (light: warm_lamp)
+  line: The scheme that lifted a river into the hills simply stopped lifting anything at all.
+  shot 6.1   2.2 s  whip_pan_left   punch cut 0.2 s
+             photo: Canal_near_Lakshmi_pump_house.png
+  shot 6.2   2.2 s  whip_pan_right  punch cut 0.2 s
+             photo: Lakshmi_pumphouse_aerial_view.png
+
+Scene 7  paper_quote  (light: warm_lamp)
+  line: All three of its barrages have been out of service ever since.
+  shot 7.1   1.8 s  push_in         punch cut 0.2 s
+             photo: A_canal_of_Kaleshwaram_project.png
+  shot 7.2   1.8 s  push_in         punch cut 0.2 s
+             photo: Lakshmi_pumphouse_aerial_view.png
+
+Scene 8  clean_archival  (light: warm_lamp)
+  line: A river is pushed up a hillside.
+  shot 8.1   1.9 s  drift_out       punch cut 0.2 s
+             photo: Lakshmi_pumphouse_aerial_view.png
+
