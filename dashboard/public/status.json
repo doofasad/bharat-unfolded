@@ -1,6 +1,36 @@
 {
   "episodes": [
     {
+      "slug": "16-kaleshwaram",
+      "title": "Kaleshwaram: A River Pushed 500 Metres Uphill",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "A fact rests on fewer than two publishers",
+      "blocked_stage": "reviewed"
+    },
+    {
+      "slug": "45-living-root-bridges",
+      "title": "Living Root Bridges: Bridges That Grow",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-13T17:17:54+05:30",
+        "reviewed": "2026-12-13T17:18:37+05:30",
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Hindi script: the channel is English only since 20 Dec 2026, so this cannot post as it stands",
+      "blocked_stage": "proposed"
+    },
+    {
       "slug": "64-thalidomide",
       "title": "Thalidomide",
       "status": "blocked",
@@ -399,19 +429,6 @@
       }
     },
     {
-      "slug": "45-living-root-bridges",
-      "title": "Living Root Bridges: Bridges That Grow",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": "2026-12-13T17:17:54+05:30",
-        "reviewed": "2026-12-13T17:18:37+05:30",
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
       "slug": "06-dhola-sadiya-bridge",
       "title": "Bhupen Hazarika Setu: Six Hours to One",
       "status": "posted",
@@ -466,19 +483,6 @@
     {
       "slug": "10-vadhavan-port",
       "title": "Vadhavan Port: The Next Giant on the West Coast",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-09",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "16-kaleshwaram",
-      "title": "Kaleshwaram: Pushing a River Uphill",
       "status": "proposed",
       "stages": {
         "proposed": "2026-12-09",
@@ -595,9 +599,9 @@
     }
   ],
   "sarvam_credits": {
-    "balance_left": 66.5,
-    "daily_burn": 3.42,
-    "days_left": 19.4,
+    "balance_left": 66.46,
+    "daily_burn": 1.61,
+    "days_left": 41.3,
     "as_of": "2026-12-10T16:27:00+05:30"
   }
 }
