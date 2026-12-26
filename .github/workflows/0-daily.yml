@@ -295,52 +295,13 @@ jobs:
           python3 tools/fetch_broll.py "${{ steps.pick.outputs.episode }}" || true
           python3 tools/visual_director.py "${{ steps.pick.outputs.episode }}"
 
-      - name: Render base scenes
+      - name: Render, gates, with a plain fallback
+        # The style switch is on. If any gate refuses the cut that carries the inserts, stage.py
+        # re-renders the plain cut and runs the same gates again: a missing post is worse than a
+        # plain one. The step's exit code is the plain attempt's, so a genuine failure still blocks.
         if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
         run: |
-          echo render > "$RUNNER_TEMP/gate"
-          EP="${{ steps.pick.outputs.episode }}"
-          # The end card is not in the video, so it has no spoken segment: rendering every index in
-          # scenes.json made the renderer walk past the audio on 22 Dec 2026 (nine scenes, eight
-          # segments, IndexError on the last one). Only the scenes that survive are rendered.
-          IDX=$(python3 -c "import json;s=json.load(open('$EP/scenes.json'));print(' '.join(str(i) for i,x in enumerate(s) if not x.get('end_card')))")
-          for i in $IDX; do python3 tools/render/engine.py "$EP" $i; done
-
-      - name: Render overlays
-        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
-        run: |
-          echo overlays > "$RUNNER_TEMP/gate"
-          python3 tools/render/overlays.py "${{ steps.pick.outputs.episode }}"
-
-      - name: Gate 3 - motion
-        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
-        run: |
-          echo motion > "$RUNNER_TEMP/gate"
-          python3 tools/motion_check.py "${{ steps.pick.outputs.episode }}"
-
-      - name: Assemble final.mp4
-        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
-        run: |
-          echo build > "$RUNNER_TEMP/gate"
-          python3 tools/render/build.py "${{ steps.pick.outputs.episode }}"
-
-      - name: Gate 4 - quality
-        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
-        run: |
-          set -o pipefail
-          echo quality > "$RUNNER_TEMP/gate"
-          # The gate's own words are kept: mark-failed records them, so a blocked card names the
-          # fault instead of the gate's name. Tehri Dam read "gate quality failed" while the gate
-          # had said which two photographs were share-alike.
-          python3 tools/quality_gate.py "${{ steps.pick.outputs.episode }}" 2>&1 | tee "$RUNNER_TEMP/gate_out.txt"
-
-      - name: Gate 5 - frame level
-        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
-        run: |
-          set -o pipefail
-          echo frame > "$RUNNER_TEMP/gate"
-          python3 tools/frame_gate.py "${{ steps.pick.outputs.episode }}" 2>&1 | tee "$RUNNER_TEMP/gate_out.txt"
-          rm -f "$RUNNER_TEMP/gate"
+          python3 tools/render/stage.py "${{ steps.pick.outputs.episode }}"
 
       - name: Visual match (warning only)
         # The owner's taste brief: every narration beat needs a visual cue within 2 seconds that

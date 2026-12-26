@@ -11,7 +11,7 @@
   "enable_broll": true,
   "enable_sound_cues": true,
   "music_volume": 0.14,
-  "enable_motion_inserts": false,
+  "enable_motion_inserts": true,
   "craft": {
     "shot_seconds_min": 2.4,
     "shot_seconds_max": 3.6,

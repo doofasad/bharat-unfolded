@@ -54,7 +54,10 @@ try:
     _PCFG = json.load(open(os.path.join(ROOT, "content", "production_config.json"), encoding="utf-8"))
 except (OSError, ValueError):
     _PCFG = {}
-MOTION_ON = os.environ.get("BU_MOTION_INSERTS") == "1" or bool(_PCFG.get("enable_motion_inserts"))
+# The environment wins both ways: the switch can be turned on for one run, and just as important
+# turned off for one run, which is what the plain fallback in stage.py does when a gate fails.
+MOTION_ON = (os.environ.get("BU_MOTION_INSERTS") == "1") if "BU_MOTION_INSERTS" in os.environ \
+    else bool(_PCFG.get("enable_motion_inserts"))
 import motion as _motion
 import diagram as _diagram
 W,H=SP.size(_META); FPS=SP.FPS

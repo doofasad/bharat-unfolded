@@ -161,7 +161,8 @@ def plan_episode(ep_dir):
     last_mode = None
     last_photo = None
     out = []
-    allow_motion = bool(pcfg.get("enable_motion_inserts", False)) or os.environ.get("BU_MOTION_INSERTS") == "1"
+    allow_motion = (os.environ.get("BU_MOTION_INSERTS") == "1") if "BU_MOTION_INSERTS" in os.environ \
+        else bool(pcfg.get("enable_motion_inserts", False))
     hints = {}
     for h in (meta.get("inserts") or []):
         try:
