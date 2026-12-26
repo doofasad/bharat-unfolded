@@ -26,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 QUEUE = os.path.join(ROOT, "content", "queue.json")
 TOPICS = os.path.join(ROOT, "content", "topics")
+DASHBOARD_URL = "https://doofasad.github.io/bharat-unfolded/"
 
 
 def _load(path, default):
@@ -79,6 +80,9 @@ def block(data=None):
                                                        d["blocked_without_topic"]),
         "Sarvam: %s" % d["sarvam"],
         "Gemini: %s" % d["gemini"],
+        # The page, on its own line and unwrapped: Telegram shows a bare URL as plain text, and he asked
+        # for it in the message so he can open the dashboard straight from Telegram (26 Dec 2026).
+        DASHBOARD_URL,
     ]
 
 
