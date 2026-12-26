@@ -1,0 +1,32 @@
+name: 0b-credits-watchdog
+
+# The same fault as the fuel fire on 26 Dec 2026, on the third workflow that runs on a schedule: a cron
+# that does not arrive leaves nothing behind to notice. The credits line is not an episode, but it is
+# the one line the owner reads about the channel's own budget, and a missed line should be a retry, not
+# a silence.
+#
+# It reuses the fuel watchdog's decision (tools/fuel_watch.py): did this workflow run today, read from
+# the run list alone because the credits line keeps no engine state. A run that already happened stands
+# it down, a dropped fire is dispatched, and an unreadable run list stands down rather than guessing.
+on:
+  schedule:
+    - cron: '35 4 * * *'      # 04:35 UTC = 10:05 IST, 58 minutes after the 09:07 credits fire
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: credits-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prove the decision before trusting it
+        run: python3 tools/fuel_watch_selftest.py
+      - name: Dispatch the credits line if it was dropped
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/fuel_watch.py --workflow 0f-credits.yml --state none --dispatch

@@ -39,28 +39,45 @@ def ist_date(stamp):
 
 
 def decide(today_date, last_run, run_dates):
-    """(should_dispatch, why). Two independent reasons to stand down, and one to act."""
-    if last_run == today_date:
+    """(should_dispatch, why). Two independent reasons to stand down, and one to act.
+
+    last_run may be None for a workflow that keeps no engine state (the credits line): then only the
+    run list can answer, and a day with no run is a dropped fire.
+    """
+    if last_run and last_run == today_date:
         return False, "the engine already ran today (%s)" % last_run
+    if run_dates is None:
+        return False, "the run list could not be read, so a dispatch would be a guess"
     if today_date in run_dates:
         return False, "a fuel run was created today (%s)" % today_date
-    return True, ("no fuel run today and the engine has not run since %s: the fire was dropped"
+    return True, ("no run today and the engine has not run since %s: the fire was dropped"
                   % (last_run or "never"))
 
 
+def arg(name, default=""):
+    if name in sys.argv:
+        i = sys.argv.index(name)
+        if i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+    return default
+
+
 def run_dates(limit=20):
-    out = subprocess.run(["gh", "run", "list", "--workflow", "fuel-daily.yml", "--limit", str(limit),
+    out = subprocess.run(["gh", "run", "list", "--workflow", arg("--workflow", "fuel-daily.yml"),
+                          "--limit", str(limit),
                           "--json", "createdAt,status"],
                          capture_output=True, text=True)
     if out.returncode != 0:
         print("run list failed: %s" % out.stderr.strip()[:200])
-        return []
+        return None
     rows = json.loads(out.stdout or "[]")
     return [ist_date(r.get("createdAt")) for r in rows]
 
 
 def last_run():
-    path = os.path.join(ROOT, "content", "fuel", "state.json")
+    path = arg("--state", os.path.join(ROOT, "content", "fuel", "state.json"))
+    if path == "none":
+        return None
     try:
         return (json.load(open(path, encoding="utf-8")).get("last_run") or "")[:10]
     except (OSError, ValueError):
@@ -72,10 +89,11 @@ def main():
     last = last_run()
     runs = run_dates()
     go, why = decide(d, last, runs)
-    print("today %s, engine last ran %s, %d recent run(s)" % (d, last or "never", len(runs)))
+    print("today %s, %s last ran %s, %d recent run(s)"
+          % (d, arg("--workflow", "fuel-daily.yml"), last or "never", len(runs)))
     print(("DISPATCH: " if go else "STAND DOWN: ") + why)
     if go and "--dispatch" in sys.argv:
-        rc = subprocess.run(["gh", "workflow", "run", "fuel-daily.yml"]).returncode
+        rc = subprocess.run(["gh", "workflow", "run", arg("--workflow", "fuel-daily.yml")]).returncode
         print("dispatch rc %d" % rc)
         return rc
     return 0

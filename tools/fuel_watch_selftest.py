@@ -32,6 +32,15 @@ check("a run created today stands the watch down even if the engine wrote nothin
 
 check("a UTC run stamp is read as the IST day it belongs to",
       ist_date("2026-12-25T19:30:00Z") == "2026-12-26", ist_date("2026-12-25T19:30:00Z"))
+go, why = decide(TODAY, "2026-12-25", None)
+check("an unreadable run list stands the watch down instead of dispatching blind", not go, why)
+
+go, why = decide(TODAY, None, ["2026-12-25"])
+check("a workflow with no engine state is judged on its run list alone", go, why)
+
+go, why = decide(TODAY, None, [TODAY])
+check("a run today stands down even with no engine state", not go, why)
+
 check("a morning UTC run stays on its own IST day",
       ist_date("2026-12-26T01:00:00Z") == "2026-12-26", ist_date("2026-12-26T01:00:00Z"))
 

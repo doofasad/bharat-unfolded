@@ -25,6 +25,7 @@ name: 0b-daily watchdog
 
 on:
   schedule:
+    - cron: '52 4 * * *'       # 04:52 UTC = 10:22 IST, the first draft watch (45 min after the fire)
     - cron: '22 5 * * *'       # 05:22 UTC = 10:52 IST, the draft watch
     - cron: '10 13 * * *'      # 13:10 UTC = 18:40 IST, the one post watch
     # 13:55, 14:40, 15:25 and 16:42 are off until 1 January 2027: 196 Actions minutes left for nine
@@ -46,7 +47,7 @@ permissions:
 
 jobs:
   draft_watch:
-    if: (github.event_name == 'workflow_dispatch' && inputs.job == 'draft') || github.event.schedule == '22 5 * * *'
+    if: (github.event_name == 'workflow_dispatch' && inputs.job == 'draft') || (github.event.schedule == '22 5 * * *' || github.event.schedule == '52 4 * * *')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -78,7 +79,7 @@ jobs:
         run: echo "A draft already happened today, or one is running. Nothing to do." >> "$GITHUB_STEP_SUMMARY"
 
   watch:
-    if: (github.event_name == 'workflow_dispatch' && inputs.job == 'post') || (github.event_name == 'schedule' && github.event.schedule != '22 5 * * *')
+    if: (github.event_name == 'workflow_dispatch' && inputs.job == 'post') || (github.event_name == 'schedule' && github.event.schedule != '22 5 * * *' && github.event.schedule != '52 4 * * *')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
