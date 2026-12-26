@@ -1,0 +1,33 @@
+name: 0c-trends
+
+# The owner's standing mandate, 26 Dec 2026: research regularly what people like and what is trending,
+# and update the prompts and tools accordingly. This is the weekly scan, free sources only and no model
+# call: Google Trends India, kept to subjects already on our shelf, with cricket, weather, celebrity and
+# political terms refused and recorded as refused.
+#
+# It writes content/trends.json, which tools/trends.py reads to reorder the draft queue, and it moves
+# content/hook_patterns.json on so the next script tries an opening shape the last one did not. It
+# cannot make a subject eligible: the gates run exactly as they ran before.
+on:
+  schedule:
+    - cron: '37 3 * * 6'      # Saturdays 03:37 UTC = 09:07 IST, thirty minutes before the draft fire
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Scan Google Trends India and reorder nothing but the queue order
+        run: python3 tools/trends_scan.py
+      - name: Commit the scan
+        run: |
+          git config user.name doofasad
+          git config user.email dafasad1@gmail.com
+          git add content/trends.json content/hook_patterns.json
+          git diff --cached --quiet || git commit -m "trends: weekly scan $(date -u +%Y-%m-%d)"
+          git pull --rebase --quiet origin main
+          git push --quiet origin HEAD:main

@@ -200,6 +200,15 @@ def cli():
         rows = [e for e in q['episodes'] if e['status'] == 'proposed'
                 and not e.get('stages', {}).get('reviewed') and not e.get('shelved')]
         named = len(args) > 1
+        # The trend input (owner's mandate, 26 Dec 2026): a subject of ours that is spiking in Google
+        # Trends India this week moves above one nobody is searching for. It is a reorder and nothing
+        # else - every gate below still runs, and a parked or topic-less row is still skipped.
+        if not named:
+            try:
+                import trends
+                rows = trends.order(rows)
+            except Exception as exc:
+                print('trend input skipped: %s' % type(exc).__name__, file=sys.stderr)
         if named:
             rows = [e for e in rows if e['dir'] == key(args[1])]
         skipped = []

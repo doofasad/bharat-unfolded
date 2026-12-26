@@ -1,0 +1,50 @@
+{
+ "scanned_at": "2026-12-26T16:03:37+05:30",
+ "source": "https://trends.google.com/trending/rss?geo=IN",
+ "terms": [
+  {
+   "term": "न्यायाधीश",
+   "traffic": 500
+  },
+  {
+   "term": "दाउद इब्राहिम",
+   "traffic": 200
+  },
+  {
+   "term": "h-1b registrations plunge infosys tcs",
+   "traffic": 200
+  },
+  {
+   "term": "రిషబ్ పంత్",
+   "traffic": 500
+  },
+  {
+   "term": "ক্যারেট",
+   "traffic": 200
+  },
+  {
+   "term": "করিমপুর",
+   "traffic": 500
+  },
+  {
+   "term": "शेफाली वर्मा",
+   "traffic": 1000
+  },
+  {
+   "term": "அம்பாசமுத்திரம்",
+   "traffic": 2000
+  },
+  {
+   "term": "sta vs sco",
+   "traffic": 1000
+  },
+  {
+   "term": "alanna panday",
+   "traffic": 200
+  }
+ ],
+ "denied": [],
+ "matched": [],
+ "saturated": [],
+ "note": "Timing only. A match reorders the proposed rows; it cannot make a subject eligible. 'saturated' stays empty until there is a free source that counts how many channels covered a subject, and nothing here guesses it."
+}

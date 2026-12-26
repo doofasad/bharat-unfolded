@@ -1,0 +1,22 @@
+{
+ "updated_at": "2026-12-26",
+ "note": "Opening shapes, in the order the channel tries them. The trend scan rotates 'current' each week so a pattern gets a fair run before it is judged, and the writer prompt takes the one at the top. These are shapes, not lines: the writer supplies the words and the facts.",
+ "current": 1,
+ "patterns": [
+  {
+   "id": "paradox-as-fact",
+   "shape": "State the contradiction as a plain fact in sentence one, then name the consequence: 'A bridge grows out of a tree. It carries traffic every day.' Nothing warms the viewer up.",
+   "source": "owner's build reel, 26 Dec 2026"
+  },
+  {
+   "id": "number-that-cannot-be-right",
+   "shape": "Open on a figure that reads as a mistake until the next line explains it: 'Two thousand five hundred people died because of a plant that was not yet open.'",
+   "source": "Bhopal arc, 26 Dec 2026"
+  },
+  {
+   "id": "thing-in-the-wrong-place",
+   "shape": "Put a physical object where it should not be: 'A temple sits on top of a mountain, carved out of one rock, with no way up.'",
+   "source": "Kailasa temple episode, 16 Dec 2026"
+  }
+ ]
+}
