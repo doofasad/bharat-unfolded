@@ -21,12 +21,14 @@ Usage:
 import json
 import os
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 QUEUE = os.path.join(ROOT, "content", "queue.json")
 TOPICS = os.path.join(ROOT, "content", "topics")
 DASHBOARD_URL = "https://doofasad.github.io/bharat-unfolded/"
+READINESS = os.path.join(ROOT, "content", "readiness.json")
 
 
 def _load(path, default):
@@ -70,6 +72,21 @@ def numbers():
             "gemini": "free tier, no balance to read"}
 
 
+def write(data=None):
+    """Write the same numbers to content/readiness.json, which the dashboard reads.
+
+    The page must not do this arithmetic itself: it counts proposed rows, and a proposed row without
+    a topic file cannot be drafted, so the page's own count said eight days when the truth was zero.
+    One file, written by the pipeline, read by the page, so the two cannot disagree.
+    """
+    d = numbers() if data is None else data
+    d = dict(d, updated_at=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
+    with open(READINESS, "w", encoding="utf-8") as fh:
+        json.dump(d, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    return d
+
+
 def block(data=None):
     d = numbers() if data is None else data
     return [
@@ -87,6 +104,9 @@ def block(data=None):
 
 
 def main(argv):
+    if "--write" in argv:
+        print(json.dumps(write(), indent=1))
+        return 0
     if "--json" in argv:
         print(json.dumps(numbers(), indent=1))
         return 0

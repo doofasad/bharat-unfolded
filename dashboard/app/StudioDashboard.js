@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import initialConfig from '../../content/production_config.json';
 import ThemeToggle from './theme-toggle';
-import { mapQueue, RAW_QUEUE } from './model';
+import { mapQueue, RAW_QUEUE, RAW_READINESS } from './model';
 
 // GitHub Pages, read-only (owner, 26 Dec 2026). The page reads the pipeline's own JSON and nothing
 // else: every write control is gone from the markup rather than disabled, so nothing looks broken,
@@ -96,6 +96,10 @@ export default function StudioDashboard({ episodes: initialEpisodes = [], credit
   // the page is never a hand-copied snapshot. A failed fetch keeps the build-time list and says so.
   const [episodes, setEpisodes] = useState(initialEpisodes);
   const [live, setLive] = useState('build');
+  // The runway is not the page's arithmetic to do. A proposed row without a topic file cannot be
+  // drafted, so counting proposed rows overstated the runway by eight days. content/readiness.json is
+  // written by the pipeline and read here, which is the only way the page and the Telegram line agree.
+  const [readiness, setReadiness] = useState(null);
   const [nowMs, setNowMs] = useState(0);
   const [mainTab, setMainTab] = useState('pipeline'); // pipeline | ops | config
   const [bucket, setBucket] = useState('all');
@@ -117,6 +121,10 @@ export default function StudioDashboard({ episodes: initialEpisodes = [], credit
         if (rows.length) { setEpisodes(rows); setLive('live'); }
       })
       .catch(() => { if (!gone) setLive('build'); });
+    fetch(RAW_READINESS, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('http ' + r.status))))
+      .then((data) => { if (!gone) setReadiness(data); })
+      .catch(() => { if (!gone) setReadiness(null); });
     return () => { gone = true; };
   }, []);
   const [navOpen, setNavOpen] = useState(false);
@@ -501,8 +509,12 @@ _Asked from the Studio dashboard (GitHub Pages)._`;
             <span className="jk-kpi-top">
               <span className="jk-mono">{'BACKLOG'}</span>
             </span>
-            <span className="jk-kpi-num">{stats.byBucket.proposed}</span>
-            <span className="jk-kpi-sub">Idea seeds · ~{stats.byBucket.proposed}d runway</span>
+            <span className="jk-kpi-num">{readiness ? readiness.ready : stats.byBucket.proposed}</span>
+            <span className="jk-kpi-sub">
+              {readiness
+                ? `Ready to make · ${readiness.runway_days}d runway · ${readiness.blocked_with_topic} blocked with a topic file`
+                : `Idea seeds · ${stats.byBucket.proposed} proposed, runway not read`}
+            </span>
             <span className="jk-kpi-cue" aria-hidden="true">{openCard === 'backlog' ? '−' : '+'}</span>
           </button>
           {openCard === 'backlog' ? (

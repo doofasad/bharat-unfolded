@@ -40,6 +40,8 @@ function episodeNumber(slug) {
   return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
 }
 
+export const RAW_READINESS = 'https://raw.githubusercontent.com/doofasad/bharat-unfolded/main/content/readiness.json';
+
 export const RAW_QUEUE = 'https://raw.githubusercontent.com/doofasad/bharat-unfolded/main/content/queue.json';
 
 export function mapRow(row) {

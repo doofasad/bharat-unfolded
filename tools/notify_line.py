@@ -361,6 +361,8 @@ def main():
         try:
             import numbers_block
             text = text + "\n" + "\n".join(numbers_block.block())
+            # The page reads this file, so it is refreshed with the message that reports the outcome.
+            numbers_block.write()
         except Exception as exc:
             print("numbers block skipped: %s" % type(exc).__name__, file=sys.stderr)
     print(text)
