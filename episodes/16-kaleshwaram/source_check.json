@@ -1,0 +1,140 @@
+{
+ "checked_at": "2026-12-26T04:35:40Z",
+ "spec_version": "2026-12-24.1",
+ "facts": [
+  {
+   "claim": "The project lifts Godavari water through three barrages, 31 lifts and about 1,832 km of canals, tunnels and pipelines.",
+   "value": "1832",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://www.telangana.ai/en/blog/kaleshwaram-medigadda",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "telangana.ai",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "lifts godavari water from medigadda, about 100 metres above sea level, to reservoirs up to 618 metres, through three bar"
+     ]
+    },
+    {
+     "url": "https://www.edgepedia.org/kaleshwaram-lift-irrigation-project",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "Edgepedia",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "three barrages (medigadda, annaram, sundilla), 14 reservoirs, 31 lifts, and 1,832 km of canals, tunnels and pipelines ac"
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "The Medigadda barrage was designed to take 28.25 lakh cusecs, and in July 2022 it took 28.7 lakh cusecs.",
+   "value": "28.7",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://www.thehindu.com/news/national/telangana/sinking-of-medigadda-piers-forces-irrigation-department-to-examine-entire-barrage-foundation/article67469885.ece",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "The Hindu",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "withstood the highest-ever recorded flood of 28.7 lakh cusecs on the intervening night of july14-15 in 2022, against the"
+     ]
+    },
+    {
+     "url": "https://sandrp.in/2023/10/24/medigadda-barrage-of-kaleshwaram-project-in-telangana-damaged-in-oct-2023/",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "SANDRP",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "was designed to withstand 28.25 lakh cusecs (cubic feet per second) of flow and in 2022 it withstood the highest recorde"
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "On the night of 21 October 2023 a portion of the Medigadda barrage caved in and the road across it sagged.",
+   "value": "",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://sandrp.in/2023/10/24/medigadda-barrage-of-kaleshwaram-project-in-telangana-damaged-in-oct-2023/",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "SANDRP",
+     "detail": "quote not found but figure is: 2023, 21",
+     "checked": "figure",
+     "found": [
+      "2023",
+      "21"
+     ]
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Lakshmi_Barrage",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "Wikipedia",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "barrage again sank due to reported heavy inflow on the night of saturday october 21, 2023. engineering staff reported th"
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "All three of the project's barrages have been non-operational since the piers sank.",
+   "value": "",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://www.telangana.ai/en/blog/kaleshwaram-medigadda",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "telangana.ai",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "in october 2026 none of the barrages holds water"
+     ]
+    },
+    {
+     "url": "https://www.edgepedia.org/kaleshwaram-lift-irrigation-project",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "Edgepedia",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "since october 2023, when a pier of the medigadda barrage sank, its three key barrages have been non-operational"
+     ]
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}

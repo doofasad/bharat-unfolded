@@ -533,8 +533,10 @@
    "title": "Kaleshwaram: A River Pushed 500 Metres Uphill | Bharat Unfolded #Shorts",
    "status": "proposed",
    "stages": {
-    "proposed": "2026-12-09"
-   }
+    "proposed": "2026-12-09",
+    "reviewed": "2026-12-26T10:06:02+05:30"
+   },
+   "approved_script_sha256": "a728b379cb4dfa9b46c63c5b71619b443674909bd3cee96cb53fb3b9792125d9"
   },
   {
    "dir": "episodes/17-kolkata-metro",

@@ -3,17 +3,15 @@
     {
       "slug": "16-kaleshwaram",
       "title": "Kaleshwaram: A River Pushed 500 Metres Uphill",
-      "status": "blocked",
+      "status": "proposed",
       "stages": {
         "proposed": "2026-12-09",
         "written": null,
-        "reviewed": null,
+        "reviewed": "2026-12-26T10:06:02+05:30",
         "voiced": null,
         "built": null,
         "posted": null
-      },
-      "reason": "A fact rests on fewer than two publishers",
-      "blocked_stage": "reviewed"
+      }
     },
     {
       "slug": "45-living-root-bridges",
