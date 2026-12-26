@@ -420,12 +420,64 @@ def _d_rise(c, spec, t, dur):
         c.text(126, lvl_y(cur) - 46, lab.get("label", ""), 30, S["ink"], anchor="lm")
     return
 
+def _v_corrosion(spec):
+    err = []
+    if not spec.get("years"):
+        err.append("corrosion needs years (how long the comparison runs)")
+    for side in ("passive", "ordinary"):
+        if not (spec.get(side) or {}).get("label"):
+            err.append("%s needs a label" % side)
+    if not (spec.get("passive") or {}).get("film_stops_growing"):
+        err.append("the passive side must declare film_stops_growing: that is the whole claim, "
+                   "and a card that does not assert it is only a decoration")
+    return err
+
+
+def _d_corrosion(c, spec, t, dur):
+    """Two bars of the same years: ordinary iron keeps rusting, the pillar's film stops growing.
+
+    The claim is the shape of the curve, not a millimetre figure, so the card states the shape and
+    never invents a thickness.
+    """
+    S = STYLES[c.style]
+    years = float(spec["years"])
+    base = CONTENT_BOT - 90
+    top = CONTENT_TOP + 120
+    h = base - top
+    g = _out(_seg(t, 0.2, 0.85))
+
+    for i, key in enumerate(("ordinary", "passive")):
+        side = spec[key]
+        cx = W * (0.32 if i == 0 else 0.68)
+        bw = 150.0
+        # the iron itself
+        c.rect([cx - bw / 2, top, cx + bw / 2, base], fill=None, outline=S["ink"], width=4)
+        # the rust: linear growth on the ordinary side, a film that stops on the pillar
+        if key == "ordinary":
+            grow = 0.72 * g
+        else:
+            grow = 0.06 * _out(_seg(t, 0.25, 0.55))       # a hairline, then it holds
+        rh = h * grow
+        c.rect([cx - bw / 2, base - rh, cx + bw / 2, base],
+               fill=S["accent"] if c.style != "paper_collage" else S["mute"], outline=None)
+        c.text(cx, base + 40, side["label"].upper(), 34, S["ink"])
+        # the annotation sits under the name, not across the bar, so nothing covers the mark
+        note = "RUST KEEPS GROWING" if key == "ordinary" else "FILM STOPS GROWING"
+        if g > 0.6:
+            c.text(cx, base + 86, note, 26, S["accent"])
+
+    # one time axis for both, because both are the same years
+    c.line([(W * 0.32, top - 60), (W * 0.68, top - 60)], S["mute"], width=2)
+    c.text(W / 2.0, top - 92, "%s YEARS" % ("%g" % years), 36, S["ink"])
+    return
+
 MECHANISMS = {
     "lift": (_v_lift, _d_lift),
     "bore": (_v_bore, _d_bore),
     "speed_compare": (_v_speed, _d_speed),
     "arch_close": (_v_arch, _d_arch),
     "staged_rise": (_v_rise, _d_rise),
+    "corrosion": (_v_corrosion, _d_corrosion),
 }
 
 

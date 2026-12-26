@@ -1,0 +1,9 @@
+{
+  "mechanism": "speed_compare",
+  "style": "glow_vector",
+  "dur": 5.0,
+  "unit": "km/h",
+  "source": "content/queue.json episode 22-mumbai-ahmedabad-hsr, title 'Bullet Train: India's First High-Speed Rail Line' (comparison only; speeds to be filled from the episode script before use)",
+  "left": {"value": 320, "label": "BULLET TRAIN"},
+  "right": {"value": 100, "label": "EXPRESS TRAIN"}
+}

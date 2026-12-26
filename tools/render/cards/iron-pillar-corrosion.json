@@ -1,0 +1,9 @@
+{
+  "mechanism": "corrosion",
+  "style": "paper_collage",
+  "dur": 6.0,
+  "years": 1600,
+  "source": "content/queue.json episode 41-iron-pillar-delhi, title 'Iron Pillar of Delhi: 1,600 Years Without Rust' (the claim the episode makes; the card shows the shape of the two films, no thickness figures)",
+  "ordinary": {"label": "ORDINARY IRON"},
+  "passive": {"label": "DELHI PILLAR", "film_stops_growing": true}
+}
