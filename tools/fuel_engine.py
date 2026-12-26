@@ -384,7 +384,15 @@ def condition_state(fact):
         return False
     if not (STATE_WORD_ARC.search(claim) or STATE_VERB.search(claim)):
         return False
-    return bool(CONDITION.search(claim))
+    if CONDITION.search(claim):
+        return True
+    # A sentence that states how the thing stood is a before-state even when it uses none of the words
+    # on the condition list above. "The plant was built in 1969 to make pesticides" describes the plant,
+    # its age and its purpose; the list only saw "built" and refused it, so on 26 Dec 2026 Bhopal died at
+    # "nothing dated before the cause in 1984 describes how the thing stood" with sixteen dated events
+    # and fourteen carried facts in the article. The sentence still has to be a state rather than an act,
+    # and the act and administrative refusals above still apply.
+    return bool(STATE_WORD_ARC.search(claim))
 
 
 def arc(facts, subject=""):
