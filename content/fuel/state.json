@@ -9,10 +9,12 @@
   "discarded": 7,
   "written": []
  },
- "last_run": "2026-12-26T07:17:43+05:30",
+ "last_run": "2026-12-26T07:28:42+05:30",
  "tried": {
   "Air France Flight 4590 Concorde crash at Gonesse, 25 July 2000": "2026-12-24",
   "Banqiao Dam": "2026-12-26",
+  "Bhopal disaster": "2026-12-26",
+  "Bhopal gas leak from the Union Carbide methyl isocyanate plant": "2026-12-26",
   "Boeing 737 MAX crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302": "2026-12-24",
   "Chernobyl Unit 4 reactor explosion, 26 April 1986": "2026-12-24",
   "Chicago Fire": "2026-12-26",
@@ -30,6 +32,7 @@
   "Hyatt Regency walkway collapse, Kansas City, 17 July 1981": "2026-12-24",
   "Ignaz Semmelweis": "2026-12-24",
   "Itai-itai disease": "2026-12-24",
+  "Jallianwala Bagh massacre in Amritsar": "2026-12-26",
   "Johnstown Flood": "2026-12-26",
   "Kegworth air disaster": "2026-12-24",
   "Knickerbocker Theatre roof collapse": "2026-12-24",
@@ -45,11 +48,14 @@
   "Radcliffe Award dividing Punjab and Bengal between India and Pakistan": "2026-12-26",
   "Radium Girls": "2026-12-25",
   "Rana Plaza building collapse, Savar, Bangladesh, 24 April 2013": "2026-12-24",
+  "Saccharin": "2026-12-26",
   "Space Shuttle Challenger launch disaster, 28 January 1986": "2026-12-24",
   "Space Shuttle Columbia loss, 1 February 2003": "2026-12-24",
   "Three Mile Island Unit 2 accident, 28 March 1979": "2026-12-24",
   "Triangle Shirtwaist Factory fire": "2026-12-26",
   "Triangle Shirtwaist Factory fire, New York City, 25 March 1911": "2026-12-24",
-  "Turkish Airlines Flight 981 crash at Ermenonville, 3 March 1974": "2026-12-24"
+  "Turkish Airlines Flight 981 crash at Ermenonville, 3 March 1974": "2026-12-24",
+  "Vulcanized rubber": "2026-12-26",
+  "X-ray": "2026-12-26"
  }
 }

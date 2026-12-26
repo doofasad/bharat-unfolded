@@ -1,0 +1,52 @@
+fuel: gate spec 2026-12-24.1 (vendored)
+fuel: 3 seed(s) in the buffer, target 30, target writer pr
+candidate: Bhopal gas leak from the Union Carbide methyl isocyanate plant
+  resolved: 'Bhopal gas leak from the Union Carbide methyl isocyanate plant' -> 'Bhopal disaster'
+  article: Bhopal disaster (53 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Bhopal disaster: 12 references checked, 14 facts carried by a primary or two independent publishers, 16 dated event(s) on one readable source
+  DISCARD: before is not a condition: nothing dated before the cause in 1984 describes how the thing stood
+candidate: Jallianwala Bagh massacre in Amritsar
+  resolved: 'Jallianwala Bagh massacre in Amritsar' -> 'Jallianwala Bagh massacre'
+  article: Jallianwala Bagh massacre (52 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Jallianwala Bagh massacre: 11 references checked, 27 facts carried by a primary or two independent publishers, 7 dated event(s) on one readable source
+  DISCARD: before is not before the cause: nothing is dated earlier than the cause in 1919
+candidate: Bhopal disaster
+  resolved: 'Bhopal disaster' -> 'Bhopal disaster'
+  article: Bhopal disaster (53 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Bhopal disaster: 12 references checked, 14 facts carried by a primary or two independent publishers, 16 dated event(s) on one readable source
+  DISCARD: before is not a condition: nothing dated before the cause in 1984 describes how the thing stood
+candidate: Saccharin
+  resolved: 'Saccharin' -> 'Saccharin'
+  article: Saccharin (26 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Saccharin: 15 references checked, 5 facts carried by a primary or two independent publishers, 3 dated event(s) on one readable source
+  DISCARD: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+candidate: Velcro
+  resolved: 'Velcro' -> 'Velcro'
+  article: Velcro (23 references)
+  UNPROCESSED: timed out on its slice, comes back next run
+candidate: Vulcanized rubber
+  resolved: 'Vulcanized rubber' -> 'Vulcanization'
+  article: Vulcanization (6 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Vulcanization: 6 references checked, 0 facts carried by a primary or two independent publishers, 3 dated event(s) on one readable source
+  DISCARD: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+candidate: X-ray
+  resolved: 'X-ray' -> 'X-ray'
+  article: X-ray (75 references)
+  commons: 3 usable photograph(s), 0 video, 1 API call(s)
+  X-ray: 12 references checked, 19 facts carried by a primary or two independent publishers, 4 dated event(s) on one readable source
+  DISCARD: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+fuel: wrote 0, discarded 7
+fuel: rejected this run:
+  - Bhopal gas leak from the Union Carbide methyl isocyanate plant: before is not a condition: nothing dated before the cause in 1984 describes how the thing stood
+  - Jallianwala Bagh massacre in Amritsar: before is not before the cause: nothing is dated earlier than the cause in 1919
+  - Bhopal disaster: before is not a condition: nothing dated before the cause in 1984 describes how the thing stood
+  - Saccharin: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+  - Velcro: timed out on its slice
+  - Vulcanized rubber: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+  - X-ray: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+fuel: top reason: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, ado (3)
