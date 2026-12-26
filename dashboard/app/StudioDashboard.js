@@ -3,6 +3,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import initialConfig from '../../content/production_config.json';
 import ThemeToggle from './theme-toggle';
+import { mapQueue, RAW_QUEUE } from './model';
+
+// GitHub Pages, read-only (owner, 26 Dec 2026: "the Pages dashboard is read-only. No GitHub token in
+// the browser, ever."). The page reads the pipeline's own JSON and nothing else: every write control
+// is gone from the markup rather than disabled, so nothing on the page looks broken, and one line says
+// where writes go.
+const READ_ONLY = true;
+const WRITES_LINE = 'Writes go through Telegram. Send the change there and the pipeline runs it.';
+const ISSUE_URL = 'https://github.com/doofasad/bharat-unfolded/issues/new';
 
 const SORT_KEY = 'bharat-sort';
 const VIEW_KEY = 'bharat-view';
@@ -84,7 +93,12 @@ function stageState(row, stageKey) {
   return 'pending';
 }
 
-export default function StudioDashboard({ episodes = [], credits = null }) {
+export default function StudioDashboard({ episodes: initialEpisodes = [], credits = null }) {
+  // Live rows: the build-time list paints the first frame, then the browser reads the repo's own
+  // queue.json so the page is never a hand-copied snapshot. A failed fetch leaves the build-time list
+  // in place, which is stale but honest, and the header says which one is on screen.
+  const [episodes, setEpisodes] = useState(initialEpisodes);
+  const [live, setLive] = useState('build');
   const [nowMs, setNowMs] = useState(0);
   const [mainTab, setMainTab] = useState('pipeline'); // pipeline | ops | config
   const [bucket, setBucket] = useState('all');
@@ -95,6 +109,22 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
   const [selectedSlug, setSelectedSlug] = useState(null);
   const [askEpisode, setAskEpisode] = useState(null);
   const [askText, setAskText] = useState('');
+
+  useEffect(() => {
+    let gone = false;
+    fetch(RAW_QUEUE, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('http ' + r.status))))
+      .then((queue) => {
+        if (gone) return;
+        const rows = mapQueue(queue);
+        if (rows.length) {
+          setEpisodes(rows);
+          setLive('live');
+        }
+      })
+      .catch(() => { if (!gone) setLive('build'); });
+    return () => { gone = true; };
+  }, []);
 
   // Server action state
   const [busyKey, setBusyKey] = useState('');
@@ -221,11 +251,15 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
 
   async function askInstinct() {
     if (!askEpisode || !askText.trim()) return;
-    const ok = await callApi('/api/ask', { question: askText.trim(), episode: askEpisode.slug }, `Ask AI on ${askEpisode.slug}`);
-    if (ok) {
-      setAskEpisode(null);
-      setAskText('');
-    }
+    // GitHub Pages runs no server, so the question is filed as an issue in the same repo, which the
+    // owner is already signed in to. The pipeline reads issues and the question lands in the same
+    // coordination file the server route used to write.
+    const title = `Ask AI: ${askEpisode.slug}`;
+    const body = `Episode: ${askEpisode.slug}\n\n${askText.trim()}\n\n_Asked from the Studio dashboard (GitHub Pages)._`;
+    const url = `${ISSUE_URL}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=ask-ai`;
+    window.open(url, '_blank', 'noopener');
+    setAskEpisode(null);
+    setAskText('');
   }
 
   const creditPct = credits ? Math.min(100, Math.max(6, Math.round((credits.days_left / 30) * 100))) : 0;
@@ -235,6 +269,7 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
       {/* Announcement / Status Banner (gojinko.com style) */}
       <div className="jk-banner">
         <span className="jk-mono">/ AUTONOMOUS SHORTS INFRASTRUCTURE</span>
+        <span className="jk-mono" title="read from the repo on load">{live === 'live' ? '· LIVE FROM REPO' : '· LAST BUILD'}</span>
         <span className="jk-banner-sep" aria-hidden="true">·</span>
         <span>All times IST · Self-drive + Service Road active</span>
       </div>
@@ -492,26 +527,6 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
                         <button type="button" className="jk-btn-xs" onClick={() => setSelectedSlug(ep.slug)}>
                           Inspect
                         </button>
-                        {ep.status !== 'posted' ? (
-                          <button
-                            type="button"
-                            className="jk-btn-xs"
-                            disabled={!!busyKey}
-                            onClick={() => callApi('/api/queue/prioritize', { slug: ep.slug }, `Prioritize ${ep.slug}`)}
-                          >
-                            Prioritize
-                          </button>
-                        ) : null}
-                        {ep.status === 'blocked' ? (
-                          <button
-                            type="button"
-                            className="jk-btn-xs jk-btn-dark"
-                            disabled={!!busyKey}
-                            onClick={() => callApi('/api/queue/restore', { slug: ep.slug }, `Restore ${ep.slug}`)}
-                          >
-                            Restore
-                          </button>
-                        ) : null}
                       </div>
                     </div>
                   </article>
@@ -562,16 +577,6 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
                               AI
                             </button>
                             <button type="button" className="jk-btn-xs" onClick={() => setSelectedSlug(ep.slug)}>Inspect</button>
-                            {ep.status !== 'posted' ? (
-                              <button
-                                type="button"
-                                className="jk-btn-xs"
-                                disabled={!!busyKey}
-                                onClick={() => callApi('/api/queue/prioritize', { slug: ep.slug }, `Prioritize ${ep.slug}`)}
-                              >
-                                Prioritize
-                              </button>
-                            ) : null}
                           </div>
                         </td>
                       </tr>
@@ -606,55 +611,13 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
               {episodes.map((e) => <option key={e.slug} value={e.slug}>{e.title}</option>)}
             </datalist>
 
-            <div className="jk-btn-row">
-              <button type="button" className="jk-btn-sec" disabled={!!busyKey || !opsSlug} onClick={() => callApi('/api/queue/prioritize', { slug: opsSlug }, `Prioritize ${opsSlug}`)}>
-                Prioritize Next
-              </button>
-              <button type="button" className="jk-btn-sec" disabled={!!busyKey || !opsSlug} onClick={() => callApi('/api/queue/restore', { slug: opsSlug }, `Restore ${opsSlug}`)}>
-                Restore
-              </button>
-              <button type="button" className="jk-btn-sec" disabled={!!busyKey || !opsSlug} onClick={() => callApi('/api/queue/remove', { slug: opsSlug }, `Remove ${opsSlug}`)}>
-                Remove / Park
-              </button>
-              <button type="button" className="jk-btn-pri" disabled={!!busyKey || !opsSlug} onClick={() => callApi('/api/post', { slug: opsSlug }, `Post Now: ${opsSlug}`)}>
-                Force Build &amp; Post Now
-              </button>
-            </div>
+            <p className="jk-panel-desc" style={{ marginTop: 12 }}>{WRITES_LINE}</p>
           </div>
 
           <div className="jk-panel">
             <div className="jk-mono jk-panel-tag">{'{ SEED_REGISTER }'}</div>
-            <h2 className="jk-panel-title">Inject New Topic</h2>
-            <p className="jk-panel-desc">
-              Appends a new story to <code>docs/seed-register.csv</code> and creates a <code>proposed</code> entry in <code>content/queue.json</code>.
-            </p>
-            <div className="jk-stack">
-              <label className="jk-label">Slug</label>
-              <input className="jk-input" placeholder="e.g. 70-microwave-oven" value={newSlug} onChange={(e) => setNewSlug(e.target.value)} />
-              <label className="jk-label">Title</label>
-              <input className="jk-input" placeholder="e.g. Microwave Oven: The Melted Chocolate Bar" value={newTitle} onChange={(e) => setNewTitle(e.target.value)} />
-              <label className="jk-label">Aliases (optional)</label>
-              <input className="jk-input" placeholder="Percy Spencer, radar magnetron" value={newAliases} onChange={(e) => setNewAliases(e.target.value)} />
-              <button
-                type="button"
-                className="jk-btn-pri"
-                disabled={!!busyKey || !newSlug.trim() || !newTitle.trim()}
-                onClick={async () => {
-                  const ok = await callApi(
-                    '/api/queue/add-topic',
-                    { slug: newSlug.trim(), title: newTitle.trim(), aliases: newAliases.trim() },
-                    `Add ${newSlug.trim()}`
-                  );
-                  if (ok) {
-                    setNewSlug('');
-                    setNewTitle('');
-                    setNewAliases('');
-                  }
-                }}
-              >
-                Add to Register &amp; Queue
-              </button>
-            </div>
+            <h2 className="jk-panel-title">Add a topic</h2>
+            <p className="jk-panel-desc">{WRITES_LINE}</p>
           </div>
 
           <div className="jk-panel jk-panel-wide">
@@ -742,9 +705,6 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
               </div>
 
               <div className="jk-btn-row">
-                <button type="button" className="jk-btn-pri" disabled={!!busyKey} onClick={() => callApi('/api/config', { config: cfg }, 'Save Studio Config')}>
-                  Save to production_config.json
-                </button>
                 <button type="button" className="jk-btn-ghost" onClick={() => setCfg(initialConfig || {})}>
                   Reset
                 </button>
@@ -797,23 +757,6 @@ export default function StudioDashboard({ episodes = [], credits = null }) {
             <div className="jk-drawer-actions">
               <button type="button" className="jk-btn-sec jk-btn-ai" onClick={() => { setAskEpisode(selectedEpisode); setAskText(''); }}>
                 Ask AI
-              </button>
-              {selectedEpisode.status !== 'posted' ? (
-                <button type="button" className="jk-btn-sec" disabled={!!busyKey} onClick={() => callApi('/api/queue/prioritize', { slug: selectedEpisode.slug }, `Prioritize ${selectedEpisode.slug}`)}>
-                  Prioritize Next
-                </button>
-              ) : null}
-              {selectedEpisode.status === 'blocked' ? (
-                <button type="button" className="jk-btn-sec" disabled={!!busyKey} onClick={() => callApi('/api/queue/restore', { slug: selectedEpisode.slug }, `Restore ${selectedEpisode.slug}`)}>
-                  Restore
-                </button>
-              ) : (
-                <button type="button" className="jk-btn-sec" disabled={!!busyKey} onClick={() => callApi('/api/queue/remove', { slug: selectedEpisode.slug }, `Remove ${selectedEpisode.slug}`)}>
-                  Remove / Park
-                </button>
-              )}
-              <button type="button" className="jk-btn-pri" disabled={!!busyKey} onClick={() => callApi('/api/post', { slug: selectedEpisode.slug }, `Post Now: ${selectedEpisode.slug}`)}>
-                Force Build &amp; Post Now
               </button>
             </div>
           </aside>

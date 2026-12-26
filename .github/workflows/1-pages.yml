@@ -1,0 +1,52 @@
+name: 1-pages
+
+# The dashboard, on GitHub Pages (owner, 26 Dec 2026: "Move it to github... dashboard on GitHub itself").
+# Pages serves files and runs nothing, so this is a static export: no server routes, no token in the
+# browser, and every number on the page is read from the repo's own JSON at load time.
+#
+# It rebuilds when the dashboard changes and when the queue changes, so the build-time first paint is
+# never older than the last queue write. The page then refreshes itself from the raw queue.json.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'dashboard/**'
+      - 'content/queue.json'
+      - 'content/production_config.json'
+      - '.github/workflows/1-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - name: Build the static export
+        working-directory: dashboard
+        env:
+          PAGES_BASE_PATH: /bharat-unfolded
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: dashboard/out}
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
