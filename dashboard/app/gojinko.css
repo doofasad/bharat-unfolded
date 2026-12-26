@@ -68,8 +68,11 @@ html, body {
 .bu-band-in { max-width: 1180px; margin: 0 auto; padding: 0 var(--g, 20px); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .bu-band span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(249,249,249,.72); }
 .bu-band b { font-family: var(--font-jk); font-weight: 500; font-size: 14px; color: var(--paper); }
-.bu-arrive { opacity: 0; transform: translateY(12px); animation: bu-lift .42s var(--ease) forwards; }
-@keyframes bu-lift { to { opacity: 1; transform: translateY(0); } }
+/* Motion on arrival only, once. The element is visible without the animation, so a browser that
+   asks for reduced motion (or a screenshot taken mid-frame) still shows the content. */
+.bu-arrive { animation: bu-lift .42s var(--ease) both; }
+@keyframes bu-lift { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .bu-arrive { animation: none; opacity: 1; transform: none; } }
 .bu-note { padding: 14px 0; font-size: 11px; letter-spacing: .04em; color: var(--muted); }
 @media (max-width: 700px) {
   .bu-figures { grid-template-columns: repeat(2, 1fr); }
