@@ -54,5 +54,17 @@ check("a question hook is refused",
 check("a setup opener is refused",
       bool(CL.hook_problems("Imagine you see a bridge in Maharashtra that grows out of a living tree", "t")))
 
+# 5. Episode numbers are unique, except the two legacy pairs both sides of which are already posted.
+import collections
+import json
+import os
+q = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                "content", "queue.json"), encoding="utf-8"))
+nums = collections.Counter(os.path.basename(e["dir"]).split("-")[0]
+                           for e in q.get("episodes", []) if os.path.basename(e["dir"])[:2].isdigit())
+LEGACY = {"01", "09"}          # 01-chenab/01-penicillin and 09-vizhinjam/09-broad-street, all posted
+collisions = {k: v for k, v in nums.items() if v > 1 and k not in LEGACY}
+check("no two queue rows share an episode number", not collisions, str(collisions))
+
 print("\n%d check(s) failed" % len(FAIL) if FAIL else "\nall engine checks passed")
 sys.exit(1 if FAIL else 0)

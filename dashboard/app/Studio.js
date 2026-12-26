@@ -66,6 +66,7 @@ export default function Studio({ episodes: initial = [], readiness: ready0 = nul
   return (
     <>
       <div className="bu-wrap jk-root">
+        <div className="bu-rule" aria-hidden="true" />
         <header className="bu-head bu-arrive">
           <div className="bu-brand">
             <span className="bu-brand-name">Bharat Unfolded</span>
@@ -73,7 +74,7 @@ export default function Studio({ episodes: initial = [], readiness: ready0 = nul
           </div>
           <nav className="bu-nav">
             <a href="#episodes">Episodes</a>
-            <a href={ISSUE + '?labels=ask-ai&title=' + encodeURIComponent('Ask AI')}>Ask AI</a>
+            <a className="is-primary" href={ISSUE + '?labels=ask-ai&title=' + encodeURIComponent('Ask AI')}>Ask AI</a>
             <ThemeToggle />
           </nav>
         </header>
@@ -119,7 +120,7 @@ export default function Studio({ episodes: initial = [], readiness: ready0 = nul
               <span className="bu-row-n">{r.slug.split('-')[0]}</span>
               <span className="bu-row-t">{r.title}</span>
               <span className="bu-row-m">{statusOf(r)}</span>
-              <span className="bu-row-m is-hide">{r.reason || '—'}</span>
+              <span className="bu-row-m is-reason is-hide" title={r.reason || ''}>{r.reason || '—'}</span>
               <a className="bu-row-a is-hide" href={ISSUE + '?labels=ask-ai&title=' + encodeURIComponent('Ask AI: ' + r.slug)}>Ask</a>
             </div>
           ))}

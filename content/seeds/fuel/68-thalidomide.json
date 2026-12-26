@@ -275,7 +275,7 @@
  "proposed": null,
  "register": {
   "aliases": "Thalidomide",
-  "slug": "64-thalidomide",
+  "slug": "68-thalidomide",
   "subject_type": "medicine",
   "title": "Thalidomide"
  },
@@ -287,14 +287,14 @@
   "change_before": "The toxicity was examined in several animals, and the drug was introduced in 1956 as a sedative, but it was never tested on pregnant women.",
   "change_duration": "1956 to 1961, 5 years",
   "pillar": "medicine",
-  "slug": "64-thalidomide",
+  "slug": "68-thalidomide",
   "stamp": "",
   "status_deprecated_use_queue_json": "",
   "title": "Thalidomide | Bharat Unfolded #Shorts",
   "title_main": "Thalidomide",
   "title_sub": "Medicine, 1956"
  },
- "slug": "64-thalidomide",
+ "slug": "68-thalidomide",
  "title_authoritative": false,
  "written_at": "2026-12-24T21:24:17+05:30"
 }
