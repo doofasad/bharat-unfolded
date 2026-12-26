@@ -11,5 +11,13 @@
   "enable_broll": true,
   "enable_sound_cues": true,
   "music_volume": 0.14,
-  "enable_motion_inserts": false
+  "enable_motion_inserts": false,
+  "craft": {
+    "shot_seconds_min": 2.4,
+    "shot_seconds_max": 3.6,
+    "shot_floor": 1.2,
+    "shot_ceiling": 7.0,
+    "max_same_kind_run": 2,
+    "enforce_craft_check": false
+  }
 }

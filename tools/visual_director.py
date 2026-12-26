@@ -13,6 +13,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "render"))
+import diagram  # noqa: E402  the diagram-card validator and renderer
+
 MAX_HOLD = 2.5
 NUM_RE = re.compile(r"\b\d[\d,.\-]*\b")
 YEAR_RE = re.compile(r"\b(?:1[5-9]\d\d|20\d\d)\b")
@@ -165,6 +168,17 @@ def plan_episode(ep_dir):
             hints[int(h["line"])] = dict(h["spec"])
         except (KeyError, TypeError, ValueError):
             continue
+    diagram_hints = {}
+    for h in (meta.get("diagrams") or []):
+        try:
+            spec = dict(h["spec"])
+            errs = diagram.validate(spec)
+            if errs:
+                print("  diagram line %s rejected: %s" % (h.get("line"), "; ".join(errs)))
+                continue
+            diagram_hints[int(h["line"])] = spec
+        except (KeyError, TypeError, ValueError):
+            continue
     inserts_used = []
     last_insert = -9
 
@@ -181,7 +195,16 @@ def plan_episode(ep_dir):
 
         # Animated inserts (docs/STYLE.md). Off unless the switch is on; at most two per episode,
         # never on the hook or the loop-ending line, never two in a row.
-        if allow_motion and i != 0 and i != n_story - 1 and (i - last_insert) > 1 and len(inserts_used) < 2:
+        # A diagram card (docs/STYLE.md): a script line that explains a mechanism gets a drawn card
+        # instead of a still with a pan. The card must pass diagram.validate() first, or the beat
+        # keeps its photograph -- a diagram that cannot be made correct is worse than a photo.
+        if allow_motion and i != 0 and i != n_story - 1 and (i - last_insert) > 1 and len(inserts_used) < 2 \
+                and i in diagram_hints:
+            insert_spec = {"type": "diagram", "spec": diagram_hints[i]}
+            mode = "motion_insert"
+            inserts_used.append(i)
+            last_insert = i
+        elif allow_motion and i != 0 and i != n_story - 1 and (i - last_insert) > 1 and len(inserts_used) < 2:
             spec = hints.get(i) or _derived_insert(script[i])
             if spec:
                 mode = "motion_insert"

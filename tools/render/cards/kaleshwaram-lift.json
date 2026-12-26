@@ -1,0 +1,15 @@
+{
+  "mechanism": "lift",
+  "style": "paper_collage",
+  "dur": 6.0,
+  "source": "content/queue.json episode 16-kaleshwaram, title 'Pushing a River Uphill' (mechanism only; no elevations asserted)",
+  "flow": "uphill",
+  "source_elev": 0,
+  "source_label": "GODAVARI",
+  "outfall_label": "UPLAND",
+  "stations": [
+    {"elev": 30, "label": "STAGE 1", "elev_label": "PUMP"},
+    {"elev": 60, "label": "STAGE 2", "elev_label": "PUMP"},
+    {"elev": 90, "label": "STAGE 3", "elev_label": "PUMP"}
+  ]
+}

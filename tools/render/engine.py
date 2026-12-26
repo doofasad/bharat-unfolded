@@ -56,6 +56,7 @@ except (OSError, ValueError):
     _PCFG = {}
 MOTION_ON = os.environ.get("BU_MOTION_INSERTS") == "1" or bool(_PCFG.get("enable_motion_inserts"))
 import motion as _motion
+import diagram as _diagram
 W,H=SP.size(_META); FPS=SP.FPS
 def px(v): return SP.px(v,K)
 S=json.load(open(os.path.join(d,"script.json"),encoding="utf-8"))+[None]
@@ -186,7 +187,9 @@ def caption(img,I,t,sc=None):
     # On a paper insert the caption cannot be white with a black outline: it goes to the ink colour
     # with no outline, which is what he asked for (25 Dec). Amber does not survive on cream either,
     # so on paper the accent stays in the graphic and the type is ink throughout.
-    paper = bool((sc or {}).get("kind")=="motion" and MOTION_ON)
+    _sp = (sc or {}).get("spec") or {}
+    paper = bool((sc or {}).get("kind")=="motion" and MOTION_ON
+                 and (_sp.get("type") != "diagram" or (_sp.get("spec") or {}).get("style") == "paper_collage"))
     if pr.get("text") and float(pr.get("from",0))<=t<float(pr.get("to",0)):
         probe=ImageDraw.Draw(Image.new("RGBA",(8,8)))
         import engine_geometry as _GP
@@ -256,7 +259,10 @@ def credit(img,text):
     return Image.alpha_composite(img,ov)
 
 sc=SC[I]; dur=D[I]
-_MS = sc.get("spec") if (sc.get("kind")=="motion" and MOTION_ON and (sc.get("spec") or {}).get("type") in getattr(_motion,"TYPES",{})) else None
+_SP = sc.get("spec") if (sc.get("kind")=="motion" and MOTION_ON) else None
+_MS = _SP if (_SP or {}).get("type") in getattr(_motion,"TYPES",{}) else None
+# a diagram card: one script line, a mechanism drawn correct, same switch and same gates
+_DG = _SP if (_SP or {}).get("type")=="diagram" else None
 ph=sc.get("photo")
 # Commons files carry EXIF orientation (this series already shipped one photo sideways because of it),
 # and PIL does not apply the tag on its own.
@@ -307,7 +313,9 @@ for fr in range(n):
     t=fr/FPS; p=fr/max(n-1,1)
     sbs=sc.get("sub_beats") or []
     light=sc.get("light","neutral")
-    if _MS is not None:
+    if _DG is not None:
+        im=_diagram.render(_DG["spec"],t,dur,W,H).convert("RGBA")
+    elif _MS is not None:
         # an insert is a scene like any other: same caption, same credit, same gates
         im=_motion.render(_MS,t,dur,W,H,K,_LAT).convert("RGBA")
         # the insert keeps moving under its own type: a slow push-in, the same grammar the stills
@@ -341,7 +349,7 @@ for fr in range(n):
             im=kb(im0,p,pres["z0"],pres["z1"],pres["fx"],pres["fy"],pres["tx"],pres["ty"]).convert("RGBA")
         else:
             im=kb(im0,p,k["z0"],k["z1"],k["fx"],k["fy"],k["tx"],k["ty"]).convert("RGBA")
-    if _MS is None:
+    if _MS is None and _DG is None:
         if sc.get("sepia"):
             g=ImageOps.colorize(im.convert("L"),"#241a10","#f2e3c2").convert("RGBA")
             im=Image.blend(im,g,sc["sepia"])
@@ -350,7 +358,7 @@ for fr in range(n):
             im=ImageEnhance.Contrast(im).enhance(1.2)
         im=dim(im,sc.get("dim",40),light=light)
     im=caption(im,I,t,sc)
-    im=credit(im,None if _MS is not None else sc.get("credit"))
+    im=credit(im,None if (_MS is not None or _DG is not None) else sc.get("credit"))
     a=1.0                     # no fade from black: frame one at 0.0s is the picture
     arr=np.asarray(im.convert("RGB"))
     if a<1: arr=(arr*a).astype(np.uint8)
