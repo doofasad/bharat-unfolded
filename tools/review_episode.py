@@ -30,7 +30,9 @@ accuracy (a figure the facts do not carry, a claim that drifted from them) and, 
 pipeline, imagery and rights.
 
 Score: 100 minus the style deductions below, floored at 0. Pass at 60 or more, and only with
-no hard flag: an unsupported claim or a changed meaning holds the episode whatever it scores.
+no hard flag: an unsupported claim or a changed meaning holds the episode whatever it scores. Since
+26 Dec 2026 the score is a record, not a gate: only a fact with no source, an image licence failure or
+a banned image stops a script.
 A script that says a tunnel was "completed" on the date it was inaugurated, or that carries a
 premise the seed never gave, is held.
   language -5 each (max 15)   pronunciation -5 each (max 10)
@@ -42,7 +44,7 @@ appends one line per review to content/review_log.jsonl so the scores are on the
 Usage: python3 tools/review_episode.py episodes/03-atal-tunnel
 Env:   SARVAM_API_KEY      the model pass (without it the run stops with exit 2)
        REVIEW_OFFLINE=1   code checks only, for local work
-Exit:  0 pass (score 60 or more, no hard flag), 1 fail, 2 the reviewer itself could not run
+Exit:  0 pass (no hard flag), 1 fail, 2 the reviewer itself could not run
 """
 import channel_locale as _CL  # noqa: E402  - the channel's language, needed by code_checks
 import datetime
@@ -68,15 +70,21 @@ FUNCTION_WORDS = {
     "is", "was", "were", "are", "which", "that", "as", "into", "under", "above", "between",
 }
 MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "करोड़", "अरब")
-# What still holds an episode: factual accuracy, and the shape the renderer needs. Nothing else.
-HARD = ("structure", "unsupported_number", "vague_magnitude", "model:drift", "model:unsupported",
-        "model:no_change")
+# Owner's decision, 26 Dec 2026: exactly three things stop a script - a fact with no source behind
+# it, an image licence failure, a banned image. The first is all that these four flag kinds test: a
+# number with no fact behind it, a magnitude said in words with no figure, a claim the facts do not
+# carry, and a fact whose meaning the line changed. The other two are the media gates in the render
+# path (fetch_photos/commons_media refuse an unlicensed or banned image), which did not move.
+# Style, structure, dry, spec, off_angle, language, the hook and the arc are scored and shown, and
+# cannot stop a script any more.
+HARD = ("unsupported_number", "vague_magnitude", "model:drift", "model:unsupported")
 # Recorded and shown, never holding. On 15 Dec 2026 the owner read a list of blocked episodes and said
 # "could you remove some stricter checks and let them run": these six were what was blocking them, and
 # they are judgements about taste and engagement, not about whether the video is true. The imagery and
 # rights question is not loosened anywhere, and neither is a fact.
-ADVISORY = ("spec_sheet", "model:no_loop", "model:no_opening", "model:stake_late",
-            "model:many_facts", "model:static")
+ADVISORY = ("spec_sheet", "structure", "model:no_change", "model:no_loop", "model:no_opening",
+            "model:stake_late", "model:many_facts", "model:static", "model:dry", "model:off_angle",
+            "model:language", "model:hook")
 # A script that reads as a specification sheet is the failure this series keeps hitting: length, width,
 # capacity, speed, cost, one line after another. One number inside a sentence that says what happened,
 # who it affected or why it matters is fine. Two measurement-only lines cost 20 points; three, or two in
@@ -406,6 +414,11 @@ def code_checks(lines, facts, scenes, titles, folder=""):
     return flags
 
 
+def decide(flags):
+    """What holds a script: a hard flag and nothing else. The score is a record, not a gate."""
+    return [f for f in flags if f["kind"] in HARD]
+
+
 def score_of(flags):
     """100 minus the deductions, floored at 0, plus a per-kind breakdown for the log."""
     used, parts = {}, []
@@ -557,7 +570,7 @@ def main():
         print("REVIEW_OFFLINE=1: the model pass was skipped")
 
     score, deductions = score_of(flags)
-    hard = [f for f in flags if f["kind"] in HARD]
+    hard = decide(flags)
     advisory = [f for f in flags if f["kind"] in ADVISORY]
     if advisory:
         print("advisory, recorded and not holding: " + ", ".join(sorted({f["kind"] for f in advisory})))
@@ -577,7 +590,9 @@ def main():
         hard = kept
         if suppressed:
             print("OWNER OVERRIDE: spec_sheet does not hold a script he accepted as written")
-    passed = (score >= PASS_SCORE or owner_ok) and not hard
+    # The score is recorded and shown, never gating: the owner moved style and structure out of the
+    # gate on 26 Dec 2026, so a script that is factual passes whatever it scores on taste.
+    passed = not hard
     verdict = "pass" if passed else "fail"
     sha = hashlib.sha256("\n".join(lines).encode()).hexdigest()[:16]
     now = datetime.datetime.now(IST).isoformat(timespec="seconds")

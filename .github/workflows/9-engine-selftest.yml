@@ -1,0 +1,22 @@
+name: 9-engine-selftest
+
+# The owner's 26 Dec 2026 rule: exactly three things stop a script - a fact with no source, an image
+# licence failure, a banned image. Style, structure, arc, language and the hook are scored and shown
+# and cannot hold an episode; the hook is a paradox stated as fact in ten to sixteen words with no
+# setup. tools/engine_selftest.py proves that split without a model call, and fails if a style flag
+# gets back into HARD, if a low score holds a script on its own, or if the hook band widens.
+on:
+  push:
+    branches: [engine/advisory-reviewer, engine/trends-input]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Prove the gate holds facts only and the hook shape is enforced
+        run: python3 tools/engine_selftest.py

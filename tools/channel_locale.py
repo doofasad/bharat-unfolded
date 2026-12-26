@@ -106,7 +106,11 @@ SHAPE = {
 # find out. The did-you-know question opener is out.
 # Five to nine words is an English measure. Hindi says the same thing in more words (his own good
 # stepwell hook is ten), so Hindi keeps a wider count rather than being failed for its grammar.
-HOOK_WORDS = (5, 9) if EN else (5, 12)
+# Owner's shape, 26 Dec 2026, taken from the build reel he approved: a paradox stated as fact in
+# sentence one, no setup, ten to sixteen words, and "you see" as the turn where it fits. Ten words is
+# the floor because a five-word hook was a caption, not a claim that contradicts itself.
+HOOK_WORDS = (10, 16) if EN else (5, 12)
+HOOK_TURN = "you see"
 HOOK_FORBID = re.compile(
     r"\b(longest|biggest|largest|tallest|highest|deepest|smallest|cheapest|fastest|first|"
     r"miracle|wonder|challenge|challenging|difficult|impossible|incredible|amazing)\b"
@@ -122,6 +126,12 @@ HOOK_LABEL = re.compile(
     r"is a (project|plan|scheme|challenge)|connectivity|game.?changer\b", re.I)
 
 
+# The owner's 26 Dec shape: no setup before the claim. A hook that warms the viewer up is a caption.
+HOOK_SETUP = re.compile(
+    r"^\s*(?:imagine|picture|think about|what if|have you ever|ever wondered|here'?s|"
+    r"let me tell you|once upon|in india there|this is (?:the )?story)", re.I)
+
+
 def hook_problems(line, title=""):
     """Why line 1 is not a hook, in the owner's terms. Empty when it is one."""
     bad = []
@@ -131,6 +141,9 @@ def hook_problems(line, title=""):
     words = [w for w in re.split(r"\s+", text) if w]
     if not HOOK_WORDS[0] <= len(words) <= HOOK_WORDS[1]:
         bad.append("line 1 is %d words; the hook is %d to %d" % (len(words), HOOK_WORDS[0], HOOK_WORDS[1]))
+    setup = HOOK_SETUP.match(text)
+    if setup:
+        bad.append("line 1 opens on setup (%r); the paradox comes first" % setup.group(0).strip())
     hit = HOOK_FORBID.search(text)
     if hit:
         bad.append("line 1 carries %r, which labels the subject instead of showing it" % hit.group(0))
