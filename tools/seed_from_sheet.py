@@ -139,10 +139,24 @@ def write_xlsx():
 
 
 def eligible_slugs():
+    """Every row the compiler may compile.
+
+    A blocked row is included when the compiler itself is what blocked it: a row refused for
+    "Seed cannot compile" is a row whose sheet entry was wrong, and correcting the sheet is exactly
+    how it comes back. Before this, those rows could never return - the compiler skipped anything
+    that was not proposed, so fixing the sheet changed nothing and the row sat blocked forever.
+    """
     with open(QUEUE, encoding="utf-8") as f:
         rows = json.load(f)["episodes"]
-    return {os.path.basename(e["dir"]) for e in rows if e["status"] == "proposed"
-            and not e.get("stages", {}).get("reviewed")}
+    out = set()
+    for e in rows:
+        if e.get("stages", {}).get("reviewed"):
+            continue
+        if e["status"] == "proposed":
+            out.add(os.path.basename(e["dir"]))
+        elif e["status"] == "blocked" and str(e.get("reason", "")).startswith("Seed cannot compile"):
+            out.add(os.path.basename(e["dir"]))
+    return out
 
 
 def check_episode(row, facts, photos):
@@ -283,6 +297,16 @@ def main():
             fh.write("\n")
         compiled += 1
         print("compiled content/topics/%s.json" % slug)
+        # A row the compiler had blocked comes back the moment its sheet entry compiles, and its park
+        # lifts with it, so the picker can take it without anyone remembering to undo the refusal.
+        try:
+            import episode_state
+            import refusals
+            episode_state.stage('episodes/' + slug, 'proposed')
+            refusals.clear(slug)
+            print("re-proposed %s: it compiles now" % slug)
+        except Exception as exc:
+            print("compiled %s but could not re-propose it: %s" % (slug, type(exc).__name__))
 
     print("compiled %d ready seed(s), %d idea row(s), %d problem(s)" % (compiled, ideas, len(problems)))
     for p in problems:

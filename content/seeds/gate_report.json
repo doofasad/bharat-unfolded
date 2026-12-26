@@ -1,1 +1,142 @@
-{}
+{
+ "46-dholavira-reservoirs": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 0",
+  "at most one fact may be a bare measurement or an administrative fact, has 3"
+ ],
+ "51-kochi-metro": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 0",
+  "at most one fact may be a bare measurement or an administrative fact, has 4",
+  "photo around_kochi_metro_(4).jpg needs its Wikimedia Commons page",
+  "photo around_kochi_metro_(5).jpg needs its Wikimedia Commons page",
+  "photo around_kochi_metro_(6).jpg needs its Wikimedia Commons page"
+ ],
+ "52-kudankulam-nuclear-power-plant": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 0",
+  "at most one fact may be a bare measurement or an administrative fact, has 4",
+  "every fact needs two https source URLs: Unit‑4 has a net capacity of 1,000 MW",
+  "every fact needs two https source URLs: Construction of Unit‑4 began in 2015",
+  "photo kknpp_pti.jpg needs its Wikimedia Commons page",
+  "photo kudankulam_04710079_(8386517846).jpg needs its Wikimedia Commons page",
+  "photo kudankulam_04710080_(8386517718).jpg needs its Wikimedia Commons page"
+ ],
+ "53-indira-gandhi-international-airport": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "every fact needs two https source URLs: It is the busiest airport of India in terms of passenger tra",
+  "photo delhi_airport_terminal_3.jpeg needs its Wikimedia Commons page",
+  "photo delhi_airport_departure_terminal_1a_(3).jpg needs its Wikimedia Commons page",
+  "photo delhi_airport_terminal_3.jpg needs its Wikimedia Commons page"
+ ],
+ "54-mullaperiyar-dam": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 1",
+  "at most one fact may be a bare measurement or an administrative fact, has 3",
+  "every fact needs two https source URLs: On 21 November 2014, the water level hit 142 feet for the fi",
+  "every fact needs two https source URLs: The reservoir again hit the maximum limit of 142 feet on 15 ",
+  "photo mullaperiyar_-from_inside.jpg needs its Wikimedia Commons page",
+  "photo mullaperiyar_lake_-_panoramio.jpg needs its Wikimedia Commons page",
+  "photo mullaperiyar_penstock_pipes.jpg needs its Wikimedia Commons page"
+ ],
+ "55-mars-orbiter-mission": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 0",
+  "at most one fact may be a bare measurement or an administrative fact, has 3",
+  "every fact needs two https source URLs: The Mars Orbiter Mission probe lifted off from the First Lau",
+  "every fact needs two https source URLs: The launch window was approximately 20 days long and started",
+  "every fact needs two https source URLs: It was put into Mars orbit on 24 September 2014.",
+  "photo \"uvalde_mom\"_at_sxsw_2025.jpg needs its Wikimedia Commons page",
+  "photo needs a .jpg or .png file name",
+  "photo a_delegation_led_by_the_isro_chairman,_dr._k._radhakrishnan_ needs its Wikimedia Commons page",
+  "photo needs a .jpg or .png file name",
+  "duplicate photo file a_delegation_led_by_the_isro_chairman,_dr._k._radhakrishnan_",
+  "photo a_delegation_led_by_the_isro_chairman,_dr._k._radhakrishnan_ needs its Wikimedia Commons page"
+ ],
+ "56-ranaghat-krishnanagar-city-lalgola-line": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 0",
+  "at most one fact may be a bare measurement or an administrative fact, has 3",
+  "photo bethuadahari_rail_station_in_bethuadahari_01.jpg needs its Wikimedia Commons page",
+  "photo bethuadahari_rail_station_in_bethuadahari_02.jpg needs its Wikimedia Commons page",
+  "photo bethuadahari_rail_station_in_bethuadahari_03.jpg needs its Wikimedia Commons page"
+ ],
+ "57-chhatrapati-shivaji-maharaj-internationa": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "photo needs a .jpg or .png file name",
+  "photo ajit_singh_addressing_the_inaugural_function_of_the_new_inte needs its Wikimedia Commons page",
+  "photo csmia_terminal_2_landside_view.jpg needs its Wikimedia Commons page",
+  "photo chhatrapati_shivaji_airport_t2.jpg needs its Wikimedia Commons page"
+ ],
+ "58-jaitapur-nuclear-power-project": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 1",
+  "at most one fact may be a bare measurement or an administrative fact, has 2",
+  "photo needs a .jpg or .png file name",
+  "photo jairam_ramesh_and_addressing_a_press_conference_on_environme needs its Wikimedia Commons page",
+  "photo iran_talks_vienna_14_july_2015_(19067069963).jpg needs its Wikimedia Commons page",
+  "photo needs a .jpg or .png file name",
+  "photo negotiations_about_iranian_nuclear_program_-_eu_high_represe needs its Wikimedia Commons page",
+  "photo needs a .jpg or .png file name",
+  "photo p5+1_talks_with_iran_in_geneva,_switzerland_(11023371743).jp needs its Wikimedia Commons page"
+ ],
+ "59-kempegowda-international-airport": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 0",
+  "at most one fact may be a bare measurement or an administrative fact, has 3",
+  "photo arrivals_area_of_blr_airport,_july_2013.jpg needs its Wikimedia Commons page",
+  "photo bial-term-nite.jpg needs its Wikimedia Commons page",
+  "photo bial-terminal-from-taxi-stand.jpg needs its Wikimedia Commons page"
+ ],
+ "60-group-of-monuments-at-mahabalipuram": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 0",
+  "at most one fact may be a bare measurement or an administrative fact, has 3",
+  "every fact needs two https source URLs: The site has 40 ancient monuments and Hindu temples, includi",
+  "every fact needs two https source URLs: ratha temples with monolithic processional chariots, built b",
+  "photo dharmaraja_mandapa,_mahabalipuram,_tamil_nadu.jpg needs its Wikimedia Commons page",
+  "photo needs a .jpg or .png file name",
+  "photo dharmaraja_ratha,_a_hindu_monument_at_mahabalipuram,_tamil_n needs its Wikimedia Commons page",
+  "photo needs a .jpg or .png file name",
+  "photo elephant_reliefs_at_the_group_of_monuments_at_mahabalipuram. needs its Wikimedia Commons page"
+ ],
+ "61-uttarakhand-tunnel-rescue": [
+  "photo 2023_uttarakhand_tunnel_collapse.jpg needs its Wikimedia Commons page",
+  "photo needs a .jpg or .png file name",
+  "photo cats_canyon_tunnel_(tunnel_1)_north_portal_during_regauging. needs its Wikimedia Commons page",
+  "photo needs a .jpg or .png file name",
+  "photo cats_canyon_tunnel_(tunnel_1)_shoefly_track_around_tunnel.jp needs its Wikimedia Commons page"
+ ],
+ "62-chennai-international-airport": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 1",
+  "at most one fact may be a bare measurement or an administrative fact, has 4",
+  "photo approach_indigo_a320neo_vt-isy_chennai_aug22_a7c_02301.jpg needs its Wikimedia Commons page",
+  "photo approach_indigo_a320neo_vt-isy_chennai_aug22_a7c_02305.jpg needs its Wikimedia Commons page",
+  "photo emirates_777-300.jpg needs its Wikimedia Commons page"
+ ]
+}
