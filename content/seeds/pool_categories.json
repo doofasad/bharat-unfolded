@@ -1,0 +1,13 @@
+{
+ "note": "Categories the weekly refill walks. India-first is a lean, not a limit (owner, 26 Dec 2026: 'Bharat Unfolded can become anything as long as we are getting views'). A category is a place to look, not a promise: most articles in it will not document a change over time, and the seed gate still refuses them.",
+ "categories": [
+  {"category": "History_of_medicine", "lean": "india-first"},
+  {"category": "Engineering_failures", "lean": "anywhere"},
+  {"category": "Shipwrecks", "lean": "anywhere"},
+  {"category": "Space_program_of_the_Soviet_Union", "lean": "anywhere"},
+  {"category": "History_of_radiation_protection", "lean": "anywhere"},
+  {"category": "Dams_in_India", "lean": "india"},
+  {"category": "Railway_tunnels_in_India", "lean": "india"},
+  {"category": "Water_supply_and_sanitation_in_India", "lean": "india"}
+ ]
+}
