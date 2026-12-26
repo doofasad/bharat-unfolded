@@ -1,5 +1,5 @@
 import { Work_Sans, DM_Mono } from 'next/font/google';
-import './style.css';
+import './gojinko.css';
 
 const workSans = Work_Sans({
   subsets: ['latin'],
