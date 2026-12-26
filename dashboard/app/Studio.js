@@ -65,7 +65,7 @@ export default function Studio({ episodes: initial = [], readiness: ready0 = nul
 
   return (
     <>
-      <div className="bu-wrap">
+      <div className="bu-wrap jk-root">
         <header className="bu-head bu-arrive">
           <div className="bu-brand">
             <span className="bu-brand-name">Bharat Unfolded</span>
@@ -128,7 +128,7 @@ export default function Studio({ episodes: initial = [], readiness: ready0 = nul
         <div className="bu-note">{WRITES}</div>
       </div>
 
-      <div className="bu-band">
+      <div className="bu-band jk-root">
         <div className="bu-band-in">
           <span>Sarvam <b>{readiness ? readiness.sarvam : 'not read'}</b></span>
           <span>Gemini <b>{readiness ? readiness.gemini : 'free tier'}</b></span>
