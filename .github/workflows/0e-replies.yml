@@ -8,7 +8,10 @@ name: 0e-replies
 # holds it and keeps his words with it. Ambiguous is a hold, never a post.
 
 on:
-  # Paused until 1 January 2027: 196 Actions minutes left for nine days. Replies are read on the next manual run.
+  # Back on, 26 Dec 2026: the repo is public, so Actions minutes are no longer billed and the reason
+  # this was paused is gone. One run a day, about a minute.
+  schedule:
+    - cron: '42 2 * * *'      # 08:12 IST daily
   workflow_dispatch:
 
 permissions:

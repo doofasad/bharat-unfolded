@@ -45,9 +45,14 @@
   "at most one fact may be a bare measurement or an administrative fact, has 3",
   "every fact needs two https source URLs: On 21 November 2014, the water level hit 142 feet for the fi",
   "every fact needs two https source URLs: The reservoir again hit the maximum limit of 142 feet on 15 ",
-  "photo mullaperiyar_-from_inside.jpg needs its Wikimedia Commons page",
-  "photo mullaperiyar_lake_-_panoramio.jpg needs its Wikimedia Commons page",
-  "photo mullaperiyar_penstock_pipes.jpg needs its Wikimedia Commons page"
+  "photo Damage_Dam.jpg needs its Wikimedia Commons page",
+  "photo LeakFound_Dam.jpg needs its Wikimedia Commons page",
+  "photo Leak_Joints.jpg needs its Wikimedia Commons page",
+  "photo Mullaiperiyar_Dam_section.png needs its Wikimedia Commons page",
+  "photo Mullaperiyar_-from_inside.JPG needs its Wikimedia Commons page",
+  "photo Mullaperiyar_lake_-_panoramio.jpg needs its Wikimedia Commons page",
+  "photo Mullaperiyar_penstock_pipes.JPG needs its Wikimedia Commons page",
+  "photo Mullaperiyar_penstock_pipes_and_Canal_to_lower_dam.JPG needs its Wikimedia Commons page"
  ],
  "55-mars-orbiter-mission": [
   "missing required change_before",

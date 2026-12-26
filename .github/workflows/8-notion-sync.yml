@@ -1,6 +1,9 @@
 name: 8-notion-timeline
 on:
-  # Paused until 1 January 2027: 196 Actions minutes left for nine days. The timeline catches up on the next manual run.
+  # Back on, 26 Dec 2026: the repo is public, so Actions minutes are no longer billed. One run a day,
+  # about a minute, and the timeline stops drifting between manual runs.
+  schedule:
+    - cron: '12 3 * * *'      # 08:42 IST daily
   workflow_dispatch:
 permissions:
   contents: read
