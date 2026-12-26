@@ -32,8 +32,10 @@ html, body {
 .bu-brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .bu-brand-name { font-family: var(--font-jk); font-weight: 500; font-size: 17px; letter-spacing: -.01em; }
 .bu-live { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.bu-nav { display: flex; align-items: center; gap: 18px; }
+.bu-nav { display: flex; align-items: center; gap: 18px; flex-wrap: nowrap; }
+.bu-brand-name, .bu-live { white-space: nowrap; }
 .bu-nav a, .bu-nav button {
+  white-space: nowrap;
   font-family: var(--font-jk-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
   color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none;
   border-bottom: 1px solid transparent;
