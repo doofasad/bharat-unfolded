@@ -468,7 +468,7 @@ def _d_corrosion(c, spec, t, dur):
 
     # one time axis for both, because both are the same years
     c.line([(W * 0.32, top - 60), (W * 0.68, top - 60)], S["mute"], width=2)
-    c.text(W / 2.0, top - 92, "%s YEARS" % ("%g" % years), 36, S["ink"])
+    c.text(W / 2.0, top - 92, "%s YEARS" % ("{:,}".format(int(years)) if years == int(years) else "%g" % years), 36, S["ink"])
     return
 
 MECHANISMS = {
