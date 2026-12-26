@@ -531,14 +531,17 @@
   {
    "dir": "episodes/16-kaleshwaram",
    "title": "Kaleshwaram: A River Pushed 500 Metres Uphill | Bharat Unfolded #Shorts",
-   "status": "built",
+   "status": "posted",
    "stages": {
     "proposed": "2026-12-09",
     "reviewed": "2026-12-26T10:06:02+05:30",
     "voiced": "2026-12-26T11:34:05+05:30",
-    "built": "2026-12-26T11:36:56+05:30"
+    "built": "2026-12-26T11:36:56+05:30",
+    "posted": "2026-12-26T11:37:02+05:30"
    },
-   "approved_script_sha256": "a728b379cb4dfa9b46c63c5b71619b443674909bd3cee96cb53fb3b9792125d9"
+   "approved_script_sha256": "a728b379cb4dfa9b46c63c5b71619b443674909bd3cee96cb53fb3b9792125d9",
+   "posted_at": "2026-12-26T11:37:02+05:30",
+   "video_url": "https://youtu.be/RSUobHnBnR8"
   },
   {
    "dir": "episodes/17-kolkata-metro",
