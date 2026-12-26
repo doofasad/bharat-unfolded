@@ -6,14 +6,19 @@
  },
  "hook_index": 2,
  "last_result": {
-  "discarded": 5,
+  "discarded": 9,
   "written": []
  },
- "last_run": "2026-12-25T07:26:12+05:30",
+ "last_run": "2026-12-26T07:10:41+05:30",
  "tried": {
   "Air France Flight 4590 Concorde crash at Gonesse, 25 July 2000": "2026-12-24",
+  "Banqiao Dam": "2026-12-26",
+  "Bhopal disaster": "2026-12-26",
+  "Bhopal gas leak from the Union Carbide methyl isocyanate plant": "2026-12-26",
   "Boeing 737 MAX crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302": "2026-12-24",
   "Chernobyl Unit 4 reactor explosion, 26 April 1986": "2026-12-24",
+  "Chicago Fire": "2026-12-26",
+  "Chorabari Lake outburst flood at Kedarnath": "2026-12-26",
   "Cleveland East Ohio Gas explosion": "2026-12-24",
   "Collapse of FIU pedestrian bridge over SW 8th Street, Miami, 15 March 2018": "2026-12-24",
   "Collapse of the I-35W Mississippi River bridge, Minneapolis, 1 August 2007": "2026-12-24",
@@ -27,6 +32,7 @@
   "Hyatt Regency walkway collapse, Kansas City, 17 July 1981": "2026-12-24",
   "Ignaz Semmelweis": "2026-12-24",
   "Itai-itai disease": "2026-12-24",
+  "Jallianwala Bagh massacre in Amritsar": "2026-12-26",
   "Kegworth air disaster": "2026-12-24",
   "Knickerbocker Theatre roof collapse": "2026-12-24",
   "Loss of the de Havilland Comet G-ALYP near Elba, 10 January 1954": "2026-12-24",
@@ -36,11 +42,13 @@
   "Ocean Ranger": "2026-12-25",
   "Oppau explosion": "2026-12-24",
   "Piper Alpha oil platform disaster, 6 July 1988": "2026-12-24",
+  "Radcliffe Award dividing Punjab and Bengal between India and Pakistan": "2026-12-26",
   "Radium Girls": "2026-12-25",
   "Rana Plaza building collapse, Savar, Bangladesh, 24 April 2013": "2026-12-24",
   "Space Shuttle Challenger launch disaster, 28 January 1986": "2026-12-24",
   "Space Shuttle Columbia loss, 1 February 2003": "2026-12-24",
   "Three Mile Island Unit 2 accident, 28 March 1979": "2026-12-24",
+  "Triangle Shirtwaist Factory fire": "2026-12-26",
   "Triangle Shirtwaist Factory fire, New York City, 25 March 1911": "2026-12-24",
   "Turkish Airlines Flight 981 crash at Ermenonville, 3 March 1974": "2026-12-24"
  }

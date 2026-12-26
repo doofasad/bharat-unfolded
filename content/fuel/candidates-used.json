@@ -23,10 +23,18 @@
   "love-canal-1953-1978",
   "three-mile-island-stuck-valve-1979",
   "columbia-foam-strike-2003",
-  "fukushima-tsunami-warning-2008-2011"
+  "fukushima-tsunami-warning-2008-2011",
+  "bhopal-mic-tank-water-1984",
+  "jallianwala-dyer-order-1919",
+  "radcliffe-sole-decision-1947",
+  "chorabari-lake-breach-kedarnath-2013"
  ],
- "updated_at": "2026-12-24T23:10:28+05:30",
+ "updated_at": "2026-12-26T07:10:41+05:30",
  "why": {
+  "bhopal-mic-tank-water-1984": {
+   "at": "2026-12-26T07:10:41+05:30",
+   "reason": "rejected: before is not a condition: nothing dated before the cause in 1984 describes how the thing stood"
+  },
   "boeing-737-max-mcas-2018-2019": {
    "at": "2026-12-24T23:10:28+05:30",
    "reason": "rejected"
@@ -38,6 +46,10 @@
   "chernobyl-positive-void-1986": {
    "at": "2026-12-24T23:10:28+05:30",
    "reason": "rejected: duplicate of 52-kudankulam-nuclear-power-plant"
+  },
+  "chorabari-lake-breach-kedarnath-2013": {
+   "at": "2026-12-26T07:10:41+05:30",
+   "reason": "rejected: no documented change over time: fewer than two dated events in the fact pack"
   },
   "columbia-foam-strike-2003": {
    "at": "2026-12-24T23:10:28+05:30",
@@ -83,6 +95,10 @@
    "at": "2026-12-24T23:10:28+05:30",
    "reason": "rejected: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)"
   },
+  "jallianwala-dyer-order-1919": {
+   "at": "2026-12-26T07:10:41+05:30",
+   "reason": "rejected: before is not before the cause: nothing is dated earlier than the cause in 1919"
+  },
   "love-canal-1953-1978": {
    "at": "2026-12-24T23:10:28+05:30",
    "reason": "rejected: unresolved: no Wikipedia page resolved for 'Love Canal chemical waste emergency, Niagara Falls, New York'"
@@ -94,6 +110,10 @@
   "quebec-bridge-collapse-1907": {
    "at": "2026-12-24T23:10:28+05:30",
    "reason": "rejected"
+  },
+  "radcliffe-sole-decision-1947": {
+   "at": "2026-12-26T07:10:41+05:30",
+   "reason": "rejected: only 2 usable asset(s) after every provider; the bar is 3"
   },
   "rana-plaza-collapse-2013": {
    "at": "2026-12-24T23:10:28+05:30",
