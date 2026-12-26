@@ -1,0 +1,26 @@
+name: 9-fuel-diagnose
+
+# Read-only. Dumps one subject's dated fact pack and what the arc assembler makes of it, so a rule can
+# be written against the article's real wording instead of a longer keyword list. It writes no seed,
+# spends no candidate and marks nothing used.
+on:
+  workflow_dispatch:
+    inputs:
+      subject:
+        description: "Subject or page title to dump"
+        default: "Bhopal disaster"
+permissions:
+  contents: read
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Dump the fact pack and the arc decision
+        env:
+          SUBJECT: ${{ inputs.subject }}
+        run: python3 tools/fuel_diagnose.py "$SUBJECT"
