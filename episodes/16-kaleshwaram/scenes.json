@@ -1,0 +1,274 @@
+[
+ {
+  "photo": "Lakshmi_pumphouse_aerial_view.png",
+  "kb": {
+   "z0": 1,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
+  "job": "hook",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Lakshmi_pumphouse_aerial_view.png",
+    "dur": 2.1,
+    "motion": "crash_zoom",
+    "light": "neutral",
+    "sound_cue": "low_hit",
+    "punch": false
+   },
+   {
+    "photo": "Canal_near_Lakshmi_pump_house.png",
+    "dur": 2.1,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   }
+  ]
+ },
+ {
+  "photo": "Canal_near_Lakshmi_pump_house.png",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
+  "job": "setup",
+  "visual_mode": "paper_cutout",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Canal_near_Lakshmi_pump_house.png",
+    "dur": 2.1,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "A_canal_of_Kaleshwaram_project.png",
+    "dur": 2.1,
+    "motion": "whip_pan_right",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
+ },
+ {
+  "photo": "A_canal_of_Kaleshwaram_project.png",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.2,
+   "fx": 0.5,
+   "fy": 0.4,
+   "tx": 0.5,
+   "ty": 0.6
+  },
+  "dim": 45,
+  "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
+  "job": "proof",
+  "visual_mode": "paper_quote",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "A_canal_of_Kaleshwaram_project.png",
+    "dur": 2.1,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "A_canal_of_Kaleshwaram_project.png",
+    "dur": 2.1,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
+ },
+ {
+  "photo": "Lakshmi_Pumphouse.png",
+  "kb": {
+   "z0": 1,
+   "z1": 1.16,
+   "fx": 0.45,
+   "fy": 0.5,
+   "tx": 0.55,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
+  "job": "setup",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Lakshmi_Pumphouse.png",
+    "dur": 2.1,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Lakshmi_pumphouse_aerial_view.png",
+    "dur": 2.1,
+    "motion": "whip_pan_right",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
+ },
+ {
+  "photo": "Lakshmi_pumphouse_aerial_view.png",
+  "kb": {
+   "z0": 1.2,
+   "z1": 1.04,
+   "fx": 0.6,
+   "fy": 0.5,
+   "tx": 0.4,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
+  "job": "setup",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Lakshmi_pumphouse_aerial_view.png",
+    "dur": 2.1,
+    "motion": "whip_pan_right",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Canal_near_Lakshmi_pump_house.png",
+    "dur": 2.1,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
+ },
+ {
+  "photo": "Canal_near_Lakshmi_pump_house.png",
+  "kb": {
+   "z0": 1.05,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.45,
+   "tx": 0.5,
+   "ty": 0.55
+  },
+  "dim": 45,
+  "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
+  "job": "proof",
+  "visual_mode": "paper_quote",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Canal_near_Lakshmi_pump_house.png",
+    "dur": 2.1,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "A_canal_of_Kaleshwaram_project.png",
+    "dur": 2.1,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
+ },
+ {
+  "photo": "A_canal_of_Kaleshwaram_project.png",
+  "kb": {
+   "z0": 1.15,
+   "z1": 1,
+   "fx": 0.55,
+   "fy": 0.5,
+   "tx": 0.45,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
+  "job": "turn",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "A_canal_of_Kaleshwaram_project.png",
+    "dur": 2.1,
+    "motion": "slow_creep",
+    "light": "neutral",
+    "sound_cue": "music_drop",
+    "punch": true
+   },
+   {
+    "photo": "Lakshmi_Pumphouse.png",
+    "dur": 2.1,
+    "motion": "snap_and_settle",
+    "light": "neutral",
+    "sound_cue": "low_hit",
+    "punch": true
+   }
+  ]
+ },
+ {
+  "photo": "Lakshmi_pumphouse_aerial_view.png",
+  "kb": {
+   "z0": 1,
+   "z1": 1.2,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Megha Engineering and Infrastructures Ltd (CC BY 3.0)",
+  "job": "loop_end",
+  "visual_mode": "clean_archival",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "Lakshmi_pumphouse_aerial_view.png",
+    "dur": 2.1,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "Lakshmi_pumphouse_aerial_view.png",
+    "dur": 2.1,
+    "motion": "drift_out",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
+ }
+]

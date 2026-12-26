@@ -1,0 +1,120 @@
+{
+ "title": "Kaleshwaram: A River Pushed 500 Metres Uphill | Bharat Unfolded #Shorts",
+ "angle": "The scheme lifted the Godavari up 500 metres, and the barrage that started the climb sank into its own foundation.",
+ "scale": 2,
+ "format": "E",
+ "change_over_time": {
+  "before": "A dry upland stood 500 metres above a river that ran past it to the sea",
+  "after": "Pumps lift that river up to the plateau through 31 lifts and 1,832 km of canals and tunnels",
+  "duration": "2016 to 2023"
+ },
+ "facts": [
+  {
+   "claim": "The project lifts Godavari water through three barrages, 31 lifts and about 1,832 km of canals, tunnels and pipelines.",
+   "value": "1832",
+   "unit": "km",
+   "short": "canals",
+   "sources": [
+    {
+     "url": "https://www.telangana.ai/en/blog/kaleshwaram-medigadda",
+     "publisher": "telangana.ai",
+     "quote": "lifts Godavari water from Medigadda, about 100 metres above sea level, to reservoirs up to 618 metres, through three barrages, 31 lifts and about 1,832 km of canals, tunnels and pipelines"
+    },
+    {
+     "url": "https://www.edgepedia.org/kaleshwaram-lift-irrigation-project",
+     "publisher": "Edgepedia",
+     "quote": "Three barrages (Medigadda, Annaram, Sundilla), 14 reservoirs, 31 lifts, and 1,832 km of canals, tunnels and pipelines across 13 districts"
+    }
+   ]
+  },
+  {
+   "claim": "The Medigadda barrage was designed to take 28.25 lakh cusecs, and in July 2022 it took 28.7 lakh cusecs.",
+   "value": "28.7",
+   "unit": "lakh cusecs",
+   "short": "flood",
+   "sources": [
+    {
+     "url": "https://www.thehindu.com/news/national/telangana/sinking-of-medigadda-piers-forces-irrigation-department-to-examine-entire-barrage-foundation/article67469885.ece",
+     "publisher": "The Hindu",
+     "quote": "withstood the highest-ever recorded flood of 28.7 lakh cusecs on the intervening night of July14-15 in 2022, against the designed discharge capacity of 28.25 lakh cusecs"
+    },
+    {
+     "url": "https://sandrp.in/2023/10/24/medigadda-barrage-of-kaleshwaram-project-in-telangana-damaged-in-oct-2023/",
+     "publisher": "SANDRP",
+     "quote": "was designed to withstand 28.25 lakh cusecs (cubic feet per second) of flow and in 2022 it withstood the highest recorded flood flow of 28.7 lakh cusecs"
+    }
+   ]
+  },
+  {
+   "claim": "On the night of 21 October 2023 a portion of the Medigadda barrage caved in and the road across it sagged.",
+   "value": "",
+   "unit": "",
+   "short": "collapse",
+   "sources": [
+    {
+     "url": "https://sandrp.in/2023/10/24/medigadda-barrage-of-kaleshwaram-project-in-telangana-damaged-in-oct-2023/",
+     "publisher": "SANDRP",
+     "quote": "A portion of the Lakshmi (Medigadda) barrage on Godavari river on Telangana-Maharashtra border, part of the Kaleshwaram Lift Irrigation Project (KLIP) in Telangana's Jayashankar Bhupalpally district caved in on Oct 21 2023, Saturday night with a loud sound."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Lakshmi_Barrage",
+     "publisher": "Wikipedia",
+     "quote": "Barrage again sank due to reported heavy inflow on the night of Saturday October 21, 2023. Engineering staff reported that pillar number 19 of 1.6 km barrage suffered damage causing a portion of bridge to sag."
+    }
+   ]
+  },
+  {
+   "claim": "All three of the project's barrages have been out of service since the piers sank.",
+   "value": "",
+   "unit": "",
+   "short": "barrages",
+   "sources": [
+    {
+     "url": "https://www.telangana.ai/en/blog/kaleshwaram-medigadda",
+     "publisher": "telangana.ai",
+     "quote": "The National Dam Safety Authority (NDSA) found all three barrages \"unserviceable\"."
+    },
+    {
+     "url": "https://www.edgepedia.org/kaleshwaram-lift-irrigation-project",
+     "publisher": "Edgepedia",
+     "quote": "Since October 2023, when a pier of the Medigadda barrage sank, its three key barrages have been non-operational"
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "Lakshmi_pumphouse_aerial_view.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakshmi_pumphouse_aerial_view.png",
+   "author": "Megha Engineering and Infrastructures Ltd",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Canal_near_Lakshmi_pump_house.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Canal_near_Lakshmi_pump_house.png",
+   "author": "Megha Engineering and Infrastructures Ltd",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "A_canal_of_Kaleshwaram_project.png",
+   "page": "https://commons.wikimedia.org/wiki/File:A_canal_of_Kaleshwaram_project.png",
+   "author": "Megha Engineering and Infrastructures Ltd",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "Lakshmi_Pumphouse.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakshmi_Pumphouse.png",
+   "author": "Megha Engineering and Infrastructures Ltd",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
