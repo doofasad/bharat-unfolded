@@ -387,6 +387,18 @@ def toll_count(claim):
                     continue                  # an injury figure is not a death toll
                 if not (1 <= val <= 2_000_000):
                     continue
+                # A year is not a toll, whatever the window looks like. On 26 Dec 2026 the Bhopal pack
+                # carried "Warren Anderson, then 92 years old ... died in 2014" with a toll of 2014 and
+                # "the state government's figure" with a toll of 1985, and the arc assembler picked the
+                # 2014 sentence as the consequence of the disaster because it had the highest toll in
+                # the pack. Every arc built on a year is an arc built on nothing, and the refusal that
+                # followed ("nothing dated before the cause in 1984") sent three runs hunting for a
+                # before-state that was never the problem.
+                if 1800 <= val <= 2100 and float(val).is_integer():
+                    continue
+                # An age is not a toll either: "then 92 years old ... died in 2014" read as 92 deaths.
+                if re.match(r"\s*(?:years? old|years? of age|yrs old)", tail, re.I):
+                    continue
                 broad.append((val, hedge))
                 if DEATH_WORD.search(tail):
                     direct.append((val, hedge))

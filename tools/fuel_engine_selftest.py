@@ -113,5 +113,16 @@ check("an administrative sentence is still not a before-state",
       not E.condition_state({"claim": "The plant was renamed Union Carbide India Limited in 1995.",
                              "year": 1995}))
 
+# 6. a year or an age is not a death toll (Bhopal, 26 Dec 2026)
+check("a year is not a toll",
+      E.FF.toll_count("Warren Anderson, then 92 years old, died in 2014.") == 0,
+      str(E.FF.toll_count("Warren Anderson, then 92 years old, died in 2014.")))
+check("a real toll still counts",
+      E.FF.toll_count("The gas killed about 2,500 people in the first days.") == 2500,
+      str(E.FF.toll_count("The gas killed about 2,500 people in the first days.")))
+check("a toll with a year in the same sentence still counts",
+      E.FF.toll_count("More than 3,000 people died in the weeks after the leak in 1984.") == 3000,
+      str(E.FF.toll_count("More than 3,000 people died in the weeks after the leak in 1984.")))
+
 print("FUEL ENGINE SELFTEST: %s" % ("FAIL" if fails else "PASS"))
 sys.exit(1 if fails else 0)
