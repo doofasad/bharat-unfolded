@@ -103,5 +103,15 @@ check("a figure of people driven out counts as a consequence",
 check("a migration with no figure behind it still does not",
       E.FF.consequence("Many people migrated across the new borders afterwards.") is None)
 
+# 5. a before-state is how the thing stood, not only the words on a list (Bhopal, 26 Dec 2026)
+check("a construction of the thing with no state word is a before-state",
+      E.condition_state({"claim": "Union Carbide built the Bhopal plant in 1969.", "year": 1969}))
+check("a plain state-of-being sentence is a before-state",
+      E.condition_state({"claim": "The Bhopal plant was built in 1969 to make pesticides such as "
+                                  "Sevin.", "year": 1969}))
+check("an administrative sentence is still not a before-state",
+      not E.condition_state({"claim": "The plant was renamed Union Carbide India Limited in 1995.",
+                             "year": 1995}))
+
 print("FUEL ENGINE SELFTEST: %s" % ("FAIL" if fails else "PASS"))
 sys.exit(1 if fails else 0)
