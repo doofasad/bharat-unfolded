@@ -14,7 +14,7 @@ html, body {
   font-size: 13px;
   -webkit-font-smoothing: antialiased;
 }
-[data-theme="dark"] {
+[data-theme="dark"] .jk-root, [data-theme="dark"].jk-root {
   --paper: #1e1e1e;
   --ink: #f9f9f9;
   --line: #3a3a3a;
