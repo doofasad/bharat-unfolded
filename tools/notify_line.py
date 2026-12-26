@@ -354,6 +354,15 @@ def main():
         return 0
     text = line_for(status, arg("--dir"), arg("--reason"),
                     arg("--attempt"), arg("--max"), int(arg("--retries", "0") or 0), arg("--posts-on"))
+    # The owner's ask, 26 Dec 2026: the numbers that change day to day go to Telegram, not to a page.
+    # They ride under the outcome line and only on an outcome, so a retry or a queued line stays one
+    # line. Plain text, because Telegram shows markdown literally.
+    if status in ("posted", "miss") and "--no-numbers" not in sys.argv:
+        try:
+            import numbers_block
+            text = text + "\n" + "\n".join(numbers_block.block())
+        except Exception as exc:
+            print("numbers block skipped: %s" % type(exc).__name__, file=sys.stderr)
     print(text)
     if "--dry-run" in sys.argv:
         return 0
