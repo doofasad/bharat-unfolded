@@ -69,8 +69,11 @@ def keep(page):
     if not ALLOW.search(lic):
         return None
     title = page.get("title", "")
-    return {"file": title.split(":", 1)[-1].replace(" ", "_"),
-            "commons_page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
+    name = title.split(":", 1)[-1].replace(" ", "_")
+    return {"file": name,
+            # The page URL is built from the file name, not from the title as returned: a title that
+            # already arrives without its "File:" prefix produced a URL the compile gate rejected.
+            "commons_page": "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(name, safe="()_,!\'"),
             "author": author_of(info), "licence": lic}
 
 

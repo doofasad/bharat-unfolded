@@ -154,7 +154,11 @@ def eligible_slugs():
             continue
         if e["status"] == "proposed":
             out.add(os.path.basename(e["dir"]))
-        elif e["status"] == "blocked" and str(e.get("reason", "")).startswith("Seed cannot compile"):
+        elif e["status"] == "blocked" and (
+                str(e.get("reason", "")).startswith("Seed cannot compile")
+                or e.get("blocked_stage") == "proposed"):
+            # Blocked at the seed stage: the sheet is what was wrong, so correcting the sheet is the
+            # only way back, and the compiler has to be allowed to look at it again.
             out.add(os.path.basename(e["dir"]))
     return out
 
