@@ -120,6 +120,26 @@ check("a year is not a toll",
 check("a real toll still counts",
       E.FF.toll_count("The gas killed about 2,500 people in the first days.") == 2500,
       str(E.FF.toll_count("The gas killed about 2,500 people in the first days.")))
+
+# 7. a toll sentence with no date of its own joins the event it belongs to (Bhopal, 26 Dec 2026)
+_undated = [
+    fact("During the late evening hours of 2 December 1984, water entered tank E610 at the Bhopal "
+         "plant.", 1984, cause=True),
+    fact("The gas that escaped from the Bhopal plant killed about 2,500 people in the first days.",
+         None, cons=("lives lost", "2500", 5), toll=2500),
+    fact("At the time of the failure the Bhopal plant tank E610 contained 42 tons of liquid MIC.", 1984),
+]
+E.attach_undated_consequences(_undated, subject="Bhopal disaster")
+check("an undated toll sentence takes the year of the event it shares words with",
+      _undated[1]["year"] == 1984 and _undated[1].get("year_derived") is True,
+      str(_undated[1]["year"]))
+_far = [fact("A dam in another country collapsed in 1902.", 1902),
+        fact("The gas that escaped from the Bhopal plant killed about 2,500 people in the first days.",
+             None, cons=("lives lost", "2500", 5), toll=2500)]
+E.attach_undated_consequences(_far, subject="Bhopal disaster")
+check("an undated toll is not moved onto an unrelated incident",
+      _far[1]["year"] is None, str(_far[1]["year"]))
+
 check("a toll with a year in the same sentence still counts",
       E.FF.toll_count("More than 3,000 people died in the weeks after the leak in 1984.") == 3000,
       str(E.FF.toll_count("More than 3,000 people died in the weeks after the leak in 1984.")))

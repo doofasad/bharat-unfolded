@@ -395,6 +395,40 @@ def condition_state(fact):
     return bool(STATE_WORD_ARC.search(claim) or STATE_VERB.search(claim))
 
 
+def attach_undated_consequences(facts, subject=""):
+    """Give a toll sentence the year of the event it belongs to.
+
+    A toll is stated once, in a sentence with no date of its own: "The gas that escaped killed about
+    2,500 people." The date is in the sentence beside it, about the same incident. arc() needs a dated
+    consequence, so those sentences were invisible, and on 26 Dec 2026 the Bhopal pack - 38 facts, 24
+    carried, sixteen dated events - had no dated fact carrying the disaster's toll at all. The arc
+    then fell back to whatever toll-shaped number it could find (a year, then a man's age) and the
+    refusal blamed a before-state that was never the problem. A diagnostic run is what showed this.
+
+    The attachment is deliberately narrow: an undated consequence joins a dated fact only when they
+    share at least two content words, so a toll cannot be moved onto an unrelated incident in the same
+    article. It is marked year_derived, which arc() already prefers against when choosing a
+    before-state, and the fact is otherwise untouched.
+    """
+    dated = [f for f in facts if f.get("year")]
+    if not dated:
+        return facts
+    for f in facts:
+        if f.get("year") or not f.get("consequence"):
+            continue
+        here = _words(f.get("claim") or "")
+        best = None
+        for d in dated:
+            shared = len(here & _words(d.get("claim") or ""))
+            if shared >= 2 and (best is None or shared > best[0]):
+                best = (shared, d)
+        if best:
+            f["year"] = best[1]["year"]
+            f["year_derived"] = True
+            f["year_from"] = (best[1].get("claim") or "")[:80]
+    return facts
+
+
 def arc(facts, subject=""):
     """The change as structured input for the writer: a cause and a consequence, both dated.
 
@@ -402,6 +436,7 @@ def arc(facts, subject=""):
     dated at or before the consequence, the before-state strictly before the cause, and each side
     has to be about the same thing as the other.
     """
+    facts = attach_undated_consequences(facts, subject)
     dated = [f for f in facts if f["year"]]
     if len(dated) < 2:
         raise Discard("no documented change over time: fewer than two dated events in the fact "
