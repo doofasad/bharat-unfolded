@@ -1,0 +1,90 @@
+name: 9-voice-fallback-proof
+
+# Sarvam is prepaid and finite (about 40 episodes of credit left). The fallback voice is Kokoro, and
+# it had never been run inside a GitHub runner: if the account runs dry, the post would die at the
+# voice step and look like a missing post rather than a credit problem. This proves it in CI, on a
+# short line, spending no Sarvam credit:
+#   A. forced Kokoro (BU_VOICE=kokoro) on two short English lines - audio exists, duration is sane.
+#   B. the handover: a deliberately invalid Sarvam key, so the API refuses, and the file must still
+#      produce audio through Kokoro instead of stopping. An auth refusal costs nothing.
+on:
+  push:
+    branches: [proof/voice-fallback]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1
+      - name: Install the voice stack the daily run installs
+        env:
+          HF_HOME: ~/.cache/kokoro
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          pip install --quiet 'torch==2.14.1' kokoro soundfile numpy 'misaki[en]'
+      - name: A. forced Kokoro synthesises, and the length is sane
+        env:
+          HF_HOME: ~/.cache/kokoro
+          BU_VOICE: kokoro
+          SARVAM_API_KEY: not-used-in-this-step
+        run: |
+          python3 - <<'PY'
+          import json, os
+          d = "/tmp/proof-a"
+          os.makedirs(d, exist_ok=True)
+          json.dump(["A bridge grows out of a tree.",
+                     "The roots carry the weight of the deck above them."],
+                    open(os.path.join(d, "script.json"), "w"))
+          PY
+          python3 tools/voice.py /tmp/proof-a
+          python3 - <<'PY'
+          import json, os, sys, wave
+          durs = json.load(open("/tmp/proof-a/durs.json"))
+          print("durs.json:", durs)
+          bad = []
+          for i, d in enumerate(durs, 1):
+              p = "/tmp/proof-a/audio/seg%d.wav" % i
+              if not os.path.isfile(p):
+                  bad.append("seg%d missing" % i); continue
+              with wave.open(p) as w:
+                  secs = w.getnframes() / float(w.getframerate())
+              print("seg%d %.2fs %dHz" % (i, secs, w.getframerate()))
+              if not (0.8 <= secs <= 12.0):
+                  bad.append("seg%d is %.2fs, outside 0.8 to 12s" % (i, secs))
+          if bad:
+              print("FAIL: " + "; ".join(bad)); sys.exit(1)
+          print("A OK: Kokoro synthesised in CI and the length is in band")
+          PY
+      - name: B. when Sarvam refuses, the pipeline hands over instead of stopping
+        env:
+          HF_HOME: ~/.cache/kokoro
+          SARVAM_API_KEY: invalid-key-for-the-proof
+        run: |
+          python3 - <<'PY'
+          import json, os
+          d = "/tmp/proof-b"
+          os.makedirs(d, exist_ok=True)
+          json.dump(["A bridge grows out of a tree."], open(os.path.join(d, "script.json"), "w"))
+          PY
+          set +e
+          python3 tools/voice.py /tmp/proof-b 2>&1 | tee /tmp/proof-b.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          grep -q "voiced by Kokoro" /tmp/proof-b.log || { echo "FAIL: no handover line"; exit 1; }
+          test -f /tmp/proof-b/audio/seg1.wav || { echo "FAIL: no audio after the refusal"; exit 1; }
+          test "$rc" = "0" || { echo "FAIL: the voice step exited $rc after a Sarvam refusal"; exit 1; }
+          python3 - <<'PY'
+          import wave
+          with wave.open("/tmp/proof-b/audio/seg1.wav") as w:
+              print("B OK: %.2fs produced after Sarvam refused" % (w.getnframes() / float(w.getframerate())))
+          PY
