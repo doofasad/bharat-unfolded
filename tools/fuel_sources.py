@@ -128,7 +128,14 @@ def candidates(state, limit=20):
     """
     data = shelf()
     tried = set((state or {}).get("tried") or {})
-    out = [t for t in data.get("shelf", []) if t not in tried]
+    # the channel's own country first: the India shelf, then the India categories, and only then
+    # the general shelf, which was built for the story shape and carries the wrong country.
+    out = [t for t in data.get("india_shelf", []) if t not in tried]
+    for cat in data.get("india_categories", []):
+        for t in category_members(cat, 40):
+            if t not in tried and t not in out:
+                out.append(t)
+    out += [t for t in data.get("shelf", []) if t not in tried and t not in out]
     if len(out) < limit:
         for q in data.get("queries", []):
             for t in search_titles(q, 8):
@@ -143,6 +150,37 @@ def candidates(state, limit=20):
                 if t not in tried and t not in out and story.search(t):
                     out.append(t)
     return out[:limit]
+
+INDIA = re.compile(r"\b(india|indian)\b", re.I)
+
+
+def category_members(cat, limit=40):
+    """Page titles in one Wikipedia category. The category is the supply, not a model's idea."""
+    try:
+        d = api({"action": "query", "list": "categorymembers", "cmtitle": "Category:" + cat,
+                 "cmlimit": limit, "cmtype": "page"})
+    except (urllib.error.HTTPError, OSError, ValueError):
+        return []
+    return [m.get("title", "") for m in (d.get("query") or {}).get("categorymembers") or []]
+
+
+def india_linked(art):
+    """Is the subject an Indian one?
+
+    Bharat Unfolded is a channel about India. The shelf was built for the story shape - a small
+    cause with a large consequence - and not for the channel, so it filled with Flixborough and
+    the Johnstown Flood: right shape, wrong country. This reads the article's own categories and
+    the opening of its prose; it decides the subject, never the story or the sources.
+    """
+    if not art:
+        return False
+    if INDIA.search(" ".join(art.get("categories") or [])):
+        return True
+    text = art.get("wikitext") or ""
+    text = re.sub(r"<ref[^>]*>.*?</ref>", " ", text, flags=re.S)
+    text = re.sub(r"\{\{[^{}]*\}\}", " ", text)
+    return bool(INDIA.search(text[:2500]))
+
 
 SUBARTICLE = re.compile(r"^(list of|timeline of|individual involvement|aftermath of|cultural|"
                         r"legal|social|economic|health effects|reactions|investigation into)\b", re.I)
