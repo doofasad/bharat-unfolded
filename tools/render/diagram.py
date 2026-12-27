@@ -488,9 +488,9 @@ def _d_corrosion(c, spec, t, dur):
 # ---------------------------------------------------------------------------
 
 TEARDOWN_SHAPES = ("bar", "rod", "plate", "body", "valve", "pipe")
-PART_H = {"bar": 42, "rod": 112, "plate": 30, "body": 200, "valve": 26, "pipe": 150}
-PART_W = {"bar": 300, "rod": 28, "plate": 180, "body": 224, "valve": 156, "pipe": 64}
-TEARDOWN_GAP = 26.0
+PART_H = {"bar": 46, "rod": 124, "plate": 32, "body": 224, "valve": 28, "pipe": 150}
+PART_W = {"bar": 320, "rod": 30, "plate": 196, "body": 240, "valve": 168, "pipe": 64}
+TEARDOWN_GAP = 28.0
 
 
 def _v_teardown(spec):
@@ -504,9 +504,14 @@ def _v_teardown(spec):
     ids = [p.get("id") for p in parts]
     if len(set(ids)) != len(ids):
         err.append("part ids must be unique")
+    if not str(spec.get("parts_source") or "").strip():
+        err.append("a teardown needs parts_source: the parts come from a source, not from the drawer")
     for p in parts:
         if not str(p.get("label") or "").strip():
             err.append("part %r has no label: an unlabelled part is decoration, not a teardown"
+                       % (p.get("id"),))
+        if not str(p.get("from") or "").strip():
+            err.append("part %r has no from: a name no source gives is an invented name"
                        % (p.get("id"),))
         if p.get("shape") not in TEARDOWN_SHAPES:
             err.append("part %r has shape %r; known shapes are %s"

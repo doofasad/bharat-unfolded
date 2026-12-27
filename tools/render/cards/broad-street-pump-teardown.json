@@ -3,15 +3,20 @@
   "style": "paper_collage",
   "dur": 4.0,
   "object": "BROAD STREET PUMP, 1854",
-  "source": "episodes/09-broad-street-pump script line 5, 'The pump handle came off the very next day to stop the outbreak' (handle removed 8 September 1854: CDC MMWR mm5334a1, John Snow 1855). Part names: https://en.wikipedia.org/wiki/Hand_pump, the suction hand pump of a street well (lever, piston rod, piston, pump head, foot valve, suction pipe)",
+  "source": "episodes/09-broad-street-pump script line 5, 'The pump handle came off the very next day to stop the outbreak' (handle removed 8 September 1854: CDC MMWR mm5334a1; John Snow, 1855)",
+  "parts_source": "https://en.wikipedia.org/wiki/Hand_pump and https://en.wikipedia.org/wiki/Piston_pump (lift pump): every part named below is named in one of the two",
   "axis": "y",
   "parts": [
-    {"id": "handle", "label": "HANDLE", "shape": "bar", "driver": true},
-    {"id": "rod", "label": "PISTON ROD", "shape": "rod"},
-    {"id": "piston", "label": "PISTON", "shape": "plate"},
-    {"id": "barrel", "label": "PUMP HEAD", "shape": "body"},
-    {"id": "valve", "label": "FOOT VALVE", "shape": "valve"},
-    {"id": "pipe", "label": "WELL PIPE", "shape": "pipe"}
+    {"id": "handle", "label": "HANDLE", "shape": "bar", "driver": true,
+     "from": "Hand pump: an operator pumps a handle; a lever where mechanical advantage is needed"},
+    {"id": "rod", "label": "PISTON ROD", "shape": "rod",
+     "from": "Piston pump: 'the volume taken up by the piston rod'"},
+    {"id": "piston", "label": "PISTON", "shape": "plate",
+     "from": "Hand pump: on the down stroke the valve on the piston opens"},
+    {"id": "barrel", "label": "PUMP HEAD", "shape": "body",
+     "from": "Hand pump: suction brings water into the pump head (the cylinder in the lift pump article)"},
+    {"id": "valve", "label": "FOOT VALVE", "shape": "valve",
+     "from": "Hand pump: on the up stroke the foot valve opens"}
   ],
   "removal": {"id": "handle", "dir": "left"}
 }
