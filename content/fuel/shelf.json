@@ -67,5 +67,45 @@
  "hubs": [
   "Serendipity",
   "Invention"
+ ],
+ "india_shelf": [
+  "2022 Morbi bridge collapse",
+  "1979 Machchhu dam failure",
+  "2004 Kumbakonam School fire",
+  "Kamala Mills fire",
+  "2018 Varanasi flyover collapse",
+  "2016 Kolkata flyover collapse",
+  "2019 Mumbai foot overbridge collapse",
+  "Dharwad building collapse",
+  "2014 Chennai building collapse",
+  "2013 Thane building collapse",
+  "Hapur chemical plant explosion",
+  "Pasarlapudi blowout",
+  "2005 Mumbai High fire",
+  "2020 Assam gas and oil leak",
+  "Atchutapuram pharmaceutical factory explosion",
+  "Petlawad explosion",
+  "Lalita Park building collapse",
+  "2018 Kolkata bridge collapse",
+  "Mizoram bridge collapse",
+  "Gangaram building collapse",
+  "2006 Meerut fire",
+  "2009 Jaipur fire",
+  "2026 Mundathikkode fireworks explosion",
+  "Great fire of Cochin"
+ ],
+ "india_categories": [
+  "Building and structure collapses in India",
+  "Explosions in India",
+  "Man-made disasters in India",
+  "Fires in India",
+  "Floods in India",
+  "Mining disasters in India",
+  "Railway accidents in India",
+  "Industrial disasters in India",
+  "Dams in India",
+  "Epidemics in India",
+  "Accidents and incidents in India",
+  "Infrastructure in India"
  ]
 }

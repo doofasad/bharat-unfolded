@@ -144,5 +144,21 @@ check("a toll with a year in the same sentence still counts",
       E.FF.toll_count("More than 3,000 people died in the weeks after the leak in 1984.") == 3000,
       str(E.FF.toll_count("More than 3,000 people died in the weeks after the leak in 1984.")))
 
+# The shelf was built for the story shape and not for the channel: it filled with Flixborough and
+# the Johnstown Flood. Bharat Unfolded is a channel about India, so the supply has to say which
+# subjects are the channel's own. This reads the article, never a model's opinion of it.
+_ind = E.FS.india_linked
+check("an Indian subject is recognised by its categories",
+      _ind({"categories": ["Disasters in India"], "wikitext": ""}) is True)
+check("an Indian subject is recognised by its own opening when the categories are thin",
+      _ind({"categories": [], "wikitext": "The Morbi suspension bridge in Gujarat, India, "
+                                          "collapsed on 30 October 2022."}) is True)
+check("a foreign subject is not Indian, however good its shape",
+      _ind({"categories": ["Bridges in Canada"],
+            "wikitext": "The Quebec Bridge crosses the St. Lawrence River in Canada."}) is False)
+check("an empty article is not Indian",
+      _ind(None) is False)
+
+
 print("FUEL ENGINE SELFTEST: %s" % ("FAIL" if fails else "PASS"))
 sys.exit(1 if fails else 0)
