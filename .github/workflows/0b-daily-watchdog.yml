@@ -120,10 +120,21 @@ jobs:
             exit 0
           fi
           gh workflow run 0-daily.yml --repo "$GITHUB_REPOSITORY" --ref main
-      - name: Stand down
-        if: steps.state.outputs.posted == 'yes' || steps.state.outputs.approved == '0' || steps.state.outputs.work != '0' || steps.state.outputs.inflight != '0'
+      - name: Say so when the day is a skip, because nothing was eligible
+        # Owner's rule, 11 Dec 2026: one line per episode per day - posted, or missed with a
+        # one-clause reason. On 27 Dec 2026 the post fire ran at 18:23, found nothing eligible, and
+        # the day ended with no message at all: the watch stood down silently, which is the one
+        # outcome his rule does not allow. A skip is an outcome, so it gets the line.
+        if: steps.state.outputs.posted != 'yes' && steps.state.outputs.approved == '0' && steps.state.outputs.work == '0' && steps.state.outputs.inflight == '0'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
-          echo "Nothing to do: today is posted, nothing is eligible, a run is in flight, or an episode was already touched today." >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          python3 tools/notify_line.py --status miss --reason "no script passed the gates, so there was nothing to post"
+      - name: Stand down
+        if: steps.state.outputs.posted == 'yes' || steps.state.outputs.work != '0' || steps.state.outputs.inflight != '0'
+        run: |
+          echo "Nothing to do: today is posted, a run is in flight, or an episode was already touched today." >> "$GITHUB_STEP_SUMMARY"
       - name: Record which fires ran, and say so when one was missed
         # The answer to "was a slot missed, and did the day still go out" belongs in the repo and in
         # one line of his chat, not in a run log. This writes content/schedule_health.json from the
