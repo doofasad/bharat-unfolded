@@ -10,6 +10,11 @@ falls. A card that fails validation is not rendered at all, and the beat keeps i
     python3 tools/render/diagram.py --spec card.json --out /tmp/card.mp4
     python3 tools/render/diagram.py --spec card.json --stills 0.5,2.0,3.5
 
+Six mechanisms ship: lift, bore, speed_compare, arch_close, staged_rise, corrosion, and teardown.
+A teardown (added 27 Dec 2026, from a reference reel's exploded-view style) takes an object apart on
+the axis it is built on: every part keeps its place in the assembly order, none turns or scales, and
+only the one part the story turns on may leave. Specs live in tools/render/cards/.
+
 Three styles ship: paper_collage, glow_vector, blueprint. One idea per card, fixed canvas, drawn
 from primitives rather than stock art. The caption is never drawn here: the renderer's caption
 layer owns the type, so a card keeps its own labels inside y 200-980 and leaves the band alone.
@@ -471,6 +476,153 @@ def _d_corrosion(c, spec, t, dur):
     c.text(W / 2.0, top - 92, "%s YEARS" % ("{:,}".format(int(years)) if years == int(years) else "%g" % years), 36, S["ink"])
     return
 
+# ---------------------------------------------------------------------------
+# teardown: an object taken apart along the axis it is built on
+#
+# The reel's ninth style, and the only one of the ten that carries information rather than an
+# effect: an object's parts separate along their real assembly axis, each one named. What makes it
+# honest is what it refuses to do. A part never leaves its axis, never overtakes the part above it,
+# never turns or scales, and only the part the story turns on may leave the object at all. The
+# exploded order is the assembly order, so the card says how the thing is put together, not how a
+# camera feels about it.
+# ---------------------------------------------------------------------------
+
+TEARDOWN_SHAPES = ("bar", "rod", "plate", "body", "valve", "pipe")
+PART_H = {"bar": 42, "rod": 112, "plate": 30, "body": 200, "valve": 26, "pipe": 150}
+PART_W = {"bar": 300, "rod": 28, "plate": 180, "body": 224, "valve": 156, "pipe": 64}
+TEARDOWN_GAP = 26.0
+
+
+def _v_teardown(spec):
+    err = []
+    if spec.get("axis") != "y":
+        err.append("a teardown separates parts on the axis the object is built on; only axis 'y' is drawn")
+    parts = spec.get("parts") or []
+    if not 2 <= len(parts) <= 6:
+        err.append("a teardown shows 2 to 6 parts; %d is not a card a viewer can read in one beat"
+                   % len(parts))
+    ids = [p.get("id") for p in parts]
+    if len(set(ids)) != len(ids):
+        err.append("part ids must be unique")
+    for p in parts:
+        if not str(p.get("label") or "").strip():
+            err.append("part %r has no label: an unlabelled part is decoration, not a teardown"
+                       % (p.get("id"),))
+        if p.get("shape") not in TEARDOWN_SHAPES:
+            err.append("part %r has shape %r; known shapes are %s"
+                       % (p.get("id"), p.get("shape"), ", ".join(TEARDOWN_SHAPES)))
+    drivers = [p for p in parts if p.get("driver")]
+    if len(drivers) != 1:
+        err.append("exactly one part must be marked driver: the part the story turns on")
+    rm = spec.get("removal")
+    if rm:
+        if rm.get("id") not in ids:
+            err.append("removal names %r, which is not a part" % (rm.get("id"),))
+        elif not any(p.get("driver") for p in parts if p.get("id") == rm.get("id")):
+            err.append("only the driver may leave the object: %r is not the driver" % (rm.get("id"),))
+        if rm.get("dir") not in ("left", "right"):
+            err.append("a removal needs dir left or right")
+    total = sum(PART_H.get(p.get("shape"), 0) for p in parts)
+    tall = total + TEARDOWN_GAP * max(0, len(parts) - 1)
+    band = CONTENT_BOT - CONTENT_TOP - 40
+    if tall > band:
+        err.append("the exploded stack is %d px tall; a card has %d px of band" % (tall, band))
+    return err
+
+
+def _paper(c, S):
+    return S["ground"] if c.style == "paper_collage" else None
+
+
+def _part(c, S, shape, cx, y, w, h, live):
+    """One part of the object, drawn where it sits. Geometry only: the part never turns or scales."""
+    f = _paper(c, S)
+    x0, x1 = cx - w / 2.0, cx + w / 2.0
+    if shape == "bar":
+        # the lever: one bar with its pivot at the end that meets the rod
+        c.rect([x0, y, x1, y + h], fill=f, outline=S["ink"], width=4,
+               rot=(-7.0 if c.style == "paper_collage" else 0.0))
+        c.ellipse(x1 - 6, y + h / 2.0, 11, fill=S["accent"] if live else f, outline=S["ink"], width=3)
+    elif shape == "rod":
+        c.rect([cx - w / 2.0, y, cx + w / 2.0, y + h], fill=f, outline=S["ink"], width=4)
+        for yy in (y + 10, y + h - 10):
+            c.rect([cx - w, yy - 5, cx + w, yy + 5], fill=f, outline=S["ink"], width=3)
+    elif shape == "plate":
+        c.rect([x0, y, x1, y + h], fill=f, outline=S["ink"], width=4)
+        c.ellipse(cx, y + h / 2.0, 6, fill=None, outline=S["mute"], width=3)
+    elif shape == "body":
+        c.rect([x0, y, x1, y + h], fill=f, outline=S["ink"], width=5)
+        c.rect([x0 + 14, y + 12, x1 - 14, y + h - 12], fill=None, outline=S["mute"], width=2)
+        # the spout leaves the head on its right, where the water comes out
+        c.rect([x1 - 2, y + 26, x1 + 66, y + 44], fill=f, outline=S["ink"], width=4)
+        c.rect([x1 + 54, y + 42, x1 + 66, y + 78], fill=f, outline=S["ink"], width=4)
+    elif shape == "valve":
+        c.rect([x0, y, x1, y + h], fill=f, outline=S["ink"], width=4)
+        c.ellipse(cx, y + h / 2.0, 9, fill=S["accent"], outline=S["ink"], width=3)
+    else:  # pipe
+        c.rect([cx - w / 2.0, y, cx + w / 2.0, y + h], fill=f, outline=S["ink"], width=4)
+        for yy in range(int(y + 18), int(y + h - 10), 22):
+            c.line([(cx - w / 2.0 + 4, yy), (cx + w / 2.0 - 4, yy)], S["mute"], width=2)
+
+
+def _d_teardown(c, spec, t, dur):
+    S = STYLES[c.style]
+    parts = spec["parts"]
+    n = len(parts)
+    hs = [float(PART_H[p["shape"]]) for p in parts]
+    ws = [float(PART_W[p["shape"]]) for p in parts]
+    A = sum(hs)
+    G = TEARDOWN_GAP * (n - 1)
+    cy = (CONTENT_TOP + CONTENT_BOT) / 2.0
+    px = 336.0                      # the object's axis; the names live to the right of it
+    lx = 556.0                      # where a name starts
+
+    u = t / max(dur, 1e-6)
+    # the object comes apart, stays apart, and keeps performing: a slow drift, never a frozen frame
+    e = _out(_seg(u, 0.06, 0.34))
+    drift = 3.0 * math.sin(2.0 * math.pi * u)
+
+    rm = spec.get("removal") or {}
+    rd = _inout(_seg(u, 0.60, 0.86)) if rm else 0.0
+    sgn = -1.0 if rm.get("dir") == "left" else 1.0
+
+    if e > 0.15:
+        # the axis the object is built on, dash and dot, so the gaps read as one stack
+        ya = cy - A / 2.0 - e * G / 2.0 + drift
+        yb = cy + A / 2.0 + e * G / 2.0 + drift
+        yy = ya
+        while yy < yb:
+            c.line([(px, yy), (px, min(yy + 14, yb))], S["mute"], width=2)
+            yy += 26
+
+    for i, p in enumerate(parts):
+        y = cy - A / 2.0 + sum(hs[:i]) + e * TEARDOWN_GAP * (i - (n - 1) / 2.0) + drift
+        dx = 0.0
+        live = False
+        if rm and p.get("id") == rm.get("id"):
+            # the one part allowed to leave: it goes sideways, out of the object it was driving
+            dx = sgn * 900.0 * rd
+            live = True
+        _part(c, S, p["shape"], px + dx, y, ws[i], hs[i], live)
+
+        # the name: a leader from the part to its label, drawn as the part settles
+        la = _out(_seg(u, 0.26 + 0.045 * i, 0.36 + 0.045 * i))
+        if rm and p.get("id") == rm.get("id") and rd > 0.35:
+            la = 0.0          # the part has left; its name leaves with it, and the slot stays empty
+        if la > 0:
+            edge = px + dx + ws[i] / 2.0 + (66 if p["shape"] == "body" else 10)
+            my = y + hs[i] / 2.0
+            c.line([(edge, my), (edge + (lx - 24 - edge) * la, my)], S["mute"], width=3)
+            c.rect([lx - 22, my - 9, lx - 4, my + 9], fill=S["accent"] if la > 0.9 else None,
+                   outline=S["accent"], width=3)
+            c.text(lx + 6, my, p["label"], 40, S["ink"], anchor="lm", track=1)
+
+    # what the object was made of, said once, under the stack
+    if _seg(u, 0.44, 0.60) > 0:
+        c.text(px, CONTENT_BOT - 18, spec.get("object", "THE OBJECT").upper(), 30, S["mute"], track=2)
+    return
+
+
 MECHANISMS = {
     "lift": (_v_lift, _d_lift),
     "bore": (_v_bore, _d_bore),
@@ -478,6 +630,7 @@ MECHANISMS = {
     "arch_close": (_v_arch, _d_arch),
     "staged_rise": (_v_rise, _d_rise),
     "corrosion": (_v_corrosion, _d_corrosion),
+    "teardown": (_v_teardown, _d_teardown),
 }
 
 

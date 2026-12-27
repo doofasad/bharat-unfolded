@@ -1,0 +1,17 @@
+{
+  "mechanism": "teardown",
+  "style": "paper_collage",
+  "dur": 4.0,
+  "object": "BROAD STREET PUMP, 1854",
+  "source": "episodes/09-broad-street-pump script line 5, 'The pump handle came off the very next day to stop the outbreak' (handle removed 8 September 1854: CDC MMWR mm5334a1, John Snow 1855). Part names: https://en.wikipedia.org/wiki/Hand_pump, the suction hand pump of a street well (lever, piston rod, piston, pump head, foot valve, suction pipe)",
+  "axis": "y",
+  "parts": [
+    {"id": "handle", "label": "HANDLE", "shape": "bar", "driver": true},
+    {"id": "rod", "label": "PISTON ROD", "shape": "rod"},
+    {"id": "piston", "label": "PISTON", "shape": "plate"},
+    {"id": "barrel", "label": "PUMP HEAD", "shape": "body"},
+    {"id": "valve", "label": "FOOT VALVE", "shape": "valve"},
+    {"id": "pipe", "label": "WELL PIPE", "shape": "pipe"}
+  ],
+  "removal": {"id": "handle", "dir": "left"}
+}
