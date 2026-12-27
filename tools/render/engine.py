@@ -44,6 +44,16 @@ class _D:
 _Orig=ImageDraw.Draw
 ImageDraw.Draw=lambda im,*a,**k:_D(im)
 
+# Word times for the caption layer, from tools/render/align.py. Absent, every line falls back to
+# the even spread inside captions.py, so a missing aligner can never stop a render.
+try:
+    _WT = json.load(open(os.path.join(d, "word_times.json"), encoding="utf-8"))
+except (OSError, ValueError):
+    _WT = {}
+def _word_times(i):
+    segs = _WT.get("segments") or []
+    return segs[i] if 0 <= i < len(segs) else None
+
 _META=json.load(open(os.path.join(d,"meta.json"),encoding="utf-8"))
 K=SP.scale_of(_META)
 # --- animated inserts -----------------------------------------------------------------------------
@@ -221,7 +231,7 @@ def caption(img,I,t,sc=None):
         import captions as _CAP
         return _CAP.draw(img, S[I].split(), D[I], t,
                          size_px=int((globals().get("_PCFG") or {}).get("caption_size_px", 72)),
-                         y=px(_GPw.CAPTION_Y), k=K)
+                         y=px(_GPw.CAPTION_Y), k=K, seg=_word_times(I))
     words=[w for w in S[I].split() if w]
     if not words: return img
     wins=chunks(words)

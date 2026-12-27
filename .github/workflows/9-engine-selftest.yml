@@ -29,3 +29,5 @@ jobs:
         run: python3 -m pip install --quiet pillow
       - name: Prove the caption layer draws one word at a time in a black box
         run: python3 tools/render/captions.py --selftest
+      - name: Prove the caption timing falls back when the aligner is not there
+        run: python3 tools/render/align.py --selftest
