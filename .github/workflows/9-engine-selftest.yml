@@ -25,3 +25,7 @@ jobs:
         # one Indian. A check that only runs inside the fuel workflow fires once a week, after
         # the damage. This one runs here, where a supply change is proved before it lands.
         run: python3 tools/fuel_engine_selftest.py
+      - name: The caption layer draws, so this job needs the image library
+        run: python3 -m pip install --quiet pillow
+      - name: Prove the caption layer draws one word at a time in a black box
+        run: python3 tools/render/captions.py --selftest

@@ -1,23 +1,23 @@
 {
-  "voice_provider": "auto",
-  "kokoro_voice": "af_heart",
-  "caption_style": "centered_bold",
-  "caption_size_px": 72,
-  "caption_y": 1080,
-  "credit_y": 1428,
-  "max_hold_seconds": 2.5,
-  "enable_paper_cutout": true,
-  "enable_overlays": true,
-  "enable_broll": true,
-  "enable_sound_cues": true,
-  "music_volume": 0.14,
-  "enable_motion_inserts": true,
-  "craft": {
-    "shot_seconds_min": 2.4,
-    "shot_seconds_max": 3.6,
-    "shot_floor": 1.2,
-    "shot_ceiling": 7.0,
-    "max_same_kind_run": 2,
-    "enforce_craft_check": false
-  }
+ "voice_provider": "auto",
+ "kokoro_voice": "af_heart",
+ "caption_style": "word_box",
+ "caption_size_px": 72,
+ "caption_y": 1080,
+ "credit_y": 1428,
+ "max_hold_seconds": 2.5,
+ "enable_paper_cutout": true,
+ "enable_overlays": true,
+ "enable_broll": true,
+ "enable_sound_cues": true,
+ "music_volume": 0.14,
+ "enable_motion_inserts": true,
+ "craft": {
+  "shot_seconds_min": 2.4,
+  "shot_seconds_max": 3.6,
+  "shot_floor": 1.2,
+  "shot_ceiling": 7.0,
+  "max_same_kind_run": 2,
+  "enforce_craft_check": false
+ }
 }

@@ -212,6 +212,16 @@ def caption(img,I,t,sc=None):
         return Image.alpha_composite(img.convert("RGBA"),ov)
     # Rule 3, other side of the same coin: an insert with no promoted word carries its own type, so
     # the caption steps out for that scene rather than putting a second text block on the frame.
+    # His approved look, 27 Dec 2026: one word at a time, white in a black box, no amber on the
+    # caption at all. The whole decision lives in captions.py so it can be drawn and looked at
+    # without rendering an episode; the old chunked path below is untouched when this is off.
+    _style = str((globals().get("_PCFG") or {}).get("caption_style") or "")
+    if _style == "word_box" and not paper:
+        import engine_geometry as _GPw
+        import captions as _CAP
+        return _CAP.draw(img, S[I].split(), D[I], t,
+                         size_px=int((globals().get("_PCFG") or {}).get("caption_size_px", 72)),
+                         y=px(_GPw.CAPTION_Y), k=K)
     words=[w for w in S[I].split() if w]
     if not words: return img
     wins=chunks(words)
