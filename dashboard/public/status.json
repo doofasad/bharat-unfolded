@@ -1,605 +1,605 @@
 {
- "episodes": [
-  {
-   "slug": "16-kaleshwaram",
-   "title": "Kaleshwaram: A River Pushed 500 Metres Uphill",
-   "status": "posted",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": null,
-    "reviewed": "2026-12-26T10:06:02+05:30",
-    "voiced": "2026-12-26T11:34:05+05:30",
-    "built": "2026-12-26T11:36:56+05:30",
-    "posted": "2026-12-26T11:37:02+05:30"
-   }
-  },
-  {
-   "slug": "45-living-root-bridges",
-   "title": "Living Root Bridges: Bridges That Grow",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": "2026-12-13T17:17:54+05:30",
-    "reviewed": "2026-12-13T17:18:37+05:30",
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Hindi script: the channel is English only since 20 Dec 2026, so this cannot post as it stands",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "68-thalidomide",
-   "title": "Thalidomide",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-24T21:25:58+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "A fact rests on fewer than two publishers",
-   "blocked_stage": "reviewed"
-  },
-  {
-   "slug": "09-broad-street-pump",
-   "title": "The Pump Handle That Proved Water Carries Cholera",
-   "status": "posted",
-   "stages": {
-    "proposed": "2026-12-23",
-    "written": "2026-12-24T10:10:30+05:30",
-    "reviewed": "2026-12-24T10:10:34+05:30",
-    "voiced": "2026-12-24T10:24:50+05:30",
-    "built": "2026-12-24T10:28:23+05:30",
-    "posted": "2026-12-24T18:37:13+05:30"
-   }
-  },
-  {
-   "slug": "37-brihadeeswara-temple",
-   "title": "Brihadeeswara Temple: 80 Tonnes on Top",
-   "status": "posted",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": "2026-12-13T10:01:43+05:30",
-    "reviewed": "2026-12-13T10:01:43+05:30",
-    "voiced": "2026-12-14T13:15:11+05:30",
-    "built": "2026-12-14T13:19:44+05:30",
-    "posted": "2026-12-23T18:32:35+05:30"
-   }
-  },
-  {
-   "slug": "38-pir-panjal-tunnel",
-   "title": "Pir Panjal Railway Tunnel: 11 km Under a Mountain",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": "2026-12-13T11:29:23+05:30",
-    "reviewed": "2026-12-13T11:29:23+05:30",
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "pir_panjal_rail_tunnel_medium.jpg: a border covers 35% of an edge",
-   "blocked_stage": "voiced"
-  },
-  {
-   "slug": "12-tehri-dam",
-   "title": "Tehri Dam: India's Tallest Dam",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": "2026-12-11T21:04:07+05:30",
-    "reviewed": "2026-12-11T21:04:07+05:30",
-    "voiced": "2026-12-13T20:03:39+05:30",
-    "built": null,
-    "posted": null
-   },
-   "reason": "a_protest_message_against_tehri_dam_garh.jpg: 800x600 is too small to fill a vertical frame",
-   "blocked_stage": "voiced"
-  },
-  {
-   "slug": "29-aditya-l1",
-   "title": "Aditya-L1: India's Sun Watch",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": "2026-12-12T17:27:30+05:30",
-    "reviewed": "2026-12-12T20:01:24+05:30",
-    "voiced": "2026-12-22T19:57:05+05:30",
-    "built": null,
-    "posted": null
-   },
-   "reason": "the finished file runs 102.1s; the band is 30 to 55 s",
-   "blocked_stage": "built"
-  },
-  {
-   "slug": "01-penicillin-mould",
-   "title": "A mould on a dirty dish ended the age of infection",
-   "status": "posted",
-   "stages": {
-    "proposed": "2026-12-21T18:28:22+05:30",
-    "written": "2026-12-22T09:07:00+05:30",
-    "reviewed": "2026-12-22T09:09:41+05:30",
-    "voiced": "2026-12-22T09:11:42+05:30",
-    "built": "2026-12-22T09:14:19+05:30",
-    "posted": "2026-12-22T18:25:59+05:30"
-   }
-  },
-  {
-   "slug": "46-dholavira-reservoirs",
-   "title": "Dholavira: A Harappan City Built Around Water",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Seed cannot compile: missing required change_before",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "51-kochi-metro",
-   "title": "Kochi Metro Goes Driverless: A New Era for Commuters",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Seed cannot compile: missing pillar",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "52-kudankulam-nuclear-power-plant",
-   "title": "Kudankulam Unit‑4 Starts Power Generation, Boosting India's Clean Energy",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Seed cannot compile: missing pillar",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "53-indira-gandhi-international-airport",
-   "title": "How Delhi's IGI Airport Became India's Green Gateway",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Seed cannot compile: missing pillar",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "54-mullaperiyar-dam",
-   "title": "How a 130‑year‑old dam threatens millions – record water levels & seismic fears",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Seed cannot compile: missing pillar",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "55-mars-orbiter-mission",
-   "title": "How India turned a cancelled lunar bus into a Mars orbiter against all odds",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Seed cannot compile: missing pillar",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "56-ranaghat-krishnanagar-city-lalgola-line",
-   "title": "Rail Revival on the Bengal Frontier",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Seed cannot compile: missing pillar",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "57-chhatrapati-shivaji-maharaj-internationa",
-   "title": "How Mumbai Airport Overcame Chaos to Handle Millions",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Seed cannot compile: missing pillar",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "58-jaitapur-nuclear-power-project",
-   "title": "France-India Nuclear Deal Sparks Hope for Coastal Maharashtra",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Seed cannot compile: missing pillar",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "59-kempegowda-international-airport",
-   "title": "Kempegowda Airport: India's Solar Giant",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Seed cannot compile: missing pillar",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "60-group-of-monuments-at-mahabalipuram",
-   "title": "Mahabalipuram's Timeless Stone Stories",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Seed cannot compile: missing pillar",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "61-uttarakhand-tunnel-rescue",
-   "title": "How 41 Trapped Workers Were Saved in a Himalayan Tunnel Collapse",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Seed cannot compile: missing pillar",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "62-chennai-international-airport",
-   "title": "From First Flight to 22 Million Passengers: Chennai Airport’s Century-Long Journey",
-   "status": "blocked",
-   "stages": {
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   },
-   "reason": "Seed cannot compile: missing pillar",
-   "blocked_stage": "proposed"
-  },
-  {
-   "slug": "67-milkmaid-vaccine",
-   "title": "A Milkmaid's Sore Ended Smallpox",
-   "status": "posted",
-   "stages": {
-    "proposed": "2026-12-20",
-    "written": "2026-12-20T20:04:58+05:30",
-    "reviewed": "2026-12-20T20:23:21+05:30",
-    "voiced": "2026-12-20T20:09:52+05:30",
-    "built": "2026-12-20T20:47:25+05:30",
-    "posted": "2026-12-21T18:15:42+05:30"
-   }
-  },
-  {
-   "slug": "25-sela-tunnel",
-   "title": "Sela Tunnel: Built at 13,000 Feet",
-   "status": "posted",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": "2026-12-18T21:28:46+05:30",
-    "reviewed": "2026-12-18T21:28:57+05:30",
-    "voiced": "2026-12-19T18:18:54+05:30",
-    "built": "2026-12-19T18:24:51+05:30",
-    "posted": "2026-12-19T18:25:04+05:30"
-   }
-  },
-  {
-   "slug": "49-rani-ki-vav",
-   "title": "Rani-ki-Vav: A Stepwell Built Like an Inverted Temple",
-   "status": "posted",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": "2026-12-13T18:19:55+05:30",
-    "reviewed": "2026-12-13T18:20:52+05:30",
-    "voiced": "2026-12-13T18:40:50+05:30",
-    "built": "2026-12-18T19:22:33+05:30",
-    "posted": "2026-12-18T19:22:39+05:30"
-   }
-  },
-  {
-   "slug": "43-pslv-c37-104-satellites",
-   "title": "PSLV-C37: 104 Satellites on One Rocket",
-   "status": "posted",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": "2026-12-13T15:24:44+05:30",
-    "reviewed": "2026-12-13T15:24:44+05:30",
-    "voiced": "2026-12-17T18:45:07+05:30",
-    "built": "2026-12-17T18:49:02+05:30",
-    "posted": "2026-12-17T18:49:08+05:30"
-   }
-  },
-  {
-   "slug": "65-kailasa-temple-engine",
-   "title": "Kailasa Temple: Carved From One Rock",
-   "status": "posted",
-   "stages": {
-    "proposed": null,
-    "written": "2026-12-15T03:04:00+05:30",
-    "reviewed": "2026-12-15T03:04:00+05:30",
-    "voiced": "2026-12-15T03:18:00+05:30",
-    "built": "2026-12-15T03:18:30+05:30",
-    "posted": "2026-12-16T18:08:57+05:30"
-   }
-  },
-  {
-   "slug": "64-living-root-bridges-engine",
-   "title": "Living Root Bridges: Bridges That Grow",
-   "status": "posted",
-   "stages": {
-    "proposed": null,
-    "written": "2026-12-15T02:36:00+05:30",
-    "reviewed": "2026-12-15T02:36:00+05:30",
-    "voiced": "2026-12-15T02:44:00+05:30",
-    "built": "2026-12-15T02:44:30+05:30",
-    "posted": "2026-12-15T02:44:55+05:30"
-   }
-  },
-  {
-   "slug": "42-chand-baori",
-   "title": "Chand Baori: 3,500 Steps Down",
-   "status": "posted",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": "2026-12-13T14:20:05+05:30",
-    "reviewed": "2026-12-13T14:20:05+05:30",
-    "voiced": "2026-12-14T20:26:31+05:30",
-    "built": "2026-12-14T20:31:35+05:30",
-    "posted": "2026-12-14T20:31:43+05:30"
-   }
-  },
-  {
-   "slug": "48-kolkata-underwater-metro",
-   "title": "Kolkata Underwater Metro: A Train Beneath the Hooghly",
-   "status": "posted",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": "2026-12-13T18:10:17+05:30",
-    "reviewed": "2026-12-13T18:11:23+05:30",
-    "voiced": "2026-12-13T18:40:50+05:30",
-    "built": "2026-12-13T18:40:50+05:30",
-    "posted": "2026-12-13T22:25:24+05:30"
-   }
-  },
-  {
-   "slug": "06-dhola-sadiya-bridge",
-   "title": "Bhupen Hazarika Setu: Six Hours to One",
-   "status": "posted",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": "2026-12-11T11:05:50+05:30",
-    "reviewed": "2026-12-11T11:05:50+05:30",
-    "voiced": "2026-12-11T16:27:32Z",
-    "built": "2026-12-11T16:51:43Z",
-    "posted": "2026-12-12T18:03:03+05:30"
-   }
-  },
-  {
-   "slug": "03-atal-tunnel",
-   "title": "Atal Tunnel: The Highway That Cuts Through a Himalayan Pass",
-   "status": "posted",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": "2026-12-10T02:34:00+05:30",
-    "reviewed": "2026-12-10T02:44:48+05:30",
-    "voiced": "2026-12-09T21:15:31Z",
-    "built": "2026-12-09T21:18:47Z",
-    "posted": "2026-12-11T21:04:53+05:30"
-   }
-  },
-  {
-   "slug": "04-mumbai-trans-harbour-link",
-   "title": "Atal Setu: India's Longest Sea Bridge",
-   "status": "posted",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": "2026-12-10T03:04:11+05:30",
-    "reviewed": "2026-12-10T17:17:55+05:30",
-    "voiced": "2026-12-10T11:48:11Z",
-    "built": "2026-12-10T11:52:38Z",
-    "posted": "2026-12-10T17:23:19+05:30"
-   }
-  },
-  {
-   "slug": "02-pamban-bridge",
-   "title": "Pamban Bridge: India's 100-Year Sea Bridge Gets a New Life",
-   "status": "posted",
-   "stages": {
-    "proposed": null,
-    "written": null,
-    "reviewed": null,
-    "voiced": "2026-12-08T14:41:19Z",
-    "built": "2026-12-08T18:41:31Z",
-    "posted": "2026-12-09T16:56:00+05:30"
-   }
-  },
-  {
-   "slug": "10-vadhavan-port",
-   "title": "Vadhavan Port: The Next Giant on the West Coast",
-   "status": "proposed",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   }
-  },
-  {
-   "slug": "17-kolkata-metro",
-   "title": "Kolkata Metro: India's First, and Now Under a River",
-   "status": "proposed",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   }
-  },
-  {
-   "slug": "23-eastern-dfc",
-   "title": "Eastern Freight Corridor: A Railway Only for Cargo",
-   "status": "proposed",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   }
-  },
-  {
-   "slug": "26-zojila-tunnel",
-   "title": "Zojila Tunnel: The Road That Never Closes",
-   "status": "proposed",
-   "stages": {
-    "proposed": "2026-12-09",
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   }
-  },
-  {
-   "slug": "01-chenab-bridge",
-   "title": "Chenab Bridge: India's Highest Railway Bridge",
-   "status": "posted",
-   "stages": {
-    "proposed": null,
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": "2026-12-08T18:51:00+05:30"
-   }
-  },
-  {
-   "slug": "wabi-03-bairabi-sairang",
-   "title": "Bairabi-Sairang: Aizawl's first railway",
-   "status": "proposed",
-   "stages": {
-    "proposed": null,
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   }
-  },
-  {
-   "slug": "wabi-05-chandrayaan-2",
-   "title": "Chandrayaan-2: The orbiter that outlived the crash",
-   "status": "proposed",
-   "stages": {
-    "proposed": null,
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   }
-  },
-  {
-   "slug": "wabi-09-kochi-water-metro",
-   "title": "Kochi Water Metro: The metro with no tracks",
-   "status": "proposed",
-   "stages": {
-    "proposed": null,
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   }
-  },
-  {
-   "slug": "wabi-10-mumbai-pune-expressway",
-   "title": "Mumbai-Pune Expressway: Through the Ghats",
-   "status": "proposed",
-   "stages": {
-    "proposed": null,
-    "written": null,
-    "reviewed": null,
-    "voiced": null,
-    "built": null,
-    "posted": null
-   }
+  "episodes": [
+    {
+      "slug": "16-kaleshwaram",
+      "title": "Kaleshwaram: A River Pushed 500 Metres Uphill",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": null,
+        "reviewed": "2026-12-26T10:06:02+05:30",
+        "voiced": "2026-12-26T11:34:05+05:30",
+        "built": "2026-12-26T11:36:56+05:30",
+        "posted": "2026-12-26T11:37:02+05:30"
+      }
+    },
+    {
+      "slug": "45-living-root-bridges",
+      "title": "Living Root Bridges: Bridges That Grow",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-13T17:17:54+05:30",
+        "reviewed": "2026-12-13T17:18:37+05:30",
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Hindi script: the channel is English only since 20 Dec 2026, so this cannot post as it stands",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "68-thalidomide",
+      "title": "Thalidomide",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-24T21:25:58+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "A fact rests on fewer than two publishers",
+      "blocked_stage": "reviewed"
+    },
+    {
+      "slug": "09-broad-street-pump",
+      "title": "The Pump Handle That Proved Water Carries Cholera",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-23",
+        "written": "2026-12-24T10:10:30+05:30",
+        "reviewed": "2026-12-24T10:10:34+05:30",
+        "voiced": "2026-12-24T10:24:50+05:30",
+        "built": "2026-12-24T10:28:23+05:30",
+        "posted": "2026-12-24T18:37:13+05:30"
+      }
+    },
+    {
+      "slug": "37-brihadeeswara-temple",
+      "title": "Brihadeeswara Temple: 80 Tonnes on Top",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-13T10:01:43+05:30",
+        "reviewed": "2026-12-13T10:01:43+05:30",
+        "voiced": "2026-12-14T13:15:11+05:30",
+        "built": "2026-12-14T13:19:44+05:30",
+        "posted": "2026-12-23T18:32:35+05:30"
+      }
+    },
+    {
+      "slug": "38-pir-panjal-tunnel",
+      "title": "Pir Panjal Railway Tunnel: 11 km Under a Mountain",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": "2026-12-13T11:29:23+05:30",
+        "reviewed": "2026-12-13T11:29:23+05:30",
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "pir_panjal_rail_tunnel_medium.jpg: a border covers 35% of an edge",
+      "blocked_stage": "voiced"
+    },
+    {
+      "slug": "12-tehri-dam",
+      "title": "Tehri Dam: India's Tallest Dam",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": "2026-12-11T21:04:07+05:30",
+        "reviewed": "2026-12-11T21:04:07+05:30",
+        "voiced": "2026-12-13T20:03:39+05:30",
+        "built": null,
+        "posted": null
+      },
+      "reason": "a_protest_message_against_tehri_dam_garh.jpg: 800x600 is too small to fill a vertical frame",
+      "blocked_stage": "voiced"
+    },
+    {
+      "slug": "29-aditya-l1",
+      "title": "Aditya-L1: India's Sun Watch",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-12T17:27:30+05:30",
+        "reviewed": "2026-12-12T20:01:24+05:30",
+        "voiced": "2026-12-22T19:57:05+05:30",
+        "built": null,
+        "posted": null
+      },
+      "reason": "the finished file runs 102.1s; the band is 30 to 55 s",
+      "blocked_stage": "built"
+    },
+    {
+      "slug": "01-penicillin-mould",
+      "title": "A mould on a dirty dish ended the age of infection",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-21T18:28:22+05:30",
+        "written": "2026-12-22T09:07:00+05:30",
+        "reviewed": "2026-12-22T09:09:41+05:30",
+        "voiced": "2026-12-22T09:11:42+05:30",
+        "built": "2026-12-22T09:14:19+05:30",
+        "posted": "2026-12-22T18:25:59+05:30"
+      }
+    },
+    {
+      "slug": "46-dholavira-reservoirs",
+      "title": "Dholavira: A Harappan City Built Around Water",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing required change_before",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "51-kochi-metro",
+      "title": "Kochi Metro Goes Driverless: A New Era for Commuters",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing pillar",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "52-kudankulam-nuclear-power-plant",
+      "title": "Kudankulam Unit‑4 Starts Power Generation, Boosting India's Clean Energy",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing pillar",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "53-indira-gandhi-international-airport",
+      "title": "How Delhi's IGI Airport Became India's Green Gateway",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing pillar",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "54-mullaperiyar-dam",
+      "title": "How a 130‑year‑old dam threatens millions – record water levels & seismic fears",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing pillar",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "55-mars-orbiter-mission",
+      "title": "How India turned a cancelled lunar bus into a Mars orbiter against all odds",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing pillar",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "56-ranaghat-krishnanagar-city-lalgola-line",
+      "title": "Rail Revival on the Bengal Frontier",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing pillar",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "57-chhatrapati-shivaji-maharaj-internationa",
+      "title": "How Mumbai Airport Overcame Chaos to Handle Millions",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing pillar",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "58-jaitapur-nuclear-power-project",
+      "title": "France-India Nuclear Deal Sparks Hope for Coastal Maharashtra",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing pillar",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "59-kempegowda-international-airport",
+      "title": "Kempegowda Airport: India's Solar Giant",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing pillar",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "60-group-of-monuments-at-mahabalipuram",
+      "title": "Mahabalipuram's Timeless Stone Stories",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing pillar",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "61-uttarakhand-tunnel-rescue",
+      "title": "How 41 Trapped Workers Were Saved in a Himalayan Tunnel Collapse",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing pillar",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "62-chennai-international-airport",
+      "title": "From First Flight to 22 Million Passengers: Chennai Airport’s Century-Long Journey",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-22T13:57:32+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing pillar",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "67-milkmaid-vaccine",
+      "title": "A Milkmaid's Sore Ended Smallpox",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-20",
+        "written": "2026-12-20T20:04:58+05:30",
+        "reviewed": "2026-12-20T20:23:21+05:30",
+        "voiced": "2026-12-20T20:09:52+05:30",
+        "built": "2026-12-20T20:47:25+05:30",
+        "posted": "2026-12-21T18:15:42+05:30"
+      }
+    },
+    {
+      "slug": "25-sela-tunnel",
+      "title": "Sela Tunnel: Built at 13,000 Feet",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-18T21:28:46+05:30",
+        "reviewed": "2026-12-18T21:28:57+05:30",
+        "voiced": "2026-12-19T18:18:54+05:30",
+        "built": "2026-12-19T18:24:51+05:30",
+        "posted": "2026-12-19T18:25:04+05:30"
+      }
+    },
+    {
+      "slug": "49-rani-ki-vav",
+      "title": "Rani-ki-Vav: A Stepwell Built Like an Inverted Temple",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-13T18:19:55+05:30",
+        "reviewed": "2026-12-13T18:20:52+05:30",
+        "voiced": "2026-12-13T18:40:50+05:30",
+        "built": "2026-12-18T19:22:33+05:30",
+        "posted": "2026-12-18T19:22:39+05:30"
+      }
+    },
+    {
+      "slug": "43-pslv-c37-104-satellites",
+      "title": "PSLV-C37: 104 Satellites on One Rocket",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-13T15:24:44+05:30",
+        "reviewed": "2026-12-13T15:24:44+05:30",
+        "voiced": "2026-12-17T18:45:07+05:30",
+        "built": "2026-12-17T18:49:02+05:30",
+        "posted": "2026-12-17T18:49:08+05:30"
+      }
+    },
+    {
+      "slug": "65-kailasa-temple-engine",
+      "title": "Kailasa Temple: Carved From One Rock",
+      "status": "posted",
+      "stages": {
+        "proposed": null,
+        "written": "2026-12-15T03:04:00+05:30",
+        "reviewed": "2026-12-15T03:04:00+05:30",
+        "voiced": "2026-12-15T03:18:00+05:30",
+        "built": "2026-12-15T03:18:30+05:30",
+        "posted": "2026-12-16T18:08:57+05:30"
+      }
+    },
+    {
+      "slug": "64-living-root-bridges-engine",
+      "title": "Living Root Bridges: Bridges That Grow",
+      "status": "posted",
+      "stages": {
+        "proposed": null,
+        "written": "2026-12-15T02:36:00+05:30",
+        "reviewed": "2026-12-15T02:36:00+05:30",
+        "voiced": "2026-12-15T02:44:00+05:30",
+        "built": "2026-12-15T02:44:30+05:30",
+        "posted": "2026-12-15T02:44:55+05:30"
+      }
+    },
+    {
+      "slug": "42-chand-baori",
+      "title": "Chand Baori: 3,500 Steps Down",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-13T14:20:05+05:30",
+        "reviewed": "2026-12-13T14:20:05+05:30",
+        "voiced": "2026-12-14T20:26:31+05:30",
+        "built": "2026-12-14T20:31:35+05:30",
+        "posted": "2026-12-14T20:31:43+05:30"
+      }
+    },
+    {
+      "slug": "48-kolkata-underwater-metro",
+      "title": "Kolkata Underwater Metro: A Train Beneath the Hooghly",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-13T18:10:17+05:30",
+        "reviewed": "2026-12-13T18:11:23+05:30",
+        "voiced": "2026-12-13T18:40:50+05:30",
+        "built": "2026-12-13T18:40:50+05:30",
+        "posted": "2026-12-13T22:25:24+05:30"
+      }
+    },
+    {
+      "slug": "06-dhola-sadiya-bridge",
+      "title": "Bhupen Hazarika Setu: Six Hours to One",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-11T11:05:50+05:30",
+        "reviewed": "2026-12-11T11:05:50+05:30",
+        "voiced": "2026-12-11T16:27:32Z",
+        "built": "2026-12-11T16:51:43Z",
+        "posted": "2026-12-12T18:03:03+05:30"
+      }
+    },
+    {
+      "slug": "03-atal-tunnel",
+      "title": "Atal Tunnel: The Highway That Cuts Through a Himalayan Pass",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-10T02:34:00+05:30",
+        "reviewed": "2026-12-10T02:44:48+05:30",
+        "voiced": "2026-12-09T21:15:31Z",
+        "built": "2026-12-09T21:18:47Z",
+        "posted": "2026-12-11T21:04:53+05:30"
+      }
+    },
+    {
+      "slug": "04-mumbai-trans-harbour-link",
+      "title": "Atal Setu: India's Longest Sea Bridge",
+      "status": "posted",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": "2026-12-10T03:04:11+05:30",
+        "reviewed": "2026-12-10T17:17:55+05:30",
+        "voiced": "2026-12-10T11:48:11Z",
+        "built": "2026-12-10T11:52:38Z",
+        "posted": "2026-12-10T17:23:19+05:30"
+      }
+    },
+    {
+      "slug": "02-pamban-bridge",
+      "title": "Pamban Bridge: India's 100-Year Sea Bridge Gets a New Life",
+      "status": "posted",
+      "stages": {
+        "proposed": null,
+        "written": null,
+        "reviewed": null,
+        "voiced": "2026-12-08T14:41:19Z",
+        "built": "2026-12-08T18:41:31Z",
+        "posted": "2026-12-09T16:56:00+05:30"
+      }
+    },
+    {
+      "slug": "10-vadhavan-port",
+      "title": "Vadhavan Port: The Next Giant on the West Coast",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
+      "slug": "17-kolkata-metro",
+      "title": "Kolkata Metro: India's First, and Now Under a River",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
+      "slug": "23-eastern-dfc",
+      "title": "Eastern Freight Corridor: A Railway Only for Cargo",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
+      "slug": "26-zojila-tunnel",
+      "title": "Zojila Tunnel: The Road That Never Closes",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-09",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
+      "slug": "01-chenab-bridge",
+      "title": "Chenab Bridge: India's Highest Railway Bridge",
+      "status": "posted",
+      "stages": {
+        "proposed": null,
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": "2026-12-08T18:51:00+05:30"
+      }
+    },
+    {
+      "slug": "wabi-03-bairabi-sairang",
+      "title": "Bairabi-Sairang: Aizawl's first railway",
+      "status": "proposed",
+      "stages": {
+        "proposed": null,
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
+      "slug": "wabi-05-chandrayaan-2",
+      "title": "Chandrayaan-2: The orbiter that outlived the crash",
+      "status": "proposed",
+      "stages": {
+        "proposed": null,
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
+      "slug": "wabi-09-kochi-water-metro",
+      "title": "Kochi Water Metro: The metro with no tracks",
+      "status": "proposed",
+      "stages": {
+        "proposed": null,
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
+      "slug": "wabi-10-mumbai-pune-expressway",
+      "title": "Mumbai-Pune Expressway: Through the Ghats",
+      "status": "proposed",
+      "stages": {
+        "proposed": null,
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    }
+  ],
+  "sarvam_credits": {
+    "balance_left": 64.83,
+    "daily_burn": 2.15,
+    "days_left": 30.2,
+    "as_of": "2026-12-10T16:27:00+05:30"
   }
- ],
- "sarvam_credits": {
-  "balance_left": 64.83,
-  "daily_burn": 2.15,
-  "days_left": 30.2,
-  "as_of": "2026-12-10T16:27:00+05:30"
- }
 }
