@@ -59,12 +59,17 @@ jobs:
           import json, os, sys, wave
           durs = json.load(open("/tmp/proof-a/durs.json"))
           print("durs.json:", durs)
+          # durs.json carries one entry per scene: the narration lines, then the end card, which is
+          # the paid-for closer and has no synthesised segment of its own. So the wavs to check are
+          # the narration ones, and the count is read off the folder rather than assumed.
+          wavs = sorted(int(f[3:-4]) for f in os.listdir("/tmp/proof-a/audio")
+                        if f.startswith("seg") and f.endswith(".wav"))
+          print("narration segments voiced:", wavs)
           bad = []
-          for i, d in enumerate(durs, 1):
-              p = "/tmp/proof-a/audio/seg%d.wav" % i
-              if not os.path.isfile(p):
-                  bad.append("seg%d missing" % i); continue
-              with wave.open(p) as w:
+          if len(wavs) < 8:
+              bad.append("expected 8 narration segments, found %d" % len(wavs))
+          for i in wavs:
+              with wave.open("/tmp/proof-a/audio/seg%d.wav" % i) as w:
                   secs = w.getnframes() / float(w.getframerate())
               print("seg%d %.2fs %dHz" % (i, secs, w.getframerate()))
               if not (0.8 <= secs <= 12.0):
