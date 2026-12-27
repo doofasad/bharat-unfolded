@@ -1,0 +1,52 @@
+{
+ "_note": "Shapes a hook line can take, each with the slots it needs and the meta.json field that must fill them. A shape whose slot has no sourced value is reported unfilled, never guessed. Read by tools/hook_bench.py.",
+ "updated_at": "2026-12-27",
+ "shapes": [
+  {
+   "id": "plain",
+   "template": "{cause}. {effect}.",
+   "needs": [
+    "cause",
+    "effect"
+   ],
+   "why": "The small cause, then the large consequence, with nothing else in the way."
+  },
+  {
+   "id": "number-first",
+   "template": "{number}. {effect}.",
+   "needs": [
+    "number",
+    "effect"
+   ],
+   "why": "Opens on a figure the episode already sourced, so the first line cannot be skimmed past."
+  },
+  {
+   "id": "object-first",
+   "template": "{object}. {effect}.",
+   "needs": [
+    "object",
+    "effect"
+   ],
+   "why": "Opens on the physical thing the story turns on, then names what it did."
+  },
+  {
+   "id": "span",
+   "template": "{cause}. {years} years later, {effect_low}.",
+   "needs": [
+    "cause",
+    "years",
+    "effect_low"
+   ],
+   "why": "Puts the gap between the small cause and the consequence in the viewer's hands."
+  },
+  {
+   "id": "begin",
+   "template": "{effect}. It began with {object_low}.",
+   "needs": [
+    "object_low",
+    "effect"
+   ],
+   "why": "Leads with the famous outcome, then hands the viewer the small cause it came from."
+  }
+ ]
+}
