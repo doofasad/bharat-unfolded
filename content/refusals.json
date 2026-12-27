@@ -243,5 +243,18 @@
   "first": "2026-12-20T19:46:15+05:30",
   "history": [],
   "parked": false
+ },
+ "68-thalidomide": {
+  "attempts": 1,
+  "first": "2026-12-27T19:50:58+05:30",
+  "history": [
+   {
+    "at": "2026-12-27T19:50:58+05:30",
+    "gate": "sources",
+    "reason": "A fact rests on fewer than two publishers"
+   }
+  ],
+  "parked": true,
+  "seed_sha": "fc35bb4411fde7f7c42f3f52ac8d0c478691ef07f217a9a5dd2eaaa054b793ec"
  }
 }

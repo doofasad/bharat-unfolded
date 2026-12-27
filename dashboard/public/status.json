@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "slug": "68-thalidomide",
+      "title": "Thalidomide",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-24T21:25:58+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "A fact rests on fewer than two publishers",
+      "blocked_stage": "reviewed"
+    },
+    {
       "slug": "16-kaleshwaram",
       "title": "Kaleshwaram: A River Pushed 500 Metres Uphill",
       "status": "posted",
@@ -27,21 +42,6 @@
       },
       "reason": "Hindi script: the channel is English only since 20 Dec 2026, so this cannot post as it stands",
       "blocked_stage": "proposed"
-    },
-    {
-      "slug": "68-thalidomide",
-      "title": "Thalidomide",
-      "status": "blocked",
-      "stages": {
-        "proposed": "2026-12-24T21:25:58+05:30",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      },
-      "reason": "A fact rests on fewer than two publishers",
-      "blocked_stage": "reviewed"
     },
     {
       "slug": "09-broad-street-pump",
