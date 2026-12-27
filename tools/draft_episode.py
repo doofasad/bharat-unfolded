@@ -620,6 +620,11 @@ def writer_prompt(seed, feedback=None, hook=None):
         user += ("\n\nSourced change to build around (check against the numbered facts): "
                  "Before: %s After: %s Elapsed: %s" %
                  (change.get("before", ""), change.get("after", ""), change.get("duration", "")))
+        # Owner's rule, 27 Dec 2026. Stated to the writer because the after is what the title is
+        # built from: a label there forces the title builder to improvise a sentence.
+        user += ("\nThe After line above must state what happened, with the consequence as its first "
+                 "clause - never a noun phrase naming the outcome, and never a because clause that "
+                 "puts the consequence second. If it reads as a label, say so and build on the facts.")
     if hook:
         user += ("\n\nOpen with exactly this line, word for word: %s" % hook)
     if feedback:

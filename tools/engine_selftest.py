@@ -66,5 +66,21 @@ LEGACY = {"01", "09"}          # 01-chenab/01-penicillin and 09-vizhinjam/09-bro
 collisions = {k: v for k, v in nums.items() if v > 1 and k not in LEGACY}
 check("no two queue rows share an episode number", not collisions, str(collisions))
 
+# 6. The after states what happened, as a sentence.
+import arc_language
+for label in ("A dam and a canal network carrying that water to those districts",
+              "An all-weather road under the pass, through two tunnels",
+              "The first measurement of the cosmic microwave background, the afterglow of the Big Bang, "
+              "and a Nobel in 1978"):
+    check("a label is refused as change_after", bool(arc_language.after_problem(label)), label[:40])
+check("a because clause is refused as change_after",
+      bool(arc_language.after_problem("Those families now farm on Sagar island, because half of "
+                                      "Ghoramara has gone into the water.")))
+for sentence in ("Half of Ghoramara went into the water, and at least five villages on Sagar island "
+                 "took in the families that farmed it.",
+                 "It kept returning science data for about eight years, far beyond the six months it "
+                 "was built for."):
+    check("a sentence passes as change_after", not arc_language.after_problem(sentence), sentence[:40])
+
 print("\n%d check(s) failed" % len(FAIL) if FAIL else "\nall engine checks passed")
 sys.exit(1 if FAIL else 0)

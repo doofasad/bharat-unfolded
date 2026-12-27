@@ -174,6 +174,13 @@ def check_episode(row, facts, photos):
     for key in CHANGE:
         if not row.get(key):
             bad.append("%s: missing required %s" % (slug, key))
+    # Owner's rule, 27 Dec 2026: the after states what happened, consequence first clause, as a
+    # sentence. A label here makes the title builder improvise, and the improvised title is the fault.
+    if row.get("change_after"):
+        import arc_language
+        why = arc_language.after_problem(row["change_after"])
+        if why:
+            bad.append("%s: change_after is %s" % (slug, why))
     if len(facts) < 3:
         bad.append("%s: needs at least 3 facts, has %d" % (slug, len(facts)))
     # The photograph set is judged in one place, photo_supply.py, so the compile gate and the

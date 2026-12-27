@@ -90,5 +90,8 @@
   "author": "AtlasAudio",
   "licence": "Pixabay Content License"
  },
- "used": false
+ "used": false,
+ "change_over_time": {
+  "after": "It kept sending science data for years, long after the six months the spacecraft was designed for."
+ }
 }
