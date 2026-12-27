@@ -20,3 +20,8 @@ jobs:
         with: {persist-credentials: false}
       - name: Prove the gate holds facts only and the hook shape is enforced
         run: python3 tools/engine_selftest.py
+      - name: Prove the fuel tank still looks at the channel's own country
+        # The shelf was built for the shape of a story and not for the channel: 55 subjects,
+        # one Indian. A check that only runs inside the fuel workflow fires once a week, after
+        # the damage. This one runs here, where a supply change is proved before it lands.
+        run: python3 tools/fuel_engine_selftest.py
