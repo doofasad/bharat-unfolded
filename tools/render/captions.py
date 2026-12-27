@@ -47,9 +47,22 @@ def timings(words, dur):
     return [(i * step, min(float(dur), (i + 1) * step)) for i in range(len(words))]
 
 
-def current(words, dur, t):
+def times_from(seg, words, dur):
+    """The aligner's word times for this line, or the even spread when they do not pair up.
+
+    A line only uses aligned times when the aligner's words pair one to one with the script's:
+    a wrong pair would put the wrong word under the voice, which is worse than an even one.
+    """
+    if seg:
+        got = [w for w in (seg.get("words") or []) if w.get("w")]
+        if len(got) == len(words):
+            return [(float(w["start"]), float(w["end"])) for w in got], "align"
+    return timings(words, dur), "spread"
+
+
+def current(words, dur, t, seg=None):
     """Which word is on screen at t, and when it came on."""
-    ts = timings(words, dur)
+    ts, _how = times_from(seg, words, dur)
     if not ts:
         return None, 0.0
     t = max(0.0, min(float(dur), float(t)))
@@ -59,9 +72,12 @@ def current(words, dur, t):
     return words[-1], ts[-1][0]
 
 
-def draw(img, words, dur, t, size_px=72, y=Y, k=1.0):
+def draw(img, words, dur, t, size_px=72, y=Y, k=1.0, seg=None):
     """One word, white on a black box, in the lower third and clear of the phone's UI."""
-    word, born = current(words, dur, t)
+    ts, _how = times_from(seg, words, dur)
+    if not ts:
+        return img
+    word, born = current(words, dur, t, seg)
     if not word:
         return img
     pop = 0.94 + 0.06 * min(1.0, max(0.0, (t - born) / 0.10))
