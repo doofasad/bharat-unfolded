@@ -42,8 +42,16 @@ jobs:
           import json, os
           d = "/tmp/proof-a"
           os.makedirs(d, exist_ok=True)
-          json.dump(["A bridge grows out of a tree.",
-                     "The roots carry the weight of the deck above them."],
+          # Eight lines, about 600 characters: the voice step refuses a narration outside the
+          # channel's 30 to 55 second band, which is the pipeline working, not the fallback failing.
+          json.dump(["A bridge grows out of a tree in the wet hills of Meghalaya.",
+                     "The roots are trained across the water until they carry the weight of a deck.",
+                     "Nobody built the bridge in one piece, and nobody owns the design.",
+                     "It thickens every year, and it has to be repaired every year too.",
+                     "The same bridge that holds a crossing also holds the soil that would slide.",
+                     "Villagers walk it in the monsoon, when the streams below are too fast to ford.",
+                     "Engineers came to measure it, and left with a number instead of a method.",
+                     "The bridge is older than the road, and the road still waits for it."],
                     open(os.path.join(d, "script.json"), "w"))
           PY
           python3 tools/voice.py /tmp/proof-a
@@ -74,7 +82,15 @@ jobs:
           import json, os
           d = "/tmp/proof-b"
           os.makedirs(d, exist_ok=True)
-          json.dump(["A bridge grows out of a tree."], open(os.path.join(d, "script.json"), "w"))
+          json.dump(["A bridge grows out of a tree in the wet hills of Meghalaya.",
+                     "The roots are trained across the water until they carry the weight of a deck.",
+                     "Nobody built the bridge in one piece, and nobody owns the design.",
+                     "It thickens every year, and it has to be repaired every year too.",
+                     "The same bridge that holds a crossing also holds the soil that would slide.",
+                     "Villagers walk it in the monsoon, when the streams below are too fast to ford.",
+                     "Engineers came to measure it, and left with a number instead of a method.",
+                     "The bridge is older than the road, and the road still waits for it."],
+                    open(os.path.join(d, "script.json"), "w"))
           PY
           set +e
           python3 tools/voice.py /tmp/proof-b 2>&1 | tee /tmp/proof-b.log
