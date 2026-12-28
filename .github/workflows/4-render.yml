@@ -38,7 +38,9 @@ jobs:
       # The video is not kept on success: it is posted, and the copy in the run is what filled the
       # account to 90 percent. A failed render keeps it for a day so the fault can be seen.
       - uses: actions/upload-artifact@v4
-        if: failure()
+        # Kept for one day on success too: the post workflow needs the file, and a video that only
+        # exists on a runner that has finished cannot be posted or looked at. One day, then it goes.
+        if: always()
         with:
           retention-days: 1
           name: "final-${{ inputs.episode }}"
