@@ -539,23 +539,11 @@ def _d_collapse(c, spec, t, dur):
     size = 62
     while size > 34 and c.measure(label, size) > (W - 200) * u:
         size -= 4
-    c.text(100, CONTENT_TOP + 40, label, size, S["ink"], anchor="lm")
+    # the label and the credit are the renderer's footer now, drawn once for every card
     if deck:
         c.text(100, deck_y - 64, deck, 38, S["mute"], anchor="lm")
     # the credit, wrapped against the canvas scale so it cannot run off the frame
-    credit = "Illustration, not a photograph \u00b7 " + str(spec.get("credit") or "")
-    maxw = (W - 200) * u
-    words, line, lines = credit.split(), "", []
-    for w in words:
-        trial = (line + " " + w).strip()
-        if c.measure(trial, 30) > maxw and line:
-            lines.append(line); line = w
-        else:
-            line = trial
-    if line:
-        lines.append(line)
-    for k, ln in enumerate(lines[:3]):
-        c.text(100, CONTENT_BOT - 78 + k * 36, ln, 28, S["mute"], anchor="lm")
+    # label and credit come from the shared footer
 
 
 MECHANISMS = {
@@ -572,6 +560,14 @@ MECHANISMS = {
 def validate(spec):
     """Everything that must be true before a frame is drawn."""
     err = []
+    # A card is an illustration, and an illustration without a label and a credit is not usable on
+    # this channel: the label says what the drawing is and the credit is the licence claim. Until
+    # 28 Dec 2026 only the collapse card drew them; the older mechanisms drew neither, so a card
+    # could render with no credit at all.
+    if not str(spec.get("label") or "").strip():
+        err.append("every card needs a label: it says what the drawing is")
+    if not str(spec.get("credit") or "").strip():
+        err.append("every card needs a credit: an illustration that cannot be credited is not used")
     mech = spec.get("mechanism")
     if mech not in MECHANISMS:
         err.append("unknown mechanism %r" % (mech,))
@@ -587,11 +583,41 @@ def validate(spec):
     return err
 
 
+def _footer(c, spec):
+    """The label above and the credit below, drawn once for every card rather than per mechanism."""
+    S = STYLES[c.style]
+    u = getattr(c, "u", 1)
+    label = str(spec.get("label") or "")
+    size = 58
+    while size > 34 and c.measure(label, size) > (W - 200) * u:
+        size -= 4
+    c.rect([60, CONTENT_TOP + 2, W - 60, CONTENT_TOP + 66], fill=S["ground"], outline=None)
+    c.text(100, CONTENT_TOP + 30, label, size, S["ink"], anchor="lm")
+    credit = "Illustration, not a photograph \u00b7 " + str(spec.get("credit") or "")
+    maxw = (W - 200) * u
+    words, line, lines = credit.split(), "", []
+    for w in words:
+        trial = (line + " " + w).strip()
+        if c.measure(trial, 28) > maxw and line:
+            lines.append(line); line = w
+        else:
+            line = trial
+    if line:
+        lines.append(line)
+    # the credit sits on its own strip: the mechanisms were drawn to fill the frame before the footer
+    # existed, and their own bottom labels ran straight through the licence line
+    strip_top = CONTENT_BOT - 96
+    c.rect([60, strip_top, W - 60, CONTENT_BOT - 6], fill=S["ground"], outline=None)
+    for k, ln in enumerate(lines[:2]):
+        c.text(100, strip_top + 18 + k * 34, ln, 28, S["mute"], anchor="lm")
+
+
 def render(spec, t, dur, w=W, h=H):
     c = Canvas(spec["style"])
     if spec["style"] == "blueprint":
         c.grid()
     MECHANISMS[spec["mechanism"]][1](c, spec, t, dur)
+    _footer(c, spec)
     img = c.finish()
     return img.resize((w, h), Image.LANCZOS) if (w, h) != (W, H) else img
 
