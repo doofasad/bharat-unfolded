@@ -49,7 +49,11 @@ def main(path):
     bad, infra = [], False
 
     for ph in seed.get("photos") or []:
-        page = ph.get("page") or ""
+        # The fuel tank writes the Commons page under "commons_page"; the sheet-written seeds use
+        # "page". Reading only one of the two refused every seed the tank produced for a missing page
+        # it had in fact recorded, which is how Grenfell and Costa Concordia failed preflight on
+        # 28 Dec 2026 with a licence and a page each.
+        page = ph.get("page") or ph.get("commons_page") or ""
         if not page:
             bad.append("%s: no Commons page" % ph.get("file"))
             continue
