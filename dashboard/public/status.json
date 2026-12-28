@@ -1,9 +1,24 @@
 {
   "episodes": [
     {
+      "slug": "12-tehri-dam",
+      "title": "Tehri Dam: India's Tallest Dam",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-28T17:25:00+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "Seed cannot compile: missing required change_before",
+      "blocked_stage": "proposed"
+    },
+    {
       "slug": "69-grenfell-tower-fire",
       "title": "Grenfell Tower fire",
-      "status": "blocked",
+      "status": "proposed",
       "stages": {
         "proposed": "2026-12-28T11:51:02+05:30",
         "written": null,
@@ -11,9 +26,7 @@
         "voiced": null,
         "built": null,
         "posted": null
-      },
-      "reason": "A fact rests on fewer than two publishers",
-      "blocked_stage": "reviewed"
+      }
     },
     {
       "slug": "70-costa-concordia-disaster",
@@ -110,21 +123,6 @@
         "posted": null
       },
       "reason": "pir_panjal_rail_tunnel_medium.jpg: a border covers 35% of an edge",
-      "blocked_stage": "voiced"
-    },
-    {
-      "slug": "12-tehri-dam",
-      "title": "Tehri Dam: India's Tallest Dam",
-      "status": "blocked",
-      "stages": {
-        "proposed": "2026-12-22T13:57:32+05:30",
-        "written": "2026-12-11T21:04:07+05:30",
-        "reviewed": "2026-12-11T21:04:07+05:30",
-        "voiced": "2026-12-13T20:03:39+05:30",
-        "built": null,
-        "posted": null
-      },
-      "reason": "a_protest_message_against_tehri_dam_garh.jpg: 800x600 is too small to fill a vertical frame",
       "blocked_stage": "voiced"
     },
     {
