@@ -35,6 +35,8 @@ jobs:
         run: python3 -m pip install --quiet pillow
       - name: Prove the caption layer draws one word at a time in a black box
         run: python3 tools/render/captions.py --selftest
+      - name: Prove the media bar is five real visuals and never counts a drawing
+        run: python3 -c "import sys; sys.path.insert(0,'tools'); import fuel_media; fuel_media.selftest()"
       - name: Prove the posting window is 17:00 to 19:00 IST and nothing else
         # The owner's 29 Dec 2026 rule: post as soon as a video is ready, but only inside the
         # window. One definition in tools/post_window.py, used by the post run, the watchdog and

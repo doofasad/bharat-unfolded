@@ -509,30 +509,6 @@ def arc(facts, subject=""):
     return out
 
 
-def keeps_without_photographs(art, subject=""):
-    """(True, why) when the subject's own facts carry a mechanism card that validates.
-
-    The card is the only thing that may stand in for photographs, and only when the validator would
-    draw it: a described structure, a stated failure and a stated support count. Anything less and
-    the subject is discarded the way it always was.
-    """
-    try:
-        _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "render")
-        if _p not in sys.path:
-            sys.path.insert(0, _p)
-        import diagram_spec
-    except Exception as exc:
-        return False, "the card builder is unavailable (%s)" % exc
-    try:
-        facts = FF.build(art, max_refs=16, log=lambda *a, **k: None)
-    except Exception as exc:
-        return False, "the facts could not be built (%s)" % exc
-    spec, why = mechanism_spec_for(facts, subject, diagram_spec)
-    if not spec:
-        return False, why
-    return True, "a %s card from the article's own facts" % spec["mechanism"]
-
-
 def mechanism_spec_for(facts, subject="", spec_mod=None):
     """(spec, None) when the facts carry a card the validator would draw, else (None, reason)."""
     if spec_mod is None:
@@ -606,27 +582,29 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
     # 1. visuals first: can this subject be shown at all?
     terms = [subject] + [w for w in re.findall(r"[A-Za-z]{4,}", subject)][:3]
     slug_stem = re.sub(r"[^a-z0-9]+", "_", subject.lower()).strip("_")[:24]
-    assets, media = FM.harvest(art, terms, slug_stem, need=int(config.get("need_assets") or 3),
-                               config=config, log=log)
-    total = sum(len(v) for v in assets.values())
-    photos = assets["photos"]
-    if total < int(config.get("need_assets") or 3):
-        # A subject with no photograph is kept only when its own facts describe a mechanism the card
-        # layer can draw and validate (owner, 28 Dec 2026). Nothing else about the bar moves: no
-        # structure, no support, no failure, and it is discarded exactly as before. The switch is off
-        # by default until a card-led episode can render, so today this changes nothing.
-        rescued, why = (False, "")
-        if config.get("keep_mechanism_subjects"):
-            rescued, why = keeps_without_photographs(art, subject)
-        if not rescued:
-            raise Discard("only %d usable asset(s) after every provider; the bar is %d%s%s"
-                          % (total, int(config.get("need_assets") or 3),
-                             "; " + media.get("reserve_note", "") if media.get("reserve_note") else "",
-                             ("; no drawable mechanism either: " + why) if why else ""))
-        log("  kept without photographs: %s" % why)
-    if len(photos) < int(config.get("min_photographs") or 1):
-        raise Discard("no real photograph the production fetcher can take (%d video, %d illustration)"
-                      % (len(assets["videos"]), len(assets["illustrations"])))
+    need = int(config.get("need_assets") or FM.MIN_VISUALS)
+    assets, media = FM.harvest(art, terms, slug_stem, need=need, config=config, log=log)
+    photos, videos = assets["photos"], assets["videos"]
+    total = FM.real_visuals(assets)
+    if total < need:
+        # The owner, 29 Dec 2026: "5 photos or instead animated clips or videos", and a subject that
+        # cannot reach five "is not ready and does not draft". This deliberately takes out the
+        # mechanism rescue of 28 Dec 2026 (keep_mechanism_subjects), which kept a subject with no
+        # photograph when its facts described a drawable mechanism. That switch was the quiet
+        # lowering of the visual bar: a drawing of the thing is not the thing, and it does not count
+        # toward five. Nothing else about the bar moved.
+        raise Discard("only %d real visual(s) of the subject after every provider (%d photograph, "
+                      "%d clip, %d illustration); the bar is %d%s"
+                      % (total, len(photos), len(videos), len(assets["illustrations"]), need,
+                         "; " + media.get("reserve_note", "") if media.get("reserve_note") else ""))
+    # The build takes photographs today; clip scenes are not in the render yet, so a subject also has
+    # to carry enough photographs to fill its beats. When the clip path lands this number drops and
+    # clips fill the rest, in the owner's order: a clip of the subject outranks a still of it.
+    min_photos = int(config.get("min_photographs") or 5)
+    if len(photos) < min_photos:
+        raise Discard("only %d photograph(s) the production fetcher can take, and clip scenes are "
+                      "not in the render yet (bar %d; %d clip, %d illustration)"
+                      % (len(photos), min_photos, len(videos), len(assets["illustrations"])))
 
     # 2. then the sources for the claims that carry the story
     facts = FF.build(art, max_refs=int(config.get("max_refs_per_article") or 16), log=log)
