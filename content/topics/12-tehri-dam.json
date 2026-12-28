@@ -31,6 +31,24 @@
    ]
   },
   {
+   "claim": "He sat on the bank of the Bhagirathi and fasted against a dam that would displace the families of the valley.",
+   "value": "",
+   "unit": "",
+   "short": "the fast by the river",
+   "sources": [
+    {
+     "url": "https://india.mongabay.com/2021/05/obituary-sunderlal-bahuguna-end-of-an-era-for-indian-environmentalism/",
+     "publisher": "Mongabay India",
+     "quote": "Bahuguna stationed himself at the banks of River Bhagirathi to oppose the Tehri project. The 45-days long fast he undertook in 1995 ended after the intervention of the then prime minister P.V. Narsimha Rao."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "publisher": "Wikipedia, Tehri Dam",
+     "quote": "The protest was against the displacement of town inhabitants and environmental consequences to the weak ecosystem."
+    }
+   ]
+  },
+  {
    "claim": "The reservoir drowned Old Tehri Town and the villages around it, displacing the families who lived there.",
    "value": "",
    "unit": "",
@@ -67,20 +85,20 @@
    ]
   },
   {
-   "claim": "In 1995 Sunderlal Bahuguna sat on the bank of the Bhagirathi and fasted against the dam.",
+   "claim": "In 1981 Bahuguna refused the Padma Shri over the government's refusal to cancel the dam.",
    "value": "",
    "unit": "",
-   "short": "45 days by the river",
+   "short": "he turned the award down",
    "sources": [
-    {
-     "url": "https://india.mongabay.com/2021/05/obituary-sunderlal-bahuguna-end-of-an-era-for-indian-environmentalism/",
-     "publisher": "Mongabay India",
-     "quote": "Bahuguna stationed himself at the banks of River Bhagirathi to oppose the Tehri project. The 45-days long fast he undertook in 1995 ended after the intervention of the then prime minister P.V. Narsimha Rao."
-    },
     {
      "url": "https://indianexpress.com/article/india/gandhian-pioneer-sunderlal-bahuguna-chipko-movement-7325081/",
      "publisher": "The Indian Express",
-     "quote": "Bahuguna’s Gandhian methods of protest and hunger strikes against the dam defined the Tehri movement for over two decades."
+     "quote": "In 1981, he had refused to accept the Padma Shri over the government’s refusal to cancel the Tehri dam project despite his protests."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sunderlal_Bahuguna",
+     "publisher": "Wikipedia, Sunderlal Bahuguna",
+     "quote": "In 1981 Bahuguna had refused to accept the Padma Shri over the government's refusal to cancel the Tehri dam project despite his protests."
     }
    ]
   }
