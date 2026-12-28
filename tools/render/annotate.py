@@ -100,6 +100,19 @@ def draw(img, ann, k=1.0):
     probe = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
 
     chip = (ann.get("chip") or "").strip()
+    at_object = bool(ann.get("chip_at_object")) and bool((ann.get("ring") or {}).get("at"))
+    if chip and at_object:
+        # the number sits on the thing it counts: just above the ring, inside the frame
+        cx = float(ann["ring"]["at"][0]) * W
+        cy = float(ann["ring"]["at"][1]) * H - float(ann["ring"]["r"][1]) * H - 54 * k
+        cx = min(max(cx, SAFE[0] + 60), SAFE[2] - 60)
+        cy = max(cy, SAFE[1] + 10)
+        tw = probe.textlength(chip, font=f)
+        pad_x, pad_y = int(18 * k), int(12 * k)
+        dd.rounded_rectangle((cx - tw / 2 - pad_x, cy - pad_y, cx + tw / 2 + pad_x,
+                              cy + int(38 * k) + pad_y), radius=int(10 * k), fill=(0, 0, 0, 225))
+        dd.text((cx - tw / 2, cy - int(4 * k)), chip, font=f, fill=(255, 255, 255, 255))
+        chip = ""
     if chip:
         tw = probe.textlength(chip, font=f)
         pad_x, pad_y = int(18 * k), int(12 * k)
@@ -188,6 +201,9 @@ def selftest():
                     "ring": {"at": (0.5, 0.5), "r": (0.15, 0.1)},
                     "arrow": {"from": (0.2, 0.8), "to": (0.6, 0.4)}})
     check("a full annotation draws without changing the frame size", out.size == (W, H))
+    on_obj = draw(im, {"chip": "9.02 km", "chip_at_object": True,
+                       "ring": {"at": (0.5, 0.4), "r": (0.15, 0.1)}})
+    check("a number can sit on the object instead of the corner", on_obj.size == (W, H))
     print("ANNOTATION SELFTEST: %s" % ("FAIL" if fails else "PASS"))
     return 1 if fails else 0
 

@@ -166,6 +166,10 @@ def _annotation_for(ep_dir, sc, line):
         # defect the annotation exists to cure: no label, no ring
         return None
     ann = {"chip": chip}
+    # His rule, 28 Dec 2026: the absurd number goes on the object itself, in the beat where the line
+    # says it, not in a corner card. A chip that is a figure and has an anchor to sit on goes there.
+    if anchor and any(c.isdigit() for c in chip) and not A.YEAR.fullmatch(chip or ""):
+        ann["chip_at_object"] = True
     if anchor:
         ann["ring"] = {"at": [round(anchor[0], 3), round(anchor[1], 3)], "r": [0.15, 0.10]}
         nums = [n.strip() for n in A.NUMBER.findall(line or "") if any(c.isdigit() for c in n)]
@@ -187,6 +191,21 @@ def plan_episode(ep_dir):
     photos = [p.get("file") for p in meta.get("photos", []) if p.get("file") and p["file"] in on_disk]
     if not photos:
         photos = [sc.get("photo") for sc in scenes if sc.get("photo") in on_disk]
+
+    # The shot rules of 28 Dec 2026: beat 1 is the cause object, and the object stays in front of
+    # the viewer until the reveal. The order is decided once, from the episode's own files.
+    try:
+        import shot_plan as SP_
+        plan = SP_.plan(ep_dir)
+        photos = [p for p in SP_.order_for_object([{"file": f, "page": ""} for f in photos],
+                                                  plan.get("object") or "")]
+        photos = [p["file"] for p in photos]
+        print("  shot plan: object %r, %d photograph(s), first beat %s"
+              % (plan.get("object"), len(photos),
+                 "ok" if not plan.get("first_problem") else plan["first_problem"]))
+    except Exception as _e:
+        plan = {}
+        print("  shot plan skipped: %s" % type(_e).__name__)
 
     pcfg = _load(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content", "production_config.json"), {}) or {}
     max_hold = float(pcfg.get("max_hold_seconds", MAX_HOLD))
@@ -300,6 +319,8 @@ def plan_episode(ep_dir):
                 insert_spec["quiet"] = [0, 1e9]   # the promoted word is the insert's only type
         sc["job"] = job
         sc["visual_mode"] = mode
+        if plan.get("object"):
+            sc["cause_object"] = plan["object"]
         sc["light"] = _light_for(meta, script[i])
         sc["sub_beats"] = sub_beats
         if mode == "paper_quote" and not sc.get("overlay"):
