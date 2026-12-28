@@ -133,7 +133,7 @@ miracle, challenge and wonder; a date; a place name as the subject of the senten
 line returns to the opening beat and stops there (E6): no closing question, no "follow for more", no
 summary.
 Avoid filler, {FILLER_LINE} Say each line aloud in
-your head before sending it. Use {CL.SHAPE["lines_ask"][0]} or {CL.SHAPE["lines_ask"][1]} narration lines, each under {CL.SHAPE["line_max"]} characters, and nothing else.
+your head before sending it. Use {CL.SHAPE["lines_ask"][0]} or {CL.SHAPE["lines_ask"][1]} narration lines, each 70 to {CL.SHAPE["line_max"]} characters, and nothing else. Count the characters before you answer: a script under {CL.SHAPE["chars_ask"][0]} characters is refused, and seven of eight drafts in one fire were refused for being too short, at 361 to 525 characters against the floor.
 Aim for {CL.SHAPE["chars_ask"][0]} to {CL.SHAPE["chars_ask"][1]} characters in total, which is about {CL.SHAPE["target_seconds"]} seconds of speech.
 
 WORKED EXAMPLES (the channel's own episodes, in English)
