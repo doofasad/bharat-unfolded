@@ -41,9 +41,12 @@ jobs:
           EP="episodes/${{ inputs.episode }}"
           python3 - "$EP" > "$EP/script.txt" <<'PYEOF'
           import json, sys
-          print(" ".join(json.load(open(sys.argv[1] + "/script.json", encoding="utf-8"))))
+          for line in json.load(open(sys.argv[1] + "/script.json", encoding="utf-8")):
+              print(line)
           PYEOF
-          if python3 tools/render/captions_amber.py "$EP/build/voice.wav" "$EP/final.mp4" "$EP/final_amber.mp4" --script "$EP/script.txt"; then
+          # The aligner in this image is broken against the installed PyAV, so the measured path is
+          # tried first and the line-duration spread is the fallback that still draws the layer.
+          if python3 tools/render/captions_amber.py "$EP/build/voice.wav" "$EP/final.mp4" "$EP/final_amber.mp4" --script "$EP/script.txt" --durs "$EP/durs.json"; then
             mv "$EP/final_amber.mp4" "$EP/final.mp4"
             echo "captions: amber layer burned" >> "$GITHUB_STEP_SUMMARY"
           else

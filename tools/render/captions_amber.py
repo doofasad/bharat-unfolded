@@ -23,6 +23,29 @@ def words_from_audio(path, model_name):
                 words.append({"start": float(w.start), "end": float(w.end), "text": t})
     return words
 
+def words_from_durs(script_path, durs_path):
+    """Word times from the episode's own line durations, when the aligner cannot run.
+
+    The aligner measures; this spreads each line's words evenly across that line's measured
+    duration, anchored at the line's own start, so drift is bounded by one line. It is the
+    fallback the render already uses when faster-whisper is unavailable, kept here so the
+    amber layer can still be burned rather than not drawn at all.
+    """
+    lines = [l.strip() for l in open(script_path, encoding="utf-8") if l.strip()]
+    durs = json.load(open(durs_path, encoding="utf-8"))
+    out, t = [], 0.0
+    for line, d in zip(lines, durs):
+        ws = line.split()
+        if not ws:
+            t += float(d)
+            continue
+        step = float(d) / len(ws)
+        for i, w in enumerate(ws):
+            out.append({"start": t + i * step, "end": t + (i + 1) * step, "text": w})
+        t += float(d)
+    return out
+
+
 def snap_to_script(words, script_path):
     """Whisper hears the audio; the script says what the words actually are.
     Keep every measured time, replace the text with the script's own spelling."""
@@ -61,7 +84,9 @@ def lines_from_words(words, max_words=4, max_chars=22):
         lines.append(cur)
     return lines
 
-def build_ass(lines, path, w=1080, h=1920, fontsize=72):
+def build_ass(lines, path, w=1080, h=1920, fontsize=72, margin_v=755):
+    # 755 puts a 72px caption line inside the channel's caption band (y 1000 to 1165), which is
+    # clear of the Shorts buttons and title in the bottom 220 pixels of the frame.
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
@@ -71,7 +96,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,DejaVu Sans,{fontsize},{WHITE},&H000000FF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,2,60,60,360,1
+Style: Cap,DejaVu Sans,{fontsize},{WHITE},&H000000FF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,2,60,60,{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -124,11 +149,15 @@ if __name__ == "__main__":
     ap.add_argument("--max-words", type=int, default=4)
     ap.add_argument("--script", default=None, help="known script text; timings stay measured, wording comes from the script")
     ap.add_argument("--scrim", default=os.path.join(os.path.dirname(__file__), "scrim.png"))
+    ap.add_argument("--durs", default=None, help="line durations; used when the aligner cannot run")
     a = ap.parse_args()
     ensure_scrim(a.scrim)
-    words = words_from_audio(a.voice, a.model)
-    if a.script:
-        words = snap_to_script(words, a.script)
+    if a.durs and a.script:
+        words = words_from_durs(a.script, a.durs)
+    else:
+        words = words_from_audio(a.voice, a.model)
+        if a.script:
+            words = snap_to_script(words, a.script)
     json.dump(words, open(a.out + ".words.json", "w"), indent=1)
     lines = lines_from_words(words, a.max_words)
     ass = a.out + ".ass"
