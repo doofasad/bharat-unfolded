@@ -48,21 +48,6 @@
    "src2_tier": "secondary"
   },
   {
-   "claim": "In the 1991 Knowsley Heights fire, fire spread up the entire height of an 11-storey building due to its exterior cladding, though it did not enter the interior and nobody was injured.",
-   "value": "11",
-   "unit": "",
-   "short": "",
-   "src1_url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo",
-   "src1_publisher": "BBC News",
-   "src1_quote": "",
-   "src2_url": "https://www.kensingtonsociety.org/the-dismantling-of-grenfell-tower-has-begun/",
-   "src2_publisher": "The Kensington Society",
-   "src2_quote": "",
-   "event_year": 1991,
-   "src1_tier": "secondary",
-   "src2_tier": "secondary"
-  },
-  {
    "claim": "In May 2017, the London Fire Brigade (LFB) warned all 33 London councils to review the use of panels and \"take appropriate action to mitigate the fire risk\".",
    "value": "33",
    "unit": "",
@@ -299,5 +284,11 @@
    "Grenfell Tower Inquiry"
   ]
  },
- "gate_spec_version": "2026-12-24.1"
+ "gate_spec_version": "2026-12-24.1",
+ "cut_facts": [
+  {
+   "claim": "In the 1991 Knowsley Heights fire, fire spread up the entire height of an 11-storey building due to its exterior cladding, though it did not enter the interior and nobody was injured.",
+   "why": "one publisher carries the figure: the Kensington Society states the 11 storeys, and the BBC piece cited beside it does not carry the number at all. Cut rather than kept on one source, 28 Dec 2026. The claim is true and well known; it is simply not corroborated in the two publishers this seed can cite."
+  }
+ ]
 }
