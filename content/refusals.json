@@ -258,7 +258,7 @@
   "seed_sha": "fc35bb4411fde7f7c42f3f52ac8d0c478691ef07f217a9a5dd2eaaa054b793ec"
  },
  "69-grenfell-tower-fire": {
-  "attempts": 2,
+  "attempts": 3,
   "first": "2026-12-28T11:51:14+05:30",
   "history": [
    {
@@ -268,6 +268,11 @@
    },
    {
     "at": "2026-12-28T11:53:57+05:30",
+    "gate": "sources",
+    "reason": "A fact rests on fewer than two publishers"
+   },
+   {
+    "at": "2026-12-28T11:56:28+05:30",
     "gate": "sources",
     "reason": "A fact rests on fewer than two publishers"
    }
