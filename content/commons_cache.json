@@ -148,6 +148,33 @@
 "thumburl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/John_Snow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
 "width": 1712
 },
+"File:Kolkata overpass collapse location.png": {
+"checked_at": "2026-12-28T12:07:46",
+"extmetadata": {
+"Artist": {
+"source": "commons-desc-page",
+"value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Eugen_Simion_14&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Eugen Simion 14 (page does not exist)\">Eugen Simion 14</a>"
+},
+"ImageDescription": {
+"source": "commons-desc-page",
+"value": "Kolkata overpass collapse location"
+},
+"LicenseShortName": {
+"hidden": "",
+"source": "commons-desc-page",
+"value": "CC BY-SA 4.0"
+}
+},
+"height": 516,
+"thumburl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Kolkata_overpass_collapse_location.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"width": 1604
+},
+"File:Kolkata_overpass_collapse_location.png": {
+"checked_at": "2026-12-28T12:06:49",
+"height": 516,
+"refused": "1604x516 is too small to fill a vertical frame (needs 640 on the short side)",
+"width": 1604
+},
 "File:Pump Handle - John Snow .jpg": {
 "checked_at": "2026-12-23T10:02:36",
 "extmetadata": {
