@@ -28,6 +28,9 @@ jobs:
 
       - name: The write path refuses a fact it cannot back
         run: python3 tools/fuel_apply_selftest.py
+
+      - name: The title gate reads a figure as one number
+        run: python3 tools/title_gate_selftest.py
       - name: The caption layer draws, so this job needs the image library
         run: python3 -m pip install --quiet pillow
       - name: Prove the caption layer draws one word at a time in a black box

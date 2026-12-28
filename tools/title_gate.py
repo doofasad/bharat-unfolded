@@ -166,9 +166,11 @@ def check(title, angle, seed):
     # refusing the whole subject because the sentence is not numeric would throw away a good story.
     # What is required is that the angle carries the cost, and that the seed has one to carry.
     corpus = " ".join([consequence] + [str(f.get("claim", "")) for f in seed.get("facts") or []])
-    toll = re.search(r"(\d[\d,]*)\s*(?:people|persons|workers|villagers|residents|families|died|killed|deaths|lakh|crore|million|rupees|rs\b)",
+    # A figure is one number, decimal tail and all: "Rs 2,963.66 crore" is 2963.66 crore, and reading
+    # its last group as a toll of 66 demands the angle carry a number no fact contains.
+    toll = re.search(r"(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s*(?:people|persons|workers|villagers|residents|families|died|killed|deaths|lakh|crore|million|rupees|rs\b)",
                      corpus, re.I)
-    extent = re.search(r"(\d[\d,.]*)\s*(?:km|kilometres|metres|feet|ft|storeys|square)", corpus, re.I)
+    extent = re.search(r"(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s*(?:km|kilometres|metres|feet|ft|storeys|square)", corpus, re.I)
     note = ""
     if toll:
         number = toll.group(1).replace(",", "")
