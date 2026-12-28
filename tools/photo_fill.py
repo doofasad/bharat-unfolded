@@ -30,7 +30,7 @@ from commons_api import ALLOW, MIN_SHORT_SIDE
 import banned_media as BM
 
 API = "https://commons.wikimedia.org/w/api.php"
-UA = {"User-Agent": "bharat-unfolded-photo-fill/1 (dafasad1@gmail.com)"}
+UA = {"User-Agent": "bharat-unfolded-photo-fill/1 (https://github.com/doofasad/bharat-unfolded)"}
 
 POLITICAL = re.compile(r"(minister|chief minister|prime minister|president|governor|\bmla\b|\bmp\b|"
                        r"inaugurat|dedicat|foundation stone|flagging off)", re.I)

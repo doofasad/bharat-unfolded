@@ -29,7 +29,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "content", "seeds", "pool.json")
 API = "https://en.wikipedia.org/w/api.php"
-UA = "bharat-unfolded-pool/1 (seed harvest; contact dafasad1@gmail.com)"
+UA = "bharat-unfolded-pool/1 (seed harvest; https://github.com/doofasad/bharat-unfolded)"
 REF = re.compile(r"<ref[ >/]")
 FILE = re.compile(r"\[\[(?:File|Image):", re.I)
 
