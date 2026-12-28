@@ -3,13 +3,13 @@
     {
       "slug": "12-tehri-dam",
       "title": "Tehri Dam: India's Tallest Dam",
-      "status": "proposed",
+      "status": "built",
       "stages": {
         "proposed": "2026-12-28T17:25:00+05:30",
         "written": null,
         "reviewed": "2026-12-28T20:24:27+05:30",
         "voiced": "2026-12-28T20:16:14+05:30",
-        "built": null,
+        "built": "2026-12-28T20:34:17+05:30",
         "posted": null
       }
     },
@@ -621,9 +621,9 @@
     }
   ],
   "sarvam_credits": {
-    "balance_left": 63.0,
-    "daily_burn": 2.22,
-    "days_left": 28.4,
+    "balance_left": 61.31,
+    "daily_burn": 2.78,
+    "days_left": 22.1,
     "as_of": "2026-12-10T16:27:00+05:30"
   }
 }

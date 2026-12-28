@@ -98,12 +98,13 @@
   },
   {
    "dir": "episodes/12-tehri-dam",
-   "status": "proposed",
+   "status": "built",
    "title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
    "stages": {
     "proposed": "2026-12-28T17:25:00+05:30",
     "reviewed": "2026-12-28T20:24:27+05:30",
-    "voiced": "2026-12-28T20:16:14+05:30"
+    "voiced": "2026-12-28T20:16:14+05:30",
+    "built": "2026-12-28T20:34:17+05:30"
    },
    "unblocked": "the cost fact now carries 1994 and 2010, so the seed has an arc; back for its draft",
    "approved_script_sha256": "a36e74ae73b29d73e00aaf982bb89e7f8460757c1399538c5f0afb27b5d76240"
