@@ -446,6 +446,18 @@ def critic_pick(survivors):
     return idx, "the critic chose candidate %d of %d survivors" % (idx + 1, len(survivors))
 
 
+def seed_names(seed):
+    """People the seed's own facts name, so a hook may name one instead of using a pronoun.
+
+    The subject's own name and the place it sits in are removed: "Tehri sat by the river" is not a
+    person doing something, it is the subject wearing a verb.
+    """
+    text = " ".join(str(f.get("claim", "")) for f in seed.get("facts") or [])
+    subject = " ".join([str(seed.get("title", "")), str(seed.get("angle", "")),
+                        str(seed.get("title_main", ""))])
+    return CL.names_in(text) - CL.names_in(subject)
+
+
 def choose_hook(seed):
     """Three openings for one story, one per device, then the rule picks.
 
@@ -473,7 +485,7 @@ def choose_hook(seed):
     rows = []
     for i, (device, _why) in enumerate(HOOK_DEVICES):
         line = (lines[i] if i < len(lines) else "").strip()
-        problems = CL.hook_problems(line, seed.get("title", "")) if line else ["missing"]
+        problems = CL.hook_problems(line, seed.get("title", ""), seed_names(seed)) if line else ["missing"]
         rows.append({"device": device, "line": line, "problems": problems})
     # Rule first, critic second, and only when it is needed (owner, 22 Dec 2026). One survivor wins
     # with no model call; two or more go to the critic with one question; none means the writer drafts
@@ -880,6 +892,14 @@ def ask_model(seed, feedback=None, hook=None):
             print("title gate refused: %s - asking once more" % problem, file=sys.stderr)
             title, angle = ask_title_angle(seed, why=problem)
             problem = title_gate.check(title, angle, seed)[0] if (title or angle) else "no title or angle"
+        if problem and seed.get("angle"):
+            # The seed's own angle is written from the facts and carries the number the gate asks for.
+            # Same gate, same bar: when the writer's angle cannot carry the toll, the curated one is
+            # judged rather than the subject dying on a model's bad sentence or a 503.
+            if not title_gate.check(title or seed.get("title", ""), seed["angle"], seed)[0]:
+                print("title gate: the writer's angle was refused (%s); the seed's angle carries it" % problem,
+                      file=sys.stderr)
+                angle, problem = seed["angle"], ""
         if problem:
             print("TITLE GATE: REFUSED - %s" % problem, file=sys.stderr)
             raise SystemExit(79)
