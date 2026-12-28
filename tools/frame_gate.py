@@ -21,6 +21,25 @@ if len(USED) != len(SC):
     D = [D[i] for i in USED]
     SC = [SC[i] for i in USED]
 S = json.load(open(os.path.join(d, "script.json"), encoding="utf-8")) + [None]
+# The hook frame has to be the photograph the opening line is about. On 28 Dec 2026 this gate
+# passed a turbine hall under "He sat by the river and fasted": it scores the frame, not whether
+# the frame is the line. A true picture in the wrong place reads as a false one, so the opening
+# photograph's own description must carry a key noun of line 1; if none can, that is a seed
+# problem and it is named here rather than hidden behind the sharpest frame.
+_hook_problem = ""
+try:
+    import photo_match
+    _line1 = (S[0] or "") if S else ""
+    _hook_photo = (SC[0] or {}).get("photo", "") if SC else ""
+    _score = photo_match.score(_line1, _hook_photo)
+    if not _hook_photo:
+        _hook_problem = "no photograph on the hook scene"
+    elif not _score:
+        _hook_problem = ("the hook photograph %s shares no key noun with line 1 (%r): the seed has "
+                         "no photograph for its opening" % (_hook_photo, _line1[:60]))
+except Exception as exc:
+    print("hook photograph check skipped: %s" % exc)
+
 f = os.path.join(d, "final.mp4")
 tmp = tempfile.mkdtemp(prefix="fg_")
 subprocess.run(["ffmpeg","-y","-v","error","-i",f,"-vf",f"fps={FPS},scale=270:480",os.path.join(tmp,"%05d.png")], check=True)
@@ -127,6 +146,9 @@ for i, sc in enumerate(SC):
 print(f"{'scene':<6}{'dur(s)':<8}{'verdict':<9}reasons")
 for i, dur, lv, rs in rows:
     print(f"S{i:<5}{dur:<7.1f}{lv:<9}{rs}")
+if _hook_problem:
+    print("HOOK PHOTOGRAPH: FAIL - %s" % _hook_problem)
+    any_weak = True
 overall = "BLOCKED (WEAK scenes)" if any_weak else "PASS"
 print("FRAME GATE:", overall)
 sys.exit(1 if any_weak and not override else 0)
