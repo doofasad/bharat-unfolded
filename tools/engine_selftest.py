@@ -5,7 +5,7 @@ Run by .github/workflows/9-engine-selftest.yml. It fails if any of these come ba
   * a style, structure, arc or language flag can hold a script (the reviewer's veto is gone)
   * a score below 60 holds a script on its own
   * a fact with no source behind it stops holding a script
-  * the hook band is anything other than ten to sixteen words on the English channel
+  * the hook band is anything other than a person and a small act in under eight words
   * a hook that opens on setup, or asks a question, passes the code check
 """
 import os
@@ -44,11 +44,16 @@ for kind in ("unsupported_number", "model:unsupported", "model:drift", "vague_ma
     check("%s still holds a script" % kind, len(RE.decide([{"line": 2, "kind": kind, "why": "x"}])) == 1)
 
 # 4. The hook band.
-check("English hook band is 10 to 16 words", CL.HOOK_WORDS == (10, 16), str(CL.HOOK_WORDS))
-short = "A bridge grows out of a tree"
-long_ok = "A bridge in Maharashtra grows out of a living tree and carries traffic every day"
-check("a nine-word hook is refused", bool(CL.hook_problems(short, "t")))
-check("a fifteen-word paradox passes", not CL.hook_problems(long_ok, "t"), str(CL.hook_problems(long_ok, "t")))
+check("English hook band is 3 to 7 words", CL.HOOK_WORDS == (3, 7), str(CL.HOOK_WORDS))
+person_act = "He pushed ice until it melted"
+monument = "A bridge grows out of a tree"
+statement = "Penicillin changed medicine for everyone in the world"
+check("a person doing something passes", not CL.hook_problems(person_act, "t"), str(CL.hook_problems(person_act, "t")))
+check("a monument as the subject is refused", bool(CL.hook_problems(monument, "t")))
+check("a statement with no person is refused", bool(CL.hook_problems(statement, "t")))
+check("the invented-by-accident opening is refused",
+      bool(CL.hook_problems("Velcro was invented by accident", "t")))
+check("the story-of opening is refused", bool(CL.hook_problems("The story of penicillin", "t")))
 check("a question hook is refused",
       bool(CL.hook_problems("Did you know a bridge in Maharashtra grows out of a living tree today?", "t")))
 check("a setup opener is refused",

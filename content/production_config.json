@@ -19,5 +19,6 @@
   "shot_ceiling": 7.0,
   "max_same_kind_run": 2,
   "enforce_craft_check": false
- }
+ },
+ "title_mode": "hook"
 }

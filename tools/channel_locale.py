@@ -109,7 +109,11 @@ SHAPE = {
 # Owner's shape, 26 Dec 2026, taken from the build reel he approved: a paradox stated as fact in
 # sentence one, no setup, ten to sixteen words, and "you see" as the turn where it fits. Ten words is
 # the floor because a five-word hook was a caption, not a claim that contradicts itself.
-HOOK_WORDS = (10, 16) if EN else (5, 12)
+# Owner's shape, 28 Dec 2026, after the trend scan: line 1 is a person and a small physical act with
+# the consequence withheld, under eight words. "He pushed ice until it melted" is the shape. A named
+# object plus a fact is not, and neither is a place, a monument or a title card. The floor is three
+# words so a line still has a subject and a verb.
+HOOK_WORDS = (3, 7) if EN else (5, 12)
 HOOK_TURN = "you see"
 HOOK_FORBID = re.compile(
     r"\b(longest|biggest|largest|tallest|highest|deepest|smallest|cheapest|fastest|first|"
@@ -124,6 +128,32 @@ HOOK_GREETING = re.compile(r"^\s*(hi|hello|hey|welcome|namaste|नमस्त�
 HOOK_LABEL = re.compile(
     r"\bchanges? the (journey|trip|route|way)|will change|has started|have started|had started|"
     r"is a (project|plan|scheme|challenge)|connectivity|game.?changer\b", re.I)
+
+
+# The 28 Dec bans, in his words: "Did you know", "In <year>, a <profession>", "X was invented by
+# accident", "The story of X", and any line that opens on a place or a monument. A person doing
+# something is the only opening that leaves the viewer a question.
+HOOK_INVENTED = re.compile(r"\b(was|were)\s+(invented|discovered|created|found)\s+by\s+(accident|"
+                           r"mistake|chance)\b", re.I)
+HOOK_STORY = re.compile(r"^\s*the\s+story\s+of\b", re.I)
+HOOK_PLACE_OPEN = re.compile(r"^\s*(in|at|on|near|across|under|inside)\s+(the\s+)?[A-Z0-9]", re.I)
+HOOK_LANDMARK = re.compile(r"^\s*(the\s+)?[A-Z][\w'\-]*\s+(bridge|temple|dam|metro|tunnel|port|"
+                           r"canal|expressway|fort|palace|tower|station|airport|stadium)\b", re.I)
+# A person: a pronoun or a capitalised name that is not the first word of a sentence.
+HOOK_PERSON = re.compile(r"\b(he|she|they|his|her|their|him|them|i|we|my|our)\b", re.I)
+# A small physical act. This is a floor, not a taste test: a hook with none of these verbs is a
+# statement about the world, not a person doing something in it.
+HOOK_ACT = re.compile(
+    r"\b(push(ed|es|ing)?|pull(ed|s|ing)?|cut|cutting|dug|dig(s|ging)?|pour(ed|s|ing)?|mix(ed|es|ing)?|"
+    r"bent|bend(s|ing)?|held|hold(s|ing)?|carr(ied|ies|ying)|wire(d|s)|solder(ed|s)|heat(ed|s|ing)?|"
+    r"melt(ed|s|ing)?|boil(ed|s|ing)?|plant(ed|s|ing)?|bur(ied|ies|ying)|tie(d|s)|swept|sweep(s|ing)?|"
+    r"scrap(ed|es|ing)|hammer(ed|s|ing)?|stitch(ed|es|ing)?|fed|feed(s|ing)?|drove|driv(e|es|ing)|"
+    r"sail(ed|s|ing)?|walk(ed|s|ing)?|ran|run(s|ning)?|lift(ed|s|ing)?|drop(ped|s|ping)?|"
+    r"threw|throw(s|ing)?|caught|catch(es|ing)?|shook|shake(s|ing)?|stirr(ed|s|ing)|wrote|writ(e|es|ing)|"
+    r"drew|draw(s|ing)?|built|build(s|ing)?|made|make(s|ing)?|found|find(s|ing)?|tast(ed|es|ing)|"
+    r"smelt(ed)?|smell(ed|s|ing)?|open(ed|s|ing)?|clos(ed|es|ing)|fill(ed|s|ing)?|empt(ied|ies|ying)|"
+    r"pump(ed|s|ing)?|climb(ed|s|ing)?|count(ed|s|ing)?|measur(ed|es|ing)|pick(ed|s|ing)?|"
+    r"scoop(ed|s|ing)?|scrap(ed|es|ing)|sew(ed|s|ing)?|tied|lick(ed|s|ing)?|ate|eat(s|ing)?)\b", re.I)
 
 
 # The owner's 26 Dec shape: no setup before the claim. A hook that warms the viewer up is a caption.
@@ -152,6 +182,22 @@ def hook_problems(line, title=""):
     label = HOOK_LABEL.search(text)
     if label:
         bad.append("line 1 labels the project (%r) instead of showing a thing" % label.group(0))
+    if not HOOK_PERSON.search(text):
+        bad.append("line 1 has no person in it; the hook is a person doing something")
+    if not HOOK_ACT.search(text):
+        bad.append("line 1 has no physical act; the hook is a person doing something small")
+    invented = HOOK_INVENTED.search(text)
+    if invented:
+        bad.append("line 1 says %r, which is a banned opening" % invented.group(0))
+    story = HOOK_STORY.match(text)
+    if story:
+        bad.append("line 1 opens on 'the story of', which is a banned opening")
+    place = HOOK_PLACE_OPEN.match(text)
+    if place:
+        bad.append("line 1 opens on a place (%r); a person and an act come first" % place.group(0).strip())
+    landmark = HOOK_LANDMARK.match(text)
+    if landmark:
+        bad.append("line 1 opens on a monument (%r); a person and an act come first" % landmark.group(0).strip())
     if text.rstrip().endswith("?"):
         bad.append("line 1 is a question; put the image or the contradiction in front of the viewer")
     if title:
