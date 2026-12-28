@@ -161,6 +161,16 @@ def _subject_words(subject):
     return [w for w in re.findall(r"[A-Za-z]{4,}", subject or "") if w.lower() not in SUBJECT_STOP]
 
 
+def _stem_hit(word, hay):
+    """A word, or its first five letters, anywhere in the haystack: Penicillin finds Penicillium."""
+    w = (word or "").lower()
+    if not w:
+        return False
+    if w in hay:
+        return True
+    return len(w) >= 5 and w[:5] in hay
+
+
 def _file_about(title):
     """The file's own description and categories, so a correct file is not refused for its name."""
     try:
@@ -178,7 +188,7 @@ def _file_about(title):
         return ""
 
 
-def subject_match(title, subject, about=""):
+def subject_match(title, subject, about="", from_article=False):
     """(True, None) when the file is a photograph of this subject.
 
     The name decides the refusals that are never photographs (a map, a logo, a diagram). The subject
@@ -190,10 +200,16 @@ def subject_match(title, subject, about=""):
     hit = NOT_THE_SUBJECT.search(name)
     if hit:
         return False, "not a photograph of the subject: the name says %r" % hit.group(0)
+    if from_article:
+        # The article itself embeds this file. That is a stronger tie to the subject than any string
+        # match, and it is where the false refusals came from: the Kaleshwaram pump house is "Lakshmi
+        # Pumphouse", the step well at Chand Baori is "Abhaneri Step Well". The name rule above still
+        # refuses a map or a logo, whatever the article chose.
+        return True, None
     words = _subject_words(subject)
     if words:
         hay = (name + " " + str(about or "")).lower()
-        if not any(w.lower() in hay for w in words):
+        if not any(_stem_hit(w, hay) for w in words):
             return False, ("nothing in the file's name, description or categories ties it to the "
                            "subject (%s)" % ", ".join(words[:4]))
     return True, None
@@ -289,10 +305,11 @@ def harvest(art, terms, slug_stem, need=3, config=None, log=print):
                 if candidates:
                     break
         subject = terms[0] if terms else ""
+        from_article = set(_titles_article(art, PHOTO_OK))
         for title in candidates:
             if len(assets["photos"]) >= 5 or sum(len(v) for v in assets.values()) >= need:
                 break
-            ok, why = subject_match(title, subject)
+            ok, why = subject_match(title, subject, from_article=title in from_article)
             if not ok:
                 # one look at the file's own description before refusing it for its name
                 ok, why = subject_match(title, subject, _file_about(title))
