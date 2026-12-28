@@ -98,12 +98,15 @@
   },
   {
    "dir": "episodes/12-tehri-dam",
-   "status": "proposed",
+   "status": "blocked",
    "title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
    "stages": {
     "proposed": "2026-12-28T17:25:00+05:30"
    },
-   "unblocked": "it compiles again: the sheet entry behind the block is fixed"
+   "unblocked": "it compiles again: the sheet entry behind the block is fixed",
+   "reason": "a_protest_message_against_tehri_dam_garh.jpg: 800x600 is too small to fill a vertical frame (needs 640 on the short side)",
+   "blocked_at": "2026-12-28T18:37:59+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/28-chandrayaan-3",
