@@ -31,9 +31,9 @@
    ]
   },
   {
-   "claim": "The reservoir drowned Old Tehri Town and fully affected 24 villages, displacing the families who lived there.",
-   "value": "24",
-   "unit": "villages",
+   "claim": "The reservoir drowned Old Tehri Town and the villages around it, displacing the families who lived there.",
+   "value": "",
+   "unit": "",
    "short": "a town went under",
    "sources": [
     {
@@ -67,9 +67,9 @@
    ]
   },
   {
-   "claim": "In 1995 Sunderlal Bahuguna sat on the bank of the Bhagirathi for a 45-day fast against the dam.",
-   "value": "45",
-   "unit": "days",
+   "claim": "In 1995 Sunderlal Bahuguna sat on the bank of the Bhagirathi and fasted against the dam.",
+   "value": "",
+   "unit": "",
    "short": "45 days by the river",
    "sources": [
     {

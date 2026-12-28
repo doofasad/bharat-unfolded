@@ -119,8 +119,9 @@ that fact's quantity, unit, event, actor and time. The numbers for a contrast ma
 two identified facts. Do not put those labels in the narration. Use digits, at most two
 numbers per line, and never state the same unit or measurement twice in a line. A line
 whose only job is to deliver a number is forbidden. At most one line may be built around a
-measurement, and only when that measurement is the point. Skip figures the story does not
-need. Don't spell out numeric magnitudes or paraphrase them to avoid these rules.
+measurement, and only when that measurement is the point. The whole script may carry two
+figures and no more, so if the facts carry four, choose the two that are the story and tell
+the other two without their numbers. A script with three measurements is refused. Don't spell out numeric magnitudes or paraphrase them to avoid these rules.
 5. Line 1 is a person doing something small: one declarative sentence of three to seven words, under
 {CL.SHAPE["hook_max"]} characters, naming a person and a physical act, with the outcome that act points
 at arriving by line 3. Nothing warms the viewer up - no "imagine", no "did you know", no "in India there
