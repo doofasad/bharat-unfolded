@@ -227,13 +227,30 @@ def remember(directory, detail):
     if not m:
         return
     state = _state()
+    # The chat id is not written down here any more: content/ is a public repository and the id is
+    # a secret now. Only the message id is kept, because a later event edits that same message.
     state[os.path.basename(str(directory).rstrip("/"))] = {
-        "chat": chat.group(1) if chat else os.environ.get("TELEGRAM_CHAT_ID", ""),
         "message_id": int(m.group(1)), "date": now().strftime("%Y-%m-%d"), "at": now().isoformat()}
     _save_state(state)
 
 
 NOTIFY_LOG = os.path.join(ROOT, "content", "notify_log.jsonl")
+
+
+def _scrub(text):
+    """Telegram's own reply quotes the chat id back at us ("sent: chat 12345, message 114").
+    That reply is committed to a public repository, so the id is taken out of it before it is
+    written down. The message id stays: it is what lets a later event edit the same line."""
+    chat = os.environ.get("TELEGRAM_CHAT_ID") or ""
+    if not chat:
+        try:
+            import review_loop as _rl
+            chat = str(_rl.telegram_chat_id(os.environ.get("TELEGRAM_BOT_TOKEN"))[0] or "")
+        except Exception:
+            chat = ""
+    if chat:
+        text = text.replace(chat, "***")
+    return re.sub(r"chat\s+-?\d{4,}", "chat ***", text)
 
 
 def _log(status, directory, text, ok, detail):
@@ -246,9 +263,8 @@ def _log(status, directory, text, ok, detail):
     m = re.search(r"message (\d+)", str(detail or ""))
     c = re.search(r"chat (-?\d+)", str(detail or ""))
     row = {"at": now().isoformat(), "date": now().strftime("%Y-%m-%d"), "status": status,
-           "slug": slug, "ok": bool(ok), "detail": str(detail or "")[:200],
+           "slug": slug, "ok": bool(ok), "detail": _scrub(str(detail or ""))[:200],
            "message_id": int(m.group(1)) if m else None,
-           "chat": c.group(1) if c else (os.environ.get("TELEGRAM_CHAT_ID") or None),
            "text": text}
     try:
         os.makedirs(os.path.dirname(NOTIFY_LOG), exist_ok=True)
@@ -379,7 +395,9 @@ def main():
     owned = owner_message(directory) or owner_from_log(directory)
     if owned and owned.get("message_id"):
         # the episode already has a message today: edit it instead of adding another line
-        ok = rl.edit_message(os.environ.get("TELEGRAM_BOT_TOKEN"), owned.get("chat"), owned["message_id"],
+        # the chat id comes from the secret now; a row written before the move may still carry one
+        chat_for_edit = owned.get("chat") or (rl.telegram_chat_id(os.environ.get("TELEGRAM_BOT_TOKEN"))[0])
+        ok = rl.edit_message(os.environ.get("TELEGRAM_BOT_TOKEN"), chat_for_edit, owned["message_id"],
                              text, markup)
         detail = "edited message %s" % owned["message_id"]
         if not ok:
