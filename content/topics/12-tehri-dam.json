@@ -1,111 +1,77 @@
 {
  "slug": "12-tehri-dam",
  "title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
- "title_main": "टिहरी बांध",
- "title_sub": "भागीरथी नदी",
- "angle": "The tallest dam in India, in one of the most earthquake-prone zones",
- "stamp": "चुनौती",
+ "title_main": "Tehri Dam",
+ "title_sub": "Bhagirathi river",
+ "angle": "The tallest dam in India, built in one of the most earthquake-prone valleys in the world, and the protest that could not stop it",
+ "stamp": "CHALLENGE",
  "format": "E",
  "facts": [
   {
-   "claim": "With a height of 260.5 m (855 ft), it is the tallest dam in India and the 13th-tallest dam in the world.",
+   "claim": "Environmental activist Sunderlal Bahuguna led the protests against the Tehri dam from the 1980s until 2004, and could not stop it.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2004,
+   "sources": [
+    {
+     "url": "https://indianexpress.com/article/india/gandhian-pioneer-sunderlal-bahuguna-chipko-movement-7325081/",
+     "publisher": "The Indian Express",
+     "quote": "his name became closely associated with environmental issues, in particular, the Chipko movement and protests against the building of the Tehri dam from the 1980s to 2004",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://india.mongabay.com/2021/05/obituary-sunderlal-bahuguna-end-of-an-era-for-indian-environmentalism/",
+     "publisher": "Mongabay India",
+     "quote": "Bahuguna could not stop Tehri dam but the struggle was not completely in vain",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "The government approved a revised cost of over Rs 8,390 crore for Tehri Stage I.",
+   "value": "8390",
+   "unit": "crore",
+   "short": "",
+   "event_year": 2013,
+   "sources": [
+    {
+     "url": "https://www.business-standard.com/article/economy-policy/govt-clears-revised-cost-of-tehri-stage-i-project-110102000207_1.html",
+     "publisher": "Business Standard",
+     "quote": "The government today approved the revised cost of over Rs 8,390 crore for the Tehri Hydro Electric Project Stage I",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://thdc.co.in/sites/default/files/operational-performance%20/TEHRI_HPP_FEB2026.pdf",
+     "publisher": "THDC India Limited",
+     "quote": "Approved Completion Cost of the Project is Rs 8392.45 cr including IDC",
+     "tier": "primary"
+    }
+   ]
+  },
+  {
+   "claim": "With a height of 260.5 m, the Tehri dam is the tallest dam in India.",
    "value": "260.5",
    "unit": "m",
    "short": "",
+   "event_year": 2006,
    "sources": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "publisher": "Wikipedia",
-     "quote": "With a height of 260.5 m (855 ft), it is the tallest dam in India and the 13th-tallest dam in the world."
-    },
-    {
-     "url": "https://www.uttarakhandirrigation.com/tehri-dam-project",
-     "publisher": "uttarakhandirrigation.com",
-     "quote": ""
-    }
-   ]
-  },
-  {
-   "claim": "The dam's 1,000 MW variable-speed pumped-storage scheme is nearing completion.",
-   "value": "1,000",
-   "unit": "MW",
-   "short": "",
-   "sources": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "publisher": "Wikipedia",
-     "quote": "The dam's 1,000 MW variable-speed pumped-storage scheme is nearing completion."
-    },
     {
      "url": "https://www.thdc.co.in/en/projects/hydro/tehri-dam-HPP-stage-I",
-     "publisher": "thdc.co.in",
-     "quote": ""
-    }
-   ]
-  },
-  {
-   "claim": "== Technical description == Tehri Dam is a 260.5-metre-high (855 ft) rock and earth-fill embankment dam.",
-   "value": "855",
-   "unit": "ft",
-   "short": "",
-   "sources": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "publisher": "Wikipedia",
-     "quote": "== Technical description ==\n\nTehri Dam is a 260.5-metre-high (855 ft) rock and earth-fill embankment dam."
+     "publisher": "THDC India Limited",
+     "quote": "Tehri Hydro Power Plant (HPP) is a storage-based hydropower project comprising a 260.5 m high earth and rockfill dam",
+     "tier": "primary"
     },
     {
-     "url": "https://thdc.co.in/sites/default/files/employee-login/O%26M_Manual_TehriDam.pdf",
-     "publisher": "thdc.co.in",
-     "quote": ""
-    }
-   ]
-  },
-  {
-   "claim": "The Tehri Dam and the Tehri Pumped Storage Hydroelectric Power Plant are part of the Tehri Hydropower Complex, which also includes the 400 MW Koteshwar Dam.",
-   "value": "400",
-   "unit": "MW",
-   "short": "",
-   "sources": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "publisher": "Wikipedia",
-     "quote": "The Tehri Dam and the Tehri Pumped Storage Hydroelectric Power Plant are part of the Tehri Hydropower Complex, which also includes the 400 MW Koteshwar Dam."
-    },
-    {
-     "url": "https://www.uttarakhandirrigation.com/tehri-dam-project",
-     "publisher": "uttarakhandirrigation.com",
-     "quote": ""
-    }
-   ]
-  },
-  {
-   "claim": "The Tehri pumped storage plant (4 × 250 MW) has variable-speed features that can optimize the round-trip efficiency under varying water levels in its reservoirs.",
-   "value": "250",
-   "unit": "MW",
-   "short": "",
-   "sources": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "publisher": "Wikipedia",
-     "quote": "The Tehri pumped storage plant (4 × 250 MW) has variable-speed features that can optimize the round-trip efficiency under varying water levels in its reservoirs."
-    },
-    {
-     "url": "https://thdc.co.in/sites/default/files/employee-login/O%26M_Manual_TehriDam.pdf",
-     "publisher": "thdc.co.in",
-     "quote": ""
+     "url": "https://kids.britannica.com/scholars/article/Tehri-Dam/641171",
+     "publisher": "Britannica",
+     "quote": "At 855 feet (260.5 meters) high, it is the tallest dam in the country",
+     "tier": "secondary"
     }
    ]
   }
  ],
  "photos": [
-  {
-   "file": "a_protest_message_against_tehri_dam_garh.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:A_protest_message_against_Tehri_dam%2C_Garhwal%2C_Uttarakhand.jpg",
-   "author": "LingarajGJ",
-   "licence": "CC BY 2.0",
-   "source": "Wikimedia Commons"
-  },
   {
    "file": "heart_of_india_tehri_dam.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Heart_of_India_Tehri_dam.jpg",
@@ -133,5 +99,10 @@
   "author": "AtlasAudio",
   "licence": "Pixabay Content License"
  },
- "used": true
+ "used": true,
+ "change_over_time": {
+  "before": "Construction on the Tehri dam began in 1978.",
+  "after": "The dam was completed in 2006.",
+  "duration": "28 years"
+ }
 }
