@@ -1002,14 +1002,11 @@
   {
    "dir": "episodes/69-grenfell-tower-fire",
    "title": "Grenfell Tower fire",
-   "status": "blocked",
+   "status": "proposed",
    "stages": {
     "proposed": "2026-12-28T11:51:02+05:30"
    },
-   "awaiting_title": true,
-   "reason": "A fact rests on fewer than two publishers",
-   "blocked_at": "2026-12-28T11:53:57+05:30",
-   "blocked_stage": "reviewed"
+   "awaiting_title": true
   },
   {
    "dir": "episodes/70-costa-concordia-disaster",
