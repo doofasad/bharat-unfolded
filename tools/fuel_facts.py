@@ -741,3 +741,79 @@ def build(art, max_refs=16, timeout=10, log=print, min_stake=2):
         % (art["title"], checked, len([f for f in facts if f["corroborated"]]),
            len([f for f in facts if f["year"] and not f["corroborated"]])))
     return facts
+
+
+# --------------------------------------------------------------------------- mechanism
+# The card layer can only draw what the source states, so the fact pass records the three things a
+# mechanism card needs, each with the claim it came from. A field the source does not state is
+# absent, never defaulted: "a bridge of that type usually has N supports" is exactly the inference
+# this exists to prevent.
+MECH_SUPPORTS = re.compile(r"\b(two|three|four|five|six|seven|eight|nine|ten|\d{1,2})[-\s]"
+                           r"(?:span|pier|column|support|pillar)s?\b", re.I)
+MECH_FAILED = re.compile(r"\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)"
+                         r"\s+(?:pier|column|support|pillar)\b|"
+                         r"\b(?:pier|column|support|pillar)\s+(\d{1,2})\b", re.I)
+MECH_FAIL_VERB = re.compile(r"\b(collapsed|gave way|failed|buckled|snapped|brought down|"
+                            r"came down|fell)\b", re.I)
+MECH_PART = re.compile(r"\b((?:[a-z-]+\s){0,3}(?:deck|span|girder|slab|roof|wall|arch|truss))\b",
+                       re.I)
+MECH_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+              "nine": 9, "ten": 10}
+MECH_ORDINALS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6,
+                 "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10}
+
+
+def mechanism(claims):
+    """The mechanism facts the claims state, each with the claim it came from.
+
+    Only what the source says. No count, no failed support, no part: no card.
+    """
+    out = {}
+    for c in claims or []:
+        text = c or ""
+        if "supports" not in out:
+            m = MECH_SUPPORTS.search(text)
+            if m:
+                t = m.group(1).lower()
+                n = MECH_WORDS.get(t) or (int(t) if t.isdigit() else None)
+                if n:
+                    out["supports"] = n
+                    out["supports_from"] = text
+        if "failed" not in out and MECH_FAIL_VERB.search(text):
+            m = MECH_FAILED.search(text)
+            if m:
+                t = (m.group(1) or "").lower()
+                val = MECH_ORDINALS.get(t) if t else None
+                if not val and m.group(2):
+                    val = int(m.group(2))
+                if val:
+                    out["failed"] = str(val)
+                    out["failed_from"] = text
+        if "part" not in out:
+            m = MECH_PART.search(text)
+            if m:
+                out["part"] = m.group(1).strip()
+                out["part_from"] = text
+    return out
+
+
+def mechanism_selftest():
+    fails = []
+
+    def check(name, ok, detail=""):
+        print("%-58s %s%s" % (name, "ok" if ok else "FAIL", ("  " + detail) if detail and not ok else ""))
+        if not ok:
+            fails.append(name)
+
+    got = mechanism(["At 5:31 p.m. the deck collapsed.",
+                     "The deck sat on three piers over the road.",
+                     "The second pier gave way under the steel girder deck."])
+    check("a stated count is recorded", got.get("supports") == 3, str(got))
+    check("a stated failed support is recorded", got.get("failed") == "2", str(got))
+    check("the part the source names is recorded", "deck" in (got.get("part") or ""), str(got))
+    check("a clock is not a count", "supports" not in mechanism(["At 5:31 p.m. the deck collapsed."]))
+    check("no failure verb, no failed support",
+          "failed" not in mechanism(["The deck sat on three piers."]))
+    check("nothing stated, nothing recorded", mechanism([]) == {})
+    print("MECHANISM SELFTEST: %s" % ("FAIL" if fails else "PASS"))
+    return 1 if fails else 0
