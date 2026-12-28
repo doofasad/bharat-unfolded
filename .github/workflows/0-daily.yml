@@ -22,9 +22,18 @@ on:
     # GitHub's scheduler is best effort and the delay is in tens of minutes, so the fires now start
     # 30 minutes earlier and run every half hour: a 30 to 55 minute delay still lands inside the
     # 18:00 to 21:30 window, and a dropped fire is covered by its neighbour half an hour later.
-    - cron: '10 12 * * *'      # 12:10 UTC = 17:40 IST every day. Weekly until 28 Dec 2026, when the
-                               # owner's 9 Dec request for a daily post was found never to have been
-                               # wired. Nothing eligible means the guard stands the run down.
+    # The owner's window rule of 29 Dec 2026: post as soon as an episode is ready, but only
+    # between 17:00 and 19:00 IST. Five fires across the window rather than one at a fixed minute,
+    # because "as soon as it is ready" means a video finished at 17:04 goes at 17:04, and because
+    # GitHub's scheduler arrives 30 to 55 minutes late: with one fire at 17:00 a prompt run could
+    # land at 17:55 and a late one after the window shut. Every fire is cheap when nothing is ready
+    # (the guard stands down before a build), the day claim holds the one-post-per-window limit
+    # across all five, and a post that starts before 19:00 is allowed to finish.
+    - cron: '34 11 * * *'      # 11:34 UTC = 17:04 IST
+    - cron: '4 12 * * *'       # 12:04 UTC = 17:34 IST
+    - cron: '34 12 * * *'      # 12:34 UTC = 18:04 IST
+    - cron: '4 13 * * *'       # 13:04 UTC = 18:34 IST
+    - cron: '24 13 * * *'      # 13:24 UTC = 18:54 IST, the last fire with time to post
     # Weekly from 26 Dec 2026 on the owner's word: "Limit bharat unfolded to weekly once". One post a
     # week keeps the Actions minutes under the Free allowance without a spending limit behind it.
     # The other six fires are off until 1 January 2027: the account has 196 Actions minutes left for
@@ -52,7 +61,7 @@ on:
         description: "proof only: look for this artifact name instead of final-<slug>"
         default: ""
       window_override:
-        description: "yes = post outside the 18:00-21:30 IST window. Only the owner's word to publish before he wakes sets this, and a dispatch must pass it by hand."
+        description: "yes = post outside the 17:00-19:00 IST window. Only the owner's word to publish before he wakes sets this, and a dispatch must pass it by hand."
         default: "no"
 
 permissions:
@@ -337,7 +346,7 @@ jobs:
       - name: Posting window check
         # A webhook test, a nudge at the wrong hour, or a stray dispatch must never publish. The post
         # step below only runs inside this window, in IST, and only a run that asks for it explicitly
-        # can go outside: 18:00 to 21:30 IST is the evening the series posts in.
+        # can go outside: 17:00 to 19:00 IST is the window, on the owner's word of 29 Dec 2026.
         id: window
         if: steps.pick.outputs.episode != '' && inputs.post != 'no'
         run: |
@@ -348,12 +357,12 @@ jobs:
             echo "**Outside the window by explicit instruction ($HHMM IST).** window_override=yes was passed by hand." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          if [ "$HHMM" -ge 1800 ] && [ "$HHMM" -le 2130 ]; then
+          # 17:00 to 19:00 IST, defined once in tools/post_window.py so the post run, the watchdog
+          # and the probe cannot disagree about the boundary.
+          if python3 tools/post_window.py check; then
             echo "open=yes" >> "$GITHUB_OUTPUT"
-            echo "inside the posting window ($HHMM IST)" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "open=no" >> "$GITHUB_OUTPUT"
-            echo "outside the posting window ($HHMM IST): built, not posted" >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Post to YouTube (public at once for this series)

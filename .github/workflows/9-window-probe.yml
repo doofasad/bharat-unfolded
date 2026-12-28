@@ -23,15 +23,13 @@ jobs:
           echo "Asia/Kolkata now:    $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M:%S %Z')"
           HHMM=$(TZ=Asia/Kolkata date +%H%M)
           echo "IST HHMM as compared: $HHMM"
-          if [ "$HHMM" -ge 1800 ] && [ "$HHMM" -le 2130 ]; then
+          if python3 tools/post_window.py check; then
             echo "window open: YES (the post step would run)"
           else
             echo "window open: NO (the post step would stand down)"
           fi
-          for t in 1759 1800 1832 2130 2131 0005; do
-            if [ "$t" -ge 1800 ] && [ "$t" -le 2130 ]; then r=open; else r=closed; fi
-            echo "  control $t -> $r"
-          done
+          # The boundaries themselves are proved without a clock in tools/post_window.py --selftest.
+          python3 tools/post_window.py --selftest
           {
             echo "### Posting window probe"
             echo "- runner UTC: $(date -u '+%Y-%m-%d %H:%M:%S')"

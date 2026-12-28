@@ -47,13 +47,19 @@ SLOTS = ["18:10", "18:55", "19:40", "20:25", "20:50"]
 
 # 1. The declared schedule is read out of the workflow, not duplicated here.
 crons = sh.parse_crons(open(sh.WORKFLOW, encoding="utf-8").read())
-# The count and the minutes follow 0-daily's own cron block, which has been seven fires on :10 and
-# :40 since 17 Dec 2026. This test was left at the old five-fire schedule and failed quietly for four
-# days, which is worse than no test: it made a real break in this file look like the usual noise.
-check("0-daily declares seven fires", len(crons), 7)
-check("0-daily fires are on the odd minutes, off the quarter hours",
-      sorted({m for _, m in crons}),
-      sorted({10, 40}))
+# The count and the times follow 0-daily's own cron block. Since the owner's window rule of 29 Dec
+# 2026 the block is several fires across 17:00 to 19:00 IST rather than one fixed minute, so what
+# matters now is that every fire lands inside that window, that none sits on a quarter hour (where
+# GitHub's scheduler drops fires), and that they are far enough apart to cover a dropped one. The
+# window itself is read from tools/post_window.py, the same file the post run and the watchdog use.
+import post_window as _pw
+check("0-daily declares five fires", len(crons), 5)
+mins = sorted((h * 60 + m + 330) % 1440 for h, m in crons)          # UTC cron to IST minutes
+check("every fire lands inside the posting window",
+      [x for x in mins if not (_pw.OPEN.hour * 60 + _pw.OPEN.minute) <= x < (_pw.CLOSE.hour * 60 + _pw.CLOSE.minute)],
+      [])
+check("no fire sits on a quarter hour", [x for x in mins if x % 60 in (0, 15, 30, 45)], [])
+check("fires are at least 20 minutes apart", min(b - a for a, b in zip(mins, mins[1:])) >= 20, True)
 
 # 2. A fire that ran on time, one that arrived early (14 Dec's 15:02 UTC fire ran at 14:55),
 #    one that arrived late, and one that was dropped.
