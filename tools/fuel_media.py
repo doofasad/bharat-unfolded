@@ -144,6 +144,35 @@ def _titles_search(terms, pattern=None):
             if pattern.search(p.get("title", ""))]
 
 
+# A file can be licence-clean, large enough, and not the subject: a location map of the country, a
+# railway company's logo, a different railway's locomotive. Until 28 Dec 2026 nothing checked, and the
+# 2022 Morbi bridge collapse was about to be illustrated with India_relief_location_map.jpg. The check
+# is deliberately blunt: a file has to look like a photograph and carry a word that ties it to the
+# subject, or it is refused with a reason that reaches the log.
+NOT_THE_SUBJECT = re.compile(r"\b(maps?|locator|location|relief|topograph\w*|logo|logos|flag|flags|"
+                             r"coat of arms|seal|emblem|diagram|chart|graph|screenshot|icon|symbol|"
+                             r"banner|poster|stamp|svg|blank|outline)\b", re.I)
+SUBJECT_STOP = {"the", "and", "for", "with", "from", "india", "indian", "collapse", "collapsed",
+                "disaster", "fire", "dam", "building", "bridge", "rail", "railway", "school",
+                "flight", "attack", "bombing", "accident", "crash", "flood", "quake", "earthquake"}
+
+
+def _subject_words(subject):
+    return [w for w in re.findall(r"[A-Za-z]{4,}", subject or "") if w.lower() not in SUBJECT_STOP]
+
+
+def subject_match(title, subject):
+    """(True, None) only when the file name says it is a photograph of this subject."""
+    name = str(title or "").replace("File:", "").replace("_", " ")
+    hit = NOT_THE_SUBJECT.search(name)
+    if hit:
+        return False, "not a photograph of the subject: the name says %r" % hit.group(0)
+    words = _subject_words(subject)
+    if words and not any(w.lower() in name.lower() for w in words):
+        return False, ("nothing in the file name ties it to the subject (%s)" % ", ".join(words[:4]))
+    return True, None
+
+
 def illustration(subject, config, slug_stem, index):
     """A generated picture, labelled as an illustration. Only when the config allows it."""
     if not (config or {}).get("allow_illustration"):
@@ -208,18 +237,49 @@ def harvest(art, terms, slug_stem, need=3, config=None, log=print):
                 trail.append({"provider": "video", "title": title, "refused": why})
 
         candidates = _titles_article(art, PHOTO_OK)[:8]
-        candidates += [t for t in _titles_search(terms[:4]) if t not in candidates]
+        trail.append({"provider": "article", "found": len(candidates)})
+        first = [t for t in _titles_search(terms[:4]) if t not in candidates]
+        trail.append({"provider": "search", "terms": " ".join(terms[:4]), "found": len(first)})
+        candidates += first
+        if not candidates:
+            # A zero has to mean nothing exists, not nothing was found that time. Until 28 Dec 2026
+            # this module had a category provider and a geosearch provider that harvest never called,
+            # and one search, so a single empty result discarded a subject a second look finds: 2013
+            # Thane gave one photograph on one probe and none on the next, ten minutes apart. The
+            # other views of Commons are asked only when the first two come back empty, so a normal
+            # subject costs nothing extra.
+            for name, ask in (
+                    ("category", lambda: _titles_category(art)),
+                    ("geosearch", lambda: _titles_geosearch(art)),
+                    ("search_short", lambda: _titles_search(terms[:2]))):
+                try:
+                    extra = ask()
+                except Exception as exc:                      # noqa: BLE001 - a miss, not a crash
+                    trail.append({"provider": name, "error": type(exc).__name__})
+                    continue
+                fresh = [t for t in extra if t not in candidates]
+                trail.append({"provider": name, "found": len(fresh)})
+                candidates += fresh
+                if candidates:
+                    break
+        subject = terms[0] if terms else ""
         for title in candidates:
             if len(assets["photos"]) >= 5 or sum(len(v) for v in assets.values()) >= need:
                 break
+            ok, why = subject_match(title, subject)
+            if not ok:
+                trail.append({"provider": "photo", "title": title, "refused": why})
+                continue
             row, why = inspect(title, slug_stem, len(assets["photos"]) + 1, "photo")
             if row:
                 assets["photos"].append(row)
                 trail.append({"provider": "photo", "title": title, "licence": row["licence"]})
             elif why:
                 trail.append({"provider": "photo", "title": title, "refused": why})
-        log("  commons: %d usable photograph(s), %d video, %d API call(s)"
-            % (len(assets["photos"]), len(assets["videos"]), calls["n"]))
+        log("  commons: %d usable photograph(s), %d video, %d API call(s); providers: %s"
+            % (len(assets["photos"]), len(assets["videos"]), calls["n"],
+               ", ".join("%s=%s" % (t["provider"], t.get("found", t.get("refused", t.get("error", "?"))))
+                         for t in trail if "found" in t or "error" in t) or "none"))
         if sum(len(v) for v in assets.values()) < need:
             row, why = illustration(" ".join(terms[:4]), config, slug_stem, 1)
             if row:
