@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write      # the ranking is committed to content/analytics/sets.json
 
 jobs:
   figures:
@@ -105,6 +105,10 @@ jobs:
           set -euo pipefail
           git config user.email "actions@github.com"
           git config user.name "bharat-unfolded"
-          git add content/analytics/sets.json
-          git diff --cached --quiet || git commit -m "analytics: set ranking $(date -u +%F)"
-          git push || true
+          if [ -f content/analytics/sets.json ]; then
+            git add content/analytics/sets.json
+            git diff --cached --quiet || git commit -m "analytics: set ranking $(date -u +%F)"
+            git push || true
+          else
+            echo "no ranking written: the run said why above" >> "$GITHUB_STEP_SUMMARY"
+          fi

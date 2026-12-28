@@ -28,14 +28,21 @@ def token():
         "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
     req = urllib.request.Request("https://oauth2.googleapis.com/token", data=body, method="POST")
     with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)["access_token"]
+        data = json.load(r)
+    return data["access_token"], (data.get("scope") or "")
 
 
 def fetch(video_ids, days=30, access=None):
     """{video_id: {views, averageViewDuration, averageViewPercentage}} for the window."""
     if not video_ids:
         return {}
-    access = access or token()
+    if access is None:
+        access, scope = token()
+        if "yt-analytics" not in scope and "youtube.readonly" not in scope:
+            raise PermissionError(
+                "the stored token can only do: %s. It cannot read channel figures, so no set can be "
+                "ranked until a token with yt-analytics.readonly exists. That needs the owner to "
+                "consent once; nothing in this repo can grant it." % (scope or "nothing reported"))
     import datetime
     today = datetime.date.today()
     q = {"ids": "channel==MINE", "startDate": (today - datetime.timedelta(days=days)).isoformat(),
@@ -179,7 +186,11 @@ def main(argv):
         return selftest()
     if argv and argv[0] == "report":
         days = int(argv[1]) if len(argv) > 1 else 30
-        print(report(days=days))
+        try:
+            print(report(days=days))
+        except PermissionError as exc:
+            print("CANNOT RANK: %s" % exc)
+            return 3
         return 0
     print(__doc__)
     return 2
