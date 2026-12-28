@@ -1373,6 +1373,14 @@ def main():
         if not bad:
             break
         print("draft %d rejected: %s" % (attempt, "; ".join(bad)))
+        # Keep the rejected text. On 28 Dec 2026 a gate was fixed and the eight drafts it had refused
+        # could not be replayed, because the log held only the refusal, not the sentence refused.
+        try:
+            with open(os.path.join(ROOT, "content", "rejected_drafts.jsonl"), "a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"slug": seed.get("slug", ""), "attempt": attempt,
+                                     "problems": bad, "lines": lines}, ensure_ascii=False) + "\n")
+        except OSError:
+            pass
         feedback = "; ".join(bad) + (
             ". Write %d or %d lines. Line 1 must be %d characters or fewer. The whole script must be "
             "%d to %d characters, so make each fact line 70 to 118 characters long by describing the same "
