@@ -80,10 +80,24 @@ def topics_packet(seed, spec_version):
                         {"url": f["src2_url"], "publisher": f["src2_publisher"],
                          "quote": f.get("src2_quote", ""), "tier": f.get("src2_tier", "secondary")}],
         } for f in seed["facts"]],
+        # what the source says about how the thing was built and what failed, for the card layer.
+        # Absent when the source does not say: the card then refuses and the beat keeps its photo.
+        "mechanism": _mechanism(seed),
         "photos": [{"file": p["file"], "page": p["commons_page"], "author": p["author"],
                     "licence": p["licence"], "source": "Wikimedia Commons"} for p in seed["photos"]],
         "music": MUSIC,
     }
+
+
+def _mechanism(seed):
+    """The mechanism facts from the seed's own claims, or {} when they do not state them."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import fuel_facts
+        return fuel_facts.mechanism([f.get("claim", "") for f in seed.get("facts") or []])
+    except Exception as exc:
+        print("mechanism: not extracted (%s); the card layer will refuse" % exc)
+        return {}
 
 
 def write_payload(root, seed, spec_version):
