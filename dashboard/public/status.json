@@ -1,6 +1,34 @@
 {
   "episodes": [
     {
+      "slug": "69-grenfell-tower-fire",
+      "title": "Grenfell Tower fire",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-28T11:51:02+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "A fact rests on fewer than two publishers",
+      "blocked_stage": "reviewed"
+    },
+    {
+      "slug": "70-costa-concordia-disaster",
+      "title": "Costa Concordia disaster",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-28T11:51:02+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
       "slug": "68-thalidomide",
       "title": "Thalidomide",
       "status": "blocked",
