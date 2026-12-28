@@ -1,0 +1,32 @@
+fuel: gate spec 2026-12-24.1 (published)
+fuel: 5 seed(s) in the buffer, target 30, target writer pr
+fuel: nothing new from the proposer; working the shelf to fill the buffer
+candidate: 2016 Kolkata flyover collapse
+  resolved: '2016 Kolkata flyover collapse' -> '2016 Kolkata flyover collapse'
+  article: 2016 Kolkata flyover collapse (4 references)
+  commons: 0 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 0 usable asset(s) after every provider; the bar is 1
+candidate: 2019 Mumbai foot overbridge collapse
+  resolved: '2019 Mumbai foot overbridge collapse' -> '2019 Mumbai foot overbridge collapse'
+  article: 2019 Mumbai foot overbridge collapse (5 references)
+  commons: 0 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 0 usable asset(s) after every provider; the bar is 1
+candidate: Dharwad building collapse
+  resolved: 'Dharwad building collapse' -> 'Dharwad building collapse'
+  DISCARD: only 2 references on the article
+candidate: 2014 Chennai building collapse
+  resolved: '2014 Chennai building collapse' -> '2014 Chennai building collapse'
+  DISCARD: only 5 references on the article
+candidate: 2013 Thane building collapse
+  resolved: '2013 Thane building collapse' -> '2013 Thane building collapse'
+  article: 2013 Thane building collapse (14 references)
+  commons: 0 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 0 usable asset(s) after every provider; the bar is 1
+fuel: wrote 0, discarded 5
+fuel: rejected this run:
+  - 2016 Kolkata flyover collapse: only 0 usable asset(s) after every provider; the bar is 1
+  - 2019 Mumbai foot overbridge collapse: only 0 usable asset(s) after every provider; the bar is 1
+  - Dharwad building collapse: only 2 references on the article
+  - 2014 Chennai building collapse: only 5 references on the article
+  - 2013 Thane building collapse: only 0 usable asset(s) after every provider; the bar is 1
+fuel: top reason: only N usable asset(s) after every provider; the bar is N (3)

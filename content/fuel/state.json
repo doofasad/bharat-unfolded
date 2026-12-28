@@ -6,17 +6,18 @@
  },
  "hook_index": 4,
  "last_result": {
-  "discarded": 11,
-  "written": [
-   "69-grenfell-tower-fire",
-   "70-costa-concordia-disaster"
-  ]
+  "discarded": 5,
+  "written": []
  },
- "last_run": "2026-12-28T11:46:25+05:30",
+ "last_run": "2026-12-28T12:05:24+05:30",
  "tried": {
   "1979 Machchhu dam failure": "2026-12-28",
   "2004 Kumbakonam School fire": "2026-12-28",
+  "2013 Thane building collapse": "2026-12-28",
+  "2014 Chennai building collapse": "2026-12-28",
+  "2016 Kolkata flyover collapse": "2026-12-28",
   "2018 Varanasi flyover collapse": "2026-12-28",
+  "2019 Mumbai foot overbridge collapse": "2026-12-28",
   "2022 Morbi bridge collapse": "2026-12-28",
   "Air France Flight 4590 Concorde crash at Gonesse, 25 July 2000": "2026-12-24",
   "Banqiao Dam": "2026-12-26",
@@ -33,6 +34,7 @@
   "Collapse of the Quebec Bridge over the St. Lawrence River, 29 August 1907": "2026-12-24",
   "Costa Concordia grounding on the Scole rocks off Giglio Island, 13 January 2012": "2026-12-28",
   "Deepwater Horizon blowout and Gulf oil spill, 20 April 2010": "2026-12-24",
+  "Dharwad building collapse": "2026-12-28",
   "Flint drinking water crisis, Michigan, 2014-2015": "2026-12-24",
   "Flixborough disaster": "2026-12-24",
   "Fukushima Daiichi nuclear accident, 11 March 2011": "2026-12-24",
