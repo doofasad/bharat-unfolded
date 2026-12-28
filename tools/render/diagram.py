@@ -533,7 +533,13 @@ def _d_collapse(c, spec, t, dur):
         c.line([(x - 52, top - 6), (x - 16, top + thick * 0.30), (x - 44, top + thick * 0.60),
                 (x - 8, bot + 6)], S["accent"], width=11)
     # type: heavy, sized for a phone
-    c.text(100, CONTENT_TOP + 40, str(spec.get("label") or ""), 62, S["ink"], anchor="lm")
+    # the label shrinks rather than running off the frame: it is the one line that says what the
+    # card is, and half of it off the edge is worse than all of it smaller
+    label = str(spec.get("label") or "")
+    size = 62
+    while size > 34 and c.measure(label, size) > (W - 200) * u:
+        size -= 4
+    c.text(100, CONTENT_TOP + 40, label, size, S["ink"], anchor="lm")
     if deck:
         c.text(100, deck_y - 64, deck, 38, S["mute"], anchor="lm")
     # the credit, wrapped against the canvas scale so it cannot run off the frame

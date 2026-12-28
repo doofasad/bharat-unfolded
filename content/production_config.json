@@ -20,5 +20,7 @@
   "max_same_kind_run": 2,
   "enforce_craft_check": false
  },
- "title_mode": "hook"
+ "title_mode": "hook",
+ "enable_hybrid_diagrams": true,
+ "_hybrid_note": "Owner, 28 Dec 2026: one real credited image of the actual place on the beat that names it, a drawn card on the beats that explain the mechanism. Real where possible, illustration where necessary, which is his own rule."
 }
