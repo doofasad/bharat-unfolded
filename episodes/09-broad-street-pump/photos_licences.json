@@ -8,7 +8,8 @@
   "licence": "Public domain",
   "attribution": "John Snow (Public domain), Wikimedia Commons",
   "downloaded_at": "2026-12-24T04:40:10Z",
-  "sha256": "35a0311b3767922538758f1e594d1c82305213e578f37775999f3450e3dba7c7"
+  "sha256": "35a0311b3767922538758f1e594d1c82305213e578f37775999f3450e3dba7c7",
+  "subject": "Snow-cholera-map-1"
  },
  {
   "file": "Snow-cholera-map.jpg",
@@ -19,7 +20,8 @@
   "licence": "Public domain",
   "attribution": "after John Snow (Public domain), Wikimedia Commons",
   "downloaded_at": "2026-12-24T04:40:15Z",
-  "sha256": "c10d87d6df28038bc24370c61c2b4f9625e2e5b12a075b9b1059f5d43a1adf57"
+  "sha256": "c10d87d6df28038bc24370c61c2b4f9625e2e5b12a075b9b1059f5d43a1adf57",
+  "subject": "Snow-cholera-map"
  },
  {
   "file": "John Snow.jpg",
@@ -30,7 +32,8 @@
   "licence": "Public domain",
   "attribution": "unknown (autotype, 1856) (Public domain), Wikimedia Commons",
   "downloaded_at": "2026-12-24T04:40:20Z",
-  "sha256": "e28659a8718b0a6af9e5837cdd081c9107ae3cf2b0c65e3a4c090ac6df3364dd"
+  "sha256": "e28659a8718b0a6af9e5837cdd081c9107ae3cf2b0c65e3a4c090ac6df3364dd",
+  "subject": "John Snow"
  },
  {
   "file": "Pump Handle - John Snow .jpg",
@@ -41,6 +44,7 @@
   "licence": "CC BY-SA 4.0",
   "attribution": "Jamzze (CC BY-SA 4.0), Wikimedia Commons",
   "downloaded_at": "2026-12-24T04:40:25Z",
-  "sha256": "03eb334f4faba97bb2466e6ccdd2e4dc2a18ed396d201dd068ba9ba170a5e2a9"
+  "sha256": "03eb334f4faba97bb2466e6ccdd2e4dc2a18ed396d201dd068ba9ba170a5e2a9",
+  "subject": "Pump Handle - John Snow"
  }
 ]

@@ -7,7 +7,8 @@
   "licence": "CC BY 2.0",
   "attribution": "Pierre Markuse from Hamm, Germany (CC BY 2.0), Wikimedia Commons",
   "downloaded_at": "2026-12-12T14:35:25Z",
-  "sha256": "e405c36300c2f7bb9a7ee038624594cb61e2188f29fa5d35ccf425b6a506de84"
+  "sha256": "e405c36300c2f7bb9a7ee038624594cb61e2188f29fa5d35ccf425b6a506de84",
+  "subject": "Earth from Space Malaspina Glacier%2C Alaska%2C USA %2829103009080%29"
  },
  {
   "file": "fly_jamaica_767_300_aircraft_parked_nmia.jpg",
@@ -17,17 +18,19 @@
   "licence": "CC BY 3.0",
   "attribution": "Malik Clarke (CC BY 3.0), Wikimedia Commons",
   "downloaded_at": "2026-12-12T14:35:29Z",
-  "sha256": "932fa693811ce8cf7c92808f3d19419d0ab0ee3b7136b43ab339b77edf908edc"
+  "sha256": "932fa693811ce8cf7c92808f3d19419d0ab0ee3b7136b43ab339b77edf908edc",
+  "subject": "Fly Jamaica 767-300 Aircraft Parked NMIA"
  },
  {
   "file": "ibrahim_aga_vekilov.jpg",
   "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Ibrahim_aga_Vekilov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "commons_page": "https://commons.wikimedia.org/wiki/File:Ibrahim_aga_Vekilov.jpg",
-  "creator": "S\u00e9bah &amp; Joaillier",
+  "creator": "Sébah &amp; Joaillier",
   "licence": "Public domain",
-  "attribution": "S\u00e9bah &amp; Joaillier (Public domain), Wikimedia Commons",
+  "attribution": "Sébah &amp; Joaillier (Public domain), Wikimedia Commons",
   "downloaded_at": "2026-12-12T14:35:32Z",
-  "sha256": "544c3a5fd954573f2f01fef51f010c843b0a694a042bdb5638ce64fec7f6d226"
+  "sha256": "544c3a5fd954573f2f01fef51f010c843b0a694a042bdb5638ce64fec7f6d226",
+  "subject": "Ibrahim aga Vekilov"
  },
  {
   "file": "kamothe_nmia_area.jpg",
@@ -37,6 +40,7 @@
   "licence": "CC BY-SA 3.0",
   "attribution": "Dusttimistti (CC BY-SA 3.0), Wikimedia Commons",
   "downloaded_at": "2026-12-12T14:35:45Z",
-  "sha256": "00550ab0f2d3e8370072efc95bbe0762ec5341e5a15a5c3cc2702a012d5fc715"
+  "sha256": "00550ab0f2d3e8370072efc95bbe0762ec5341e5a15a5c3cc2702a012d5fc715",
+  "subject": "Kamothe-NMIA area"
  }
 ]

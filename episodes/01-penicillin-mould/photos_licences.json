@@ -7,7 +7,8 @@
   "licence": "CC BY 4.0",
   "attribution": "Korinna (CC BY 4.0), Wikimedia Commons",
   "downloaded_at": "2026-12-22T03:39:25Z",
-  "sha256": "e0636687a852cb2fe0a8889631ebce7173f98311ede1562c55175a3948604b43"
+  "sha256": "e0636687a852cb2fe0a8889631ebce7173f98311ede1562c55175a3948604b43",
+  "subject": "Penicillium Ascomycetous"
  },
  {
   "file": "penicillium_mould_food.jpg",
@@ -17,7 +18,8 @@
   "licence": "CC BY 4.0",
   "attribution": "ImagePerson (CC BY 4.0), Wikimedia Commons",
   "downloaded_at": "2026-12-22T03:39:30Z",
-  "sha256": "dcbc5a8b00cfbbc8841b43c43f39a5aae8a909e17850eec4037bd204c356a961"
+  "sha256": "dcbc5a8b00cfbbc8841b43c43f39a5aae8a909e17850eec4037bd204c356a961",
+  "subject": "Mold on Canned Sauce prob Penicillium 8119"
  },
  {
   "file": "penicillin_factory.jpg",
@@ -27,7 +29,8 @@
   "licence": "Public domain",
   "attribution": "Official photographer (Public domain), Wikimedia Commons",
   "downloaded_at": "2026-12-22T03:39:36Z",
-  "sha256": "dd4b4915c8486a905c5a51a1c1ca134b76259a1c1fd2b06e02e9e962dc0bc1fb"
+  "sha256": "dd4b4915c8486a905c5a51a1c1ca134b76259a1c1fd2b06e02e9e962dc0bc1fb",
+  "subject": "Synthetic Production of Penicillin TR1468"
  },
  {
   "file": "fleming_laboratory.jpg",
@@ -37,6 +40,7 @@
   "licence": "CC BY 4.0",
   "attribution": "Vera de Kok (CC BY 4.0), Wikimedia Commons",
   "downloaded_at": "2026-12-22T03:39:41Z",
-  "sha256": "421c43e74b51846ddff6ad98d3a19317455a24ca84fc56b254f436865a2271f5"
+  "sha256": "421c43e74b51846ddff6ad98d3a19317455a24ca84fc56b254f436865a2271f5",
+  "subject": "Flemming laboratory (3)"
  }
 ]
