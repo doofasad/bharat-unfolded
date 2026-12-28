@@ -1,0 +1,241 @@
+{
+ "slug": "69-grenfell-tower-fire",
+ "title": "Grenfell Tower fire | Bharat Unfolded #Shorts",
+ "title_main": "Grenfell Tower fire",
+ "title_sub": "Energy, 2016",
+ "angle": "The fire caused 72 deaths, including one who died in the hospital a day later and another who died in January 2018.",
+ "change_over_time": {
+  "before": "In January 2016, GAG warned that people might be trapped in the building if a fire broke out, pointing out that the building had only one entrance and exit, and corridors that had been allowed to fill",
+  "after": "The fire caused 72 deaths, including one who died in the hospital a day later and another who died in January 2018.",
+  "duration": "2016 to 2018, 2 years"
+ },
+ "stamp": "",
+ "format": "E",
+ "gate_spec_version": "2026-12-24.1",
+ "title_authoritative": false,
+ "angle_authoritative": false,
+ "arc": {
+  "cause": {
+   "claim": "The fire started in the early hours of Wednesday 14 June 2017 at around 00:50 BST (UTC+1), when a fridge-freezer caught fire in flat 16, on the fourth floor.",
+   "year": 2017,
+   "year_derived": false,
+   "toll": 0,
+   "extent": "",
+   "class": null,
+   "magnitude": "",
+   "sources": [
+    {
+     "url": "https://www.independent.co.uk/news/uk/home-news/angela-rayner-crown-prosecution-service-grenfell-united-london-met-b3058923.html",
+     "publisher": "The Independent",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo",
+     "publisher": "BBC News",
+     "tier": "secondary"
+    }
+   ]
+  },
+  "before": {
+   "claim": "In January 2016, GAG warned that people might be trapped in the building if a fire broke out, pointing out that the building had only one entrance and exit, and corridors that had been allowed to fill with rubbish, such as old mattresses.",
+   "year": 2016,
+   "year_derived": false,
+   "toll": 0,
+   "extent": "",
+   "class": null,
+   "magnitude": "",
+   "sources": [
+    {
+     "url": "https://www.bbc.co.uk/news/uk-england-london-40271723",
+     "publisher": "BBC News",
+     "tier": "secondary"
+    },
+    {
+     "url": "",
+     "publisher": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  "consequence": {
+   "claim": "The fire caused 72 deaths, including one who died in the hospital a day later and another who died in January 2018.",
+   "year": 2018,
+   "year_derived": false,
+   "toll": 72,
+   "extent": "",
+   "class": "lives lost",
+   "magnitude": "72",
+   "sources": [
+    {
+     "url": "https://www.independent.co.uk/news/uk/home-news/angela-rayner-crown-prosecution-service-grenfell-united-london-met-b3058923.html",
+     "publisher": "The Independent",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo",
+     "publisher": "BBC News",
+     "tier": "secondary"
+    }
+   ]
+  },
+  "duration": "2016 to 2018, 2 years",
+  "y0": 2016,
+  "y1": 2018
+ },
+ "facts": [
+  {
+   "claim": "The fire caused 72 deaths, including one who died in the hospital a day later and another who died in January 2018.",
+   "value": "72",
+   "unit": "",
+   "short": "",
+   "event_year": 2018,
+   "sources": [
+    {
+     "url": "https://www.independent.co.uk/news/uk/home-news/angela-rayner-crown-prosecution-service-grenfell-united-london-met-b3058923.html",
+     "publisher": "The Independent",
+     "quote": "",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo",
+     "publisher": "BBC News",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "They later died in the fire, at the ages of 27 and 34.",
+   "value": "27",
+   "unit": "",
+   "short": "",
+   "event_year": 2016,
+   "sources": [
+    {
+     "url": "https://www.independent.co.uk/news/uk/home-news/angela-rayner-crown-prosecution-service-grenfell-united-london-met-b3058923.html",
+     "publisher": "The Independent",
+     "quote": "",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo",
+     "publisher": "BBC News",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "In the 1991 Knowsley Heights fire, fire spread up the entire height of an 11-storey building due to its exterior cladding, though it did not enter the interior and nobody was injured.",
+   "value": "11",
+   "unit": "",
+   "short": "",
+   "event_year": 1991,
+   "sources": [
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo",
+     "publisher": "BBC News",
+     "quote": "",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.kensingtonsociety.org/the-dismantling-of-grenfell-tower-has-begun/",
+     "publisher": "The Kensington Society",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "In May 2017, the London Fire Brigade (LFB) warned all 33 London councils to review the use of panels and \"take appropriate action to mitigate the fire risk\".",
+   "value": "33",
+   "unit": "",
+   "short": "",
+   "event_year": 2017,
+   "sources": [
+    {
+     "url": "https://www.reinsurancene.ws/grenfell-tower-fire-insurance-loss-estimated-1-billion/",
+     "publisher": "Reinsurance News",
+     "quote": "",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://londonsairambulance.co.uk/our-service/news/2017/06/statement-re-grenfell-tower",
+     "publisher": "HEMS",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "By 12:00 the Metropolitan Police announced there were six people confirmed dead, and more than 70 in hospital, with 20 in critical condition.",
+   "value": "12",
+   "unit": "",
+   "short": "",
+   "event_year": 2017,
+   "sources": [
+    {
+     "url": "https://www.independent.co.uk/news/uk/home-news/angela-rayner-crown-prosecution-service-grenfell-united-london-met-b3058923.html",
+     "publisher": "The Independent",
+     "quote": "",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.kensingtonsociety.org/the-dismantling-of-grenfell-tower-has-begun/",
+     "publisher": "The Kensington Society",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "The youngest of those known killed, Leena Belkadi, was 6 months old.",
+   "value": "6",
+   "unit": "",
+   "short": "",
+   "event_year": 2017,
+   "sources": [
+    {
+     "url": "https://www.independent.co.uk/news/uk/home-news/angela-rayner-crown-prosecution-service-grenfell-united-london-met-b3058923.html",
+     "publisher": "The Independent",
+     "quote": "",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo",
+     "publisher": "BBC News",
+     "quote": "",
+     "tier": "secondary"
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "file": "grenfell_tower_fire_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Grenfell_Tower_fire.jpg",
+   "author": "Natalie_Oxford on Twitter",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "grenfell_tower_fire_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Grenfell_Tower_from_Latimer_Road_Station_(8202486240).jpg",
+   "author": "Ian Wright",
+   "licence": "CC BY-SA 2.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "grenfell_tower_fire_3.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Grenfell_Tower_fire_morning.jpg",
+   "author": "Natalie_Oxford on Twitter",
+   "licence": "CC BY 4.0",
+   "source": "Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}

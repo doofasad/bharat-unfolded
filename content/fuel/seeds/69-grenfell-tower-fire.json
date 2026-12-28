@@ -1,0 +1,303 @@
+{
+ "angle_authoritative": false,
+ "arc": {
+  "before": {
+   "claim": "In January 2016, GAG warned that people might be trapped in the building if a fire broke out, pointing out that the building had only one entrance and exit, and corridors that had been allowed to fill with rubbish, such as old mattresses.",
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "sources": [
+    {
+     "publisher": "BBC News",
+     "tier": "secondary",
+     "url": "https://www.bbc.co.uk/news/uk-england-london-40271723"
+    },
+    {
+     "publisher": "",
+     "tier": "secondary",
+     "url": ""
+    }
+   ],
+   "toll": 0,
+   "year": 2016,
+   "year_derived": false
+  },
+  "cause": {
+   "claim": "The fire started in the early hours of Wednesday 14 June 2017 at around 00:50 BST (UTC+1), when a fridge-freezer caught fire in flat 16, on the fourth floor.",
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "sources": [
+    {
+     "publisher": "The Independent",
+     "tier": "secondary",
+     "url": "https://www.independent.co.uk/news/uk/home-news/angela-rayner-crown-prosecution-service-grenfell-united-london-met-b3058923.html"
+    },
+    {
+     "publisher": "BBC News",
+     "tier": "secondary",
+     "url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo"
+    }
+   ],
+   "toll": 0,
+   "year": 2017,
+   "year_derived": false
+  },
+  "consequence": {
+   "claim": "The fire caused 72 deaths, including one who died in the hospital a day later and another who died in January 2018.",
+   "class": "lives lost",
+   "extent": "",
+   "magnitude": "72",
+   "sources": [
+    {
+     "publisher": "The Independent",
+     "tier": "secondary",
+     "url": "https://www.independent.co.uk/news/uk/home-news/angela-rayner-crown-prosecution-service-grenfell-united-london-met-b3058923.html"
+    },
+    {
+     "publisher": "BBC News",
+     "tier": "secondary",
+     "url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo"
+    }
+   ],
+   "toll": 72,
+   "year": 2018,
+   "year_derived": false
+  },
+  "duration": "2016 to 2018, 2 years",
+  "y0": 2016,
+  "y1": 2018
+ },
+ "article": {
+  "page_candidates": [
+   "Grenfell Tower fire",
+   "Grenfell Tower",
+   "Royal Borough of Kensington and Chelsea",
+   "Aftermath of the Grenfell Tower fire",
+   "Grenfell Tower Inquiry"
+  ],
+  "resolved_from": "Grenfell Tower fire, North Kensington, London",
+  "revid": 1391197095,
+  "subject": "Grenfell Tower fire | Bharat Unfolded #Shorts",
+  "title": "Grenfell Tower fire",
+  "url": "https://en.wikipedia.org/wiki/Grenfell_Tower_fire"
+ },
+ "facts": [
+  {
+   "claim": "The fire caused 72 deaths, including one who died in the hospital a day later and another who died in January 2018.",
+   "event_year": 2018,
+   "short": "",
+   "src1_publisher": "The Independent",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://www.independent.co.uk/news/uk/home-news/angela-rayner-crown-prosecution-service-grenfell-united-london-met-b3058923.html",
+   "src2_publisher": "BBC News",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo",
+   "unit": "",
+   "value": "72"
+  },
+  {
+   "claim": "They later died in the fire, at the ages of 27 and 34.",
+   "event_year": 2016,
+   "short": "",
+   "src1_publisher": "The Independent",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://www.independent.co.uk/news/uk/home-news/angela-rayner-crown-prosecution-service-grenfell-united-london-met-b3058923.html",
+   "src2_publisher": "BBC News",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo",
+   "unit": "",
+   "value": "27"
+  },
+  {
+   "claim": "In the 1991 Knowsley Heights fire, fire spread up the entire height of an 11-storey building due to its exterior cladding, though it did not enter the interior and nobody was injured.",
+   "event_year": 1991,
+   "short": "",
+   "src1_publisher": "BBC News",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo",
+   "src2_publisher": "The Kensington Society",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://www.kensingtonsociety.org/the-dismantling-of-grenfell-tower-has-begun/",
+   "unit": "",
+   "value": "11"
+  },
+  {
+   "claim": "In May 2017, the London Fire Brigade (LFB) warned all 33 London councils to review the use of panels and \"take appropriate action to mitigate the fire risk\".",
+   "event_year": 2017,
+   "short": "",
+   "src1_publisher": "Reinsurance News",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://www.reinsurancene.ws/grenfell-tower-fire-insurance-loss-estimated-1-billion/",
+   "src2_publisher": "HEMS",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://londonsairambulance.co.uk/our-service/news/2017/06/statement-re-grenfell-tower",
+   "unit": "",
+   "value": "33"
+  },
+  {
+   "claim": "By 12:00 the Metropolitan Police announced there were six people confirmed dead, and more than 70 in hospital, with 20 in critical condition.",
+   "event_year": 2017,
+   "short": "",
+   "src1_publisher": "The Independent",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://www.independent.co.uk/news/uk/home-news/angela-rayner-crown-prosecution-service-grenfell-united-london-met-b3058923.html",
+   "src2_publisher": "The Kensington Society",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://www.kensingtonsociety.org/the-dismantling-of-grenfell-tower-has-begun/",
+   "unit": "",
+   "value": "12"
+  },
+  {
+   "claim": "The youngest of those known killed, Leena Belkadi, was 6 months old.",
+   "event_year": 2017,
+   "short": "",
+   "src1_publisher": "The Independent",
+   "src1_quote": "",
+   "src1_tier": "secondary",
+   "src1_url": "https://www.independent.co.uk/news/uk/home-news/angela-rayner-crown-prosecution-service-grenfell-united-london-met-b3058923.html",
+   "src2_publisher": "BBC News",
+   "src2_quote": "",
+   "src2_tier": "secondary",
+   "src2_url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo",
+   "unit": "",
+   "value": "6"
+  }
+ ],
+ "gate_spec_version": "2026-12-24.1",
+ "media": {
+  "assets": {
+   "illustrations": [],
+   "photos": [
+    {
+     "author": "Natalie_Oxford on Twitter",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:Grenfell_Tower_fire.jpg",
+     "file": "grenfell_tower_fire_1.jpg",
+     "kind": "photo",
+     "licence": "CC BY 4.0",
+     "policy_url": "",
+     "publisher": "",
+     "subject": "Grenfell Tower fire, 4:43 a.m."
+    },
+    {
+     "author": "Ian Wright",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:Grenfell_Tower_from_Latimer_Road_Station_(8202486240).jpg",
+     "file": "grenfell_tower_fire_2.jpg",
+     "kind": "photo",
+     "licence": "CC BY-SA 2.0",
+     "policy_url": "",
+     "publisher": "",
+     "subject": "Grenfell Tower from Latimer Road Station"
+    },
+    {
+     "author": "Natalie_Oxford on Twitter",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:Grenfell_Tower_fire_morning.jpg",
+     "file": "grenfell_tower_fire_3.jpg",
+     "kind": "photo",
+     "licence": "CC BY 4.0",
+     "policy_url": "",
+     "publisher": "",
+     "subject": "Grenfell Tower fire, approximately 6 a.m."
+    }
+   ],
+   "videos": []
+  },
+  "count": 3,
+  "trail": [
+   {
+    "licence": "CC BY 4.0",
+    "provider": "photo",
+    "title": "File:Grenfell_Tower_fire.jpg"
+   },
+   {
+    "provider": "photo",
+    "refused": "2080x1040 is too small to fill a vertical frame (needs 1080 on the short side)",
+    "title": "File:Grenfell_Fire_140617_451am2.jpg"
+   },
+   {
+    "licence": "CC BY-SA 2.0",
+    "provider": "photo",
+    "title": "File:Grenfell_Tower_from_Latimer_Road_Station_(8202486240).jpg"
+   },
+   {
+    "licence": "CC BY 4.0",
+    "provider": "photo",
+    "title": "File:Grenfell_Tower_fire_morning.jpg"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "author": "Natalie_Oxford on Twitter",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Grenfell_Tower_fire.jpg",
+   "file": "grenfell_tower_fire_1.jpg",
+   "licence": "CC BY 4.0",
+   "policy_url": "",
+   "publisher": "",
+   "subject": "Grenfell Tower fire, 4:43 a.m."
+  },
+  {
+   "author": "Ian Wright",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Grenfell_Tower_from_Latimer_Road_Station_(8202486240).jpg",
+   "file": "grenfell_tower_fire_2.jpg",
+   "licence": "CC BY-SA 2.0",
+   "policy_url": "",
+   "publisher": "",
+   "subject": "Grenfell Tower from Latimer Road Station"
+  },
+  {
+   "author": "Natalie_Oxford on Twitter",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Grenfell_Tower_fire_morning.jpg",
+   "file": "grenfell_tower_fire_3.jpg",
+   "licence": "CC BY 4.0",
+   "policy_url": "",
+   "publisher": "",
+   "subject": "Grenfell Tower fire, approximately 6 a.m."
+  }
+ ],
+ "proposed": {
+  "cause": "The refurbishment carried out between 2012 and 2016 over-clad every storey with aluminium composite rainscreen panels whose core was 3mm of polyethylene, a highly combustible material that acted as fuel once fire reached the facade.",
+  "cause_year": 2012,
+  "commons_note": "Wikimedia Commons holds 'Grenfell Tower fire.jpg' at 1,432x2,048 under CC BY 4.0, 'Grenfell Tower fire (wider view).jpg' at 2,048x1,536 under CC BY 4.0, '20170614-grenfell-tower-inferno-smouldering.jpg' at 3,264x2,448 under CC BY-SA 4.0, and the pre-fire tower at 3,672x4,896 under CC BY-SA 2.0, all showing the actual tower.",
+  "conflict": true,
+  "consequence": "In the early hours of 14 June 2017 a kitchen fire in Flat 16 escaped into that cladding and engulfed the tower, killing 72 people.",
+  "consequence_year": 2017,
+  "primary_source": "Grenfell Tower Inquiry Phase 1 Report (HC 49-I, October 2019), Chapter 1 and Chapter 6, and Phase 2 Report (September 2024), presented to Parliament, UK Government",
+  "slug": "grenfell-acm-cladding-2012-2017",
+  "subject": "Grenfell Tower fire, North Kensington, London, 14 June 2017"
+ },
+ "register": {
+  "aliases": "Grenfell Tower fire",
+  "slug": "69-grenfell-tower-fire",
+  "subject_type": "energy",
+  "title": "Grenfell Tower fire"
+ },
+ "row": {
+  "added_by": "fuel",
+  "added_on": "2026-12-28",
+  "angle": "The fire caused 72 deaths, including one who died in the hospital a day later and another who died in January 2018.",
+  "change_after": "The fire caused 72 deaths, including one who died in the hospital a day later and another who died in January 2018.",
+  "change_before": "In January 2016, GAG warned that people might be trapped in the building if a fire broke out, pointing out that the building had only one entrance and exit, and corridors that had been allowed to fill",
+  "change_duration": "2016 to 2018, 2 years",
+  "pillar": "energy",
+  "slug": "69-grenfell-tower-fire",
+  "stamp": "",
+  "status_deprecated_use_queue_json": "",
+  "title": "Grenfell Tower fire | Bharat Unfolded #Shorts",
+  "title_main": "Grenfell Tower fire",
+  "title_sub": "Energy, 2016"
+ },
+ "slug": "69-grenfell-tower-fire",
+ "title_authoritative": false,
+ "written_at": "2026-12-28T11:39:03+05:30"
+}

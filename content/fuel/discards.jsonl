@@ -107,3 +107,25 @@
 {"candidate": "Microwave oven", "reason": "the article records a death toll, but no dated fact carrying it passed corroboration: Globally, microwave ovens used an estimated 77 TWh per year in 2018, or 0.", "at": "2026-12-26T07:41:13+05:30"}
 {"candidate": "Warfarin", "reason": "no sourced cause: the article has no dated physical act before the consequence that survived corroboration", "at": "2026-12-26T07:41:13+05:30"}
 {"candidate": "Sildenafil", "reason": "no sourced cause: the article has no dated physical act before the consequence that survived corroboration", "at": "2026-12-26T07:41:13+05:30"}
+{"candidate": "Lac-Mégantic rail disaster, Quebec, 6 July 2013", "reason": "only 2 usable asset(s) after every provider; the bar is 3", "at": "2026-12-28T11:40:00+05:30"}
+{"candidate": "Sinking of the ferry MS Estonia in the Baltic Sea, 28 September 1994", "reason": "cause follows consequence: the only physical act the article dates is in 2023, after the consequence in 1912", "at": "2026-12-28T11:40:18+05:30"}
+{"candidate": "Vajont Dam landslide and flood, Italy, 9 October 1963", "reason": "only 2 usable asset(s) after every provider; the bar is 3", "at": "2026-12-28T11:41:14+05:30"}
+{"candidate": "St. Francis Dam failure, San Francisquito Canyon, 12 March 1928", "reason": "only 5 references on the article", "at": "2026-12-28T11:41:17+05:30"}
+{"candidate": "Texas City disaster: SS Grandcamp ammonium nitrate explosion, 16 April 1947", "reason": "not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)", "at": "2026-12-28T11:42:17+05:30"}
+{"candidate": "Tenerife Los Rodeos runway collision of KLM 4805 and Pan Am 1736, 27 March 1977", "reason": "no plausible cause: every dated act before the consequence in 2007 is an administrative act (opening, renaming, sale or staffing), not the act that produced the consequence", "at": "2026-12-28T11:43:35+05:30"}
+{"candidate": "2022 Morbi bridge collapse", "reason": "only 1 usable asset(s) after every provider; the bar is 3", "at": "2026-12-28T11:45:24+05:30"}
+{"candidate": "1979 Machchhu dam failure", "reason": "only 1 usable asset(s) after every provider; the bar is 3", "at": "2026-12-28T11:45:27+05:30"}
+{"candidate": "2004 Kumbakonam School fire", "reason": "only 2 usable asset(s) after every provider; the bar is 3", "at": "2026-12-28T11:46:17+05:30"}
+{"candidate": "Kamala Mills fire", "reason": "only 0 usable asset(s) after every provider; the bar is 3", "at": "2026-12-28T11:46:21+05:30"}
+{"candidate": "2018 Varanasi flyover collapse", "reason": "only 4 references on the article", "at": "2026-12-28T11:46:25+05:30"}
+{"candidate": "Lac-Mégantic rail disaster, Quebec, 6 July 2013", "reason": "only 2 usable asset(s) after every provider; the bar is 3", "at": "2026-12-28T11:46:25+05:30"}
+{"candidate": "Sinking of the ferry MS Estonia in the Baltic Sea, 28 September 1994", "reason": "cause follows consequence: the only physical act the article dates is in 2023, after the consequence in 1912", "at": "2026-12-28T11:46:25+05:30"}
+{"candidate": "Vajont Dam landslide and flood, Italy, 9 October 1963", "reason": "only 2 usable asset(s) after every provider; the bar is 3", "at": "2026-12-28T11:46:25+05:30"}
+{"candidate": "St. Francis Dam failure, San Francisquito Canyon, 12 March 1928", "reason": "only 5 references on the article", "at": "2026-12-28T11:46:25+05:30"}
+{"candidate": "Texas City disaster: SS Grandcamp ammonium nitrate explosion, 16 April 1947", "reason": "not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)", "at": "2026-12-28T11:46:25+05:30"}
+{"candidate": "Tenerife Los Rodeos runway collision of KLM 4805 and Pan Am 1736, 27 March 1977", "reason": "no plausible cause: every dated act before the consequence in 2007 is an administrative act (opening, renaming, sale or staffing), not the act that produced the consequence", "at": "2026-12-28T11:46:25+05:30"}
+{"candidate": "2022 Morbi bridge collapse", "reason": "only 1 usable asset(s) after every provider; the bar is 3", "at": "2026-12-28T11:46:25+05:30"}
+{"candidate": "1979 Machchhu dam failure", "reason": "only 1 usable asset(s) after every provider; the bar is 3", "at": "2026-12-28T11:46:25+05:30"}
+{"candidate": "2004 Kumbakonam School fire", "reason": "only 2 usable asset(s) after every provider; the bar is 3", "at": "2026-12-28T11:46:25+05:30"}
+{"candidate": "Kamala Mills fire", "reason": "only 0 usable asset(s) after every provider; the bar is 3", "at": "2026-12-28T11:46:25+05:30"}
+{"candidate": "2018 Varanasi flyover collapse", "reason": "only 4 references on the article", "at": "2026-12-28T11:46:25+05:30"}
