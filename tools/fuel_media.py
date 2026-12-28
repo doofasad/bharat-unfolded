@@ -172,20 +172,30 @@ def _stem_hit(word, hay):
 
 
 def _file_about(title):
-    """The file's own description and categories, so a correct file is not refused for its name."""
+    """The file's own description and Commons categories.
+
+    The categories are the tie that works: the Kaleshwaram pump house is filed under "Kaleshwaram Lift
+    Irrigation Project", the step well at Chand Baori under "Chand Baori", while a Burlington Northern
+    locomotive is filed under its railway and a Continental DC-10 under its airport. Two calls, because
+    imageinfo does not return categories.
+    """
+    bits = []
     try:
-        d = _commons({"action": "query", "prop": "imageinfo", "iiprop": "extmetadata|categories",
-                      "titles": title})
+        d = _commons({"action": "query", "prop": "imageinfo", "iiprop": "extmetadata", "titles": title})
         pages = (d.get("query") or {}).get("pages") or []
-        if not pages:
-            return ""
-        page = pages[0]
-        md = (page.get("imageinfo") or [{}])[0].get("extmetadata") or {}
-        bits = [str((md.get(k) or {}).get("value", "")) for k in ("ImageDescription", "ObjectName")]
-        cats = [c.get("title", "") for c in (page.get("categories") or [])]
-        return " ".join(bits + cats)
+        if pages:
+            md = (pages[0].get("imageinfo") or [{}])[0].get("extmetadata") or {}
+            bits += [str((md.get(k) or {}).get("value", "")) for k in ("ImageDescription", "ObjectName")]
     except Exception:                                    # noqa: BLE001 - a miss, not a crash
-        return ""
+        pass
+    try:
+        d = _commons({"action": "query", "prop": "categories", "cllimit": "max", "titles": title})
+        pages = (d.get("query") or {}).get("pages") or []
+        if pages:
+            bits += [c.get("title", "").replace("Category:", "") for c in (pages[0].get("categories") or [])]
+    except Exception:                                    # noqa: BLE001 - a miss, not a crash
+        pass
+    return " ".join(b for b in bits if b)
 
 
 def subject_match(title, subject, about="", from_article=False):
@@ -200,12 +210,10 @@ def subject_match(title, subject, about="", from_article=False):
     hit = NOT_THE_SUBJECT.search(name)
     if hit:
         return False, "not a photograph of the subject: the name says %r" % hit.group(0)
-    if from_article:
-        # The article itself embeds this file. That is a stronger tie to the subject than any string
-        # match, and it is where the false refusals came from: the Kaleshwaram pump house is "Lakshmi
-        # Pumphouse", the step well at Chand Baori is "Abhaneri Step Well". The name rule above still
-        # refuses a map or a logo, whatever the article chose.
-        return True, None
+    # Provenance is not a tie. An article embeds related files, not only its subject: Piper Alpha's
+    # article carries a man-overboard boat, Air France 4590's carries a Continental DC-10 at Oita. The
+    # subject has to appear in the file's name, its description or its Commons categories, whichever
+    # way the file was found. from_article is kept in the signature so a caller can still log it.
     words = _subject_words(subject)
     if words:
         hay = (name + " " + str(about or "")).lower()
@@ -309,7 +317,8 @@ def harvest(art, terms, slug_stem, need=3, config=None, log=print):
         for title in candidates:
             if len(assets["photos"]) >= 5 or sum(len(v) for v in assets.values()) >= need:
                 break
-            ok, why = subject_match(title, subject, from_article=title in from_article)
+            ok, why = subject_match(title, subject, _file_about(title),
+                                    from_article=title in from_article)
             if not ok:
                 # one look at the file's own description before refusing it for its name
                 ok, why = subject_match(title, subject, _file_about(title))
