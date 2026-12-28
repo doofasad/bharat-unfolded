@@ -44,11 +44,13 @@ jobs:
         if: github.event.schedule == '37 3 * * *' || inputs.mode == 'dashboard' || inputs.mode == 'both'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 tools/credits_line.py --dashboard | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check the alert thresholds
         if: inputs.mode == 'alerts' || inputs.mode == 'both'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 tools/credits_line.py --alerts | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Keep the alert state
         run: |
