@@ -152,7 +152,22 @@ Before returning the script, check each hook detail, claim and figure against a 
 delete it if you cannot. Check there is a sourced before and after, every line is worth
 saying, and the last spoken line lands. 
 
-WORKED EXAMPLE THAT PASSED (the milkmaid episode, 85/100 on 21 Dec 2026). Copy its shape, not its words:
+WORKED EXAMPLE THAT PASSES THE GATES AS THEY STAND (28 Dec 2026). Ten lines, 619 characters, line 1 a
+named person doing one small thing. Copy its shape, not its words:
+Snow pulled the pump handle off.
+Cholera had killed people all around one street, and nobody knew why.
+A doctor drew a map of where the dead had lived.
+Every death clustered around one water pump, and the brewery beside it lost no men.
+Seventy workmen drank beer instead of water, and stayed well.
+He took the handle off that pump in the evening, and the outbreak broke.
+The well under it stood a few feet from a leaking cesspit.
+Nobody had heard of a germ yet, so he counted the dead instead.
+Every case sat close to that one handle, and the water explained the rest.
+He pulled the handle off, and the deaths around it stopped.
+The last line returns to the hook on purpose: the same handle, and what it did.
+
+AN OLDER EXAMPLE, KEPT FOR ITS SHAPE BUT NOT ITS HOOK (the milkmaid episode, 85/100 on 21 Dec 2026).
+Its opening line no longer passes the hook rule and is left here only to show the register:
 A milkmaid had a cowpox sore on her hand.
 Everyone knew milkmaids never caught smallpox. Nobody knew why.
 Smallpox was the thing to avoid. It killed three people in ten and scarred most of the rest.
@@ -170,11 +185,12 @@ labels or markdown, and no end card."""
 # and replace the Hindi worked examples with English ones, because a Hindi example teaches a writer
 # to write Hindi.
 ENGLISH_BLOCK = """
-NO NAMES, NO YEARS (owner's call, 20 Dec 2026)
-Tell the story without a single personal name, place name or year. "A milkmaid", "a country doctor",
-"the gardener's boy", "a disease from a cow": that is the register. The dates and the names stay in
-the facts for sourcing and never reach a line. If a fact cannot be told without a name, tell it a
-different way or leave it out. A script with a year or a personal name in it fails the build.
+A PERSON, NO YEARS (owner's calls, 20 Dec 2026 and 28 Dec 2026)
+Line 1 may name the person the facts name, and should when the facts give a name: "Bahuguna sat by
+the river and fasted" is what he asked for. Everywhere after line 1, tell the story without personal
+names, place names or years: "a milkmaid", "a country doctor", "the gardener's boy". The dates and the
+names stay in the facts for sourcing. A year in any line fails the build, and so does a personal name
+after line 1. If a fact cannot be told without a name, tell it a different way or leave it out.
 
 TELL IT LIKE A STORY (owner's call, 20 Dec 2026)
 Write this the way a person tells a story they enjoy, not the way a form gets filled. There is no
@@ -184,12 +200,15 @@ or on a question, and you may let the viewer work something out for themselves.
 Humour is allowed and wanted, and the funny thing here is true: a country doctor scratching a
 milkmaid's cowpox into a gardener's kid in 1796 to see what would happen, and it worked. Deadpan
 beats jokes. A joke may never add a fact: everything you say must still come from the numbered
-facts, and the whole script still has to run about 45 seconds, which is 600 to 720 characters.
+facts, and the whole script still has to run about 45 seconds, which is {CL.SHAPE["chars_ask"][0]} to {CL.SHAPE["chars_ask"][1]} characters: a script under that floor is refused, and every draft that came back short was refused for it.
 Keep every line between 40 and 120 characters: a caption that does not fit the frame cannot be shown,
 and a 140 character line is a paragraph, not a line of a story.
 
-THE OPENING (owner's call, 22 Dec 2026, from his own read of the posted episodes)
-Line 1 shows a thing, it does not label a project. His own openings that held:
+THE OPENING (owner's call, 28 Dec 2026, which replaces the 22 Dec shape below)
+Line 1 is one person doing one small thing, in three to seven words: a name the facts carry or a
+pronoun, and a physical act you can see. "He sat by the river and fasted." "She scratched a sore into
+a boy's arm." The act is small; the consequence arrives by line 3. The 22 Dec openings below are kept
+for the reason they failed, not as models to copy:
   "An upside-down pyramid is hidden under the desert." (the stepwell)
   "A milkmaid had a cowpox sore on her hand." (smallpox)
   "A bridge grows out of a tree." (living roots)
@@ -1101,7 +1120,7 @@ def check_lines(seed, lines):
         # The owner's hook rule, enforced rather than suggested: a physical image or a contradiction,
         # five to nine words, no superlative, no date, no hype word, no greeting, no question about
         # what the viewer knows, and not the title said again.
-        bad.extend(CL.hook_problems(lines[0], seed.get("title", "")))
+        bad.extend(CL.hook_problems(lines[0], seed.get("title", ""), seed_names(seed)))
     if lines:
         first = lines[0].strip()
         # The brief asks for a question on line 1 (E2: "the first frame is a question, or something
@@ -1367,7 +1386,7 @@ def main():
     hook, _record = choose_hook(seed) if not os.environ.get("FAKE_LINES") else (None, None)
     if hook:
         print("opening chosen from three candidates: %s" % hook)
-    for attempt in range(1, 5):
+    for attempt in range(1, 9):
         lines = ask_model(seed, feedback, hook)
         bad = check_lines(seed, lines)
         if not bad:
