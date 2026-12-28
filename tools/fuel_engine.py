@@ -509,6 +509,74 @@ def arc(facts, subject=""):
     return out
 
 
+def keeps_without_photographs(art, subject=""):
+    """(True, why) when the subject's own facts carry a mechanism card that validates.
+
+    The card is the only thing that may stand in for photographs, and only when the validator would
+    draw it: a described structure, a stated failure and a stated support count. Anything less and
+    the subject is discarded the way it always was.
+    """
+    try:
+        _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "render")
+        if _p not in sys.path:
+            sys.path.insert(0, _p)
+        import diagram_spec
+    except Exception as exc:
+        return False, "the card builder is unavailable (%s)" % exc
+    try:
+        facts = FF.build(art, max_refs=16, log=lambda *a, **k: None)
+    except Exception as exc:
+        return False, "the facts could not be built (%s)" % exc
+    spec, why = mechanism_spec_for(facts, subject, diagram_spec)
+    if not spec:
+        return False, why
+    return True, "a %s card from the article's own facts" % spec["mechanism"]
+
+
+def mechanism_spec_for(facts, subject="", spec_mod=None):
+    """(spec, None) when the facts carry a card the validator would draw, else (None, reason)."""
+    if spec_mod is None:
+        _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "render")
+        if _p not in sys.path:
+            sys.path.insert(0, _p)
+        import diagram_spec as spec_mod
+    try:
+        arc_out = arc(facts, subject=subject)
+    except Exception:
+        arc_out = {}          # the card reads the facts; an arc it cannot build is not a refusal here
+    seed = {"slug": subject, "facts": facts, "arc": arc_out}
+    spec, why = spec_mod.from_seed(seed)
+    if not spec:
+        return None, why
+    return spec, None
+
+
+def mechanism_rescue_selftest():
+    """The rule the owner set: no photograph survives only on a card the validator will draw."""
+    fails = []
+
+    def check(name, ok, detail=""):
+        print("%-58s %s%s" % (name, "ok" if ok else "FAIL", ("  " + detail) if detail and not ok else ""))
+        if not ok:
+            fails.append(name)
+
+    stated = [{"claim": "The deck sat on three piers over the road.", "year": 2016, "value": 3},
+              {"claim": "The second pier gave way and the deck came down.", "year": 2016, "value": 0}]
+    spec, why = mechanism_spec_for(stated, "a bridge")
+    check("no photograph, stated mechanism: kept", spec is not None, str(why))
+    check("the card is the collapse mechanism", (spec or {}).get("mechanism") == "collapse", str(spec))
+    weak = [{"claim": "The bridge was approved in 2010 and cost Rs 5,920 crore.",
+             "year": 2010, "value": 5920}]
+    spec2, why2 = mechanism_spec_for(weak, "a bridge")
+    check("no photograph, no mechanism: discarded", spec2 is None, str(spec2))
+    check("and the refusal says why", bool(why2), "")
+    half = [{"claim": "The deck came down in 2016.", "year": 2016, "value": 0}]
+    check("no photograph, failure but no support count: discarded",
+          mechanism_spec_for(half, "a bridge")[0] is None)
+    print("MECHANISM RESCUE SELFTEST: %s" % ("FAIL" if fails else "PASS"))
+    return 1 if fails else 0
+
+
 def make_title(subject, change):
     """Lead with the consequence. fuel_hooks owns the wording."""
     return ascii_only(FH.title(subject, change["before"], change["after"]))
@@ -543,9 +611,19 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
     total = sum(len(v) for v in assets.values())
     photos = assets["photos"]
     if total < int(config.get("need_assets") or 3):
-        raise Discard("only %d usable asset(s) after every provider; the bar is %d%s"
-                      % (total, int(config.get("need_assets") or 3),
-                         "; " + media.get("reserve_note", "") if media.get("reserve_note") else ""))
+        # A subject with no photograph is kept only when its own facts describe a mechanism the card
+        # layer can draw and validate (owner, 28 Dec 2026). Nothing else about the bar moves: no
+        # structure, no support, no failure, and it is discarded exactly as before. The switch is off
+        # by default until a card-led episode can render, so today this changes nothing.
+        rescued, why = (False, "")
+        if config.get("keep_mechanism_subjects"):
+            rescued, why = keeps_without_photographs(art, subject)
+        if not rescued:
+            raise Discard("only %d usable asset(s) after every provider; the bar is %d%s%s"
+                          % (total, int(config.get("need_assets") or 3),
+                             "; " + media.get("reserve_note", "") if media.get("reserve_note") else "",
+                             ("; no drawable mechanism either: " + why) if why else ""))
+        log("  kept without photographs: %s" % why)
     if len(photos) < int(config.get("min_photographs") or 1):
         raise Discard("no real photograph the production fetcher can take (%d video, %d illustration)"
                       % (len(assets["videos"]), len(assets["illustrations"])))
