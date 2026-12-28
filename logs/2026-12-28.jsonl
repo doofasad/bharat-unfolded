@@ -1,0 +1,13 @@
+{"ts": "2026-12-28T18:33:16+05:30", "date": "2026-12-28", "run": "52300126451", "episode": "", "step": "Set up job", "outcome": "success", "seconds": 1.0, "detail": "job guard"}
+{"ts": "2026-12-28T18:33:16+05:30", "date": "2026-12-28", "run": "52300126451", "episode": "", "step": "Run actions/checkout@v4", "outcome": "success", "seconds": 9.0, "detail": "job guard"}
+{"ts": "2026-12-28T18:33:16+05:30", "date": "2026-12-28", "run": "52300126451", "episode": "", "step": "Reconcile durable upload receipts before checking the queue", "outcome": "success", "seconds": 1.0, "detail": "job guard"}
+{"ts": "2026-12-28T18:33:16+05:30", "date": "2026-12-28", "run": "52300126451", "episode": "", "step": "Run set -euo pipefail", "outcome": "success", "seconds": 1.0, "detail": "job guard"}
+{"ts": "2026-12-28T18:33:16+05:30", "date": "2026-12-28", "run": "52300126451", "episode": "", "step": "Post Run actions/checkout@v4", "outcome": "success", "seconds": 1.0, "detail": "job guard"}
+{"ts": "2026-12-28T18:33:16+05:30", "date": "2026-12-28", "run": "52300126451", "episode": "", "step": "Complete job", "outcome": "success", "seconds": 0.0, "detail": "job guard"}
+{"ts": "2026-12-28T18:33:16+05:30", "date": "2026-12-28", "run": "52300126451", "episode": "", "step": "Set up job", "outcome": "success", "seconds": 1.0, "detail": "job daily"}
+{"ts": "2026-12-28T18:33:16+05:30", "date": "2026-12-28", "run": "52300126451", "episode": "", "step": "Run actions/checkout@v4", "outcome": "success", "seconds": 8.0, "detail": "job daily"}
+{"ts": "2026-12-28T18:33:16+05:30", "date": "2026-12-28", "run": "52300126451", "episode": "", "step": "Run actions/setup-python@v5", "outcome": "success", "seconds": 0.0, "detail": "job daily"}
+{"ts": "2026-12-28T18:33:16+05:30", "date": "2026-12-28", "run": "52300126451", "episode": "", "step": "Run actions/setup-node@v4", "outcome": "success", "seconds": 1.0, "detail": "job daily"}
+{"ts": "2026-12-28T18:33:16+05:30", "date": "2026-12-28", "run": "52300126451", "episode": "", "step": "Install ffmpeg", "outcome": "success", "seconds": 19.0, "detail": "job daily"}
+{"ts": "2026-12-28T18:33:16+05:30", "date": "2026-12-28", "run": "52300126451", "episode": "", "step": "Cache the Kokoro fallback voice", "outcome": "success", "seconds": 2.0, "detail": "job daily"}
+{"ts": "2026-12-28T18:33:16+05:30", "date": "2026-12-28", "run": "52300126451", "episode": "", "step": "Install the Kokoro fallback voice", "outcome": "success", "seconds": 123.0, "detail": "job daily"}
