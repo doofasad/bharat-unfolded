@@ -1,0 +1,320 @@
+{
+ "slug": "70-costa-concordia-disaster",
+ "written_at": "2026-12-28T11:44:35+05:30",
+ "row": {
+  "slug": "70-costa-concordia-disaster",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "transport",
+  "title": "Costa Concordia disaster | Bharat Unfolded #Shorts",
+  "title_main": "Costa Concordia disaster",
+  "title_sub": "Transport, 2013",
+  "angle": "32 people are known to have died, and 64 others were injured.",
+  "stamp": "",
+  "added_by": "fuel",
+  "added_on": "2026-12-28",
+  "change_before": "The search for the two still missing bodies continued after the ship was righted on 17 September 2013.",
+  "change_after": "32 people are known to have died, and 64 others were injured.",
+  "change_duration": "2013 to 2014, 1 years"
+ },
+ "facts": [
+  {
+   "claim": "The search for the two still missing bodies continued after the ship was righted on 17 September 2013.",
+   "value": "17",
+   "unit": "",
+   "short": "",
+   "src1_url": "https://www.bbc.co.uk/news/world-europe-24444071",
+   "src1_publisher": "BBC News",
+   "src1_quote": "",
+   "src2_url": "https://www.telegraph.co.uk/news/worldnews/europe/italy/11017198/Costa-Concordia-divers-find-human-skull.html",
+   "src2_publisher": "The Telegraph",
+   "src2_quote": "",
+   "event_year": 2013,
+   "src1_tier": "secondary",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "32 people are known to have died, and 64 others were injured.",
+   "value": "32",
+   "unit": " people",
+   "short": "",
+   "src1_url": "https://www.bbc.co.uk/news/world-europe-24733882",
+   "src1_publisher": "BBC News",
+   "src1_quote": "",
+   "src2_url": "https://www.independent.co.uk/news/world/europe/costa-concordia-captain-francesco-schettino-fled-packed-ship-court-told-8994017.html",
+   "src2_publisher": "The Independent",
+   "src2_quote": "",
+   "event_year": 2014,
+   "src1_tier": "secondary",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Passengers were later advised to put on their life jackets.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "src1_url": "https://www.businessinsider.com/the-song-from-titanic-was-playing-as-the-costa-concordia-went-down-2012-1",
+   "src1_publisher": "Business Insider",
+   "src1_quote": "",
+   "src2_url": "https://www.bbc.co.uk/news/world-europe-24733882",
+   "src2_publisher": "BBC News",
+   "src2_quote": "",
+   "event_year": 1997,
+   "src1_tier": "secondary",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "On 8 October 2013, the family of missing crew member Russel Rebello was informed that a body believed to be his had been found near the third deck at the stern of the ship.",
+   "value": "8",
+   "unit": "",
+   "short": "",
+   "src1_url": "https://www.bbc.co.uk/news/world-europe-24444071",
+   "src1_publisher": "BBC News",
+   "src1_quote": "",
+   "src2_url": "https://www.telegraph.co.uk/news/worldnews/europe/italy/11017198/Costa-Concordia-divers-find-human-skull.html",
+   "src2_publisher": "The Telegraph",
+   "src2_quote": "",
+   "event_year": 2013,
+   "src1_tier": "secondary",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Costa Concordia s funnel was cut off in December, and the salvage companies were in the process of building the underwater support structure by mid-January 2013.",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "src1_url": "https://www.bbc.co.uk/news/world-europe-24733882",
+   "src1_publisher": "BBC News",
+   "src1_quote": "",
+   "src2_url": "https://www.independent.co.uk/news/world/europe/costa-concordia-captain-francesco-schettino-fled-packed-ship-court-told-8994017.html",
+   "src2_publisher": "The Independent",
+   "src2_quote": "",
+   "event_year": 2013,
+   "src1_tier": "secondary",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "On 1 February 2014 a Spanish diver working on the Costa Concordia wreck died after cutting his leg on a sheet of metal.",
+   "value": "1",
+   "unit": "",
+   "short": "",
+   "src1_url": "https://www.bbc.co.uk/news/world-europe-24733882",
+   "src1_publisher": "BBC News",
+   "src1_quote": "",
+   "src2_url": "https://www.businessinsider.com/the-song-from-titanic-was-playing-as-the-costa-concordia-went-down-2012-1",
+   "src2_publisher": "Business Insider",
+   "src2_quote": "",
+   "event_year": 2014,
+   "src1_tier": "secondary",
+   "src2_tier": "secondary"
+  }
+ ],
+ "photos": [
+  {
+   "file": "costa_concordia_disaster_1.png",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Costa_Concordia_map_13-1-2012_(en)_recoloured.png",
+   "author": "File:Costa Concordia map 13-1-2012 (en).png: Original work: ",
+   "licence": "CC BY-SA 3.0",
+   "subject": "Timeline map of the Costa Concordia disaster.",
+   "publisher": "",
+   "policy_url": ""
+  },
+  {
+   "file": "costa_concordia_disaster_2.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Costa_Concordia_parbuckling_07.jpg",
+   "author": "Rvongher",
+   "licence": "CC BY-SA 3.0",
+   "subject": "The operation continue but very slow... only less 2 degrees per hour",
+   "publisher": "",
+   "policy_url": ""
+  },
+  {
+   "file": "costa_concordia_disaster_3.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Costa_Concordia_parbuckling_09.jpg",
+   "author": "Rvongher",
+   "licence": "CC BY-SA 3.0",
+   "subject": "Sponsons are ready to fill with sea water, 24 degrees are almost reached",
+   "publisher": "",
+   "policy_url": ""
+  }
+ ],
+ "register": {
+  "slug": "70-costa-concordia-disaster",
+  "title": "Costa Concordia disaster",
+  "aliases": "Costa Concordia disaster",
+  "subject_type": "transport"
+ },
+ "media": {
+  "assets": {
+   "videos": [],
+   "photos": [
+    {
+     "kind": "photo",
+     "file": "costa_concordia_disaster_1.png",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:Costa_Concordia_map_13-1-2012_(en)_recoloured.png",
+     "author": "File:Costa Concordia map 13-1-2012 (en).png: Original work: ",
+     "licence": "CC BY-SA 3.0",
+     "subject": "Timeline map of the Costa Concordia disaster.",
+     "publisher": "",
+     "policy_url": ""
+    },
+    {
+     "kind": "photo",
+     "file": "costa_concordia_disaster_2.jpg",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:Costa_Concordia_parbuckling_07.jpg",
+     "author": "Rvongher",
+     "licence": "CC BY-SA 3.0",
+     "subject": "The operation continue but very slow... only less 2 degrees per hour",
+     "publisher": "",
+     "policy_url": ""
+    },
+    {
+     "kind": "photo",
+     "file": "costa_concordia_disaster_3.jpg",
+     "commons_page": "https://commons.wikimedia.org/wiki/File:Costa_Concordia_parbuckling_09.jpg",
+     "author": "Rvongher",
+     "licence": "CC BY-SA 3.0",
+     "subject": "Sponsons are ready to fill with sea water, 24 degrees are almost reached",
+     "publisher": "",
+     "policy_url": ""
+    }
+   ],
+   "illustrations": []
+  },
+  "trail": [
+   {
+    "provider": "photo",
+    "title": "File:Costa-concordia-route2.png",
+    "refused": "885x636 is too small to fill a vertical frame (needs 1080 on the short side)"
+   },
+   {
+    "provider": "photo",
+    "title": "File:Costa-cordia-last-journey.png",
+    "refused": "1454x804 is too small to fill a vertical frame (needs 1080 on the short side)"
+   },
+   {
+    "provider": "photo",
+    "title": "File:Costa-cordia-route-map.png",
+    "refused": "850x625 is too small to fill a vertical frame (needs 1080 on the short side)"
+   },
+   {
+    "provider": "photo",
+    "title": "File:Costa-concordia-routes.png",
+    "refused": "350x248 is too small to fill a vertical frame (needs 1080 on the short side)"
+   },
+   {
+    "provider": "photo",
+    "title": "File:Costa_Concordia_map_13-1-2012_(en)_recoloured.png",
+    "licence": "CC BY-SA 3.0"
+   },
+   {
+    "provider": "photo",
+    "title": "File:Location_of_Costa_Concordia_cruise-ship_disaster_(13-1-2012)-2.png",
+    "refused": "978x797 is too small to fill a vertical frame (needs 1080 on the short side)"
+   },
+   {
+    "provider": "photo",
+    "title": "File:Costa_Concordia_parbuckling_07.jpg",
+    "licence": "CC BY-SA 3.0"
+   },
+   {
+    "provider": "photo",
+    "title": "File:Costa_Concordia_parbuckling_09.jpg",
+    "licence": "CC BY-SA 3.0"
+   }
+  ],
+  "count": 3
+ },
+ "arc": {
+  "cause": {
+   "claim": "On 23 July 2014, Costa Concordia began her final journey to the Port of Genoa.",
+   "year": 2014,
+   "year_derived": false,
+   "toll": 0,
+   "extent": "",
+   "class": null,
+   "magnitude": "",
+   "sources": [
+    {
+     "url": "https://www.telegraph.co.uk/news/worldnews/europe/italy/11017198/Costa-Concordia-divers-find-human-skull.html",
+     "publisher": "The Telegraph",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://time.com/3554633/costa-concordia-ship-wreckage/",
+     "publisher": "Time",
+     "tier": "secondary"
+    }
+   ]
+  },
+  "before": {
+   "claim": "The search for the two still missing bodies continued after the ship was righted on 17 September 2013.",
+   "year": 2013,
+   "year_derived": false,
+   "toll": 0,
+   "extent": "",
+   "class": null,
+   "magnitude": "",
+   "sources": [
+    {
+     "url": "https://www.bbc.co.uk/news/world-europe-24444071",
+     "publisher": "BBC News",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.telegraph.co.uk/news/worldnews/europe/italy/11017198/Costa-Concordia-divers-find-human-skull.html",
+     "publisher": "The Telegraph",
+     "tier": "secondary"
+    }
+   ]
+  },
+  "consequence": {
+   "claim": "32 people are known to have died, and 64 others were injured.",
+   "year": 2014,
+   "year_derived": true,
+   "toll": 32,
+   "extent": "",
+   "class": "lives lost",
+   "magnitude": "32",
+   "sources": [
+    {
+     "url": "https://www.bbc.co.uk/news/world-europe-24733882",
+     "publisher": "BBC News",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.independent.co.uk/news/world/europe/costa-concordia-captain-francesco-schettino-fled-packed-ship-court-told-8994017.html",
+     "publisher": "The Independent",
+     "tier": "secondary"
+    }
+   ]
+  },
+  "duration": "2013 to 2014, 1 years",
+  "y0": 2013,
+  "y1": 2014
+ },
+ "proposed": {
+  "slug": "costa-concordia-close-passage-2012",
+  "subject": "Costa Concordia grounding on the Scole rocks off Giglio Island, 13 January 2012",
+  "cause": "On the night of 13 January 2012 the master took Costa Concordia on a salute passage about half a mile off Giglio at about 16 knots, on an inappropriate 1:100,000 chart, and turned so late and so wide that the ship struck the Scole rocks at 21:45.",
+  "consequence": "The hull was breached, the ship blacked out and grounded heeled off Giglio Island, killing 32 people and injuring 157 of the 4,229 aboard - a total loss of the ship.",
+  "cause_year": 2012,
+  "consequence_year": 2012,
+  "primary_source": "Ministry of Infrastructure and Transport (Italy), Marine Casualties Investigative Body, report on the safety technical investigation into the Costa Concordia marine casualty of 13 January 2012 (2013): the master planned an unsafe night passage close to shore at high speed, 32 dead or missing, 157 injured, total loss of the ship.",
+  "commons_note": "Wikimedia Commons holds many photographs of the actual wreck at Giglio at least 1,080px on the short side under free licences, including 'Costa-Concordia-with-caissons-july-2013.JPG' at 2,667x1,575 (CC BY-SA 3.0), 'Costa-Concordia-Isola-del-Giglio-2013-2.JPG' at 4,000x2,248 (CC BY-SA 3.0), and 'Costa Concordia 5.jpg' aground in June 2012 at 3,264x2,448 (CC BY-SA 3.0).",
+  "conflict": true
+ },
+ "title_authoritative": false,
+ "angle_authoritative": false,
+ "article": {
+  "title": "Costa Concordia disaster",
+  "url": "https://en.wikipedia.org/wiki/Costa_Concordia_disaster",
+  "revid": 1392640052,
+  "subject": "Costa Concordia disaster | Bharat Unfolded #Shorts",
+  "resolved_from": "Costa Concordia grounding on the Scole rocks off Giglio Island",
+  "page_candidates": [
+   "Costa Concordia disaster",
+   "Isola del Giglio"
+  ]
+ },
+ "gate_spec_version": "2026-12-24.1"
+}

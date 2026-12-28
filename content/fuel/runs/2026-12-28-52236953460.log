@@ -1,0 +1,95 @@
+fuel: gate spec 2026-12-24.1 (published)
+fuel: 3 seed(s) in the buffer, target 30, target writer pr
+candidate: Grenfell Tower fire, North Kensington, London, 14 June 2017
+  resolved: 'Grenfell Tower fire, North Kensington, London, 14 June 2017' -> 'Grenfell Tower fire'
+  article: Grenfell Tower fire (266 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  targeted search found a second publisher for 50: London Evening Standard
+  targeted search found a second publisher for 80: Curtin Law School
+  Grenfell Tower fire: 11 references checked, 132 facts carried by a primary or two independent publishers, 15 dated event(s) on one readable source
+  the sources do not carry the proposed cause; the sourced arc is used instead
+  CAUSE: The fire started in the early hours of Wednesday 14 June 2017 at around 00:50 BST (UTC+1), when a fridge-freezer caught fire in flat 16, on the fourth floor. [2017]
+  CONSEQUENCE: The fire caused 72 deaths, including one who died in the hospital a day later and another who died in January 2018. [2018, toll 72, extent -]
+SEED PREFLIGHT: PASS (3 photograph(s), 5 source(s) checked)
+  WROTE 69-grenfell-tower-fire -> /home/runner/work/bharat-unfolded/bharat-unfolded/content/seeds/fuel/69-grenfell-tower-fire.json + /home/runner/work/bharat-unfolded/bharat-unfolded/content/topics/69-grenfell-tower-fire.json
+candidate: Lac-Mégantic rail disaster, Quebec, 6 July 2013
+  resolved: 'Lac-Mégantic rail disaster, Quebec, 6 July 2013' -> 'Lac-Mégantic rail disaster'
+  article: Lac-Mégantic rail disaster (125 references)
+  commons: 2 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 2 usable asset(s) after every provider; the bar is 3
+candidate: Sinking of the ferry MS Estonia in the Baltic Sea, 28 September 1994
+  resolved: 'Sinking of the ferry MS Estonia in the Baltic Sea, 28 September 1994' -> 'Sinking of MS Estonia'
+  article: Sinking of MS Estonia (31 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  targeted search found a second publisher for 138: We Are The Mighty
+  Sinking of MS Estonia: 12 references checked, 18 facts carried by a primary or two independent publishers, 5 dated event(s) on one readable source
+  DISCARD: cause follows consequence: the only physical act the article dates is in 2023, after the consequence in 1912
+candidate: Vajont Dam landslide and flood, Italy, 9 October 1963
+  resolved: 'Vajont Dam landslide and flood, Italy, 9 October 1963' -> 'Vajont Dam'
+  article: Vajont Dam (27 references)
+  commons: 2 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 2 usable asset(s) after every provider; the bar is 3
+candidate: St. Francis Dam failure, San Francisquito Canyon, 12 March 1928
+  resolved: 'St. Francis Dam failure, San Francisquito Canyon, 12 March 1928' -> 'Engineering failures in the U.S.'
+  DISCARD: only 5 references on the article
+candidate: Texas City disaster: SS Grandcamp ammonium nitrate explosion, 16 April 1947
+  resolved: 'Texas City disaster: SS Grandcamp ammonium nitrate explosion, 16 April 1947' -> 'Texas City disaster'
+  article: Texas City disaster (9 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  targeted search found a second publisher for 405: Hammond USA
+  targeted search found a second publisher for 405: Hammond USA
+  Texas City disaster: 9 references checked, 5 facts carried by a primary or two independent publishers, 1 dated event(s) on one readable source
+  DISCARD: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+candidate: Tenerife Los Rodeos runway collision of KLM 4805 and Pan Am 1736, 27 March 1977
+  resolved: 'Tenerife Los Rodeos runway collision of KLM 4805 and Pan Am 1736, 27 March 1977' -> 'Tenerife airport disaster'
+  article: Tenerife airport disaster (50 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Tenerife airport disaster: 11 references checked, 34 facts carried by a primary or two independent publishers, 1 dated event(s) on one readable source
+  DISCARD: no plausible cause: every dated act before the consequence in 2007 is an administrative act (opening, renaming, sale or staffing), not the act that produced the consequence
+candidate: Costa Concordia grounding on the Scole rocks off Giglio Island, 13 January 2012
+  resolved: 'Costa Concordia grounding on the Scole rocks off Giglio Island, 13 January 2012' -> 'Costa Concordia disaster'
+  article: Costa Concordia disaster (160 references)
+  commons: 3 usable photograph(s), 0 video, 2 API call(s)
+  Costa Concordia disaster: 12 references checked, 49 facts carried by a primary or two independent publishers, 0 dated event(s) on one readable source
+  the sources do not carry the proposed cause; the sourced arc is used instead
+  CAUSE: On 23 July 2014, Costa Concordia began her final journey to the Port of Genoa. [2014]
+  CONSEQUENCE: 32 people are known to have died, and 64 others were injured. [2014, toll 32, extent -]
+SEED PREFLIGHT: PASS (3 photograph(s), 5 source(s) checked)
+  WROTE 70-costa-concordia-disaster -> /home/runner/work/bharat-unfolded/bharat-unfolded/content/seeds/fuel/70-costa-concordia-disaster.json + /home/runner/work/bharat-unfolded/bharat-unfolded/content/topics/70-costa-concordia-disaster.json
+candidate: 2022 Morbi bridge collapse
+  resolved: '2022 Morbi bridge collapse' -> '2022 Morbi bridge collapse'
+  article: 2022 Morbi bridge collapse (35 references)
+  commons: 1 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 1 usable asset(s) after every provider; the bar is 3
+candidate: 1979 Machchhu dam failure
+  resolved: '1979 Machchhu dam failure' -> '1979 Machchhu dam failure'
+  article: 1979 Machchhu dam failure (6 references)
+  commons: 1 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 1 usable asset(s) after every provider; the bar is 3
+candidate: 2004 Kumbakonam School fire
+  resolved: '2004 Kumbakonam School fire' -> '2004 Kumbakonam School fire'
+  article: 2004 Kumbakonam School fire (4 references)
+  commons: 2 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 2 usable asset(s) after every provider; the bar is 3
+candidate: Kamala Mills fire
+  resolved: 'Kamala Mills fire' -> 'Kamala Mills fire'
+  article: Kamala Mills fire (41 references)
+  commons: 0 usable photograph(s), 0 video, 2 API call(s)
+  DISCARD: only 0 usable asset(s) after every provider; the bar is 3
+candidate: 2018 Varanasi flyover collapse
+  resolved: '2018 Varanasi flyover collapse' -> '2018 Varanasi flyover collapse'
+  DISCARD: only 4 references on the article
+fuel: wrote 2, discarded 11
+fuel: rejected this run:
+  - Lac-Mégantic rail disaster, Quebec, 6 July 2013: only 2 usable asset(s) after every provider; the bar is 3
+  - Sinking of the ferry MS Estonia in the Baltic Sea, 28 September 1994: cause follows consequence: the only physical act the article dates is in 2023, after the consequence in 1912
+  - Vajont Dam landslide and flood, Italy, 9 October 1963: only 2 usable asset(s) after every provider; the bar is 3
+  - St. Francis Dam failure, San Francisquito Canyon, 12 March 1928: only 5 references on the article
+  - Texas City disaster: SS Grandcamp ammonium nitrate explosion, 16 April 1947: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place)
+  - Tenerife Los Rodeos runway collision of KLM 4805 and Pan Am 1736, 27 March 1977: no plausible cause: every dated act before the consequence in 2007 is an administrative act (opening, renaming, sale or staffing), not the a
+  - 2022 Morbi bridge collapse: only 1 usable asset(s) after every provider; the bar is 3
+  - 1979 Machchhu dam failure: only 1 usable asset(s) after every provider; the bar is 3
+  - 2004 Kumbakonam School fire: only 2 usable asset(s) after every provider; the bar is 3
+  - Kamala Mills fire: only 0 usable asset(s) after every provider; the bar is 3
+  - 2018 Varanasi flyover collapse: only 4 references on the article
+fuel: top reason: only N usable asset(s) after every provider; the bar is N (6)
