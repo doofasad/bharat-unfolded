@@ -40,7 +40,10 @@ MAGNITUDE_EN = ("hundred", "thousand", "lakh", "lakhs", "crore", "crores", "mill
 # seed 27 (Mumbai Coastal Road) was thrown out three drafts in a row on 12 Dec 2026 for saying
 # अरब सागर, and the whole 16:00 slot drafted nothing.
 MAGNITUDE_PROPER = ("अरब सागर", "अरब महासागर", "अरब देश", "अरब अमीरात")
-NUM = re.compile(r"\d+(?:[.,]\d+)?")
+# A figure is one token, grouped thousands and decimal tail included: "2,963.66" is one number, not
+# 2,963 and 66. Split, it counted twice against the two-measurement ceiling and a writer that typed it
+# without the comma was refused as carrying an unverified number.
+NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 # A year is a date, not a measurement: the number ceiling on 22 Dec 2026 counts what a line measures
 # and leaves dates out of it. Referenced by check_lines since then but never defined, which stayed
 # invisible while the scripts carried their numbers in words; the first script with digits in it
