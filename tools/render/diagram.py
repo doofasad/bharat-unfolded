@@ -26,6 +26,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H = 1080, 1920
 SS = 2
 CONTENT_TOP, CONTENT_BOT = 230, 980          # a card lives here; the caption band starts at 1000
+# The label sits at the top of the card and the credit at the bottom, and both are drawn after
+# the mechanism. A mechanism therefore draws between these two lines, not between
+# CONTENT_TOP and CONTENT_BOT, or its own geometry lands under the licence line.
+CARD_TOP, CARD_BOT = CONTENT_TOP + 72, CONTENT_BOT - 104
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FONT = os.path.join(ROOT, "assets", "fonts", "NotoSans-Bold.ttf")
 
@@ -196,7 +200,7 @@ def _d_lift(c, spec, t, dur):
     S = STYLES[c.style]
     st = spec["stations"]
     src = spec["source_elev"]
-    top, bot = CONTENT_TOP + 120, CONTENT_BOT - 60
+    top, bot = CARD_TOP + 120, CARD_BOT - 60
     x0, x1 = 190, W - 190
     span = max(1e-6, (st[-1]["elev"] - src))
     ey = lambda e: bot - (bot - top) * (e - src) / span
@@ -213,6 +217,7 @@ def _d_lift(c, spec, t, dur):
     c.line([(60, bot), (W - 60, bot)], S["mute"], width=3)
     c.text(x0 - 70, bot + 44, spec.get("source_label", "RIVER"), 30, S["mute"], anchor="lm")
 
+    names = []
     for i, s in enumerate(st):
         a = _out(_seg(t, 0.35 + i * 0.5, 0.8 + i * 0.5))
         if a <= 0:
@@ -222,15 +227,19 @@ def _d_lift(c, spec, t, dur):
         c.rect([px - 24, py - 24, px + 24, py + 24], fill=S["ground"], outline=S["ink"],
                width=4, rot=-2.0 if c.style == "paper_collage" else 0)
         c.ellipse(px, py, 9, fill=S["accent"])
-        c.text(px, py - 56, s.get("label", "STAGE %d" % (i + 1)), 34, S["ink"])
-        if s.get("elev_label"):
-            c.text(px, py + 58, s["elev_label"], 28, S["mute"])
+        names.append((px, py, s.get("label", "STAGE %d" % (i + 1)), s.get("elev_label")))
         # the lift: water leaves this station and arrives higher up the route, never lower
         ga = _out(_seg(t, 0.6 + i * 0.5, 1.15 + i * 0.5))
         if ga > 0 and i + 1 < n:
             nx, ny = pt[i + 1]
             mx, my = (px + nx) / 2.0, (py + ny) / 2.0
             c.arrow(px + 34, py - 34, mx + 34 * ga, my - 34 * ga, S["accent"], width=6)
+    # the names last: the lift arrows leave each station heading uphill and would otherwise cross
+    # the station's own label
+    for px, py, name, elev in names:
+        _padded(c, px, py - 56, name, 34, S["ink"])
+        if elev:
+            c.text(px, py + 58, elev, 28, S["mute"])
     oa = _out(_seg(t, 0.5 + n * 0.5, 1.0 + n * 0.5))
     if oa > 0:
         c.text(pt[-1][0] + 46, pt[-1][1] - 60, spec.get("outfall_label", "UPLAND"), 30, S["accent"], anchor="lm")
@@ -249,7 +258,7 @@ def _d_bore(c, spec, t, dur):
     S = STYLES[c.style]
     left = spec["advance_from"] == "left"
     x_in, x_far = (200, W - 200) if left else (W - 200, 200)
-    base, crown = CONTENT_BOT - 60, CONTENT_TOP + 120
+    base, crown = CARD_BOT - 60, CARD_TOP + 120
     mid = (base + crown) / 2.0
     prog = _inout(_seg(t, 0.25, 0.85))
     head = x_in + (x_far - x_in) * prog
@@ -296,8 +305,8 @@ def _d_speed(c, spec, t, dur):
     l, r = spec["left"], spec["right"]
     lv, rv = float(l["value"]), float(r["value"])
     mx = max(lv, rv)
-    base = CONTENT_BOT - 120
-    full = 620.0
+    base = CARD_BOT - 120
+    full = base - CARD_TOP - 90          # the tall bar stops under the label, not through it
     for i, (d, v) in enumerate(((l, lv), (r, rv))):
         x = 220 if i == 0 else 620
         g = _out(_seg(t, 0.25 + i * 0.25, 0.95 + i * 0.25))
@@ -331,7 +340,7 @@ def _d_arch(c, spec, t, dur):
     n = int(spec.get("segments", 6))
     span, rise = float(spec["span"]), float(spec["rise"])
     cx = W / 2.0
-    spring = CONTENT_BOT - 90
+    spring = CARD_BOT - 90
     crown_y = spec["crown_y"]
     half = span / 2.0
     k = (spring - crown_y) / (half ** 2) if half else 1.0
@@ -388,12 +397,13 @@ def _d_rise(c, spec, t, dur):
     S = STYLES[c.style]
     st = spec["stages"]
     final = float(spec["final_m"])
-    base = CONTENT_BOT - 100
-    top_y = base - 560
+    base = CARD_BOT - 100
+    top_y = CARD_TOP + 80                # the dam's crown stays clear of the label
+    tall = base - top_y
     dam_x = 760
     water = {"blueprint": (30, 88, 142), "paper_collage": (206, 196, 178),
              "glow_vector": (22, 30, 44)}[c.style]
-    lvl_y = lambda m: base - 560 * (float(m) / final)
+    lvl_y = lambda m: base - tall * (float(m) / final)
 
     # the dam: a section, wider at the base, drawn to the height it actually holds
     c.poly([(dam_x, top_y), (dam_x + 62, top_y), (dam_x + 104, base), (dam_x, base)],
@@ -445,8 +455,8 @@ def _d_corrosion(c, spec, t, dur):
     """
     S = STYLES[c.style]
     years = float(spec["years"])
-    base = CONTENT_BOT - 90
-    top = CONTENT_TOP + 120
+    base = CARD_BOT - 190              # room for the name and the note above the credit strip
+    top = CARD_TOP + 120
     h = base - top
     g = _out(_seg(t, 0.2, 0.85))
 
@@ -507,8 +517,8 @@ def _d_collapse(c, spec, t, dur):
     failing = str(spec.get("failing") or "")
     # the whole composition lives in the band above the caption area (230..1000), centred,
     # with the credit given air above the ground line instead of sitting on it
-    base = CONTENT_BOT - 130
-    deck_y = CONTENT_TOP + 220
+    base = CARD_BOT - 130
+    deck_y = CARD_TOP + 220
     left, right = 120, W - 120
     span = (right - left) / float(max(1, piers - 1))
     bad = int(failing.strip()) - 1 if failing.strip().isdigit() else piers // 2
@@ -583,16 +593,54 @@ def validate(spec):
     return err
 
 
+def _wrap(c, text, size, maxw):
+    """Greedy wrap at a size, so a long label becomes two readable lines instead of one cut one."""
+    out, line = [], ""
+    for w in text.split():
+        trial = (line + " " + w).strip()
+        if line and c.measure(trial, size) > maxw:
+            out.append(line); line = w
+        else:
+            line = trial
+    if line:
+        out.append(line)
+    return out
+
+
+def _padded(c, x, y, s, size, colour):
+    """Text with the ground behind it, for a label that sits on top of the drawing's own lines."""
+    S = STYLES[c.style]
+    w = c.measure(s, size)
+    box = [x - w / 2 - 12, y - size * 0.66, x + w / 2 + 12, y + size * 0.66]
+    c.rect(box, fill=S["ground"], outline=None)
+    # the glow layer is composited last, so an arrow drawn into it would print straight over the
+    # name that sits in front of it: the pad has to clear both layers, not just the base image
+    u = getattr(c, "u", 1)
+    c.gd.rectangle([box[0] * u, box[1] * u, box[2] * u, box[3] * u], fill=(0, 0, 0, 0))
+    c.text(x, y, s, size, colour)
+
+
 def _footer(c, spec):
     """The label above and the credit below, drawn once for every card rather than per mechanism."""
     S = STYLES[c.style]
     u = getattr(c, "u", 1)
     label = str(spec.get("label") or "")
+    # The label wraps before it shrinks: three of the seven mechanisms were drawing a sentence that
+    # ran off the right edge at the smallest size, and half a label is worse than two short lines.
     size = 58
-    while size > 34 and c.measure(label, size) > (W - 200) * u:
+    lines = _wrap(c, label, size, (W - 200) * u)
+    while len(lines) > 2 and size > 36:
         size -= 4
-    c.rect([60, CONTENT_TOP + 2, W - 60, CONTENT_TOP + 66], fill=S["ground"], outline=None)
-    c.text(100, CONTENT_TOP + 30, label, size, S["ink"], anchor="lm")
+        lines = _wrap(c, label, size, (W - 200) * u)
+    if len(lines) > 1:
+        size = min(size, 46)
+        lines = _wrap(c, label, size, (W - 200) * u)[:2]
+        c.rect([60, CONTENT_TOP - 34, W - 60, CONTENT_TOP + 74], fill=S["ground"], outline=None)
+        for k, ln in enumerate(lines):
+            c.text(100, CONTENT_TOP + 4 + k * 46, ln, size, S["ink"], anchor="lm")
+    else:
+        c.rect([60, CONTENT_TOP + 2, W - 60, CONTENT_TOP + 66], fill=S["ground"], outline=None)
+        c.text(100, CONTENT_TOP + 30, lines[0], size, S["ink"], anchor="lm")
     credit = "Illustration, not a photograph \u00b7 " + str(spec.get("credit") or "")
     maxw = (W - 200) * u
     words, line, lines = credit.split(), "", []
