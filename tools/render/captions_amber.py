@@ -159,7 +159,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("voice"); ap.add_argument("picture"); ap.add_argument("out")
     ap.add_argument("--model", default="tiny.en")
-    ap.add_argument("--max-words", type=int, default=4)
+    ap.add_argument("--max-words", type=int, default=5)
     ap.add_argument("--script", default=None, help="known script text; timings stay measured, wording comes from the script")
     ap.add_argument("--scrim", default=os.path.join(os.path.dirname(__file__), "scrim.png"))
     ap.add_argument("--durs", default=None, help="line durations; used when the aligner cannot run")
@@ -172,7 +172,7 @@ if __name__ == "__main__":
         if a.script:
             words = snap_to_script(words, a.script)
     json.dump(words, open(a.out + ".words.json", "w"), indent=1)
-    lines = lines_from_words(words, a.max_words)
+    lines = lines_from_words(words, a.max_words, 24)
     ass = a.out + ".ass"
     build_ass(lines, ass)
     render(a.picture, ass, a.out, a.scrim)
