@@ -70,19 +70,34 @@ def snap_to_script(words, script_path):
                 out.append({"start": t, "end": t, "text": want[j1 + k]})
     return out
 
-def lines_from_words(words, max_words=4, max_chars=22):
+# a word that cannot stand at the end of a line: it belongs with what follows it
+WEAK_TAIL = {"a", "an", "the", "and", "of", "to", "in", "on", "by", "at", "for", "is", "was",
+             "his", "her", "its", "with", "that", "he", "she", "it", "as", "but", "or", "from"}
+
+def lines_from_words(words, max_words=5, max_chars=24):
+    """Caption lines of at most max_words words that never end on a word which cannot stand
+    alone: when a line is full, a trailing article or preposition goes to the next line with
+    the word after it. A sentence end closes a line, so two sentences do not share a caption.
+    Five words at 24 characters keeps the longest line inside the 928 px safe width at 72 px."""
     lines, cur = [], []
     for w in words:
         cand = cur + [w]
         if len(cand) > max_words or len(" ".join(x["text"] for x in cand)) > max_chars:
+            carry = []
+            while len(cur) > 1 and cur[-1]["text"].strip(".,!?;:\"'").lower() in WEAK_TAIL:
+                carry.insert(0, cur.pop())
             if cur:
                 lines.append(cur)
-            cur = [w]
+            cur = carry + [w]
         else:
             cur = cand
+        if w["text"][-1:] in ".!?":
+            lines.append(cur)
+            cur = []
     if cur:
         lines.append(cur)
-    return lines
+    return [l for l in lines if l]
+
 
 def build_ass(lines, path, w=1080, h=1920, fontsize=72, margin_v=755):
     # 755 puts a 72px caption line inside the channel's caption band (y 1000 to 1165), which is
@@ -146,7 +161,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("voice"); ap.add_argument("picture"); ap.add_argument("out")
     ap.add_argument("--model", default="tiny.en")
-    ap.add_argument("--max-words", type=int, default=4)
+    ap.add_argument("--max-words", type=int, default=5)
     ap.add_argument("--script", default=None, help="known script text; timings stay measured, wording comes from the script")
     ap.add_argument("--scrim", default=os.path.join(os.path.dirname(__file__), "scrim.png"))
     ap.add_argument("--durs", default=None, help="line durations; used when the aligner cannot run")
@@ -159,7 +174,7 @@ if __name__ == "__main__":
         if a.script:
             words = snap_to_script(words, a.script)
     json.dump(words, open(a.out + ".words.json", "w"), indent=1)
-    lines = lines_from_words(words, a.max_words)
+    lines = lines_from_words(words, a.max_words, 24)
     ass = a.out + ".ass"
     build_ass(lines, ass)
     render(a.picture, ass, a.out, a.scrim)
