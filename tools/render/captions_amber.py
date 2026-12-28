@@ -70,36 +70,23 @@ def snap_to_script(words, script_path):
                 out.append({"start": t, "end": t, "text": want[j1 + k]})
     return out
 
-# a word that cannot stand at the end of a line: it belongs with what follows it
-WEAK_TAIL = {"a", "an", "the", "and", "of", "to", "in", "on", "by", "at", "for", "is", "was",
-             "his", "her", "its", "with", "that", "he", "she", "it", "as", "but", "or", "from"}
-
-def lines_from_words(words, max_words=5, max_chars=24):
-    """Caption lines of at most max_words words, closed at a sentence end, and never ending on
-    a word that cannot stand alone: when a line is full, any trailing article or preposition
-    goes to the next line with the word that follows it. Five words at 24 characters keeps a
-    line inside the 928 px safe width at 72 px."""
+def lines_from_words(words, max_words=4, max_chars=22):
     lines, cur = [], []
     for w in words:
         cand = cur + [w]
         if len(cand) > max_words or len(" ".join(x["text"] for x in cand)) > max_chars:
-            carry = []
-            while len(cur) > 1 and cur[-1]["text"].strip(".,!?;:\"'").lower() in WEAK_TAIL:
-                carry.insert(0, cur.pop())
             if cur:
                 lines.append(cur)
-            cur = carry + [w]
+            cur = [w]
         else:
             cur = cand
-        # a sentence ends a caption; the next sentence does not share its line
-        if w["text"][-1:] in ".!?":
-            lines.append(cur)
-            cur = []
     if cur:
         lines.append(cur)
-    return [l for l in lines if l]
+    return lines
 
-def build_ass(lines, path, w=1080, h=1920, fontsize=72):
+def build_ass(lines, path, w=1080, h=1920, fontsize=72, margin_v=755):
+    # 755 puts a 72px caption line inside the channel's caption band (y 1000 to 1165), which is
+    # clear of the Shorts buttons and title in the bottom 220 pixels of the frame.
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
@@ -109,7 +96,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,DejaVu Sans,{fontsize},{WHITE},&H000000FF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,2,60,60,360,1
+Style: Cap,DejaVu Sans,{fontsize},{WHITE},&H000000FF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,2,60,60,{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -159,7 +146,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("voice"); ap.add_argument("picture"); ap.add_argument("out")
     ap.add_argument("--model", default="tiny.en")
-    ap.add_argument("--max-words", type=int, default=5)
+    ap.add_argument("--max-words", type=int, default=4)
     ap.add_argument("--script", default=None, help="known script text; timings stay measured, wording comes from the script")
     ap.add_argument("--scrim", default=os.path.join(os.path.dirname(__file__), "scrim.png"))
     ap.add_argument("--durs", default=None, help="line durations; used when the aligner cannot run")
@@ -172,7 +159,7 @@ if __name__ == "__main__":
         if a.script:
             words = snap_to_script(words, a.script)
     json.dump(words, open(a.out + ".words.json", "w"), indent=1)
-    lines = lines_from_words(words, a.max_words, 24)
+    lines = lines_from_words(words, a.max_words)
     ass = a.out + ".ass"
     build_ass(lines, ass)
     render(a.picture, ass, a.out, a.scrim)
