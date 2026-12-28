@@ -983,5 +983,21 @@
    "blocked_at": "2026-12-27T19:50:58+05:30",
    "blocked_stage": "reviewed"
   }
- ]
+ ],
+ "post_order": {
+  "rule": "English episodes run first and continuously. Any episode with a non-English script runs as one consecutive block, after the current English run, never interleaved with it.",
+  "why": "A stranger landing on the channel saw two different channels in the last week of December 2026: Brihadeeswara (23 Dec), Sardar Sarovar (25 Dec) and Kaleshwaram (26 Dec) in Hindi were interleaved with the English episodes (milkmaid 21 Dec, mould 22 Dec, pump handle 24 Dec). The order was chronological because the picker takes the next reviewed episode; it was not a decision anyone made. The owner's rule is that already-produced episodes are not held, so they still run - as a block, so the channel reads as one channel.",
+  "state_at_2026-12-28": {
+   "non_english_rows_not_posted": 26,
+   "archived_pre_pivot": 22,
+   "live_but_blocked": {
+    "12-tehri-dam": "photo too small (800x600)",
+    "29-aditya-l1": "the finished file runs 102.1 s; the band is 30 to 55 s",
+    "38-pir-panjal-tunnel": "a border covers 35% of an edge",
+    "45-living-root-bridges": "Hindi script; the channel is English only since 20 Dec 2026"
+   },
+   "block": [],
+   "note": "The block is empty: there is no non-English episode that can post today. The three that interleaved were the last of them, and the four that remain are blocked on content, so the interleave cannot recur unless one of those four is fixed. If one is, it joins the block and runs consecutively, not in the next free slot."
+  }
+ }
 }

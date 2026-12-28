@@ -7,7 +7,8 @@
   "licence": "CC0",
   "attribution": "Vijaya nanthini (CC0), Wikimedia Commons",
   "downloaded_at": "2026-12-08T14:23:22Z",
-  "sha256": "0cd425f035f78fa66d494c2b061785e5f67ccc06255eb19350a4987019d9e913"
+  "sha256": "0cd425f035f78fa66d494c2b061785e5f67ccc06255eb19350a4987019d9e913",
+  "subject": "Indian Railways New Pamban Bridge View"
  },
  {
   "file": "new_bridge_2024.jpg",
@@ -17,7 +18,8 @@
   "licence": "CC0",
   "attribution": "Vijaya nanthini (CC0), Wikimedia Commons",
   "downloaded_at": "2026-12-08T14:23:25Z",
-  "sha256": "52df9fb5d1060f57aec550177bee9f1519bb09bab9c6c507c8d365b617751d1a"
+  "sha256": "52df9fb5d1060f57aec550177bee9f1519bb09bab9c6c507c8d365b617751d1a",
+  "subject": "New Pamban Bridge Rameswaram 2024"
  },
  {
   "file": "old_bridge_remains.jpg",
@@ -27,7 +29,8 @@
   "licence": "CC0",
   "attribution": "Historical Trains (CC0), Wikimedia Commons",
   "downloaded_at": "2026-12-08T14:23:28Z",
-  "sha256": "8ffba7b3c0ce781d4a4ac1a9b6b6bd1810aaa4f062aaf31fe08646f5a0b05acd"
+  "sha256": "8ffba7b3c0ce781d4a4ac1a9b6b6bd1810aaa4f062aaf31fe08646f5a0b05acd",
+  "subject": "Old Pamban bridge remains"
  },
  {
   "file": "old_bridge_panorama.jpg",
@@ -37,7 +40,8 @@
   "licence": "CC BY-SA 2.0",
   "attribution": "Ashwin Kumar from Bangalore, India (CC BY-SA 2.0), Wikimedia Commons",
   "downloaded_at": "2026-12-08T14:23:31Z",
-  "sha256": "0a7246bfb8f274e227c345a5bc641d9717468613991c17139f7be9b8cea32130"
+  "sha256": "0a7246bfb8f274e227c345a5bc641d9717468613991c17139f7be9b8cea32130",
+  "subject": "Pamban Rail Bridge (11875904863)"
  },
  {
   "file": "pib_both_bridges_towers.jpg",
@@ -50,7 +54,8 @@
   "attribution": "फ़ोटो: PIB, भारत सरकार",
   "downloaded_at": "2026-12-08T15:27:43.034348+00:00",
   "sha256": "a3472858b4bd70e2e2ad27c0ae8a4c80b55e20ea035902e51445ac9796e5a9c0",
-  "note": "New bridge lift towers with old bridge truss, no people. Chosen frame has no political persons; ceremony shots from the same album deliberately excluded."
+  "note": "New bridge lift towers with old bridge truss, no people. Chosen frame has no political persons; ceremony shots from the same album deliberately excluded.",
+  "subject": "pib both bridges towers"
  },
  {
   "file": "pib_ship_oldbridge.jpg",
@@ -63,7 +68,8 @@
   "attribution": "फ़ोटो: PIB, भारत सरकार",
   "downloaded_at": "2026-12-08T15:27:43.034348+00:00",
   "sha256": "a97e4d633860036166f1fda88aac8550e1b81bd7c4e48cdac584dd206feeda56",
-  "note": "Aerial of ship passing the old bridge span. Chosen frame has no political persons; ceremony shots from the same album deliberately excluded."
+  "note": "Aerial of ship passing the old bridge span. Chosen frame has no political persons; ceremony shots from the same album deliberately excluded.",
+  "subject": "pib ship oldbridge"
  },
  {
   "file": "pib_both_bridges_train.jpg",
@@ -76,6 +82,7 @@
   "attribution": "फ़ोटो: PIB, भारत सरकार",
   "downloaded_at": "2026-12-08T15:27:43.034348+00:00",
   "sha256": "8b45673e3fbf97f6caabfaea0175a32db0b13e6bf34883989e5bc83494756101",
-  "note": "Both bridges with a train on the new bridge, no people. Chosen frame has no political persons; ceremony shots from the same album deliberately excluded."
+  "note": "Both bridges with a train on the new bridge, no people. Chosen frame has no political persons; ceremony shots from the same album deliberately excluded.",
+  "subject": "pib both bridges train"
  }
 ]

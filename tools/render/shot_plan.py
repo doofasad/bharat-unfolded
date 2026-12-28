@@ -64,7 +64,14 @@ def cause_object(hook, seed=None):
 
 
 def _haystack(photo):
-    return ("%s %s" % (photo.get("file") or "", photo.get("page") or "")).replace("_", " ").lower()
+    """What a photograph says about itself: its subject tag first, then the file and page names.
+
+    The tag is the one the photo pass wrote when it found the file (or the backfill took from the
+    Commons page title). A tagged row is the signal this check wants; the names are the fallback for
+    a sheet written before the tag existed.
+    """
+    return ("%s %s %s" % (photo.get("subject") or "", photo.get("file") or "",
+                          photo.get("page") or "")).replace("_", " ").lower()
 
 
 def matches(photo, obj):
@@ -107,6 +114,15 @@ def plan(ep_dir):
     script = json.load(open(os.path.join(ep_dir, "script.json"), encoding="utf-8"))
     lines = [x.get("text", "") if isinstance(x, dict) else str(x) for x in script]
     photos = [p for p in (meta.get("photos") or []) if p.get("file")]
+    # a subject tag from the photo sheet, when the episode has one, beats a filename
+    try:
+        sheet = json.load(open(os.path.join(ep_dir, "photos_licences.json"), encoding="utf-8"))
+        tags = {r.get("file"): r.get("subject") for r in sheet if r.get("file") and r.get("subject")}
+        for p in photos:
+            if tags.get(p.get("file")):
+                p["subject"] = tags[p["file"]]
+    except (OSError, ValueError):
+        pass
     obj = cause_object(lines[0] if lines else "", meta)
     if obj and not any(matches(p, obj) for p in photos):
         # the hook gave nothing the photographs recognise (an older Hindi script, or a hook whose

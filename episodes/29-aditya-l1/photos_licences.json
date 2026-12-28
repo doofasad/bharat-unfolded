@@ -7,7 +7,8 @@
   "licence": "GODL-India",
   "attribution": "Indian Space Research Organisation (GODL-India), Wikimedia Commons",
   "downloaded_at": "2026-12-12T14:31:04Z",
-  "sha256": "f8519c770f003d53ef4e86f16029ca592a772220a6765cee57e2d358b25fc348"
+  "sha256": "f8519c770f003d53ef4e86f16029ca592a772220a6765cee57e2d358b25fc348",
+  "subject": "Aditya-L1"
  },
  {
   "file": "aditya_l1_black.jpg",
@@ -17,7 +18,8 @@
   "licence": "GODL-India",
   "attribution": "ISRO (GODL-India), Wikimedia Commons",
   "downloaded_at": "2026-12-12T14:31:07Z",
-  "sha256": "f70d21e6871082babc66236371e7b099f96a99786dcedeced26c5f1d13b0387b"
+  "sha256": "f70d21e6871082babc66236371e7b099f96a99786dcedeced26c5f1d13b0387b",
+  "subject": "Aditya-L1 black"
  },
  {
   "file": "aditya_l1_logo.png",
@@ -27,7 +29,8 @@
   "licence": "GODL-India",
   "attribution": "Indian Space Research Organisation (GODL-India), Wikimedia Commons",
   "downloaded_at": "2026-12-12T14:31:20Z",
-  "sha256": "25a88a163e33ba89612cead324532124ac1e51099ea7ce1437a94fbc6737de99"
+  "sha256": "25a88a163e33ba89612cead324532124ac1e51099ea7ce1437a94fbc6737de99",
+  "subject": "Aditya-L1 logo"
  },
  {
   "file": "aditya_l1_spacecraft.jpg",
@@ -37,6 +40,7 @@
   "licence": "GODL-India",
   "attribution": "Indian Space Research Organisation (GODL-India), Wikimedia Commons",
   "downloaded_at": "2026-12-12T14:31:23Z",
-  "sha256": "3c49ff733e4e2757359efb95c18d0b16bd6f5e22ec92732aad3edb9a062a5ee0"
+  "sha256": "3c49ff733e4e2757359efb95c18d0b16bd6f5e22ec92732aad3edb9a062a5ee0",
+  "subject": "Aditya-L1 spacecraft"
  }
 ]

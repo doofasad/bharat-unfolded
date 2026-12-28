@@ -7,17 +7,19 @@
   "licence": "CC BY-SA 4.0",
   "attribution": "Vikramjit Kakati (CC BY-SA 4.0), Wikimedia Commons",
   "downloaded_at": "2026-12-11T04:02:59Z",
-  "sha256": "ecffb2d477b3db9ac01e36fcfd1e71bb7643e45900980ed764a0fe834bd35fba"
+  "sha256": "ecffb2d477b3db9ac01e36fcfd1e71bb7643e45900980ed764a0fe834bd35fba",
+  "subject": "Bogibeel Bridge"
  },
  {
   "file": "the_river_brahmaputra_as_seen_from_the_b.jpg",
   "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/The_river_Brahmaputra_as_seen_from_the_Bogibeel_bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "commons_page": "https://commons.wikimedia.org/wiki/File:The_river_Brahmaputra_as_seen_from_the_Bogibeel_bridge.jpg",
-  "creator": "\u0985\u09a8\u09be\u09ae\u09bf\u0995\u09be(\u099a\u09c1\u09ae\u09c1) \u09ac\u09a1\u09bc\u09be",
+  "creator": "অনামিকা(চুমু) বড়া",
   "licence": "CC BY-SA 4.0",
-  "attribution": "\u0985\u09a8\u09be\u09ae\u09bf\u0995\u09be(\u099a\u09c1\u09ae\u09c1) \u09ac\u09a1\u09bc\u09be (CC BY-SA 4.0), Wikimedia Commons",
+  "attribution": "অনামিকা(চুমু) বড়া (CC BY-SA 4.0), Wikimedia Commons",
   "downloaded_at": "2026-12-11T04:03:02Z",
-  "sha256": "8ce908c3c5626043241e1172ab22154c6c57e88ba3502a72f158393978fe2148"
+  "sha256": "8ce908c3c5626043241e1172ab22154c6c57e88ba3502a72f158393978fe2148",
+  "subject": "The river Brahmaputra as seen from the Bogibeel bridge"
  },
  {
   "file": "bogibeel.jpg",
@@ -27,6 +29,7 @@
   "licence": "CC BY-SA 4.0",
   "attribution": "Trideep Dutta Photography (CC BY-SA 4.0), Wikimedia Commons",
   "downloaded_at": "2026-12-11T04:03:16Z",
-  "sha256": "7306577516c446da46553285c5dbea9fd9728f412b9aaac23eeea196be879fa6"
+  "sha256": "7306577516c446da46553285c5dbea9fd9728f412b9aaac23eeea196be879fa6",
+  "subject": "BOGIBEEL"
  }
 ]
