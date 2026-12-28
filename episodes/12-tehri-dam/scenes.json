@@ -1,0 +1,106 @@
+[
+ {
+  "photo": "heart_of_india_tehri_dam.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Sachinbauriyan (CC BY 4.0)"
+ },
+ {
+  "photo": "power_house_of_tehri_dam.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Haccom (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)"
+ },
+ {
+  "photo": "heart_of_india_tehri_dam.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "Photo: Sachinbauriyan (CC BY 4.0)"
+ },
+ {
+  "photo": "power_house_of_tehri_dam.jpg",
+  "kb": {
+   "z0": 1.0,
+   "z1": 1.18,
+   "fx": 0.5,
+   "fy": 0.5,
+   "tx": 0.5,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Haccom (CC BY-SA 4.0)"
+ },
+ {
+  "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
+  "kb": {
+   "z0": 1.18,
+   "z1": 1.02,
+   "fx": 0.4,
+   "fy": 0.5,
+   "tx": 0.62,
+   "ty": 0.5
+  },
+  "dim": 45,
+  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)"
+ },
+ {
+  "photo": "heart_of_india_tehri_dam.jpg",
+  "kb": {
+   "z0": 1.02,
+   "z1": 1.16,
+   "fx": 0.62,
+   "fy": 0.48,
+   "tx": 0.38,
+   "ty": 0.52
+  },
+  "dim": 45,
+  "credit": "Photo: Sachinbauriyan (CC BY 4.0)"
+ },
+ {
+  "photo": "power_house_of_tehri_dam.jpg",
+  "kb": {
+   "z0": 1.14,
+   "z1": 1.02,
+   "fx": 0.5,
+   "fy": 0.42,
+   "tx": 0.5,
+   "ty": 0.56
+  },
+  "dim": 45,
+  "credit": "Photo: Haccom (CC BY-SA 4.0)"
+ }
+]
