@@ -23,6 +23,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FONT = os.path.join(ROOT, "assets", "fonts", "NotoSans-Bold.ttf")
+FONT_DEV = os.path.join(ROOT, "assets", "fonts", "NotoSansDevanagari-Bold.ttf")
 
 W, H = 1080, 1920
 Y = 1080                  # the caption's centre line, engine_geometry.CAPTION_Y
@@ -31,8 +32,16 @@ TAIL = 0.30               # the last word holds this long before the scene cuts
 MIN_WORD = 0.18           # no word flashes for less than this
 
 
-def font(size):
-    return ImageFont.truetype(FONT, int(size))
+def _devanagari(text):
+    return any("\u0900" <= ch <= "\u097f" or ch in "\u200c\u200d" for ch in (text or ""))
+
+
+def font(size, text=""):
+    """The face the word needs. A Devanagari word in the Latin face draws as empty boxes: the
+    caption layer has to pick its own font, because the channel still renders older Hindi
+    episodes even though new scripts are English only."""
+    path = FONT_DEV if _devanagari(text) and os.path.exists(FONT_DEV) else FONT
+    return ImageFont.truetype(path, int(size))
 
 
 def timings(words, dur):
@@ -82,7 +91,7 @@ def draw(img, words, dur, t, size_px=72, y=Y, k=1.0, seg=None):
         return img
     pop = 0.94 + 0.06 * min(1.0, max(0.0, (t - born) / 0.10))
     size = int(size_px * k * pop)
-    f = font(size)
+    f = font(size, word)
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dd = ImageDraw.Draw(ov)
     probe = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
@@ -93,7 +102,7 @@ def draw(img, words, dur, t, size_px=72, y=Y, k=1.0, seg=None):
     if box_w > max_w:                         # one very long word: shrink it rather than run off
         while size > 40 and box_w > max_w:
             size -= 4
-            f = font(size)
+            f = font(size, word)
             tw = probe.textlength(word, font=f)
             pad_x, pad_y = int(size * 0.30), int(size * 0.20)
             box_w, box_h = tw + 2 * pad_x, size + 2 * pad_y
@@ -122,6 +131,8 @@ def selftest():
     check("past the end the last word still shows", current("a b c".split(), 1.5, 9.0)[0] == "c")
     im = Image.new("RGB", (W, H), (40, 40, 40))
     out = draw(im, "bridge".split(), 2.0, 0.4)
+    dev = draw(Image.new("RGB", (W, H), (40, 40, 40)), ["सड़क".strip()], 2.0, 0.4)
+    check("a Devanagari word draws too", dev.size == (W, H))
     check("drawing returns a frame of the same size", out.size == (W, H))
     px = out.load()
     box_hit = any(sum(px[x, Y][:3]) < 90 for x in range(0, W, 7))

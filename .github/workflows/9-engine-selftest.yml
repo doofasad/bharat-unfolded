@@ -31,3 +31,5 @@ jobs:
         run: python3 tools/render/captions.py --selftest
       - name: Prove the caption timing falls back when the aligner is not there
         run: python3 tools/render/align.py --selftest
+      - name: Prove the annotation layer labels only what the line already says
+        run: python3 tools/render/annotate.py --selftest

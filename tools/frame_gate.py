@@ -25,6 +25,9 @@ f = os.path.join(d, "final.mp4")
 tmp = tempfile.mkdtemp(prefix="fg_")
 subprocess.run(["ffmpeg","-y","-v","error","-i",f,"-vf",f"fps={FPS},scale=270:480",os.path.join(tmp,"%05d.png")], check=True)
 frames = sorted(os.listdir(tmp))
+H2 = 480        # the sampled frame's height (the gate works on 270x480)
+
+
 def gray(p): return np.asarray(Image.open(os.path.join(tmp,p)).convert("L"), dtype=np.float32)
 G = [gray(p) for p in frames]
 means = np.array([g.mean() for g in G])
@@ -85,6 +88,28 @@ for i, sc in enumerate(SC):
             if float(np.median(bandstd[sl])) < 10: ok("subtitle band low legibility contrast")
         if is_anim and energy_top < 0.30:
             weak(f"animated overlay shows no motion (energy {energy_top:.2f})")
+    # The annotation layer is a promise the director makes in scenes.json. This checks the frame
+    # keeps it: an amber mark where one was asked for, and none of it down in the caption band
+    # where it would collide with the words.
+    ann = sc.get("annotation") or {}
+    if ann and not sc.get("end_card"):
+        wants_amber = bool(ann.get("ring") or ann.get("arrow"))
+        amber_pic = amber_cap = 0
+        for j in range(i0, min(i1, i0 + 3)):
+            fp = os.path.join(tmp, "%05d.png" % j)
+            if not os.path.exists(fp):
+                continue
+            a = np.asarray(Image.open(fp).convert("RGB"), dtype=np.int16)
+            r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+            mask = (r > 190) & (g > 110) & (g < 215) & (b < 90)
+            amber_pic += int(mask[int(200 / 1920 * H2):int(1000 / 1920 * H2)].sum())
+            amber_cap += int(mask[int(1000 / 1920 * H2):int(1170 / 1920 * H2)].sum())
+        if wants_amber and amber_pic < 40:
+            weak("annotation declared but not on the frame")
+        elif wants_amber:
+            ok("annotation on the frame")
+        if amber_cap > 60:
+            weak("annotation runs into the caption band")
     level = "WEAK" if "WEAK" in marks else ("OK" if marks else "STRONG")
     if level == "WEAK": any_weak = True
     rows.append((i, D[i], level, "; ".join(reasons) or "-"))
