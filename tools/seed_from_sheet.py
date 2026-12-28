@@ -138,6 +138,23 @@ def write_xlsx():
     print("wrote", XLSX)
 
 
+def packet_changed(directory):
+    """True when the compiled packet's facts differ from the copy in the episode folder."""
+    slug = os.path.basename(directory)
+    packet = os.path.join(TOPICS, slug + ".json")
+    meta = os.path.join(directory, "meta.json")
+    if not (os.path.exists(packet) and os.path.exists(meta)):
+        return True
+    try:
+        with open(packet, encoding="utf-8") as fh:
+            p = json.load(fh).get("facts") or []
+        with open(meta, encoding="utf-8") as fh:
+            m = json.load(fh).get("facts") or []
+    except ValueError:
+        return True
+    return p != m
+
+
 def eligible_slugs():
     """Every row the compiler may compile.
 
@@ -156,9 +173,13 @@ def eligible_slugs():
             out.add(os.path.basename(e["dir"]))
         elif e["status"] == "blocked" and (
                 str(e.get("reason", "")).startswith("Seed cannot compile")
-                or e.get("blocked_stage") == "proposed"):
-            # Blocked at the seed stage: the sheet is what was wrong, so correcting the sheet is the
-            # only way back, and the compiler has to be allowed to look at it again.
+                or e.get("blocked_stage") in ("proposed", "sources", "reviewed")):
+            # Blocked at the seed or source stage: the sheet or the packet is what was wrong, so
+            # correcting it is the only way back and the compiler has to look again. A row blocked
+            # on its sources comes back when its packet changes; if nothing changed the check runs
+            # again, finds the same fault, and blocks it again, which costs one local compile.
+            if e.get("blocked_stage") in ("sources", "reviewed") and not packet_changed(e["dir"]):
+                continue
             out.add(os.path.basename(e["dir"]))
     return out
 
@@ -313,6 +334,19 @@ def main():
         try:
             import episode_state
             import refusals
+            # The episode folder keeps its own copy of the facts, and a copy is a second opinion
+            # waiting to disagree. It is refreshed from the packet that just compiled.
+            mpath = os.path.join("episodes", slug, "meta.json")
+            if os.path.exists(mpath):
+                try:
+                    with open(mpath, encoding="utf-8") as fh:
+                        m = json.load(fh)
+                    m["facts"] = seed["facts"]
+                    with open(mpath, "w", encoding="utf-8") as fh:
+                        json.dump(m, fh, ensure_ascii=False, indent=1)
+                        fh.write("\n")
+                except ValueError:
+                    pass
             row = episode_state.find(episode_state.read(), 'episodes/' + slug)
             if row and row.get('status') == 'blocked':
                 episode_state.unblock('episodes/' + slug,

@@ -1,8 +1,43 @@
 {
+ "30-ins-vikrant": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 0",
+  "at most one fact may be a bare measurement or an administrative fact, has 3"
+ ],
  "32-navi-mumbai-airport": [
   "missing required change_before",
   "missing required change_after",
   "missing required change_duration",
+  "at most one fact may be a bare measurement or an administrative fact, has 3"
+ ],
+ "39-bandra-worli-sea-link": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 0",
+  "at most one fact may be a bare measurement or an administrative fact, has 3"
+ ],
+ "40-kailasa-temple-ellora": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 0",
+  "at most one fact may be a bare measurement or an administrative fact, has 3"
+ ],
+ "41-iron-pillar-delhi": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 0",
+  "at most one fact may be a bare measurement or an administrative fact, has 3"
+ ],
+ "44-lonar-crater-lake": [
+  "missing required change_before",
+  "missing required change_after",
+  "missing required change_duration",
+  "needs at least two facts about people, labour, cost or consequence, has 0",
   "at most one fact may be a bare measurement or an administrative fact, has 3"
  ],
  "46-dholavira-reservoirs": [
@@ -11,6 +46,9 @@
   "missing required change_duration",
   "needs at least two facts about people, labour, cost or consequence, has 0",
   "at most one fact may be a bare measurement or an administrative fact, has 3"
+ ],
+ "50-mangalyaan": [
+  "at most one fact may be a bare measurement or an administrative fact, has 4"
  ],
  "51-kochi-metro": [
   "missing required change_before",
