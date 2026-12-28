@@ -35,6 +35,13 @@ jobs:
         run: python3 -m pip install --quiet pillow
       - name: Prove the caption layer draws one word at a time in a black box
         run: python3 tools/render/captions.py --selftest
+      - name: Prove the posting window is 17:00 to 19:00 IST and nothing else
+        # The owner's 29 Dec 2026 rule: post as soon as a video is ready, but only inside the
+        # window. One definition in tools/post_window.py, used by the post run, the watchdog and
+        # the probe; this proves the boundaries without waiting for a clock.
+        run: python3 tools/post_window.py --selftest
+      - name: Prove the declared fires sit inside that window
+        run: python3 tools/slot_health_selftest.py
       - name: Prove the caption split never strands a word on a line edge
         # "who lived / there lost their homes" reads as if the sentence starts at "there". The
         # splitter now chooses its breaks so no word that attaches to its neighbour sits at the

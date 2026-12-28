@@ -329,8 +329,9 @@ def in_flight(repo):
 
 def cmd_dispatch_check():
     hhmm = now().strftime("%H%M")
-    if not ("1800" <= hhmm <= "2130"):
-        print("outside the posting window (%s IST)" % hhmm)
+    import post_window
+    if not post_window.is_open():
+        print("outside the posting window (%s IST, %s)" % (hhmm, post_window.bounds()))
         return 3
     if os.path.exists(os.path.join(ROOT, "content", "HOLD")):
         print("content/HOLD is set")

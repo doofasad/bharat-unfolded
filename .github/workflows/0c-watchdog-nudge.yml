@@ -46,7 +46,7 @@ jobs:
           rc=$?
           hhmm=$(TZ=Asia/Kolkata date +%H%M)
           { echo "dispatch-check exit $rc"; echo "clock $hhmm IST"; } >> "$GITHUB_STEP_SUMMARY"
-          if [ "$hhmm" -ge 1800 ] && [ "$hhmm" -le 2130 ]; then
+          if python3 tools/post_window.py check; then
             if [ "$rc" -eq 0 ]; then echo "dispatch=post" >> "$GITHUB_OUTPUT";
             else echo "dispatch=none" >> "$GITHUB_OUTPUT"; fi
           else
