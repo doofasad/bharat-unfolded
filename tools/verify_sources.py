@@ -255,6 +255,19 @@ def main():
     allow_blocked = "--allow-blocked" in sys.argv
     meta = json.load(open(os.path.join(folder, "meta.json"), encoding="utf-8"))
     slug = os.path.basename(os.path.normpath(folder))
+    # One source of truth. The compiled packet is what the gate built and what the writer reads, so
+    # it is what this check verifies. The facts copied into the episode folder are a leftover: on
+    # 28 Dec a rebuilt packet was checked against December's copy and blocked on five old facts.
+    packet = os.path.join("content", "topics", slug + ".json")
+    if os.path.exists(packet):
+        try:
+            with open(packet, encoding="utf-8") as fh:
+                compiled = json.load(fh)
+            if compiled.get("facts"):
+                meta["facts"] = compiled["facts"]
+                print("FACTS: the compiled packet, %d fact(s)" % len(compiled["facts"]))
+        except ValueError:
+            pass
     hand = hand_checked(slug)
 
     stale = gate_spec.stale(meta, SPEC)

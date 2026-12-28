@@ -1,88 +1,133 @@
 {
- "checked_at": "2026-12-11T15:33:43Z",
+ "checked_at": "2026-12-28T13:05:03Z",
+ "spec_version": "2026-12-24.1",
  "facts": [
   {
-   "claim": "With a height of 260.5 m (855 ft), it is the tallest dam in India and the 13th-tallest dam in the world.",
+   "claim": "Sunderlal Bahuguna led the people's movement against the Tehri dam from the 1980s until 2004.",
+   "value": "",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://indianexpress.com/article/india/gandhian-pioneer-sunderlal-bahuguna-chipko-movement-7325081/",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "The Indian Express",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "over the decades, his name became closely associated with environmental issues — in particular, the chipko movement and "
+     ]
+    },
+    {
+     "url": "https://india.mongabay.com/2021/05/obituary-sunderlal-bahuguna-end-of-an-era-for-indian-environmentalism/",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "Mongabay India",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "noted gandhian sunderlal bahuguna, known for leading chipko in the 1970s and the anti-tehri dam movement in the 1990s, b"
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "The reservoir drowned Old Tehri Town and fully affected 24 villages, displacing the families who lived there.",
+   "value": "24",
+   "status": "corroborated",
+   "path": "one_quote_plus_unreadable",
+   "why": "carried by a quote from Wikipedia, Tehri Dam; THDC India answered HTTP None and was not read",
+   "checks": [
+    {
+     "url": "https://www.thdc.co.in/sites/default/files/2022-09/rehab-tehri.pdf",
+     "outcome": "unreadable",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "THDC India",
+     "detail": "the publisher did not answer and the page was not read (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.; again with a browser header: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl)",
+     "code": null,
+     "date": "2026-12-28",
+     "checked": "unreadable"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "Wikipedia, Tehri Dam",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "the protest was against the displacement of town inhabitants and environmental consequences to the weak ecosystem."
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "The cost rose from Rs 2,963.66 crore to an approved Rs 8,392.45 crore, nearly three times the original budget.",
+   "value": "8,392.45",
+   "status": "corroborated",
+   "path": "one_quote_plus_unreadable",
+   "why": "carried by a quote from Business Standard; THDC India answered HTTP None and was not read",
+   "checks": [
+    {
+     "url": "https://www.business-standard.com/article/economy-policy/govt-clears-revised-cost-of-tehri-stage-i-project-110102000207_1.html",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "Business Standard",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "the decision to revise the cost of the project to rs 8,392.45 crore, against the original cost of rs 2,963.66 crore in m"
+     ]
+    },
+    {
+     "url": "https://thdc.co.in/sites/default/files/operational-performance%20/TEHRI_HPP_FEB2026.pdf",
+     "outcome": "unreadable",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "THDC India",
+     "detail": "the publisher did not answer and the page was not read (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.; again with a browser header: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl)",
+     "code": null,
+     "date": "2026-12-28",
+     "checked": "unreadable"
+    }
+   ]
+  },
+  {
+   "claim": "At 260.5 metres it is the tallest dam in India.",
    "value": "260.5",
    "status": "corroborated",
+   "path": "one_quote_plus_unreadable",
+   "why": "carried by a quote from Wikipedia, Tehri Dam; THDC India answered HTTP None and was not read",
    "checks": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "outcome": "corroborated",
-     "detail": "quote found"
-    },
-    {
-     "url": "https://www.uttarakhandirrigation.com/tehri-dam-project",
-     "outcome": "corroborated",
-     "detail": "found: 260.5, 260.5 m"
-    }
-   ]
-  },
-  {
-   "claim": "The dam's 1,000 MW variable-speed pumped-storage scheme is nearing completion.",
-   "value": "1,000",
-   "status": "corroborated",
-   "checks": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "outcome": "corroborated",
-     "detail": "quote found"
-    },
     {
      "url": "https://www.thdc.co.in/en/projects/hydro/tehri-dam-HPP-stage-I",
-     "outcome": "corroborated",
-     "detail": "found: 1,000, 1000, 1,000 mw"
-    }
-   ]
-  },
-  {
-   "claim": "== Technical description == Tehri Dam is a 260.5-metre-high (855 ft) rock and earth-fill embankment dam.",
-   "value": "855",
-   "status": "corroborated",
-   "checks": [
+     "outcome": "unreadable",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "THDC India",
+     "detail": "the publisher did not answer and the page was not read (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.; again with a browser header: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl)",
+     "code": null,
+     "date": "2026-12-28",
+     "checked": "unreadable"
+    },
     {
      "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
      "outcome": "corroborated",
-     "detail": "quote not found but figure is: 855 ft, 855"
-    },
-    {
-     "url": "https://thdc.co.in/sites/default/files/employee-login/O%26M_Manual_TehriDam.pdf",
-     "outcome": "corroborated",
-     "detail": "found: 855"
-    }
-   ]
-  },
-  {
-   "claim": "The Tehri Dam and the Tehri Pumped Storage Hydroelectric Power Plant are part of the Tehri Hydropower Complex, which also includes the 400 MW Koteshwar Dam.",
-   "value": "400",
-   "status": "corroborated",
-   "checks": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "outcome": "corroborated",
-     "detail": "quote found"
-    },
-    {
-     "url": "https://www.uttarakhandirrigation.com/tehri-dam-project",
-     "outcome": "corroborated",
-     "detail": "found: 400 mw, 400"
-    }
-   ]
-  },
-  {
-   "claim": "The Tehri pumped storage plant (4 × 250 MW) has variable-speed features that can optimize the round-trip efficiency under varying water levels in its reservoirs.",
-   "value": "250",
-   "status": "corroborated",
-   "checks": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "outcome": "corroborated",
-     "detail": "quote found"
-    },
-    {
-     "url": "https://thdc.co.in/sites/default/files/employee-login/O%26M_Manual_TehriDam.pdf",
-     "outcome": "corroborated",
-     "detail": "found: 250"
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "Wikipedia, Tehri Dam",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "tehri dam is a 260.5-metre-high (855 ft) rock and earth-fill embankment dam."
+     ]
     }
    ]
   }

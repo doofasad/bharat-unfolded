@@ -4,92 +4,74 @@
  "format": "E",
  "facts": [
   {
-   "claim": "With a height of 260.5 m (855 ft), it is the tallest dam in India and the 13th-tallest dam in the world.",
-   "value": "260.5",
-   "unit": "m",
-   "short": "",
+   "claim": "Sunderlal Bahuguna led the people's movement against the Tehri dam from the 1980s until 2004.",
+   "value": "",
+   "unit": "",
+   "short": "Bahuguna's two decades",
    "sources": [
     {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "publisher": "Wikipedia",
-     "quote": "With a height of 260.5 m (855 ft), it is the tallest dam in India and the 13th-tallest dam in the world."
+     "url": "https://indianexpress.com/article/india/gandhian-pioneer-sunderlal-bahuguna-chipko-movement-7325081/",
+     "publisher": "The Indian Express",
+     "quote": "Over the decades, his name became closely associated with environmental issues — in particular, the Chipko movement and protests against the building of the Tehri dam from the 1980s to 2004."
     },
     {
-     "url": "https://www.uttarakhandirrigation.com/tehri-dam-project",
-     "publisher": "uttarakhandirrigation.com",
-     "quote": ""
+     "url": "https://india.mongabay.com/2021/05/obituary-sunderlal-bahuguna-end-of-an-era-for-indian-environmentalism/",
+     "publisher": "Mongabay India",
+     "quote": "Noted Gandhian Sunderlal Bahuguna, known for leading Chipko in the 1970s and the anti-Tehri dam Movement in the 1990s, breathed his last on May 21, 2021."
     }
    ]
   },
   {
-   "claim": "The dam's 1,000 MW variable-speed pumped-storage scheme is nearing completion.",
-   "value": "1,000",
-   "unit": "MW",
-   "short": "",
+   "claim": "The reservoir drowned Old Tehri Town and fully affected 24 villages, displacing the families who lived there.",
+   "value": "24",
+   "unit": "villages",
+   "short": "a town went under",
    "sources": [
     {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "publisher": "Wikipedia",
-     "quote": "The dam's 1,000 MW variable-speed pumped-storage scheme is nearing completion."
+     "url": "https://www.thdc.co.in/sites/default/files/2022-09/rehab-tehri.pdf",
+     "publisher": "THDC India",
+     "quote": "Due to the submergence caused by the reservoir, Old Tehri Town and 24 villages were fully affected, while another 88 villages were partially affected."
     },
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "publisher": "Wikipedia, Tehri Dam",
+     "quote": "The protest was against the displacement of town inhabitants and environmental consequences to the weak ecosystem."
+    }
+   ]
+  },
+  {
+   "claim": "The cost rose from Rs 2,963.66 crore to an approved Rs 8,392.45 crore, nearly three times the original budget.",
+   "value": "8,392.45",
+   "unit": "crore rupees",
+   "short": "the price nearly tripled",
+   "sources": [
+    {
+     "url": "https://www.business-standard.com/article/economy-policy/govt-clears-revised-cost-of-tehri-stage-i-project-110102000207_1.html",
+     "publisher": "Business Standard",
+     "quote": "The decision to revise the cost of the project to Rs 8,392.45 crore, against the original cost of Rs 2,963.66 crore in March 1994, was taken here by the Cabinet Committee on Economic Affairs (CCEA)."
+    },
+    {
+     "url": "https://thdc.co.in/sites/default/files/operational-performance%20/TEHRI_HPP_FEB2026.pdf",
+     "publisher": "THDC India",
+     "quote": "Approved Completion Cost of the Project is ₹8392.45 cr including IDC"
+    }
+   ]
+  },
+  {
+   "claim": "At 260.5 metres it is the tallest dam in India.",
+   "value": "260.5",
+   "unit": "metres",
+   "short": "tallest in India",
+   "sources": [
     {
      "url": "https://www.thdc.co.in/en/projects/hydro/tehri-dam-HPP-stage-I",
-     "publisher": "thdc.co.in",
-     "quote": ""
-    }
-   ]
-  },
-  {
-   "claim": "== Technical description == Tehri Dam is a 260.5-metre-high (855 ft) rock and earth-fill embankment dam.",
-   "value": "855",
-   "unit": "ft",
-   "short": "",
-   "sources": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "publisher": "Wikipedia",
-     "quote": "== Technical description ==\n\nTehri Dam is a 260.5-metre-high (855 ft) rock and earth-fill embankment dam."
+     "publisher": "THDC India",
+     "quote": "Tehri Hydro Power Plant (HPP) is a storage-based hydropower project comprising a 260.5 m high earth and rockfill dam across the River Bhagirathi"
     },
     {
-     "url": "https://thdc.co.in/sites/default/files/employee-login/O%26M_Manual_TehriDam.pdf",
-     "publisher": "thdc.co.in",
-     "quote": ""
-    }
-   ]
-  },
-  {
-   "claim": "The Tehri Dam and the Tehri Pumped Storage Hydroelectric Power Plant are part of the Tehri Hydropower Complex, which also includes the 400 MW Koteshwar Dam.",
-   "value": "400",
-   "unit": "MW",
-   "short": "",
-   "sources": [
-    {
      "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "publisher": "Wikipedia",
-     "quote": "The Tehri Dam and the Tehri Pumped Storage Hydroelectric Power Plant are part of the Tehri Hydropower Complex, which also includes the 400 MW Koteshwar Dam."
-    },
-    {
-     "url": "https://www.uttarakhandirrigation.com/tehri-dam-project",
-     "publisher": "uttarakhandirrigation.com",
-     "quote": ""
-    }
-   ]
-  },
-  {
-   "claim": "The Tehri pumped storage plant (4 × 250 MW) has variable-speed features that can optimize the round-trip efficiency under varying water levels in its reservoirs.",
-   "value": "250",
-   "unit": "MW",
-   "short": "",
-   "sources": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "publisher": "Wikipedia",
-     "quote": "The Tehri pumped storage plant (4 × 250 MW) has variable-speed features that can optimize the round-trip efficiency under varying water levels in its reservoirs."
-    },
-    {
-     "url": "https://thdc.co.in/sites/default/files/employee-login/O%26M_Manual_TehriDam.pdf",
-     "publisher": "thdc.co.in",
-     "quote": ""
+     "publisher": "Wikipedia, Tehri Dam",
+     "quote": "Tehri Dam is a 260.5-metre-high (855 ft) rock and earth-fill embankment dam."
     }
    ]
   }
