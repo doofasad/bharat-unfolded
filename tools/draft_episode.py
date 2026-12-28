@@ -1176,9 +1176,17 @@ def build_scenes(seed, lines, photo_dir=None):
     nums = numeric_facts(seed)
     scenes = []
     keep = narration_indices(lines)          # an end-card line is drawn by the renderer, not as a scene
+    sizes = _photo_sizes(photos, photo_dir)
     for pos, i in enumerate(keep):
         photo = photos[i % len(photos)]
-        scene = {"photo": photo["file"], "kb": KB[i % len(KB)], "dim": seed.get("dim", 45), "credit": credit(photo)}
+        kb = KB[i % len(KB)]
+        # a sub-1080 frame is not pushed in: the upscale shows, and the owner asked for a slower move
+        # or a hold on those rather than a soft frame drifting across the screen
+        if 0 < sizes.get(photo["file"], 0) < HOOK_MIN_SHORT_SIDE:
+            kb = {"z0": 1.0, "z1": 1.0 + (float(kb.get("z1", 1.12)) - 1.0) * 0.35,
+                  "fx": kb.get("fx", 0.5), "fy": kb.get("fy", 0.5),
+                  "tx": kb.get("tx", 0.5), "ty": kb.get("ty", 0.5)}
+        scene = {"photo": photo["file"], "kb": kb, "dim": seed.get("dim", 45), "credit": credit(photo)}
         if photo.get("crop"):
             scene["crop"] = photo["crop"]
         overlay = overlays.get(str(i))
@@ -1202,6 +1210,24 @@ def build_scenes(seed, lines, photo_dir=None):
 
 
 HOOK_MIN_SHORT_SIDE = 1080          # the hook frame is the sharpest thing in the episode
+
+
+def _photo_sizes(photos, photo_dir):
+    """Short side of every photograph, so a soft frame can be held instead of pushed in."""
+    sizes = {}
+    if not photo_dir:
+        return sizes
+    try:
+        from PIL import Image
+    except Exception:
+        return sizes
+    for p in photos:
+        try:
+            with Image.open(os.path.join(photo_dir, p["file"])) as im:
+                sizes[p["file"]] = min(im.size)
+        except Exception:
+            sizes[p["file"]] = 0
+    return sizes
 
 
 def _sharpest_first(photos, photo_dir=None):
