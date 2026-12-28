@@ -42,6 +42,32 @@ def _append_csv(path, row):
                        lineterminator="\n").writerow({k: row.get(k, "") for k in header})
 
 
+def _source_ok(url, publisher, quote):
+    """One source counts only if it is a real page, from a named publisher, quoting the claim."""
+    url = (url or "").strip()
+    publisher = (publisher or "").strip()
+    quote = (quote or "").strip()
+    if not url.startswith("http") or not publisher or len(quote) < 15:
+        return False
+    if "wikipedia.org" in url.lower() or publisher.lower().startswith("wikipedia"):
+        return False
+    return True
+
+
+def fact_sources_ok(f):
+    """A fact row is written only when two independent publishers both quote the claim.
+
+    The article a subject came from is where the story was found, not a source for its
+    facts: a row sourced to an encyclopaedia plus a bare link cannot be checked by anyone
+    downstream, and the gate is right to refuse it.
+    """
+    if not (_source_ok(f.get("src1_url"), f.get("src1_publisher"), f.get("src1_quote"))
+            and _source_ok(f.get("src2_url"), f.get("src2_publisher"), f.get("src2_quote"))):
+        return False
+    return (f["src1_url"].strip() != f["src2_url"].strip()
+            and f["src1_publisher"].strip().lower() != f["src2_publisher"].strip().lower())
+
+
 def write_outbox(root, seed):
     """One portable file per seed, plus a manifest line. Returns the path."""
     os.makedirs(os.path.join(root, OUTBOX), exist_ok=True)
@@ -163,7 +189,9 @@ def apply_seed(root, seed, do_preflight=True):
         if any(e["dir"] == "episodes/" + seed["slug"] for e in q["episodes"]):
             return {"skipped": "the queue already has " + seed["slug"]}
         _append_csv(os.path.join(SEEDS, "episodes.csv"), seed["row"])
-        for f in seed["facts"]:
+        kept = [f for f in seed["facts"] if fact_sources_ok(f)]
+        dropped = [f for f in seed["facts"] if not fact_sources_ok(f)]
+        for f in kept:
             _append_csv(os.path.join(SEEDS, "facts.csv"), dict(f, slug=seed["slug"]))
         for p in seed["photos"]:
             _append_csv(os.path.join(SEEDS, "photos.csv"), dict(p, slug=seed["slug"]))
@@ -173,7 +201,9 @@ def apply_seed(root, seed, do_preflight=True):
         episode_state.save(q)
         compiled, topic = compile_one(root, seed["slug"])
         ok = compiled and (preflight(topic) if do_preflight else True)
-        return {"compiled": compiled, "preflight": ok, "topic": topic}
+        return {"compiled": compiled, "preflight": ok, "topic": topic,
+                "facts_written": len(kept),
+                "facts_dropped": [f.get("claim", "")[:70] for f in dropped]}
     finally:
         os.chdir(cwd)
 
