@@ -55,6 +55,21 @@ jobs:
           if [ "$rc" -eq 75 ]; then echo infrastructure > "$RUNNER_TEMP/gate"; exit "$rc"; fi
           [ "$rc" -eq 0 ] || exit "$rc"
           bash tools/checkpoint.sh "$EP" reviewed
+      - name: Ask the owner, with four buttons
+        # His words, 29 Dec 2026: "I can decide whether to go ahead or not with a script, before
+        # proceeding to sarvam... I can say yes or no or improve or park via telegram". The script
+        # passes review here, so this is the last moment before a credit is spent: the message
+        # carries the script, the subject, the sources, the visuals and what the window means, and
+        # the four buttons are read by the reply poller (no endpoint: it polls Telegram itself).
+        if: success()
+        env:
+          EP: ${{ inputs.episode }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python3 tools/script_approval.py request "$EP" | tee -a "$GITHUB_STEP_SUMMARY"
+          git add content/approvals.json
+          bash tools/persist_git.sh "approval asked: $EP" || true
       - name: Record a block after a content failure
         if: failure()
         env:

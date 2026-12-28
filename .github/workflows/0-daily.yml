@@ -286,8 +286,24 @@ jobs:
           fi
           exit 0
 
-      - name: Voice (Sarvam, one request per line)
+      - name: Owner approval before a credit is spent
+        # Nothing reaches Sarvam without his Yes in Telegram (his words, 29 Dec 2026). No answer
+        # means no post today, which is the point of putting him in the loop: it protects the
+        # credits. The episode keeps its place in the queue and the next window asks again.
+        id: approve
         if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes'
+        run: |
+          set -euo pipefail
+          if python3 tools/script_approval.py approved "${{ steps.pick.outputs.episode }}"; then
+            echo "ok=yes" >> "$GITHUB_OUTPUT"
+            echo "the owner approved this script in Telegram" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ok=no" >> "$GITHUB_OUTPUT"
+            echo "**Waiting for the owner's answer in Telegram.** No credit is spent until he says Yes." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Voice (Sarvam, one request per line)
+        if: steps.pick.outputs.episode != '' && steps.reuse.outputs.used != 'yes' && steps.approve.outputs.ok == 'yes'
         env:
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
           BU_VOICE: ${{ inputs.voice }}

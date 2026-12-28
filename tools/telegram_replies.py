@@ -220,6 +220,22 @@ def dashboard_tap(tok, cb, verb, slug):
     return "unknown button %r" % verb
 
 
+def SA_note(msg):
+    """A note he sends after Improve is the rewrite note, not a command."""
+    try:
+        import script_approval as SA
+    except Exception:
+        return False
+    text = str((msg or {}).get("text") or "").strip()
+    slug = SA.pending_slug()
+    if not text or not slug or SA.state_of(slug) != "improve_requested":
+        return False
+    ok, said = SA.act("improve", slug, note=text)
+    rl.telegram("<b>Improve</b>\n%s" % rl.esc(said))
+    print("improve note for %s: %s" % (slug, said))
+    return True
+
+
 def main():
     if os.path.exists(HOLD):
         return 0
@@ -242,7 +258,14 @@ def main():
             continue
         if cb:
             verb, _, slug = str(cb.get("data") or "").partition(":")
-            if verb in ("credits", "queue", "next", "postnow", "retry", "skip", "logs"):
+            if verb in ("yes", "no", "improve", "park") and slug:
+                import script_approval as SA
+                ok, said = SA.act(verb, slug)
+                answer_callback(tok, cb.get("id"), ("Done" if ok else "Could not do that")[:190])
+                edit_message(tok, want, msg.get("message_id"),
+                             "<b>%s</b>\n%s" % (verb.title(), rl.esc(said)))
+                print("%s %s: %s" % (verb, slug, said))
+            elif verb in ("credits", "queue", "next", "postnow", "retry", "skip", "logs"):
                 print(dashboard_tap(tok, cb, verb, slug))
             elif verb == "hold" and slug:
                 try:
@@ -253,6 +276,17 @@ def main():
                     answer_callback(tok, cb.get("id"), "Held")
             else:
                 answer_callback(tok, cb.get("id"), "No episode approval required")
+        elif str(msg.get("text") or "").strip().lower() in ("yes", "no", "improve", "park"):
+            # The same four answers as a typed word, for when the buttons are not on screen.
+            import script_approval as SA
+            word = str(msg.get("text") or "").strip().lower()
+            slug = SA.pending_slug()
+            if slug:
+                ok, said = SA.act(word, slug)
+                rl.telegram("<b>%s</b>\n%s" % (word.title(), rl.esc(said)))
+                print("%s %s: %s" % (word, slug, said))
+        elif SA_note(msg):
+            pass
         elif str(msg.get("text") or "").strip().lower() in ("credits", "credit", "credit?"):
             import credits_line
             rl.telegram(credits_line.full_breakdown(), parse_mode="HTML")

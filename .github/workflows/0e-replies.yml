@@ -11,7 +11,12 @@ on:
   # Back on, 26 Dec 2026: the repo is public, so Actions minutes are no longer billed and the reason
   # this was paused is gone. One run a day, about a minute.
   schedule:
-    - cron: '42 2 * * *'      # 08:12 IST daily
+    - cron: '42 2 * * *'      # 08:12 IST, so a script sent overnight is read with the morning
+    # The four approval buttons are read by polling, not by a webhook: the Vercel listener was
+    # retired with the dashboard and GitHub Pages cannot receive a callback. Fifteen-minute polls
+    # through the afternoon and the posting window, because an answer given at 18:50 has to be
+    # acted on before 19:00 or it waits a day. Minutes are the cost of having no endpoint.
+    - cron: '7,22,37,52 10-13 * * *'   # 15:37 to 19:22 IST every 15 minutes
   workflow_dispatch:
 
 permissions:
