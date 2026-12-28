@@ -1,0 +1,47 @@
+{
+ "subject": "Vande Bharat",
+ "phrase": "vande bharat train",
+ "chosen_on": "2026-12-29",
+ "evidence": {
+  "demand": "YouTube autocomplete, India, 29 Dec 2026: vande bharat train, vande bharat express, vande bharat, vande bharat sleeper, vande bharat sleeper coach, vande bharat kashmir, vande bharat train kashmir, vande bharat train video",
+  "intent": "two of the eight suggestions are the sleeper and two are Kashmir, so the demand is for the train itself and not for a song or a film",
+  "supply": "241 bitmap files on Commons for the subject, before clips"
+ },
+ "episodes": [
+  {
+   "title": "Vande Bharat Train: why it cannot run at full speed",
+   "angle": "the train was built for a speed the track under it does not allow, so the limit is the rails and not the engine",
+   "position": 1,
+   "set_id": "vande-bharat",
+   "phrase": "vande bharat train",
+   "siblings": [
+    "Vande Bharat Train sleeper: why a day train became a night one",
+    "Vande Bharat Train to Kashmir: the bridge that had to carry it"
+   ]
+  },
+  {
+   "title": "Vande Bharat Train sleeper: why a day train became a night one",
+   "angle": "running overnight changes the train itself, and the sleeper version was not a carriage swap",
+   "position": 2,
+   "set_id": "vande-bharat",
+   "phrase": "vande bharat train",
+   "siblings": [
+    "Vande Bharat Train: why it cannot run at full speed",
+    "Vande Bharat Train to Kashmir: the bridge that had to carry it"
+   ]
+  },
+  {
+   "title": "Vande Bharat Train to Kashmir: the bridge that had to carry it",
+   "angle": "the valley line needs an arch bridge to hold a train, which links to the Chenab episode already on the channel",
+   "position": 3,
+   "set_id": "vande-bharat",
+   "phrase": "vande bharat train",
+   "siblings": [
+    "Vande Bharat Train: why it cannot run at full speed",
+    "Vande Bharat Train sleeper: why a day train became a night one"
+   ]
+  }
+ ],
+ "set_id": "vande-bharat",
+ "size": 3
+}

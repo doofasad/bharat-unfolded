@@ -643,8 +643,22 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
 
     slug = "%02d-%s" % (next_slug(ROOT), re.sub(r"[^a-z0-9]+", "-", subject.lower()).strip("-")[:40])
     pillar = pillar_of(art)
+    # The set this subject belongs to, planned before the first episode is built (the owner's
+    # 29 Dec 2026 call: sets of three, sharing a phrase, a visual library and links to each other).
+    # A subject with no planned set still builds, and the log says so, because the planner that
+    # writes sets is fed by the weekly analytics read and is not wired yet. When it is, this
+    # becomes a refusal rather than a note.
+    import sets as SETS
+    plan = SETS.for_subject(subject)
+    series = SETS.block(plan, 1) if plan else None
+    if series:
+        log("  set: %s, episode %d of %d on %r" % (series["set_id"], series["position"],
+                                                   series["of"], series["phrase"]))
+    else:
+        log("  no set planned for this subject: it builds as a one-off")
     row = {
         "slug": slug,
+        "series": series,
         "status_deprecated_use_queue_json": "",
         "pillar": pillar,
         "title": ascii_only(title),
@@ -666,6 +680,7 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
 
     return {
         "slug": slug,
+        "series": series,
         "written_at": now(),
         "row": row,
         "facts": clean,
