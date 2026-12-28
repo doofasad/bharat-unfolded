@@ -53,6 +53,17 @@ check("a monument as the subject is refused", bool(CL.hook_problems(monument, "t
 check("a statement with no person is refused", bool(CL.hook_problems(statement, "t")))
 check("the invented-by-accident opening is refused",
       bool(CL.hook_problems("Velcro was invented by accident", "t")))
+# The still acts and the named person, owner's call 28 Dec 2026: a fast on a riverbank is a physical
+# act, and a name is a person, so neither may be refused for the wrong reason. A state of mind and a
+# subject wearing a verb are still refused.
+check("a still act passes", not CL.hook_problems("He sat by the river and fasted", "t"),
+      str(CL.hook_problems("He sat by the river and fasted", "t")))
+check("a named person passes when the facts name them",
+      not CL.hook_problems("Bahuguna sat by the river", "t", {"Bahuguna"}),
+      str(CL.hook_problems("Bahuguna sat by the river", "t", {"Bahuguna"})))
+check("a name the facts do not carry is not a person",
+      bool(CL.hook_problems("Bahuguna sat by the river", "t", set())))
+check("a state of mind is still not an act", bool(CL.hook_problems("He believed the dam would fail", "t")))
 check("the story-of opening is refused", bool(CL.hook_problems("The story of penicillin", "t")))
 check("a question hook is refused",
       bool(CL.hook_problems("Did you know a bridge in Maharashtra grows out of a living tree today?", "t")))

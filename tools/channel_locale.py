@@ -141,6 +141,23 @@ HOOK_LANDMARK = re.compile(r"^\s*(the\s+)?[A-Z][\w'\-]*\s+(bridge|temple|dam|met
                            r"canal|expressway|fort|palace|tower|station|airport|stadium)\b", re.I)
 # A person: a pronoun or a capitalised name that is not the first word of a sentence.
 HOOK_PERSON = re.compile(r"\b(he|she|they|his|her|their|him|them|i|we|my|our)\b", re.I)
+# A person can also be named outright. "Bahuguna sat by the river" is a person doing something, and
+# requiring a pronoun pushed every hook into the same opening. A name counts only when the seed's own
+# facts carry it, so a capitalised word that is merely the start of a sentence does not qualify.
+HOOK_NAME = re.compile(r"\b([A-Z][a-z]{2,})\b")
+NOT_NAMES = {"the", "a", "an", "in", "on", "at", "it", "this", "that", "these", "those", "when",
+             "after", "before", "for", "and", "but", "he", "she", "they", "his", "her", "their",
+             "no", "not", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+             "ten", "every", "each", "most", "some", "all", "old", "new", "by", "from", "with",
+             "then", "there", "here", "what", "who", "why", "how", "now", "still", "only", "never",
+             "january", "february", "march", "april", "may", "june", "july", "august", "september",
+             "october", "november", "december", "monday", "tuesday", "wednesday", "thursday",
+             "friday", "saturday", "sunday", "india", "indian"}
+
+
+def names_in(text):
+    """The capitalised words in a text that could be a person's name."""
+    return {m.group(1) for m in HOOK_NAME.finditer(text or "") if m.group(1).lower() not in NOT_NAMES}
 # A small physical act. This is a floor, not a taste test: a hook with none of these verbs is a
 # statement about the world, not a person doing something in it.
 HOOK_ACT = re.compile(
@@ -153,7 +170,13 @@ HOOK_ACT = re.compile(
     r"drew|draw(s|ing)?|built|build(s|ing)?|made|make(s|ing)?|found|find(s|ing)?|tast(ed|es|ing)|"
     r"smelt(ed)?|smell(ed|s|ing)?|open(ed|s|ing)?|clos(ed|es|ing)|fill(ed|s|ing)?|empt(ied|ies|ying)|"
     r"pump(ed|s|ing)?|climb(ed|s|ing)?|count(ed|s|ing)?|measur(ed|es|ing)|pick(ed|s|ing)?|"
-    r"scoop(ed|s|ing)?|scrap(ed|es|ing)|sew(ed|s|ing)?|tied|lick(ed|s|ing)?|ate|eat(s|ing)?)\b", re.I)
+    r"scoop(ed|s|ing)?|scrap(ed|es|ing)|sew(ed|s|ing)?|tied|lick(ed|s|ing)?|ate|eat(s|ing)?|"
+    # The still acts. A fast, a sit-in, a wait are physical and observable, and on 28 Dec 2026 a
+    # 45-day fast on a riverbank was refused as "no physical act" because none of these verbs was
+    # here. What stays out is a state of mind: think, believe, decide and hope are still not acts.
+    r"sat|sit(s|ting)?|stood|stand(s|ing)?|knelt|kneel(s|ing)?|fast(ed|s|ing)?|"
+    r"wait(ed|s|ing)?|refus(ed|es|ing)|hug(ged|s|ing)?|watch(ed|es|ing)?|guard(ed|s|ing)?|"
+    r"sleep|slept|sleep(s|ing)?|pray(ed|s|ing)?|sang|sing(s|ing)?)\b", re.I)
 
 
 # The owner's 26 Dec shape: no setup before the claim. A hook that warms the viewer up is a caption.
@@ -162,8 +185,12 @@ HOOK_SETUP = re.compile(
     r"let me tell you|once upon|in india there|this is (?:the )?story)", re.I)
 
 
-def hook_problems(line, title=""):
-    """Why line 1 is not a hook, in the owner's terms. Empty when it is one."""
+def hook_problems(line, title="", names=()):
+    """Why line 1 is not a hook, in the owner's terms. Empty when it is one.
+
+    names: people named in the seed's own facts. A hook may name one of them instead of using a
+    pronoun, so long as the act is still there.
+    """
     bad = []
     text = (line or "").strip()
     if not text:
@@ -182,7 +209,8 @@ def hook_problems(line, title=""):
     label = HOOK_LABEL.search(text)
     if label:
         bad.append("line 1 labels the project (%r) instead of showing a thing" % label.group(0))
-    if not HOOK_PERSON.search(text):
+    named = names_in(text) & {n for n in (names or ())}
+    if not (HOOK_PERSON.search(text) or named):
         bad.append("line 1 has no person in it; the hook is a person doing something")
     if not HOOK_ACT.search(text):
         bad.append("line 1 has no physical act; the hook is a person doing something small")
