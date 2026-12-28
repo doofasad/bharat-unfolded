@@ -133,6 +133,48 @@ def _mode_for(idx, total_lines, line):
     return "clean_archival"
 
 
+def _annotation_for(ep_dir, sc, line):
+    """The beat's annotation block: a chip from the line's own figure, and a mark on the picture.
+
+    His rule (27 Dec 2026): a label comes from the scene's own facts and is never invented to fill
+    space, and a beat with nothing worth labelling gets a chip and no callout. So the chip is the
+    figure or year the line itself states; the ring and the leader-line callout are drawn only
+    when the photograph has a subject the edge search can find, and the callout carries a second
+    fact only when the line states one. A beat with no figure and no anchor gets no block at all.
+    """
+    try:
+        import annotate as A
+        from PIL import Image
+    except Exception:
+        return None
+    chip = A.label_for(line)
+    photo = None
+    for sb in sc.get("sub_beats") or []:
+        if sb.get("photo"):
+            photo = sb["photo"]
+            break
+    anchor = None
+    if photo:
+        try:
+            path = os.path.join(ep_dir, "photos", photo)
+            if os.path.exists(path):
+                anchor = A.salient_point(Image.open(path).convert("RGB"))
+        except Exception:
+            anchor = None
+    if not chip:
+        # a mark with nothing to say is decoration, and decoration on a documentary frame is the
+        # defect the annotation exists to cure: no label, no ring
+        return None
+    ann = {"chip": chip}
+    if anchor:
+        ann["ring"] = {"at": [round(anchor[0], 3), round(anchor[1], 3)], "r": [0.15, 0.10]}
+        nums = [n.strip() for n in A.NUMBER.findall(line or "") if any(c.isdigit() for c in n)]
+        second = next((n for n in nums if n != chip), "")
+        if second:
+            ann["callout"] = {"text": second, "at": [round(anchor[0], 3), round(anchor[1], 3)]}
+    return ann or None
+
+
 def plan_episode(ep_dir):
     script = _load(os.path.join(ep_dir, "script.json"), [])
     meta = _load(os.path.join(ep_dir, "meta.json"), {})
@@ -286,6 +328,9 @@ def plan_episode(ep_dir):
                     "title": "Timeline",
                     "stops": [{"year": y, "label": ""} for y in yrs[:3]],
                 }
+        ann = _annotation_for(ep_dir, sc, script[i])
+        if ann:
+            sc["annotation"] = ann
         last_mode = mode
         out.append(sc)
 

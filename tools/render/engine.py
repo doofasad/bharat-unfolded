@@ -380,6 +380,12 @@ for fr in range(n):
         else:
             im=ImageEnhance.Contrast(im).enhance(1.2)
         im=dim(im,sc.get("dim",40),light=light)
+    # The annotation layer: a chip, a ring and a leader-line callout, from the block the visual
+    # director put on this beat. Drawn over the picture and under the caption, so the caption
+    # stays the only text layer at the bottom of the frame.
+    if sc.get("annotation"):
+        import annotate as _ANN
+        im=_ANN.draw(im, sc["annotation"], k=K)
     im=caption(im,I,t,sc)
     im=credit(im,None if (_MS is not None or _DG is not None) else sc.get("credit"))
     a=1.0                     # no fade from black: frame one at 0.0s is the picture
