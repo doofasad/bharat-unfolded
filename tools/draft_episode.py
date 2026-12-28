@@ -70,9 +70,14 @@ THE BRIEF, IN THIS ORDER (the owner's bar: a short that is worth replaying and w
 E1. The video loops. The last spoken line hands back to the first, so replay is the natural next
 move. Design the loop first: decide the question or the wrong thing the video opens on, and write
 every line to arrive back at it. A script that ends anywhere else is a draft.
-E2. The first frame is a physical thing or something already wrong, in five to nine words. Never a
-title card, never a label, never a question about what the viewer knows, never "X is a bridge in Y".
-If line 1 could sit on a slide, or if the title already said it, it is wrong.
+E2. Line 1 is a person and a small physical act, with the consequence withheld, in under eight
+words. "He pushed ice until it melted" is the shape. Never a title card, never a label, never a
+question about what the viewer knows, never "X is a bridge in Y", never a place or a monument as the
+subject of the sentence, never "Did you know", never "In <year>, a <profession>", never "X was
+invented by accident", never "The story of X". If line 1 could sit on a slide, or if the title
+already said it, it is wrong.
+E2b. The famous outcome is stated plainly by line 3 at the latest, and the rest of the script is
+spent on the silly cause. The viewer has to know what is at stake before the cause gets interesting.
 E3. Exactly one repeatable fact: short enough that a viewer can say it out loud to someone else.
 If it needs two sentences to carry, it is two videos.
 E4. A person, a loss or a consequence inside the first eight seconds, which is line 1 and line 2.
@@ -503,6 +508,25 @@ TITLE_SUFFIX = " | Bharat Unfolded #Shorts"
 
 
 LAST_TITLE = {"title": "", "angle": ""}
+
+
+def _final_title(seed, lines):
+    """The title the upload carries.
+
+    Owner's call, 28 Dec 2026, for a week: drop the "Name: Tagline" pattern and use the hook line as
+    the title. The hook is already the sentence he wants a stranger to read, and the scan showed the
+    series title pattern is not what stops a scroll. One config value puts the old behaviour back.
+    """
+    try:
+        cfg = json.load(open(os.path.join(ROOT, "content", "production_config.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        cfg = {}
+    if str(cfg.get("title_mode") or "") == "hook" and lines:
+        hook = " ".join(str(lines[0]).split())
+        candidate = hook + TITLE_SUFFIX
+        if len(candidate) <= 90 and hook:
+            return candidate
+    return (LAST_TITLE["title"] + TITLE_SUFFIX) if LAST_TITLE.get("title") else seed["title"]
 
 
 def split_title_angle(text):
@@ -1294,7 +1318,7 @@ def main():
         "scale": 2,
         # The writer owns the title and the angle from 24 Dec 2026 (the owner's call). The seed's
         # title stays as the fallback for an episode written before this change.
-        "title": (LAST_TITLE["title"] + TITLE_SUFFIX) if LAST_TITLE.get("title") else seed["title"],
+        "title": _final_title(seed, lines),
         # the angle travels with the episode so the reviewer can check the script delivers it
         "angle": LAST_TITLE.get("angle") or seed.get("angle", ""),
         "change_over_time": seed.get("change_over_time", {}),
