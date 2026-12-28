@@ -1233,6 +1233,18 @@ def build_scenes(seed, lines, photo_dir=None):
     sizes = _photo_sizes(photos, photo_dir)
     for pos, i in enumerate(keep):
         photo = photos[i % len(photos)]
+        # The photograph follows the line. A round-robin puts the powerhouse under "he sat by the
+        # river", which is a true picture in the wrong place and reads as a false one. Where a
+        # photograph's own description carries the line's key noun, that photograph is used.
+        try:
+            import photo_match
+            line_text = lines[i] if i < len(lines) else ""
+            matched, matched_score = photo_match.best(line_text, photos)
+            here = photo_match.score(line_text, photo.get("subject") or photo["file"])
+            if matched and matched_score and not here:
+                photo = matched
+        except Exception:
+            pass
         kb = KB[i % len(KB)]
         # a sub-1080 frame is not pushed in: the upscale shows, and the owner asked for a slower move
         # or a hold on those rather than a soft frame drifting across the screen

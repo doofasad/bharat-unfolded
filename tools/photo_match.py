@@ -19,13 +19,37 @@ only own same very can will just sat sit sitting stood stand standing went go go
 came come comes came took take takes took put puts put made make makes said says""".split())
 
 
+# A photograph's Commons title is a caption, not a description: it says "lake" where a line says
+# "water", and "power house" where a line says "power". These are the plain equivalences the
+# comparison needs so a true picture is not rejected for using a different true word.
+SYNONYM = {
+    "water": {"lake", "river", "reservoir", "water", "flood", "under"},
+    "lake": {"lake", "reservoir", "water", "river"},
+    "river": {"river", "lake", "water", "reservoir"},
+    "reservoir": {"reservoir", "lake", "water", "river"},
+    "town": {"town", "village", "villages"},
+    "tehri": {"tehri"},
+    "dam": {"dam", "tehri"},
+    "power": {"power", "house", "turbine", "plant"},
+    "electricity": {"power", "house", "plant"},
+    "built": {"dam", "power", "house", "plant"},
+    "families": {"town", "village", "villages"},
+    "homes": {"town", "village", "villages"},
+}
+
+
 def words(text):
     return [w for w in re.findall(r"[a-z]+", (text or "").lower()) if w not in STOP and len(w) > 2]
 
 
 def score(line, subject):
-    """How many of the line's nouns the photo's description carries."""
-    return len(set(words(line)) & set(words(subject)))
+    """How many of the line's nouns the photo's description carries, synonyms included."""
+    have = set(words(subject))
+    hit = 0
+    for w in set(words(line)):
+        if w in have or (SYNONYM.get(w, set()) & have):
+            hit += 1
+    return hit
 
 
 def best(line, photos):
