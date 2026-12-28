@@ -4,8 +4,8 @@
  "max_new_per_run": 3,
  "max_candidates_per_run": 5,
  "max_refs_per_article": 12,
- "need_assets": 1,
- "min_photographs": 1,
+ "need_assets": 5,
+ "min_photographs": 5,
  "allow_illustration": false,
  "target": "auto",
  "min_short_side": 800,
@@ -19,7 +19,7 @@
  },
  "candidate_seconds": 80,
  "shelf_when_empty": true,
- "_need_assets_note": "The owner, 15 Dec 2026: 'relax on rights and accuracy bar by 50%' and 'just give credits and mention credits and go on'. One licensed, credited asset is the bar the pipeline has used since (photo_supply.MIN_PHOTOS = 1). The tank was asking for three, which is stricter than his instruction and was the single thing stopping Indian subjects from being drafted: on 28 Dec every Indian subject it tried cleared the story and reference bars and died on 0 to 2 usable assets. The licence and the accuracy rule are untouched: an asset still has to be licensed and credited, and every fact still needs two publishers.",
+ "_need_assets_note": "The owner, 29 Dec 2026, on what a subject must be able to show: \"5 photos or instead animated clips or videos\". Five real visuals of the actual subject, a clip counting and outranking a still, an illustration never counting. This replaces the one-asset bar set on his 15 Dec word to relax rights and accuracy: the licence rule and the two-publisher fact rule are untouched. min_photographs stays at 5 until clip scenes exist in the render, because the production fetcher takes photographs and nothing else; when the clip path lands it drops and clips fill the rest.",
  "_min_short_side_note": "The owner, 28 Dec 2026: lower the floor to 800 short side, because a real photograph of the actual subject at 800 is worth more than a map of India at 4000, and a channel that does not post is worth less than both. Conditions: 1080 stays the target and is only fallen below when nothing bigger exists; a sub-1080 frame never carries the hook; motion is softened on those frames. Was 1080.",
  "_buffer_note": "The owner, 28 Dec 2026: seven, not thirty. Thirty was set when the tank was weekly; a rolling seven is a week of runway at one subject a day, and it is reachable this week rather than after thirty-seven runs. Seven good ones beats thirty that took a fortnight to gather."
 }

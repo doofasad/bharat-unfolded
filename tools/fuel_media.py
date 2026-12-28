@@ -31,6 +31,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import commons_api as CA            # noqa: E402  api(), ALLOW, MIN_SHORT_SIDE, UA
 import licence_policy as LP         # noqa: E402  the one licence policy
 
+# The owner, 29 Dec 2026, on what a subject must be able to show: "5 photos or instead animated
+# clips or videos". Five real visuals of the actual thing, a clip counting and outranking a still.
+# An illustration never counts: it is a drawing of the subject, not the subject.
+MIN_VISUALS = 5
+
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 PHOTO_OK = re.compile(r"\.(jpe?g|png)$", re.I)
 VIDEO_OK = re.compile(r"\.(webm|ogv|mp4)$", re.I)
@@ -253,12 +258,37 @@ def illustration(subject, config, slug_stem, index):
     }, None
 
 
-def harvest(art, terms, slug_stem, need=3, config=None, log=print):
+def real_visuals(assets):
+    """The visuals that count toward the bar: real photographs and real clips of the subject.
+    An illustration is a drawing of the thing, not the thing, so it never counts."""
+    return len(assets.get("photos") or []) + len(assets.get("videos") or [])
+
+
+def bar_met(assets, need=MIN_VISUALS):
+    return real_visuals(assets) >= need
+
+
+def selftest():
+    five_photos = {"photos": [1, 2, 3, 4, 5], "videos": [], "illustrations": []}
+    assert bar_met(five_photos), "five photographs must meet the bar"
+    four = {"photos": [1, 2, 3, 4], "videos": [], "illustrations": []}
+    assert not bar_met(four), "four visuals must not meet a five bar"
+    mixed = {"photos": [1, 2, 3], "videos": [1, 2], "illustrations": []}
+    assert bar_met(mixed), "three photographs and two clips must meet the bar"
+    drawn = {"photos": [1, 2, 3], "videos": [], "illustrations": [1, 2, 3]}
+    assert not bar_met(drawn), "illustrations must never count toward the bar"
+    assert real_visuals(mixed) == 5, "clips and photographs count together"
+    print("media bar selftest: %d real visuals are the bar, clips count, illustrations never do"
+          % MIN_VISUALS)
+
+
+def harvest(art, terms, slug_stem, need=MIN_VISUALS, config=None, log=print):
     """({videos, photos, illustrations}, trail) in the owner's priority order, cheaply.
 
-    One search for the subject, one for the event terms, and the files the article already carries.
-    Nothing is iterated: if those do not produce three usable assets the subject has no picture on
-    Commons, and more queries will not find one. Every Commons API call is counted and reported, so
+    One search for the subject, one for the event terms, and the files the article already carries,
+    video first: a clip of the subject outranks a still of it. Nothing is iterated: if those do not
+    produce the assets the bar asks for, the subject has no picture on Commons that more queries
+    would find. Every Commons API call is counted and reported, so
     the cost of a dead candidate is visible in the log.
     """
     floor = int((config or {}).get("min_short_side") or 0)
@@ -315,7 +345,7 @@ def harvest(art, terms, slug_stem, need=3, config=None, log=print):
         subject = terms[0] if terms else ""
         from_article = set(_titles_article(art, PHOTO_OK))
         for title in candidates:
-            if len(assets["photos"]) >= 5 or sum(len(v) for v in assets.values()) >= need:
+            if real_visuals(assets) >= need or len(assets["photos"]) >= need:
                 break
             ok, why = subject_match(title, subject, _file_about(title),
                                     from_article=title in from_article)
