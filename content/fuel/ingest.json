@@ -7,6 +7,15 @@
     "episodes/68-thalidomide"
    ],
    "refused": []
+  },
+  {
+   "at": "2026-12-28T11:51:02+05:30",
+   "spec_version": "2026-12-24.1",
+   "added": [
+    "episodes/69-grenfell-tower-fire",
+    "episodes/70-costa-concordia-disaster"
+   ],
+   "refused": []
   }
  ]
 }
