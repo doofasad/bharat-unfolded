@@ -23,6 +23,29 @@ def words_from_audio(path, model_name):
                 words.append({"start": float(w.start), "end": float(w.end), "text": t})
     return words
 
+def words_from_durs(script_path, durs_path):
+    """Word times from the episode's own line durations, when the aligner cannot run.
+
+    The aligner measures; this spreads each line's words evenly across that line's measured
+    duration, anchored at the line's own start, so drift is bounded by one line. It is the
+    fallback the render already uses when faster-whisper is unavailable, kept here so the
+    amber layer can still be burned rather than not drawn at all.
+    """
+    lines = [l.strip() for l in open(script_path, encoding="utf-8") if l.strip()]
+    durs = json.load(open(durs_path, encoding="utf-8"))
+    out, t = [], 0.0
+    for line, d in zip(lines, durs):
+        ws = line.split()
+        if not ws:
+            t += float(d)
+            continue
+        step = float(d) / len(ws)
+        for i, w in enumerate(ws):
+            out.append({"start": t + i * step, "end": t + (i + 1) * step, "text": w})
+        t += float(d)
+    return out
+
+
 def snap_to_script(words, script_path):
     """Whisper hears the audio; the script says what the words actually are.
     Keep every measured time, replace the text with the script's own spelling."""
@@ -124,11 +147,15 @@ if __name__ == "__main__":
     ap.add_argument("--max-words", type=int, default=4)
     ap.add_argument("--script", default=None, help="known script text; timings stay measured, wording comes from the script")
     ap.add_argument("--scrim", default=os.path.join(os.path.dirname(__file__), "scrim.png"))
+    ap.add_argument("--durs", default=None, help="line durations; used when the aligner cannot run")
     a = ap.parse_args()
     ensure_scrim(a.scrim)
-    words = words_from_audio(a.voice, a.model)
-    if a.script:
-        words = snap_to_script(words, a.script)
+    if a.durs and a.script:
+        words = words_from_durs(a.script, a.durs)
+    else:
+        words = words_from_audio(a.voice, a.model)
+        if a.script:
+            words = snap_to_script(words, a.script)
     json.dump(words, open(a.out + ".words.json", "w"), indent=1)
     lines = lines_from_words(words, a.max_words)
     ass = a.out + ".ass"
