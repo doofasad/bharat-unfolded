@@ -496,65 +496,58 @@ def _v_collapse(spec):
 def _d_collapse(c, spec, t, dur):
     """The deck, its piers, and the one that fails: drawn from the spec's own geometry.
 
-    Nothing about the place is invented. The card draws what the spec states - how many supports the
-    deck stands on, which one gave way, and the words the source uses for the deck - and it names
-    itself as an illustration with its credit, because it is a drawing and never a photograph.
+    Drawn to belong to the channel rather than to a drawing program: a dark ground, one amber accent,
+    heavy filled shapes and type sized for a phone at arm's length. A hairline cannot show a support
+    giving way, and the whole reason the card exists is that the viewer sees it happen.
     """
     S = STYLES[c.style]
+    u = getattr(c, "u", 1)
     piers = int(spec.get("piers") or 2)
     deck = str(spec.get("deck") or "")
     failing = str(spec.get("failing") or "")
-    base = CONTENT_BOT - 90
-    deck_y = CONTENT_TOP + 300
-    left, right = 110, W - 110
+    base = CONTENT_BOT - 150
+    deck_y = CONTENT_TOP + 190
+    left, right = 120, W - 120
     span = (right - left) / float(max(1, piers - 1))
-    bad = None
-    if failing.strip().isdigit():
-        bad = int(failing.strip()) - 1
-    else:
-        bad = piers // 2
+    bad = int(failing.strip()) - 1 if failing.strip().isdigit() else piers // 2
     give = _out(_seg(t, 0.8, 2.6))
     sag = 150.0 * give
-    # the deck: a line through its supports, so it follows the one that gives way
-    pts = []
-    for i in range(piers):
-        x = left + i * span
-        y = deck_y + (sag if i == bad else sag * 0.35)
-        pts.append((x, y))
-    c.line(pts, S["ink"], width=10)
-    c.line([(p[0], p[1] + 26) for p in pts], S["ink"], width=10)
-    for i in range(piers):
-        x = left + i * span
-        top = pts[i][1] + 26
+    pts = [(left + i * span, deck_y + (sag if i == bad else sag * 0.35)) for i in range(piers)]
+    # the deck, drawn as one heavy slab that follows its supports
+    thick = 62
+    poly = [(x, y) for x, y in pts] + [(x, y + thick) for x, y in reversed(pts)]
+    c.poly(poly, fill=S["ink"] if c.style != "glow_vector" else (200, 214, 235), outline=None)
+    for i, (x, top) in enumerate(pts):
         if i == bad and give > 0:
-            c.poly([(x - 15, base), (x + 15, base), (x + 15 + 40 * give, top),
-                    (x - 15 + 40 * give, top)], fill=None, outline=S["accent"], width=6)
+            c.poly([(x - 28, base), (x + 28, base), (x + 28 + 52 * give, top + thick),
+                    (x - 28 + 52 * give, top + thick)], fill=None, outline=S["accent"], width=14)
         else:
-            c.rect([x - 15, top, x + 15, base], fill=None, outline=S["ink"], width=6)
-    c.line([(70, base), (W - 70, base)], S["mute"], width=3)
-    # the crack, once the support has gone
-    if give > 0.6:
+            c.rect([x - 28, top + thick, x + 28, base], fill=S["ink"] if c.style != "glow_vector"
+                   else (150, 168, 196), outline=None)
+    c.line([(80, base), (W - 80, base)], S["accent"], width=8)
+    if give > 0.55:
         x = left + bad * span
-        c.line([(x - 26, pts[bad][1] + 30), (x + 4, pts[bad][1] + 54), (x - 18, pts[bad][1] + 78)],
-               S["accent"], width=6)
-    c.text(70, CONTENT_TOP - 40, str(spec.get("label") or ""), 46, S["ink"], anchor="lm")
+        top, bot = pts[bad][1], pts[bad][1] + thick
+        c.line([(x - 52, top - 6), (x - 16, top + thick * 0.30), (x - 44, top + thick * 0.60),
+                (x - 8, bot + 6)], S["accent"], width=11)
+    # type: heavy, sized for a phone
+    c.text(100, CONTENT_TOP - 20, str(spec.get("label") or ""), 62, S["ink"], anchor="lm")
     if deck:
-        c.text(70, deck_y - 60, deck, 34, S["mute"], anchor="lm")
-    if give > 0.5:
-        c.text(W - 70, base - 40, failing, 34, S["accent"], anchor="rm")
-    # the credit, wrapped so it stays inside the frame instead of running off it
+        c.text(100, deck_y - 78, deck, 40, S["mute"], anchor="lm")
+    # the credit, wrapped against the canvas scale so it cannot run off the frame
     credit = "Illustration, not a photograph \u00b7 " + str(spec.get("credit") or "")
+    maxw = (W - 200) * u
     words, line, lines = credit.split(), "", []
     for w in words:
         trial = (line + " " + w).strip()
-        if c.measure(trial, 24) > W - 150 and line:
+        if c.measure(trial, 30) > maxw and line:
             lines.append(line); line = w
         else:
             line = trial
     if line:
         lines.append(line)
-    for k, ln in enumerate(lines[:2]):
-        c.text(70, CONTENT_BOT - 20 + k * 30, ln, 24, S["mute"], anchor="lm")
+    for k, ln in enumerate(lines[:3]):
+        c.text(100, CONTENT_BOT - 120 + k * 38, ln, 30, S["mute"], anchor="lm")
 
 
 MECHANISMS = {
