@@ -704,3 +704,11 @@
 {"kind": "reviewer_chat", "provider": "sarvam", "model": "sarvam-105b", "usage": {"prompt_tokens": 2905, "completion_tokens": 461, "total_tokens": 3366, "prompt_tokens_details": {"cached_tokens": 2880}, "completion_tokens_details": {"reasoning_tokens": 0}}, "at": "2026-12-28T20:07:17+05:30"}
 {"kind": "reviewer_chat", "provider": "sarvam", "model": "sarvam-105b", "usage": {"prompt_tokens": 2897, "completion_tokens": 409, "total_tokens": 3306, "prompt_tokens_details": {"cached_tokens": 2880}, "completion_tokens_details": {"reasoning_tokens": 0}}, "at": "2026-12-28T20:09:33+05:30"}
 {"kind": "reviewer_chat", "provider": "sarvam", "model": "sarvam-105b", "usage": {"prompt_tokens": 2895, "completion_tokens": 487, "total_tokens": 3382, "prompt_tokens_details": {"cached_tokens": 2816}, "completion_tokens_details": {"reasoning_tokens": 0}}, "at": "2026-12-28T20:11:42+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 31, "at": "2026-12-28T20:15:55+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 84, "at": "2026-12-28T20:15:58+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 75, "at": "2026-12-28T20:16:00+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 65, "at": "2026-12-28T20:16:02+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 76, "at": "2026-12-28T20:16:05+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 66, "at": "2026-12-28T20:16:07+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 79, "at": "2026-12-28T20:16:09+05:30"}
+{"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 81, "at": "2026-12-28T20:16:12+05:30"}

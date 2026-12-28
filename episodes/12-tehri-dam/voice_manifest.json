@@ -1,0 +1,64 @@
+{
+ "settings": {
+  "model": "bulbul:v4-flash",
+  "speaker": "shubh_enhi_ads",
+  "language": "en-IN",
+  "tempo": 1.0,
+  "pace_method": "ffmpeg atempo"
+ },
+ "segments": [
+  {
+   "text": "He sat by the river and fasted.",
+   "duration": 1.833,
+   "kind": "narration",
+   "sha256": "f766c737326d82eecdedd98d003ad559b9efb428ea872add186d96a36d1ef3d8"
+  },
+  {
+   "text": "A dam was going up the valley, and it would put a town and its villages under water.",
+   "duration": 4.865,
+   "kind": "narration",
+   "sha256": "358470bfd4c1e962314d16b7a969ee44bdb034d5d043c3813a7841386f9b2720"
+  },
+  {
+   "text": "He led that fight for more than two decades, and he could not stop the dam.",
+   "duration": 3.586,
+   "kind": "narration",
+   "sha256": "2c7bb56a3b1bf264cd0a9851f5f7713b38abbddbadb400e680fa8a2c64bf7c42"
+  },
+  {
+   "text": "He turned down the Padma Shri when the project went ahead anyway.",
+   "duration": 2.793,
+   "kind": "narration",
+   "sha256": "cc0226c3d77ff903d983c20bfb4381eb5dedf44f5fd7334af5819ead6da7d2fb"
+  },
+  {
+   "text": "He sat on the bank of the river and fasted, and the water rose all the same.",
+   "duration": 4.476,
+   "kind": "narration",
+   "sha256": "179674da11ed76839addd6fa9d7ef3945e56cf0dc8e0633a5ecedfc93e562db2"
+  },
+  {
+   "text": "The families who lived there lost their homes when the water came.",
+   "duration": 3.198,
+   "kind": "narration",
+   "sha256": "97566e61088e277bcb97a131e91364f7ba73a36918831f1e6b4eed62c26c5fcc"
+  },
+  {
+   "text": "The bill ended at 8,392.45 crore rupees, nearly three times the first estimate.",
+   "duration": 7.114,
+   "kind": "narration",
+   "sha256": "00b5d2acc6a868c9c07e52bfa1f56921d2c246b0a0f98b7e688830551c575741"
+  },
+  {
+   "text": "He sat by the river and fasted, and the town he tried to save is under the water.",
+   "duration": 4.79,
+   "kind": "narration",
+   "sha256": "13b4700ea93034eb06b892e2a51a676152429cdd0b0c144c74f4a13a53bdb0cf"
+  }
+ ],
+ "voice": {
+  "provider": "sarvam",
+  "why": null,
+  "speaker": "shubh_enhi_ads"
+ }
+}
