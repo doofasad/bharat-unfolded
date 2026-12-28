@@ -3,7 +3,7 @@
     {
       "slug": "12-tehri-dam",
       "title": "Tehri Dam: India's Tallest Dam",
-      "status": "blocked",
+      "status": "proposed",
       "stages": {
         "proposed": "2026-12-28T17:25:00+05:30",
         "written": null,
@@ -11,9 +11,7 @@
         "voiced": null,
         "built": null,
         "posted": null
-      },
-      "reason": "Seed does not document a change over time",
-      "blocked_stage": "written"
+      }
     },
     {
       "slug": "69-grenfell-tower-fire",
@@ -624,8 +622,8 @@
   ],
   "sarvam_credits": {
     "balance_left": 64.83,
-    "daily_burn": 1.61,
-    "days_left": 40.3,
+    "daily_burn": 2.15,
+    "days_left": 30.2,
     "as_of": "2026-12-10T16:27:00+05:30"
   }
 }
