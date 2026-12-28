@@ -735,7 +735,42 @@ def external(root, log=print):
             log("  candidates.json: %s skipped, that slug already exists as a seed" % entry["slug"])
             continue
         out.append(entry)
-    return out
+    return shape_order(out, log=log)
+
+
+# The owner, 28 Dec 2026: stop asking the tank for failures and ask it for things that were built and
+# work. A bridge that stands is a story about how it was made, and Commons is full of those pictures; a
+# bridge that fell is a story about what went wrong, and the pictures often do not exist. Disasters are
+# kept when a real photograph turns up; they are not the default shape.
+BUILT = re.compile(r"\b(bridge|viaduct|tunnel|dam|barrage|metro|railway|rail|canal|aqueduct|airport|"
+                   r"port|harbour|harbor|expressway|highway|flyover|stadium|tower|statue|plant|"
+                   r"refinery|reservoir|irrigation|lift|pipeline|grid|observatory|spaceport)\b", re.I)
+BROKE = re.compile(r"\b(collapse[ds]?|collapsing|disaster|fire|explosion|blast|crash|derail\w*|sank|"
+                   r"sinking|flood\w*|failure|failed|killed|dead|deaths|massacre|riot|stampede)\b", re.I)
+
+
+def shape_rank(subject):
+    """2 for a thing that was built and works, 0 for a thing that failed, 1 for neither."""
+    text = str(subject or "")
+    built = bool(BUILT.search(text))
+    broke = bool(BROKE.search(text))
+    if built and not broke:
+        return 2
+    if broke:
+        return 0
+    return 1
+
+
+def shape_order(rows, log=print):
+    """Built subjects first, then the rest, then the failures. Stable, so the proposer keeps its order."""
+    if not rows:
+        return rows
+    ranked = sorted(rows, key=lambda e: -shape_rank(e.get("subject") or e.get("slug")))
+    if ranked and ranked[0] is not rows[0]:
+        log("  shape: %d built subject(s) tried before %d failure subject(s)"
+            % (sum(1 for e in ranked if shape_rank(e.get("subject") or e.get("slug")) == 2),
+               sum(1 for e in ranked if shape_rank(e.get("subject") or e.get("slug")) == 0)))
+    return ranked
 
 
 def mark_used(root, slugs, why=None):
