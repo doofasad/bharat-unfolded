@@ -10,7 +10,7 @@ name: 0c-trends
 # cannot make a subject eligible: the gates run exactly as they ran before.
 on:
   schedule:
-    - cron: '37 3 * * 6'      # Saturdays 03:37 UTC = 09:07 IST, thirty minutes before the draft fire
+    - cron: '37 3 * * *'      # 03:37 UTC = 09:07 IST daily, thirty minutes before the draft fire it feeds
   workflow_dispatch:
 permissions:
   contents: write
