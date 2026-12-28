@@ -404,6 +404,7 @@ jobs:
       - name: Close the day claim
         if: steps.post.outcome == 'success' && steps.persist.outcome == 'success'
         env:
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           EPISODE: ${{ steps.pick.outputs.episode }}
         run: |
@@ -437,6 +438,7 @@ jobs:
       - name: Report a failure
         if: failure() && steps.pick.outputs.episode != ''
         env:
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |

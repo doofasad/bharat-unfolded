@@ -127,6 +127,7 @@ jobs:
         # outcome his rule does not allow. A skip is an outcome, so it gets the line.
         if: steps.state.outputs.posted != 'yes' && steps.state.outputs.approved == '0' && steps.state.outputs.work == '0' && steps.state.outputs.inflight == '0'
         env:
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           set -euo pipefail

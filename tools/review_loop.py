@@ -94,14 +94,11 @@ def telegram_chat_id(tok):
         chat = ((update.get("message") or update.get("edited_message") or {}).get("chat") or {})
         if chat.get("id"):
             who = chat.get("username") or chat.get("first_name") or chat.get("title") or "no name"
-            try:
-                os.makedirs(os.path.dirname(CHAT_CACHE) or ".", exist_ok=True)
-                with open(CHAT_CACHE, "w", encoding="utf-8") as f:
-                    json.dump({"chat_id": chat["id"], "who": who, "type": chat.get("type"),
-                               "found_at": iso(now())}, f, ensure_ascii=False, indent=1)
-                    f.write("\n")
-            except OSError:
-                pass
+            # Deliberately not written back to the cache file. The chat id and the handle used to be
+            # saved here, in a public repository, and that is what put them on the internet. The
+            # secret TELEGRAM_CHAT_ID is the home for both now; the bot query is cheap and only
+            # happens on the day the secret is missing, so the fallback still works without ever
+            # putting the id back in the tree.
             return str(chat["id"]), f"getUpdates (chat {who}, {chat.get('type')})"
     return None, ("getUpdates has no message from anyone: send the bot any message once "
                   "(Telegram only keeps updates for 24 hours)")

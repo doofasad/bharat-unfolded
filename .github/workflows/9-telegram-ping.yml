@@ -23,6 +23,7 @@ jobs:
         with: {python-version: "3.12"}
       - name: Send one alert
         env:
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TEXT: ${{ inputs.text }}
         run: |

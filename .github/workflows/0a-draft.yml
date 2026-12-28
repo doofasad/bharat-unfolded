@@ -291,6 +291,7 @@ jobs:
         # block, the refusal count, the push and the one-line notice.
         if: ${{ steps.pick.outputs.episode != '' && (steps.gate.outcome == 'failure' || steps.writer.outcome == 'failure' || steps.review.outcome == 'failure') }}
         env:
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           EP: ${{ steps.pick.outputs.episode }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
