@@ -161,15 +161,41 @@ def _subject_words(subject):
     return [w for w in re.findall(r"[A-Za-z]{4,}", subject or "") if w.lower() not in SUBJECT_STOP]
 
 
-def subject_match(title, subject):
-    """(True, None) only when the file name says it is a photograph of this subject."""
+def _file_about(title):
+    """The file's own description and categories, so a correct file is not refused for its name."""
+    try:
+        d = _commons({"action": "query", "prop": "imageinfo", "iiprop": "extmetadata|categories",
+                      "titles": title})
+        pages = (d.get("query") or {}).get("pages") or []
+        if not pages:
+            return ""
+        page = pages[0]
+        md = (page.get("imageinfo") or [{}])[0].get("extmetadata") or {}
+        bits = [str((md.get(k) or {}).get("value", "")) for k in ("ImageDescription", "ObjectName")]
+        cats = [c.get("title", "") for c in (page.get("categories") or [])]
+        return " ".join(bits + cats)
+    except Exception:                                    # noqa: BLE001 - a miss, not a crash
+        return ""
+
+
+def subject_match(title, subject, about=""):
+    """(True, None) when the file is a photograph of this subject.
+
+    The name decides the refusals that are never photographs (a map, a logo, a diagram). The subject
+    tie is judged on the name OR the file's own description and categories: the Kaleshwaram pump house
+    is "Lakshmi Pumphouse", the step well at Chand Baori is "Abhaneri Step Well", and a check that
+    refuses those is the same failure as one that accepts a map, pointing the other way.
+    """
     name = str(title or "").replace("File:", "").replace("_", " ")
     hit = NOT_THE_SUBJECT.search(name)
     if hit:
         return False, "not a photograph of the subject: the name says %r" % hit.group(0)
     words = _subject_words(subject)
-    if words and not any(w.lower() in name.lower() for w in words):
-        return False, ("nothing in the file name ties it to the subject (%s)" % ", ".join(words[:4]))
+    if words:
+        hay = (name + " " + str(about or "")).lower()
+        if not any(w.lower() in hay for w in words):
+            return False, ("nothing in the file's name, description or categories ties it to the "
+                           "subject (%s)" % ", ".join(words[:4]))
     return True, None
 
 
@@ -267,6 +293,9 @@ def harvest(art, terms, slug_stem, need=3, config=None, log=print):
             if len(assets["photos"]) >= 5 or sum(len(v) for v in assets.values()) >= need:
                 break
             ok, why = subject_match(title, subject)
+            if not ok:
+                # one look at the file's own description before refusing it for its name
+                ok, why = subject_match(title, subject, _file_about(title))
             if not ok:
                 trail.append({"provider": "photo", "title": title, "refused": why})
                 continue
