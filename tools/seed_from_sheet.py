@@ -313,6 +313,10 @@ def main():
         try:
             import episode_state
             import refusals
+            row = episode_state.find(episode_state.read(), 'episodes/' + slug)
+            if row and row.get('status') == 'blocked':
+                episode_state.unblock('episodes/' + slug,
+                                      'it compiles again: the sheet entry behind the block is fixed')
             episode_state.stage('episodes/' + slug, 'proposed')
             refusals.clear(slug)
             print("re-proposed %s: it compiles now" % slug)
