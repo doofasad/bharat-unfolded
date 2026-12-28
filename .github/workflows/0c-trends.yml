@@ -26,7 +26,7 @@ jobs:
       - name: Commit the scan
         run: |
           git config user.name doofasad
-          git config user.email dafasad1@gmail.com
+          git config user.email doofasad@users.noreply.github.com
           git add content/trends.json content/hook_patterns.json
           git diff --cached --quiet || git commit -m "trends: weekly scan $(date -u +%Y-%m-%d)"
           git pull --rebase --quiet origin main

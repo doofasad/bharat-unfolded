@@ -4,9 +4,9 @@ The pipeline uploads through the YouTube Data API from the runner (tools/post_yo
 dormant until three repository secrets exist, and the Apps Script poster stays the live path until then.
 
 We are not creating a new Google Cloud project. The account already has one, **n8n-yt** (id
-`n8n-dafasad-yt`) on dafasad1@gmail.com, built for the local n8n YouTube workflow, and it holds an OAuth
+`n8n-dafasad-yt`) on your own Google account, built for the local n8n YouTube workflow, and it holds an OAuth
 client we can reuse. The work is: add one redirect URI, add one client secret, mint one refresh token,
-set three repository secrets. All of it in a browser signed in as dafasad1@gmail.com.
+set three repository secrets. All of it in a browser signed in as the account that owns the channel.
 
 The two things that go wrong here are both decided before the token exists: a project left in **Testing**
 hands out a refresh token that dies after seven days, and a client that asks for a **broader scope** than
@@ -14,7 +14,7 @@ it needs makes the consent screen scarier and verification harder. Step 3 and st
 
 ## What already exists
 
-- Project: **n8n-yt**, id `n8n-dafasad-yt`, on dafasad1@gmail.com.
+- Project: **n8n-yt**, id `n8n-dafasad-yt`, on your own Google account.
 - Client: **n8n-daf-y-workflow-local**, type Web application, created 20 Oct 2026, status Enabled.
 - Client ID: `578935023240-ttdhmfmf54ibtl583tstoiotosp6jl.apps.googleusercontent.com`
 - Authorised redirect URIs today: `http://localhost:5678/rest/oauth2-credential/callback` only. That is
@@ -94,7 +94,7 @@ consent screen and any later verification harder for no gain.
 2. Press the gear icon, tick **Use your own OAuth credentials**, and paste the Client ID and the **new**
    secret from step 2.
 3. In **Step 1**, paste the scope from step 5 into "Input your own scopes", press **Authorize APIs**, and
-   sign in as dafasad1@gmail.com. If a Brand Account picker appears, choose the account that manages the
+   sign in as the account that owns the channel. If a Brand Account picker appears, choose the account that manages the
    Funda Mentality channel, not his personal account: the wrong pick uploads to the wrong place.
 4. In **Step 2**, press **Exchange authorization code for tokens**.
 5. Copy the **refresh token** (it starts with `1//`). That value becomes `YT_REFRESH_TOKEN`.
