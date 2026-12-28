@@ -53,6 +53,16 @@ def main():
                                        "Rs 2,963.66 crore", SEED)
     case("an angle carrying the real figure is not refused on the toll",
          (problem2 or "").startswith("the angle does not carry the toll"), False)
+    # The owner's 29 Dec 2026 call: the title carries the search phrase word for word, names
+    # included, while the narration stays nameless. A title that drops the phrase is refused.
+    phrase_seed = dict(SEED, search_phrase="vande bharat train")
+    got, _ = T.check("Vande Bharat Train: why it cannot run at full speed", SEED["angle"], phrase_seed)
+    case("a title carrying the search phrase is not refused for it",
+         (got or "").startswith("the title does not carry the search phrase"), False)
+    got2, _ = T.check("The train that cannot run at full speed", SEED["angle"], phrase_seed)
+    case("a title that drops the search phrase is refused",
+         bool(got2) and "search phrase" in got2, True)
+
     print("TITLE GATE SELFTEST: " + ("PASS" if not bad else "%d FAILED" % bad))
     return 1 if bad else 0
 
