@@ -336,10 +336,13 @@ grepped for `instinct://` and `app.instinct` across the code and the docs and go
 **What to build instead, needing nothing pasted and no runner.** A `mailto:` link on the Ask AI button:
 
 ```
-mailto:dj3ji0@mail.instinct.com
+mailto:<the assistant's own inbox address>
   ?subject=[Bharat Unfolded] <slug> - <status>
   &body=<the question>
 ```
+
+The address itself is not written down here: this repository is public, and the assistant's inbox is
+personal to the owner. Whoever builds the button takes it from the owner directly.
 
 Both parts URL-encoded with `encodeURIComponent`. The body carries the question and the same episode
 context the modal already collects. Pressing the button opens his mail app with the message composed
