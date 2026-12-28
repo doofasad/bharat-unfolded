@@ -76,8 +76,13 @@ for i, sc in enumerate(SC):
         if not is_anim:
             if frozen > 0.55: weak(f"frozen {frozen*100:.0f}% of scene")
             elif frozen > 0.4: ok(f"much of scene static ({frozen*100:.0f}%)")
-        if med_sharp < 2.0: weak(f"blurry (sharpness {med_sharp:.1f})")
-        elif med_sharp < 3.0: ok(f"soft image (sharpness {med_sharp:.1f})")
+        # A card beat is not a photograph beat. Judging a drawn mechanism on photographic sharpness
+        # is judging it on something it can never have; what matters is that the mechanism reads and
+        # that it moves. Cards are scored on motion below instead.
+        is_card = bool(sc.get("spec") and sc.get("kind") == "motion")
+        if not is_card:
+            if med_sharp < 2.0: weak(f"blurry (sharpness {med_sharp:.1f})")
+            elif med_sharp < 3.0: ok(f"soft image (sharpness {med_sharp:.1f})")
         if veil: weak(f"washed-out grey veil (contrast {med_std:.0f})")
         elif med_std < 34 and med_mean > 55: ok(f"low contrast ({med_std:.0f})")
         if S[i]:
@@ -88,6 +93,11 @@ for i, sc in enumerate(SC):
             if float(np.median(bandstd[sl])) < 10: ok("subtitle band low legibility contrast")
         if is_anim and energy_top < 0.30:
             weak(f"animated overlay shows no motion (energy {energy_top:.2f})")
+        if is_card:
+            if energy_top < 0.25:
+                weak(f"card shows no motion (energy {energy_top:.2f})")
+            else:
+                ok(f"card moves (energy {energy_top:.2f})")
     # The annotation layer is a promise the director makes in scenes.json. This checks the frame
     # keeps it: an amber mark where one was asked for, and none of it down in the caption band
     # where it would collide with the words.

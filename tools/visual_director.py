@@ -142,6 +142,10 @@ def _annotation_for(ep_dir, sc, line):
     when the photograph has a subject the edge search can find, and the callout carries a second
     fact only when the line states one. A beat with no figure and no anchor gets no block at all.
     """
+    if sc.get("kind") == "motion":
+        # a ring or a leader line on a drawn card points at nothing: the card's own labels say what
+        # it is. Annotations belong on photographs.
+        return None
     try:
         import annotate as A
         from PIL import Image
@@ -260,13 +264,19 @@ def plan_episode(ep_dir):
         # A diagram card (docs/STYLE.md): a script line that explains a mechanism gets a drawn card
         # instead of a still with a pan. The card must pass diagram.validate() first, or the beat
         # keeps its photograph -- a diagram that cannot be made correct is worse than a photo.
-        if allow_motion and i != 0 and i != n_story - 1 and (i - last_insert) > 1 and len(inserts_used) < 2 \
-                and i in diagram_hints:
+        # The hybrid (owner, 28 Dec 2026): one real credited image of the actual place on the beat
+        # that names it, a drawn card on the beats that explain the mechanism. The card limit is two
+        # per episode for a photograph-led cut; a hybrid episode may carry more, because the cards
+        # are not decoration there, they are the explanation the subject has no photographs for.
+        hybrid = bool(pcfg.get("enable_hybrid_diagrams")) and bool(photos)
+        card_cap = len(diagram_hints) if hybrid else 2
+        if allow_motion and i != 0 and (i != n_story - 1 or hybrid) and (i - last_insert) > 1 \
+                and len(inserts_used) < card_cap and i in diagram_hints:
             insert_spec = {"type": "diagram", "spec": diagram_hints[i]}
             mode = "motion_insert"
             inserts_used.append(i)
             last_insert = i
-        elif allow_motion and i != 0 and i != n_story - 1 and (i - last_insert) > 1 and len(inserts_used) < 2:
+        elif allow_motion and i != 0 and i != n_story - 1 and (i - last_insert) > 1 and len(inserts_used) < card_cap:
             spec = hints.get(i) or _derived_insert(script[i])
             if spec:
                 mode = "motion_insert"
@@ -349,6 +359,9 @@ def plan_episode(ep_dir):
                     "title": "Timeline",
                     "stops": [{"year": y, "label": ""} for y in yrs[:3]],
                 }
+        # The scene dict is a copy of whatever was there before, so an annotation from an earlier
+        # plan survives unless it is cleared: a beat that has become a card kept its old ring.
+        sc.pop("annotation", None)
         ann = _annotation_for(ep_dir, sc, script[i])
         if ann:
             sc["annotation"] = ann
