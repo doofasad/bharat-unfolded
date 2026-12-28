@@ -118,14 +118,13 @@ numbers per line, and never state the same unit or measurement twice in a line. 
 whose only job is to deliver a number is forbidden. At most one line may be built around a
 measurement, and only when that measurement is the point. Skip figures the story does not
 need. Don't spell out numeric magnitudes or paraphrase them to avoid these rules.
-5. Line 1 is a paradox stated as fact: one declarative sentence, ten to sixteen words, under
-{CL.SHAPE["hook_max"]} characters, with no setup before the claim. Nothing warms the viewer up - no
-"imagine", no "did you know", no "in India there is". The claim itself must contradict what the viewer
-already believes, and the rest of the script explains it. Where it fits, "you see" is the turn that
-hands the paradox over, so the line reads as a fact stated plainly and then its consequence, never as
-a rhetorical question. The viewer must see something that should not be true and stay to
-find out why. It is not a greeting, not a question about what the viewer knows, and not the title
-said again. Forbidden in line 1: the longest, the biggest, the first, the cheapest, and the words
+5. Line 1 is a person doing something small: one declarative sentence of three to seven words, under
+{CL.SHAPE["hook_max"]} characters, naming a person and a physical act, with the outcome that act points
+at arriving by line 3. Nothing warms the viewer up - no "imagine", no "did you know", no "in India there
+is". The act is small, concrete and visible (sits, fasts, walks, digs, lifts, signs, refuses to move);
+the line does not explain it and does not state the theme. It is not a greeting, not a question about
+what the viewer knows, and not the title said again. The viewer sees a person do one small thing and
+stays to find out what it cost. Forbidden in line 1: the longest, the biggest, the first, the cheapest, and the words
 miracle, challenge and wonder; a date; a place name as the subject of the sentence. The last spoken
 line returns to the opening beat and stops there (E6): no closing question, no "follow for more", no
 summary.
