@@ -32,7 +32,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import licence_policy
 
-MIN_SHORT_SIDE = 900
+MIN_SHORT_SIDE = 800     # the owner's floor from 28 Dec 2026: a real photograph of the actual
+                         # subject at 800 beats a map at 4000. 1080 is still the target, and the
+                         # hook frame never takes a sub-1080 asset (draft_episode._sharpest_first).
 
 
 class ProviderRefused(Exception):

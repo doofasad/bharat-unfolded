@@ -1168,6 +1168,7 @@ def build_scenes(seed, lines, photo_dir=None):
                 photos = ranked
         except Exception as exc:
             print("shot ranking skipped: %s" % exc)
+    photos = _sharpest_first(photos, photo_dir)
     if detail_files:
         photos = ([p for p in photos if p["file"] in detail_files]
                   + [p for p in photos if p["file"] not in detail_files])
@@ -1198,6 +1199,45 @@ def build_scenes(seed, lines, photo_dir=None):
     # No end card and no follow ask: the video ends on the last story shot. The closer line is
     # gone from the video and from the audio, so nothing in the file asks anyone to follow.
     return scenes
+
+
+HOOK_MIN_SHORT_SIDE = 1080          # the hook frame is the sharpest thing in the episode
+
+
+def _sharpest_first(photos, photo_dir=None):
+    """Put a photograph sharp enough for the hook first, when one exists.
+
+    The owner's condition, 28 Dec 2026: the floor may fall to 800 for a real photograph, but the frame
+    that has to stop a thumb scroll is never an upscale. So the hook keeps the top-ranked photograph
+    whose short side reaches 1080; only when none does is the largest one taken, and the rest of the
+    order is left alone.
+    """
+    if not photos or not photo_dir:
+        return photos
+    try:
+        from PIL import Image
+    except Exception:
+        return photos
+
+    def short_side(p):
+        try:
+            with Image.open(os.path.join(photo_dir, p["file"])) as im:
+                return min(im.size)
+        except Exception:
+            return 0
+
+    sizes = {p["file"]: short_side(p) for p in photos}
+    sharp = [p for p in photos if sizes.get(p["file"], 0) >= HOOK_MIN_SHORT_SIDE]
+    if sharp and photos[0]["file"] not in {p["file"] for p in sharp}:
+        best = max(sharp, key=lambda p: sizes.get(p["file"], 0))
+        rest = [p for p in photos if p["file"] != best["file"]]
+        print("hook: %s (%d px) leads; the top-ranked shot was %d px"
+              % (best["file"], sizes[best["file"]], sizes.get(photos[0]["file"], 0)))
+        return [best] + rest
+    if not sharp:
+        print("hook: no photograph reaches %d px; the largest (%d px) leads and must not be pushed in"
+              % (HOOK_MIN_SHORT_SIDE, max(sizes.values() or [0])))
+    return photos
 
 
 def _diagram_beats(seed, lines):

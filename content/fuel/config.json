@@ -8,7 +8,7 @@
  "min_photographs": 1,
  "allow_illustration": false,
  "target": "auto",
- "min_short_side": 1080,
+ "min_short_side": 800,
  "corroboration": "primary+independent secondary, or two independent secondaries",
  "publish": "own repo; PR to bharat-unfolded limited to content/topics and content/seeds",
  "writer_stub": {
@@ -19,5 +19,6 @@
  },
  "candidate_seconds": 80,
  "shelf_when_empty": true,
- "_need_assets_note": "The owner, 15 Dec 2026: 'relax on rights and accuracy bar by 50%' and 'just give credits and mention credits and go on'. One licensed, credited asset is the bar the pipeline has used since (photo_supply.MIN_PHOTOS = 1). The tank was asking for three, which is stricter than his instruction and was the single thing stopping Indian subjects from being drafted: on 28 Dec every Indian subject it tried cleared the story and reference bars and died on 0 to 2 usable assets. The licence and the accuracy rule are untouched: an asset still has to be licensed and credited, and every fact still needs two publishers."
+ "_need_assets_note": "The owner, 15 Dec 2026: 'relax on rights and accuracy bar by 50%' and 'just give credits and mention credits and go on'. One licensed, credited asset is the bar the pipeline has used since (photo_supply.MIN_PHOTOS = 1). The tank was asking for three, which is stricter than his instruction and was the single thing stopping Indian subjects from being drafted: on 28 Dec every Indian subject it tried cleared the story and reference bars and died on 0 to 2 usable assets. The licence and the accuracy rule are untouched: an asset still has to be licensed and credited, and every fact still needs two publishers.",
+ "_min_short_side_note": "The owner, 28 Dec 2026: lower the floor to 800 short side, because a real photograph of the actual subject at 800 is worth more than a map of India at 4000, and a channel that does not post is worth less than both. Conditions: 1080 stays the target and is only fallen below when nothing bigger exists; a sub-1080 frame never carries the hook; motion is softened on those frames. Was 1080."
 }
