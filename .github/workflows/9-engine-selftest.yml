@@ -37,3 +37,5 @@ jobs:
         run: python3 tools/saturation.py --selftest
       - name: Prove the first beat rule and the object order
         run: python3 tools/render/shot_plan.py --selftest
+      - name: Prove a diagram spec comes only from what the seed states
+        run: python3 tools/render/diagram_spec.py --selftest

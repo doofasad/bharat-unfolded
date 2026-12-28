@@ -133,6 +133,10 @@ class Canvas:
             return
         self.d.text((x * self.u, y * self.u), s, font=f, fill=colour + (255,), anchor=anchor)
 
+    def measure(self, s, size=44):
+        """How wide a string is at this size, so a card can wrap instead of running off the frame."""
+        return self.d.textlength(s, font=_f(size * self.u))
+
     def arrow(self, x0, y0, x1, y1, colour, width=5, head=26, glow=True):
         self.line([(x0, y0), (x1, y1)], colour, width=width, glow=glow)
         ang = math.atan2(y1 - y0, x1 - x0)
@@ -471,6 +475,88 @@ def _d_corrosion(c, spec, t, dur):
     c.text(W / 2.0, top - 92, "%s YEARS" % ("{:,}".format(int(years)) if years == int(years) else "%g" % years), 36, S["ink"])
     return
 
+def _v_collapse(spec):
+    """A deck on piers, one of which gives way. The geometry must be stated, never assumed."""
+    err = []
+    piers = spec.get("piers")
+    if not isinstance(piers, int) or piers < 2:
+        err.append("collapse needs piers (an integer, two or more)")
+    if not str(spec.get("failing") or "").strip():
+        err.append("collapse needs failing: which support gave way, named as the source names it")
+    if not str(spec.get("deck") or "").strip():
+        err.append("collapse needs deck: what the deck is, in the words the source uses")
+    lab = spec.get("label")
+    if not lab:
+        err.append("collapse needs a label: a card with no label is a drawing of nothing in particular")
+    if not str(spec.get("credit") or "").strip():
+        err.append("collapse needs a credit: an illustration that cannot be credited is not used")
+    return err
+
+
+def _d_collapse(c, spec, t, dur):
+    """The deck, its piers, and the one that fails: drawn from the spec's own geometry.
+
+    Nothing about the place is invented. The card draws what the spec states - how many supports the
+    deck stands on, which one gave way, and the words the source uses for the deck - and it names
+    itself as an illustration with its credit, because it is a drawing and never a photograph.
+    """
+    S = STYLES[c.style]
+    piers = int(spec.get("piers") or 2)
+    deck = str(spec.get("deck") or "")
+    failing = str(spec.get("failing") or "")
+    base = CONTENT_BOT - 90
+    deck_y = CONTENT_TOP + 300
+    left, right = 110, W - 110
+    span = (right - left) / float(max(1, piers - 1))
+    bad = None
+    if failing.strip().isdigit():
+        bad = int(failing.strip()) - 1
+    else:
+        bad = piers // 2
+    give = _out(_seg(t, 0.8, 2.6))
+    sag = 150.0 * give
+    # the deck: a line through its supports, so it follows the one that gives way
+    pts = []
+    for i in range(piers):
+        x = left + i * span
+        y = deck_y + (sag if i == bad else sag * 0.35)
+        pts.append((x, y))
+    c.line(pts, S["ink"], width=10)
+    c.line([(p[0], p[1] + 26) for p in pts], S["ink"], width=10)
+    for i in range(piers):
+        x = left + i * span
+        top = pts[i][1] + 26
+        if i == bad and give > 0:
+            c.poly([(x - 15, base), (x + 15, base), (x + 15 + 40 * give, top),
+                    (x - 15 + 40 * give, top)], fill=None, outline=S["accent"], width=6)
+        else:
+            c.rect([x - 15, top, x + 15, base], fill=None, outline=S["ink"], width=6)
+    c.line([(70, base), (W - 70, base)], S["mute"], width=3)
+    # the crack, once the support has gone
+    if give > 0.6:
+        x = left + bad * span
+        c.line([(x - 26, pts[bad][1] + 30), (x + 4, pts[bad][1] + 54), (x - 18, pts[bad][1] + 78)],
+               S["accent"], width=6)
+    c.text(70, CONTENT_TOP - 40, str(spec.get("label") or ""), 46, S["ink"], anchor="lm")
+    if deck:
+        c.text(70, deck_y - 60, deck, 34, S["mute"], anchor="lm")
+    if give > 0.5:
+        c.text(W - 70, base - 40, failing, 34, S["accent"], anchor="rm")
+    # the credit, wrapped so it stays inside the frame instead of running off it
+    credit = "Illustration, not a photograph \u00b7 " + str(spec.get("credit") or "")
+    words, line, lines = credit.split(), "", []
+    for w in words:
+        trial = (line + " " + w).strip()
+        if c.measure(trial, 24) > W - 150 and line:
+            lines.append(line); line = w
+        else:
+            line = trial
+    if line:
+        lines.append(line)
+    for k, ln in enumerate(lines[:2]):
+        c.text(70, CONTENT_BOT - 20 + k * 30, ln, 24, S["mute"], anchor="lm")
+
+
 MECHANISMS = {
     "lift": (_v_lift, _d_lift),
     "bore": (_v_bore, _d_bore),
@@ -478,6 +564,7 @@ MECHANISMS = {
     "arch_close": (_v_arch, _d_arch),
     "staged_rise": (_v_rise, _d_rise),
     "corrosion": (_v_corrosion, _d_corrosion),
+    "collapse": (_v_collapse, _d_collapse),
 }
 
 
