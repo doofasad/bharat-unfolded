@@ -35,3 +35,5 @@ jobs:
         run: python3 tools/render/annotate.py --selftest
       - name: Prove the saturation rule reads what the search returns
         run: python3 tools/saturation.py --selftest
+      - name: Prove the first beat rule and the object order
+        run: python3 tools/render/shot_plan.py --selftest
