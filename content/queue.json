@@ -98,15 +98,12 @@
   },
   {
    "dir": "episodes/12-tehri-dam",
-   "status": "blocked",
+   "status": "proposed",
    "title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
    "stages": {
     "proposed": "2026-12-28T17:25:00+05:30"
    },
-   "unblocked": "it compiles again: the sheet entry behind the block is fixed",
-   "reason": "Seed does not document a change over time",
-   "blocked_at": "2026-12-28T18:48:40+05:30",
-   "blocked_stage": "written"
+   "unblocked": "the block was the writer's arc check on facts that carried no dates; the cost fact now carries 1994 and 2010, so the row goes back for its draft"
   },
   {
    "dir": "episodes/28-chandrayaan-3",
