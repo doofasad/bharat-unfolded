@@ -186,6 +186,25 @@ def block(directory, reason, stage=None):
     save(q)
 
 
+def unblock(directory, note):
+    """Lift a block on a row whose own reason for it has gone.
+
+    A row blocked because its seed could not compile has to come back the moment the seed
+    compiles again. Without this the compiler's re-propose call hits the block it is meant to
+    lift, the row stays blocked for good, and the subject silently never returns.
+    """
+    q = read()
+    e = find(q, directory)
+    if not e or e['status'] != 'blocked':
+        return False
+    e['status'] = 'proposed'
+    e['unblocked'] = ' '.join((note or '').split())
+    for k in ('reason', 'blocked_at', 'blocked_stage'):
+        e.pop(k, None)
+    save(q)
+    return True
+
+
 def cli():
     args = sys.argv[1:]
     cmd = args[0]

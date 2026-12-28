@@ -98,15 +98,12 @@
   },
   {
    "dir": "episodes/12-tehri-dam",
-   "status": "blocked",
+   "status": "proposed",
    "title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
    "stages": {
     "proposed": "2026-12-28T17:25:00+05:30"
    },
-   "unblocked": "the media fault is gone: a_protest_message_against_tehri_dam_garh.jpg was 800x600 and not the dam, removed 28 Dec 2026; the remaining three photographs pass photo_supply.assess. The script is still the Hindi-era one, so the row is proposed for a re-write in English, not ready to post. The stale review, voice and write stamps are cleared with it: they belong to the Hindi script that is about to be replaced, and leaving a reviewed stamp on a row would let the post flow take the old script.",
-   "reason": "Seed cannot compile: missing required change_before",
-   "blocked_at": "2026-12-28T17:24:43+05:30",
-   "blocked_stage": "proposed"
+   "unblocked": "it compiles again: the sheet entry behind the block is fixed"
   },
   {
    "dir": "episodes/28-chandrayaan-3",
