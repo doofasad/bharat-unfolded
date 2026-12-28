@@ -1,19 +1,19 @@
 {
  "episode": "12-tehri-dam",
  "verdict": "pass",
- "score": 84,
+ "score": 76,
  "pass_score": 60,
- "attempt": 3,
- "reviewed_at": "2026-12-28T20:11:42+05:30",
- "script_sha": "27ec5674b82b3cb1",
+ "attempt": 4,
+ "reviewed_at": "2026-12-28T20:24:06+05:30",
+ "script_sha": "948e04e8b01ef259",
  "owner_override": null,
  "model": {
   "model": "sarvam-105b",
-  "summary": "Rewrite line 1 as a hook that presents a physical contradiction or a person against a physical thing, and restructure line 8 to return to that opening hook so the video loops."
+  "summary": "Rewrite line 1 as a physical contradiction hook and remove the recapping loop in line 8 to end on the consequence of the dam for the people."
  },
  "deductions": {
-  "model:spec": 8,
-  "model:loop": 8
+  "model:loop": 16,
+  "model:spec": 8
  },
  "flags": [
   {
@@ -24,17 +24,22 @@
   {
    "line": 1,
    "kind": "model:no_opening",
-   "why": "The first line is a plain narrative statement rather than a hook showing a physical thing or a contradiction in five to nine words."
+   "why": "The first line is a plain statement of an action rather than a hook showing a physical thing or a contradiction in five to nine words."
+  },
+  {
+   "line": 5,
+   "kind": "model:loop",
+   "why": "The last line returns to the opening image of fasting by the river, which breaks the loop because it recaps the opening rather than pointing back to a contradiction to prompt a replay."
   },
   {
    "line": 7,
    "kind": "model:spec",
-   "why": "The line strings together measurements and cost figures without explaining the human consequence or why it matters."
+   "why": "The line strings together cost figures as a specification sheet without explaining the consequence or human impact of the budget increase."
   },
   {
    "line": 8,
    "kind": "model:loop",
-   "why": "The last line recaps the opening image rather than pointing back to the contradiction or question to close the loop."
+   "why": "The last line recaps the opening scenario rather than closing with a loop back to the initial contradiction to encourage a replay."
   }
  ],
  "history": [
@@ -146,6 +151,49 @@
    ],
    "script_sha": "27ec5674b82b3cb1",
    "at": "2026-12-28T20:11:42+05:30"
+  },
+  {
+   "attempt": 4,
+   "score": 76,
+   "verdict": "pass",
+   "deductions": {
+    "model:loop": 16,
+    "model:spec": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Rewrite line 1 as a physical contradiction hook and remove the recapping loop in line 8 to end on the consequence of the dam for the people."
+   },
+   "flags": [
+    {
+     "line": 8,
+     "kind": "no_loop",
+     "why": "the closing line does not return to the opening beat: He sat by the river and fasted, and the town he tried to save is under the water."
+    },
+    {
+     "line": 1,
+     "kind": "model:no_opening",
+     "why": "The first line is a plain statement of an action rather than a hook showing a physical thing or a contradiction in five to nine words."
+    },
+    {
+     "line": 5,
+     "kind": "model:loop",
+     "why": "The last line returns to the opening image of fasting by the river, which breaks the loop because it recaps the opening rather than pointing back to a contradiction to prompt a replay."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line strings together cost figures as a specification sheet without explaining the consequence or human impact of the budget increase."
+    },
+    {
+     "line": 8,
+     "kind": "model:loop",
+     "why": "The last line recaps the opening scenario rather than closing with a loop back to the initial contradiction to encourage a replay."
+    }
+   ],
+   "script_sha": "948e04e8b01ef259",
+   "at": "2026-12-28T20:24:06+05:30"
   }
  ]
 }
