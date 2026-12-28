@@ -35,6 +35,11 @@ jobs:
         run: python3 -m pip install --quiet pillow
       - name: Prove the caption layer draws one word at a time in a black box
         run: python3 tools/render/captions.py --selftest
+      - name: Prove the caption split never strands a word on a line edge
+        # "who lived / there lost their homes" reads as if the sentence starts at "there". The
+        # splitter now chooses its breaks so no word that attaches to its neighbour sits at the
+        # start or the end of a line, and this proves it without a model call or a video.
+        run: python3 tools/render/captions_amber.py --selftest
       - name: Prove the caption timing falls back when the aligner is not there
         run: python3 tools/render/align.py --selftest
       - name: Prove the annotation layer labels only what the line already says

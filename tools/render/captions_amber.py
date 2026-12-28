@@ -6,13 +6,13 @@ Output: <out>.mp4 with 72px centred captions, amber key words, gradient scrim, o
 Timings are measured from the audio by a local aligner (faster-whisper), never estimated.
 Usage : python3 captions.py voice.wav picture.mp4 out.mp4 [--model tiny.en] [--max-words 4]
 """
-import argparse, json, os, subprocess, textwrap
-from faster_whisper import WhisperModel
+import argparse, json, os, subprocess, sys, textwrap
 
 AMBER = "&H0000BFFF"   # #FFBF00 in ASS BGR order
 WHITE = "&H00FFFFFF"
 
 def words_from_audio(path, model_name):
+    from faster_whisper import WhisperModel   # only the aligner needs it
     m = WhisperModel(model_name, device="cpu", compute_type="int8")
     segs, _ = m.transcribe(path, word_timestamps=True, vad_filter=True)
     words = []
@@ -70,33 +70,73 @@ def snap_to_script(words, script_path):
                 out.append({"start": t, "end": t, "text": want[j1 + k]})
     return out
 
-# a word that cannot stand at the end of a line: it belongs with what follows it
-WEAK_TAIL = {"a", "an", "the", "and", "of", "to", "in", "on", "by", "at", "for", "is", "was",
-             "his", "her", "its", "with", "that", "he", "she", "it", "as", "but", "or", "from"}
+# Two classes of small word. TAIL words cannot end a line: an article, preposition,
+# conjunction or auxiliary belongs with the word after it. HEAD words cannot open a line: they
+# attach to the word before them, so "who lived / there lost their homes" reads as if the
+# sentence starts at "there". An article may open a line; "there", "too", "away" may not.
+TAIL = {"a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "by", "for",
+        "from", "with", "as", "than", "is", "was", "are", "were", "be", "been", "his", "her",
+        "its", "their", "our", "my", "he", "she", "it", "they", "we", "you", "not", "no",
+        "nor", "so", "if", "when", "while", "that"}
+HEAD = {"there", "here", "then", "now", "too", "also", "only", "even", "again", "back",
+        "away", "out", "up", "down", "off", "over", "still", "just", "very", "not", "as",
+        "than", "so", "yet", "already", "once", "always", "never", "often", "both", "all",
+        "each", "every", "some", "any", "much", "more", "most", "less", "least", "own",
+        "same", "other", "another", "such"}
+
+
+def _bare(w):
+    return w["text"].strip(".,!?;:\"'").lower()
+
+
+def _sentence_lines(ws, max_words, max_chars):
+    """Break one sentence into caption lines, choosing the breaks that leave no attached word
+    stranded at either edge. Shorter lines are preferred to broken ones; among equally clean
+    splits the fuller line wins."""
+    n = len(ws)
+    INF = float("inf")
+    best = [INF] * (n + 1)
+    back = [0] * (n + 1)
+    best[0] = 0.0
+    for i in range(n):
+        if best[i] == INF:
+            continue
+        chars = 0
+        for j in range(i + 1, min(n, i + max_words) + 1):
+            chars += len(ws[j - 1]["text"]) + (1 if j - 1 > i else 0)
+            if chars > max_chars:
+                break
+            cost = 0.0
+            if j < n and _bare(ws[j]) in HEAD:        # a word that cannot open the next line
+                cost += 1.0
+            if i > 0 and _bare(ws[i - 1]) in TAIL:    # a word that cannot close the one before
+                cost += 1.0
+            cost += 0.02 * (max_words - (j - i))      # prefer the fuller line
+            if best[i] + cost < best[j]:
+                best[j] = best[i] + cost
+                back[j] = i
+    lines, j = [], n
+    while j > 0:
+        i = back[j]
+        lines.append(ws[i:j])
+        j = i
+    return lines[::-1]
+
 
 def lines_from_words(words, max_words=5, max_chars=24):
-    """Caption lines of at most max_words words that never end on a word which cannot stand
-    alone: when a line is full, a trailing article or preposition goes to the next line with
-    the word after it. A sentence end closes a line, so two sentences do not share a caption.
-    Five words at 24 characters keeps the longest line inside the 928 px safe width at 72 px."""
-    lines, cur = [], []
+    """Caption lines that read as speech: at most max_words words and max_chars characters,
+    closed at a sentence end, and never split so that a word attaching to its neighbour is left
+    stranded at the start or the end of a line. Five words at 24 characters keeps the longest
+    line inside the 928 px safe width at 72 px."""
+    out, cur = [], []
     for w in words:
-        cand = cur + [w]
-        if len(cand) > max_words or len(" ".join(x["text"] for x in cand)) > max_chars:
-            carry = []
-            while len(cur) > 1 and cur[-1]["text"].strip(".,!?;:\"'").lower() in WEAK_TAIL:
-                carry.insert(0, cur.pop())
-            if cur:
-                lines.append(cur)
-            cur = carry + [w]
-        else:
-            cur = cand
+        cur.append(w)
         if w["text"][-1:] in ".!?":
-            lines.append(cur)
+            out.extend(_sentence_lines(cur, max_words, max_chars))
             cur = []
     if cur:
-        lines.append(cur)
-    return [l for l in lines if l]
+        out.extend(_sentence_lines(cur, max_words, max_chars))
+    return [l for l in out if l]
 
 
 def build_ass(lines, path, w=1080, h=1920, fontsize=72, margin_v=755):
@@ -157,7 +197,40 @@ def ensure_scrim(path):
     return path
 
 
+def selftest():
+    """Prove the split: no line opens on a word that attaches backwards, none ends on one that
+    attaches forwards, every line fits the safe width, and the sentence break holds."""
+    sentences = [
+        "The families who lived there lost their homes when the water came.",
+        "He sat by the river and fasted.",
+        "He led that fight for more than two decades, and he could not stop the dam.",
+        "The bill ended at 8,392.45 crore rupees, nearly three times the first estimate.",
+    ]
+    words = []
+    for sent in sentences:
+        words += [{"text": t} for t in sent.split()]
+    lines = lines_from_words(words)
+    assert lines, "no caption lines"
+    joined = " ".join(" ".join(x["text"] for x in l) for l in lines)
+    assert joined.split() == " ".join(sentences).split(), "the split lost or reordered words"
+    for i, l in enumerate(lines):
+        text = " ".join(x["text"] for x in l)
+        assert len(l) <= 5, "line too long: %r" % text
+        assert len(text) <= 24, "line too wide: %r" % text
+        if len(l) > 1:
+            assert _bare(l[-1]) not in TAIL, "line ends on a word that belongs with the next: %r" % text
+        if i and _bare(l[0]) in HEAD:
+            raise AssertionError("line opens on a word that belongs with the one before: %r" % text)
+    # the split that started this: "who lived / there lost their homes"
+    for l in lines:
+        assert " ".join(x["text"] for x in l) != "there lost their homes", "the bad split came back"
+    print("caption split selftest: %d lines, no attached word stranded, all inside 24 characters" % len(lines))
+
+
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        selftest()
+        sys.exit(0)
     ap = argparse.ArgumentParser()
     ap.add_argument("voice"); ap.add_argument("picture"); ap.add_argument("out")
     ap.add_argument("--model", default="tiny.en")
