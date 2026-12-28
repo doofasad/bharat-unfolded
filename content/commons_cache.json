@@ -303,6 +303,27 @@
 "refused": "800x500 is too small to fill a vertical frame (needs 1080 on the short side)",
 "width": 800
 },
+"File:Heart_of_India_Tehri_dam.jpg": {
+"checked_at": "2026-12-28T18:47:19",
+"extmetadata": {
+"Artist": {
+"source": "commons-desc-page",
+"value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Sachinbauriyan&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Sachinbauriyan (page does not exist)\">Sachinbauriyan</a>"
+},
+"ImageDescription": {
+"source": "commons-desc-page",
+"value": "Beautiful cinematic view of Tehri dam"
+},
+"LicenseShortName": {
+"hidden": "",
+"source": "commons-desc-page",
+"value": "CC BY 4.0"
+}
+},
+"height": 3024,
+"thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Heart_of_India_Tehri_dam.jpg/1920px-Heart_of_India_Tehri_dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"width": 4032
+},
 "File:Helping_Khaleda,_one_of_the_survivors_of_Rana_Plaza_(14008308964).jpg": {
 "checked_at": "2026-12-28T16:56:01",
 "extmetadata": {
@@ -551,6 +572,27 @@
 "refused": "1024x768 is too small to fill a vertical frame (needs 1080 on the short side)",
 "width": 1024
 },
+"File:Lake_created_By_Tehri_Dam_on_river_Bagirathie.jpg": {
+"checked_at": "2026-12-28T18:47:20",
+"extmetadata": {
+"Artist": {
+"source": "commons-desc-page",
+"value": "<a href=\"//commons.wikimedia.org/wiki/User:Goldi.negi\" title=\"User:Goldi.negi\">Goldi.negi</a>"
+},
+"ImageDescription": {
+"source": "commons-desc-page",
+"value": "Lake created By Tehri Dam on river Bagirathie"
+},
+"LicenseShortName": {
+"hidden": "",
+"source": "commons-desc-page",
+"value": "CC BY-SA 3.0"
+}
+},
+"height": 3264,
+"thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Lake_created_By_Tehri_Dam_on_river_Bagirathie.jpg/1920px-Lake_created_By_Tehri_Dam_on_river_Bagirathie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"width": 4928
+},
 "File:Logan Pause Chicago Fire 2013.jpg": {
 "checked_at": "2026-12-28T16:51:05",
 "extmetadata": {
@@ -641,6 +683,27 @@
 "height": 768,
 "refused": "1152x768 is too small to fill a vertical frame (needs 800 on the short side)",
 "width": 1152
+},
+"File:Power_House_of_Tehri_Dam.jpg": {
+"checked_at": "2026-12-28T18:47:20",
+"extmetadata": {
+"Artist": {
+"source": "commons-desc-page",
+"value": "<a href=\"//commons.wikimedia.org/wiki/User:Haccom\" title=\"User:Haccom\">Haccom</a>"
+},
+"ImageDescription": {
+"source": "commons-desc-page",
+"value": "The main Power house of Tehri Dam that houses 4 generators each capable of producing 250 MW of power."
+},
+"LicenseShortName": {
+"hidden": "",
+"source": "commons-desc-page",
+"value": "CC BY-SA 4.0"
+}
+},
+"height": 1200,
+"thumburl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Power_House_of_Tehri_Dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"width": 1600
 },
 "File:Pump Handle - John Snow .jpg": {
 "checked_at": "2026-12-23T10:02:36",
