@@ -12,19 +12,6 @@
   "parked": false,
   "seed_sha": "89f7205a7ebce509c6bf8b9b5c7bd55b2bbe6940f1b186140fbfc8276460faec"
  },
- "12-tehri-dam": {
-  "attempts": 1,
-  "first": "2026-12-28T19:51:46+05:30",
-  "history": [
-   {
-    "at": "2026-12-28T19:51:46+05:30",
-    "gate": "title",
-    "reason": "The writer's title or angle broke a rule"
-   }
-  ],
-  "parked": false,
-  "seed_sha": "e44202430a14f4739ba183bbc5a32466c54865dc6dffacbefe14038bb0539adb"
- },
  "21-konkan-railway": {
   "attempts": 1,
   "first": "2026-12-20T18:56:47+05:30",
