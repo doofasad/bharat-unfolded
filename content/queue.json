@@ -98,25 +98,12 @@
   },
   {
    "dir": "episodes/12-tehri-dam",
-   "status": "blocked",
-   "approved_at": "2026-12-11T21:04:07+05:30",
-   "approved_by": "gates",
+   "status": "proposed",
    "title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
    "stages": {
-    "reviewed": "2026-12-11T21:04:07+05:30",
-    "proposed": "2026-12-22T13:57:32+05:30",
-    "voiced": "2026-12-13T20:03:39+05:30",
-    "written": "2026-12-11T21:04:07+05:30"
+    "proposed": "2026-12-28T17:25:00+05:30"
    },
-   "approved_script_sha256": "4dea728cfff7c0ed4b65a73f515f14906a2cf86a31f3f5847b0bdcf326c61245",
-   "stage_sources": {
-    "written": "git 445216e4 added episodes/12-tehri-dam/script.json ; set to the review stamp: the same run wrote and reviewed it and the commit landed seconds later"
-   },
-   "unblocked": "the rule it failed was retired on 15-18 Dec 2026: 2 of 4 photographs fail the licence policy: CC BY-SA 3.0 is share-alike",
-   "shelved": "retired slate: the intake is the book register since 21 Dec 2026",
-   "reason": "a_protest_message_against_tehri_dam_garh.jpg: 800x600 is too small to fill a vertical frame",
-   "blocked_at": "2026-12-22T20:09:09+05:30",
-   "blocked_stage": "voiced"
+   "unblocked": "the media fault is gone: a_protest_message_against_tehri_dam_garh.jpg was 800x600 and not the dam, removed 28 Dec 2026; the remaining three photographs pass photo_supply.assess. The script is still the Hindi-era one, so the row is proposed for a re-write in English, not ready to post. The stale review, voice and write stamps are cleared with it: they belong to the Hindi script that is about to be replaced, and leaving a reviewed stamp on a row would let the post flow take the old script."
   },
   {
    "dir": "episodes/28-chandrayaan-3",
