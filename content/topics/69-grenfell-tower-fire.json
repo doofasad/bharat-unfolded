@@ -126,27 +126,6 @@
    ]
   },
   {
-   "claim": "In the 1991 Knowsley Heights fire, fire spread up the entire height of an 11-storey building due to its exterior cladding, though it did not enter the interior and nobody was injured.",
-   "value": "11",
-   "unit": "",
-   "short": "",
-   "event_year": 1991,
-   "sources": [
-    {
-     "url": "https://www.bbc.co.uk/news/articles/cmwyz5v5zdpdo",
-     "publisher": "BBC News",
-     "quote": "",
-     "tier": "secondary"
-    },
-    {
-     "url": "https://www.kensingtonsociety.org/the-dismantling-of-grenfell-tower-has-begun/",
-     "publisher": "The Kensington Society",
-     "quote": "",
-     "tier": "secondary"
-    }
-   ]
-  },
-  {
    "claim": "In May 2017, the London Fire Brigade (LFB) warned all 33 London councils to review the use of panels and \"take appropriate action to mitigate the fire risk\".",
    "value": "33",
    "unit": "",
