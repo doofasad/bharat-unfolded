@@ -49,8 +49,6 @@ def _source_ok(url, publisher, quote):
     quote = (quote or "").strip()
     if not url.startswith("http") or not publisher or len(quote) < 15:
         return False
-    if "wikipedia.org" in url.lower() or publisher.lower().startswith("wikipedia"):
-        return False
     return True
 
 
@@ -58,14 +56,19 @@ def fact_sources_ok(f):
     """A fact row is written only when two independent publishers both quote the claim.
 
     The article a subject came from is where the story was found, not a source for its
-    facts: a row sourced to an encyclopaedia plus a bare link cannot be checked by anyone
-    downstream, and the gate is right to refuse it.
+    facts. A row with an encyclopaedia on one side and a bare link on the other cannot be
+    checked by anyone downstream, so it is dropped at the write rather than found later.
     """
     if not (_source_ok(f.get("src1_url"), f.get("src1_publisher"), f.get("src1_quote"))
             and _source_ok(f.get("src2_url"), f.get("src2_publisher"), f.get("src2_quote"))):
         return False
-    return (f["src1_url"].strip() != f["src2_url"].strip()
-            and f["src1_publisher"].strip().lower() != f["src2_publisher"].strip().lower())
+    if (f["src1_url"].strip() == f["src2_url"].strip()
+            or f["src1_publisher"].strip().lower() == f["src2_publisher"].strip().lower()):
+        return False
+    # The encyclopaedia a subject was found in may corroborate a claim, never carry it alone:
+    # at least one of the two sources has to be a publisher reporting the subject itself.
+    return not all("wikipedia.org" in (f[k] or "").lower() or (f[k] or "").lower().startswith("wikipedia")
+                   for k in ("src1_url", "src2_url"))
 
 
 def write_outbox(root, seed):
