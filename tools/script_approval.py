@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""The owner's approval of a script, before a credit is spent on it.
+
+His words, 29 Dec 2026: "Let the channel depend on me then.. I can decide whether to go ahead or
+not with a script, before proceeding to sarvam... I can say yes or no or improve or park via
+telegram". Four answers, and each one is an action rather than an acknowledgement, because a
+button that only says "noted" is the thing he objected to: "the answers should trigger actions,
+don't put them just for show".
+
+  Yes      records the approval and starts the run that voices, renders and posts it
+  No       drops the episode: it stops being eligible and is recorded as his refusal
+  Improve  asks him for a note, then sends the subject back to the writer with that note
+  Park     puts the subject back on the shelf and spends nothing
+
+Nothing reaches Sarvam without a Yes: tools/voice.py refuses an episode with no approval record.
+No answer means no post that day, which is the point of putting him in the loop.
+
+State lives in content/approvals.json, one row per episode folder:
+  {"episodes/12-tehri-dam": {"state": "approved", "at": "...", "by": "telegram"}}
+"""
+import json, os, subprocess, sys
+from datetime import datetime, timedelta, timezone
+
+IST = timezone(timedelta(hours=5, minutes=30))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STORE = os.environ.get("APPROVALS_PATH", os.path.join(ROOT, "content", "approvals.json"))
+WINDOW_OPEN, WINDOW_CLOSE = 17, 19
+
+# The verbs the four buttons carry, and the answer he sends as a plain reply when the buttons are
+# not there. One vocabulary, so a tap and a typed word reach the same action.
+VERBS = {"yes": "yes", "no": "no", "improve": "improve", "park": "park"}
+
+
+def now():
+    return datetime.now(IST).replace(microsecond=0)
+
+
+def load():
+    if not os.path.exists(STORE):
+        return {}
+    try:
+        with open(STORE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def save(rows):
+    os.makedirs(os.path.dirname(STORE) or ".", exist_ok=True)
+    with open(STORE, "w", encoding="utf-8") as f:
+        json.dump(rows, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+
+
+def record(slug, state, note=""):
+    rows = load()
+    rows[slug] = {"state": state, "at": now().isoformat(), "by": "telegram", "note": note}
+    save(rows)
+    return rows[slug]
+
+
+def request(episode):
+    """Record that his answer is pending and give back the message and its four buttons."""
+    text, slug = message(episode)
+    record(slug, "pending")
+    return text, markup(slug), slug
+
+
+def pending_slug():
+    """The newest episode waiting for an answer, so a typed yes reaches the same place a tap does."""
+    rows = [(v.get("at") or "", k) for k, v in load().items() if v.get("state") in ("pending", "improve_requested")]
+    return max(rows)[1] if rows else None
+
+
+def state_of(slug):
+    return (load().get(slug) or {}).get("state")
+
+
+def approved(slug):
+    return state_of(slug) == "approved"
+
+
+def window_line(when=None):
+    """What the window means for him, in the message, so he does not have to remember the cutoff."""
+    t = when or now()
+    if WINDOW_OPEN <= t.hour < WINDOW_CLOSE:
+        return ("The window is open now (17:00 to 19:00 IST). A Yes now can post today.")
+    if t.hour < WINDOW_OPEN:
+        return ("Say Yes before 19:00 IST and it can post today; after that it waits for tomorrow's "
+                "window (17:00 to 19:00 IST).")
+    return ("The window closed at 19:00 IST. A Yes now holds it for tomorrow's window, 17:00 to 19:00 IST.")
+
+
+def message(episode):
+    """The one message he reads on a phone: the script, the subject, the sources, the visuals."""
+    ep = episode.rstrip("/")
+    slug = os.path.basename(ep)
+    script = []
+    for name in ("script.json", "script.txt"):
+        path = os.path.join(ROOT, ep, name)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                raw = f.read()
+            try:
+                script = json.loads(raw) if name.endswith(".json") else [l for l in raw.splitlines() if l.strip()]
+            except ValueError:
+                script = [l for l in raw.splitlines() if l.strip()]
+            break
+    meta = {}
+    for name in ("meta.json", "review.json"):
+        path = os.path.join(ROOT, ep, name)
+        if os.path.exists(path):
+            try:
+                with open(path, encoding="utf-8") as f:
+                    meta.update(json.load(f))
+            except (OSError, ValueError):
+                pass
+    subject = meta.get("subject") or slug.replace("-", " ")
+    sources = meta.get("sources") or meta.get("source_urls") or []
+    photos = 0
+    pdir = os.path.join(ROOT, ep, "photos")
+    if os.path.isdir(pdir):
+        photos = len([p for p in os.listdir(pdir) if p.lower().endswith((".jpg", ".jpeg", ".png", ".webm", ".mp4", ".ogv"))])
+    lines = ["<b>%s</b>" % subject,
+             "",
+             "<b>Script</b>",
+             "\n".join(script) if script else "(no script text found)",
+             "",
+             "<b>Sources</b> %d" % len(sources)]
+    for s in sources[:6]:
+        lines.append("  %s" % (s if isinstance(s, str) else s.get("url", "")))
+    lines += ["", "<b>Visuals</b> %d in the folder" % photos, "", window_line()]
+    return "\n".join(lines), slug
+
+
+def markup(slug):
+    """Four buttons, each carrying the verb and the episode, inside Telegram's 64 byte limit."""
+    return {"inline_keyboard": [[
+        {"text": "Yes", "callback_data": ("yes:%s" % slug)[:64]},
+        {"text": "No", "callback_data": ("no:%s" % slug)[:64]},
+        {"text": "Improve", "callback_data": ("improve:%s" % slug)[:64]},
+        {"text": "Park", "callback_data": ("park:%s" % slug)[:64]},
+    ]]}
+
+
+def dispatch(workflow, **inputs):
+    """A real action: a workflow run, not a message that says something happened."""
+    args = ["gh", "workflow", "run", workflow]
+    for k, v in inputs.items():
+        if v:
+            args += ["-f", "%s=%s" % (k, v)]
+    if os.environ.get("APPROVAL_DRY"):
+        return 0, "dry: " + " ".join(args)
+    r = subprocess.run(args, capture_output=True, text=True)
+    return r.returncode, (r.stdout or r.stderr).strip()[:200]
+
+
+def act(verb, slug, note=""):
+    """Do the thing the button says. Returns (ok, what to tell him)."""
+    ep = slug if slug.startswith("episodes/") else "episodes/" + slug
+    if verb == "yes":
+        record(slug, "approved")
+        ok, detail = dispatch("0-daily.yml", episode=ep, post="yes")
+        return ok == 0, "Approved. Voicing, rendering and posting it now.\n%s" % detail
+    if verb == "no":
+        record(slug, "rejected")
+        subprocess.run([sys.executable, os.path.join(ROOT, "tools", "episode_state.py"),
+                        "block", ep, "Owner said No in Telegram", "reviewed"],
+                       capture_output=True, text=True)
+        return True, "Dropped. It will not be picked again."
+    if verb == "improve":
+        record(slug, "improve_requested", note)
+        if not note:
+            return True, "Send me the note and I will put it back to the writer with it."
+        ok, detail = dispatch("0a-draft.yml", episode=ep)
+        return ok == 0, "Sent back to the writer with your note.\n%s" % detail
+    if verb == "park":
+        record(slug, "parked")
+        subprocess.run([sys.executable, os.path.join(ROOT, "tools", "episode_state.py"),
+                        "unblock", ep, "Parked by the owner in Telegram"],
+                       capture_output=True, text=True)
+        return True, "Parked. The subject goes back on the shelf and no credit is spent."
+    return False, "Unknown answer %r" % verb
+
+
+def main(argv):
+    if "--selftest" in argv:
+        return selftest()
+    if not argv:
+        print(__doc__)
+        return 2
+    cmd = argv[0]
+    if cmd == "approved":
+        return 0 if approved(argv[1].rstrip("/").split("/")[-1]) else 3
+    if cmd == "state":
+        print(state_of(argv[1].rstrip("/").split("/")[-1]) or "none")
+        return 0
+    if cmd == "request":
+        text, mark, slug = request(argv[1])
+        import review_loop as rl
+        ok = rl.telegram(text, parse_mode="HTML", reply_markup=mark)
+        print("%s approval asked for %s" % ("sent" if ok else "COULD NOT SEND", slug))
+        return 0 if ok else 3
+    if cmd == "message":
+        text, slug = message(argv[1])
+        print(text)
+        return 0
+    print("unknown command %r" % cmd)
+    return 2
+
+
+def selftest():
+    """Press each of the four buttons and check the world changed, not the message."""
+    import tempfile
+    global STORE
+    saved, STORE = STORE, os.path.join(tempfile.mkdtemp(), "approvals.json")
+    os.environ["APPROVAL_DRY"] = "1"
+    try:
+        slug = "12-tehri-dam"
+        ok, said = act("yes", slug)
+        assert ok and state_of(slug) == "approved", "Yes must record an approval"
+        assert "0-daily.yml" in said, "Yes must start the run that posts: %r" % said
+
+        ok, said = act("no", "01-chenab-bridge")
+        assert state_of("01-chenab-bridge") == "rejected", "No must drop the episode"
+
+        ok, said = act("improve", "02-pamban-bridge")
+        assert state_of("02-pamban-bridge") == "improve_requested", "Improve must ask for a note"
+        assert "note" in said.lower(), "Improve must ask him for the note: %r" % said
+        ok, said = act("improve", "02-pamban-bridge", note="say what the bridge cost")
+        assert "0a-draft.yml" in said, "Improve with a note must send it back to the writer: %r" % said
+        assert load()["02-pamban-bridge"]["note"] == "say what the bridge cost"
+
+        ok, said = act("park", "03-atal-tunnel")
+        assert state_of("03-atal-tunnel") == "parked", "Park must return the subject to the shelf"
+
+        assert approved("12-tehri-dam") and not approved("01-chenab-bridge")
+        text, got = message("episodes/12-tehri-dam")
+        assert got == "12-tehri-dam"
+        assert "17:00" in text and "19:00" in text, "the message must say what the window means"
+        keys = [b["callback_data"] for row in markup(slug)["inline_keyboard"] for b in row]
+        assert keys == ["yes:12-tehri-dam", "no:12-tehri-dam", "improve:12-tehri-dam",
+                        "park:12-tehri-dam"], keys
+        print("approval selftest: Yes records and starts the run, No drops, Improve asks then "
+              "rewrites, Park shelves; four buttons carry the four verbs; the message says the window")
+        return 0
+    finally:
+        STORE = saved
+        os.environ.pop("APPROVAL_DRY", None)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
