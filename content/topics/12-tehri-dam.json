@@ -1,9 +1,9 @@
 {
  "slug": "12-tehri-dam",
- "title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
+ "title": "Tehri Dam: a town went under to build it | Bharat Unfolded #Shorts",
  "title_main": "Tehri Dam",
  "title_sub": "Bhagirathi River",
- "angle": "The tallest dam in India, in an earthquake zone, at nearly three times its original Rs 2,963.66 crore",
+ "angle": "A town and 24 villages went under the reservoir, at nearly three times the original Rs 2,963.66 crore",
  "change_over_time": {
   "before": "Sanctioned at Rs 2,963.66 crore, the dam was first proposed in the 1940s and construction began in 1978.",
   "after": "The first stage was completed in 2006 at an approved cost of Rs 8,392.45 crore.",
@@ -67,20 +67,20 @@
    ]
   },
   {
-   "claim": "At 260.5 metres it is the tallest dam in India.",
-   "value": "260.5",
-   "unit": "metres",
-   "short": "tallest in India",
+   "claim": "In 1995 Sunderlal Bahuguna sat on the bank of the Bhagirathi for a 45-day fast against the dam.",
+   "value": "45",
+   "unit": "days",
+   "short": "45 days by the river",
    "sources": [
     {
-     "url": "https://www.thdc.co.in/en/projects/hydro/tehri-dam-HPP-stage-I",
-     "publisher": "THDC India",
-     "quote": "Tehri Hydro Power Plant (HPP) is a storage-based hydropower project comprising a 260.5 m high earth and rockfill dam across the River Bhagirathi"
+     "url": "https://india.mongabay.com/2021/05/obituary-sunderlal-bahuguna-end-of-an-era-for-indian-environmentalism/",
+     "publisher": "Mongabay India",
+     "quote": "Bahuguna stationed himself at the banks of River Bhagirathi to oppose the Tehri project. The 45-days long fast he undertook in 1995 ended after the intervention of the then prime minister P.V. Narsimha Rao."
     },
     {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
-     "publisher": "Wikipedia, Tehri Dam",
-     "quote": "Tehri Dam is a 260.5-metre-high (855 ft) rock and earth-fill embankment dam."
+     "url": "https://indianexpress.com/article/india/gandhian-pioneer-sunderlal-bahuguna-chipko-movement-7325081/",
+     "publisher": "The Indian Express",
+     "quote": "Bahuguna’s Gandhian methods of protest and hunger strikes against the dam defined the Tehri movement for over two decades."
     }
    ]
   }
