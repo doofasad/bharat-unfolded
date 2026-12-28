@@ -276,8 +276,8 @@ def _d_bore(c, spec, t, dur):
     c.rect([face - (34 if left else -34) - (0 if left else 34), mid - r + 8,
             face - (34 if left else -34) + (34 if left else 0) + (0 if left else 0), mid + r - 8],
            fill=S["accent"], outline=S["ink"], width=3)
-    c.text(x_in, mid + r + 40, spec["portal_label"], 30, S["mute"],
-           anchor="lm" if left else "rm")
+    # under the mountain, not on the tunnel floor: the label used to sit inside the bore
+    c.text(x_in, base + 44, spec["portal_label"], 30, S["mute"], anchor="lm" if left else "rm")
     if spec.get("length_m"):
         c.text((x_in + x_far) / 2.0, mid - r - 34, "%s m" % spec["length_m"], 34, S["ink"])
     return
@@ -313,8 +313,12 @@ def _d_speed(c, spec, t, dur):
         h = full * (v / mx) * g
         c.rect([x, base - h, x + 170, base], fill=S["accent"] if i == 0 else S["ink"],
                outline=None, rot=(-1.5 if i == 0 else 1.2) if c.style == "paper_collage" else 0)
-        c.text(x + 85, base - h - 40, "%s %s" % (int(round(v * g)), spec["unit"]), 40, S["ink"])
-        c.text(x + 85, base + 44, d["label"].upper(), 34, S["mute"])
+        shown = "%s %s" % (int(round(v * g)), spec["unit"])
+        c.text(x + 85, base - h - 40, shown, 40, S["ink"])
+        # the name goes under the bar only when it says something the number does not; printing the
+        # same value twice on one bar was the frame's own fault, not the spec's
+        if d["label"].strip().upper() != shown.upper():
+            c.text(x + 85, base + 44, d["label"].upper(), 34, S["mute"])
     c.line([(160, base), (W - 160, base)], S["ink"], width=4)
     return
 
@@ -332,6 +336,12 @@ def _v_arch(spec):
                    % (spec["deck_y"], spec["crown_y"]))
     if "span" not in spec or "rise" not in spec:
         err.append("arch needs span and rise so the curve is the real one")
+    claim = spec.get("claim", "meet_at_crown")
+    if claim not in ("meet_at_crown", "carries_load"):
+        err.append("arch claim must be meet_at_crown or carries_load, not %r" % (claim,))
+    elif claim != "carries_load" and "load" in str(spec.get("label") or "").lower():
+        err.append("the label claims a load path the drawing does not draw: either draw the load "
+                   "(claim carries_load) or say only that the halves meet at the crown")
     return err
 
 
@@ -369,6 +379,16 @@ def _d_arch(c, spec, t, dur):
     if ja > 0:
         c.ellipse(cx, crown_y, 12 * ja + 4, fill=S["accent"])
         c.text(cx, crown_y - 46, spec.get("join_label", "CROWN"), 32, S["accent"])
+    # the load path exists only when the spec claims one: weight down onto the arch, thrust out to
+    # the banks. Without it the card says only that the two halves meet, which is what it draws.
+    if spec.get("claim") == "carries_load" and ja > 0:
+        for f in (0.22, 0.5, 0.78):
+            x = cx + (f - 0.5) * span * 0.62
+            c.arrow(x, deck - 26, x, curve(x) - 16, S["accent"], width=4, head=18)
+        for side in (-1, 1):
+            xa = cx + side * half * 0.72
+            c.arrow(xa, curve(xa) + 4, cx + side * half, spring - 34, S["accent"], width=4, head=18)
+        c.text(cx, deck - 44, spec.get("load_label", "LOAD"), 28, S["mute"])
     for side in (-1, 1):
         c.text(cx + side * (half + 10), spring + 76, spec.get("bank_left" if side < 0 else "bank_right", ""),
                30, S["mute"], anchor="rm" if side < 0 else "lm")
@@ -431,6 +451,8 @@ def _d_rise(c, spec, t, dur):
         if _seg(t, 0.3 + i * step, 0.3 + i * step + 0.55) > 0.55:
             lab = s
     if lab:
+        c.rect([116, lvl_y(cur) - 66, 116 + c.measure(lab.get("label", ""), 30) + 20, lvl_y(cur) - 26],
+               fill=S["ground"], outline=None)
         c.text(126, lvl_y(cur) - 46, lab.get("label", ""), 30, S["ink"], anchor="lm")
     return
 
@@ -482,7 +504,9 @@ def _d_corrosion(c, spec, t, dur):
 
     # one time axis for both, because both are the same years
     c.line([(W * 0.32, top - 60), (W * 0.68, top - 60)], S["mute"], width=2)
-    c.text(W / 2.0, top - 92, "%s YEARS" % ("{:,}".format(int(years)) if years == int(years) else "%g" % years), 36, S["ink"])
+    # a filled bar with a year over it reads as a measurement, so the card says which it is
+    c.text(W / 2.0, top - 92, "%s YEARS \u00b7 SHAPE, NOT A MEASUREMENT"
+           % ("{:,}".format(int(years)) if years == int(years) else "%g" % years), 30, S["ink"])
     return
 
 def _v_collapse(spec):
@@ -527,8 +551,17 @@ def _d_collapse(c, spec, t, dur):
     pts = [(left + i * span, deck_y + (sag if i == bad else sag * 0.35)) for i in range(piers)]
     # the deck, drawn as one heavy slab that follows its supports
     thick = 62
-    poly = [(x, y) for x, y in pts] + [(x, y + thick) for x, y in reversed(pts)]
-    c.poly(poly, fill=S["ink"] if c.style != "glow_vector" else (200, 214, 235), outline=None)
+    # The deck breaks at the pier that failed: one slab either side, the broken ends drooping, a gap
+    # where the support was. One continuous slab bent through the failed pier reads as a deck that
+    # flexes like rubber, and a collapse is a break, not a bend.
+    for j in range(piers - 1):
+        (x0, y0), (x1, y1) = pts[j], pts[j + 1]
+        if give > 0 and j + 1 == bad:
+            x1 -= 26 * give; y1 += 34 * give
+        elif give > 0 and j == bad:
+            x0 += 26 * give; y0 += 34 * give
+        c.poly([(x0, y0), (x1, y1), (x1, y1 + thick), (x0, y0 + thick)],
+               fill=S["ink"] if c.style != "glow_vector" else (200, 214, 235), outline=None)
     for i, (x, top) in enumerate(pts):
         if i == bad and give > 0:
             c.poly([(x - 28, base), (x + 28, base), (x + 28 + 52 * give, top + thick),
@@ -556,6 +589,15 @@ def _d_collapse(c, spec, t, dur):
     # label and credit come from the shared footer
 
 
+# A comparison is not a mechanism: it says twice as fast and never why. It is allowed as a
+# supporting beat and refused as the card that teaches how something works.
+TEACHING = {"speed_compare": False}
+
+
+def teaches(mechanism):
+    return TEACHING.get(mechanism, True)
+
+
 MECHANISMS = {
     "lift": (_v_lift, _d_lift),
     "bore": (_v_bore, _d_bore),
@@ -581,6 +623,9 @@ def validate(spec):
     mech = spec.get("mechanism")
     if mech not in MECHANISMS:
         err.append("unknown mechanism %r" % (mech,))
+    elif spec.get("role") == "explanation" and not teaches(mech):
+        err.append("%s compares two numbers and never explains a mechanism: it may support a beat, "
+                   "it may not be the beat that teaches" % mech)
     if spec.get("style") not in STYLES:
         err.append("unknown style %r" % (spec.get("style"),))
     if not str(spec.get("source") or "").strip():
@@ -661,7 +706,13 @@ def _footer(c, spec):
 
 
 def render(spec, t, dur, w=W, h=H):
-    c = Canvas(spec["style"])
+    # One ground. The library had three grounds (near-black, navy, cream) and three cards in one
+    # episode would flicker between three products. Near-black is the channel's ground; a variant
+    # has to ask for itself and say why.
+    style = spec["style"]
+    if style != "glow_vector" and not (spec.get("variant") and str(spec.get("variant_why") or "").strip()):
+        style = "glow_vector"
+    c = Canvas(style)
     if spec["style"] == "blueprint":
         c.grid()
     MECHANISMS[spec["mechanism"]][1](c, spec, t, dur)
