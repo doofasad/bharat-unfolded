@@ -197,8 +197,12 @@ def cli():
     elif cmd == 'next-draft':
         # A shelved row is not blocked and not in the intake: it stays in the queue with its reason,
         # and the daily draft does not pick it up until someone puts it back.
+        # A shell is a queue row with nothing behind it - no seed file, no topic file, no script.
+        # It is not a candidate and the picker must not see it: on 27 Dec 2026 a dispatch over eight
+        # shells picked nothing at all and the run still looked as if it had supply to choose from.
         rows = [e for e in q['episodes'] if e['status'] == 'proposed'
-                and not e.get('stages', {}).get('reviewed') and not e.get('shelved')]
+                and not e.get('stages', {}).get('reviewed') and not e.get('shelved')
+                and not e.get('shell')]
         named = len(args) > 1
         # The trend input (owner's mandate, 26 Dec 2026): a subject of ours that is spiking in Google
         # Trends India this week moves above one nobody is searching for. It is a reorder and nothing

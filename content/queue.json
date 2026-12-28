@@ -505,7 +505,9 @@
    "status": "proposed",
    "stages": {
     "proposed": "2026-12-09"
-   }
+   },
+   "shell": true,
+   "shell_note": "a queue row with no seed file, no topic file and no script: it cannot be drafted, and while the picker could see it the draft looked as if it had supply it did not have. Marked 28 Dec 2026; delete the row or give it a seed."
   },
   {
    "dir": "episodes/13-sardar-sarovar-dam",
@@ -549,7 +551,9 @@
    "status": "proposed",
    "stages": {
     "proposed": "2026-12-09"
-   }
+   },
+   "shell": true,
+   "shell_note": "a queue row with no seed file, no topic file and no script: it cannot be drafted, and while the picker could see it the draft looked as if it had supply it did not have. Marked 28 Dec 2026; delete the row or give it a seed."
   },
   {
    "dir": "episodes/21-konkan-railway",
@@ -571,7 +575,9 @@
    "status": "proposed",
    "stages": {
     "proposed": "2026-12-09"
-   }
+   },
+   "shell": true,
+   "shell_note": "a queue row with no seed file, no topic file and no script: it cannot be drafted, and while the picker could see it the draft looked as if it had supply it did not have. Marked 28 Dec 2026; delete the row or give it a seed."
   },
   {
    "dir": "episodes/25-sela-tunnel",
@@ -595,7 +601,9 @@
    "status": "proposed",
    "stages": {
     "proposed": "2026-12-09"
-   }
+   },
+   "shell": true,
+   "shell_note": "a queue row with no seed file, no topic file and no script: it cannot be drafted, and while the picker could see it the draft looked as if it had supply it did not have. Marked 28 Dec 2026; delete the row or give it a seed."
   },
   {
    "dir": "episodes/45-living-root-bridges",
@@ -832,25 +840,33 @@
    "dir": "episodes/wabi-03-bairabi-sairang",
    "title": "Bairabi-Sairang: Aizawl's first railway",
    "status": "proposed",
-   "stages": {}
+   "stages": {},
+   "shell": true,
+   "shell_note": "a queue row with no seed file, no topic file and no script: it cannot be drafted, and while the picker could see it the draft looked as if it had supply it did not have. Marked 28 Dec 2026; delete the row or give it a seed."
   },
   {
    "dir": "episodes/wabi-05-chandrayaan-2",
    "title": "Chandrayaan-2: The orbiter that outlived the crash",
    "status": "proposed",
-   "stages": {}
+   "stages": {},
+   "shell": true,
+   "shell_note": "a queue row with no seed file, no topic file and no script: it cannot be drafted, and while the picker could see it the draft looked as if it had supply it did not have. Marked 28 Dec 2026; delete the row or give it a seed."
   },
   {
    "dir": "episodes/wabi-09-kochi-water-metro",
    "title": "Kochi Water Metro: The metro with no tracks",
    "status": "proposed",
-   "stages": {}
+   "stages": {},
+   "shell": true,
+   "shell_note": "a queue row with no seed file, no topic file and no script: it cannot be drafted, and while the picker could see it the draft looked as if it had supply it did not have. Marked 28 Dec 2026; delete the row or give it a seed."
   },
   {
    "dir": "episodes/wabi-10-mumbai-pune-expressway",
    "title": "Mumbai-Pune Expressway: Through the Ghats",
    "status": "proposed",
-   "stages": {}
+   "stages": {},
+   "shell": true,
+   "shell_note": "a queue row with no seed file, no topic file and no script: it cannot be drafted, and while the picker could see it the draft looked as if it had supply it did not have. Marked 28 Dec 2026; delete the row or give it a seed."
   },
   {
    "dir": "episodes/wabi-cut-samruddhi",

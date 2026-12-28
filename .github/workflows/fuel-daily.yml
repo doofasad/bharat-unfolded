@@ -11,7 +11,11 @@ name: fuel-daily
 
 on:
   schedule:
-    - cron: '0 1 * * 6'        # Saturdays 06:30 IST, three hours before the weekly draft fire
+    # Daily, not weekly. A daily post needs a buffer of seeds standing in front of it, and a tank
+    # that runs once a week cannot hold one: the buffer was empty for a fortnight and every draft
+    # fire found nothing. The engine already exits in seconds when the buffer is at target, so
+    # the daily fire is cheap on the days it has nothing to do, and that is the maintenance mode.
+    - cron: '0 1 * * *'        # 06:30 IST every day, three hours before the daily draft fire
   workflow_dispatch:
     inputs:
       max_new:
