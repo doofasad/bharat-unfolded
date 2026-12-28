@@ -505,8 +505,10 @@ def _d_collapse(c, spec, t, dur):
     piers = int(spec.get("piers") or 2)
     deck = str(spec.get("deck") or "")
     failing = str(spec.get("failing") or "")
-    base = CONTENT_BOT - 150
-    deck_y = CONTENT_TOP + 190
+    # the whole composition lives in the band above the caption area (230..1000), centred,
+    # with the credit given air above the ground line instead of sitting on it
+    base = CONTENT_BOT - 130
+    deck_y = CONTENT_TOP + 220
     left, right = 120, W - 120
     span = (right - left) / float(max(1, piers - 1))
     bad = int(failing.strip()) - 1 if failing.strip().isdigit() else piers // 2
@@ -531,9 +533,9 @@ def _d_collapse(c, spec, t, dur):
         c.line([(x - 52, top - 6), (x - 16, top + thick * 0.30), (x - 44, top + thick * 0.60),
                 (x - 8, bot + 6)], S["accent"], width=11)
     # type: heavy, sized for a phone
-    c.text(100, CONTENT_TOP - 20, str(spec.get("label") or ""), 62, S["ink"], anchor="lm")
+    c.text(100, CONTENT_TOP + 40, str(spec.get("label") or ""), 62, S["ink"], anchor="lm")
     if deck:
-        c.text(100, deck_y - 78, deck, 40, S["mute"], anchor="lm")
+        c.text(100, deck_y - 64, deck, 38, S["mute"], anchor="lm")
     # the credit, wrapped against the canvas scale so it cannot run off the frame
     credit = "Illustration, not a photograph \u00b7 " + str(spec.get("credit") or "")
     maxw = (W - 200) * u
@@ -547,7 +549,7 @@ def _d_collapse(c, spec, t, dur):
     if line:
         lines.append(line)
     for k, ln in enumerate(lines[:3]):
-        c.text(100, CONTENT_BOT - 120 + k * 38, ln, 30, S["mute"], anchor="lm")
+        c.text(100, CONTENT_BOT - 78 + k * 36, ln, 28, S["mute"], anchor="lm")
 
 
 MECHANISMS = {
