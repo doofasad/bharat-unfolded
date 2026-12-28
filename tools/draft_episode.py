@@ -1200,6 +1200,28 @@ def build_scenes(seed, lines, photo_dir=None):
     return scenes
 
 
+def _diagram_beats(seed, lines):
+    """The cards this episode may carry, built from the seed's own facts. Never a guess."""
+    try:
+        import importlib
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "render"))
+        spec_mod = importlib.import_module("diagram_spec")
+    except Exception as exc:                       # a missing builder never costs a post
+        print("diagrams: builder unavailable (%s), the beats keep their photographs" % exc)
+        return []
+    try:
+        beats, why = spec_mod.beats_for(seed, lines)
+    except Exception as exc:
+        print("diagrams: builder failed (%s), the beats keep their photographs" % exc)
+        return []
+    if why:
+        print("diagrams: no card - %s" % why)
+        return []
+    for b in beats:
+        print("diagrams: line %d gets a %s card" % (b["line"], b["spec"]["mechanism"]))
+    return beats
+
+
 def write_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -1326,6 +1348,10 @@ def main():
         "facts": seed["facts"],
         "photos": seed["photos"],
         "music": seed.get("music") or MUSIC,
+        # The tank asks for a card on the beat a photograph cannot explain. The card is built from
+        # the seed's own facts and refuses with a reason when the seed does not state the mechanism;
+        # a refused card writes nothing and the beat keeps its photograph.
+        "diagrams": _diagram_beats(seed, lines),
     })
     write_json(os.path.join(folder, "scenes.json"), build_scenes(seed, lines, os.path.join(folder, "photos")))
     print("drafted episodes/%s (%d lines, %d characters)" % (slug, len(lines), sum(len(x) for x in lines)))
