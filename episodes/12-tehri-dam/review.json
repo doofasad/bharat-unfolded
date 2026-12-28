@@ -3,13 +3,13 @@
  "verdict": "pass",
  "score": 84,
  "pass_score": 60,
- "attempt": 1,
- "reviewed_at": "2026-12-28T20:07:17+05:30",
- "script_sha": "e80f40986c5d3a77",
+ "attempt": 2,
+ "reviewed_at": "2026-12-28T20:09:33+05:30",
+ "script_sha": "1311231876fabc21",
  "owner_override": null,
  "model": {
   "model": "sarvam-105b",
-  "summary": "Replace line 7 with a statement about the human or project consequence of the cost overrun, such as the families displaced or the project delay, to keep the focus on the people affected rather than on dry figures."
+  "summary": "Rewrite line 1 as a physical contradiction or question to hook the viewer, and restructure line 8 to return to that opening hook rather than simply repeating the first line's image."
  },
  "deductions": {
   "model:spec": 8,
@@ -19,17 +19,22 @@
   {
    "line": 8,
    "kind": "no_loop",
-   "why": "the closing line does not return to the opening beat: He sat by the river and fasted, and the town he was trying to save is under the water."
+   "why": "the closing line does not return to the opening beat: He sat by the river and fasted, and the town he tried to save is under the water."
+  },
+  {
+   "line": 1,
+   "kind": "model:no_opening",
+   "why": "Line 1 is a plain narrative statement rather than a physical contradiction or a hook in five to nine words."
   },
   {
    "line": 7,
    "kind": "model:spec",
-   "why": "The line strings together two cost figures without stating the human or project consequence they represent."
+   "why": "Line 7 strings together the final cost figure without explaining the consequence or human impact of the cost overrun."
   },
   {
    "line": 8,
    "kind": "model:loop",
-   "why": "The line returns to the opening image of him fasting by the river and the town underwater, completing the loop."
+   "why": "Line 8 recaps the opening image without returning to the opening hook or contradiction to create a loop."
   }
  ],
  "history": [
@@ -65,6 +70,44 @@
    ],
    "script_sha": "e80f40986c5d3a77",
    "at": "2026-12-28T20:07:17+05:30"
+  },
+  {
+   "attempt": 2,
+   "score": 84,
+   "verdict": "pass",
+   "deductions": {
+    "model:spec": 8,
+    "model:loop": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Rewrite line 1 as a physical contradiction or question to hook the viewer, and restructure line 8 to return to that opening hook rather than simply repeating the first line's image."
+   },
+   "flags": [
+    {
+     "line": 8,
+     "kind": "no_loop",
+     "why": "the closing line does not return to the opening beat: He sat by the river and fasted, and the town he tried to save is under the water."
+    },
+    {
+     "line": 1,
+     "kind": "model:no_opening",
+     "why": "Line 1 is a plain narrative statement rather than a physical contradiction or a hook in five to nine words."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "Line 7 strings together the final cost figure without explaining the consequence or human impact of the cost overrun."
+    },
+    {
+     "line": 8,
+     "kind": "model:loop",
+     "why": "Line 8 recaps the opening image without returning to the opening hook or contradiction to create a loop."
+    }
+   ],
+   "script_sha": "1311231876fabc21",
+   "at": "2026-12-28T20:09:33+05:30"
   }
  ]
 }
