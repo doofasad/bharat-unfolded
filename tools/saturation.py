@@ -140,7 +140,12 @@ def write_queue(ep_dir, result):
         if os.path.basename(e.get("dir", "")) == slug:
             e["saturation"] = {"checked": result.get("query"), "shorts_14d": result["shorts_14d"],
                                "top_views_14d": result["top_views_14d"],
-                               "verdict": result["verdict"]}
+                               "verdict": result["verdict"],
+                               "route": "YouTube web-client Shorts shelf, not the Shorts-filtered "
+                                        "results page the owner measured",
+                               "use": "signal only. These are not the filtered-page figures and "
+                                      "must not be used to block a seed; the gate waits for the "
+                                      "Data API route."}
             json.dump(q, open(qpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             open(qpath, "a").write("\n")
             return True
@@ -191,6 +196,8 @@ if __name__ == "__main__":
     result = check(query)
     print("%-24s %2d Short(s) in 14 days, top %s views -> %s"
           % (query, result["shorts_14d"], "{:,}".format(result["top_views_14d"]), result["verdict"]))
+    print("  signal only: this is the web client's Shorts shelf, not the Shorts-filtered page. "
+          "It does not block a seed.")
     for item in result["top"]:
         print("    %-52s %8s views  %2s days" % (item["title"][:52], "{:,}".format(item["views"]),
                                                  item["days"]))
