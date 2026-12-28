@@ -87,3 +87,24 @@ jobs:
           rep = get("https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode(q))
           print("ANALYTICS", json.dumps(rep, ensure_ascii=False)[:2500])
           PY
+      - name: Rank the sets on percentage viewed
+        # The chief of staff's ranking rule of 29 Dec 2026: average percentage viewed first, views
+        # as the tiebreak, because views alone reward one lucky impression and returning viewers
+        # are still too few to rank anything. This writes content/analytics/sets.json and prints
+        # the table; it is read, not published.
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 tools/set_metrics.py report 30 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep the ranking
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.email "actions@github.com"
+          git config user.name "bharat-unfolded"
+          git add content/analytics/sets.json
+          git diff --cached --quiet || git commit -m "analytics: set ranking $(date -u +%F)"
+          git push || true
