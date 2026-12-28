@@ -2,76 +2,97 @@
  "slug": "12-tehri-dam",
  "title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
  "title_main": "Tehri Dam",
- "title_sub": "Bhagirathi river",
- "angle": "The tallest dam in India, built in one of the most earthquake-prone valleys in the world, and the protest that could not stop it",
- "stamp": "CHALLENGE",
+ "title_sub": "Bhagirathi River",
+ "angle": "The tallest dam in India, in one of the most earthquake-prone zones",
+ "change_over_time": {
+  "before": "Sanctioned at Rs 2,963.66 crore, the dam was first proposed in the 1940s and construction began in 1978.",
+  "after": "The first stage was completed in 2006 at an approved cost of Rs 8,392.45 crore.",
+  "duration": "28 years from the start of construction to the first stage in service."
+ },
+ "stamp": "1978",
  "format": "E",
  "facts": [
   {
-   "claim": "Environmental activist Sunderlal Bahuguna led the protests against the Tehri dam from the 1980s until 2004, and could not stop it.",
+   "claim": "Sunderlal Bahuguna led the people's movement against the Tehri dam from the 1980s until 2004.",
    "value": "",
    "unit": "",
-   "short": "",
-   "event_year": 2004,
+   "short": "Bahuguna's two decades",
    "sources": [
     {
      "url": "https://indianexpress.com/article/india/gandhian-pioneer-sunderlal-bahuguna-chipko-movement-7325081/",
      "publisher": "The Indian Express",
-     "quote": "his name became closely associated with environmental issues, in particular, the Chipko movement and protests against the building of the Tehri dam from the 1980s to 2004",
-     "tier": "secondary"
+     "quote": "Over the decades, his name became closely associated with environmental issues — in particular, the Chipko movement and protests against the building of the Tehri dam from the 1980s to 2004."
     },
     {
      "url": "https://india.mongabay.com/2021/05/obituary-sunderlal-bahuguna-end-of-an-era-for-indian-environmentalism/",
      "publisher": "Mongabay India",
-     "quote": "Bahuguna could not stop Tehri dam but the struggle was not completely in vain",
-     "tier": "secondary"
+     "quote": "Noted Gandhian Sunderlal Bahuguna, known for leading Chipko in the 1970s and the anti-Tehri dam Movement in the 1990s, breathed his last on May 21, 2021."
     }
    ]
   },
   {
-   "claim": "The government approved a revised cost of over Rs 8,390 crore for Tehri Stage I.",
-   "value": "8390",
-   "unit": "crore",
-   "short": "",
-   "event_year": 2013,
+   "claim": "The reservoir drowned Old Tehri Town and fully affected 24 villages, displacing the families who lived there.",
+   "value": "24",
+   "unit": "villages",
+   "short": "a town went under",
+   "sources": [
+    {
+     "url": "https://www.thdc.co.in/sites/default/files/2022-09/rehab-tehri.pdf",
+     "publisher": "THDC India",
+     "quote": "Due to the submergence caused by the reservoir, Old Tehri Town and 24 villages were fully affected, while another 88 villages were partially affected."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "publisher": "Wikipedia, Tehri Dam",
+     "quote": "The protest was against the displacement of town inhabitants and environmental consequences to the weak ecosystem."
+    }
+   ]
+  },
+  {
+   "claim": "The cost rose from Rs 2,963.66 crore to an approved Rs 8,392.45 crore, nearly three times the original budget.",
+   "value": "8,392.45",
+   "unit": "crore rupees",
+   "short": "the price nearly tripled",
    "sources": [
     {
      "url": "https://www.business-standard.com/article/economy-policy/govt-clears-revised-cost-of-tehri-stage-i-project-110102000207_1.html",
      "publisher": "Business Standard",
-     "quote": "The government today approved the revised cost of over Rs 8,390 crore for the Tehri Hydro Electric Project Stage I",
-     "tier": "secondary"
+     "quote": "The decision to revise the cost of the project to Rs 8,392.45 crore, against the original cost of Rs 2,963.66 crore in March 1994, was taken here by the Cabinet Committee on Economic Affairs (CCEA)."
     },
     {
      "url": "https://thdc.co.in/sites/default/files/operational-performance%20/TEHRI_HPP_FEB2026.pdf",
-     "publisher": "THDC India Limited",
-     "quote": "Approved Completion Cost of the Project is Rs 8392.45 cr including IDC",
-     "tier": "primary"
+     "publisher": "THDC India",
+     "quote": "Approved Completion Cost of the Project is ₹8392.45 cr including IDC"
     }
    ]
   },
   {
-   "claim": "With a height of 260.5 m, the Tehri dam is the tallest dam in India.",
+   "claim": "At 260.5 metres it is the tallest dam in India.",
    "value": "260.5",
-   "unit": "m",
-   "short": "",
-   "event_year": 2006,
+   "unit": "metres",
+   "short": "tallest in India",
    "sources": [
     {
      "url": "https://www.thdc.co.in/en/projects/hydro/tehri-dam-HPP-stage-I",
-     "publisher": "THDC India Limited",
-     "quote": "Tehri Hydro Power Plant (HPP) is a storage-based hydropower project comprising a 260.5 m high earth and rockfill dam",
-     "tier": "primary"
+     "publisher": "THDC India",
+     "quote": "Tehri Hydro Power Plant (HPP) is a storage-based hydropower project comprising a 260.5 m high earth and rockfill dam across the River Bhagirathi"
     },
     {
      "url": "https://kids.britannica.com/scholars/article/Tehri-Dam/641171",
      "publisher": "Britannica",
-     "quote": "At 855 feet (260.5 meters) high, it is the tallest dam in the country",
-     "tier": "secondary"
+     "quote": "At 855 feet (260.5 meters) high, it is the tallest dam in the country."
     }
    ]
   }
  ],
  "photos": [
+  {
+   "file": "a_protest_message_against_tehri_dam_garh.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_protest_message_against_Tehri_dam%2C_Garhwal%2C_Uttarakhand.jpg",
+   "author": "LingarajGJ",
+   "licence": "CC BY 2.0",
+   "source": "Wikimedia Commons"
+  },
   {
    "file": "heart_of_india_tehri_dam.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Heart_of_India_Tehri_dam.jpg",
@@ -98,11 +119,5 @@
   "title": "Documentary",
   "author": "AtlasAudio",
   "licence": "Pixabay Content License"
- },
- "used": true,
- "change_over_time": {
-  "before": "Construction on the Tehri dam began in 1978.",
-  "after": "The dam was completed in 2006.",
-  "duration": "28 years"
  }
 }
