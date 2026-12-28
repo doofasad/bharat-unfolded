@@ -136,6 +136,15 @@ def check(title, angle, seed):
         if not plain:
             return "%s is not ASCII" % label, fixed
 
+    # The owner's call of 29 Dec 2026: the title carries the search phrase word for word, names
+    # included, while the narration stays nameless. A title that drops the phrase is a title nobody
+    # searches for, which is the whole point of starting from the phrase.
+    phrase = (seed or {}).get("search_phrase") or ""
+    if phrase:
+        import search_phrase as SP
+        if not SP.title_carries(title, phrase):
+            return "the title does not carry the search phrase word for word: %r" % phrase, ""
+
     full = title if title.endswith(SUFFIX.strip()) else title + SUFFIX
     if len(full) > TITLE_MAX:
         return "the title runs past %d characters with the series suffix" % TITLE_MAX, full
