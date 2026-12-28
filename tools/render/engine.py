@@ -226,6 +226,11 @@ def caption(img,I,t,sc=None):
     # caption at all. The whole decision lives in captions.py so it can be drawn and looked at
     # without rendering an episode; the old chunked path below is untouched when this is off.
     _style = str((globals().get("_PCFG") or {}).get("caption_style") or "")
+    if _style == "burned_later" and not paper:
+        # The amber caption pass (tools/render/captions_amber.py) burns them after assembly, from
+        # word times it measures itself. Drawing here as well would put two caption layers on one
+        # frame, so this style draws none.
+        return img
     if _style == "word_box" and not paper:
         import engine_geometry as _GPw
         import captions as _CAP
