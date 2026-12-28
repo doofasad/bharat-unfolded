@@ -1211,6 +1211,18 @@ def build_scenes(seed, lines, photo_dir=None):
         except Exception as exc:
             print("shot ranking skipped: %s" % exc)
     photos = _sharpest_first(photos, photo_dir)
+    # The hook frame has to be the photograph whose own description carries the key noun of line 1.
+    # On 28 Dec 2026 a turbine hall opened a film whose first line was "He sat by the river and
+    # fasted": the frame gate scored the picture, not the picture against the line.
+    try:
+        import photo_match
+        hook_photo, hook_score = photo_match.best(lines[0] if lines else "", photos)
+        if hook_photo and hook_score:
+            photos = ([hook_photo] + [p for p in photos if p is not hook_photo])
+        elif hook_photo:
+            print("hook photograph: no description carries line 1; keeping the sharpest first")
+    except Exception as exc:
+        print("hook photograph match skipped: %s" % exc)
     if detail_files:
         photos = ([p for p in photos if p["file"] in detail_files]
                   + [p for p in photos if p["file"] not in detail_files])
