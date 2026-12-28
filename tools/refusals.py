@@ -45,7 +45,11 @@ MAX_ATTEMPTS = 3   # three tries, which is what this file's own docstring and th
                    # have always said. It was 2 in the code, so the selftest that asserts three had been
                    # failing on every run. Three is affordable now that the writer shape is one table and the
                    # retries are not being spent on contradictions the code itself caused.
-RETRYABLE = ("validate", "review", "writer")
+# "title" is a writer failure like any other: the writer is asked for a title and an angle and the
+# gate refused what came back. On 28 Dec 2026 a Groq outage made every title ask fail, the workflow
+# set the gate to "title", and this file raised ValueError instead of counting the attempt, so the run
+# crashed and the real cause - no writer - was buried under a traceback.
+RETRYABLE = ("validate", "review", "writer", "title")
 SEED_GATES = ("sources", "photos", "subject_facts", "seed")
 
 
