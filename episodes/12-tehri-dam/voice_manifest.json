@@ -9,51 +9,51 @@
  "segments": [
   {
    "text": "He sat by the river and fasted.",
-   "duration": 1.833,
+   "duration": 1.907,
    "kind": "narration",
-   "sha256": "f766c737326d82eecdedd98d003ad559b9efb428ea872add186d96a36d1ef3d8"
+   "sha256": "040d3031cb9a27fd68b234caef01a27dbdc0cec4cd7a21e5809db60061f4930a"
   },
   {
    "text": "A dam was going up the valley, and it would put a town and its villages under water.",
-   "duration": 4.865,
+   "duration": 4.617,
    "kind": "narration",
-   "sha256": "358470bfd4c1e962314d16b7a969ee44bdb034d5d043c3813a7841386f9b2720"
+   "sha256": "788133c4bfa5b6bfd6a4a6b93ba49085da0b33c3b5c408e516550a9dd337fe58"
   },
   {
    "text": "He led that fight for more than two decades, and he could not stop the dam.",
-   "duration": 3.586,
+   "duration": 3.751,
    "kind": "narration",
-   "sha256": "2c7bb56a3b1bf264cd0a9851f5f7713b38abbddbadb400e680fa8a2c64bf7c42"
+   "sha256": "47ca10e1c1d95940af5768d86c0f75aada71be38eb412d47e3a029984962aa8d"
   },
   {
-   "text": "He turned down the Padma Shri when the project went ahead anyway.",
-   "duration": 2.793,
+   "text": "He refused the award they offered him when the dam went ahead anyway.",
+   "duration": 3.198,
    "kind": "narration",
-   "sha256": "cc0226c3d77ff903d983c20bfb4381eb5dedf44f5fd7334af5819ead6da7d2fb"
+   "sha256": "78dd9cb5478096416d0cf999c630acfdde5b165e37cf69b4908fa8a7902565f7"
   },
   {
    "text": "He sat on the bank of the river and fasted, and the water rose all the same.",
-   "duration": 4.476,
+   "duration": 4.309,
    "kind": "narration",
-   "sha256": "179674da11ed76839addd6fa9d7ef3945e56cf0dc8e0633a5ecedfc93e562db2"
+   "sha256": "81bf61896413104367f70dace3df09bf2612c41076ee6bbfca94bcccb9ea92b1"
   },
   {
    "text": "The families who lived there lost their homes when the water came.",
-   "duration": 3.198,
+   "duration": 3.112,
    "kind": "narration",
-   "sha256": "97566e61088e277bcb97a131e91364f7ba73a36918831f1e6b4eed62c26c5fcc"
+   "sha256": "8a578a1b060040deb6299ce5b6db33efffe3dcfa721f98b26ffef5ca4535c23a"
   },
   {
    "text": "The bill ended at 8,392.45 crore rupees, nearly three times the first estimate.",
-   "duration": 7.114,
+   "duration": 6.632,
    "kind": "narration",
-   "sha256": "00b5d2acc6a868c9c07e52bfa1f56921d2c246b0a0f98b7e688830551c575741"
+   "sha256": "b318f9d34ab92ab0d7c18546c9422b7da6c41426cd959261095a90b48ae59f20"
   },
   {
    "text": "He sat by the river and fasted, and the town he tried to save is under the water.",
-   "duration": 4.79,
+   "duration": 4.157,
    "kind": "narration",
-   "sha256": "13b4700ea93034eb06b892e2a51a676152429cdd0b0c144c74f4a13a53bdb0cf"
+   "sha256": "2966ce41fb10b719e4378ecf939abe8e2163050c16273af2e7de46da76c26a8b"
   }
  ],
  "voice": {
