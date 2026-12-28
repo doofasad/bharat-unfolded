@@ -701,3 +701,4 @@
 {"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 85, "at": "2026-12-26T11:34:01+05:30"}
 {"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 62, "at": "2026-12-26T11:34:03+05:30"}
 {"kind": "tts", "provider": "sarvam", "model": "bulbul:v4-flash", "chars": 32, "at": "2026-12-26T11:34:05+05:30"}
+{"kind": "reviewer_chat", "provider": "sarvam", "model": "sarvam-105b", "usage": {"prompt_tokens": 2905, "completion_tokens": 461, "total_tokens": 3366, "prompt_tokens_details": {"cached_tokens": 2880}, "completion_tokens_details": {"reasoning_tokens": 0}}, "at": "2026-12-28T20:07:17+05:30"}

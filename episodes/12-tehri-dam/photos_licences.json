@@ -1,46 +1,35 @@
 [
  {
-  "file": "a_protest_message_against_tehri_dam_garh.jpg",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/A_protest_message_against_Tehri_dam%2C_Garhwal%2C_Uttarakhand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "commons_page": "https://commons.wikimedia.org/wiki/File:A_protest_message_against_Tehri_dam%2C_Garhwal%2C_Uttarakhand.jpg",
-  "creator": "LingarajGJ",
-  "licence": "CC BY 2.0",
-  "attribution": "LingarajGJ (CC BY 2.0), Wikimedia Commons",
-  "downloaded_at": "2026-12-11T15:33:47Z",
-  "sha256": "ce39b0d1f6626d2dd718c57e55e9fab7a47607ce7c14d71f239b3407ca783d42",
-  "subject": "A protest message against Tehri dam%2C Garhwal%2C Uttarakhand"
- },
- {
   "file": "heart_of_india_tehri_dam.jpg",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Heart_of_India_Tehri_dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "quality": false,
+  "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Heart_of_India_Tehri_dam.jpg/1920px-Heart_of_India_Tehri_dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "commons_page": "https://commons.wikimedia.org/wiki/File:Heart_of_India_Tehri_dam.jpg",
   "creator": "Sachinbauriyan",
   "licence": "CC BY 4.0",
   "attribution": "Sachinbauriyan (CC BY 4.0), Wikimedia Commons",
-  "downloaded_at": "2026-12-11T15:33:50Z",
-  "sha256": "2a025aabe7793ad5c64fc2fced156b3d39c7f48f18a5c54b4be636ad065e75f0",
-  "subject": "Heart of India Tehri dam"
+  "downloaded_at": "2026-12-28T14:37:27Z",
+  "sha256": "2a025aabe7793ad5c64fc2fced156b3d39c7f48f18a5c54b4be636ad065e75f0"
  },
  {
   "file": "lake_created_by_tehri_dam_on_river_bagir.jpg",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Lake_created_By_Tehri_Dam_on_river_Bagirathie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "quality": false,
+  "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Lake_created_By_Tehri_Dam_on_river_Bagirathie.jpg/1920px-Lake_created_By_Tehri_Dam_on_river_Bagirathie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "commons_page": "https://commons.wikimedia.org/wiki/File:Lake_created_By_Tehri_Dam_on_river_Bagirathie.jpg",
   "creator": "Goldi.negi",
   "licence": "CC BY-SA 3.0",
   "attribution": "Goldi.negi (CC BY-SA 3.0), Wikimedia Commons",
-  "downloaded_at": "2026-12-11T15:34:03Z",
-  "sha256": "5a77620f82ef6fa3fc84ec28b421f7930761ad99a1dbb99e0f3e02ad4f15737d",
-  "subject": "Lake created By Tehri Dam on river Bagirathie"
+  "downloaded_at": "2026-12-28T14:37:32Z",
+  "sha256": "5a77620f82ef6fa3fc84ec28b421f7930761ad99a1dbb99e0f3e02ad4f15737d"
  },
  {
   "file": "power_house_of_tehri_dam.jpg",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Power_House_of_Tehri_Dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "quality": false,
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Power_House_of_Tehri_Dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
   "commons_page": "https://commons.wikimedia.org/wiki/File:Power_House_of_Tehri_Dam.jpg",
   "creator": "Haccom",
   "licence": "CC BY-SA 4.0",
   "attribution": "Haccom (CC BY-SA 4.0), Wikimedia Commons",
-  "downloaded_at": "2026-12-11T15:34:07Z",
-  "sha256": "225402610ad8f0654abcb6cf4b4aefe2a3a80cb28678c42299402f5b00ecf4ef",
-  "subject": "Power House of Tehri Dam"
+  "downloaded_at": "2026-12-28T14:37:37Z",
+  "sha256": "225402610ad8f0654abcb6cf4b4aefe2a3a80cb28678c42299402f5b00ecf4ef"
  }
 ]

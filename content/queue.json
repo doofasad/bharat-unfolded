@@ -101,9 +101,11 @@
    "status": "proposed",
    "title": "Tehri Dam: India's Tallest Dam | Bharat Unfolded #Shorts",
    "stages": {
-    "proposed": "2026-12-28T17:25:00+05:30"
+    "proposed": "2026-12-28T17:25:00+05:30",
+    "reviewed": "2026-12-28T20:07:37+05:30"
    },
-   "unblocked": "the cost fact now carries 1994 and 2010, so the seed has an arc; back for its draft"
+   "unblocked": "the cost fact now carries 1994 and 2010, so the seed has an arc; back for its draft",
+   "approved_script_sha256": "56e0fdb548c52b5985db193c442fb35b6440b658439c8fcdc70911384047a4af"
   },
   {
    "dir": "episodes/28-chandrayaan-3",

@@ -1,0 +1,70 @@
+{
+ "episode": "12-tehri-dam",
+ "verdict": "pass",
+ "score": 84,
+ "pass_score": 60,
+ "attempt": 1,
+ "reviewed_at": "2026-12-28T20:07:17+05:30",
+ "script_sha": "e80f40986c5d3a77",
+ "owner_override": null,
+ "model": {
+  "model": "sarvam-105b",
+  "summary": "Replace line 7 with a statement about the human or project consequence of the cost overrun, such as the families displaced or the project delay, to keep the focus on the people affected rather than on dry figures."
+ },
+ "deductions": {
+  "model:spec": 8,
+  "model:loop": 8
+ },
+ "flags": [
+  {
+   "line": 8,
+   "kind": "no_loop",
+   "why": "the closing line does not return to the opening beat: He sat by the river and fasted, and the town he was trying to save is under the water."
+  },
+  {
+   "line": 7,
+   "kind": "model:spec",
+   "why": "The line strings together two cost figures without stating the human or project consequence they represent."
+  },
+  {
+   "line": 8,
+   "kind": "model:loop",
+   "why": "The line returns to the opening image of him fasting by the river and the town underwater, completing the loop."
+  }
+ ],
+ "history": [
+  {
+   "attempt": 1,
+   "score": 84,
+   "verdict": "pass",
+   "deductions": {
+    "model:spec": 8,
+    "model:loop": 8
+   },
+   "hard": [],
+   "model": {
+    "model": "sarvam-105b",
+    "summary": "Replace line 7 with a statement about the human or project consequence of the cost overrun, such as the families displaced or the project delay, to keep the focus on the people affected rather than on dry figures."
+   },
+   "flags": [
+    {
+     "line": 8,
+     "kind": "no_loop",
+     "why": "the closing line does not return to the opening beat: He sat by the river and fasted, and the town he was trying to save is under the water."
+    },
+    {
+     "line": 7,
+     "kind": "model:spec",
+     "why": "The line strings together two cost figures without stating the human or project consequence they represent."
+    },
+    {
+     "line": 8,
+     "kind": "model:loop",
+     "why": "The line returns to the opening image of him fasting by the river and the town underwater, completing the loop."
+    }
+   ],
+   "script_sha": "e80f40986c5d3a77",
+   "at": "2026-12-28T20:07:17+05:30"
+  }
+ ]
+}

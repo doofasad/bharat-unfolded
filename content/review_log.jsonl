@@ -96,3 +96,4 @@
 {"at": "2026-12-24T20:20:50+05:30", "episode": "13-sardar-sarovar-dam", "attempt": 2, "score": 74, "verdict": "pass", "hard": [], "soft": {"model:dry": 8, "model:off_angle": 10, "model:loop": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-25T18:38:07+05:30", "episode": "13-sardar-sarovar-dam", "attempt": 3, "score": 74, "verdict": "pass", "hard": [], "soft": {"model:dry": 8, "model:off_angle": 10, "model:loop": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-26T10:05:39+05:30", "episode": "16-kaleshwaram", "attempt": 1, "score": 92, "verdict": "pass", "hard": [], "soft": {"model:loop": 8}, "model": "sarvam-105b"}
+{"at": "2026-12-28T20:07:17+05:30", "episode": "12-tehri-dam", "attempt": 1, "score": 84, "verdict": "pass", "hard": [], "soft": {"model:spec": 8, "model:loop": 8}, "model": "sarvam-105b"}

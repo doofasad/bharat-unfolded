@@ -1,25 +1,24 @@
 {
- "checked_at": "2026-12-28T13:05:03Z",
+ "checked_at": "2026-12-28T14:37:21Z",
  "spec_version": "2026-12-24.1",
  "facts": [
   {
    "claim": "Sunderlal Bahuguna led the people's movement against the Tehri dam from the 1980s until 2004.",
    "value": "",
    "status": "corroborated",
-   "path": "two_secondaries",
-   "why": "",
+   "path": "one_quote_plus_unreadable",
+   "why": "carried by a quote from Mongabay India; The Indian Express answered HTTP 403 and was not read",
    "checks": [
     {
      "url": "https://indianexpress.com/article/india/gandhian-pioneer-sunderlal-bahuguna-chipko-movement-7325081/",
-     "outcome": "corroborated",
+     "outcome": "unreadable",
      "tier": "secondary",
      "anchor": false,
      "publisher": "The Indian Express",
-     "detail": "quote found",
-     "checked": "quote",
-     "found": [
-      "over the decades, his name became closely associated with environmental issues — in particular, the chipko movement and "
-     ]
+     "detail": "the publisher did not answer and the page was not read (HTTP 403 as bharat-unfolded-check; again with a browser header: HTTP 403)",
+     "code": 403,
+     "date": "2026-12-28",
+     "checked": "unreadable"
     },
     {
      "url": "https://india.mongabay.com/2021/05/obituary-sunderlal-bahuguna-end-of-an-era-for-indian-environmentalism/",
@@ -36,8 +35,41 @@
    ]
   },
   {
-   "claim": "The reservoir drowned Old Tehri Town and fully affected 24 villages, displacing the families who lived there.",
-   "value": "24",
+   "claim": "He sat on the bank of the Bhagirathi and fasted against a dam that would displace the families of the valley.",
+   "value": "",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://india.mongabay.com/2021/05/obituary-sunderlal-bahuguna-end-of-an-era-for-indian-environmentalism/",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "Mongabay India",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "bahuguna stationed himself at the banks of river bhagirathi to oppose the tehri project. the 45-days long fast he undert"
+     ]
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "Wikipedia, Tehri Dam",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "the protest was against the displacement of town inhabitants and environmental consequences to the weak ecosystem."
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "The reservoir drowned Old Tehri Town and the villages around it, displacing the families who lived there.",
+   "value": "",
    "status": "corroborated",
    "path": "one_quote_plus_unreadable",
    "why": "carried by a quote from Wikipedia, Tehri Dam; THDC India answered HTTP None and was not read",
@@ -68,7 +100,7 @@
    ]
   },
   {
-   "claim": "The cost rose from Rs 2,963.66 crore to an approved Rs 8,392.45 crore, nearly three times the original budget.",
+   "claim": "The cost went from Rs 2,963.66 crore in March 1994 to an approved Rs 8,392.45 crore in 2010.",
    "value": "8,392.45",
    "status": "corroborated",
    "path": "one_quote_plus_unreadable",
@@ -100,33 +132,33 @@
    ]
   },
   {
-   "claim": "At 260.5 metres it is the tallest dam in India.",
-   "value": "260.5",
+   "claim": "In 1981 Bahuguna refused the Padma Shri over the government's refusal to cancel the dam.",
+   "value": "",
    "status": "corroborated",
    "path": "one_quote_plus_unreadable",
-   "why": "carried by a quote from Wikipedia, Tehri Dam; THDC India answered HTTP None and was not read",
+   "why": "carried by a quote from Wikipedia, Sunderlal Bahuguna; The Indian Express answered HTTP 403 and was not read",
    "checks": [
     {
-     "url": "https://www.thdc.co.in/en/projects/hydro/tehri-dam-HPP-stage-I",
+     "url": "https://indianexpress.com/article/india/gandhian-pioneer-sunderlal-bahuguna-chipko-movement-7325081/",
      "outcome": "unreadable",
      "tier": "secondary",
      "anchor": false,
-     "publisher": "THDC India",
-     "detail": "the publisher did not answer and the page was not read (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.; again with a browser header: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl)",
-     "code": null,
+     "publisher": "The Indian Express",
+     "detail": "the publisher did not answer and the page was not read (HTTP 403 as bharat-unfolded-check; again with a browser header: HTTP 403)",
+     "code": 403,
      "date": "2026-12-28",
      "checked": "unreadable"
     },
     {
-     "url": "https://en.wikipedia.org/wiki/Tehri_Dam",
+     "url": "https://en.wikipedia.org/wiki/Sunderlal_Bahuguna",
      "outcome": "corroborated",
      "tier": "secondary",
      "anchor": false,
-     "publisher": "Wikipedia, Tehri Dam",
+     "publisher": "Wikipedia, Sunderlal Bahuguna",
      "detail": "quote found",
      "checked": "quote",
      "found": [
-      "tehri dam is a 260.5-metre-high (855 ft) rock and earth-fill embankment dam."
+      "in 1981 bahuguna had refused to accept the padma shri over the government's refusal to cancel the tehri dam project desp"
      ]
     }
    ]
