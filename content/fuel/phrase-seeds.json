@@ -1,0 +1,174 @@
+{
+ "updated": "2026-12-29T06:55:00",
+ "seeds": [
+  {
+   "phrase": "why don't we eat elephant",
+   "question": true,
+   "demand": [
+    "why don't we eat elephant",
+    "why don't we eat elephant meat",
+    "why don't we eat elephants the answer goes back 2 million years",
+    "why don't we eat elephants hindi"
+   ],
+   "intent": "ok: why don't we eat elephant; why don't we eat elephant meat; why don't we eat elephants the answer goes back 2 million years",
+   "from": "why don't we elephant",
+   "group": "animals",
+   "strange": true,
+   "commons_bitmaps": null,
+   "subject": "eat elephant",
+   "found_on": "2026-12-29"
+  },
+  {
+   "phrase": "why do we not explore the ocean",
+   "question": true,
+   "demand": [
+    "why do we not explore the ocean",
+    "why do we explore space but not the ocean",
+    "why are we not exploring the ocean",
+    "why we don't explore the ocean"
+   ],
+   "intent": "ok: why do we not explore the ocean; why do we explore space but not the ocean; why are we not exploring the ocean",
+   "from": "why do we not ocean",
+   "group": "sea",
+   "strange": true,
+   "commons_bitmaps": null,
+   "subject": "explore ocean",
+   "found_on": "2026-12-29"
+  },
+  {
+   "phrase": "the glass is half empty why is there no ice",
+   "question": false,
+   "demand": [
+    "the glass is half empty why is there no ice",
+    "the glass is half empty the glass is half full why is there no ice",
+    "the glass is half empty",
+    "the glass is half full"
+   ],
+   "intent": "ok: the glass is half empty why is there no ice; the glass is half empty the glass is half full why is there no ice; the glass is half empty",
+   "from": "why is there no glass",
+   "group": "materials",
+   "strange": true,
+   "commons_bitmaps": null,
+   "subject": "glass is half empty why is there no ice",
+   "found_on": "2026-12-29"
+  },
+  {
+   "phrase": "why is lightning caused",
+   "question": true,
+   "demand": [
+    "why is lightning caused",
+    "how is lightning caused class 8",
+    "what causes a lightning strike",
+    "why there is lightning"
+   ],
+   "intent": "ok: why is lightning caused; how is lightning caused class 8; what causes a lightning strike",
+   "from": "why do we not lightning",
+   "group": "weather",
+   "strange": false,
+   "commons_bitmaps": null,
+   "subject": "lightning caused",
+   "found_on": "2026-12-29"
+  },
+  {
+   "phrase": "how a satellite work",
+   "question": true,
+   "demand": [
+    "how a satellite works",
+    "how a satellite phone works",
+    "how a satellite dish works",
+    "how satellite works in hindi"
+   ],
+   "intent": "ok: how a satellite works; how a satellite phone works; how a satellite dish works",
+   "from": "how come satellite",
+   "group": "space",
+   "strange": false,
+   "commons_bitmaps": 5038,
+   "subject": "satellite work",
+   "found_on": "2026-12-29"
+  },
+  {
+   "phrase": "why is rupee falling",
+   "question": true,
+   "demand": [
+    "why is rupee falling",
+    "why is rupee falling against us dollar",
+    "why rupee is falling against dollar",
+    "why rupee is falling against dollar telugu"
+   ],
+   "intent": "ok: why is rupee falling; why is rupee falling against us dollar; why rupee is falling against dollar",
+   "from": "why is rupee",
+   "group": "money",
+   "strange": false,
+   "commons_bitmaps": null,
+   "subject": "rupee falling",
+   "found_on": "2026-12-29"
+  },
+  {
+   "phrase": "how does dam work",
+   "question": true,
+   "demand": [
+    "how does dam work",
+    "how does dam work in hindi",
+    "how does dam work to generate hydroelectricity",
+    "how do dams work in cities skylines"
+   ],
+   "intent": "ok: how does dam work; how does dam work in hindi; how does dam work to generate hydroelectricity",
+   "from": "how does dam",
+   "group": "water",
+   "strange": false,
+   "commons_bitmaps": 5411,
+   "subject": "dam work",
+   "found_on": "2026-12-29"
+  },
+  {
+   "phrase": "why don't we eat tiger nuts",
+   "question": true,
+   "demand": [
+    "why don't we eat tiger nuts",
+    "how to eat tiger nuts",
+    "why do we eat animals",
+    "why don't eat"
+   ],
+   "intent": "ok: why don't we eat tiger nuts; how to eat tiger nuts; why do we eat animals",
+   "from": "why don't we tiger",
+   "group": "animals",
+   "strange": true,
+   "commons_bitmaps": null,
+   "subject": "eat tiger nuts",
+   "found_on": "2026-12-29"
+  },
+  {
+   "phrase": "why don't we eat most ocean fish",
+   "question": true,
+   "demand": [
+    "why don't we eat most ocean fish",
+    "what do ocean fish eat",
+    "why don't we eat"
+   ],
+   "intent": "ok: why don't we eat most ocean fish; what do ocean fish eat; why don't we eat",
+   "from": "why don't we ocean",
+   "group": "sea",
+   "strange": true,
+   "commons_bitmaps": null,
+   "subject": "eat most ocean fish",
+   "found_on": "2026-12-29"
+  },
+  {
+   "phrase": "why we don't sleep at night",
+   "question": true,
+   "demand": [
+    "why we don't sleep at night",
+    "why don't you sleep at night",
+    "why do we don't get sleep at night",
+    "darling why don't you sleep at night"
+   ],
+   "intent": "ok: why we don't sleep at night; why don't you sleep at night; why do we don't get sleep at night",
+   "from": "why don't we sleep",
+   "group": "body",
+   "strange": false,
+   "commons_bitmaps": 143,
+   "subject": "sleep at night",
+   "found_on": "2026-12-29"
+  }
+ ]
+}
