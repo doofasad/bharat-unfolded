@@ -11,6 +11,7 @@ on:
   # Back on, 26 Dec 2026: the repo is public, so Actions minutes are no longer billed and the reason
   # this was paused is gone. One run a day, about a minute.
   schedule:
+    - cron: '30 1 * * *'      # 07:00 IST, which starts the chain each morning
     - cron: '42 2 * * *'      # 08:12 IST, so a script sent overnight is read with the morning
     # The four approval buttons are read by polling, not by a webhook: the Vercel listener was
     # retired with the dashboard and GitHub Pages cannot receive a callback. Fifteen-minute polls
@@ -99,7 +100,16 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -uo pipefail
-          sleep 45
+          # Two minutes between reads, not seventy-five seconds: he types a handful of times a day,
+          # and two minutes still reads as instant to someone who just sent a word.
+          sleep 90
+          # Daytime only, 07:00 to 23:00 IST. The last read before 23:00 ends the chain and the
+          # 07:00 cron starts it again; nothing is asking him anything at three in the morning.
+          hour=$(date +%H)
+          if [ "$hour" -lt 7 ] || [ "$hour" -ge 23 ]; then
+            echo "outside the 07:00-23:00 IST window ($hour IST); the chain ends here and the 07:00 cron restarts it" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           busy=$(gh run list --repo "$REPO" --workflow 0e-replies.yml --limit 20 --json status \
                  --jq '[.[] | select(.status == "queued" or .status == "in_progress")] | length' 2>/dev/null || echo "")
           if [ -z "$busy" ]; then
