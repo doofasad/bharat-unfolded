@@ -278,6 +278,7 @@ def main():
     if not tok or not want:
         return 3
     state = load(STATE, {})
+    before = (state.get("offset"), state.get("bot_id"))
     injected = injected_update()
     if injected is not None:
         got, err = [injected], ""
@@ -362,9 +363,14 @@ def main():
             rl.telegram("<b>I heard you.</b>\nNothing on this line acts on its own: the four buttons "
                         "on an approval message are what count. Say <b>credits</b> for the breakdown.")
             print("replied to a plain message")
-    if got and injected is None and "--dry-run" not in sys.argv:
-        state["last_read_at"] = iso(now())
-        save(STATE, state)
+    if injected is None and "--dry-run" not in sys.argv:
+        if got:
+            state["last_read_at"] = iso(now())
+        # Save when the offset moved, and also when the guard above reset it or learned the bot id.
+        # Saving only on a non-empty read meant a reset never reached the repo: the guard fired on
+        # every run, the file on main kept the stale offset, and the bot id was never recorded.
+        if got or (state.get("offset"), state.get("bot_id")) != before:
+            save(STATE, state)
     if not got:
         print("nothing was waiting on Telegram at this read")
     return 0
