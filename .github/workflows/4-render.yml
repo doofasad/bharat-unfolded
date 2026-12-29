@@ -67,6 +67,23 @@ jobs:
           retention-days: 1
           name: "final-${{ inputs.episode }}"
           path: "episodes/${{ inputs.episode }}/final.mp4"
+      - name: Cutdown (ten seconds, living first frame, the question first)
+        # The finding of 29 Dec 2026: every upload over thirty seconds has never passed 24 views and
+        # every upload above a hundred views is ten seconds. So the episode ships twice. This is one
+        # step off the same render, not a second pipeline: it cuts the finished file. It refuses when
+        # the script has no question line, or when the question line sits on a picture of a
+        # structure, because those are writer and photo-choice problems, not cutting problems.
+        if: always() && hashFiles('episodes/${{ inputs.episode }}/final.mp4') != ''
+        continue-on-error: true
+        run: |
+          python3 tools/render/cutdown.py "episodes/${{ inputs.episode }}" | tee -a "$GITHUB_STEP_SUMMARY" || \
+            echo "**No cutdown:** the step above says why. The full episode is unaffected." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('episodes/${{ inputs.episode }}/cutdown.mp4') != ''
+        with:
+          retention-days: 1
+          name: "cutdown-${{ inputs.episode }}"
+          path: "episodes/${{ inputs.episode }}/cutdown.mp4"
       # The dashboard reads the queue, so a stage that is not stamped is invisible there.
       - name: Record the built stage
         if: success()
