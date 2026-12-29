@@ -1,0 +1,45 @@
+fuel: gate spec 2026-12-24.1 (published)
+fuel: 5 seed(s) in the buffer, target 7, target writer pr
+  shape: 0 built subject(s) tried before 3 failure subject(s)
+candidate: Aberfan colliery tip slide, Merthyr Tydfil, 21 October 1966
+  resolved: 'Aberfan colliery tip slide, Merthyr Tydfil, 21 October 1966' -> 'Aberfan disaster'
+  DISCARD: only 0 references on the article
+candidate: Malpasset arch dam failure above Fréjus, 2 December 1959
+  unresolved: 'Malpasset arch dam failure above Fréjus, 2 December 1959' found no Wikipedia page
+  UNPROCESSED: no Wikipedia page resolved for 'Malpasset arch dam failure above Fréjus' (attempt 1, comes back next run)
+candidate: Clapham Junction rail crash near Clapham Junction station, London, 12 December 1988
+  resolved: 'Clapham Junction rail crash near Clapham Junction station, London, 12 December 1988' -> 'Clapham Junction rail crash'
+  article: Clapham Junction rail crash (6 references)
+  commons: 2 usable photograph(s), 0 video, 6 API call(s); providers: article=2, search=0
+  DISCARD: only 2 real visual(s) of the subject after every provider (2 photograph, 0 clip, 0 illustration); the bar is 5
+candidate: Amagasaki derailment on the JR Fukuchiyama Line, 25 April 2005
+  resolved: 'Amagasaki derailment on the JR Fukuchiyama Line, 25 April 2005' -> '2005 Amagasaki derailment'
+  article: 2005 Amagasaki derailment (11 references)
+  UNPROCESSED: timed out on its slice, comes back next run
+candidate: Chenab Bridge
+  resolved: 'Chenab Bridge' -> 'Chenab Rail Bridge'
+  DISCARD: duplicate of 07-anji-khad-bridge
+candidate: Anji Khad Bridge
+  resolved: 'Anji Khad Bridge' -> 'Anji Khad Bridge'
+  DISCARD: duplicate of 07-anji-khad-bridge
+candidate: Bogibeel Bridge
+  resolved: 'Bogibeel Bridge' -> 'Bogibeel Bridge'
+  DISCARD: duplicate of 05-bogibeel-bridge
+candidate: Dhola Sadiya Bridge
+  resolved: 'Dhola Sadiya Bridge' -> 'Dhola–Sadiya Bridge'
+  DISCARD: duplicate of 06-dhola-sadiya-bridge
+candidate: Signature Bridge
+  resolved: 'Signature Bridge' -> 'Signature Bridge'
+  DISCARD: duplicate of 08-signature-bridge
+fuel: wrote 0, discarded 9
+fuel: rejected this run:
+  - Aberfan colliery tip slide, Merthyr Tydfil, 21 October 1966: only 0 references on the article
+  - Malpasset arch dam failure above Fréjus, 2 December 1959: unresolved: no Wikipedia page resolved for 'Malpasset arch dam failure above Fréjus'
+  - Clapham Junction rail crash near Clapham Junction station, London, 12 December 1988: only 2 real visual(s) of the subject after every provider (2 photograph, 0 clip, 0 illustration); the bar is 5
+  - Amagasaki derailment on the JR Fukuchiyama Line, 25 April 2005: timed out on its slice
+  - Chenab Bridge: duplicate of 07-anji-khad-bridge
+  - Anji Khad Bridge: duplicate of 07-anji-khad-bridge
+  - Bogibeel Bridge: duplicate of 05-bogibeel-bridge
+  - Dhola Sadiya Bridge: duplicate of 06-dhola-sadiya-bridge
+  - Signature Bridge: duplicate of 08-signature-bridge
+fuel: top reason: duplicate of N-anji-khad-bridge (2)
