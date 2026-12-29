@@ -66,15 +66,46 @@ def request(episode, test=False):
         text = ("<b>TEST: nothing is at stake</b>\nThis is the button proof, not a script. Press any "
                 "button; it will record the answer and start nothing.\n\n" + text)
         slug = episode.rstrip("/").split("/")[-1]
+    if not test and open_question():
+        # One question at a time. This script waits its turn instead of putting a second question
+        # in front of him.
+        record(slug, "waiting")
+        return None, None, slug
     record(slug, "pending")
-    waiting = len(pending_slugs())
-    return text + "\n\n" + reply_line(slug, waiting), None, slug
+    return text + "\n\n" + reply_line(), None, slug
 
 
 def pending_slug():
     """The newest episode waiting for an answer, so a typed yes reaches the same place a tap does."""
     rows = [(v.get("at") or "", k) for k, v in load().items() if v.get("state") == "pending"]
     return max(rows)[1] if rows else None
+
+
+def open_question():
+    """The single script he is being asked about. Never more than one: two live questions would
+    force him to type an id, and he will only ever type one word."""
+    rows = [(v.get("at") or "", k) for k, v in load().items() if v.get("state") == "pending"]
+    return max(rows)[1] if rows else None
+
+
+def waiting_slugs():
+    """Scripts that need an answer but are not being asked about yet, oldest first."""
+    rows = [(v.get("at") or "", k) for k, v in load().items() if v.get("state") == "waiting"]
+    return [k for _, k in sorted(rows)]
+
+
+def ask_next():
+    """After an answer, ask about the next script that was waiting behind it. Returns the message to
+    send, or None when nothing else is waiting."""
+    if open_question():
+        return None
+    rest = waiting_slugs()
+    if not rest:
+        return None
+    nxt = rest[0]
+    record(nxt, "pending")
+    text, _slug = message("episodes/" + nxt)
+    return text + "\n\n" + reply_line()
 
 
 def pending_slugs():
@@ -163,17 +194,12 @@ def message(episode):
     return "\n".join(lines), slug
 
 
-def reply_line(slug, waiting=1):
-    """The one line every message that wants an answer ends with.
+def reply_line(verb="yes"):
+    """The one line a question ends with: one word, ready to copy.
 
-    Owner's call, 29 Dec 2026: no buttons anywhere. A button that does not arrive is worse than no
-    button, and the four answers work perfectly well typed. This line carries the exact tokens, ready
-    to copy, and it carries the script id when more than one script is waiting, so a reply can never
-    be ambiguous."""
-    if waiting and waiting > 1:
-        return ("Reply: yes %s \u00b7 no %s \u00b7 park %s \u00b7 improve %s <one line>"
-                % (slug, slug, slug, slug))
-    return "Reply: yes \u00b7 no \u00b7 park \u00b7 improve <one line>"
+    Owner's call, 29 Dec 2026: he will only ever type one word. No ids, no notes, nothing after it.
+    All four words work alone, so the line names the one the question is really asking."""
+    return "Reply: %s" % verb
 
 
 def markup(slug):
@@ -238,13 +264,13 @@ def act(verb, slug, note=""):
                        capture_output=True, text=True)
         return True, "Dropped. It will not be picked again, and the tank moves to the next seed."
     if verb == "improve":
-        if not note:
-            record(slug, "improve_requested")
-            return True, "What should change? Send it as one line and I will put the script back to the writer with it."
-        record(slug, "improve_requested", note)
+        # Owner's call, 29 Dec 2026: improve on its own is complete. It means improve it yourself,
+        # no note from him, and he is told what changed in one line.
+        record(slug, "improve_requested", note or "improve on your own judgement")
         ok, detail = dispatch("0a-draft.yml", episode=ep)
-        return ok == 0, ("Sent back to the writer with your note.\n%s" % detail) if ok == 0 else \
-            ("The note is saved, but the rewrite did not start: %s" % detail)
+        return ok == 0, ("Improve: rewriting it now on my judgement, no note needed. It comes back "
+                         "with the one line saying what changed.\n%s" % detail) if ok == 0 else \
+            ("The rewrite did not start: %s" % detail)
     if verb == "park":
         record(slug, "parked")
         subprocess.run([sys.executable, os.path.join(ROOT, "tools", "episode_state.py"),
@@ -273,6 +299,16 @@ def main(argv):
         ok = rl.telegram(text, parse_mode="HTML")
         print("%s approval asked for %s" % ("sent" if ok else "COULD NOT SEND", slug))
         return 0 if ok else 3
+    if cmd == "request":
+        ep = argv[1] if len(argv) > 1 else ""
+        text, _mark, slug = request(ep)
+        if text is None:
+            print("%s needs an answer, but a question is already open: it waits its turn" % slug)
+            return 0
+        import review_loop as rl
+        ok = rl.telegram(text, parse_mode="HTML")
+        print("%s approval asked for %s" % ("sent" if ok else "COULD NOT SEND", slug))
+        return 0 if ok else 3
     if cmd == "message":
         text, slug = message(argv[1])
         print(text)
@@ -296,12 +332,12 @@ def selftest():
         ok, said = act("no", "01-chenab-bridge")
         assert state_of("01-chenab-bridge") == "rejected", "No must drop the episode"
 
+        # Improve alone is complete: no note, the rewrite starts on our judgement.
         ok, said = act("improve", "02-pamban-bridge")
-        assert state_of("02-pamban-bridge") == "improve_requested", "Improve must ask for a note"
-        assert "what should change" in said.lower(), "Improve must ask him for the note: %r" % said
-        ok, said = act("improve", "02-pamban-bridge", note="say what the bridge cost")
-        assert "0a-draft.yml" in said, "Improve with a note must send it back to the writer: %r" % said
-        assert load()["02-pamban-bridge"]["note"] == "say what the bridge cost"
+        assert state_of("02-pamban-bridge") == "improve_requested", "Improve alone must move it"
+        assert "0a-draft.yml" in said, "Improve alone must send it back to the writer: %r" % said
+        assert "what should change" not in said.lower(), "Improve alone must not ask for a note: %r" % said
+        assert load()["02-pamban-bridge"]["note"] == "improve on your own judgement"
 
         ok, said = act("park", "03-atal-tunnel")
         assert state_of("03-atal-tunnel") == "parked", "Park must return the subject to the shelf"
@@ -323,14 +359,25 @@ def selftest():
         # Owner's call, 29 Dec 2026: no keyboards anywhere. What a message carries instead is the
         # literal words to type, and the id when more than one script is waiting.
         assert markup(slug) is None, markup(slug)
-        assert reply_line("12-tehri-dam", 1) == "Reply: yes \u00b7 no \u00b7 park \u00b7 improve <one line>"
-        assert reply_line("12-tehri-dam", 2) == ("Reply: yes 12-tehri-dam \u00b7 no 12-tehri-dam "
-                                                 "\u00b7 park 12-tehri-dam \u00b7 improve "
-                                                 "12-tehri-dam <one line>"), reply_line("12-tehri-dam", 2)
+        assert reply_line() == "Reply: yes", reply_line()
+        assert reply_line("improve") == "Reply: improve", reply_line("improve")
+        # one question at a time, and the line is one word
+        record("12-tehri-dam", "waiting")
+        record("01-chenab-bridge", "waiting")
         asked, mark, got_slug = request("episodes/12-tehri-dam")
         assert mark is None, "no message carries a keyboard any more"
-        assert asked.rstrip().endswith(reply_line(got_slug, len(pending_slugs()))), \
-            "the message must end with the words to type: %r" % asked[-80:]
+        assert asked is not None and asked.rstrip().endswith("Reply: yes"), \
+            "the question must end with one word: %r" % (asked or "")[-80:]
+        second, _m, _s = request("episodes/01-chenab-bridge")
+        assert second is None, "a second question must not be put in front of him"
+        assert state_of("01-chenab-bridge") == "waiting", state_of("01-chenab-bridge")
+        # a bare word answers the one open question, then the next one is asked
+        ok, said = act("improve", "12-tehri-dam")
+        assert state_of("12-tehri-dam") == "improve_requested"
+        assert "what should change" not in said.lower(), "Improve alone must not ask him for a note"
+        nxt = ask_next()
+        assert nxt and nxt.rstrip().endswith("Reply: yes"), nxt
+        assert state_of("01-chenab-bridge") == "pending", state_of("01-chenab-bridge")
         print("approval selftest: Yes records and starts the run, No drops, Improve asks then "
               "rewrites, Park shelves; no message carries a keyboard; the message says the window "
               "and ends with the words to type")

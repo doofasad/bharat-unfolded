@@ -313,6 +313,11 @@ def answer_by_text(msg, verb, rest, tok):
     note = rest if verb == "improve" else ""
     ok, said = SA.act(verb, target, note=note)
     rl.say("<b>%s</b>\n%s" % (verb.title(), rl.esc(said)))
+    # Only now, once his one word has been acted on, does the next script get its question.
+    nxt = SA.ask_next()
+    if nxt:
+        rl.telegram(nxt, parse_mode="HTML")
+        print("asked about the next script in line")
     print("%s %s by text: %s" % (verb, target, said))
 
 
