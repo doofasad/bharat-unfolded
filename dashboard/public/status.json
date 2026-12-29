@@ -3,7 +3,7 @@
     {
       "slug": "12-tehri-dam",
       "title": "Tehri Dam: the town that is still under the water",
-      "status": "blocked",
+      "status": "built",
       "stages": {
         "proposed": "2026-12-28T17:25:00+05:30",
         "written": null,
@@ -11,9 +11,7 @@
         "voiced": "2026-12-28T20:16:14+05:30",
         "built": "2026-12-28T20:34:17+05:30",
         "posted": null
-      },
-      "reason": "FRAME GATE: BLOCKED (WEAK scenes)",
-      "blocked_stage": "built"
+      }
     },
     {
       "slug": "69-grenfell-tower-fire",
