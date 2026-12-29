@@ -73,7 +73,10 @@ NOT_A_SUBJECT = re.compile(r"\b(essentials|worth it|review|price|vs|versus|for y
                            r"good for you|benefits|side effects|recipe|taste|flavour|flavor|"
                            r"healthy|important|better|worse|safe|dangerous|illegal|called that|"
                            r"laggy|game|gaming|phone|app|movie|song|solidworks|blender|mcqueen|"
-                           r"excel|photoshop|android|iphone|whatsapp|instagram)\b", re.I)
+                           r"excel|photoshop|android|iphone|whatsapp|instagram|star wars|real steel|"
+                           r"marvel|anime|trailer|episode|season|actor|actress|celebrity|"
+                           r"pad|period|wipe|pregnancy|doctor|medicine|tablet|injection|"
+                           r"bedroom|vastu|evil eye|black magic|ghost|jinn|my )\b", re.I)
 
 
 DDG = "https://duckduckgo.com/ac/?type=list&q="
@@ -212,6 +215,27 @@ def named_structure_seeds():
     return unique
 
 
+def subject_of(phrase):
+    """The searchable subject inside a question, so the tank can resolve it to an article.
+
+    "why don't we milk pigs" is a question, not a title Wikipedia has. The subject is what is left
+    when the question words come off: milk pigs. The engine still decides whether that resolves,
+    whether there is an arc, and whether it is a story.
+    """
+    words = phrase.strip()
+    # strip question words repeatedly: "why is rupee so weak" has two of them in front
+    for _ in range(4):
+        stripped = re.sub(r"^(why|how|what|when|where|which|who|do|does|did|can|could|is|are|"
+                          r"was|were|so|very|really)\b", "", words, flags=re.I).strip()
+        if stripped == words:
+            break
+        words = stripped
+    words = re.sub(r"\b(don't|dont|do not|doesn't|does not|not|we|you|they|it|the|a|an|so|"
+                   r"anymore|more|when|if)\b", " ", words, flags=re.I)
+    words = re.sub(r"\s+", " ", words).strip(" ?.,")
+    return words
+
+
 def candidates(log=print):
     """Every surviving phrase with its evidence, ranked: questions first, then by demand breadth."""
     spent = spent_words()
@@ -246,6 +270,11 @@ def candidates(log=print):
                     continue
                 if COLLAPSE.search(p) or SCHOOL.search(p):
                     continue          # the retired shape, and the questions school already answered
+                subject = subject_of(p)
+                # a garbled question ("how come cyclone") and an absence fragment ("there no ...")
+                # are not subjects, and a one-word subject is a class rather than a thing
+                if not subject or subject.startswith(("there ", "come ")) or len(subject.split()) < 2:
+                    continue
                 out.append({"phrase": p, "question": bool(QUESTION.match(p)),
                             "demand": offers[:4], "intent": why, "from": q, "group": group,
                             "strange": bool(STRANGE.search(p))})
@@ -293,27 +322,6 @@ def enrich(rows, limit):
 
 
 SEEDS_PATH = os.path.join(ROOT, "content", "fuel", "phrase-seeds.json")
-
-
-def subject_of(phrase):
-    """The searchable subject inside a question, so the tank can resolve it to an article.
-
-    "why don't we milk pigs" is a question, not a title Wikipedia has. The subject is what is left
-    when the question words come off: milk pigs. The engine still decides whether that resolves,
-    whether there is an arc, and whether it is a story.
-    """
-    words = phrase.strip()
-    # strip question words repeatedly: "why is rupee so weak" has two of them in front
-    for _ in range(4):
-        stripped = re.sub(r"^(why|how|what|when|where|which|who|do|does|did|can|could|is|are|"
-                          r"was|were|so|very|really)\b", "", words, flags=re.I).strip()
-        if stripped == words:
-            break
-        words = stripped
-    words = re.sub(r"\b(don't|dont|do not|doesn't|does not|not|we|you|they|it|the|a|an|so|"
-                   r"anymore|more|when|if)\b", " ", words, flags=re.I)
-    words = re.sub(r"\s+", " ", words).strip(" ?.,")
-    return words
 
 
 def fill(limit=10, log=print):

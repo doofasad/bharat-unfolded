@@ -44,4 +44,6 @@ jobs:
           git config user.name "bharat-unfolded"
           git add content/fuel/phrase-seeds.json
           git diff --cached --quiet || git commit -m "well: phrase seeds $(date -u +%F)"
+          # another workflow may have pushed while this one ran; rebase rather than lose the file
+          git pull --rebase --autostash -q origin main || true
           git push || true
