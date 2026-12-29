@@ -11,6 +11,12 @@
   "note": "",
   "state": "approved"
  },
+ "test-button-proof": {
+  "at": "2026-12-29T16:52:07+05:30",
+  "by": "telegram",
+  "note": "",
+  "state": "pending"
+ },
  "test-injected-proof": {
   "at": "2026-12-29T13:43:27+05:30",
   "by": "telegram",
