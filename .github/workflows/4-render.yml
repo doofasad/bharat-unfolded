@@ -15,7 +15,7 @@ jobs:
         with: {node-version: "22"}
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - run: pip install pillow numpy faster-whisper
+      - run: pip install pillow numpy faster-whisper "av>=12"
       - name: Word times for the captions (falls back to an even spread if the aligner fails)
         run: python3 tools/render/align.py "episodes/${{ inputs.episode }}" || true
       - name: Base layer (one mp4 per scene)
