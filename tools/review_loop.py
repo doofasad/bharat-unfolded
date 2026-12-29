@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Shared Telegram utilities. Episode state is in episode_state.py."""
-import argparse, json, os, sys, urllib.request
+import argparse, json, os, re, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 IST = timezone(timedelta(hours=5,minutes=30))
 QUEUE = os.environ.get("QUEUE_PATH", "content/queue.json")
@@ -112,6 +112,23 @@ def esc(text):
 def tap_data(verb, e):
     """The callback_data a button carries: the verb and the episode folder, inside Telegram's 64 bytes."""
     return ("%s:%s" % (verb, os.path.basename(str(e.get("dir", "")).rstrip("/"))))[:64]
+
+
+TAGS = re.compile(r"</?(b|i|u|s|code|pre)>")
+
+
+def plain(text):
+    """The line with its tags taken out.
+
+    A message sent without parse_mode shows its tags to the reader. On 29 Dec 2026 he was shown
+    "<b>I heard you.</b>" literally, which reads as a broken bot rather than a styled one."""
+    s = TAGS.sub("", str(text or ""))
+    return s.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+
+
+def say(text, **k):
+    """One line to him as plain text: no parse_mode, so a stray character in a title cannot break it."""
+    return telegram(plain(text), **k)
 
 
 def telegram(text, tok=None, chat=None, parse_mode=None, reply_markup=None):

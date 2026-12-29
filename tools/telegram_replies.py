@@ -265,7 +265,7 @@ def SA_note(msg):
     if not text or not slug:
         return False
     ok, said = SA.act("improve", slug, note=text)
-    rl.telegram("<b>Improve</b>\n%s" % rl.esc(said))
+    rl.say("<b>Improve</b>\n%s" % rl.esc(said))
     print("improve note for %s: %s" % (slug, said))
     return True
 
@@ -301,19 +301,19 @@ def answer_by_text(msg, verb, rest, tok):
         if len(named) == 1:
             target = named[0]
         else:
-            rl.telegram("<b>%s</b>\nMore than one script is waiting: %s.\nType the word with the one "
+            rl.say("<b>%s</b>\nMore than one script is waiting: %s.\nType the word with the one "
                         "you mean, for example <b>%s %s</b>."
                         % (verb.title(), ", ".join(waiting[:6]), verb, waiting[0]))
             print("ambiguous answer %r with %d waiting; asked which" % (verb, len(waiting)))
             return
     else:
-        rl.telegram("<b>%s</b>\nNo script is waiting for an answer, so nothing changed."
+        rl.say("<b>%s</b>\nNo script is waiting for an answer, so nothing changed."
                     % verb.title())
         print("typed answer with nothing pending: %s" % verb)
         return
     note = rest if verb == "improve" else ""
     ok, said = SA.act(verb, target, note=note)
-    rl.telegram("<b>%s</b>\n%s" % (verb.title(), rl.esc(said)))
+    rl.say("<b>%s</b>\n%s" % (verb.title(), rl.esc(said)))
     print("%s %s by text: %s" % (verb, target, said))
 
 
@@ -398,7 +398,7 @@ def main():
             # Anything else he types gets one line back. Silence is the worst answer of all: it
             # reads the same whether the bot is fine and busy, or not reading him at all, and on
             # 29 Dec 2026 he had to report a silence because the bot said nothing either way.
-            rl.telegram("<b>I heard you.</b>\nTo answer a script, type <b>yes</b>, <b>no</b>, "
+            rl.say("<b>I heard you.</b>\nTo answer a script, type <b>yes</b>, <b>no</b>, "
                         "<b>park</b> or <b>improve &lt;what should change&gt;</b>. "
                         "Say <b>credits</b> for the breakdown.")
             print("replied to a plain message")

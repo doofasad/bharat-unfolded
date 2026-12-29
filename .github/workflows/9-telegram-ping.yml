@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           git config user.email "actions@github.com"
           git config user.name "pipeline"
-          git add content/telegram.json 2>/dev/null || true
+          git add content/telegram.json content/approvals.json 2>/dev/null || true
           git diff --cached --quiet && { echo "no chat id to save"; exit 0; }
           git commit -m "telegram: save the alert chat id"
           git pull --rebase --autostash || true
