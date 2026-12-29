@@ -59,9 +59,13 @@ def record(slug, state, note=""):
     return rows[slug]
 
 
-def request(episode):
+def request(episode, test=False):
     """Record that his answer is pending and give back the message and its four buttons."""
     text, slug = message(episode)
+    if test:
+        text = ("<b>TEST: nothing is at stake</b>\nThis is the button proof, not a script. Press any "
+                "button; it will record the answer and start nothing.\n\n" + text)
+        slug = episode.rstrip("/").split("/")[-1]
     record(slug, "pending")
     return text, markup(slug), slug
 
@@ -190,6 +194,10 @@ def act(verb, slug, note=""):
     ep = slug if slug.startswith("episodes/") else "episodes/" + slug
     if verb not in VERBS:
         return False, "I do not know that answer, so nothing was changed."
+    # A slug beginning with test- is the button proof, not an episode: it records the answer and
+    # starts nothing. The payload, the handler and the reply are the real ones, so a tap on it proves
+    # the real path without launching a run against a script that does not exist.
+    is_test = slug.startswith("test-")
     now_state = state_of(slug)
     if now_state and now_state != "pending":
         if verb == "improve" and now_state == "improve_requested" and note:
@@ -198,6 +206,9 @@ def act(verb, slug, note=""):
             return True, "Already approved. Nothing was started twice."
         else:
             return True, "That script has already moved: %s." % MOVED.get(now_state, now_state)
+    if is_test:
+        record(slug, verb if verb != "yes" else "approved")
+        return True, "Test tap received: %s. The path works and nothing was started." % verb.upper()
     if verb == "yes":
         record(slug, "approved")
         ok, detail = dispatch("0-daily.yml", episode=ep, post="yes")
@@ -238,8 +249,9 @@ def main(argv):
     if cmd == "state":
         print(state_of(argv[1].rstrip("/").split("/")[-1]) or "none")
         return 0
-    if cmd == "request":
-        text, mark, slug = request(argv[1])
+    if cmd == "request-test":
+        slug = argv[1] if len(argv) > 1 else "test-button-proof"
+        text, mark, slug = request(slug, test=True)
         import review_loop as rl
         ok = rl.telegram(text, parse_mode="HTML", reply_markup=mark)
         print("%s approval asked for %s" % ("sent" if ok else "COULD NOT SEND", slug))
