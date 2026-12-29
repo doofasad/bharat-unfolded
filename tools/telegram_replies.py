@@ -248,13 +248,20 @@ def main():
     if got is None:
         print(err, file=sys.stderr)
         return 3
+    # Say what was read, every run. A run that found an empty queue and a run that silently failed
+    # used to leave the same log, and on 29 Dec 2026 that cost a real tap's story: the tap was on his
+    # phone, the queue was empty, and the log said nothing either way.
+    print("Telegram read: %d update(s) waiting at offset %s" % (len(got), state.get("offset")))
     for update in got:
         state["offset"] = max(state.get("offset") or 0, int(update.get("update_id", 0)) + 1)
         if "--dry-run" in sys.argv:
             continue
         cb = update.get("callback_query") or {}
         msg = cb.get("message") if cb else (update.get("message") or {})
+        if cb:
+            print("update %s: button %r" % (update.get("update_id"), str(cb.get("data") or "")))
         if str(((msg or {}).get("chat") or {}).get("id", "")) != want:
+            print("update %s came from a chat that is not the owner's; skipped" % update.get("update_id"))
             continue
         if cb:
             verb, _, slug = str(cb.get("data") or "").partition(":")
@@ -297,6 +304,8 @@ def main():
     if got and "--dry-run" not in sys.argv:
         state["last_read_at"] = iso(now())
         save(STATE, state)
+    if not got:
+        print("nothing was waiting on Telegram at this read")
     return 0
 
 
