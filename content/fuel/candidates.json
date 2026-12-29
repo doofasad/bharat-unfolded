@@ -1,5 +1,18 @@
 [
  {
+  "slug": "vande-bharat-track-limit",
+  "subject": "Vande Bharat Express",
+  "cause": "The train was built as a semi-high-speed set able to run far faster than most of the Indian network's track geometry allows, so its timetabled speed is set by the line rather than by the train.",
+  "consequence": "The service runs at the speed its route permits, not the speed it was designed for, and the gap between the two is the reason a train that looks like a fast train keeps a schedule a slower one could keep.",
+  "cause_year": 2019,
+  "consequence_year": 2026,
+  "primary_source": "Wikipedia, Vande Bharat Express, and the Indian Railways speed-certification record for the route it runs on",
+  "commons_note": "Wikimedia Commons holds over 200 photographs of the train itself, which is the subject, so the five-visual bar is met from the subject's own pictures.",
+  "search_phrase": "vande bharat train",
+  "set_id": "vande-bharat",
+  "note": "Added by the chief of staff on 29 Dec 2026 for the 30 Dec window: the first searchable subject, chosen from YouTube autocomplete rather than taste. Not a disaster story: if the tank's shape gate refuses it, that is a real finding about the tank, not a reason to lower the gate."
+ },
+ {
   "slug": "quebec-bridge-collapse-1907",
   "subject": "Collapse of the Quebec Bridge over the St. Lawrence River, 29 August 1907",
   "cause": "The stress sheets approved on 29 March 1904, 30 June 1904 and 25 May 1905 made up the bridge members from dead-load concentrations that the finished design's actual weights later showed to be far too low, and the necessary recomputation was never made.",
@@ -358,18 +371,5 @@
   "consequence_year": 2005,
   "primary_source": "Japan Transport Safety Board / Aircraft and Railway Accidents Investigation Commission, Railway Accident Investigation Report RA2007-3-1, derailment between Tsukaguchi and Amagasaki on the Fukuchiyama Line, 25 April 2005, published 28 June 2007",
   "commons_note": "Wikimedia Commons holds 'Amagasaki derailment damage to the first car.jpg' at 1,600x1,200 (CC BY 4.0, Japan Transport Safety Board), taken on 25 April 2005, 'Derailment Accident Site - Amagasaki Rail Crash(63081686).jpg' at 1,840x1,232 (CC BY-SA 2.0), the accident site on 29 April 2005, and 'Amagasaki-fukuchiyama line.JPG' at 3,264x2,448 (CC BY 3.0), the preserved accident-site condominium."
- },
- {
-  "slug": "vande-bharat-track-limit",
-  "subject": "Vande Bharat Express",
-  "cause": "The train was built as a semi-high-speed set able to run far faster than most of the Indian network's track geometry allows, so its timetabled speed is set by the line rather than by the train.",
-  "consequence": "The service runs at the speed its route permits, not the speed it was designed for, and the gap between the two is the reason a train that looks like a fast train keeps a schedule a slower one could keep.",
-  "cause_year": 2019,
-  "consequence_year": 2026,
-  "primary_source": "Wikipedia, Vande Bharat Express, and the Indian Railways speed-certification record for the route it runs on",
-  "commons_note": "Wikimedia Commons holds over 200 photographs of the train itself, which is the subject, so the five-visual bar is met from the subject's own pictures.",
-  "search_phrase": "vande bharat train",
-  "set_id": "vande-bharat",
-  "note": "Added by the chief of staff on 29 Dec 2026 for the 30 Dec window: the first searchable subject, chosen from YouTube autocomplete rather than taste. Not a disaster story: if the tank's shape gate refuses it, that is a real finding about the tank, not a reason to lower the gate."
  }
 ]
