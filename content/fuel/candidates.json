@@ -1,362 +1,375 @@
 [
-  {
-    "slug": "quebec-bridge-collapse-1907",
-    "subject": "Collapse of the Quebec Bridge over the St. Lawrence River, 29 August 1907",
-    "cause": "The stress sheets approved on 29 March 1904, 30 June 1904 and 25 May 1905 made up the bridge members from dead-load concentrations that the finished design's actual weights later showed to be far too low, and the necessary recomputation was never made.",
-    "consequence": "On 29 August 1907 the lower chords of the anchor arm failed and the cantilever arm fell into the river, killing 75 of the workers on the bridge.",
-    "cause_year": 1904,
-    "consequence_year": 1907,
-    "primary_source": "Report of the Royal Commission on the Collapse of the Quebec Bridge, Sessional Paper, Dominion of Canada, 1907-1908",
-    "commons_note": "Wikimedia Commons holds CC0 photographs of the bridge's stone pier, steel portal and walkway and CC BY-SA photographs of Pont de Québec at Quebec City."
-  },
-  {
-    "slug": "triangle-shirtwaist-fire-1911",
-    "subject": "Triangle Shirtwaist Factory fire, New York City, 25 March 1911",
-    "cause": "When fire broke out on 25 March 1911 the workers on the ninth floor found the exits illegally locked and doors blocked by machinery, with too few usable interior stairways and exits besides.",
-    "consequence": "146 employees were killed in the fire inside the Asch Building.",
-    "cause_year": 1911,
-    "consequence_year": 1911,
-    "primary_source": "Report of the New York State Factory Investigating Commission, 1911-1915, New York State Archives",
-    "commons_note": "Wikimedia Commons holds public-domain photographs of the Asch Building and its burnt-out ninth-floor shop, the hole at the bottom of the fire escape and mourners following the victims' coffins, plus CC BY photographs of the shop interior after the fire."
-  },
-  {
-    "slug": "halifax-explosion-1917",
-    "subject": "Halifax Explosion, 6 December 1917",
-    "cause": "The Wreck Commissioner's Inquiry concluded that the explosion of the munitions cargo aboard SS Mont Blanc on 6 December 1917 resulted from its collision with SS Imo, caused by Mont Blanc's pilot and master violating the rules of navigation.",
-    "consequence": "The explosion devastated Halifax and Dartmouth, and the Halifax Relief Commission reported its chairman's estimate that probably 1,800 persons lost their lives, a figure that might reach or exceed 2,000.",
-    "cause_year": 1917,
-    "consequence_year": 1917,
-    "primary_source": "Decision of the Wreck Commissioner on the collision between SS Mont Blanc and SS Imo, Dominion of Canada, 4 February 1918, and First Report of the Halifax Relief Commission, Sessional Paper No. 49, Dominion of Canada, 1918",
-    "commons_note": "Wikimedia Commons holds public-domain photographs of the explosion cloud, SS Imo, the harbour looking toward Dartmouth after the explosion in 1917 and the Halifax Explosion memorial sculpture."
-  },
-  {
-    "slug": "comet-window-fatigue-1952-1954",
-    "subject": "Loss of the de Havilland Comet G-ALYP near Elba, 10 January 1954",
-    "cause": "The Comet that entered service on 2 May 1952 had squarish window cut-outs whose corners concentrated stress far beyond what consistent cabin life allowed, fatiguing the pressure cabin around the windows.",
-    "consequence": "Twenty minutes after departing Rome on 10 January 1954 the aircraft broke up in flight, killing all 35 people on board.",
-    "cause_year": 1952,
-    "consequence_year": 1954,
-    "primary_source": "Report of the Court of Inquiry into the accidents to Comet G-ALYP on 10 January 1954 and G-ALYY on 8 April 1954, Ministry of Transport and Civil Aviation, HMSO, 1955",
-    "commons_note": "Wikimedia Commons holds CC BY-SA photographs of de Havilland DH.106 Comet aircraft in service and in museums."
-  },
-  {
-    "slug": "dc10-cargo-door-1974",
-    "subject": "Turkish Airlines Flight 981 crash at Ermenonville, 3 March 1974",
-    "cause": "The aft cargo door latching mechanism was incorrectly engaged before takeoff on Turkish Airlines Flight 981, a failure its design made possible and which modifications required after a previous accident had not completely prevented on this aircraft.",
-    "consequence": "The door blew out in flight and the aircraft crashed, killing 346 people.",
-    "cause_year": 1974,
-    "consequence_year": 1974,
-    "primary_source": "Final report on the accident on 3 March 1974 to DC-10 TC-JAV at Ermenonville, Bureau d'Enquêtes et d'Analyses, report 01/02/76",
-    "commons_note": "Wikimedia Commons holds CC BY-SA photographs of the Turkish Airlines DC-10 TC-JAV and CC BY photographs of the Paris DC-10 crash memorial with the victims' names."
-  },
-  {
-    "slug": "love-canal-1953-1978",
-    "subject": "Love Canal chemical waste emergency, Niagara Falls, New York",
-    "cause": "Hooker Electrochemical used the excavated Love Canal as a chemical disposal site from 1942 to 1953, then sold the land to the Niagara Falls Board of Education in 1953 with a deed disclaiming responsibility for the buried chemicals.",
-    "consequence": "New York declared a health emergency on 2 August 1978, and approximately 1,000 families were ultimately relocated from the canal area.",
-    "cause_year": 1953,
-    "consequence_year": 1978,
-    "primary_source": "Love Canal Record of Decision, United States Environmental Protection Agency",
-    "commons_note": "Wikimedia Commons holds CC0 and public-domain photographs of the Love Canal site, its hazardous-area signs, abandoned streets and empty parking lots."
-  },
-  {
-    "slug": "three-mile-island-stuck-valve-1979",
-    "subject": "Three Mile Island Unit 2 accident, 28 March 1979",
-    "cause": "The pilot-operated relief valve opened as expected during the transient on 28 March 1979 but failed to close, and its indicator light showed only that a close signal had been sent rather than the valve's actual position.",
-    "consequence": "Operators cut back high-pressure injection while the core uncovered and partially melted, and approximately 144,000 people within 15 miles evacuated.",
-    "cause_year": 1979,
-    "consequence_year": 1979,
-    "primary_source": "Report of the President's Commission on the Accident at Three Mile Island, 1979, and NUREG/CR-1215, The Social and Economic Effects of the Accident at Three Mile Island, United States Nuclear Regulatory Commission",
-    "commons_note": "Wikimedia Commons holds public-domain and CC BY-SA photographs of the Three Mile Island generating station, the Unit 2 cooling towers and the site as photographed on 11 April 1979."
-  },
-  {
-    "slug": "hyatt-regency-walkway-1979-1981",
-    "subject": "Hyatt Regency walkway collapse, Kansas City, 17 July 1981",
-    "cause": "In January-February 1979 shop drawings changed the walkway hanger rods from one continuous rod to two offset rod segments, essentially doubling the load transferred to each fourth-floor box beam-hanger rod connection.",
-    "consequence": "On 17 July 1981 the second- and fourth-floor suspended walkways collapsed into the lobby, leaving 113 people dead and 186 injured.",
-    "cause_year": 1979,
-    "consequence_year": 1981,
-    "primary_source": "National Bureau of Standards Investigation of the Kansas City Hyatt Regency Walkways Collapse, NBSIR 82-2465, National Institute of Standards and Technology",
-    "commons_note": "Wikimedia Commons holds four public-domain NARA photographs, Figures 5.4, 5.6, 5.7 and 5.30a, showing the missing and collapsed second- and fourth-floor walkways and their debris in the lobby after the collapse."
-  },
-  {
-    "slug": "challenger-o-ring-1986",
-    "subject": "Space Shuttle Challenger launch disaster, 28 January 1986",
-    "cause": "Solid rocket booster engineers warned on the eve of launch that the field-joint O-rings lost resiliency in cold weather, but Challenger was launched on the morning of 28 January 1986 at 36 degrees Fahrenheit, the coldest launch temperature to that date.",
-    "consequence": "Seventy-three seconds after liftoff the shuttle broke apart, killing all 7 crew members.",
-    "cause_year": 1986,
-    "consequence_year": 1986,
-    "primary_source": "Report of the Presidential Commission on the Space Shuttle Challenger Accident, Rogers Commission, NASA, 1986",
-    "commons_note": "Wikimedia Commons holds public-domain NASA photographs of Challenger's launch and the explosion sequence, 73 seconds after liftoff."
-  },
-  {
-    "slug": "chernobyl-positive-void-1986",
-    "subject": "Chernobyl Unit 4 reactor explosion, 26 April 1986",
-    "cause": "A defect in the control rod design had been discovered at Ignalina in 1983 and left uncorrected, and Unit 4 was operated on 26 April 1986 with both void and power coefficients positive, so reduced coolant flow fed back into rising power.",
-    "consequence": "The explosion and fire killed 30 workers within a few weeks, and the authorities evacuated about 115,000 people in 1986.",
-    "cause_year": 1983,
-    "consequence_year": 1986,
-    "primary_source": "IAEA INSAG-7, The Chernobyl Accident: Updating of INSAG-1, International Atomic Energy Agency, 1992, and UNSCEAR assessments of the Chernobyl accident toll and evacuations",
-    "commons_note": "Wikimedia Commons holds CC BY-SA and CC0 photographs of the damaged Unit 4 reactor and confinement, Pripyat and the reactor buildings."
-  },
-  {
-    "slug": "piper-alpha-1988",
-    "subject": "Piper Alpha oil platform disaster, 6 July 1988",
-    "cause": "On 6 July 1988 the night shift restarted condensate pump A after its pressure safety valve had been removed for maintenance and a blank flange that was not leak-tight had been fitted, because the handover and permit-to-work systems had failed that day.",
-    "consequence": "Escaping gas ignited that evening, killing 165 of the 226 people on board and 2 crew of the rescue vessel Sandhaven, 167 people in total.",
-    "cause_year": 1988,
-    "consequence_year": 1988,
-    "primary_source": "Report of the Public Inquiry into the Piper Alpha Disaster, Lord Cullen, presented to Parliament, November 1990, Health and Safety Executive",
-    "commons_note": "Wikimedia Commons holds CC BY and CC BY-SA photographs of the Piper Alpha memorials in Aberdeen and Glasgow and of the memorial plaque naming the 167 men who died on 6 July 1988."
-  },
-  {
-    "slug": "concorde-titanium-strip-2000",
-    "subject": "Air France Flight 4590 Concorde crash at Gonesse, 25 July 2000",
-    "cause": "A titanium strip forming part of a thrust-reverser door on a DC-10 was replaced in Houston on 9 July 2000 without following the manufacturer's procedures, and a piece of that strip was left on the runway at Paris Charles de Gaulle airport.",
-    "consequence": "On 25 July 2000 Concorde ran over the strip, a bursting tyre threw debris into a fuel tank, and the aircraft crashed, killing 113 people in total.",
-    "cause_year": 2000,
-    "consequence_year": 2000,
-    "primary_source": "Accident on 25 July 2000 at Gonesse (Val d'Oise) to the Concorde registered F-BTSC, operated by Air France, Bureau d'Enquêtes et d'Analyses, report f-sc000725a",
-    "commons_note": "Wikimedia Commons holds public-domain and CC BY-SA photographs of Concorde aircraft, including G-BSST on display and British Airways Concorde aircraft."
-  },
-  {
-    "slug": "columbia-foam-strike-2003",
-    "subject": "Space Shuttle Columbia loss, 1 February 2003",
-    "cause": "At 81.7 seconds after the 16 January 2003 launch a piece of insulating foam separated from the external tank's left bipod ramp and struck the leading edge of Columbia's left wing near reinforced carbon-carbon panel 8.",
-    "consequence": "The breach it caused in the wing's thermal protection system destroyed the orbiter during re-entry on 1 February 2003, killing all 7 crew members.",
-    "cause_year": 2003,
-    "consequence_year": 2003,
-    "primary_source": "Report of the Columbia Accident Investigation Board, Volume I, August 2003",
-    "commons_note": "Wikimedia Commons holds public-domain NASA photographs of Columbia launching, its STS-107 crew in orbit and the orbiter at Kennedy Space Center."
-  },
-  {
-    "slug": "i35w-gusset-plate-1965-2007",
-    "subject": "Collapse of the I-35W Mississippi River bridge, Minneapolis, 1 August 2007",
-    "cause": "Sverdrup & Parcel's final design, certified on 4 March 1965, omitted the necessary calculations for the main truss gusset plates, leaving the gusset plates at the U10 nodes with inadequate load capacity in the as-designed bridge.",
-    "consequence": "On 1 August 2007 the added weight of modifications, traffic and construction loads failed the U10 gusset plates and the 1,907-foot bridge collapsed, killing 13 people and injuring 145.",
-    "cause_year": 1965,
-    "consequence_year": 2007,
-    "primary_source": "NTSB/HAR-08/03, Collapse of I-35W Highway Bridge, Minneapolis, Minnesota, August 1, 2007, National Transportation Safety Board",
-    "commons_note": "Wikimedia Commons holds CC BY photographs of the collapsed I-35W bridge in the Mississippi River and a public-domain United States Navy photograph of the collapse site 13 days after the collapse."
-  },
-  {
-    "slug": "deepwater-horizon-blowout-2010",
-    "subject": "Deepwater Horizon blowout and Gulf oil spill, 20 April 2010",
-    "cause": "The critical cement barrier at the bottom of the Macondo well was not effectively installed and the cement integrity test was misinterpreted, so when the drilling fluid column was removed hydrocarbons flowed past the failed cement on 20 April 2010.",
-    "consequence": "The resulting explosion and fire fatally injured 11 crew members and critically injured 17 others, and the rig sank about 36 hours later after spilling approximately 5 million barrels of oil.",
-    "cause_year": 2010,
-    "consequence_year": 2010,
-    "primary_source": "U.S. Chemical Safety Board, Macondo well blowout investigation report, Volume 1, 2014",
-    "commons_note": "Wikimedia Commons holds public-domain photographs of the burning Deepwater Horizon rig on 20 and 21 April 2010, the Coast Guard rescue of survivors and the oil spill at sea."
-  },
-  {
-    "slug": "fukushima-tsunami-warning-2008-2011",
-    "subject": "Fukushima Daiichi nuclear accident, 11 March 2011",
-    "cause": "A 2008 TEPCO trial calculation using tsunami models gave a flood height of O.P.+15.7 m on the south side of the Units 1-4 premises, but after working-group discussions in August to December 2010 a higher seawall was dropped and not built.",
-    "consequence": "The tsunami of 11 March 2011 flooded Fukushima Daiichi, and approximately 150,000 people were evacuated in response to the accident.",
-    "cause_year": 2008,
-    "consequence_year": 2011,
-    "primary_source": "Report of the National Diet of Japan Fukushima Nuclear Accident Independent Investigation Commission, 2012, recording TEPCO's 2008 tsunami trial calculation and the 2010 working-group discussions",
-    "commons_note": "Wikimedia Commons holds CC BY and CC BY-SA photographs of the Fukushima Daiichi plant, its reactor buildings and the tsunami damage along the coast."
-  },
-  {
-    "slug": "rana-plaza-collapse-2013",
-    "subject": "Rana Plaza building collapse, Savar, Bangladesh, 24 April 2013",
-    "cause": "Cracks were revealed in the pillars of Rana Plaza on 23 April 2013 and the garment factories were advised to shut for safety, but the owner told workers to return and those who did not want to enter were forced to do so on 24 April.",
-    "consequence": "The building collapsed later on 24 April 2013, claiming 1,127 lives.",
-    "cause_year": 2013,
-    "consequence_year": 2013,
-    "primary_source": "Report of the National Inquiry Committee on the Rana Plaza building collapse, Government of Bangladesh, 2013, and the International Labour Organization statement of 4 May 2013 recording 1,127 lives lost",
-    "commons_note": "Wikimedia Commons holds photographs of the collapsed Rana Plaza building and the rescue work and crowds at Savar in April 2013 under free licences."
-  },
-  {
-    "slug": "flint-corrosion-control-2014-2015",
-    "subject": "Flint drinking water crisis, Michigan, 2014-2015",
-    "cause": "In April 2014 Flint switched from purchasing treated Detroit water, which included a corrosion-inhibiting additive, to the Flint River without corrosion control treatment, and the Michigan regulators did not require that treatment for the new source.",
-    "consequence": "The percentage of Flint children under 5 with elevated blood lead levels rose from 2.4 percent in 2013 to 4.9 percent in 2015 after the water source change.",
-    "cause_year": 2014,
-    "consequence_year": 2015,
-    "primary_source": "Hanna-Attisha et al., Elevated Blood Lead Levels in Children Associated With the Flint Drinking Water Crisis, American Journal of Public Health, DOI 10.2105/AJPH.2015.303003, and United States Environmental Protection Agency Office of Inspector General Report 18-P-0221, 2018",
-    "commons_note": "Wikimedia Commons holds CC BY-SA and public-domain photographs of Flint's water tower, the Flint River, the water treatment plant tower and EPA water quality testing in Flint."
-  },
-  {
-    "slug": "fiu-bridge-node-2018",
-    "subject": "Collapse of FIU pedestrian bridge over SW 8th Street, Miami, 15 March 2018",
-    "cause": "Cracking at the nodal connection between truss members 11 and 12 was observed at more than 40 times the generally accepted width and worsened after member 11 was detensioned on 10 March 2018, five days before the collapse.",
-    "consequence": "On 15 March 2018 the partially constructed pedestrian bridge over SW 8th Street in Miami catastrophically failed, killing 1 bridge worker and 5 vehicle occupants and injuring 10 people.",
-    "cause_year": 2018,
-    "consequence_year": 2018,
-    "primary_source": "NTSB/HAR-19/02, Pedestrian Bridge Collapse Over SW 8th Street, Miami, Florida, March 15, 2018, National Transportation Safety Board",
-    "commons_note": "Wikimedia Commons holds public-domain photographs of the collapsed FIU bridge, NTSB inspectors examining the broken nodal connection and the bridge elevation shown at the investigators' press conference."
-  },
-  {
-    "slug": "boeing-737-max-mcas-2018-2019",
-    "subject": "Boeing 737 MAX crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302",
-    "cause": "MCAS was designed to use input from a single angle-of-attack sensor only, so when the Lion Air sensor replaced on 28 October 2018 carried an undetected 21-degree bias, the system repeatedly pushed the nose down on false readings.",
-    "consequence": "Lion Air Flight 610 crashed on 29 October 2018 and Ethiopian Airlines Flight 302 crashed on 10 March 2019 with the same fault, killing 346 people in all.",
-    "cause_year": 2018,
-    "consequence_year": 2019,
-    "primary_source": "KNKT.18.10.35.04, Final Report on Lion Air JT610, National Transportation Safety Committee of Indonesia, 2019, and National Transportation Safety Board press release of 26 September 2019 recording 346 deaths in the two accidents",
-    "commons_note": "Wikimedia Commons holds CC BY-SA photographs of grounded Boeing 737 MAX aircraft, including aircraft parked near Boeing Field in April 2019."
-  },
-  {
-    "slug": "bhopal-mic-tank-water-1984",
-    "subject": "Bhopal gas leak from the Union Carbide methyl isocyanate plant",
-    "cause": "On the night of 2-3 December 1984, water entered Tank 610 holding methyl isocyanate at the Union Carbide plant in Bhopal, triggering a runaway reaction.",
-    "consequence": "About 40 tonnes of toxic gas escaped over Bhopal, conservatively killing about 2,500 people in the first days and affecting about 500,000 people.",
-    "cause_year": 1984,
-    "consequence_year": 1984,
-    "primary_source": "Technical Report on Population Based Long-Term Epidemiological Studies (1985-1994), Bhopal Gas Disaster Research Centre / Indian Council of Medical Research (2010)",
-    "commons_note": "Category:Bhopal plant has many files at 2,200x1,650 and 1,650x2,200 showing the actual plant; Category:Bhopal memorial has memorial images at 4,948x3,280 and 3,280x4,948; also Union Carbide pesticide factory, Bhopal, 1985 at 1,733x1,061."
-  },
-  {
-    "slug": "jallianwala-dyer-order-1919",
-    "subject": "Jallianwala Bagh massacre in Amritsar",
-    "cause": "On 13 April 1919, Brigadier-General Reginald Dyer ordered his troops to fire on the crowd in Jallianwala Bagh without warning to disperse.",
-    "consequence": "Troops fired for about ten minutes, killing 379 people on the Hunter Committee figure, with roughly three times as many injured.",
-    "cause_year": 1919,
-    "consequence_year": 1919,
-    "primary_source": "Report of the Disorders Inquiry Committee (Hunter Committee), Government of India, 1920; Minutes of Evidence held at UK Parliamentary Archives DAV/123",
-    "commons_note": "Category:Jallianwala Bagh massacre has 52 files, dozens at 3,000-6,000px showing bullet-marked walls, memorial and the bagh itself, e.g. 6,000x4,000, 4,240x3,732, 4,176x2,784."
-  },
-  {
-    "slug": "radcliffe-sole-decision-1947",
-    "subject": "Radcliffe Award dividing Punjab and Bengal between India and Pakistan",
-    "cause": "With the boundary commission members deadlocked, chairman Cyril Radcliffe gave his own sole decision on 12 August 1947, without attending the public sittings or making a local inspection.",
-    "consequence": "Published on 17 August 1947, two days after independence, the line split Punjab and Bengal, and over 15 million people migrated across the new borders in the months around August 1947.",
-    "cause_year": 1947,
-    "consequence_year": 1947,
-    "primary_source": "Reports of the Bengal and Punjab Boundary Commissions (Radcliffe Award), Gazette of India Extraordinary, Government of India, 17 August 1947, Notification F.68/47-R (awards dated 12-13 August 1947)",
-    "commons_note": "Category:Partition of India includes 'Millions fled across the border to the other country.jpg' at 6,000x4,000 under CC BY 2.0, 'A luggage carrier during Partition of India.jpg' at 1,905x1,886 under CC BY-SA 4.0 and 'Migration from India - panoramio.jpg' at 1,632x1,224 under CC BY-SA 3.0, showing refugees fleeing across the border."
-  },
-  {
-    "slug": "chorabari-lake-breach-kedarnath-2013",
-    "subject": "Chorabari Lake outburst flood at Kedarnath",
-    "cause": "Heavy rain from 10-17 June 2013 and snowmelt filled Chorabari Lake above Kedarnath until its moraine dam breached on the morning of 17 June 2013.",
-    "consequence": "The resulting debris flow through Kedarnath killed more than 6,000 people and washed away about 120 buildings around the shrine.",
-    "cause_year": 2013,
-    "consequence_year": 2013,
-    "primary_source": "Allen, Rastner, Arora, Huggel and Stoffel, 'Lake outburst and debris flow disaster at Kedarnath, June 2013', Landslides (2015), DOI 10.1007/s10346-015-0584-3; Bhambri et al., Natural Hazards, DOI 10.1007/s11069-015-2033-y",
-    "commons_note": "Wikimedia Commons holds 'Temple in the aftermath of the flood.jpg' at 3,264x2,448, 'Bhim shila, Kedarnath temple, Uttrakhand.jpg' at 5,356x3,974 and 'Kedarnath town 01.jpg' at 5,184x3,456, all CC BY-SA 4.0, showing the actual temple, the boulder that stopped the debris flow behind the shrine and the town."
-  },
-  {
-    "slug": "grenfell-acm-cladding-2012-2017",
-    "subject": "Grenfell Tower fire, North Kensington, London, 14 June 2017",
-    "cause": "The refurbishment carried out between 2012 and 2016 over-clad every storey with aluminium composite rainscreen panels whose core was 3mm of polyethylene, a highly combustible material that acted as fuel once fire reached the facade.",
-    "consequence": "In the early hours of 14 June 2017 a kitchen fire in Flat 16 escaped into that cladding and engulfed the tower, killing 72 people.",
-    "cause_year": 2012,
-    "consequence_year": 2017,
-    "primary_source": "Grenfell Tower Inquiry Phase 1 Report (HC 49-I, October 2019), Chapter 1 and Chapter 6, and Phase 2 Report (September 2024), presented to Parliament, UK Government",
-    "commons_note": "Wikimedia Commons holds 'Grenfell Tower fire.jpg' at 1,432x2,048 under CC BY 4.0, 'Grenfell Tower fire (wider view).jpg' at 2,048x1,536 under CC BY 4.0, '20170614-grenfell-tower-inferno-smouldering.jpg' at 3,264x2,448 under CC BY-SA 4.0, and the pre-fire tower at 3,672x4,896 under CC BY-SA 2.0, all showing the actual tower."
-  },
-  {
-    "slug": "lac-megantic-handbrakes-2013",
-    "subject": "Lac-Mégantic rail disaster, Quebec, 6 July 2013",
-    "cause": "On the evening of 5 July 2013 the unattended oil train was parked on a descending grade at Nantes secured only by hand brakes that had not been effectiveness-tested and that provided only 48,600 pounds of retarding force, far less than its air brakes had been supplying.",
-    "consequence": "After the lead locomotive was shut down following an engine fire, the train rolled 7.2 miles into Lac-Mégantic and derailed at 65 mph, spilling about 6 million litres of crude oil and killing 47 people.",
-    "cause_year": 2013,
-    "consequence_year": 2013,
-    "primary_source": "Transportation Safety Board of Canada, Railway Investigation Report R13D0054, Runaway and main-track derailment of Montreal, Maine & Atlantic Railway freight train MMA-002 at Lac-Mégantic, 6 July 2013 (published 19 August 2014)",
-    "commons_note": "Wikimedia Commons holds 'Mégantic déraillement-2.JPG' at 3,072x2,304, 'Mégantic déraillement-3.jpg' at 2,560x1,920 and 'Mégantic déraillement-4.JPG' at 3,072x2,304, all CC BY-SA 3.0, showing the fenced red zone, the damaged town centre and oil cleanup on the lakeshore a week after the derailment."
-  },
-  {
-    "slug": "estonia-bow-visor-1994",
-    "subject": "Sinking of the ferry MS Estonia in the Baltic Sea, 28 September 1994",
-    "cause": "Shortly after 01:00 on 28 September 1994 wave impacts exceeded the strength of the bow visor's locking devices and hinges, which had no safety margin and had not been designed for realistic wave loads, and the visor tore away and forced the bow ramp open.",
-    "consequence": "Water flooded the car deck and the ferry capsized and sank, killing 852 of the 989 people on board.",
-    "cause_year": 1994,
-    "consequence_year": 1994,
-    "primary_source": "Final Report on the sinking of MV Estonia on 28 September 1994, Joint Accident Investigation Commission (Estonia, Finland and Sweden), December 1997, Chapters 20-21 Findings and Conclusions",
-    "commons_note": "Wikimedia Commons holds 'Viking Sally 002.jpg' at 6,000x3,958 under CC BY-SA 4.0 showing the same ship in Stockholm before her sale and rename to Estonia, 'Estonia bow visor 01.jpg' at 4,032x2,382 under CC BY-SA 4.0 showing the recovered visor at Muskö, and 'Estonia ferry2.jpg' at 2,310x1,531 in the public domain showing a liferaft from MS Estonia."
-  },
-  {
-    "slug": "vajont-reservoir-inflow-1960-1963",
-    "subject": "Vajont Dam landslide and flood, Italy, 9 October 1963",
-    "cause": "The filling and drawdown of the new Vajont reservoir in 1960-1963 drove groundwater rapidly into the northern slope of Mount Toc above its clay interbeds, reducing shear strength along the basal rupture zone.",
-    "consequence": "On 9 October 1963 about 270 million cubic metres of rock slid into the reservoir, sent a wave over the dam and destroyed Longarone and nearby villages, killing 1,917 people.",
-    "cause_year": 1960,
-    "consequence_year": 1963,
-    "primary_source": "Bolla, Paronuzzi et al., 'Mineralogical and Geotechnical Characterization of the Clay Layers within the Basal Shear Zone of the 1963 Vajont Landslide', Geosciences 2020, DOI 10.3390/geosciences10090360; Dipartimento della Protezione Civile (Italian Government), 'The Vajont landslide'",
-    "commons_note": "Wikimedia Commons holds 'Diga del Vajont vista da Erto.jpg' at 3,872x2,592 and 'Longarone Vajont-Staumauer 1.jpg' at 3,280x4,928, both CC BY-SA 4.0, plus 'SETAF-AF remembers Vajont Dam (8062153).jpg' at 6,056x4,037 in the public domain, showing the actual dam."
-  },
-  {
-    "slug": "st-francis-dam-defective-foundation-1924-1928",
-    "subject": "St. Francis Dam failure, San Francisquito Canyon, 12 March 1928",
-    "cause": "First concrete was poured in August 1924 for a dam founded, as Governor Young's commission concluded, on defective foundations: soft reddish conglomerate under the west end that lost almost all rock strength when wet, and thinly laminated mica schist under the east end.",
-    "consequence": "At 11:58 p.m. on 12 March 1928 the dam failed, releasing about 12.4 billion gallons down San Francisquito Canyon and the Santa Clara River Valley to the sea, killing at least 431 people.",
-    "cause_year": 1924,
-    "consequence_year": 1928,
-    "primary_source": "Report of the Commission Appointed by Governor C. C. Young to Investigate the Causes Leading to the Failure of the St. Francis Dam (State of California, 1928), conclusion 1: 'The failure of St. Francis Dam was due to defective foundations'; U.S. Geological Survey, California Water Science Center (March 2024) for at least 431 deaths and about 12.4 billion gallons released.",
-    "commons_note": "Wikimedia Commons holds the dam site and ruins: 'Man pointing at crack in Saint Francis Dam after its collapse' at 4,431x5,760 under CC BY 4.0 (UCLA Library), 'San Francisquito Canyon Road' from the ruins at 5,130x3,420 under CC BY-SA 4.0, and the U.S. Forest Service disaster memorial with a dam chunk at 5,869x3,913 under CC BY-SA 4.0 - all at least 1,080px on the short side."
-  },
-  {
-    "slug": "texas-city-grandcamp-hold-fire-1947",
-    "subject": "Texas City disaster: SS Grandcamp ammonium nitrate explosion, 16 April 1947",
-    "cause": "A fire found in Grandcamp's No. 4 lower hold at about 8:15 a.m. on 16 April 1947, which the U.S. Coast Guard Board of Investigation found was caused by unauthorized smoking in the hold, was fought by sealing the hatch and steaming the hold instead of applying water directly to the burning ammonium nitrate cargo.",
-    "consequence": "At 9:15 a.m. the 882 tons of fertilizer in hold No. 4 detonated, followed by about 1,400 tons in hold No. 2, destroying Grandcamp and Pier O; the U.S. Bureau of Mines estimated approximately 600 lives lost and 3,000 people injured.",
-    "cause_year": 1947,
-    "consequence_year": 1947,
-    "primary_source": "Record of Proceedings of the Board of Investigation into the losses by fires and explosions of SS Grandcamp at Texas City, 16-17 April 1947, U.S. Coast Guard (24 September 1947), opinions 1-2 and finding 20; U.S. Bureau of Mines Report of Investigations RI 4245 (February 1948) for the approximately 600 deaths and 3,000 injured.",
-    "commons_note": "Wikimedia Commons holds University of Houston Special Collections photographs of 18 April 1947 released into the public domain: the ruined five-storey building at 2,765x2,112, SS Wilson B. Keene three days after the explosion at 2,768x2,120, and a parking lot a quarter mile away at 3,111x2,421 - all at least 1,080px on the short side and showing the actual aftermath."
-  },
-  {
-    "slug": "tenerife-klm-takeoff-without-clearance-1977",
-    "subject": "Tenerife Los Rodeos runway collision of KLM 4805 and Pan Am 1736, 27 March 1977",
-    "cause": "On 27 March 1977, in fog at Los Rodeos, the KLM captain opened the throttles and began the take-off roll after hearing a route clearance, before take-off clearance had been given and despite the tower's 'stand by for take-off'.",
-    "consequence": "KLM 4805 struck Pan Am 1736, still backtracking on the runway, killing 583 people in the deadliest aviation accident in history.",
-    "cause_year": 1977,
-    "consequence_year": 1977,
-    "primary_source": "Joint Spanish/Netherlands investigation report on the Los Rodeos collision of 27 March 1977 (Spanish Secretariat of Civil Aviation report, October 1978; Netherlands Aviation Safety Board final report, Amsterdam, 1979): the fundamental cause was that the KLM captain took off without clearance and did not obey 'stand by for take-off'.",
-    "commons_note": "Wikimedia Commons, Dutch Nationaal Archief photos released CC0: wrecked KLM aircraft 'Het verongelukte KLM-toestel De Rijn' 929-1003 at 3,241x2,739 and 929-1005 at 5,000x4,366, plus wreckage photos 929-1006 at 3,367x2,749 and 929-1007 at 3,206x2,744 - all at least 1,080px on the short side, showing the actual aircraft."
-  },
-  {
-    "slug": "costa-concordia-close-passage-2012",
-    "subject": "Costa Concordia grounding on the Scole rocks off Giglio Island, 13 January 2012",
-    "cause": "On the night of 13 January 2012 the master took Costa Concordia on a salute passage about half a mile off Giglio at about 16 knots, on an inappropriate 1:100,000 chart, and turned so late and so wide that the ship struck the Scole rocks at 21:45.",
-    "consequence": "The hull was breached, the ship blacked out and grounded heeled off Giglio Island, killing 32 people and injuring 157 of the 4,229 aboard - a total loss of the ship.",
-    "cause_year": 2012,
-    "consequence_year": 2012,
-    "primary_source": "Ministry of Infrastructure and Transport (Italy), Marine Casualties Investigative Body, report on the safety technical investigation into the Costa Concordia marine casualty of 13 January 2012 (2013): the master planned an unsafe night passage close to shore at high speed, 32 dead or missing, 157 injured, total loss of the ship.",
-    "commons_note": "Wikimedia Commons holds many photographs of the actual wreck at Giglio at least 1,080px on the short side under free licences, including 'Costa-Concordia-with-caissons-july-2013.JPG' at 2,667x1,575 (CC BY-SA 3.0), 'Costa-Concordia-Isola-del-Giglio-2013-2.JPG' at 4,000x2,248 (CC BY-SA 3.0), and 'Costa Concordia 5.jpg' aground in June 2012 at 3,264x2,448 (CC BY-SA 3.0)."
-  },
-  {
-    "slug": "malpasset-faulted-abutment-1954-1959",
-    "subject": "Malpasset arch dam failure above Fréjus, 2 December 1959",
-    "cause": "Filling of the reservoir from 1954 let water into fault and foliation discontinuities in the left-bank rock, where uplift built up behind a clay-filled fault and drove the rock wedge under the dam downstream.",
-    "consequence": "On 2 December 1959 the dam broke at about 21:11, releasing about 50 million cubic metres down the Reyran valley to Fréjus and killing 423 people, with about 7,000 displaced.",
-    "cause_year": 1954,
-    "consequence_year": 1959,
-    "primary_source": "Quarterly Journal of Engineering Geology and Hydrogeology 52(4), 2019, DOI 10.1144/qjegh2018-186 (failure ascribed to uplift moving a rock dihedron defined by a fault and foliation tear; 423 fatalities); BARPI, Ministère du développement durable, France, accident sheet N°29490 on the 2 December 1959 Malpasset rupture",
-    "commons_note": "Wikimedia Commons holds 'Barrage de Malpasset - P1220951-P1220957.jpg' at 3,000x4,000 and 'Barrage de Malpasset - P1220958-P1220964.jpg' at 3,000x4,000, both CC BY-SA 3.0, showing the remains of the actual dam, plus 'Barrage de Malpasset 2014.JPG' at 2,400x1,800, CC BY-SA 3.0, showing the ruins."
-  },
-  {
-    "slug": "aberfan-tip7-springs-1958-1966",
-    "subject": "Aberfan colliery tip slide, Merthyr Tydfil, 21 October 1966",
-    "cause": "Tip 7, started at Easter 1958, was built directly over streams and a spring line on Merthyr Mountain with no preliminary drainage, so water saturated its lower material.",
-    "consequence": "On 21 October 1966 at about 09:15 the tip flowed into Aberfan, engulfing Pantglas Junior School and houses and killing 144 people, 116 of them children.",
-    "cause_year": 1958,
-    "consequence_year": 1966,
-    "primary_source": "Report of the Tribunal Appointed to Inquire into the Disaster at Aberfan on October 21st, 1966, ordered by the House of Lords and House of Commons to be printed, HMSO, 19 July 1967 (HL 316 / HC 553), paras 30-34, 49 and 273-276",
-    "commons_note": "Wikimedia Commons holds 'Aberfan (Garden of Remembrance) geograph-4888883-by-Alan-Hughes.jpg' at 3,173x2,379 (CC BY-SA 2.0), 'Aberfan Memorial Garden, Pantglas 1.jpg' at 2,304x1,728 (CC BY-SA 4.0) and 'Aberfan Memorial Garden, Pantglas 2.jpg' at 2,304x1,728 (CC BY-SA 4.0), on the site of the destroyed Pantglas Junior School."
-  },
-  {
-    "slug": "clapham-rogue-wire-1988",
-    "subject": "Clapham Junction rail crash near Clapham Junction station, London, 12 December 1988",
-    "cause": "During signalling work on 27 November 1988 an old wire to signal WF138 was left connected at the fuse end and unsecured at the relay end; disturbed during unrelated work on 11 December 1988, it fed a false proceed to WF138.",
-    "consequence": "On 12 December 1988 the 07:18 Basingstoke train ran into a stationary train and then struck a third train, killing 35 people and injuring 484.",
-    "cause_year": 1988,
-    "consequence_year": 1988,
-    "primary_source": "Anthony Hidden QC, Investigation into the Clapham Junction Railway Accident, report to the Secretary of State for Transport, 27 September 1989, paras 1, 12, 13(ii), 1.34-1.41 and 16.5; Hansard, Clapham Junction Accident (Report), 7 November 1989",
-    "commons_note": "Wikimedia Commons holds 'Clapham Junction 1988 incident 1 geograph-3149814-by-Ben-Brooksbank.jpg' at 2,076x1,396 (CC BY-SA 2.0) and 'Clapham Junction 1988 incident 2 geograph-3149688-by-Ben-Brooksbank.jpg' at 1,920x1,440 (CC BY-SA 2.0), both showing the 13 December 1988 clearance at the actual tracks west of Clapham Junction, plus 'Clapham Junction Memorial 2.JPG' at 2,736x3,648 (CC BY-SA 3.0), the memorial at the crash site."
-  },
-  {
-    "slug": "amagasaki-late-brake-116-2005",
-    "subject": "Amagasaki derailment on the JR Fukuchiyama Line, 25 April 2005",
-    "cause": "The driver braked late and entered the 304-metre radius curve at about 116 km/h against a 70 km/h limit, after his attention was drawn to reporting his overrun at the previous station.",
-    "consequence": "Cars 1 to 5 derailed, the first cars ramming the apartment building beside the line, killing 107 people and injuring 562.",
-    "cause_year": 2005,
-    "consequence_year": 2005,
-    "primary_source": "Japan Transport Safety Board / Aircraft and Railway Accidents Investigation Commission, Railway Accident Investigation Report RA2007-3-1, derailment between Tsukaguchi and Amagasaki on the Fukuchiyama Line, 25 April 2005, published 28 June 2007",
-    "commons_note": "Wikimedia Commons holds 'Amagasaki derailment damage to the first car.jpg' at 1,600x1,200 (CC BY 4.0, Japan Transport Safety Board), taken on 25 April 2005, 'Derailment Accident Site - Amagasaki Rail Crash(63081686).jpg' at 1,840x1,232 (CC BY-SA 2.0), the accident site on 29 April 2005, and 'Amagasaki-fukuchiyama line.JPG' at 3,264x2,448 (CC BY 3.0), the preserved accident-site condominium."
-  }
+ {
+  "slug": "quebec-bridge-collapse-1907",
+  "subject": "Collapse of the Quebec Bridge over the St. Lawrence River, 29 August 1907",
+  "cause": "The stress sheets approved on 29 March 1904, 30 June 1904 and 25 May 1905 made up the bridge members from dead-load concentrations that the finished design's actual weights later showed to be far too low, and the necessary recomputation was never made.",
+  "consequence": "On 29 August 1907 the lower chords of the anchor arm failed and the cantilever arm fell into the river, killing 75 of the workers on the bridge.",
+  "cause_year": 1904,
+  "consequence_year": 1907,
+  "primary_source": "Report of the Royal Commission on the Collapse of the Quebec Bridge, Sessional Paper, Dominion of Canada, 1907-1908",
+  "commons_note": "Wikimedia Commons holds CC0 photographs of the bridge's stone pier, steel portal and walkway and CC BY-SA photographs of Pont de Québec at Quebec City."
+ },
+ {
+  "slug": "triangle-shirtwaist-fire-1911",
+  "subject": "Triangle Shirtwaist Factory fire, New York City, 25 March 1911",
+  "cause": "When fire broke out on 25 March 1911 the workers on the ninth floor found the exits illegally locked and doors blocked by machinery, with too few usable interior stairways and exits besides.",
+  "consequence": "146 employees were killed in the fire inside the Asch Building.",
+  "cause_year": 1911,
+  "consequence_year": 1911,
+  "primary_source": "Report of the New York State Factory Investigating Commission, 1911-1915, New York State Archives",
+  "commons_note": "Wikimedia Commons holds public-domain photographs of the Asch Building and its burnt-out ninth-floor shop, the hole at the bottom of the fire escape and mourners following the victims' coffins, plus CC BY photographs of the shop interior after the fire."
+ },
+ {
+  "slug": "halifax-explosion-1917",
+  "subject": "Halifax Explosion, 6 December 1917",
+  "cause": "The Wreck Commissioner's Inquiry concluded that the explosion of the munitions cargo aboard SS Mont Blanc on 6 December 1917 resulted from its collision with SS Imo, caused by Mont Blanc's pilot and master violating the rules of navigation.",
+  "consequence": "The explosion devastated Halifax and Dartmouth, and the Halifax Relief Commission reported its chairman's estimate that probably 1,800 persons lost their lives, a figure that might reach or exceed 2,000.",
+  "cause_year": 1917,
+  "consequence_year": 1917,
+  "primary_source": "Decision of the Wreck Commissioner on the collision between SS Mont Blanc and SS Imo, Dominion of Canada, 4 February 1918, and First Report of the Halifax Relief Commission, Sessional Paper No. 49, Dominion of Canada, 1918",
+  "commons_note": "Wikimedia Commons holds public-domain photographs of the explosion cloud, SS Imo, the harbour looking toward Dartmouth after the explosion in 1917 and the Halifax Explosion memorial sculpture."
+ },
+ {
+  "slug": "comet-window-fatigue-1952-1954",
+  "subject": "Loss of the de Havilland Comet G-ALYP near Elba, 10 January 1954",
+  "cause": "The Comet that entered service on 2 May 1952 had squarish window cut-outs whose corners concentrated stress far beyond what consistent cabin life allowed, fatiguing the pressure cabin around the windows.",
+  "consequence": "Twenty minutes after departing Rome on 10 January 1954 the aircraft broke up in flight, killing all 35 people on board.",
+  "cause_year": 1952,
+  "consequence_year": 1954,
+  "primary_source": "Report of the Court of Inquiry into the accidents to Comet G-ALYP on 10 January 1954 and G-ALYY on 8 April 1954, Ministry of Transport and Civil Aviation, HMSO, 1955",
+  "commons_note": "Wikimedia Commons holds CC BY-SA photographs of de Havilland DH.106 Comet aircraft in service and in museums."
+ },
+ {
+  "slug": "dc10-cargo-door-1974",
+  "subject": "Turkish Airlines Flight 981 crash at Ermenonville, 3 March 1974",
+  "cause": "The aft cargo door latching mechanism was incorrectly engaged before takeoff on Turkish Airlines Flight 981, a failure its design made possible and which modifications required after a previous accident had not completely prevented on this aircraft.",
+  "consequence": "The door blew out in flight and the aircraft crashed, killing 346 people.",
+  "cause_year": 1974,
+  "consequence_year": 1974,
+  "primary_source": "Final report on the accident on 3 March 1974 to DC-10 TC-JAV at Ermenonville, Bureau d'Enquêtes et d'Analyses, report 01/02/76",
+  "commons_note": "Wikimedia Commons holds CC BY-SA photographs of the Turkish Airlines DC-10 TC-JAV and CC BY photographs of the Paris DC-10 crash memorial with the victims' names."
+ },
+ {
+  "slug": "love-canal-1953-1978",
+  "subject": "Love Canal chemical waste emergency, Niagara Falls, New York",
+  "cause": "Hooker Electrochemical used the excavated Love Canal as a chemical disposal site from 1942 to 1953, then sold the land to the Niagara Falls Board of Education in 1953 with a deed disclaiming responsibility for the buried chemicals.",
+  "consequence": "New York declared a health emergency on 2 August 1978, and approximately 1,000 families were ultimately relocated from the canal area.",
+  "cause_year": 1953,
+  "consequence_year": 1978,
+  "primary_source": "Love Canal Record of Decision, United States Environmental Protection Agency",
+  "commons_note": "Wikimedia Commons holds CC0 and public-domain photographs of the Love Canal site, its hazardous-area signs, abandoned streets and empty parking lots."
+ },
+ {
+  "slug": "three-mile-island-stuck-valve-1979",
+  "subject": "Three Mile Island Unit 2 accident, 28 March 1979",
+  "cause": "The pilot-operated relief valve opened as expected during the transient on 28 March 1979 but failed to close, and its indicator light showed only that a close signal had been sent rather than the valve's actual position.",
+  "consequence": "Operators cut back high-pressure injection while the core uncovered and partially melted, and approximately 144,000 people within 15 miles evacuated.",
+  "cause_year": 1979,
+  "consequence_year": 1979,
+  "primary_source": "Report of the President's Commission on the Accident at Three Mile Island, 1979, and NUREG/CR-1215, The Social and Economic Effects of the Accident at Three Mile Island, United States Nuclear Regulatory Commission",
+  "commons_note": "Wikimedia Commons holds public-domain and CC BY-SA photographs of the Three Mile Island generating station, the Unit 2 cooling towers and the site as photographed on 11 April 1979."
+ },
+ {
+  "slug": "hyatt-regency-walkway-1979-1981",
+  "subject": "Hyatt Regency walkway collapse, Kansas City, 17 July 1981",
+  "cause": "In January-February 1979 shop drawings changed the walkway hanger rods from one continuous rod to two offset rod segments, essentially doubling the load transferred to each fourth-floor box beam-hanger rod connection.",
+  "consequence": "On 17 July 1981 the second- and fourth-floor suspended walkways collapsed into the lobby, leaving 113 people dead and 186 injured.",
+  "cause_year": 1979,
+  "consequence_year": 1981,
+  "primary_source": "National Bureau of Standards Investigation of the Kansas City Hyatt Regency Walkways Collapse, NBSIR 82-2465, National Institute of Standards and Technology",
+  "commons_note": "Wikimedia Commons holds four public-domain NARA photographs, Figures 5.4, 5.6, 5.7 and 5.30a, showing the missing and collapsed second- and fourth-floor walkways and their debris in the lobby after the collapse."
+ },
+ {
+  "slug": "challenger-o-ring-1986",
+  "subject": "Space Shuttle Challenger launch disaster, 28 January 1986",
+  "cause": "Solid rocket booster engineers warned on the eve of launch that the field-joint O-rings lost resiliency in cold weather, but Challenger was launched on the morning of 28 January 1986 at 36 degrees Fahrenheit, the coldest launch temperature to that date.",
+  "consequence": "Seventy-three seconds after liftoff the shuttle broke apart, killing all 7 crew members.",
+  "cause_year": 1986,
+  "consequence_year": 1986,
+  "primary_source": "Report of the Presidential Commission on the Space Shuttle Challenger Accident, Rogers Commission, NASA, 1986",
+  "commons_note": "Wikimedia Commons holds public-domain NASA photographs of Challenger's launch and the explosion sequence, 73 seconds after liftoff."
+ },
+ {
+  "slug": "chernobyl-positive-void-1986",
+  "subject": "Chernobyl Unit 4 reactor explosion, 26 April 1986",
+  "cause": "A defect in the control rod design had been discovered at Ignalina in 1983 and left uncorrected, and Unit 4 was operated on 26 April 1986 with both void and power coefficients positive, so reduced coolant flow fed back into rising power.",
+  "consequence": "The explosion and fire killed 30 workers within a few weeks, and the authorities evacuated about 115,000 people in 1986.",
+  "cause_year": 1983,
+  "consequence_year": 1986,
+  "primary_source": "IAEA INSAG-7, The Chernobyl Accident: Updating of INSAG-1, International Atomic Energy Agency, 1992, and UNSCEAR assessments of the Chernobyl accident toll and evacuations",
+  "commons_note": "Wikimedia Commons holds CC BY-SA and CC0 photographs of the damaged Unit 4 reactor and confinement, Pripyat and the reactor buildings."
+ },
+ {
+  "slug": "piper-alpha-1988",
+  "subject": "Piper Alpha oil platform disaster, 6 July 1988",
+  "cause": "On 6 July 1988 the night shift restarted condensate pump A after its pressure safety valve had been removed for maintenance and a blank flange that was not leak-tight had been fitted, because the handover and permit-to-work systems had failed that day.",
+  "consequence": "Escaping gas ignited that evening, killing 165 of the 226 people on board and 2 crew of the rescue vessel Sandhaven, 167 people in total.",
+  "cause_year": 1988,
+  "consequence_year": 1988,
+  "primary_source": "Report of the Public Inquiry into the Piper Alpha Disaster, Lord Cullen, presented to Parliament, November 1990, Health and Safety Executive",
+  "commons_note": "Wikimedia Commons holds CC BY and CC BY-SA photographs of the Piper Alpha memorials in Aberdeen and Glasgow and of the memorial plaque naming the 167 men who died on 6 July 1988."
+ },
+ {
+  "slug": "concorde-titanium-strip-2000",
+  "subject": "Air France Flight 4590 Concorde crash at Gonesse, 25 July 2000",
+  "cause": "A titanium strip forming part of a thrust-reverser door on a DC-10 was replaced in Houston on 9 July 2000 without following the manufacturer's procedures, and a piece of that strip was left on the runway at Paris Charles de Gaulle airport.",
+  "consequence": "On 25 July 2000 Concorde ran over the strip, a bursting tyre threw debris into a fuel tank, and the aircraft crashed, killing 113 people in total.",
+  "cause_year": 2000,
+  "consequence_year": 2000,
+  "primary_source": "Accident on 25 July 2000 at Gonesse (Val d'Oise) to the Concorde registered F-BTSC, operated by Air France, Bureau d'Enquêtes et d'Analyses, report f-sc000725a",
+  "commons_note": "Wikimedia Commons holds public-domain and CC BY-SA photographs of Concorde aircraft, including G-BSST on display and British Airways Concorde aircraft."
+ },
+ {
+  "slug": "columbia-foam-strike-2003",
+  "subject": "Space Shuttle Columbia loss, 1 February 2003",
+  "cause": "At 81.7 seconds after the 16 January 2003 launch a piece of insulating foam separated from the external tank's left bipod ramp and struck the leading edge of Columbia's left wing near reinforced carbon-carbon panel 8.",
+  "consequence": "The breach it caused in the wing's thermal protection system destroyed the orbiter during re-entry on 1 February 2003, killing all 7 crew members.",
+  "cause_year": 2003,
+  "consequence_year": 2003,
+  "primary_source": "Report of the Columbia Accident Investigation Board, Volume I, August 2003",
+  "commons_note": "Wikimedia Commons holds public-domain NASA photographs of Columbia launching, its STS-107 crew in orbit and the orbiter at Kennedy Space Center."
+ },
+ {
+  "slug": "i35w-gusset-plate-1965-2007",
+  "subject": "Collapse of the I-35W Mississippi River bridge, Minneapolis, 1 August 2007",
+  "cause": "Sverdrup & Parcel's final design, certified on 4 March 1965, omitted the necessary calculations for the main truss gusset plates, leaving the gusset plates at the U10 nodes with inadequate load capacity in the as-designed bridge.",
+  "consequence": "On 1 August 2007 the added weight of modifications, traffic and construction loads failed the U10 gusset plates and the 1,907-foot bridge collapsed, killing 13 people and injuring 145.",
+  "cause_year": 1965,
+  "consequence_year": 2007,
+  "primary_source": "NTSB/HAR-08/03, Collapse of I-35W Highway Bridge, Minneapolis, Minnesota, August 1, 2007, National Transportation Safety Board",
+  "commons_note": "Wikimedia Commons holds CC BY photographs of the collapsed I-35W bridge in the Mississippi River and a public-domain United States Navy photograph of the collapse site 13 days after the collapse."
+ },
+ {
+  "slug": "deepwater-horizon-blowout-2010",
+  "subject": "Deepwater Horizon blowout and Gulf oil spill, 20 April 2010",
+  "cause": "The critical cement barrier at the bottom of the Macondo well was not effectively installed and the cement integrity test was misinterpreted, so when the drilling fluid column was removed hydrocarbons flowed past the failed cement on 20 April 2010.",
+  "consequence": "The resulting explosion and fire fatally injured 11 crew members and critically injured 17 others, and the rig sank about 36 hours later after spilling approximately 5 million barrels of oil.",
+  "cause_year": 2010,
+  "consequence_year": 2010,
+  "primary_source": "U.S. Chemical Safety Board, Macondo well blowout investigation report, Volume 1, 2014",
+  "commons_note": "Wikimedia Commons holds public-domain photographs of the burning Deepwater Horizon rig on 20 and 21 April 2010, the Coast Guard rescue of survivors and the oil spill at sea."
+ },
+ {
+  "slug": "fukushima-tsunami-warning-2008-2011",
+  "subject": "Fukushima Daiichi nuclear accident, 11 March 2011",
+  "cause": "A 2008 TEPCO trial calculation using tsunami models gave a flood height of O.P.+15.7 m on the south side of the Units 1-4 premises, but after working-group discussions in August to December 2010 a higher seawall was dropped and not built.",
+  "consequence": "The tsunami of 11 March 2011 flooded Fukushima Daiichi, and approximately 150,000 people were evacuated in response to the accident.",
+  "cause_year": 2008,
+  "consequence_year": 2011,
+  "primary_source": "Report of the National Diet of Japan Fukushima Nuclear Accident Independent Investigation Commission, 2012, recording TEPCO's 2008 tsunami trial calculation and the 2010 working-group discussions",
+  "commons_note": "Wikimedia Commons holds CC BY and CC BY-SA photographs of the Fukushima Daiichi plant, its reactor buildings and the tsunami damage along the coast."
+ },
+ {
+  "slug": "rana-plaza-collapse-2013",
+  "subject": "Rana Plaza building collapse, Savar, Bangladesh, 24 April 2013",
+  "cause": "Cracks were revealed in the pillars of Rana Plaza on 23 April 2013 and the garment factories were advised to shut for safety, but the owner told workers to return and those who did not want to enter were forced to do so on 24 April.",
+  "consequence": "The building collapsed later on 24 April 2013, claiming 1,127 lives.",
+  "cause_year": 2013,
+  "consequence_year": 2013,
+  "primary_source": "Report of the National Inquiry Committee on the Rana Plaza building collapse, Government of Bangladesh, 2013, and the International Labour Organization statement of 4 May 2013 recording 1,127 lives lost",
+  "commons_note": "Wikimedia Commons holds photographs of the collapsed Rana Plaza building and the rescue work and crowds at Savar in April 2013 under free licences."
+ },
+ {
+  "slug": "flint-corrosion-control-2014-2015",
+  "subject": "Flint drinking water crisis, Michigan, 2014-2015",
+  "cause": "In April 2014 Flint switched from purchasing treated Detroit water, which included a corrosion-inhibiting additive, to the Flint River without corrosion control treatment, and the Michigan regulators did not require that treatment for the new source.",
+  "consequence": "The percentage of Flint children under 5 with elevated blood lead levels rose from 2.4 percent in 2013 to 4.9 percent in 2015 after the water source change.",
+  "cause_year": 2014,
+  "consequence_year": 2015,
+  "primary_source": "Hanna-Attisha et al., Elevated Blood Lead Levels in Children Associated With the Flint Drinking Water Crisis, American Journal of Public Health, DOI 10.2105/AJPH.2015.303003, and United States Environmental Protection Agency Office of Inspector General Report 18-P-0221, 2018",
+  "commons_note": "Wikimedia Commons holds CC BY-SA and public-domain photographs of Flint's water tower, the Flint River, the water treatment plant tower and EPA water quality testing in Flint."
+ },
+ {
+  "slug": "fiu-bridge-node-2018",
+  "subject": "Collapse of FIU pedestrian bridge over SW 8th Street, Miami, 15 March 2018",
+  "cause": "Cracking at the nodal connection between truss members 11 and 12 was observed at more than 40 times the generally accepted width and worsened after member 11 was detensioned on 10 March 2018, five days before the collapse.",
+  "consequence": "On 15 March 2018 the partially constructed pedestrian bridge over SW 8th Street in Miami catastrophically failed, killing 1 bridge worker and 5 vehicle occupants and injuring 10 people.",
+  "cause_year": 2018,
+  "consequence_year": 2018,
+  "primary_source": "NTSB/HAR-19/02, Pedestrian Bridge Collapse Over SW 8th Street, Miami, Florida, March 15, 2018, National Transportation Safety Board",
+  "commons_note": "Wikimedia Commons holds public-domain photographs of the collapsed FIU bridge, NTSB inspectors examining the broken nodal connection and the bridge elevation shown at the investigators' press conference."
+ },
+ {
+  "slug": "boeing-737-max-mcas-2018-2019",
+  "subject": "Boeing 737 MAX crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302",
+  "cause": "MCAS was designed to use input from a single angle-of-attack sensor only, so when the Lion Air sensor replaced on 28 October 2018 carried an undetected 21-degree bias, the system repeatedly pushed the nose down on false readings.",
+  "consequence": "Lion Air Flight 610 crashed on 29 October 2018 and Ethiopian Airlines Flight 302 crashed on 10 March 2019 with the same fault, killing 346 people in all.",
+  "cause_year": 2018,
+  "consequence_year": 2019,
+  "primary_source": "KNKT.18.10.35.04, Final Report on Lion Air JT610, National Transportation Safety Committee of Indonesia, 2019, and National Transportation Safety Board press release of 26 September 2019 recording 346 deaths in the two accidents",
+  "commons_note": "Wikimedia Commons holds CC BY-SA photographs of grounded Boeing 737 MAX aircraft, including aircraft parked near Boeing Field in April 2019."
+ },
+ {
+  "slug": "bhopal-mic-tank-water-1984",
+  "subject": "Bhopal gas leak from the Union Carbide methyl isocyanate plant",
+  "cause": "On the night of 2-3 December 1984, water entered Tank 610 holding methyl isocyanate at the Union Carbide plant in Bhopal, triggering a runaway reaction.",
+  "consequence": "About 40 tonnes of toxic gas escaped over Bhopal, conservatively killing about 2,500 people in the first days and affecting about 500,000 people.",
+  "cause_year": 1984,
+  "consequence_year": 1984,
+  "primary_source": "Technical Report on Population Based Long-Term Epidemiological Studies (1985-1994), Bhopal Gas Disaster Research Centre / Indian Council of Medical Research (2010)",
+  "commons_note": "Category:Bhopal plant has many files at 2,200x1,650 and 1,650x2,200 showing the actual plant; Category:Bhopal memorial has memorial images at 4,948x3,280 and 3,280x4,948; also Union Carbide pesticide factory, Bhopal, 1985 at 1,733x1,061."
+ },
+ {
+  "slug": "jallianwala-dyer-order-1919",
+  "subject": "Jallianwala Bagh massacre in Amritsar",
+  "cause": "On 13 April 1919, Brigadier-General Reginald Dyer ordered his troops to fire on the crowd in Jallianwala Bagh without warning to disperse.",
+  "consequence": "Troops fired for about ten minutes, killing 379 people on the Hunter Committee figure, with roughly three times as many injured.",
+  "cause_year": 1919,
+  "consequence_year": 1919,
+  "primary_source": "Report of the Disorders Inquiry Committee (Hunter Committee), Government of India, 1920; Minutes of Evidence held at UK Parliamentary Archives DAV/123",
+  "commons_note": "Category:Jallianwala Bagh massacre has 52 files, dozens at 3,000-6,000px showing bullet-marked walls, memorial and the bagh itself, e.g. 6,000x4,000, 4,240x3,732, 4,176x2,784."
+ },
+ {
+  "slug": "radcliffe-sole-decision-1947",
+  "subject": "Radcliffe Award dividing Punjab and Bengal between India and Pakistan",
+  "cause": "With the boundary commission members deadlocked, chairman Cyril Radcliffe gave his own sole decision on 12 August 1947, without attending the public sittings or making a local inspection.",
+  "consequence": "Published on 17 August 1947, two days after independence, the line split Punjab and Bengal, and over 15 million people migrated across the new borders in the months around August 1947.",
+  "cause_year": 1947,
+  "consequence_year": 1947,
+  "primary_source": "Reports of the Bengal and Punjab Boundary Commissions (Radcliffe Award), Gazette of India Extraordinary, Government of India, 17 August 1947, Notification F.68/47-R (awards dated 12-13 August 1947)",
+  "commons_note": "Category:Partition of India includes 'Millions fled across the border to the other country.jpg' at 6,000x4,000 under CC BY 2.0, 'A luggage carrier during Partition of India.jpg' at 1,905x1,886 under CC BY-SA 4.0 and 'Migration from India - panoramio.jpg' at 1,632x1,224 under CC BY-SA 3.0, showing refugees fleeing across the border."
+ },
+ {
+  "slug": "chorabari-lake-breach-kedarnath-2013",
+  "subject": "Chorabari Lake outburst flood at Kedarnath",
+  "cause": "Heavy rain from 10-17 June 2013 and snowmelt filled Chorabari Lake above Kedarnath until its moraine dam breached on the morning of 17 June 2013.",
+  "consequence": "The resulting debris flow through Kedarnath killed more than 6,000 people and washed away about 120 buildings around the shrine.",
+  "cause_year": 2013,
+  "consequence_year": 2013,
+  "primary_source": "Allen, Rastner, Arora, Huggel and Stoffel, 'Lake outburst and debris flow disaster at Kedarnath, June 2013', Landslides (2015), DOI 10.1007/s10346-015-0584-3; Bhambri et al., Natural Hazards, DOI 10.1007/s11069-015-2033-y",
+  "commons_note": "Wikimedia Commons holds 'Temple in the aftermath of the flood.jpg' at 3,264x2,448, 'Bhim shila, Kedarnath temple, Uttrakhand.jpg' at 5,356x3,974 and 'Kedarnath town 01.jpg' at 5,184x3,456, all CC BY-SA 4.0, showing the actual temple, the boulder that stopped the debris flow behind the shrine and the town."
+ },
+ {
+  "slug": "grenfell-acm-cladding-2012-2017",
+  "subject": "Grenfell Tower fire, North Kensington, London, 14 June 2017",
+  "cause": "The refurbishment carried out between 2012 and 2016 over-clad every storey with aluminium composite rainscreen panels whose core was 3mm of polyethylene, a highly combustible material that acted as fuel once fire reached the facade.",
+  "consequence": "In the early hours of 14 June 2017 a kitchen fire in Flat 16 escaped into that cladding and engulfed the tower, killing 72 people.",
+  "cause_year": 2012,
+  "consequence_year": 2017,
+  "primary_source": "Grenfell Tower Inquiry Phase 1 Report (HC 49-I, October 2019), Chapter 1 and Chapter 6, and Phase 2 Report (September 2024), presented to Parliament, UK Government",
+  "commons_note": "Wikimedia Commons holds 'Grenfell Tower fire.jpg' at 1,432x2,048 under CC BY 4.0, 'Grenfell Tower fire (wider view).jpg' at 2,048x1,536 under CC BY 4.0, '20170614-grenfell-tower-inferno-smouldering.jpg' at 3,264x2,448 under CC BY-SA 4.0, and the pre-fire tower at 3,672x4,896 under CC BY-SA 2.0, all showing the actual tower."
+ },
+ {
+  "slug": "lac-megantic-handbrakes-2013",
+  "subject": "Lac-Mégantic rail disaster, Quebec, 6 July 2013",
+  "cause": "On the evening of 5 July 2013 the unattended oil train was parked on a descending grade at Nantes secured only by hand brakes that had not been effectiveness-tested and that provided only 48,600 pounds of retarding force, far less than its air brakes had been supplying.",
+  "consequence": "After the lead locomotive was shut down following an engine fire, the train rolled 7.2 miles into Lac-Mégantic and derailed at 65 mph, spilling about 6 million litres of crude oil and killing 47 people.",
+  "cause_year": 2013,
+  "consequence_year": 2013,
+  "primary_source": "Transportation Safety Board of Canada, Railway Investigation Report R13D0054, Runaway and main-track derailment of Montreal, Maine & Atlantic Railway freight train MMA-002 at Lac-Mégantic, 6 July 2013 (published 19 August 2014)",
+  "commons_note": "Wikimedia Commons holds 'Mégantic déraillement-2.JPG' at 3,072x2,304, 'Mégantic déraillement-3.jpg' at 2,560x1,920 and 'Mégantic déraillement-4.JPG' at 3,072x2,304, all CC BY-SA 3.0, showing the fenced red zone, the damaged town centre and oil cleanup on the lakeshore a week after the derailment."
+ },
+ {
+  "slug": "estonia-bow-visor-1994",
+  "subject": "Sinking of the ferry MS Estonia in the Baltic Sea, 28 September 1994",
+  "cause": "Shortly after 01:00 on 28 September 1994 wave impacts exceeded the strength of the bow visor's locking devices and hinges, which had no safety margin and had not been designed for realistic wave loads, and the visor tore away and forced the bow ramp open.",
+  "consequence": "Water flooded the car deck and the ferry capsized and sank, killing 852 of the 989 people on board.",
+  "cause_year": 1994,
+  "consequence_year": 1994,
+  "primary_source": "Final Report on the sinking of MV Estonia on 28 September 1994, Joint Accident Investigation Commission (Estonia, Finland and Sweden), December 1997, Chapters 20-21 Findings and Conclusions",
+  "commons_note": "Wikimedia Commons holds 'Viking Sally 002.jpg' at 6,000x3,958 under CC BY-SA 4.0 showing the same ship in Stockholm before her sale and rename to Estonia, 'Estonia bow visor 01.jpg' at 4,032x2,382 under CC BY-SA 4.0 showing the recovered visor at Muskö, and 'Estonia ferry2.jpg' at 2,310x1,531 in the public domain showing a liferaft from MS Estonia."
+ },
+ {
+  "slug": "vajont-reservoir-inflow-1960-1963",
+  "subject": "Vajont Dam landslide and flood, Italy, 9 October 1963",
+  "cause": "The filling and drawdown of the new Vajont reservoir in 1960-1963 drove groundwater rapidly into the northern slope of Mount Toc above its clay interbeds, reducing shear strength along the basal rupture zone.",
+  "consequence": "On 9 October 1963 about 270 million cubic metres of rock slid into the reservoir, sent a wave over the dam and destroyed Longarone and nearby villages, killing 1,917 people.",
+  "cause_year": 1960,
+  "consequence_year": 1963,
+  "primary_source": "Bolla, Paronuzzi et al., 'Mineralogical and Geotechnical Characterization of the Clay Layers within the Basal Shear Zone of the 1963 Vajont Landslide', Geosciences 2020, DOI 10.3390/geosciences10090360; Dipartimento della Protezione Civile (Italian Government), 'The Vajont landslide'",
+  "commons_note": "Wikimedia Commons holds 'Diga del Vajont vista da Erto.jpg' at 3,872x2,592 and 'Longarone Vajont-Staumauer 1.jpg' at 3,280x4,928, both CC BY-SA 4.0, plus 'SETAF-AF remembers Vajont Dam (8062153).jpg' at 6,056x4,037 in the public domain, showing the actual dam."
+ },
+ {
+  "slug": "st-francis-dam-defective-foundation-1924-1928",
+  "subject": "St. Francis Dam failure, San Francisquito Canyon, 12 March 1928",
+  "cause": "First concrete was poured in August 1924 for a dam founded, as Governor Young's commission concluded, on defective foundations: soft reddish conglomerate under the west end that lost almost all rock strength when wet, and thinly laminated mica schist under the east end.",
+  "consequence": "At 11:58 p.m. on 12 March 1928 the dam failed, releasing about 12.4 billion gallons down San Francisquito Canyon and the Santa Clara River Valley to the sea, killing at least 431 people.",
+  "cause_year": 1924,
+  "consequence_year": 1928,
+  "primary_source": "Report of the Commission Appointed by Governor C. C. Young to Investigate the Causes Leading to the Failure of the St. Francis Dam (State of California, 1928), conclusion 1: 'The failure of St. Francis Dam was due to defective foundations'; U.S. Geological Survey, California Water Science Center (March 2024) for at least 431 deaths and about 12.4 billion gallons released.",
+  "commons_note": "Wikimedia Commons holds the dam site and ruins: 'Man pointing at crack in Saint Francis Dam after its collapse' at 4,431x5,760 under CC BY 4.0 (UCLA Library), 'San Francisquito Canyon Road' from the ruins at 5,130x3,420 under CC BY-SA 4.0, and the U.S. Forest Service disaster memorial with a dam chunk at 5,869x3,913 under CC BY-SA 4.0 - all at least 1,080px on the short side."
+ },
+ {
+  "slug": "texas-city-grandcamp-hold-fire-1947",
+  "subject": "Texas City disaster: SS Grandcamp ammonium nitrate explosion, 16 April 1947",
+  "cause": "A fire found in Grandcamp's No. 4 lower hold at about 8:15 a.m. on 16 April 1947, which the U.S. Coast Guard Board of Investigation found was caused by unauthorized smoking in the hold, was fought by sealing the hatch and steaming the hold instead of applying water directly to the burning ammonium nitrate cargo.",
+  "consequence": "At 9:15 a.m. the 882 tons of fertilizer in hold No. 4 detonated, followed by about 1,400 tons in hold No. 2, destroying Grandcamp and Pier O; the U.S. Bureau of Mines estimated approximately 600 lives lost and 3,000 people injured.",
+  "cause_year": 1947,
+  "consequence_year": 1947,
+  "primary_source": "Record of Proceedings of the Board of Investigation into the losses by fires and explosions of SS Grandcamp at Texas City, 16-17 April 1947, U.S. Coast Guard (24 September 1947), opinions 1-2 and finding 20; U.S. Bureau of Mines Report of Investigations RI 4245 (February 1948) for the approximately 600 deaths and 3,000 injured.",
+  "commons_note": "Wikimedia Commons holds University of Houston Special Collections photographs of 18 April 1947 released into the public domain: the ruined five-storey building at 2,765x2,112, SS Wilson B. Keene three days after the explosion at 2,768x2,120, and a parking lot a quarter mile away at 3,111x2,421 - all at least 1,080px on the short side and showing the actual aftermath."
+ },
+ {
+  "slug": "tenerife-klm-takeoff-without-clearance-1977",
+  "subject": "Tenerife Los Rodeos runway collision of KLM 4805 and Pan Am 1736, 27 March 1977",
+  "cause": "On 27 March 1977, in fog at Los Rodeos, the KLM captain opened the throttles and began the take-off roll after hearing a route clearance, before take-off clearance had been given and despite the tower's 'stand by for take-off'.",
+  "consequence": "KLM 4805 struck Pan Am 1736, still backtracking on the runway, killing 583 people in the deadliest aviation accident in history.",
+  "cause_year": 1977,
+  "consequence_year": 1977,
+  "primary_source": "Joint Spanish/Netherlands investigation report on the Los Rodeos collision of 27 March 1977 (Spanish Secretariat of Civil Aviation report, October 1978; Netherlands Aviation Safety Board final report, Amsterdam, 1979): the fundamental cause was that the KLM captain took off without clearance and did not obey 'stand by for take-off'.",
+  "commons_note": "Wikimedia Commons, Dutch Nationaal Archief photos released CC0: wrecked KLM aircraft 'Het verongelukte KLM-toestel De Rijn' 929-1003 at 3,241x2,739 and 929-1005 at 5,000x4,366, plus wreckage photos 929-1006 at 3,367x2,749 and 929-1007 at 3,206x2,744 - all at least 1,080px on the short side, showing the actual aircraft."
+ },
+ {
+  "slug": "costa-concordia-close-passage-2012",
+  "subject": "Costa Concordia grounding on the Scole rocks off Giglio Island, 13 January 2012",
+  "cause": "On the night of 13 January 2012 the master took Costa Concordia on a salute passage about half a mile off Giglio at about 16 knots, on an inappropriate 1:100,000 chart, and turned so late and so wide that the ship struck the Scole rocks at 21:45.",
+  "consequence": "The hull was breached, the ship blacked out and grounded heeled off Giglio Island, killing 32 people and injuring 157 of the 4,229 aboard - a total loss of the ship.",
+  "cause_year": 2012,
+  "consequence_year": 2012,
+  "primary_source": "Ministry of Infrastructure and Transport (Italy), Marine Casualties Investigative Body, report on the safety technical investigation into the Costa Concordia marine casualty of 13 January 2012 (2013): the master planned an unsafe night passage close to shore at high speed, 32 dead or missing, 157 injured, total loss of the ship.",
+  "commons_note": "Wikimedia Commons holds many photographs of the actual wreck at Giglio at least 1,080px on the short side under free licences, including 'Costa-Concordia-with-caissons-july-2013.JPG' at 2,667x1,575 (CC BY-SA 3.0), 'Costa-Concordia-Isola-del-Giglio-2013-2.JPG' at 4,000x2,248 (CC BY-SA 3.0), and 'Costa Concordia 5.jpg' aground in June 2012 at 3,264x2,448 (CC BY-SA 3.0)."
+ },
+ {
+  "slug": "malpasset-faulted-abutment-1954-1959",
+  "subject": "Malpasset arch dam failure above Fréjus, 2 December 1959",
+  "cause": "Filling of the reservoir from 1954 let water into fault and foliation discontinuities in the left-bank rock, where uplift built up behind a clay-filled fault and drove the rock wedge under the dam downstream.",
+  "consequence": "On 2 December 1959 the dam broke at about 21:11, releasing about 50 million cubic metres down the Reyran valley to Fréjus and killing 423 people, with about 7,000 displaced.",
+  "cause_year": 1954,
+  "consequence_year": 1959,
+  "primary_source": "Quarterly Journal of Engineering Geology and Hydrogeology 52(4), 2019, DOI 10.1144/qjegh2018-186 (failure ascribed to uplift moving a rock dihedron defined by a fault and foliation tear; 423 fatalities); BARPI, Ministère du développement durable, France, accident sheet N°29490 on the 2 December 1959 Malpasset rupture",
+  "commons_note": "Wikimedia Commons holds 'Barrage de Malpasset - P1220951-P1220957.jpg' at 3,000x4,000 and 'Barrage de Malpasset - P1220958-P1220964.jpg' at 3,000x4,000, both CC BY-SA 3.0, showing the remains of the actual dam, plus 'Barrage de Malpasset 2014.JPG' at 2,400x1,800, CC BY-SA 3.0, showing the ruins."
+ },
+ {
+  "slug": "aberfan-tip7-springs-1958-1966",
+  "subject": "Aberfan colliery tip slide, Merthyr Tydfil, 21 October 1966",
+  "cause": "Tip 7, started at Easter 1958, was built directly over streams and a spring line on Merthyr Mountain with no preliminary drainage, so water saturated its lower material.",
+  "consequence": "On 21 October 1966 at about 09:15 the tip flowed into Aberfan, engulfing Pantglas Junior School and houses and killing 144 people, 116 of them children.",
+  "cause_year": 1958,
+  "consequence_year": 1966,
+  "primary_source": "Report of the Tribunal Appointed to Inquire into the Disaster at Aberfan on October 21st, 1966, ordered by the House of Lords and House of Commons to be printed, HMSO, 19 July 1967 (HL 316 / HC 553), paras 30-34, 49 and 273-276",
+  "commons_note": "Wikimedia Commons holds 'Aberfan (Garden of Remembrance) geograph-4888883-by-Alan-Hughes.jpg' at 3,173x2,379 (CC BY-SA 2.0), 'Aberfan Memorial Garden, Pantglas 1.jpg' at 2,304x1,728 (CC BY-SA 4.0) and 'Aberfan Memorial Garden, Pantglas 2.jpg' at 2,304x1,728 (CC BY-SA 4.0), on the site of the destroyed Pantglas Junior School."
+ },
+ {
+  "slug": "clapham-rogue-wire-1988",
+  "subject": "Clapham Junction rail crash near Clapham Junction station, London, 12 December 1988",
+  "cause": "During signalling work on 27 November 1988 an old wire to signal WF138 was left connected at the fuse end and unsecured at the relay end; disturbed during unrelated work on 11 December 1988, it fed a false proceed to WF138.",
+  "consequence": "On 12 December 1988 the 07:18 Basingstoke train ran into a stationary train and then struck a third train, killing 35 people and injuring 484.",
+  "cause_year": 1988,
+  "consequence_year": 1988,
+  "primary_source": "Anthony Hidden QC, Investigation into the Clapham Junction Railway Accident, report to the Secretary of State for Transport, 27 September 1989, paras 1, 12, 13(ii), 1.34-1.41 and 16.5; Hansard, Clapham Junction Accident (Report), 7 November 1989",
+  "commons_note": "Wikimedia Commons holds 'Clapham Junction 1988 incident 1 geograph-3149814-by-Ben-Brooksbank.jpg' at 2,076x1,396 (CC BY-SA 2.0) and 'Clapham Junction 1988 incident 2 geograph-3149688-by-Ben-Brooksbank.jpg' at 1,920x1,440 (CC BY-SA 2.0), both showing the 13 December 1988 clearance at the actual tracks west of Clapham Junction, plus 'Clapham Junction Memorial 2.JPG' at 2,736x3,648 (CC BY-SA 3.0), the memorial at the crash site."
+ },
+ {
+  "slug": "amagasaki-late-brake-116-2005",
+  "subject": "Amagasaki derailment on the JR Fukuchiyama Line, 25 April 2005",
+  "cause": "The driver braked late and entered the 304-metre radius curve at about 116 km/h against a 70 km/h limit, after his attention was drawn to reporting his overrun at the previous station.",
+  "consequence": "Cars 1 to 5 derailed, the first cars ramming the apartment building beside the line, killing 107 people and injuring 562.",
+  "cause_year": 2005,
+  "consequence_year": 2005,
+  "primary_source": "Japan Transport Safety Board / Aircraft and Railway Accidents Investigation Commission, Railway Accident Investigation Report RA2007-3-1, derailment between Tsukaguchi and Amagasaki on the Fukuchiyama Line, 25 April 2005, published 28 June 2007",
+  "commons_note": "Wikimedia Commons holds 'Amagasaki derailment damage to the first car.jpg' at 1,600x1,200 (CC BY 4.0, Japan Transport Safety Board), taken on 25 April 2005, 'Derailment Accident Site - Amagasaki Rail Crash(63081686).jpg' at 1,840x1,232 (CC BY-SA 2.0), the accident site on 29 April 2005, and 'Amagasaki-fukuchiyama line.JPG' at 3,264x2,448 (CC BY 3.0), the preserved accident-site condominium."
+ },
+ {
+  "slug": "vande-bharat-track-limit",
+  "subject": "Vande Bharat Express",
+  "cause": "The train was built as a semi-high-speed set able to run far faster than most of the Indian network's track geometry allows, so its timetabled speed is set by the line rather than by the train.",
+  "consequence": "The service runs at the speed its route permits, not the speed it was designed for, and the gap between the two is the reason a train that looks like a fast train keeps a schedule a slower one could keep.",
+  "cause_year": 2019,
+  "consequence_year": 2026,
+  "primary_source": "Wikipedia, Vande Bharat Express, and the Indian Railways speed-certification record for the route it runs on",
+  "commons_note": "Wikimedia Commons holds over 200 photographs of the train itself, which is the subject, so the five-visual bar is met from the subject's own pictures.",
+  "search_phrase": "vande bharat train",
+  "set_id": "vande-bharat",
+  "note": "Added by the chief of staff on 29 Dec 2026 for the 30 Dec window: the first searchable subject, chosen from YouTube autocomplete rather than taste. Not a disaster story: if the tank's shape gate refuses it, that is a real finding about the tank, not a reason to lower the gate."
+ }
 ]
