@@ -44,6 +44,18 @@ jobs:
           if [ -z "$line" ]; then echo "no update was built"; exit 1; fi
           echo "update=$line" >> "$GITHUB_OUTPUT"
 
+      - name: Keep the pending record the answer has to land on
+        # A typed answer only applies to a script the repo says is waiting. The button path carries
+        # its own answer in the callback, the text path cannot: without this commit the poller opens
+        # a tree with nothing pending and answers "no script is waiting".
+        run: |
+          set -euo pipefail
+          git config user.email "actions@github.com"
+          git config user.name "pipeline"
+          git add content/approvals.json
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          bash tools/persist_git.sh "proof: the script the answer lands on is waiting"
+
       - name: Hand it to the real poller
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
