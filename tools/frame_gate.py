@@ -52,7 +52,9 @@ G = [gray(p) for p in frames]
 means = np.array([g.mean() for g in G])
 stds = np.array([g.std() for g in G])
 sharp = np.array([np.abs(np.diff(g, axis=1)).mean() + np.abs(np.diff(g, axis=0)).mean() for g in G])
-diff = np.array([np.abs(G[i+1]-G[i]).mean() for i in range(len(G)-1)] + [0.0])
+# The last frame has no successor to be different from. It used to be given a 0.0, which the
+# frozen test then counted as a still frame in every episode; NaN is excluded instead.
+diff = np.array([np.abs(G[i+1]-G[i]).mean() for i in range(len(G)-1)] + [np.nan])
 # The caption band the renderer actually draws, from the same numbers tools/render/engine.py uses:
 # y1164 to y1324 on a 1080x1920 frame. This read 1255 to 1345 until 22 Dec 2026, which was neither the
 # band nor inside it: it missed the top line of a two-line card and sampled the empty space below a
@@ -99,7 +101,11 @@ for i, sc in enumerate(SC):
         # A card beat is not a photograph beat. Judging a drawn mechanism on photographic sharpness
         # is judging it on something it can never have; what matters is that the mechanism reads and
         # that it moves. Cards are scored on motion below instead.
-        is_card = bool(sc.get("spec") and sc.get("kind") == "motion")
+        # Same fault as the paper test that hid the captions: the scenes carry visual_mode, not
+        # kind, so this answered False for every card beat and judged each one on photographic
+        # sharpness, while the motion check that exists for cards never ran.
+        is_card = bool((sc.get("spec") and sc.get("kind") == "motion")
+                       or str(sc.get("visual_mode") or "").startswith("paper"))
         if not is_card:
             if med_sharp < 2.0: weak(f"blurry (sharpness {med_sharp:.1f})")
             elif med_sharp < 3.0: ok(f"soft image (sharpness {med_sharp:.1f})")
