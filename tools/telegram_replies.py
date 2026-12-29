@@ -88,6 +88,40 @@ def updates(tok, offset):
     return data.get("result") or [], ""
 
 
+def bot_identity(tok):
+    """Which bot this token belongs to.
+
+    The stored offset is only meaningful for the bot that issued it. Swap the token for a different
+    bot and the old offset survives: Telegram then treats every new update as one it has already
+    handed over and drops it, with no error on either side. The queue simply looks empty, which is
+    what a run of two taps and an empty queue looks like from the outside."""
+    try:
+        with urllib.request.urlopen("https://api.telegram.org/bot%s/getMe" % tok, timeout=20) as r:
+            data = json.load(r)
+    except Exception:
+        return None
+    if not data.get("ok"):
+        return None
+    return str((data.get("result") or {}).get("id") or "") or None
+
+
+def injected_update():
+    """An update handed in instead of polled for.
+
+    This is the shape Telegram posts to a webhook, and the shape the proof in
+    9-approval-proof.yml drives through this same handler, so the whole path after the tap is
+    proved without a thumb."""
+    raw = os.environ.get("TELEGRAM_UPDATE_JSON")
+    if not raw:
+        return None
+    try:
+        obj = json.loads(raw)
+    except ValueError as e:
+        print("TELEGRAM_UPDATE_JSON is not JSON: %s" % e)
+        return None
+    return obj if isinstance(obj, dict) else None
+
+
 def answer_callback(tok, callback_id, text):
     """Stop the spinner on the button he tapped, and tell him what happened. Never fatal."""
     if not tok or not callback_id:
@@ -244,16 +278,32 @@ def main():
     if not tok or not want:
         return 3
     state = load(STATE, {})
-    got, err = updates(tok, state.get("offset"))
+    injected = injected_update()
+    if injected is not None:
+        got, err = [injected], ""
+        print("Telegram read: one update handed in, not polled for")
+    else:
+        ident = bot_identity(tok)
+        if ident and str(state.get("bot_id") or "") != ident:
+            if state.get("offset"):
+                print("the stored offset %s was issued for bot %s, not this one (%s); ignoring it, "
+                      "because Telegram would drop every new update as already seen"
+                      % (state.get("offset"), state.get("bot_id") or "unknown", ident))
+            state["offset"] = 0
+        if ident:
+            state["bot_id"] = ident
+        got, err = updates(tok, state.get("offset"))
     if got is None:
         print(err, file=sys.stderr)
         return 3
     # Say what was read, every run. A run that found an empty queue and a run that silently failed
     # used to leave the same log, and on 29 Dec 2026 that cost a real tap's story: the tap was on his
     # phone, the queue was empty, and the log said nothing either way.
-    print("Telegram read: %d update(s) waiting at offset %s" % (len(got), state.get("offset")))
+    if injected is None:
+        print("Telegram read: %d update(s) waiting at offset %s" % (len(got), state.get("offset")))
     for update in got:
-        state["offset"] = max(state.get("offset") or 0, int(update.get("update_id", 0)) + 1)
+        if injected is None:
+            state["offset"] = max(state.get("offset") or 0, int(update.get("update_id", 0)) + 1)
         if "--dry-run" in sys.argv:
             continue
         cb = update.get("callback_query") or {}
@@ -296,12 +346,23 @@ def main():
                 ok, said = SA.act(word, slug)
                 rl.telegram("<b>%s</b>\n%s" % (word.title(), rl.esc(said)))
                 print("%s %s: %s" % (word, slug, said))
+            else:
+                rl.telegram("<b>%s</b>\nNo script is waiting for an answer, so nothing changed."
+                            % word.title())
+                print("plain answer with nothing pending: %s" % word)
         elif SA_note(msg):
             pass
         elif str(msg.get("text") or "").strip().lower() in ("credits", "credit", "credit?"):
             import credits_line
             rl.telegram(credits_line.full_breakdown(), parse_mode="HTML")
-    if got and "--dry-run" not in sys.argv:
+        elif str(msg.get("text") or "").strip():
+            # Anything else he types gets one line back. Silence is the worst answer of all: it
+            # reads the same whether the bot is fine and busy, or not reading him at all, and on
+            # 29 Dec 2026 he had to report a silence because the bot said nothing either way.
+            rl.telegram("<b>I heard you.</b>\nNothing on this line acts on its own: the four buttons "
+                        "on an approval message are what count. Say <b>credits</b> for the breakdown.")
+            print("replied to a plain message")
+    if got and injected is None and "--dry-run" not in sys.argv:
         state["last_read_at"] = iso(now())
         save(STATE, state)
     if not got:

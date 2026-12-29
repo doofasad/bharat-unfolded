@@ -28,6 +28,10 @@ os.environ["HOLD_PATH"] = os.path.join(os.path.dirname(STORE), "no-hold")
 import script_approval as SA          # noqa: E402
 import telegram_replies as TR         # noqa: E402
 
+# The identity call is a network round trip to Telegram; the harness has no token, so it answers
+# for itself and the guard is exercised without one.
+TR.bot_identity = lambda tok: "proof"
+
 
 def press(verb, slug, update_id=1):
     """One tap, delivered the way Telegram delivers it, handled by the real poller."""
