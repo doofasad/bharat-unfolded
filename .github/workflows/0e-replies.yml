@@ -12,6 +12,9 @@ on:
   # this was paused is gone. One run a day, about a minute.
   schedule:
     - cron: '30 1 * * *'      # 07:00 IST, which starts the chain each morning
+    # The chain restarts itself after it stands down for a render, and this is what picks it up
+    # again: every ten minutes, all day, and the guard inside the chain stops a second copy.
+    - cron: '*/10 1-17 * * *'  # 07:00 to 23:00 IST, every ten minutes
     - cron: '42 2 * * *'      # 08:12 IST, so a script sent overnight is read with the morning
     # The four approval buttons are read by polling, not by a webhook: the Vercel listener was
     # retired with the dashboard and GitHub Pages cannot receive a callback. Fifteen-minute polls
@@ -108,6 +111,18 @@ jobs:
           hour=$(date +%H)
           if [ "$hour" -lt 7 ] || [ "$hour" -ge 23 ]; then
             echo "outside the 07:00-23:00 IST window ($hour IST); the chain ends here and the 07:00 cron restarts it" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # A render or a poster outranks the read chain, always. If one is queued or running the
+          # chain stands down instead of taking a runner from it, and the ten-minute cron starts it
+          # again once the runner is free. Owner's call, 29 Dec 2026.
+          heavy=$(gh run list --repo "$REPO" --limit 40 --json workflowName,status \
+                  --jq '[.[] | select(.status == "queued" or .status == "in_progress")
+                        | select(.workflowName == "4-render" or .workflowName == "0-daily"
+                                 or .workflowName == "5-post" or .workflowName == "9-engine-publish")]
+                        | length' 2>/dev/null || echo "")
+          if [ -n "$heavy" ] && [ "$heavy" -gt 0 ]; then
+            echo "a render or a post is queued or running ($heavy); the read chain stands down and the ten-minute cron restarts it" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           busy=$(gh run list --repo "$REPO" --workflow 0e-replies.yml --limit 20 --json status \
