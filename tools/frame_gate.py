@@ -63,8 +63,9 @@ CAP_TOP, CAP_BOTTOM = _G.CAPTION_BAND
 band = [g[int(CAP_TOP/1920*480):int(CAP_BOTTOM/1920*480), :] for g in G]   # subtitle band
 bandstd = np.array([b.std() for b in band])
 banddiff = np.array([np.abs(band[i+1]-band[i]).mean() for i in range(len(band)-1)] + [0.0])
-shutil.rmtree(tmp)
-
+# The sampled frames stay on disk until every scene has been scored: the annotation check
+# re-reads them per scene, and deleting them here made it read nothing and report "annotation
+# declared but not on the frame" on frames that carried the ring. It could never pass.
 starts = [0.0]
 for x in D[:-1]: starts.append(starts[-1] + x)
 rows = []; any_weak = False
@@ -137,7 +138,19 @@ for i, sc in enumerate(SC):
             weak("annotation declared but not on the frame")
         elif wants_amber:
             ok("annotation on the frame")
-        if amber_cap > 60:
+        # Whether the annotation reaches the caption band is a question about where the annotation
+        # was declared, not about amber pixels: the captions themselves are amber, so counting amber
+        # in the band measured the caption and flagged every scene that had one. On 29 Dec 2026 that
+        # is what put S6 on the blocked list after its ring was drawn correctly.
+        top, bottom = CAP_TOP / 1920.0, CAP_BOTTOM / 1920.0
+        reaches = False
+        rg = ann.get("ring") or {}
+        if rg.get("at") and rg.get("r"):
+            reaches = (float(rg["at"][1]) + float(rg["r"][1])) > top
+        ar = ann.get("arrow") or {}
+        if ar.get("from") and ar.get("to"):
+            reaches = reaches or max(float(ar["from"][1]), float(ar["to"][1])) > top
+        if reaches:
             weak("annotation runs into the caption band")
     level = "WEAK" if "WEAK" in marks else ("OK" if marks else "STRONG")
     if level == "WEAK": any_weak = True
@@ -150,5 +163,6 @@ if _hook_problem:
     print("HOOK PHOTOGRAPH: FAIL - %s" % _hook_problem)
     any_weak = True
 overall = "BLOCKED (WEAK scenes)" if any_weak else "PASS"
+shutil.rmtree(tmp, ignore_errors=True)
 print("FRAME GATE:", overall)
 sys.exit(1 if any_weak and not override else 0)
