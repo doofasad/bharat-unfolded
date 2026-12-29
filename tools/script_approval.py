@@ -67,7 +67,8 @@ def request(episode, test=False):
                 "button; it will record the answer and start nothing.\n\n" + text)
         slug = episode.rstrip("/").split("/")[-1]
     record(slug, "pending")
-    return text, markup(slug), slug
+    waiting = len(pending_slugs())
+    return text + "\n\n" + reply_line(slug, waiting), None, slug
 
 
 def pending_slug():
@@ -162,14 +163,23 @@ def message(episode):
     return "\n".join(lines), slug
 
 
+def reply_line(slug, waiting=1):
+    """The one line every message that wants an answer ends with.
+
+    Owner's call, 29 Dec 2026: no buttons anywhere. A button that does not arrive is worse than no
+    button, and the four answers work perfectly well typed. This line carries the exact tokens, ready
+    to copy, and it carries the script id when more than one script is waiting, so a reply can never
+    be ambiguous."""
+    if waiting and waiting > 1:
+        return ("Reply: yes %s \u00b7 no %s \u00b7 park %s \u00b7 improve %s <one line>"
+                % (slug, slug, slug, slug))
+    return "Reply: yes \u00b7 no \u00b7 park \u00b7 improve <one line>"
+
+
 def markup(slug):
-    """Four buttons, each carrying the verb and the episode, inside Telegram's 64 byte limit."""
-    return {"inline_keyboard": [[
-        {"text": "Yes", "callback_data": ("yes:%s" % slug)[:64]},
-        {"text": "No", "callback_data": ("no:%s" % slug)[:64]},
-        {"text": "Improve", "callback_data": ("improve:%s" % slug)[:64]},
-        {"text": "Park", "callback_data": ("park:%s" % slug)[:64]},
-    ]]}
+    """No buttons. Kept as a name so a caller that still asks for a keyboard gets none, not an
+    error."""
+    return None
 
 
 def dispatch(workflow, **inputs):
@@ -260,7 +270,7 @@ def main(argv):
         slug = argv[1] if len(argv) > 1 else "test-button-proof"
         text, mark, slug = request(slug, test=True)
         import review_loop as rl
-        ok = rl.telegram(text, parse_mode="HTML", reply_markup=mark)
+        ok = rl.telegram(text, parse_mode="HTML")
         print("%s approval asked for %s" % ("sent" if ok else "COULD NOT SEND", slug))
         return 0 if ok else 3
     if cmd == "message":
@@ -310,11 +320,20 @@ def selftest():
         text, got = message("episodes/12-tehri-dam")
         assert got == "12-tehri-dam"
         assert "17:00" in text and "19:00" in text, "the message must say what the window means"
-        keys = [b["callback_data"] for row in markup(slug)["inline_keyboard"] for b in row]
-        assert keys == ["yes:12-tehri-dam", "no:12-tehri-dam", "improve:12-tehri-dam",
-                        "park:12-tehri-dam"], keys
+        # Owner's call, 29 Dec 2026: no keyboards anywhere. What a message carries instead is the
+        # literal words to type, and the id when more than one script is waiting.
+        assert markup(slug) is None, markup(slug)
+        assert reply_line("12-tehri-dam", 1) == "Reply: yes \u00b7 no \u00b7 park \u00b7 improve <one line>"
+        assert reply_line("12-tehri-dam", 2) == ("Reply: yes 12-tehri-dam \u00b7 no 12-tehri-dam "
+                                                 "\u00b7 park 12-tehri-dam \u00b7 improve "
+                                                 "12-tehri-dam <one line>"), reply_line("12-tehri-dam", 2)
+        asked, mark, got_slug = request("episodes/12-tehri-dam")
+        assert mark is None, "no message carries a keyboard any more"
+        assert asked.rstrip().endswith(reply_line(got_slug, len(pending_slugs()))), \
+            "the message must end with the words to type: %r" % asked[-80:]
         print("approval selftest: Yes records and starts the run, No drops, Improve asks then "
-              "rewrites, Park shelves; four buttons carry the four verbs; the message says the window")
+              "rewrites, Park shelves; no message carries a keyboard; the message says the window "
+              "and ends with the words to type")
         return 0
     finally:
         STORE = saved

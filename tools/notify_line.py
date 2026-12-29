@@ -401,9 +401,9 @@ def main():
                              text, markup)
         detail = "edited message %s" % owned["message_id"]
         if not ok:
-            ok, detail = rl.telegram(text, reply_markup=markup)
+            ok, detail = rl.telegram(text)
     else:
-        ok, detail = rl.telegram(text, reply_markup=markup)
+        ok, detail = rl.telegram(text)
     if ok:
         remember(directory, detail)
     _log(status, directory, text, ok, detail)

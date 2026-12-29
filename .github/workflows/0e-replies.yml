@@ -88,3 +88,26 @@ jobs:
           git add content/queue.json content/telegram_state.json content/telegram.json content/approvals.json 2>/dev/null || true
           git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
           bash tools/persist_git.sh "replies: $(date +%F' '%H:%M) IST"
+
+      - name: Queue the next read, unless one is already waiting
+        # Owner's call, 29 Dec 2026: the control channel must not depend on a cron that drops fires.
+        # Every read queues the next one, and the guard below means a second copy is never queued
+        # while one is already running or waiting, so the chain cannot fork or pile up.
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          sleep 45
+          busy=$(gh run list --repo "$REPO" --workflow 0e-replies.yml --limit 20 --json status \
+                 --jq '[.[] | select(.status == "queued" or .status == "in_progress")] | length' 2>/dev/null || echo "")
+          if [ -z "$busy" ]; then
+            echo "could not read the run list; not queueing a second read" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$busy" -gt 1 ]; then
+            echo "another read is already queued or running ($busy including this one); not queueing a second" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh workflow run 0e-replies.yml --repo "$REPO" --ref main && echo "queued the next read" >> "$GITHUB_STEP_SUMMARY"

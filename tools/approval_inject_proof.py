@@ -37,7 +37,7 @@ def main():
         return 3
 
     text, markup, slug = SA.request(SLUG, test=True)
-    ok, detail = rl.telegram(text, parse_mode="HTML", reply_markup=markup)
+    ok, detail = rl.telegram(text, parse_mode="HTML")
     print("send: %s (%s)" % ("ok" if ok else "FAILED", detail))
     if not ok:
         return 3

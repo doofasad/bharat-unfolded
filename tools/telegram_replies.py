@@ -301,8 +301,7 @@ def answer_by_text(msg, verb, rest, tok):
         if len(named) == 1:
             target = named[0]
         else:
-            rl.say("<b>%s</b>\nMore than one script is waiting: %s.\nType the word with the one "
-                        "you mean, for example <b>%s %s</b>."
+            rl.say("<b>%s</b>\nMore than one script is waiting: %s.\nReply: %s %s"
                         % (verb.title(), ", ".join(waiting[:6]), verb, waiting[0]))
             print("ambiguous answer %r with %d waiting; asked which" % (verb, len(waiting)))
             return

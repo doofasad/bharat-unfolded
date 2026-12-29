@@ -315,7 +315,7 @@ def dashboard_keys(text):
 
 
 def send(text, markup=None):
-    ok, detail = rl.telegram(text, parse_mode="HTML", reply_markup=markup)
+    ok, detail = rl.telegram(text, parse_mode="HTML")
     print(("sent: " if ok else "NOT sent: ") + detail)
     return ok
 
