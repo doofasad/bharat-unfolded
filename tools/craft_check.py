@@ -97,6 +97,31 @@ def check(ep):
         if (story[0].get("fade_in") or 0) > 0:
             fails.append("shot 0 fades in; frame one is the picture at full brightness")
 
+    # 3b. the cutdown: the script has to ask its question, and the picture under that line has to be
+    # alive, because a ten second cut opens on both. This does not fail an episode: the full episode
+    # still ships. It says plainly that no cutdown can be cut from this script, which is the writer's
+    # problem to fix, and the cutdown step refuses for the same reason.
+    if script:
+        try:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "render"))
+            import cutdown as CD
+            texts = [l if isinstance(l, str) else (l.get("text") or "") for l in script]
+            q = CD.question_index(texts)
+            if q is None:
+                warns.append("no question line: the ten second cutdown cannot be made from this script")
+            else:
+                notes.append("question line %d: %s" % (q + 1, texts[q][:70]))
+                scenes = meta.get("storyboard") or []
+                if q < len(scenes):
+                    score = CD.scene_score(scenes[q])
+                    if score <= 0:
+                        warns.append("the question line sits on a picture of a structure (score %d): "
+                                     "the cutdown cannot open alive" % score)
+                    else:
+                        notes.append("the question line's picture is alive (score %d)" % score)
+        except Exception as exc:                        # noqa: BLE001 - a note, never a crash
+            notes.append("cutdown check skipped: %s" % type(exc).__name__)
+
     # 4. the storyboard is written before render, and every beat says what it must land
     sb = meta.get("storyboard") or []
     if not sb:
