@@ -132,6 +132,11 @@ stays to find out what it cost. Forbidden in line 1: the longest, the biggest, t
 miracle, challenge and wonder; a date; a place name as the subject of the sentence. The last spoken
 line returns to the opening beat and stops there (E6): no closing question, no "follow for more", no
 summary.
+6. One line asks the story's question outright, and it comes by line 3: a short interrogative
+sentence in the same plain register ("Why did the water keep rising?"). It is not line 1, which
+stays the person and the small act, and it is not a question aimed at the viewer ("did you know",
+"have you ever"). The question stands on its own with no setup in front of it, because the ten
+second cut opens on that line: it is the first thing a viewer hears in the short version.
 Avoid filler, {FILLER_LINE} Say each line aloud in
 your head before sending it. Use {CL.SHAPE["lines_ask"][0]} or {CL.SHAPE["lines_ask"][1]} narration lines, each 70 to {CL.SHAPE["line_max"]} characters, and nothing else. Count the characters before you answer: a script under {CL.SHAPE["chars_ask"][0]} characters is refused, and seven of eight drafts in one fire were refused for being too short, at 361 to 525 characters against the floor.
 Aim for {CL.SHAPE["chars_ask"][0]} to {CL.SHAPE["chars_ask"][1]} characters in total, which is about {CL.SHAPE["target_seconds"]} seconds of speech.
