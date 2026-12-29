@@ -728,6 +728,38 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
     }
 
 
+def phrase_seeds(log=print):
+    """Seeds from content/fuel/phrase-seeds.json, written by tools/phrase_well.py.
+
+    Each is a question people actually type and the subject inside it. The engine still decides
+    whether that subject resolves to an article, whether an arc exists, and whether it is a story.
+    Nothing here is evidence: it is a lead, and the sources decide.
+    """
+    path = os.path.join(FUEL, "phrase-seeds.json")
+    if not os.path.exists(path):
+        return []
+    try:
+        data = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        log("  phrase-seeds.json is unreadable; ignoring it")
+        return []
+    used = set((load(CANDIDATES_USED, {}) or {}).get("slugs") or [])
+    out = []
+    for row in (data.get("seeds") or []):
+        subject = str(row.get("subject") or "").strip()
+        if not subject:
+            continue
+        slug = re.sub(r"[^a-z0-9]+", "-", subject.lower()).strip("-")[:40]
+        if slug in used or os.path.isfile(os.path.join(RECORDS, slug + ".json")):
+            continue
+        out.append({"slug": slug, "subject": subject, "search_phrase": row.get("phrase") or "",
+                    "from": "phrase-well", "commons_note": "",
+                    "primary_source": "Wikipedia, resolved from the phrase"})
+    if out:
+        log("  phrase well: %d lead(s) to resolve" % len(out))
+    return out
+
+
 def external(root, log=print):
     """Candidates written by the proposer into content/fuel/candidates.json.
 
@@ -873,6 +905,14 @@ def main(argv):
     queue = []
     incoming = external(ROOT, log=print)
     for entry in incoming:
+        queue.append((entry["subject"], entry))
+    # The phrase well's survivors, from the daily run at 05:50. A phrase is a question, not an
+    # article: the engine resolves the subject it names and builds the arc itself, so these entries
+    # carry no proposed cause and no proposed consequence. They go after the proposer's candidates,
+    # because a proposed cause is a head start and a phrase is not.
+    for entry in phrase_seeds(log=print):
+        if any(entry["slug"] == (e or {}).get("slug") for _, e in queue if e):
+            continue
         queue.append((entry["subject"], entry))
     if not incoming and not named:
         if buffer >= goal:
