@@ -57,7 +57,7 @@
   }
  ],
  "voice": {
-  "provider": "sarvam",
+  "provider": null,
   "why": null,
   "speaker": "shubh_enhi_ads"
  }
