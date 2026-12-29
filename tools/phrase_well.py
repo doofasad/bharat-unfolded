@@ -37,9 +37,20 @@ COMMONS = "https://commons.wikimedia.org/w/api.php"
 
 # The domains the channel actually works in. A phrase has to come from one of these to be a lead;
 # this is the only taste in the file and it is deliberately broad.
-DOMAINS = ["dam", "bridge", "metro", "tunnel", "railway", "river", "canal", "airport", "satellite",
-           "forest", "monsoon", "stepwell", "temple", "port", "highway", "glacier", "lake",
-           "water", "electricity"]
+DOMAINS = {
+ "water": ["dam", "river", "canal", "lake", "monsoon", "glacier", "rain", "groundwater"],
+ "transport": ["bridge", "metro", "tunnel", "railway", "airport", "highway", "port", "traffic"],
+ "space": ["satellite", "rocket", "moon", "mars", "eclipse", "tide", "star"],
+ "animals": ["elephant", "tiger", "snake", "ant", "bee", "bird", "whale", "crocodile", "cow"],
+ "body": ["sleep", "blood", "brain", "heart", "skin", "bone", "teeth", "hair", "dream"],
+ "food": ["rice", "milk", "salt", "sugar", "tea", "banana", "chilli", "honey", "bread"],
+ "money": ["rupee", "bank", "loan", "tax", "gold", "inflation", "salary", "insurance"],
+ "weather": ["cloud", "lightning", "cyclone", "heat", "cold", "wind", "fog", "humidity"],
+ "history": ["fort", "temple", "stepwell", "ruins", "coin", "manuscript", "dynasty"],
+ "materials": ["steel", "concrete", "glass", "rubber", "bamboo", "cotton", "cement"],
+ "everyday": ["mirror", "lock", "soap", "matchstick", "battery", "kite", "umbrella", "wheel"],
+ "sea": ["ocean", "coral", "fish", "salt water", "wave", "island", "mangrove"],
+}
 STEMS = ["why is", "why does", "why can't", "how does", "how is", "what happens if", "why did"]
 # A topic question ("how does a dam work") is not a subject: it names a class, not a thing, and the
 # five-visual bar needs pictures of the thing. So the well also asks with an Indian qualifier, which
@@ -52,21 +63,45 @@ PLACES = ["kerala", "tamil nadu", "assam", "ladakh", "kashmir", "mumbai", "delhi
 QUESTION = re.compile(r"^(why|how|what|when|where|which|who|can|does|do|is|are|did)\b", re.I)
 # A brand is not a subject, and "is it good for you" is a wellness question, not a story about a
 # thing. Both leak in from autocomplete and both are refused here rather than by a person later.
+# The shape retired on 29 Dec 2026: what breaks, collapses, kills or floods. A phrase in that family
+# is dropped before it becomes a seed, not after.
+COLLAPSE = re.compile(r"\b(break|breaks|breaking|collapse|collapses|explode|explodes|fail|fails|"
+                      r"failure|damage|damaged|flood|floods|kill|kills|killed|die|dies|death|"
+                      r"deaths|accident|blast|fire)\b", re.I)
+
 NOT_A_SUBJECT = re.compile(r"\b(essentials|worth it|review|price|vs|versus|for you|bad for you|"
-                           r"good for you|benefits|side effects|recipe|taste|flavour|flavor)\b", re.I)
+                           r"good for you|benefits|side effects|recipe|taste|flavour|flavor|"
+                           r"healthy|important|better|worse|safe|dangerous|illegal|called that|"
+                           r"laggy|game|gaming|phone|app|movie|song)\b", re.I)
+
+
+DDG = "https://duckduckgo.com/ac/?type=list&q="
 
 
 def suggest(url, q, tries=2):
+    """What people type for a seed. Google's suggest endpoint first, DuckDuckGo when Google blocks.
+
+    On 29 Dec 2026 Google answered 403 to this address after a few hundred queries and kept
+    answering it. DuckDuckGo's autocomplete is web search rather than YouTube search, which is a
+    different pool, so the source is recorded with every phrase instead of being assumed.
+    """
     for _ in range(tries):
         try:
             req = urllib.request.Request(url + urllib.parse.quote(q),
-                                         headers={"User-Agent": "bharat-unfolded/1.0"})
+                                         headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=12) as r:
                 data = json.loads(r.read().decode("utf-8", "replace"))
             return [s for s in (data[1] if len(data) > 1 else []) if isinstance(s, str)]
         except Exception:                                    # noqa: BLE001 - a miss, not a crash
             continue
-    return []
+    try:
+        req = urllib.request.Request(DDG + urllib.parse.quote(q),
+                                     headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+        return [s for s in (data[1] if len(data) > 1 else []) if isinstance(s, str)]
+    except Exception:                                        # noqa: BLE001
+        return []
 
 
 def commons_count(phrase):
@@ -168,18 +203,24 @@ def candidates(log=print):
     seen, out = set(), []
     # Round-robin the domains so one domain cannot fill the list: every pass takes one stem from
     # every domain before the next stem.
-    queries = [("%s %s" % (stem, domain)) for stem in STEMS for domain in DOMAINS]
-    queries += [("%s %s in %s" % (stem, domain, place))
-                for stem in ("why is", "how does", "what happens if")
-                for domain in DOMAINS for place in PLACES[:14]]
-    for q in queries:
+    flat = [(group, word) for group, words in DOMAINS.items() for word in words[:3]]
+    queries = [("%s %s" % (stem, word), group)
+               for stem in ("why is", "how does", "what happens if", "why can't")
+               for group, word in flat]
+    deadline = time.monotonic() + float(os.environ.get("WELL_BUDGET", "70"))
+    for q, _group in queries:
+        if time.monotonic() > deadline:
+            log("phrase well: budget reached, %d phrase(s) collected" % len(out))
+            break
         if True:
             for phrase in suggest(YT, q)[:4]:
                 p = phrase.strip().lower()
                 if not p or p in seen:
                     continue
                 seen.add(p)
-                if not any(re.search(r"\b%s\b" % re.escape(d), p) for d in DOMAINS):
+                group = next((g for g, words in DOMAINS.items()
+                              if any(re.search(r"\b%s\b" % re.escape(w), p) for w in words)), None)
+                if group is None:
                     continue
                 offers = suggest(YT, p)[:8]
                 ok, why = SP.usable(offers or [p])
@@ -187,10 +228,32 @@ def candidates(log=print):
                     continue
                 if already_spent(p, spent) or NOT_A_SUBJECT.search(p):
                     continue
+                if COLLAPSE.search(p):
+                    continue          # the retired shape: what breaks, collapses, kills or floods
                 out.append({"phrase": p, "question": bool(QUESTION.match(p)),
-                            "demand": offers[:4], "intent": why,
-                            "from": q})
+                            "demand": offers[:4], "intent": why, "from": q, "group": group})
     out.sort(key=lambda r: (not r["question"], -len(r["demand"])))
+    return out
+
+
+def diversify(rows, per_group=2):
+    """Take at most a couple from each group, round robin, so the list is not one thing again."""
+    by_group, order = {}, []
+    for row in rows:
+        g = row.get("group") or "other"
+        if g not in by_group:
+            by_group[g] = []
+            order.append(g)
+        if len(by_group[g]) < per_group:
+            by_group[g].append(row)
+    out, i = [], 0
+    while any(by_group[g] for g in order):
+        for g in order:
+            if by_group[g]:
+                out.append(by_group[g].pop(0))
+        i += 1
+        if i > 50:
+            break
     return out
 
 
@@ -233,7 +296,7 @@ def main(argv):
     count = 10
     if "--count" in argv:
         count = int(argv[argv.index("--count") + 1])
-    rows = candidates()
+    rows = diversify(candidates()) if "--diverse" in argv else candidates()
     if "--save" in argv:
         path = argv[argv.index("--save") + 1]
         json.dump(rows, open(path, "w"), ensure_ascii=False, indent=1)
