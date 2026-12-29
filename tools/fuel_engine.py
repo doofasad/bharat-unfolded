@@ -429,6 +429,23 @@ def attach_undated_consequences(facts, subject=""):
     return facts
 
 
+def question_arc(facts, subject, phrase, answer):
+    """The arc fields the rest of the engine reads, from the question shape rather than a collapse."""
+    dated = [f for f in facts if f.get("year")]
+    dated.sort(key=lambda f: f["year"])
+    before = dated[0]
+    after = next((f for f in dated if (f.get("claim") or "").strip() == (answer or "").strip()), dated[-1])
+    return {
+        "shape": "question",
+        "question": phrase,
+        "before": {"claim": before.get("claim") or "", "year": before.get("year")},
+        "cause": {"claim": answer, "year": after.get("year")},
+        "consequence": {"claim": answer, "year": after.get("year"), "toll": 0, "extent": None},
+        "y0": before.get("year"),
+        "duration": max(0, (after.get("year") or 0) - (before.get("year") or 0)),
+    }
+
+
 def arc(facts, subject=""):
     """The change as structured input for the writer: a cause and a consequence, both dated.
 
@@ -608,7 +625,20 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
 
     # 2. then the sources for the claims that carry the story
     facts = FF.build(art, max_refs=int(config.get("max_refs_per_article") or 16), log=log)
-    arc_out = arc(facts, subject=subject)
+    # Two shapes are allowed since 29 Dec 2026. The disaster arc is the old one; the question shape
+    # is the one the channel's own numbers point at, and a subject is tried against it before it is
+    # thrown away for not being a collapse. The fact and licence rules are the same under both.
+    try:
+        arc_out = arc(facts, subject=subject)
+        arc_out["shape"] = "change"
+    except Discard as exc:
+        import shape_question as SQ
+        phrase = (proposed or {}).get("search_phrase") or ""
+        ok, why, answer = SQ.check(subject, phrase, facts)
+        if not ok:
+            raise Discard("%s; and not a question shape either: %s" % (exc, why))
+        log("  shape: question (%s)" % why)
+        arc_out = question_arc(facts, subject, phrase, answer)
     # the article's own text says whether this story has a toll; if it does, an arc without one is
     # not this story, even when the toll sentence did not survive corroboration
     if FF.toll_count(FF.prose(art["wikitext"])) and not arc_out["consequence"]["toll"]:
