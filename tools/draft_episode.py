@@ -259,8 +259,27 @@ Why: the same sourced action, said the way a person says it, with no unnecessary
 Before returning the script, read it aloud in your head: if a line sounds like a report, a
 translation, or a press release, rewrite it as something a person would say to a friend."""
 
+STORY_MOVES = """
+FOUR MOVES (owner's, 29 Dec 2026, from the reel he sent on 28 Dec)
+Every script carries all four. Each one works inside the hard rules above and none of them may add a
+fact: where a move would need something the numbered facts do not give, leave that move out rather
+than invent it.
+1. Withhold the subject. Line 1 is a detail that only makes sense once the reveal lands: the viewer
+cannot say what the video is about after line 1, and can after line 3. This is the hook rule stated
+as a test. If line 1 could be the title, it is wrong.
+2. Set a contrast. Show the change as two things side by side - the figure before and the figure
+after, the thing as it was and the thing as it is - so the size of the change is visible. Never one
+number alone. Both sides must come from identified facts, and the two-figure limit above still holds.
+3. Say why now. One line gives the present stake: what is still true, still counting, or still being
+decided. If no fact gives a present stake, leave the line out; invented urgency is a false claim.
+4. Name the record. The line before the return names what the story rests on - the survey, the
+audit, the ministry's own report, the court record - in plain words, without a year and without a
+personal name, because those are banned after line 1. The exact citation stays in the sources and
+the description, not in the narration.
+"""
+
 if CL.EN:
-    SYSTEM = SYSTEM + "\n" + ENGLISH_BLOCK
+    SYSTEM = SYSTEM + "\n" + ENGLISH_BLOCK + "\n" + STORY_MOVES
 
 
 
