@@ -223,7 +223,7 @@ def candidates(log=print):
                for stem in ("why don't we", "why do we not", "how come", "why is there no",
                             "why is", "how does", "why can't")
                for group, word in flat]
-    deadline = time.monotonic() + float(os.environ.get("WELL_BUDGET", "70"))
+    deadline = time.monotonic() + float(os.environ.get("WELL_BUDGET", "240"))
     for q, _group in queries:
         if time.monotonic() > deadline:
             log("phrase well: budget reached, %d phrase(s) collected" % len(out))
@@ -292,6 +292,47 @@ def enrich(rows, limit):
     return kept
 
 
+SEEDS_PATH = os.path.join(ROOT, "content", "fuel", "phrase-seeds.json")
+
+
+def subject_of(phrase):
+    """The searchable subject inside a question, so the tank can resolve it to an article.
+
+    "why don't we milk pigs" is a question, not a title Wikipedia has. The subject is what is left
+    when the question words come off: milk pigs. The engine still decides whether that resolves,
+    whether there is an arc, and whether it is a story.
+    """
+    words = phrase.strip()
+    # strip question words repeatedly: "why is rupee so weak" has two of them in front
+    for _ in range(4):
+        stripped = re.sub(r"^(why|how|what|when|where|which|who|do|does|did|can|could|is|are|"
+                          r"was|were|so|very|really)\b", "", words, flags=re.I).strip()
+        if stripped == words:
+            break
+        words = stripped
+    words = re.sub(r"\b(don't|dont|do not|doesn't|does not|not|we|you|they|it|the|a|an|so|"
+                   r"anymore|more|when|if)\b", " ", words, flags=re.I)
+    words = re.sub(r"\s+", " ", words).strip(" ?.,")
+    return words
+
+
+def fill(limit=10, log=print):
+    """Run the well and write the survivors where the tank can read them."""
+    rows = diversify(candidates(log=log))
+    kept = enrich(rows, limit)
+    os.makedirs(os.path.dirname(SEEDS_PATH), exist_ok=True)
+    for row in kept:
+        row["subject"] = subject_of(row["phrase"])
+        row["found_on"] = time.strftime("%Y-%m-%d")
+    json.dump({"updated": time.strftime("%Y-%m-%dT%H:%M:%S"), "seeds": kept},
+              open(SEEDS_PATH, "w"), ensure_ascii=False, indent=1)
+    open(SEEDS_PATH, "a").write("\n")
+    log("phrase well: %d seed(s) written to %s" % (len(kept), SEEDS_PATH))
+    for row in kept:
+        log("  %-44s subject %-24s commons %s" % (row["phrase"], row["subject"], row["commons_bitmaps"]))
+    return kept
+
+
 def selftest():
     assert SP.usable(["how does a dam work", "dam working animation"])[0], "a clean phrase passes"
     assert not SP.usable(["dam song", "dam movie", "dam fight"])[0], "songs and films refuse"
@@ -313,7 +354,10 @@ def main(argv):
     count = 10
     if "--count" in argv:
         count = int(argv[argv.index("--count") + 1])
-    rows = diversify(candidates()) if "--diverse" in argv else candidates()
+    rows = diversify(candidates()) if ("--diverse" in argv or "--fill" in argv) else candidates()
+    if "--fill" in argv:
+        fill(limit=count)
+        return 0
     if "--save" in argv:
         path = argv[argv.index("--save") + 1]
         json.dump(rows, open(path, "w"), ensure_ascii=False, indent=1)

@@ -1,0 +1,47 @@
+name: 0c-phrase-well
+
+# The seed well: phrases people actually type, turned into seed candidates for the tank.
+#
+# Why this exists: the old flow starts from a subject and then hopes a phrase exists for it, which is
+# why the tank kept re-offering subjects it had already used. The pool of subjects it knows is finite
+# and mostly spent; the pool of what people type is not. This runs the well on a schedule and writes
+# what survives, with its evidence, so the tank chooses from demand rather than from memory.
+#
+# Read-only against YouTube and Commons. It writes one file and commits it; it never queues, drafts
+# or posts anything.
+
+on:
+  schedule:
+    - cron: '20 0 * * *'      # 05:50 IST, ahead of the 06:30 fuel run
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "how many seeds to keep"
+        default: "10"
+
+permissions:
+  contents: write
+
+jobs:
+  well:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Run the well
+        env:
+          WELL_BUDGET: "300"
+        run: |
+          set -euo pipefail
+          python3 tools/phrase_well.py --fill --count "${{ inputs.count || '10' }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep the seeds
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.email "actions@github.com"
+          git config user.name "bharat-unfolded"
+          git add content/fuel/phrase-seeds.json
+          git diff --cached --quiet || git commit -m "well: phrase seeds $(date -u +%F)"
+          git push || true
