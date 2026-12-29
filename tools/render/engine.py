@@ -97,7 +97,10 @@ _VIG_MODES={
     "desert":      _vignette((26,18,8)),
 }
 _CAM={
-    "crash_zoom":     lambda t:(1.00+0.22*(1-(1-min(1.0,t*2.8))**4),0.50,0.50),
+    # The crash lands in a third of a second and then the frame used to sit still for the rest of
+    # the scene, which the frame gate measured as "frozen 60% of scene" on the Tehri hook. The drift
+    # keeps it moving to the end without making the crash any less of a crash.
+    "crash_zoom":     lambda t:(1.00+0.22*(1-(1-min(1.0,t*2.8))**4)+0.06*min(1.0,t),0.50,0.50),
     "push_in":        lambda t:(1.02+0.13*ease_io(t),0.50,0.47),
     "slow_push":      lambda t:(1.02+0.13*ease_io(t),0.50,0.47),
     "pull_back":      lambda t:(1.16-0.14*ease_io(t),0.50,0.48),
