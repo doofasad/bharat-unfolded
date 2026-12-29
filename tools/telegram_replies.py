@@ -227,8 +227,8 @@ def SA_note(msg):
     except Exception:
         return False
     text = str((msg or {}).get("text") or "").strip()
-    slug = SA.pending_slug()
-    if not text or not slug or SA.state_of(slug) != "improve_requested":
+    slug = SA.awaiting_note()
+    if not text or not slug:
         return False
     ok, said = SA.act("improve", slug, note=text)
     rl.telegram("<b>Improve</b>\n%s" % rl.esc(said))
@@ -274,6 +274,10 @@ def main():
                     answer_callback(tok, cb.get("id"), "Episode is no longer eligible to hold")
                 else:
                     answer_callback(tok, cb.get("id"), "Held")
+            elif slug:
+                # A button we do not know, on a script: say so rather than pretending it did something.
+                answer_callback(tok, cb.get("id"), "That button is not one I know; nothing changed")
+                print("unknown button %r on %s" % (verb, slug))
             else:
                 answer_callback(tok, cb.get("id"), "No episode approval required")
         elif str(msg.get("text") or "").strip().lower() in ("yes", "no", "improve", "park"):
