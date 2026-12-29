@@ -63,8 +63,8 @@ def request(episode, test=False):
     """Record that his answer is pending and give back the message and its four buttons."""
     text, slug = message(episode)
     if test:
-        text = ("<b>TEST: nothing is at stake</b>\nThis is the button proof, not a script. Press any "
-                "button; it will record the answer and start nothing.\n\n" + text)
+        text = ("<b>TEST: nothing is at stake</b>\nThis is a test of the approval path, not a script. "
+                "Reply with one word and it will record the answer and start nothing.\n\n" + text)
         slug = episode.rstrip("/").split("/")[-1]
     if not test and open_question():
         # One question at a time. This script waits its turn instead of putting a second question
