@@ -68,7 +68,15 @@ def request(episode):
 
 def pending_slug():
     """The newest episode waiting for an answer, so a typed yes reaches the same place a tap does."""
-    rows = [(v.get("at") or "", k) for k, v in load().items() if v.get("state") in ("pending", "improve_requested")]
+    rows = [(v.get("at") or "", k) for k, v in load().items() if v.get("state") == "pending"]
+    return max(rows)[1] if rows else None
+
+
+def awaiting_note():
+    """The episode that asked for an Improve note. A note goes there, never to a newer pending one:
+    with two scripts in the list, the newest pending is the wrong answer and the note lands on the
+    wrong script."""
+    rows = [(v.get("at") or "", k) for k, v in load().items() if v.get("state") == "improve_requested"]
     return max(rows)[1] if rows else None
 
 
@@ -115,8 +123,18 @@ def message(episode):
                     meta.update(json.load(f))
             except (OSError, ValueError):
                 pass
-    subject = meta.get("subject") or slug.replace("-", " ")
+    subject = (meta.get("title_main") or meta.get("search_phrase") or meta.get("subject")
+               or slug.replace("-", " "))
     sources = meta.get("sources") or meta.get("source_urls") or []
+    if not sources:
+        # the facts carry their own two publishers; that is the source list he is approving
+        seen = []
+        for fact in meta.get("facts") or []:
+            for src in fact.get("sources") or []:
+                url = src if isinstance(src, str) else (src.get("url") or src.get("href") or "")
+                if url and url not in seen:
+                    seen.append(url)
+        sources = seen
     photos = 0
     pdir = os.path.join(ROOT, ep, "photos")
     if os.path.isdir(pdir):
@@ -155,32 +173,57 @@ def dispatch(workflow, **inputs):
     return r.returncode, (r.stdout or r.stderr).strip()[:200]
 
 
+MOVED = {"approved": "it has already been approved and is on its way",
+         "rejected": "you already said No to it",
+         "parked": "it is parked on the shelf",
+         "improve_requested": "it is already back with the writer"}
+
+
 def act(verb, slug, note=""):
-    """Do the thing the button says. Returns (ok, what to tell him)."""
+    """Do the thing the button says, once.
+
+    Returns (ok, what to tell him). Every answer is guarded against the three ways a button lies:
+    a tap that arrives twice, a tap on a message that has already been answered, and a tap on a
+    script that has since moved. A duplicate must not start a second run, and a stale tap must not
+    silently do nothing: it says in Telegram what already happened.
+    """
     ep = slug if slug.startswith("episodes/") else "episodes/" + slug
+    if verb not in VERBS:
+        return False, "I do not know that answer, so nothing was changed."
+    now_state = state_of(slug)
+    if now_state and now_state != "pending":
+        if verb == "improve" and now_state == "improve_requested" and note:
+            pass                                  # a note after Improve is the next step, not a repeat
+        elif now_state == "approved" and verb == "yes":
+            return True, "Already approved. Nothing was started twice."
+        else:
+            return True, "That script has already moved: %s." % MOVED.get(now_state, now_state)
     if verb == "yes":
         record(slug, "approved")
         ok, detail = dispatch("0-daily.yml", episode=ep, post="yes")
-        return ok == 0, "Approved. Voicing, rendering and posting it now.\n%s" % detail
+        return ok == 0, ("Approved. Voicing, rendering and posting it now.\n%s" % detail) if ok == 0 else \
+            ("Approved in the record, but the run did not start: %s" % detail)
     if verb == "no":
         record(slug, "rejected")
         subprocess.run([sys.executable, os.path.join(ROOT, "tools", "episode_state.py"),
                         "block", ep, "Owner said No in Telegram", "reviewed"],
                        capture_output=True, text=True)
-        return True, "Dropped. It will not be picked again."
+        return True, "Dropped. It will not be picked again, and the tank moves to the next seed."
     if verb == "improve":
-        record(slug, "improve_requested", note)
         if not note:
-            return True, "Send me the note and I will put it back to the writer with it."
+            record(slug, "improve_requested")
+            return True, "What should change? Send it as one line and I will put the script back to the writer with it."
+        record(slug, "improve_requested", note)
         ok, detail = dispatch("0a-draft.yml", episode=ep)
-        return ok == 0, "Sent back to the writer with your note.\n%s" % detail
+        return ok == 0, ("Sent back to the writer with your note.\n%s" % detail) if ok == 0 else \
+            ("The note is saved, but the rewrite did not start: %s" % detail)
     if verb == "park":
         record(slug, "parked")
         subprocess.run([sys.executable, os.path.join(ROOT, "tools", "episode_state.py"),
                         "unblock", ep, "Parked by the owner in Telegram"],
                        capture_output=True, text=True)
-        return True, "Parked. The subject goes back on the shelf and no credit is spent."
-    return False, "Unknown answer %r" % verb
+        return True, "Parked with its seed intact. It can be revived, and the tank moves on."
+    return False, "I do not know that answer, so nothing was changed."
 
 
 def main(argv):
@@ -226,13 +269,23 @@ def selftest():
 
         ok, said = act("improve", "02-pamban-bridge")
         assert state_of("02-pamban-bridge") == "improve_requested", "Improve must ask for a note"
-        assert "note" in said.lower(), "Improve must ask him for the note: %r" % said
+        assert "what should change" in said.lower(), "Improve must ask him for the note: %r" % said
         ok, said = act("improve", "02-pamban-bridge", note="say what the bridge cost")
         assert "0a-draft.yml" in said, "Improve with a note must send it back to the writer: %r" % said
         assert load()["02-pamban-bridge"]["note"] == "say what the bridge cost"
 
         ok, said = act("park", "03-atal-tunnel")
         assert state_of("03-atal-tunnel") == "parked", "Park must return the subject to the shelf"
+
+        # a duplicate tap, a stale tap, and a tap after the script moved
+        ok, said = act("yes", slug)
+        assert ok and "already approved" in said.lower(), "a second Yes must not start a second run: %r" % said
+        ok, said = act("park", "01-chenab-bridge")
+        assert ok and "already moved" in said.lower(), "a stale tap must say what happened: %r" % said
+        ok, said = act("yes", "03-atal-tunnel")
+        assert ok and "already moved" in said.lower(), "a tap after parking must say so: %r" % said
+        ok, said = act("banana", "99-unknown")
+        assert not ok and "nothing was changed" in said.lower(), "an unknown answer changes nothing"
 
         assert approved("12-tehri-dam") and not approved("01-chenab-bridge")
         text, got = message("episodes/12-tehri-dam")
