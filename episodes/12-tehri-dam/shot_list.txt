@@ -1,0 +1,58 @@
+Tehri Dam: the town that is still under the water | Bharat Unfolded #Shorts - 31.7 seconds, 8 scenes, 16 shots
+
+Scene 1  clean_archival  (light: neutral)
+  line: He sat by the river and fasted.
+  shot 1.1   1.9 s  crash_zoom      no punch
+             photo: lake_created_by_tehri_dam_on_river_bagir.jpg
+
+Scene 2  paper_cutout  (light: neutral)
+  line: A dam was going up the valley, and it would put a town and its villages under water.
+  shot 2.1   2.3 s  whip_pan_left   punch cut 0.2 s
+             photo: heart_of_india_tehri_dam.jpg
+  shot 2.2   2.3 s  whip_pan_right  punch cut 0.2 s
+             photo: lake_created_by_tehri_dam_on_river_bagir.jpg
+
+Scene 3  paper_quote  (light: neutral)
+  line: He led that fight for more than two decades, and he could not stop the dam.
+  shot 3.1   1.9 s  push_in         punch cut 0.2 s
+             photo: power_house_of_tehri_dam.jpg
+  shot 3.2   1.9 s  push_in         punch cut 0.2 s
+             photo: heart_of_india_tehri_dam.jpg
+
+Scene 4  paper_cutout  (light: warm_lamp)
+  line: He refused the award they offered him when the dam went ahead anyway.
+  shot 4.1   1.6 s  slow_creep      punch cut 0.2 s
+             photo: lake_created_by_tehri_dam_on_river_bagir.jpg
+  shot 4.2   1.6 s  pendulum        punch cut 0.2 s
+             photo: heart_of_india_tehri_dam.jpg
+
+Scene 5  clean_archival  (light: neutral)
+  line: He sat on the bank of the river and fasted, and the water rose all the same.
+  shot 5.1   2.2 s  whip_pan_right  punch cut 0.2 s
+             photo: lake_created_by_tehri_dam_on_river_bagir.jpg
+  shot 5.2   2.2 s  whip_pan_left   punch cut 0.2 s
+             photo: heart_of_india_tehri_dam.jpg
+
+Scene 6  paper_cutout  (light: neutral)
+  line: The families who lived there lost their homes when the water came.
+  shot 6.1   1.6 s  whip_pan_left   punch cut 0.2 s
+             photo: lake_created_by_tehri_dam_on_river_bagir.jpg
+  shot 6.2   1.6 s  whip_pan_right  punch cut 0.2 s
+             photo: heart_of_india_tehri_dam.jpg
+
+Scene 7  paper_quote  (light: neutral)
+  line: The bill ended at 8,392.45 crore rupees, nearly three times the first estimate.
+  shot 7.1   2.2 s  push_in         punch cut 0.2 s
+             photo: lake_created_by_tehri_dam_on_river_bagir.jpg
+  shot 7.2   2.2 s  push_in         punch cut 0.2 s
+             photo: heart_of_india_tehri_dam.jpg
+  shot 7.3   2.2 s  push_in         punch cut 0.2 s
+             photo: lake_created_by_tehri_dam_on_river_bagir.jpg
+
+Scene 8  clean_archival  (light: neutral)
+  line: He sat by the river and fasted, and the town he tried to save is under the water.
+  shot 8.1   2.1 s  push_in         punch cut 0.2 s
+             photo: lake_created_by_tehri_dam_on_river_bagir.jpg
+  shot 8.2   2.1 s  drift_out       punch cut 0.2 s
+             photo: lake_created_by_tehri_dam_on_river_bagir.jpg
+

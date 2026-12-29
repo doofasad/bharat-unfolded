@@ -10,7 +10,21 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)"
+  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)",
+  "job": "hook",
+  "visual_mode": "clean_archival",
+  "cause_object": "Tehri",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
+    "dur": 1.907,
+    "motion": "crash_zoom",
+    "light": "neutral",
+    "sound_cue": "low_hit",
+    "punch": false
+   }
+  ]
  },
  {
   "photo": "heart_of_india_tehri_dam.jpg",
@@ -23,7 +37,29 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Sachinbauriyan (CC BY 4.0)"
+  "credit": "Photo: Sachinbauriyan (CC BY 4.0)",
+  "job": "setup",
+  "visual_mode": "paper_cutout",
+  "cause_object": "Tehri",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "heart_of_india_tehri_dam.jpg",
+    "dur": 2.308,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
+    "dur": 2.309,
+    "motion": "whip_pan_right",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "power_house_of_tehri_dam.jpg",
@@ -36,7 +72,36 @@
    "ty": 0.52
   },
   "dim": 45,
-  "credit": "Photo: Haccom (CC BY-SA 4.0)"
+  "credit": "Photo: Haccom (CC BY-SA 4.0)",
+  "job": "proof",
+  "visual_mode": "paper_quote",
+  "cause_object": "Tehri",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "power_house_of_tehri_dam.jpg",
+    "dur": 1.876,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "heart_of_india_tehri_dam.jpg",
+    "dur": 1.875,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ],
+  "overlay": {
+   "type": "paper_quote",
+   "eyebrow": "Verified Record",
+   "quote": "He led that fight for more than two decades, and he could not stop the dam.",
+   "highlight": "",
+   "source": "Tehri Dam: the town that is still under the water"
+  }
  },
  {
   "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
@@ -49,7 +114,29 @@
    "ty": 0.56
   },
   "dim": 45,
-  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)"
+  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)",
+  "job": "tension",
+  "visual_mode": "paper_cutout",
+  "cause_object": "Tehri",
+  "light": "warm_lamp",
+  "sub_beats": [
+   {
+    "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
+    "dur": 1.599,
+    "motion": "slow_creep",
+    "light": "warm_lamp",
+    "sound_cue": "music_drop",
+    "punch": true
+   },
+   {
+    "photo": "heart_of_india_tehri_dam.jpg",
+    "dur": 1.599,
+    "motion": "pendulum",
+    "light": "warm_lamp",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
@@ -62,7 +149,29 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)"
+  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)",
+  "job": "setup",
+  "visual_mode": "clean_archival",
+  "cause_object": "Tehri",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
+    "dur": 2.155,
+    "motion": "whip_pan_right",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "heart_of_india_tehri_dam.jpg",
+    "dur": 2.154,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
@@ -75,7 +184,29 @@
    "ty": 0.5
   },
   "dim": 45,
-  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)"
+  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)",
+  "job": "setup",
+  "visual_mode": "paper_cutout",
+  "cause_object": "Tehri",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
+    "dur": 1.556,
+    "motion": "whip_pan_left",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "heart_of_india_tehri_dam.jpg",
+    "dur": 1.556,
+    "motion": "whip_pan_right",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
  },
  {
   "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
@@ -88,7 +219,58 @@
    "ty": 0.52
   },
   "dim": 45,
-  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)"
+  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)",
+  "job": "proof",
+  "visual_mode": "paper_quote",
+  "cause_object": "Tehri",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
+    "dur": 2.211,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "heart_of_india_tehri_dam.jpg",
+    "dur": 2.211,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   },
+   {
+    "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
+    "dur": 2.21,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ],
+  "overlay": {
+   "type": "paper_quote",
+   "eyebrow": "Verified Record",
+   "quote": "The bill ended at 8,392.45 crore rupees, nearly three times the first estimate.",
+   "highlight": "8,392.45",
+   "source": "Tehri Dam: the town that is still under the water"
+  },
+  "annotation": {
+   "chip": "8,392.45 crore",
+   "chip_at_object": true,
+   "ring": {
+    "at": [
+     0.37,
+     0.344
+    ],
+    "r": [
+     0.15,
+     0.1
+    ]
+   }
+  }
  },
  {
   "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
@@ -101,6 +283,28 @@
    "ty": 0.56
   },
   "dim": 45,
-  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)"
+  "credit": "Photo: Goldi.negi (CC BY-SA 3.0)",
+  "job": "loop_end",
+  "visual_mode": "clean_archival",
+  "cause_object": "Tehri",
+  "light": "neutral",
+  "sub_beats": [
+   {
+    "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
+    "dur": 2.079,
+    "motion": "push_in",
+    "light": "neutral",
+    "sound_cue": "whoosh",
+    "punch": true
+   },
+   {
+    "photo": "lake_created_by_tehri_dam_on_river_bagir.jpg",
+    "dur": 2.078,
+    "motion": "drift_out",
+    "light": "neutral",
+    "sound_cue": "none",
+    "punch": true
+   }
+  ]
  }
 ]
