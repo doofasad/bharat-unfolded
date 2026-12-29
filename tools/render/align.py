@@ -108,7 +108,10 @@ def main(argv):
                 print("  seg%d: aligner heard %d word(s), the script has %d; spread instead"
                       % (i, len(got), len(words)))
             except Exception as e:
-                print("  seg%d: aligner failed (%s); spread instead" % (i, type(e).__name__))
+                # The type alone hid the cause: every segment of every render since the aligner was
+                # added said "TypeError" and nothing else, and a TypeError has a message.
+                print("  seg%d: aligner failed (%s: %s); spread instead"
+                      % (i, type(e).__name__, str(e)[:200]))
         segs.append({"source": "spread", "words": spread(words, dur)})
     source = "align" if aligned == len(segs) else ("spread" if not aligned else "mixed")
     json.dump({"source": source, "model": model_name if model is not None else "", "segments": segs},
