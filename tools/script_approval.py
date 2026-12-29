@@ -76,6 +76,13 @@ def pending_slug():
     return max(rows)[1] if rows else None
 
 
+def pending_slugs():
+    """Every script waiting for an answer, newest first. Two pending scripts make a typed answer
+    ambiguous, and an ambiguous answer must ask rather than pick one."""
+    rows = [(v.get("at") or "", k) for k, v in load().items() if v.get("state") == "pending"]
+    return [k for _, k in sorted(rows, reverse=True)]
+
+
 def awaiting_note():
     """The episode that asked for an Improve note. A note goes there, never to a newer pending one:
     with two scripts in the list, the newest pending is the wrong answer and the note lands on the

@@ -270,6 +270,53 @@ def SA_note(msg):
     return True
 
 
+def text_answer(raw):
+    """The four answers as typed words: yes, no, park, improve <one line>.
+
+    The buttons on the message carry the same four answers, but a client that never delivers a
+    button tap must not leave him without a way to answer. Case and a leading slash are ignored,
+    because a phone keyboard adds both and a slash is how every other bot command is typed."""
+    text = str(raw or "").strip()
+    if text.startswith("/"):
+        text = text[1:]
+    parts = text.split(None, 1)
+    if not parts:
+        return None, ""
+    verb = parts[0].lower()
+    if verb not in ("yes", "no", "park", "improve"):
+        return None, ""
+    return verb, (parts[1].strip() if len(parts) > 1 else "")
+
+
+def answer_by_text(msg, verb, rest, tok):
+    """Run a typed answer through the same handler the buttons use, and say what happened."""
+    import script_approval as SA
+    waiting = SA.pending_slugs()
+    said_raw = str((msg or {}).get("text") or "")
+    target = None
+    if len(waiting) == 1:
+        target = waiting[0]
+    elif len(waiting) > 1:
+        named = [s for s in waiting if s and s in said_raw]
+        if len(named) == 1:
+            target = named[0]
+        else:
+            rl.telegram("<b>%s</b>\nMore than one script is waiting: %s.\nType the word with the one "
+                        "you mean, for example <b>%s %s</b>."
+                        % (verb.title(), ", ".join(waiting[:6]), verb, waiting[0]))
+            print("ambiguous answer %r with %d waiting; asked which" % (verb, len(waiting)))
+            return
+    else:
+        rl.telegram("<b>%s</b>\nNo script is waiting for an answer, so nothing changed."
+                    % verb.title())
+        print("typed answer with nothing pending: %s" % verb)
+        return
+    note = rest if verb == "improve" else ""
+    ok, said = SA.act(verb, target, note=note)
+    rl.telegram("<b>%s</b>\n%s" % (verb.title(), rl.esc(said)))
+    print("%s %s by text: %s" % (verb, target, said))
+
+
 def main():
     if os.path.exists(HOLD):
         return 0
@@ -338,19 +385,10 @@ def main():
                 print("unknown button %r on %s" % (verb, slug))
             else:
                 answer_callback(tok, cb.get("id"), "No episode approval required")
-        elif str(msg.get("text") or "").strip().lower() in ("yes", "no", "improve", "park"):
-            # The same four answers as a typed word, for when the buttons are not on screen.
-            import script_approval as SA
-            word = str(msg.get("text") or "").strip().lower()
-            slug = SA.pending_slug()
-            if slug:
-                ok, said = SA.act(word, slug)
-                rl.telegram("<b>%s</b>\n%s" % (word.title(), rl.esc(said)))
-                print("%s %s: %s" % (word, slug, said))
-            else:
-                rl.telegram("<b>%s</b>\nNo script is waiting for an answer, so nothing changed."
-                            % word.title())
-                print("plain answer with nothing pending: %s" % word)
+        elif text_answer(msg.get("text"))[0]:
+            # The same four answers as a typed word, for when a tap never arrives.
+            _verb, _rest = text_answer(msg.get("text"))
+            answer_by_text(msg, _verb, _rest, tok)
         elif SA_note(msg):
             pass
         elif str(msg.get("text") or "").strip().lower() in ("credits", "credit", "credit?"):
@@ -360,8 +398,9 @@ def main():
             # Anything else he types gets one line back. Silence is the worst answer of all: it
             # reads the same whether the bot is fine and busy, or not reading him at all, and on
             # 29 Dec 2026 he had to report a silence because the bot said nothing either way.
-            rl.telegram("<b>I heard you.</b>\nNothing on this line acts on its own: the four buttons "
-                        "on an approval message are what count. Say <b>credits</b> for the breakdown.")
+            rl.telegram("<b>I heard you.</b>\nTo answer a script, type <b>yes</b>, <b>no</b>, "
+                        "<b>park</b> or <b>improve &lt;what should change&gt;</b>. "
+                        "Say <b>credits</b> for the breakdown.")
             print("replied to a plain message")
     if injected is None and "--dry-run" not in sys.argv:
         if got:

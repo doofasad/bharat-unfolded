@@ -21,6 +21,9 @@ import review_loop as rl          # noqa: E402
 import script_approval as SA      # noqa: E402
 
 SLUG = os.environ.get("PROOF_SLUG", "test-injected-proof")
+# When PROOF_TEXT is set, the proof feeds a typed answer instead of a button press: the same four
+# answers have to work when a client never delivers a callback.
+PROOF_TEXT = os.environ.get("PROOF_TEXT", "").strip()
 
 
 def main():
@@ -49,6 +52,20 @@ def main():
     except ValueError:
         print("the chat id is not a number: %r" % chat, file=sys.stderr)
         return 3
+
+    if PROOF_TEXT:
+        update = {
+            "update_id": 900000002,
+            "message": {
+                "message_id": mid,
+                "date": 0,
+                "chat": {"id": chat_id, "type": "private"},
+                "text": PROOF_TEXT,
+            },
+        }
+        print("typed answer %r, sent to the chat ending %s" % (PROOF_TEXT, str(chat)[-4:]))
+        print("UPDATE_JSON=" + json.dumps(update))
+        return 0
 
     update = {
         "update_id": 900000001,
