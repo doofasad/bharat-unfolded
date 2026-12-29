@@ -35,6 +35,8 @@ jobs:
         run: python3 -m pip install --quiet pillow
       - name: Prove the caption layer draws one word at a time in a black box
         run: python3 tools/render/captions.py --selftest
+      - name: Prove the picture under the question line is the liveliest one available
+        run: python3 tools/cutdown_rank.py --selftest
       - name: Prove a cutdown starts on the question and refuses when it cannot
         run: python3 tools/render/cutdown.py --selftest
       - name: Prove the set ranking is percentage viewed first and views only as the tiebreak
