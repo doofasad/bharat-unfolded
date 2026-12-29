@@ -72,10 +72,25 @@ COLLAPSE = re.compile(r"\b(break|breaks|breaking|collapse|collapses|explode|expl
 NOT_A_SUBJECT = re.compile(r"\b(essentials|worth it|review|price|vs|versus|for you|bad for you|"
                            r"good for you|benefits|side effects|recipe|taste|flavour|flavor|"
                            r"healthy|important|better|worse|safe|dangerous|illegal|called that|"
-                           r"laggy|game|gaming|phone|app|movie|song)\b", re.I)
+                           r"laggy|game|gaming|phone|app|movie|song|solidworks|blender|mcqueen|"
+                           r"excel|photoshop|android|iphone|whatsapp|instagram)\b", re.I)
 
 
 DDG = "https://duckduckgo.com/ac/?type=list&q="
+
+
+# Curiosity is not enough. "why is blood red" and "why is milk white" are answered at school, so
+# there is no surprise left and nothing to withhold; the video that worked asked a question the
+# viewer had never once thought to ask. So the questions every school answers are dropped, and the
+# forms that signal a strange question - an absence, a refusal, a comparison - are ranked up.
+SCHOOL = re.compile(r"\b(blood is red|blood red|milk white|sky blue|grass green|sun rise|sunset|"
+                    r"rainbow|photosynthesis|gravity|magnets?|lightning (loud|flash)|thunder|"
+                    r"heart beat|breathing|digestion|teeth|bones|sleep important|"
+                    r"water wet|ice float|earth round|moon shine|day and night)\b", re.I)
+STRANGE = re.compile(r"\b(why don't we|why do we not|why doesn't|why can't we|why is there no|"
+                     r"why are there no|why not|why is it that|how come|"
+                     r"like a|looks like|smells like|sounds like|tastes like|"
+                     r"never|nobody|no one|without)\b", re.I)
 
 
 def suggest(url, q, tries=2):
@@ -205,7 +220,8 @@ def candidates(log=print):
     # every domain before the next stem.
     flat = [(group, word) for group, words in DOMAINS.items() for word in words[:3]]
     queries = [("%s %s" % (stem, word), group)
-               for stem in ("why is", "how does", "what happens if", "why can't")
+               for stem in ("why don't we", "why do we not", "how come", "why is there no",
+                            "why is", "how does", "why can't")
                for group, word in flat]
     deadline = time.monotonic() + float(os.environ.get("WELL_BUDGET", "70"))
     for q, _group in queries:
@@ -228,11 +244,12 @@ def candidates(log=print):
                     continue
                 if already_spent(p, spent) or NOT_A_SUBJECT.search(p):
                     continue
-                if COLLAPSE.search(p):
-                    continue          # the retired shape: what breaks, collapses, kills or floods
+                if COLLAPSE.search(p) or SCHOOL.search(p):
+                    continue          # the retired shape, and the questions school already answered
                 out.append({"phrase": p, "question": bool(QUESTION.match(p)),
-                            "demand": offers[:4], "intent": why, "from": q, "group": group})
-    out.sort(key=lambda r: (not r["question"], -len(r["demand"])))
+                            "demand": offers[:4], "intent": why, "from": q, "group": group,
+                            "strange": bool(STRANGE.search(p))})
+    out.sort(key=lambda r: (not r.get("strange"), not r["question"], -len(r["demand"])))
     return out
 
 
