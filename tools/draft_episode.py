@@ -136,7 +136,10 @@ summary.
 sentence in the same plain register ("Why did the water keep rising?"). It is not line 1, which
 stays the person and the small act, and it is not a question aimed at the viewer ("did you know",
 "have you ever"). The question stands on its own with no setup in front of it, because the ten
-second cut opens on that line: it is the first thing a viewer hears in the short version.
+second cut opens on that line: it is the first thing a viewer hears in the short version. It is a
+question a person would ask out loud about the thing on screen, not a rhetorical one answered in the
+next breath: the line after it must not answer it. A question and its answer sitting side by side
+leave the cut nothing to withhold, and withholding is the whole reason a ten second cut works.
 Avoid filler, {FILLER_LINE} Say each line aloud in
 your head before sending it. Use {CL.SHAPE["lines_ask"][0]} or {CL.SHAPE["lines_ask"][1]} narration lines, each 70 to {CL.SHAPE["line_max"]} characters, and nothing else. Count the characters before you answer: a script under {CL.SHAPE["chars_ask"][0]} characters is refused, and seven of eight drafts in one fire were refused for being too short, at 361 to 525 characters against the floor.
 Aim for {CL.SHAPE["chars_ask"][0]} to {CL.SHAPE["chars_ask"][1]} characters in total, which is about {CL.SHAPE["target_seconds"]} seconds of speech.
@@ -1236,6 +1239,7 @@ def build_scenes(seed, lines, photo_dir=None):
     scenes = []
     keep = narration_indices(lines)          # an end-card line is drawn by the renderer, not as a scene
     sizes = _photo_sizes(photos, photo_dir)
+    q_pos = _question_position(lines, keep)  # the beat the ten second cut opens on
     for pos, i in enumerate(keep):
         photo = photos[i % len(photos)]
         # The photograph follows the line. A round-robin puts the powerhouse under "he sat by the
@@ -1250,6 +1254,20 @@ def build_scenes(seed, lines, photo_dir=None):
                 photo = matched
         except Exception:
             pass
+        # The question line is where the ten second cut opens, so the picture under it has to be
+        # alive: a person, an animal or water. When the line's own match is a picture of a structure,
+        # the most alive photograph in the set takes that beat instead. The cutdown refuses
+        # otherwise, and a full episode that cannot be cut is half an episode.
+        if pos == q_pos:
+            try:
+                import cutdown_rank
+                better = cutdown_rank.alive_alternative(photo, photos)
+                if better:
+                    print("question line: %s is a structure, so %s takes that beat"
+                          % (photo["file"], better["file"]))
+                    photo = better
+            except Exception as exc:
+                print("question picture check skipped: %s" % exc)
         kb = KB[i % len(KB)]
         # a sub-1080 frame is not pushed in: the upscale shows, and the owner asked for a slower move
         # or a hold on those rather than a soft frame drifting across the screen
@@ -1278,6 +1296,20 @@ def build_scenes(seed, lines, photo_dir=None):
     # No end card and no follow ask: the video ends on the last story shot. The closer line is
     # gone from the video and from the audio, so nothing in the file asks anyone to follow.
     return scenes
+
+
+def _question_position(lines, keep):
+    """The scene position of the script's question line, or None when the script asks nothing."""
+    try:
+        import sys as _sys
+        _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "render"))
+        import cutdown
+    except Exception:
+        return None
+    q = cutdown.question_index([str(l) for l in lines])
+    if q is None or q not in keep:
+        return None
+    return keep.index(q)
 
 
 HOOK_MIN_SHORT_SIDE = 1080          # the hook frame is the sharpest thing in the episode
