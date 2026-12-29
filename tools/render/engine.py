@@ -201,8 +201,16 @@ def caption(img,I,t,sc=None):
     # with no outline, which is what he asked for (25 Dec). Amber does not survive on cream either,
     # so on paper the accent stays in the graphic and the type is ink throughout.
     _sp = (sc or {}).get("spec") or {}
-    paper = bool((sc or {}).get("kind")=="motion" and MOTION_ON
-                 and (_sp.get("type") != "diagram" or (_sp.get("spec") or {}).get("style") == "paper_collage"))
+    # A paper insert is a paper insert whatever field says so. The scenes carry visual_mode, not
+    # kind, so this test used to answer False for every scene in the episode: with caption_style
+    # burned_later the engine then drew nothing, the amber pass burned white type over cream paper,
+    # and three paper_cutout scenes came back from the frame gate as "subtitle missing in a voiced
+    # scene; subtitle band low legibility contrast" on 29 Dec 2026.
+    _vm = str((sc or {}).get("visual_mode") or "")
+    paper = bool(MOTION_ON and (
+        (sc or {}).get("kind") == "motion"
+        or _vm in ("paper_cutout", "paper_quote", "paper_collage")
+        or _sp.get("type") == "diagram" and (_sp.get("spec") or {}).get("style") == "paper_collage"))
     if pr.get("text") and float(pr.get("from",0))<=t<float(pr.get("to",0)):
         probe=ImageDraw.Draw(Image.new("RGBA",(8,8)))
         import engine_geometry as _GP
