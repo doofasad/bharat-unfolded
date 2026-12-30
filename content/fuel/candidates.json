@@ -372,4 +372,25 @@
   "primary_source": "Japan Transport Safety Board / Aircraft and Railway Accidents Investigation Commission, Railway Accident Investigation Report RA2007-3-1, derailment between Tsukaguchi and Amagasaki on the Fukuchiyama Line, 25 April 2005, published 28 June 2007",
   "commons_note": "Wikimedia Commons holds 'Amagasaki derailment damage to the first car.jpg' at 1,600x1,200 (CC BY 4.0, Japan Transport Safety Board), taken on 25 April 2005, 'Derailment Accident Site - Amagasaki Rail Crash(63081686).jpg' at 1,840x1,232 (CC BY-SA 2.0), the accident site on 29 April 2005, and 'Amagasaki-fukuchiyama line.JPG' at 3,264x2,448 (CC BY 3.0), the preserved accident-site condominium."
  }
+,
+  {
+    "slug": "united-airlines-flight-232-fan-disk-fatigue-crack-1989",
+    "subject": "United Airlines Flight 232 crash, Sioux City, 19 July 1989",
+    "cause": "The engine overhaul shop's inspection and quality-control procedures did not adequately account for human-factor limits, so inspectors missed a fatigue crack that grew from a previously undetected metallurgical defect in the stage-1 fan disk.",
+    "consequence": "The fan disk disintegrated, its debris disabled all three hydraulic flight-control systems, and the aircraft crashed during an attempted landing at Sioux City; 111 of the 296 people aboard died.",
+    "cause_year": 1989,
+    "consequence_year": 1989,
+    "primary_source": "National Transportation Safety Board, Aircraft Accident Report NTSB/AAR-90/06, United Airlines Flight 232 (1 November 1990), https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR-90-06.pdf",
+    "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
+  },
+  {
+    "slug": "herald-of-free-enterprise-open-bow-doors-1987",
+    "subject": "Herald of Free Enterprise capsize, Zeebrugge, 6 March 1987",
+    "cause": "The assistant bosun responsible for closing the bow doors fell asleep and missed harbour stations; the ferry left port with both inner and outer bow doors fully open.",
+    "consequence": "As speed built, seawater flooded the vehicle deck and destroyed the ferry’s stability; it capsized minutes after departure, with the formal investigation recording at least 188 lives lost.",
+    "cause_year": 1987,
+    "consequence_year": 1987,
+    "primary_source": "UK Department of Transport, Report of Court No. 8074, Formal Investigation: MV Herald of Free Enterprise (September 1987), https://assets.publishing.service.gov.uk/media/54c1704ce5274a15b6000025/FormalInvestigation_HeraldofFreeEnterprise-MSA1894.pdf",
+    "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
+  }
 ]
