@@ -61,7 +61,7 @@ def attempt(ep, motion, self_test_fail=False):
     # The aligner was only ever run by the standalone render workflow, so an episode posted by the
     # daily path carried captions on an even spread even when real word times were available. It
     # never fails the build: without an aligner the captions fall back exactly as they did before.
-    if _run([py, "tools/render/align.py", ep], env, "word times") != 0:
+    if _run([py, "tools/render/align.py", ep, "--force"], env, "word times") != 0:
         print("STAGE: the aligner did not run; captions fall back to an even spread")
     scenes = json.load(open(os.path.join(ROOT, ep, "scenes.json"), encoding="utf-8"))
     idx = [i for i, s in enumerate(scenes) if not s.get("end_card")]
