@@ -83,6 +83,29 @@ def tier_of(source, spec=None):
     return ("primary", "") if (doi or allowed) else ("secondary", "")
 
 
+def shares_subject(a, b, subject_words=()):
+    """Do two claims talk about the same thing beyond the seed's own subject?
+
+    Sharing "bridge" is not sharing a subject when the seed is about a bridge: every fact will say it.
+    So the shared word has to be one the seed's own title and slug do not already supply. A crude test
+    on purpose, and it errs towards refusing a pair: a seed with no arc is honest, a seed with a false
+    one is not.
+    """
+    shared = _content_words(a) & _content_words(b)
+    return bool(shared - {w for w in subject_words if w})
+
+
+STOPWORDS = {"that", "this", "with", "from", "have", "were", "been", "being", "their", "there",
+             "they", "them", "then", "than", "when", "what", "which", "into", "over", "under",
+             "also", "only", "some", "said", "says", "would", "could", "about", "after", "before",
+             "more", "most", "made", "make", "many", "much", "such", "each", "both", "other",
+             "still", "even", "very", "well", "where", "while", "because", "these", "those"}
+
+
+def _content_words(text):
+    return {w for w in re.findall(r"[a-z]{4,}", squeeze(text)) if w not in STOPWORDS}
+
+
 def anchor_of(seed, fact=None):
     """The subject a fact has to be about, for the primary-plus-secondary path."""
     for candidate in ((fact or {}).get("subject_anchor"), seed.get("title_main"), seed.get("slug")):
@@ -290,11 +313,37 @@ def arc_problem(seed, spec=None):
         if len(dated) < 2:
             return "fewer than two dated facts, so there is no before and after", None
         dated.sort(key=lambda row: row[0])
-        b_year, b_fact, b_how = dated[0]
-        a_year, a_fact, a_how = dated[-1]
+        # Not the earliest fact against the latest. On 65-quebec-bridge that paired a 1903 line about an
+        # engineer assisting with a 1907 line about the dead being buried, which is two unrelated facts
+        # and not a change over time. A pair has to be about the same thing and show a state change
+        # between its ends; when no pair does, the seed has no arc and says so rather than inventing one.
+        subject_words = _content_words("%s %s" % (seed.get("title_main") or "", seed.get("slug") or ""))
+        best = None
+        for i in range(len(dated)):
+            for j in range(i + 1, len(dated)):
+                by, bf, bh = dated[i]
+                ay, af, ah = dated[j]
+                if ay <= by:
+                    continue
+                if not shares_subject(bf.get("claim", ""), af.get("claim", ""), subject_words):
+                    continue
+                ok, why = state_change(bf.get("claim", ""), af.get("claim", ""), spec)
+                if not ok:
+                    continue
+                if best is None or (ay - by) > best["span"]:
+                    best = {"span": ay - by, "b_year": by, "b_fact": bf, "b_how": bh,
+                            "a_year": ay, "a_fact": af, "a_how": ah, "why": why}
+        if best is None:
+            return ("no two dated facts about the same subject show a state change between them"), None
+        b_year, a_year = best["b_year"], best["a_year"]
+        b_fact, a_fact = best["b_fact"], best["a_fact"]
+        b_how, a_how = best["b_how"], best["a_how"]
         before, after = {"claim": b_fact.get("claim", "")}, {"claim": a_fact.get("claim", "")}
         b_anchor = a_anchor = anchor_of(seed)
         src = "derived"
+        return "", {"before": before.get("claim", ""), "after": after.get("claim", ""),
+                    "before_year": b_year, "after_year": a_year, "how": "%s/%s" % (b_how, a_how),
+                    "source": src, "why": best["why"]}
     if b_year is None or a_year is None:
         return "an end of the arc has no event year", None
     b_date = date_of(before.get("claim", ""), before.get("event_year"), before.get("unit", "")) or (b_year, 0, 0)
