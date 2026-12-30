@@ -453,6 +453,23 @@ DAMAGE = re.compile(r"\b(collapsed|collapse|destroyed|demolished|flattened|burne
                     r"explosion|exploded)\b", re.I)
 
 
+# The non-fatal state changes, on the owner's approval of 30 Dec 2026. "The bridge was closed after an
+# inspection found a crack" is a changed place by any plain reading, and the classifier could not see it,
+# so Shape B could build a spine and the classifier then refused the fact that would carry it. Each term
+# names itself in the class, so a run's log says which one carried each seed. Reached capacity and record
+# broken are deliberately absent until these six have shown what they produce.
+STATE_CHANGE = (
+    ("reopened", re.compile(r"\b(re-?opened|returned to service|reinstated|back in service)\b", re.I), 3),
+    ("closed", re.compile(r"\b(closed|shut down|shut to|suspended|halted|taken out of service|"
+                          r"decommissioned|withdrawn from service)\b", re.I), 3),
+    ("opened", re.compile(r"\b(opened|inaugurated|opened to traffic|began service|entered service|"
+                          r"commissioned|thrown open)\b", re.I), 3),
+    ("converted", re.compile(r"\b(converted|transformed into|turned into)\b", re.I), 2),
+    ("relocated", re.compile(r"\b(relocated|moved to|shifted to|rehoused)\b", re.I), 2),
+    ("renamed", re.compile(r"\b(renamed|redesignated|given a new name)\b", re.I), 1),
+)
+
+
 def consequence(claim):
     """(class, magnitude, rank) for a claim that states a large, documented consequence, or None.
 
@@ -480,6 +497,10 @@ def consequence(claim):
         return ("banned or withdrawn", "", 3)
     if SCALE.search(claim):
         return ("adopted at scale", first_figure(claim), 2)
+    for name, pattern, rank in STATE_CHANGE:
+        found = pattern.search(claim)
+        if found:
+            return (name, found.group(0)[:32], rank)
     return None
 
 
