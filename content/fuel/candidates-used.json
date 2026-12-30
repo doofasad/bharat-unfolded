@@ -39,9 +39,20 @@
   "aberfan-tip7-springs-1958-1966",
   "clapham-rogue-wire-1988",
   "malpasset-faulted-abutment-1954-1959",
-  "amagasaki-late-brake-116-2005"
+  "amagasaki-late-brake-116-2005",
+  "eat-elephant",
+  "sleep-reading-answers",
+  "lightning-caused",
+  "make-satellite",
+  "rupee-falling",
+  "dam-work",
+  "explore-ocean",
+  "vande-bharat-track-limit",
+  "glass-is-half-empty-why-is-there-no-ice",
+  "should-use-soap-on-face",
+  "drink-other-animals-milk"
  ],
- "updated_at": "2026-12-29T08:35:11+05:30",
+ "updated_at": "2026-12-30T07:35:23+05:30",
  "why": {
   "aberfan-tip7-springs-1958-1966": {
    "at": "2026-12-29T08:35:11+05:30",
@@ -91,6 +102,10 @@
    "at": "2026-12-28T11:46:25+05:30",
    "reason": "rejected"
   },
+  "dam-work": {
+   "at": "2026-12-30T07:35:23+05:30",
+   "reason": "rejected: only 3 real visual(s) of the subject after every provider (3 photograph, 0 clip, 0 illustration); the bar is 5"
+  },
   "dc10-cargo-door-1974": {
    "at": "2026-12-24T23:10:28+05:30",
    "reason": "rejected: no sourced cause: the article has no dated physical act before the consequence that survived corroboration"
@@ -99,9 +114,21 @@
    "at": "2026-12-24T23:10:28+05:30",
    "reason": "rejected: only 2 usable asset(s) after every provider; the bar is 3"
   },
+  "drink-other-animals-milk": {
+   "at": "2026-12-30T07:35:23+05:30",
+   "reason": "rejected: timed out on its slice"
+  },
+  "eat-elephant": {
+   "at": "2026-12-30T07:35:23+05:30",
+   "reason": "rejected: only 0 real visual(s) of the subject after every provider (0 photograph, 0 clip, 0 illustration); the bar is 5"
+  },
   "estonia-bow-visor-1994": {
    "at": "2026-12-28T11:46:25+05:30",
    "reason": "rejected: cause follows consequence: the only physical act the article dates is in 2023, after the consequence in 1912"
+  },
+  "explore-ocean": {
+   "at": "2026-12-30T07:35:23+05:30",
+   "reason": "rejected: only 1 real visual(s) of the subject after every provider (1 photograph, 0 clip, 0 illustration); the bar is 5"
   },
   "fiu-bridge-node-2018": {
    "at": "2026-12-24T23:10:28+05:30",
@@ -113,6 +140,10 @@
   },
   "fukushima-tsunami-warning-2008-2011": {
    "at": "2026-12-24T23:10:28+05:30",
+   "reason": "rejected: timed out on its slice"
+  },
+  "glass-is-half-empty-why-is-there-no-ice": {
+   "at": "2026-12-30T07:35:23+05:30",
    "reason": "rejected: timed out on its slice"
   },
   "grenfell-acm-cladding-2012-2017": {
@@ -139,9 +170,17 @@
    "at": "2026-12-28T11:46:25+05:30",
    "reason": "rejected: only 2 usable asset(s) after every provider; the bar is 3"
   },
+  "lightning-caused": {
+   "at": "2026-12-30T07:35:23+05:30",
+   "reason": "rejected: only 4 real visual(s) of the subject after every provider (0 photograph, 4 clip, 0 illustration); the bar is 5"
+  },
   "love-canal-1953-1978": {
    "at": "2026-12-24T23:10:28+05:30",
    "reason": "rejected: unresolved: no Wikipedia page resolved for 'Love Canal chemical waste emergency, Niagara Falls, New York'"
+  },
+  "make-satellite": {
+   "at": "2026-12-30T07:35:23+05:30",
+   "reason": "rejected: only 4 photograph(s) the production fetcher can take, and clip scenes are not in the render yet (bar 5; 1 clip, 0 illustration)"
   },
   "malpasset-faulted-abutment-1954-1959": {
    "at": "2026-12-29T08:35:11+05:30",
@@ -162,6 +201,18 @@
   "rana-plaza-collapse-2013": {
    "at": "2026-12-24T23:10:28+05:30",
    "reason": "rejected: only 1 usable asset(s) after every provider; the bar is 3"
+  },
+  "rupee-falling": {
+   "at": "2026-12-30T07:35:23+05:30",
+   "reason": "rejected: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place); and not a question shape either: no answer specific en"
+  },
+  "should-use-soap-on-face": {
+   "at": "2026-12-30T07:35:23+05:30",
+   "reason": "rejected: timed out on its slice"
+  },
+  "sleep-reading-answers": {
+   "at": "2026-12-30T07:35:23+05:30",
+   "reason": "rejected: only 0 real visual(s) of the subject after every provider (0 photograph, 0 clip, 0 illustration); the bar is 5"
   },
   "st-francis-dam-defective-foundation-1924-1928": {
    "at": "2026-12-28T11:46:25+05:30",
@@ -186,6 +237,10 @@
   "vajont-reservoir-inflow-1960-1963": {
    "at": "2026-12-28T11:46:25+05:30",
    "reason": "rejected: only 2 usable asset(s) after every provider; the bar is 3"
+  },
+  "vande-bharat-track-limit": {
+   "at": "2026-12-30T07:35:23+05:30",
+   "reason": "rejected: timed out on its slice"
   }
  }
 }
