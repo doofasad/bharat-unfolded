@@ -659,6 +659,11 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
         if len(overlap) < 3:
             log("  the sources do not carry the proposed cause; the sourced arc is used instead")
             proposed = dict(proposed, conflict=True)
+    # Which term carried the consequence, so a run says whether the rows came from closed and reopened
+    # or from something weaker. The owner asked for this on 30 Dec 2026 when the vocabulary widened.
+    log("  consequence class: %s%s" % (arc_out["consequence"].get("class") or "(none)",
+                                       " (%s)" % arc_out["consequence"]["magnitude"]
+                                       if arc_out["consequence"].get("magnitude") else ""))
     log("  CAUSE: %s [%s]" % (arc_out["cause"]["claim"], arc_out["cause"]["year"]))
     log("  CONSEQUENCE: %s [%s, toll %d, extent %s]"
         % (arc_out["consequence"]["claim"], arc_out["consequence"]["year"],
@@ -725,6 +730,7 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
         "title_sub": "%s, %d" % (pillar.title(), arc_out["y0"]),
         "angle": ascii_only(angle),
         "stamp": "",
+        "consequence_class": arc_out["consequence"].get("class") or "",
         "added_by": "fuel",
         "added_on": today(),
         "change_before": ascii_only(arc_out["before"]["claim"])[:200],
