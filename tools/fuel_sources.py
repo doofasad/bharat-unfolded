@@ -130,7 +130,17 @@ def candidates(state, limit=20):
     tried = set((state or {}).get("tried") or {})
     # the channel's own country first: the India shelf, then the India categories, and only then
     # the general shelf, which was built for the story shape and carries the wrong country.
-    out = [t for t in data.get("india_shelf", []) if t not in tried]
+    # Consequence first, on the owner's 30 Dec 2026 call: search for something dated that happened to a
+    # place or to a number of people, and let the subject fall out of that. A shelf of subject names
+    # asks "what sounds promising", which is how the same three dams came back as fresh candidates.
+    out = []
+    for q in data.get("consequence_queries", []):
+        for t in search_titles(q, 6):
+            if t not in tried and t not in out:
+                out.append(t)
+        if len(out) >= limit * 2:
+            break
+    out += [t for t in data.get("india_shelf", []) if t not in tried and t not in out]
     for cat in data.get("india_categories", []):
         for t in category_members(cat, 40):
             if t not in tried and t not in out:

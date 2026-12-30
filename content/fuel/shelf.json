@@ -153,5 +153,22 @@
   "Accidents and incidents in India",
   "Infrastructure in India"
  ],
- "_shape_note": "The owner, 28 Dec 2026: stop asking the tank for failures and ask it for things that were built and work. The Indian shelf was entirely collapses, fires and explosions, and the Indian categories were all 'disasters in India', which is why every Indian subject the tank tried died for want of a photograph: those subjects have the least photography in the world. Built subjects are listed first; the disasters stay in the file after them, because a disaster is still allowed when its article carries a real photograph of the event or the place."
+ "_shape_note": "The owner, 28 Dec 2026: stop asking the tank for failures and ask it for things that were built and work. The Indian shelf was entirely collapses, fires and explosions, and the Indian categories were all 'disasters in India', which is why every Indian subject the tank tried died for want of a photograph: those subjects have the least photography in the world. Built subjects are listed first; the disasters stay in the file after them, because a disaster is still allowed when its article carries a real photograph of the event or the place.",
+ "consequence_queries": [
+  "dam collapse killed India",
+  "bridge collapse killed India",
+  "building collapse killed India",
+  "factory fire killed workers India",
+  "mine collapse killed India",
+  "train accident killed India",
+  "flood killed India dam",
+  "cyclone deaths India evacuation",
+  "disease eradicated India",
+  "vaccine eliminated disease India",
+  "ban reduced deaths India",
+  "pollution killed India",
+  "stampede killed India",
+  "well found cholera London"
+ ],
+ "_consequence_note": "Owner, 30 Dec 2026: the search starts from a dated consequence, not a subject that sounds promising. A candidate has to arrive carrying a toll, lives saved, a ban, adoption at a stated scale or a changed place, with a date and a source, or it never becomes a candidate. The subject falls out of the consequence afterwards."
 }
