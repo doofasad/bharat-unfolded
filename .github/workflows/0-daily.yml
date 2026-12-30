@@ -29,11 +29,15 @@ on:
     # land at 17:55 and a late one after the window shut. Every fire is cheap when nothing is ready
     # (the guard stands down before a build), the day claim holds the one-post-per-window limit
     # across all five, and a post that starts before 19:00 is allowed to finish.
-    - cron: '34 11 * * *'      # 11:34 UTC = 17:04 IST
-    - cron: '4 12 * * *'       # 12:04 UTC = 17:34 IST
-    - cron: '34 12 * * *'      # 12:34 UTC = 18:04 IST
-    - cron: '4 13 * * *'       # 13:04 UTC = 18:34 IST
-    - cron: '24 13 * * *'      # 13:24 UTC = 18:54 IST, the last fire with time to post
+    - cron: '34 11 * * 1,3,5'  # 11:34 UTC = 17:04 IST, Monday Wednesday Friday
+    - cron: '4 12 * * 1,3,5'   # 12:04 UTC = 17:34 IST
+    - cron: '34 12 * * 1,3,5'  # 12:34 UTC = 18:04 IST
+    - cron: '4 13 * * 1,3,5'   # 13:04 UTC = 18:34 IST
+    - cron: '24 13 * * 1,3,5'  # 13:24 UTC = 18:54 IST, the last fire with time to post
+    # Three a week from 30 Dec 2026, on the owner's word: run the channel at three a week rather than
+    # daily, chosen by what is worth making rather than by the calendar. The fires are the capacity, not
+    # the cadence: a day with nothing that clears the gates posts nothing.
+    #
     # Weekly from 26 Dec 2026 on the owner's word: "Limit bharat unfolded to weekly once". One post a
     # week keeps the Actions minutes under the Free allowance without a spending limit behind it.
     # The other six fires are off until 1 January 2027: the account has 196 Actions minutes left for
