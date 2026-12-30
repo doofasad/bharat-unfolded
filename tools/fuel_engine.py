@@ -942,6 +942,18 @@ def main(argv):
             mark_used(ROOT, [proposed["slug"]], {proposed["slug"]: "written"})
 
     signal.signal(signal.SIGALRM, lambda *a: (_ for _ in ()).throw(TimedOut()))
+    # Duplicates are dropped here, before the article is fetched, not after the arc gate catches them.
+    # On 30 Dec 2026 three of five candidates in a run were subjects already made (Tehri, Bhakra Nangal,
+    # Sardar Sarovar), which spent the most expensive step on work that could never be used.
+    kept = []
+    for title, proposed in queue:
+        dup = duplicate_of(title, seen)
+        if dup:
+            print("candidate: %s\n  DISCARD: duplicate of %s (skipped before the article was fetched)"
+                  % (title, dup))
+            continue
+        kept.append((title, proposed))
+    queue = kept
     for title, proposed in queue:
         if len(written) >= want:
             break
