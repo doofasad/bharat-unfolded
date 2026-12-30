@@ -77,6 +77,25 @@ def attempt(ep, motion, self_test_fail=False):
         return "motion"
     if _run([py, "tools/render/build.py", ep], env, "build") != 0:
         return "build"
+    # The amber caption layer, burned here as well as in the standalone render workflow. Without this
+    # step a cut rendered by the daily path carries no subtitle on its paper scenes, and the frame gate
+    # blocks the episode on a cut that the same episode passes when the other workflow renders it. That
+    # is what happened to 12-tehri-dam at 07:33 on 30 Dec 2026.
+    script_txt = os.path.join(ep, "script.txt")
+    try:
+        with open(script_txt, "w", encoding="utf-8") as fh:
+            for line in json.load(open(os.path.join(ep, "script.json"), encoding="utf-8")):
+                fh.write((line.get("text", "") if isinstance(line, dict) else str(line)) + "\n")
+    except (OSError, ValueError):
+        pass
+    amber = os.path.join(ep, "final_amber.mp4")
+    if _run([py, "tools/render/captions_amber.py", os.path.join(ep, "build", "voice.wav"),
+             os.path.join(ep, "final.mp4"), amber, "--script", script_txt,
+             "--durs", os.path.join(ep, "durs.json")], env, "captions") == 0:
+        os.replace(amber, os.path.join(ep, "final.mp4"))
+        print("STAGE: amber captions burned")
+    else:
+        print("STAGE: the amber caption pass failed; the cut keeps the picture as assembled")
     if _run([py, "tools/quality_gate.py", ep], env, "quality", capture=True) != 0:
         return "quality"
     if _run([py, "tools/frame_gate.py", ep], env, "frame", capture=True) != 0:
