@@ -63,7 +63,16 @@ def attempt(ep, motion, self_test_fail=False):
     # never fails the build: without an aligner the captions fall back exactly as they did before.
     if _run([py, "tools/render/align.py", ep, "--force"], env, "word times") != 0:
         print("STAGE: the aligner did not run; captions fall back to an even spread")
-    scenes = json.load(open(os.path.join(ROOT, ep, "scenes.json"), encoding="utf-8"))
+    # The three checks the standalone render workflow runs before the bases, and this path did not.
+    # language_gate is the one that matters most: it is the English-only rule, and the path that posts
+    # every day was not running it. Same order as 4-render.yml, and tools/path_parity.py keeps the two
+    # lists honest from now on.
+    for tool, label in (("tools/caption_check.py", "captions"),
+                        ("tools/language_gate.py", "language"),
+                        ("tools/names_gate.py", "names")):
+        if _run([py, tool, ep], env, label, capture=True) != 0:
+            return label
+    scenes = json.load(open(os.path.join(ep, "scenes.json"), encoding="utf-8"))
     idx = [i for i, s in enumerate(scenes) if not s.get("end_card")]
     for i in idx:
         if _run([py, "tools/render/engine.py", ep, str(i)], env, "render") != 0:
