@@ -1,0 +1,127 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,72,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,2,60,60,755,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.27,Cap,,0,0,0,,{\c&H0000BFFF}He{\c&H00FFFFFF} sat
+Dialogue: 0,0:00:00.27,0:00:00.54,Cap,,0,0,0,,He {\c&H0000BFFF}sat{\c&H00FFFFFF}
+Dialogue: 0,0:00:00.54,0:00:00.82,Cap,,0,0,0,,{\c&H0000BFFF}by{\c&H00FFFFFF} the river and fasted.
+Dialogue: 0,0:00:00.82,0:00:01.09,Cap,,0,0,0,,by {\c&H0000BFFF}the{\c&H00FFFFFF} river and fasted.
+Dialogue: 0,0:00:01.09,0:00:01.36,Cap,,0,0,0,,by the {\c&H0000BFFF}river{\c&H00FFFFFF} and fasted.
+Dialogue: 0,0:00:01.36,0:00:01.63,Cap,,0,0,0,,by the river {\c&H0000BFFF}and{\c&H00FFFFFF} fasted.
+Dialogue: 0,0:00:01.63,0:00:01.91,Cap,,0,0,0,,by the river and {\c&H0000BFFF}fasted.{\c&H00FFFFFF}
+Dialogue: 0,0:00:01.91,0:00:02.16,Cap,,0,0,0,,{\c&H0000BFFF}A{\c&H00FFFFFF} dam
+Dialogue: 0,0:00:02.16,0:00:02.42,Cap,,0,0,0,,A {\c&H0000BFFF}dam{\c&H00FFFFFF}
+Dialogue: 0,0:00:02.42,0:00:02.68,Cap,,0,0,0,,{\c&H0000BFFF}was{\c&H00FFFFFF} going up the valley,
+Dialogue: 0,0:00:02.68,0:00:02.93,Cap,,0,0,0,,was {\c&H0000BFFF}going{\c&H00FFFFFF} up the valley,
+Dialogue: 0,0:00:02.93,0:00:03.19,Cap,,0,0,0,,was going {\c&H0000BFFF}up{\c&H00FFFFFF} the valley,
+Dialogue: 0,0:00:03.19,0:00:03.45,Cap,,0,0,0,,was going up {\c&H0000BFFF}the{\c&H00FFFFFF} valley,
+Dialogue: 0,0:00:03.45,0:00:03.70,Cap,,0,0,0,,was going up the {\c&H0000BFFF}valley,{\c&H00FFFFFF}
+Dialogue: 0,0:00:03.70,0:00:03.96,Cap,,0,0,0,,{\c&H0000BFFF}and{\c&H00FFFFFF} it would put
+Dialogue: 0,0:00:03.96,0:00:04.22,Cap,,0,0,0,,and {\c&H0000BFFF}it{\c&H00FFFFFF} would put
+Dialogue: 0,0:00:04.22,0:00:04.47,Cap,,0,0,0,,and it {\c&H0000BFFF}would{\c&H00FFFFFF} put
+Dialogue: 0,0:00:04.47,0:00:04.73,Cap,,0,0,0,,and it would {\c&H0000BFFF}put{\c&H00FFFFFF}
+Dialogue: 0,0:00:04.73,0:00:04.98,Cap,,0,0,0,,{\c&H0000BFFF}a{\c&H00FFFFFF} town and its villages
+Dialogue: 0,0:00:04.98,0:00:05.24,Cap,,0,0,0,,a {\c&H0000BFFF}town{\c&H00FFFFFF} and its villages
+Dialogue: 0,0:00:05.24,0:00:05.50,Cap,,0,0,0,,a town {\c&H0000BFFF}and{\c&H00FFFFFF} its villages
+Dialogue: 0,0:00:05.50,0:00:05.75,Cap,,0,0,0,,a town and {\c&H0000BFFF}its{\c&H00FFFFFF} villages
+Dialogue: 0,0:00:05.75,0:00:06.01,Cap,,0,0,0,,a town and its {\c&H0000BFFF}villages{\c&H00FFFFFF}
+Dialogue: 0,0:00:06.01,0:00:06.27,Cap,,0,0,0,,{\c&H0000BFFF}under{\c&H00FFFFFF} water.
+Dialogue: 0,0:00:06.27,0:00:06.52,Cap,,0,0,0,,under {\c&H0000BFFF}water.{\c&H00FFFFFF}
+Dialogue: 0,0:00:06.52,0:00:06.76,Cap,,0,0,0,,{\c&H0000BFFF}He{\c&H00FFFFFF} led that fight
+Dialogue: 0,0:00:06.76,0:00:06.99,Cap,,0,0,0,,He {\c&H0000BFFF}led{\c&H00FFFFFF} that fight
+Dialogue: 0,0:00:06.99,0:00:07.23,Cap,,0,0,0,,He led {\c&H0000BFFF}that{\c&H00FFFFFF} fight
+Dialogue: 0,0:00:07.23,0:00:07.46,Cap,,0,0,0,,He led that {\c&H0000BFFF}fight{\c&H00FFFFFF}
+Dialogue: 0,0:00:07.46,0:00:07.70,Cap,,0,0,0,,{\c&H0000BFFF}for{\c&H00FFFFFF} more than two
+Dialogue: 0,0:00:07.70,0:00:07.93,Cap,,0,0,0,,for {\c&H0000BFFF}more{\c&H00FFFFFF} than two
+Dialogue: 0,0:00:07.93,0:00:08.16,Cap,,0,0,0,,for more {\c&H0000BFFF}than{\c&H00FFFFFF} two
+Dialogue: 0,0:00:08.16,0:00:08.40,Cap,,0,0,0,,for more than {\c&H0000BFFF}two{\c&H00FFFFFF}
+Dialogue: 0,0:00:08.40,0:00:08.63,Cap,,0,0,0,,{\c&H0000BFFF}decades,{\c&H00FFFFFF}
+Dialogue: 0,0:00:08.63,0:00:08.87,Cap,,0,0,0,,{\c&H0000BFFF}and{\c&H00FFFFFF} he could not stop
+Dialogue: 0,0:00:08.87,0:00:09.10,Cap,,0,0,0,,and {\c&H0000BFFF}he{\c&H00FFFFFF} could not stop
+Dialogue: 0,0:00:09.10,0:00:09.34,Cap,,0,0,0,,and he {\c&H0000BFFF}could{\c&H00FFFFFF} not stop
+Dialogue: 0,0:00:09.34,0:00:09.57,Cap,,0,0,0,,and he could {\c&H0000BFFF}not{\c&H00FFFFFF} stop
+Dialogue: 0,0:00:09.57,0:00:09.81,Cap,,0,0,0,,and he could not {\c&H0000BFFF}stop{\c&H00FFFFFF}
+Dialogue: 0,0:00:09.81,0:00:10.04,Cap,,0,0,0,,{\c&H0000BFFF}the{\c&H00FFFFFF} dam.
+Dialogue: 0,0:00:10.04,0:00:10.27,Cap,,0,0,0,,the {\c&H0000BFFF}dam.{\c&H00FFFFFF}
+Dialogue: 0,0:00:10.27,0:00:10.52,Cap,,0,0,0,,{\c&H0000BFFF}He{\c&H00FFFFFF} refused
+Dialogue: 0,0:00:10.52,0:00:10.77,Cap,,0,0,0,,He {\c&H0000BFFF}refused{\c&H00FFFFFF}
+Dialogue: 0,0:00:10.77,0:00:11.01,Cap,,0,0,0,,{\c&H0000BFFF}the{\c&H00FFFFFF} award they offered
+Dialogue: 0,0:00:11.01,0:00:11.26,Cap,,0,0,0,,the {\c&H0000BFFF}award{\c&H00FFFFFF} they offered
+Dialogue: 0,0:00:11.26,0:00:11.50,Cap,,0,0,0,,the award {\c&H0000BFFF}they{\c&H00FFFFFF} offered
+Dialogue: 0,0:00:11.50,0:00:11.75,Cap,,0,0,0,,the award they {\c&H0000BFFF}offered{\c&H00FFFFFF}
+Dialogue: 0,0:00:11.75,0:00:12.00,Cap,,0,0,0,,{\c&H0000BFFF}him{\c&H00FFFFFF} when the dam
+Dialogue: 0,0:00:12.00,0:00:12.24,Cap,,0,0,0,,him {\c&H0000BFFF}when{\c&H00FFFFFF} the dam
+Dialogue: 0,0:00:12.24,0:00:12.49,Cap,,0,0,0,,him when {\c&H0000BFFF}the{\c&H00FFFFFF} dam
+Dialogue: 0,0:00:12.49,0:00:12.73,Cap,,0,0,0,,him when the {\c&H0000BFFF}dam{\c&H00FFFFFF}
+Dialogue: 0,0:00:12.73,0:00:12.98,Cap,,0,0,0,,{\c&H0000BFFF}went{\c&H00FFFFFF} ahead anyway.
+Dialogue: 0,0:00:12.98,0:00:13.23,Cap,,0,0,0,,went {\c&H0000BFFF}ahead{\c&H00FFFFFF} anyway.
+Dialogue: 0,0:00:13.23,0:00:13.47,Cap,,0,0,0,,went ahead {\c&H0000BFFF}anyway.{\c&H00FFFFFF}
+Dialogue: 0,0:00:13.47,0:00:13.73,Cap,,0,0,0,,{\c&H0000BFFF}He{\c&H00FFFFFF} sat on the bank
+Dialogue: 0,0:00:13.73,0:00:13.98,Cap,,0,0,0,,He {\c&H0000BFFF}sat{\c&H00FFFFFF} on the bank
+Dialogue: 0,0:00:13.98,0:00:14.23,Cap,,0,0,0,,He sat {\c&H0000BFFF}on{\c&H00FFFFFF} the bank
+Dialogue: 0,0:00:14.23,0:00:14.49,Cap,,0,0,0,,He sat on {\c&H0000BFFF}the{\c&H00FFFFFF} bank
+Dialogue: 0,0:00:14.49,0:00:14.74,Cap,,0,0,0,,He sat on the {\c&H0000BFFF}bank{\c&H00FFFFFF}
+Dialogue: 0,0:00:14.74,0:00:14.99,Cap,,0,0,0,,{\c&H0000BFFF}of{\c&H00FFFFFF} the river and fasted,
+Dialogue: 0,0:00:14.99,0:00:15.25,Cap,,0,0,0,,of {\c&H0000BFFF}the{\c&H00FFFFFF} river and fasted,
+Dialogue: 0,0:00:15.25,0:00:15.50,Cap,,0,0,0,,of the {\c&H0000BFFF}river{\c&H00FFFFFF} and fasted,
+Dialogue: 0,0:00:15.50,0:00:15.75,Cap,,0,0,0,,of the river {\c&H0000BFFF}and{\c&H00FFFFFF} fasted,
+Dialogue: 0,0:00:15.75,0:00:16.01,Cap,,0,0,0,,of the river and {\c&H0000BFFF}fasted,{\c&H00FFFFFF}
+Dialogue: 0,0:00:16.01,0:00:16.26,Cap,,0,0,0,,{\c&H0000BFFF}and{\c&H00FFFFFF} the water
+Dialogue: 0,0:00:16.26,0:00:16.51,Cap,,0,0,0,,and {\c&H0000BFFF}the{\c&H00FFFFFF} water
+Dialogue: 0,0:00:16.51,0:00:16.77,Cap,,0,0,0,,and the {\c&H0000BFFF}water{\c&H00FFFFFF}
+Dialogue: 0,0:00:16.77,0:00:17.02,Cap,,0,0,0,,{\c&H0000BFFF}rose{\c&H00FFFFFF} all the same.
+Dialogue: 0,0:00:17.02,0:00:17.28,Cap,,0,0,0,,rose {\c&H0000BFFF}all{\c&H00FFFFFF} the same.
+Dialogue: 0,0:00:17.28,0:00:17.53,Cap,,0,0,0,,rose all {\c&H0000BFFF}the{\c&H00FFFFFF} same.
+Dialogue: 0,0:00:17.53,0:00:17.78,Cap,,0,0,0,,rose all the {\c&H0000BFFF}same.{\c&H00FFFFFF}
+Dialogue: 0,0:00:17.78,0:00:18.04,Cap,,0,0,0,,{\c&H0000BFFF}The{\c&H00FFFFFF} families
+Dialogue: 0,0:00:18.04,0:00:18.30,Cap,,0,0,0,,The {\c&H0000BFFF}families{\c&H00FFFFFF}
+Dialogue: 0,0:00:18.30,0:00:18.56,Cap,,0,0,0,,{\c&H0000BFFF}who{\c&H00FFFFFF} lived there
+Dialogue: 0,0:00:18.56,0:00:18.82,Cap,,0,0,0,,who {\c&H0000BFFF}lived{\c&H00FFFFFF} there
+Dialogue: 0,0:00:18.82,0:00:19.08,Cap,,0,0,0,,who lived {\c&H0000BFFF}there{\c&H00FFFFFF}
+Dialogue: 0,0:00:19.08,0:00:19.34,Cap,,0,0,0,,{\c&H0000BFFF}lost{\c&H00FFFFFF} their homes
+Dialogue: 0,0:00:19.34,0:00:19.60,Cap,,0,0,0,,lost {\c&H0000BFFF}their{\c&H00FFFFFF} homes
+Dialogue: 0,0:00:19.60,0:00:19.86,Cap,,0,0,0,,lost their {\c&H0000BFFF}homes{\c&H00FFFFFF}
+Dialogue: 0,0:00:19.86,0:00:20.12,Cap,,0,0,0,,{\c&H0000BFFF}when{\c&H00FFFFFF} the water came.
+Dialogue: 0,0:00:20.12,0:00:20.38,Cap,,0,0,0,,when {\c&H0000BFFF}the{\c&H00FFFFFF} water came.
+Dialogue: 0,0:00:20.38,0:00:20.64,Cap,,0,0,0,,when the {\c&H0000BFFF}water{\c&H00FFFFFF} came.
+Dialogue: 0,0:00:20.64,0:00:20.89,Cap,,0,0,0,,when the water {\c&H0000BFFF}came.{\c&H00FFFFFF}
+Dialogue: 0,0:00:20.89,0:00:21.40,Cap,,0,0,0,,{\c&H0000BFFF}The{\c&H00FFFFFF} bill
+Dialogue: 0,0:00:21.40,0:00:21.92,Cap,,0,0,0,,The {\c&H0000BFFF}bill{\c&H00FFFFFF}
+Dialogue: 0,0:00:21.92,0:00:22.43,Cap,,0,0,0,,{\c&H0000BFFF}ended{\c&H00FFFFFF} at 8,392.45
+Dialogue: 0,0:00:22.43,0:00:22.94,Cap,,0,0,0,,ended {\c&H0000BFFF}at{\c&H00FFFFFF} 8,392.45
+Dialogue: 0,0:00:22.94,0:00:23.45,Cap,,0,0,0,,ended at {\c&H0000BFFF}8,392.45{\c&H00FFFFFF}
+Dialogue: 0,0:00:23.45,0:00:23.96,Cap,,0,0,0,,{\c&H0000BFFF}crore{\c&H00FFFFFF} rupees, nearly
+Dialogue: 0,0:00:23.96,0:00:24.47,Cap,,0,0,0,,crore {\c&H0000BFFF}rupees,{\c&H00FFFFFF} nearly
+Dialogue: 0,0:00:24.47,0:00:24.98,Cap,,0,0,0,,crore rupees, {\c&H0000BFFF}nearly{\c&H00FFFFFF}
+Dialogue: 0,0:00:24.98,0:00:25.49,Cap,,0,0,0,,{\c&H0000BFFF}three{\c&H00FFFFFF} times the first
+Dialogue: 0,0:00:25.49,0:00:26.00,Cap,,0,0,0,,three {\c&H0000BFFF}times{\c&H00FFFFFF} the first
+Dialogue: 0,0:00:26.00,0:00:26.51,Cap,,0,0,0,,three times {\c&H0000BFFF}the{\c&H00FFFFFF} first
+Dialogue: 0,0:00:26.51,0:00:27.02,Cap,,0,0,0,,three times the {\c&H0000BFFF}first{\c&H00FFFFFF}
+Dialogue: 0,0:00:27.02,0:00:27.53,Cap,,0,0,0,,{\c&H0000BFFF}estimate.{\c&H00FFFFFF}
+Dialogue: 0,0:00:27.53,0:00:27.76,Cap,,0,0,0,,{\c&H0000BFFF}He{\c&H00FFFFFF} sat by the river
+Dialogue: 0,0:00:27.76,0:00:27.99,Cap,,0,0,0,,He {\c&H0000BFFF}sat{\c&H00FFFFFF} by the river
+Dialogue: 0,0:00:27.99,0:00:28.22,Cap,,0,0,0,,He sat {\c&H0000BFFF}by{\c&H00FFFFFF} the river
+Dialogue: 0,0:00:28.22,0:00:28.45,Cap,,0,0,0,,He sat by {\c&H0000BFFF}the{\c&H00FFFFFF} river
+Dialogue: 0,0:00:28.45,0:00:28.68,Cap,,0,0,0,,He sat by the {\c&H0000BFFF}river{\c&H00FFFFFF}
+Dialogue: 0,0:00:28.68,0:00:28.91,Cap,,0,0,0,,{\c&H0000BFFF}and{\c&H00FFFFFF} fasted, and the town
+Dialogue: 0,0:00:28.91,0:00:29.14,Cap,,0,0,0,,and {\c&H0000BFFF}fasted,{\c&H00FFFFFF} and the town
+Dialogue: 0,0:00:29.14,0:00:29.37,Cap,,0,0,0,,and fasted, {\c&H0000BFFF}and{\c&H00FFFFFF} the town
+Dialogue: 0,0:00:29.37,0:00:29.61,Cap,,0,0,0,,and fasted, and {\c&H0000BFFF}the{\c&H00FFFFFF} town
+Dialogue: 0,0:00:29.61,0:00:29.84,Cap,,0,0,0,,and fasted, and the {\c&H0000BFFF}town{\c&H00FFFFFF}
+Dialogue: 0,0:00:29.84,0:00:30.07,Cap,,0,0,0,,{\c&H0000BFFF}he{\c&H00FFFFFF} tried to save
+Dialogue: 0,0:00:30.07,0:00:30.30,Cap,,0,0,0,,he {\c&H0000BFFF}tried{\c&H00FFFFFF} to save
+Dialogue: 0,0:00:30.30,0:00:30.53,Cap,,0,0,0,,he tried {\c&H0000BFFF}to{\c&H00FFFFFF} save
+Dialogue: 0,0:00:30.53,0:00:30.76,Cap,,0,0,0,,he tried to {\c&H0000BFFF}save{\c&H00FFFFFF}
+Dialogue: 0,0:00:30.76,0:00:30.99,Cap,,0,0,0,,{\c&H0000BFFF}is{\c&H00FFFFFF} under the water.
+Dialogue: 0,0:00:30.99,0:00:31.22,Cap,,0,0,0,,is {\c&H0000BFFF}under{\c&H00FFFFFF} the water.
+Dialogue: 0,0:00:31.22,0:00:31.45,Cap,,0,0,0,,is under {\c&H0000BFFF}the{\c&H00FFFFFF} water.
+Dialogue: 0,0:00:31.45,0:00:31.68,Cap,,0,0,0,,is under the {\c&H0000BFFF}water.{\c&H00FFFFFF}
