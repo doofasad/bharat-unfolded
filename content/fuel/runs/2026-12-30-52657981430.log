@@ -1,0 +1,89 @@
+fuel: gate spec 2026-12-24.1 (published)
+fuel: 5 seed(s) in the buffer, target 7, target writer pr
+  phrase well: 10 lead(s) to resolve
+candidate: Vande Bharat Express
+  resolved: 'Vande Bharat Express' -> 'Vande Bharat Express'
+  article: Vande Bharat Express (76 references)
+  UNPROCESSED: timed out on its slice, comes back next run
+candidate: eat elephant
+  resolved: 'eat elephant' -> 'Eat the Elephant'
+  article: Eat the Elephant (44 references)
+  commons: 0 usable photograph(s), 0 video, 4 API call(s); providers: article=1, search=0
+  DISCARD: only 0 real visual(s) of the subject after every provider (0 photograph, 0 clip, 0 illustration); the bar is 5
+candidate: sleep reading answers
+  resolved: 'sleep reading answers' -> 'Sleep paralysis in folklore'
+  article: Sleep paralysis in folklore (1 references)
+  commons: 0 usable photograph(s), 0 video, 6 API call(s); providers: article=1, search=0
+  DISCARD: only 0 real visual(s) of the subject after every provider (0 photograph, 0 clip, 0 illustration); the bar is 5
+candidate: glass is half empty why is there no ice
+  resolved: 'glass is half empty why is there no ice' -> 'Glass (2019 film)'
+  article: Glass (2019 film) (70 references)
+  UNPROCESSED: timed out on its slice, comes back next run
+candidate: lightning caused
+  resolved: 'lightning caused' -> '2024 United States wildfires'
+  article: 2024 United States wildfires (378 references)
+  commons: 0 usable photograph(s), 4 video, 6 API call(s); providers: article=1, search=0
+  DISCARD: only 4 real visual(s) of the subject after every provider (0 photograph, 4 clip, 0 illustration); the bar is 5
+candidate: should use soap on face
+  resolved: 'should use soap on face' -> 'Pears (soap)'
+  article: Pears (soap) (18 references)
+  UNPROCESSED: timed out on its slice, comes back next run
+candidate: make satellite
+  resolved: 'make satellite' -> 'Satellite'
+  article: Satellite (48 references)
+  commons: 4 usable photograph(s), 1 video, 21 API call(s); providers: article=8, search=0
+  DISCARD: only 4 photograph(s) the production fetcher can take, and clip scenes are not in the render yet (bar 5; 1 clip, 0 illustration)
+candidate: rupee falling
+  resolved: 'rupee falling' -> 'Nepalese rupee'
+  article: Nepalese rupee (6 references)
+  commons: 5 usable photograph(s), 0 video, 22 API call(s); providers: article=8, search=17
+  Nepalese rupee: 5 references checked, 0 facts carried by a primary or two independent publishers, 5 dated event(s) on one readable source
+  DISCARD: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place); and not a question shape either: no answer specific enough to be wrong: every claim reads as description rather than a fact that could be checked
+candidate: dam work
+  resolved: 'dam work' -> 'Hoover Dam'
+  article: Hoover Dam (21 references)
+  commons: 3 usable photograph(s), 0 video, 20 API call(s); providers: article=8, search=0
+  DISCARD: only 3 real visual(s) of the subject after every provider (3 photograph, 0 clip, 0 illustration); the bar is 5
+candidate: drink other animals milk
+  resolved: 'drink other animals milk' -> 'Human–animal breastfeeding'
+  article: Human–animal breastfeeding (2 references)
+  UNPROCESSED: timed out on its slice, comes back next run
+candidate: explore ocean
+  resolved: 'explore ocean' -> 'Ocean Explorers Grand Slam'
+  article: Ocean Explorers Grand Slam (12 references)
+  commons: 1 usable photograph(s), 0 video, 4 API call(s); providers: article=1, search=0
+  DISCARD: only 1 real visual(s) of the subject after every provider (1 photograph, 0 clip, 0 illustration); the bar is 5
+candidate: Mumbai Trans Harbour Link
+  resolved: 'Mumbai Trans Harbour Link' -> 'Mumbai Trans Harbour Link'
+  DISCARD: duplicate of 04-mumbai-trans-harbour-link
+candidate: Atal Tunnel
+  resolved: 'Atal Tunnel' -> 'Atal Tunnel'
+  DISCARD: duplicate of 03-atal-tunnel
+candidate: Sela Tunnel
+  resolved: 'Sela Tunnel' -> 'Sela Tunnel'
+  DISCARD: duplicate of 25-sela-tunnel
+candidate: Delhi Metro
+  resolved: 'Delhi Metro' -> 'Delhi Metro'
+  DISCARD: duplicate of 18-delhi-metro
+candidate: Kochi Metro
+  resolved: 'Kochi Metro' -> 'Kochi Metro'
+  DISCARD: duplicate of 51-kochi-metro
+fuel: wrote 0, discarded 16
+fuel: rejected this run:
+  - Vande Bharat Express: timed out on its slice
+  - eat elephant: only 0 real visual(s) of the subject after every provider (0 photograph, 0 clip, 0 illustration); the bar is 5
+  - sleep reading answers: only 0 real visual(s) of the subject after every provider (0 photograph, 0 clip, 0 illustration); the bar is 5
+  - glass is half empty why is there no ice: timed out on its slice
+  - lightning caused: only 4 real visual(s) of the subject after every provider (0 photograph, 4 clip, 0 illustration); the bar is 5
+  - should use soap on face: timed out on its slice
+  - make satellite: only 4 photograph(s) the production fetcher can take, and clip scenes are not in the render yet (bar 5; 1 clip, 0 illustration)
+  - rupee falling: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place); and 
+  - dam work: only 3 real visual(s) of the subject after every provider (3 photograph, 0 clip, 0 illustration); the bar is 5
+  - drink other animals milk: timed out on its slice
+  - explore ocean: only 1 real visual(s) of the subject after every provider (1 photograph, 0 clip, 0 illustration); the bar is 5
+  - Mumbai Trans Harbour Link: duplicate of 04-mumbai-trans-harbour-link
+  - Atal Tunnel: duplicate of 03-atal-tunnel
+  - Sela Tunnel: duplicate of 25-sela-tunnel
+  - Delhi Metro: duplicate of 18-delhi-metro
+  - Kochi Metro: duplicate of 51-kochi-metro
+fuel: top reason: only N real visual(s) of the subject after every provider (N photograph, N clip, N illustr (5)
