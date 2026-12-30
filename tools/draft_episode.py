@@ -692,14 +692,29 @@ def writer_prompt(seed, feedback=None, hook=None):
     another model and compare like with like.
     """
     facts = "\n".join("F%d %s" % (i, fact_line(f)) for i, f in enumerate(seed["facts"], 1))
+    # Whether the seed documents a change is a fact about the seed, and gate_spec decides it in code.
+    # Asking the writer to agree as well gave two approved writers a veto they used twice on 29 Dec
+    # 2026: the arc was proved and named, and both still answered NO_CHANGE. When the code has proved
+    # it, the writer is told the change is established and the subject flag is not on offer.
+    proved = "" if (seed.get("change_over_time") or {}) else documented_change(seed)
+    if proved:
+        ask = ("Return the %d or %d lines. The subject flag is not available on this seed: the change "
+               "over time is established, so build on it."
+               % (CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1]))
+    else:
+        ask = ("Return the %d or %d lines, or the exact subject flag if no fact gives a change."
+               % (CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1]))
     user = (
         "Topic: %s\n"
         "The brief's angle, for context only - write your own, and it must carry the cost: %s\n\n"
-        "Numbered verified facts (the only evidence you may use):\n%s\n\n"
-        "Return the %d or %d lines, or the exact subject flag if no fact gives a change."
-        % (english_topic(seed), seed.get("angle", ""), facts,
-           CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1])
+        "Numbered verified facts (the only evidence you may use):\n%s\n\n%s"
+        % (english_topic(seed), seed.get("angle", ""), facts, ask)
     )
+    if proved:
+        user += ("\n\nThe change over time, established from the facts above by code and not for you "
+                 "to judge: %s\nThe before state and the after state are the spine of the script: "
+                 "both must be visible in the lines, and the after state is what the closing lines "
+                 "are built on." % proved)
     change = seed.get("change_over_time") or {}
     if change:
         user += ("\n\nSourced change to build around (check against the numbered facts): "
