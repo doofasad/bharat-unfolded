@@ -101,6 +101,7 @@ jobs:
           if [ -n "$(git status --porcelain -- content/queue.json content/refusals.json)" ]; then
             git add content/queue.json content/refusals.json
             [ -f content/rejected_drafts.jsonl ] && git add content/rejected_drafts.jsonl
+            [ -f content/writer_refusals.jsonl ] && git add content/writer_refusals.jsonl
             bash tools/persist_git.sh 'seeds: park the subjects that cannot compile' \
               || echo 'Seed park not pushed this run; the next pick recomputes it.' >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -342,6 +343,7 @@ jobs:
             python3 tools/episode_state.py block "$EP" "$REASON" "$STOP"
             git add content/queue.json content/refusals.json
             [ -f content/rejected_drafts.jsonl ] && git add content/rejected_drafts.jsonl
+            [ -f content/writer_refusals.jsonl ] && git add content/writer_refusals.jsonl
             bash tools/persist_git.sh "blocked: $EP at $GATE"
             python3 tools/notify_line.py --status failed --dir "$EP" --reason "$REASON"
             python3 tools/timeline_notion.py || echo 'Dashboard refresh pending; queue is the source of truth.' >> "$GITHUB_STEP_SUMMARY"
@@ -349,6 +351,7 @@ jobs:
             ATT=$(printf '%s' "$RESULT" | sed -n 's/^attempt \([0-9]*\) of.*/\1/p')
             git add content/refusals.json
             [ -f content/rejected_drafts.jsonl ] && git add content/rejected_drafts.jsonl
+            [ -f content/writer_refusals.jsonl ] && git add content/writer_refusals.jsonl
             bash tools/persist_git.sh "refused: $EP at $GATE, attempt ${ATT:-?} of 3" \
               || echo 'Refusal count not pushed this run; the next failure starts from the old count.' >> "$GITHUB_STEP_SUMMARY"
             python3 tools/notify_line.py --status retry --dir "$EP" --attempt "${ATT:-1}" --max 3 --reason "$REASON"
