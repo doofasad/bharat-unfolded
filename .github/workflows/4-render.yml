@@ -44,8 +44,9 @@ jobs:
           for line in json.load(open(sys.argv[1] + "/script.json", encoding="utf-8")):
               print(line)
           PYEOF
-          # The aligner in this image is broken against the installed PyAV, so the measured path is
-          # tried first and the line-duration spread is the fallback that still draws the layer.
+          # The measured path is tried first and the line-duration spread is the fallback that still
+          # draws the layer. The aligner used to fail on every segment because the image's av was
+          # older than the metadata_errors argument faster-whisper passes it; the pin above fixes that.
           if python3 tools/render/captions_amber.py "$EP/build/voice.wav" "$EP/final.mp4" "$EP/final_amber.mp4" --script "$EP/script.txt" --durs "$EP/durs.json"; then
             mv "$EP/final_amber.mp4" "$EP/final.mp4"
             echo "captions: amber layer burned" >> "$GITHUB_STEP_SUMMARY"
