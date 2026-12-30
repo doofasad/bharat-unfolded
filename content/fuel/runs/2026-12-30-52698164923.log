@@ -1,0 +1,24 @@
+fuel: gate spec 2026-12-24.1 (published)
+fuel: 5 seed(s) in the buffer, target 7, target writer pr
+fuel: nothing new from the proposer; working the shelf to fill the buffer
+candidate: India
+  DISCARD: duplicate of 04-mumbai-trans-harbour-link (skipped before the article was fetched)
+candidate: List of bridge failures
+  DISCARD: a list or year page, not a story (skipped before the fetch)
+candidate: Washington Bridge (Providence, Rhode Island)
+  resolved: 'Washington Bridge (Providence, Rhode Island)' -> 'Washington Bridge'
+  DISCARD: only 0 references on the article
+candidate: Subhash Bridge
+  resolved: 'Subhash Bridge' -> 'Subhash Bridge'
+  DISCARD: only 6 references on the article
+candidate: Air India Flight 171
+  resolved: 'Air India Flight 171' -> 'Air India Flight 171'
+  article: Air India Flight 171 (92 references)
+  Air India Flight 171: 12 references checked, 33 facts carried by a primary or two independent publishers, 2 dated event(s) on one readable source
+  DISCARD: cause follows consequence: the only physical act the article dates is in 2023, after the consequence in 2016; and not a question shape either: no search phrase, so there is no question the episode is built on
+fuel: wrote 0, discarded 3
+fuel: rejected this run:
+  - Washington Bridge (Providence, Rhode Island): only 0 references on the article
+  - Subhash Bridge: only 6 references on the article
+  - Air India Flight 171: cause follows consequence: the only physical act the article dates is in 2023, after the consequence in 2016; and not a question shape eithe
+fuel: top reason: only N references on the article (2)

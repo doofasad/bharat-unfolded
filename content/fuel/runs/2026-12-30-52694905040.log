@@ -1,0 +1,33 @@
+fuel: gate spec 2026-12-24.1 (published)
+fuel: 5 seed(s) in the buffer, target 7, target writer pr
+fuel: nothing new from the proposer; working the shelf to fill the buffer
+candidate: List of bridge failures
+  DISCARD: a list or year page, not a story (skipped before the fetch)
+candidate: Francis Scott Key Bridge collapse
+  resolved: 'Francis Scott Key Bridge collapse' -> 'Francis Scott Key Bridge collapse'
+  article: Francis Scott Key Bridge collapse (256 references)
+  Francis Scott Key Bridge collapse: 12 references checked, 90 facts carried by a primary or two independent publishers, 5 dated event(s) on one readable source
+  shape B: consequence spine, Work on the new bridge was scheduled to start January 7, 202 (2024) with the state before it dated 2023
+  DISCARD: the article records a death toll, but no dated fact carrying it passed corroboration: Work on the new bridge was scheduled to start January 7, 2025, after the approva
+candidate: I-35W Mississippi River bridge
+  resolved: 'I-35W Mississippi River bridge' -> 'I-35W Mississippi River bridge'
+  article: I-35W Mississippi River bridge (47 references)
+  I-35W Mississippi River bridge: 12 references checked, 69 facts carried by a primary or two independent publishers, 3 dated event(s) on one readable source
+  DISCARD: no sourced cause: the article has no dated physical act before the consequence that survived corroboration, and no dated condition before it for a consequence spine; and not a question shape either: no search phrase, so there is no question the episode is built on
+candidate: Tacoma Narrows Bridge (1940)
+  resolved: 'Tacoma Narrows Bridge (1940)' -> 'Tacoma Narrows Bridge'
+  article: Tacoma Narrows Bridge (21 references)
+  Tacoma Narrows Bridge: 12 references checked, 23 facts carried by a primary or two independent publishers, 0 dated event(s) on one readable source
+  DISCARD: not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place); and not a question shape either: no search phrase, so there is no question the episode is built on
+candidate: Gambhira Bridge collapse
+  resolved: 'Gambhira Bridge collapse' -> 'Gambhira Bridge collapse'
+  article: Gambhira Bridge collapse (10 references)
+  Gambhira Bridge collapse: 9 references checked, 9 facts carried by a primary or two independent publishers, 0 dated event(s) on one readable source
+  DISCARD: before is not before the cause: nothing is dated earlier than the cause in 2025; and not a question shape either: no search phrase, so there is no question the episode is built on
+fuel: wrote 0, discarded 4
+fuel: rejected this run:
+  - Francis Scott Key Bridge collapse: the article records a death toll, but no dated fact carrying it passed corroboration: Work on the new bridge was scheduled to start January 
+  - I-35W Mississippi River bridge: no sourced cause: the article has no dated physical act before the consequence that survived corroboration, and no dated condition before it
+  - Tacoma Narrows Bridge (1940): not a butterfly: no dated fact states a large consequence (a toll, lives saved, a ban, adoption at a stated scale, or a changed place); and 
+  - Gambhira Bridge collapse: before is not before the cause: nothing is dated earlier than the cause in 2025; and not a question shape either: no search phrase, so there
+fuel: top reason: the article records a death toll, but no dated fact carrying it passed corroboration: Work (1)
