@@ -952,7 +952,10 @@ def main(argv):
             print("fuel: nothing new from the proposer, nothing to do")
             return 0
         print("fuel: nothing new from the proposer; working the shelf to fill the buffer")
-    for title in (named or FS.candidates(state, tries)):
+    # A run used to look at five candidates, which is too few to learn anything when each one dies on a
+    # different bar: 30 Dec 2026 spent four runs and twenty candidates on zero seeds. The work per
+    # candidate is a fetch and a text pass, so the queue is widened and the time budget still stops it.
+    for title in (named or FS.candidates(state, max(tries, 20))):
         queue.append((title, None))
     def checkpoint(title, proposed, spent=True, note=None):
         """Write progress after every candidate: a killed run must not spend its whole batch."""
