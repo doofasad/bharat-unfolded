@@ -596,34 +596,7 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
         raise Discard("duplicate of %s" % dup)
     log("  article: %s (%d references)" % (art["title"], len(FF.references(art["wikitext"]))))
 
-    # 1. visuals first: can this subject be shown at all?
-    terms = [subject] + [w for w in re.findall(r"[A-Za-z]{4,}", subject)][:3]
-    slug_stem = re.sub(r"[^a-z0-9]+", "_", subject.lower()).strip("_")[:24]
-    need = int(config.get("need_assets") or FM.MIN_VISUALS)
-    assets, media = FM.harvest(art, terms, slug_stem, need=need, config=config, log=log)
-    photos, videos = assets["photos"], assets["videos"]
-    total = FM.real_visuals(assets)
-    if total < need:
-        # The owner, 29 Dec 2026: "5 photos or instead animated clips or videos", and a subject that
-        # cannot reach five "is not ready and does not draft". This deliberately takes out the
-        # mechanism rescue of 28 Dec 2026 (keep_mechanism_subjects), which kept a subject with no
-        # photograph when its facts described a drawable mechanism. That switch was the quiet
-        # lowering of the visual bar: a drawing of the thing is not the thing, and it does not count
-        # toward five. Nothing else about the bar moved.
-        raise Discard("only %d real visual(s) of the subject after every provider (%d photograph, "
-                      "%d clip, %d illustration); the bar is %d%s"
-                      % (total, len(photos), len(videos), len(assets["illustrations"]), need,
-                         "; " + media.get("reserve_note", "") if media.get("reserve_note") else ""))
-    # The build takes photographs today; clip scenes are not in the render yet, so a subject also has
-    # to carry enough photographs to fill its beats. When the clip path lands this number drops and
-    # clips fill the rest, in the owner's order: a clip of the subject outranks a still of it.
-    min_photos = int(config.get("min_photographs") or 5)
-    if len(photos) < min_photos:
-        raise Discard("only %d photograph(s) the production fetcher can take, and clip scenes are "
-                      "not in the render yet (bar %d; %d clip, %d illustration)"
-                      % (len(photos), min_photos, len(videos), len(assets["illustrations"])))
-
-    # 2. then the sources for the claims that carry the story
+    # 1. the story and its sources first: does the article document a change over time?
     facts = FF.build(art, max_refs=int(config.get("max_refs_per_article") or 16), log=log)
     # Two shapes are allowed since 29 Dec 2026. The disaster arc is the old one; the question shape
     # is the one the channel's own numbers point at, and a subject is tried against it before it is
@@ -664,6 +637,36 @@ def build_candidate(title, state, config, seen, log=print, proposed=None):
     log("  CONSEQUENCE: %s [%s, toll %d, extent %s]"
         % (arc_out["consequence"]["claim"], arc_out["consequence"]["year"],
            arc_out["consequence"]["toll"], arc_out["consequence"]["extent"] or "-"))
+
+    # 2. can this subject be shown at all? The visuals used to be checked before anything else.
+    # The owner's 30 Dec 2026 call makes the story first: a candidate has to arrive carrying a
+    # before, an after and a source for each, or it is a topic and not a story. So the arc is
+    # settled on the article's own text before a single photograph is fetched.
+    terms = [subject] + [w for w in re.findall(r"[A-Za-z]{4,}", subject)][:3]
+    slug_stem = re.sub(r"[^a-z0-9]+", "_", subject.lower()).strip("_")[:24]
+    need = int(config.get("need_assets") or FM.MIN_VISUALS)
+    assets, media = FM.harvest(art, terms, slug_stem, need=need, config=config, log=log)
+    photos, videos = assets["photos"], assets["videos"]
+    total = FM.real_visuals(assets)
+    if total < need:
+        # The owner, 29 Dec 2026: "5 photos or instead animated clips or videos", and a subject that
+        # cannot reach five "is not ready and does not draft". This deliberately takes out the
+        # mechanism rescue of 28 Dec 2026 (keep_mechanism_subjects), which kept a subject with no
+        # photograph when its facts described a drawable mechanism. That switch was the quiet
+        # lowering of the visual bar: a drawing of the thing is not the thing, and it does not count
+        # toward five. Nothing else about the bar moved.
+        raise Discard("only %d real visual(s) of the subject after every provider (%d photograph, "
+                      "%d clip, %d illustration); the bar is %d%s"
+                      % (total, len(photos), len(videos), len(assets["illustrations"]), need,
+                         "; " + media.get("reserve_note", "") if media.get("reserve_note") else ""))
+    # The build takes photographs today; clip scenes are not in the render yet, so a subject also has
+    # to carry enough photographs to fill its beats. When the clip path lands this number drops and
+    # clips fill the rest, in the owner's order: a clip of the subject outranks a still of it.
+    min_photos = int(config.get("min_photographs") or 5)
+    if len(photos) < min_photos:
+        raise Discard("only %d photograph(s) the production fetcher can take, and clip scenes are "
+                      "not in the render yet (bar %d; %d clip, %d illustration)"
+                      % (len(photos), min_photos, len(videos), len(assets["illustrations"])))
 
     # 3. no prose here. The pipeline's writer writes the title and the angle from this arc, and the
     # pipeline's gate runs the trace check in tools/fuel_writer.check. What this file writes is a
