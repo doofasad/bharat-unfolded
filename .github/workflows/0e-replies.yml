@@ -14,7 +14,8 @@ on:
     - cron: '30 1 * * *'      # 07:00 IST, which starts the chain each morning
     # The chain restarts itself after it stands down for a render, and this is what picks it up
     # again: every ten minutes, all day, and the guard inside the chain stops a second copy.
-    - cron: '*/10 1-17 * * *'  # 07:00 to 23:00 IST, every ten minutes
+    - cron: '*/10 1-16 * * *'  # 07:00 to 22:50 IST, every ten minutes
+    - cron: '0 17 * * *'       # 23:00 IST, which the window guard stands down before reading
     - cron: '42 2 * * *'      # 08:12 IST, so a script sent overnight is read with the morning
     # The four approval buttons are read by polling, not by a webhook: the Vercel listener was
     # retired with the dashboard and GitHub Pages cannot receive a callback. Fifteen-minute polls
@@ -48,7 +49,23 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - name: Daytime only
+        # The window check used to live only in the step that queues the next read, so a cron fire
+        # that arrived after 23:00 read Telegram first and asked the window afterwards. On 29 Dec
+        # 2026 that happened twice, the second at 23:47 IST. Nothing was posted, but a read outside
+        # the window is still a read outside the window, so the guard now runs before anything else.
+        id: window
+        run: |
+          set -uo pipefail
+          hour=$(date +%H)
+          if [ "$hour" -lt 7 ] || [ "$hour" -ge 23 ]; then
+            echo "open=no" >> "$GITHUB_OUTPUT"
+            echo "outside the 07:00-23:00 IST window ($hour IST); nothing is read and the chain ends here" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "open=yes" >> "$GITHUB_OUTPUT"
+          fi
       - name: Read new replies
+        if: steps.window.outputs.open == 'yes'
         env:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -61,6 +78,7 @@ jobs:
         # The second route, in the workflow that has actually been firing. On 14 Dec 2026 GitHub
         # dropped the post fire and both watchdog fires, so a backstop on its own schedule is not
         # enough; this one rides a workflow that runs hourly anyway.
+        if: steps.window.outputs.open == 'yes'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

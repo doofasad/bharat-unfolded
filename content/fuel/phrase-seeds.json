@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T06:55:00",
+ "updated": "2026-12-30T01:32:59",
  "seeds": [
   {
    "phrase": "why don't we eat elephant",
@@ -16,24 +16,21 @@
    "strange": true,
    "commons_bitmaps": null,
    "subject": "eat elephant",
-   "found_on": "2026-12-29"
+   "found_on": "2026-12-30"
   },
   {
-   "phrase": "why do we not explore the ocean",
+   "phrase": "why don't we sleep reading answers",
    "question": true,
    "demand": [
-    "why do we not explore the ocean",
-    "why do we explore space but not the ocean",
-    "why are we not exploring the ocean",
-    "why we don't explore the ocean"
+    "why don't we sleep reading answers"
    ],
-   "intent": "ok: why do we not explore the ocean; why do we explore space but not the ocean; why are we not exploring the ocean",
-   "from": "why do we not ocean",
-   "group": "sea",
+   "intent": "ok: why don't we sleep reading answers",
+   "from": "why don't we sleep",
+   "group": "body",
    "strange": true,
    "commons_bitmaps": null,
-   "subject": "explore ocean",
-   "found_on": "2026-12-29"
+   "subject": "sleep reading answers",
+   "found_on": "2026-12-30"
   },
   {
    "phrase": "the glass is half empty why is there no ice",
@@ -50,7 +47,7 @@
    "strange": true,
    "commons_bitmaps": null,
    "subject": "glass is half empty why is there no ice",
-   "found_on": "2026-12-29"
+   "found_on": "2026-12-30"
   },
   {
    "phrase": "why is lightning caused",
@@ -65,26 +62,43 @@
    "from": "why do we not lightning",
    "group": "weather",
    "strange": false,
-   "commons_bitmaps": null,
+   "commons_bitmaps": 22,
    "subject": "lightning caused",
-   "found_on": "2026-12-29"
+   "found_on": "2026-12-30"
   },
   {
-   "phrase": "how a satellite work",
+   "phrase": "why we should not use soap on face",
    "question": true,
    "demand": [
-    "how a satellite works",
-    "how a satellite phone works",
-    "how a satellite dish works",
-    "how satellite works in hindi"
+    "why we should not use soap on face",
+    "disadvantages of using soap on face",
+    "why not use soap on face",
+    "should we use soap on face"
    ],
-   "intent": "ok: how a satellite works; how a satellite phone works; how a satellite dish works",
+   "intent": "ok: why we should not use soap on face; disadvantages of using soap on face; why not use soap on face",
+   "from": "why do we not soap",
+   "group": "everyday",
+   "strange": false,
+   "commons_bitmaps": null,
+   "subject": "should use soap on face",
+   "found_on": "2026-12-30"
+  },
+  {
+   "phrase": "how do you make a satellite",
+   "question": true,
+   "demand": [
+    "how do you make a satellite",
+    "how make a satellite",
+    "how do you get satellite cat",
+    "how to make a satellite in spaceflight simulator"
+   ],
+   "intent": "ok: how do you make a satellite; how make a satellite; how do you get satellite cat",
    "from": "how come satellite",
    "group": "space",
    "strange": false,
-   "commons_bitmaps": 5038,
-   "subject": "satellite work",
-   "found_on": "2026-12-29"
+   "commons_bitmaps": null,
+   "subject": "make satellite",
+   "found_on": "2026-12-30"
   },
   {
    "phrase": "why is rupee falling",
@@ -99,76 +113,58 @@
    "from": "why is rupee",
    "group": "money",
    "strange": false,
-   "commons_bitmaps": null,
+   "commons_bitmaps": 19,
    "subject": "rupee falling",
-   "found_on": "2026-12-29"
+   "found_on": "2026-12-30"
   },
   {
    "phrase": "how does dam work",
    "question": true,
    "demand": [
     "how does dam work",
-    "how does dam work in hindi",
     "how does dam work to generate hydroelectricity",
+    "how does dam work in hindi",
     "how do dams work in cities skylines"
    ],
-   "intent": "ok: how does dam work; how does dam work in hindi; how does dam work to generate hydroelectricity",
+   "intent": "ok: how does dam work; how does dam work to generate hydroelectricity; how does dam work in hindi",
    "from": "how does dam",
    "group": "water",
    "strange": false,
-   "commons_bitmaps": 5411,
+   "commons_bitmaps": null,
    "subject": "dam work",
-   "found_on": "2026-12-29"
+   "found_on": "2026-12-30"
   },
   {
-   "phrase": "why don't we eat tiger nuts",
+   "phrase": "why don't we drink other animals milk",
    "question": true,
    "demand": [
-    "why don't we eat tiger nuts",
-    "how to eat tiger nuts",
-    "why do we eat animals",
-    "why don't eat"
+    "why don't we drink other animals milk",
+    "why don't we drink another animal's milk",
+    "why don't we drink any other animals milk"
    ],
-   "intent": "ok: why don't we eat tiger nuts; how to eat tiger nuts; why do we eat animals",
-   "from": "why don't we tiger",
-   "group": "animals",
+   "intent": "ok: why don't we drink other animals milk; why don't we drink another animal's milk; why don't we drink any other animals milk",
+   "from": "why don't we milk",
+   "group": "food",
    "strange": true,
    "commons_bitmaps": null,
-   "subject": "eat tiger nuts",
-   "found_on": "2026-12-29"
+   "subject": "drink other animals milk",
+   "found_on": "2026-12-30"
   },
   {
-   "phrase": "why don't we eat most ocean fish",
+   "phrase": "why do we not explore the ocean",
    "question": true,
    "demand": [
-    "why don't we eat most ocean fish",
-    "what do ocean fish eat",
-    "why don't we eat"
+    "why do we not explore the ocean",
+    "why do we explore space but not the ocean",
+    "why are we not exploring the ocean"
    ],
-   "intent": "ok: why don't we eat most ocean fish; what do ocean fish eat; why don't we eat",
-   "from": "why don't we ocean",
+   "intent": "ok: why do we not explore the ocean; why do we explore space but not the ocean; why are we not exploring the ocean",
+   "from": "why do we not ocean",
    "group": "sea",
    "strange": true,
-   "commons_bitmaps": null,
-   "subject": "eat most ocean fish",
-   "found_on": "2026-12-29"
-  },
-  {
-   "phrase": "why we don't sleep at night",
-   "question": true,
-   "demand": [
-    "why we don't sleep at night",
-    "why don't you sleep at night",
-    "why do we don't get sleep at night",
-    "darling why don't you sleep at night"
-   ],
-   "intent": "ok: why we don't sleep at night; why don't you sleep at night; why do we don't get sleep at night",
-   "from": "why don't we sleep",
-   "group": "body",
-   "strange": false,
-   "commons_bitmaps": 143,
-   "subject": "sleep at night",
-   "found_on": "2026-12-29"
+   "commons_bitmaps": 40,
+   "subject": "explore ocean",
+   "found_on": "2026-12-30"
   }
  ]
 }

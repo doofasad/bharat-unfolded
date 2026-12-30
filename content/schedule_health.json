@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "generated_at": "2026-12-29T18:39:02+05:30",
+ "generated_at": "2026-12-29T22:33:12+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
@@ -23,20 +23,19 @@
   },
   {
    "at": "18:34",
-   "state": "dropped",
-   "run": null,
-   "run_at": null
+   "state": "late",
+   "run": 52534925426,
+   "run_at": "2026-12-29T19:22:17+05:30"
   },
   {
    "at": "18:54",
-   "state": "pending",
-   "run": null,
-   "run_at": null
+   "state": "ran",
+   "run": 52532581157,
+   "run_at": "2026-12-29T19:08:47+05:30"
   }
  ],
  "missed": [
-  "17:04",
-  "18:34"
+  "17:04"
  ],
  "missed_before_post": [],
  "runs": [
@@ -51,11 +50,35 @@
    "at": "2026-12-29T18:23:41+05:30",
    "event": "schedule",
    "conclusion": "success"
+  },
+  {
+   "id": 52532581157,
+   "at": "2026-12-29T19:08:47+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  },
+  {
+   "id": 52534925426,
+   "at": "2026-12-29T19:22:17+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  },
+  {
+   "id": 52538723514,
+   "at": "2026-12-29T19:43:30+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  },
+  {
+   "id": 52570320920,
+   "at": "2026-12-29T22:33:11+05:30",
+   "event": "workflow_dispatch",
+   "conclusion": null
   }
  ],
  "posted": null,
  "posted_by_run": null,
  "recovered": false,
- "day_lost": false,
- "notified_for": "2026-12-22"
+ "day_lost": true,
+ "notified_for": "2026-12-29"
 }
