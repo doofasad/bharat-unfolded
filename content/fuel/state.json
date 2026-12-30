@@ -7,10 +7,10 @@
  },
  "hook_index": 4,
  "last_result": {
-  "discarded": 4,
+  "discarded": 3,
   "written": []
  },
- "last_run": "2026-12-30T12:00:20+05:30",
+ "last_run": "2026-12-30T12:23:00+05:30",
  "tried": {
   "1979 Machchhu dam failure": "2026-12-28",
   "2004 Kumbakonam School fire": "2026-12-28",
@@ -23,6 +23,7 @@
   "2026 in India": "2026-12-30",
   "Aberfan colliery tip slide, Merthyr Tydfil, 21 October 1966": "2026-12-29",
   "Air France Flight 4590 Concorde crash at Gonesse, 25 July 2000": "2026-12-24",
+  "Air India Flight 171": "2026-12-30",
   "Anji Khad Bridge": "2026-12-29",
   "Arbaat Dam collapse": "2026-12-30",
   "Atal Tunnel": "2026-12-30",
@@ -98,6 +99,7 @@
   "Space Shuttle Columbia loss, 1 February 2003": "2026-12-24",
   "St. Francis Dam": "2026-12-30",
   "St. Francis Dam failure, San Francisquito Canyon, 12 March 1928": "2026-12-28",
+  "Subhash Bridge": "2026-12-30",
   "Tacoma Narrows Bridge (1940)": "2026-12-30",
   "Tehri Dam": "2026-12-30",
   "Tenerife Los Rodeos runway collision of KLM 4805 and Pan Am 1736, 27 March 1977": "2026-12-28",
@@ -110,6 +112,7 @@
   "Velcro": "2026-12-26",
   "Vulcanized rubber": "2026-12-26",
   "Warfarin": "2026-12-26",
+  "Washington Bridge (Providence, Rhode Island)": "2026-12-30",
   "X-ray": "2026-12-26",
   "dam work": "2026-12-30",
   "eat elephant": "2026-12-30",
