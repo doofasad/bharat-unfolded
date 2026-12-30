@@ -98,7 +98,7 @@
   },
   {
    "dir": "episodes/12-tehri-dam",
-   "status": "built",
+   "status": "blocked",
    "title": "Tehri Dam: the town that is still under the water | Bharat Unfolded #Shorts",
    "stages": {
     "proposed": "2026-12-28T17:25:00+05:30",
@@ -108,7 +108,10 @@
    },
    "unblocked": "the frame gate passes on the rebuilt cut: S0 STRONG after the hook drift, S6 OK after the gate read its own frames",
    "approved_script_sha256": "a36e74ae73b29d73e00aaf982bb89e7f8460757c1399538c5f0afb27b5d76240",
-   "search_phrase": "tehri dam"
+   "search_phrase": "tehri dam",
+   "reason": "FRAME GATE: BLOCKED (WEAK scenes)",
+   "blocked_at": "2026-12-30T07:33:05+05:30",
+   "blocked_stage": "built"
   },
   {
    "dir": "episodes/28-chandrayaan-3",
