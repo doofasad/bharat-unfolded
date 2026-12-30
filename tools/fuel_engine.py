@@ -471,6 +471,7 @@ def arc(facts, subject=""):
     rest = [f for f in ordered if f is not after]
 
     warning = None
+    consequence_spine = False
     pair = warning_pair(rest, after, subject)
     if pair:
         warning, turning = pair
@@ -481,18 +482,40 @@ def arc(facts, subject=""):
         causes = [f for f in physical if f["year"] <= after["year"]
                   and explains(f, after, subject)[0]]
         if not causes:
-            topical = [f for f in physical if f["year"] <= after["year"]
+            # Shape B, the consequence spine. Approved by the owner on 30 Dec 2026 after three fuel
+            # runs and fifteen candidates produced nothing: the gate required a dated causal act
+            # before the consequence, and a real story usually arrives as "a thing stood, then on a
+            # date it did not". Here the dated event is the turning point and the before is a stated
+            # condition with its own date; no causal act is claimed, and the arc says so.
+            # Limited for its first week to consequences that killed nobody: on 28 Dec 2026 the
+            # channel was moved off disasters and this shape pulls towards them, so it has to prove it
+            # can hold without the drift.
+            cls = after.get("consequence") or (None, "", 0)
+            spine = [f for f in rest if f["year"] < after["year"] and condition_state(f)]
+            if not (after.get("toll") or 0) and cls[0] and spine:
+                turning = after
+                consequence_spine = True
+                print("  shape B: consequence spine, %s (%d) with the state before it dated %d"
+                      % (after["claim"][:60], after["year"], spine[-1]["year"]))
+            else:
+                consequence_spine = False
+            if consequence_spine:
+                pass
+            else:
+                topical = [f for f in physical if f["year"] <= after["year"]
                        and anchored(f, after, subject)]
-            if topical:
-                raise Discard("no plausible cause: every dated act before the consequence in %d is "
-                              "%s" % (after["year"], explains(topical[0], after, subject)[1]))
-            if later:
-                raise Discard("cause follows consequence: the only physical act the article dates "
-                              "is in %d, after the consequence in %d"
-                              % (min(f["year"] for f in later), after["year"]))
-            raise Discard("no sourced cause: the article has no dated physical act before the "
-                          "consequence that survived corroboration")
-        turning = max(causes, key=lambda f: (f["year"], f.get("corroborated", True)))
+                if topical:
+                    raise Discard("no plausible cause: every dated act before the consequence in %d "
+                                  "is %s" % (after["year"], explains(topical[0], after, subject)[1]))
+                if later:
+                    raise Discard("cause follows consequence: the only physical act the article dates "
+                                  "is in %d, after the consequence in %d"
+                                  % (min(f["year"] for f in later), after["year"]))
+                raise Discard("no sourced cause: the article has no dated physical act before the "
+                              "consequence that survived corroboration, and no dated condition before "
+                              "it for a consequence spine")
+        if not consequence_spine:
+            turning = max(causes, key=lambda f: (f["year"], f.get("corroborated", True)))
 
     before_c = [f for f in rest if f is not turning and f is not warning
                 and f["year"] < turning["year"] and condition_state(f)]
@@ -520,6 +543,9 @@ def arc(facts, subject=""):
 
     out = {"cause": side(turning), "before": side(before), "consequence": side(after),
            "duration": span, "y0": before["year"], "y1": after["year"]}
+    if consequence_spine:
+        out["shape"] = "consequence spine"
+        out["cause_claimed"] = False
     if warning is not None:
         out["warning"] = side(warning)
         out["pattern"] = "warning ignored"
