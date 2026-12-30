@@ -1,0 +1,616 @@
+{
+ "source": "spread",
+ "model": "",
+ "segments": [
+  {
+   "source": "spread",
+   "words": [
+    {
+     "w": "He",
+     "start": 0.0,
+     "end": 0.23
+    },
+    {
+     "w": "sat",
+     "start": 0.23,
+     "end": 0.459
+    },
+    {
+     "w": "by",
+     "start": 0.459,
+     "end": 0.689
+    },
+    {
+     "w": "the",
+     "start": 0.689,
+     "end": 0.918
+    },
+    {
+     "w": "river",
+     "start": 0.918,
+     "end": 1.148
+    },
+    {
+     "w": "and",
+     "start": 1.148,
+     "end": 1.377
+    },
+    {
+     "w": "fasted.",
+     "start": 1.377,
+     "end": 1.607
+    }
+   ]
+  },
+  {
+   "source": "spread",
+   "words": [
+    {
+     "w": "A",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "w": "dam",
+     "start": 0.24,
+     "end": 0.48
+    },
+    {
+     "w": "was",
+     "start": 0.48,
+     "end": 0.719
+    },
+    {
+     "w": "going",
+     "start": 0.719,
+     "end": 0.959
+    },
+    {
+     "w": "up",
+     "start": 0.959,
+     "end": 1.199
+    },
+    {
+     "w": "the",
+     "start": 1.199,
+     "end": 1.439
+    },
+    {
+     "w": "valley,",
+     "start": 1.439,
+     "end": 1.679
+    },
+    {
+     "w": "and",
+     "start": 1.679,
+     "end": 1.919
+    },
+    {
+     "w": "it",
+     "start": 1.919,
+     "end": 2.158
+    },
+    {
+     "w": "would",
+     "start": 2.158,
+     "end": 2.398
+    },
+    {
+     "w": "put",
+     "start": 2.398,
+     "end": 2.638
+    },
+    {
+     "w": "a",
+     "start": 2.638,
+     "end": 2.878
+    },
+    {
+     "w": "town",
+     "start": 2.878,
+     "end": 3.118
+    },
+    {
+     "w": "and",
+     "start": 3.118,
+     "end": 3.357
+    },
+    {
+     "w": "its",
+     "start": 3.357,
+     "end": 3.597
+    },
+    {
+     "w": "villages",
+     "start": 3.597,
+     "end": 3.837
+    },
+    {
+     "w": "under",
+     "start": 3.837,
+     "end": 4.077
+    },
+    {
+     "w": "water.",
+     "start": 4.077,
+     "end": 4.317
+    }
+   ]
+  },
+  {
+   "source": "spread",
+   "words": [
+    {
+     "w": "He",
+     "start": 0.0,
+     "end": 0.216
+    },
+    {
+     "w": "led",
+     "start": 0.216,
+     "end": 0.431
+    },
+    {
+     "w": "that",
+     "start": 0.431,
+     "end": 0.647
+    },
+    {
+     "w": "fight",
+     "start": 0.647,
+     "end": 0.863
+    },
+    {
+     "w": "for",
+     "start": 0.863,
+     "end": 1.079
+    },
+    {
+     "w": "more",
+     "start": 1.079,
+     "end": 1.294
+    },
+    {
+     "w": "than",
+     "start": 1.294,
+     "end": 1.51
+    },
+    {
+     "w": "two",
+     "start": 1.51,
+     "end": 1.726
+    },
+    {
+     "w": "decades,",
+     "start": 1.726,
+     "end": 1.941
+    },
+    {
+     "w": "and",
+     "start": 1.941,
+     "end": 2.157
+    },
+    {
+     "w": "he",
+     "start": 2.157,
+     "end": 2.373
+    },
+    {
+     "w": "could",
+     "start": 2.373,
+     "end": 2.589
+    },
+    {
+     "w": "not",
+     "start": 2.589,
+     "end": 2.804
+    },
+    {
+     "w": "stop",
+     "start": 2.804,
+     "end": 3.02
+    },
+    {
+     "w": "the",
+     "start": 3.02,
+     "end": 3.236
+    },
+    {
+     "w": "dam.",
+     "start": 3.236,
+     "end": 3.451
+    }
+   ]
+  },
+  {
+   "source": "spread",
+   "words": [
+    {
+     "w": "He",
+     "start": 0.0,
+     "end": 0.223
+    },
+    {
+     "w": "refused",
+     "start": 0.223,
+     "end": 0.446
+    },
+    {
+     "w": "the",
+     "start": 0.446,
+     "end": 0.669
+    },
+    {
+     "w": "award",
+     "start": 0.669,
+     "end": 0.892
+    },
+    {
+     "w": "they",
+     "start": 0.892,
+     "end": 1.115
+    },
+    {
+     "w": "offered",
+     "start": 1.115,
+     "end": 1.338
+    },
+    {
+     "w": "him",
+     "start": 1.338,
+     "end": 1.561
+    },
+    {
+     "w": "when",
+     "start": 1.561,
+     "end": 1.784
+    },
+    {
+     "w": "the",
+     "start": 1.784,
+     "end": 2.006
+    },
+    {
+     "w": "dam",
+     "start": 2.006,
+     "end": 2.229
+    },
+    {
+     "w": "went",
+     "start": 2.229,
+     "end": 2.452
+    },
+    {
+     "w": "ahead",
+     "start": 2.452,
+     "end": 2.675
+    },
+    {
+     "w": "anyway.",
+     "start": 2.675,
+     "end": 2.898
+    }
+   ]
+  },
+  {
+   "source": "spread",
+   "words": [
+    {
+     "w": "He",
+     "start": 0.0,
+     "end": 0.236
+    },
+    {
+     "w": "sat",
+     "start": 0.236,
+     "end": 0.472
+    },
+    {
+     "w": "on",
+     "start": 0.472,
+     "end": 0.708
+    },
+    {
+     "w": "the",
+     "start": 0.708,
+     "end": 0.943
+    },
+    {
+     "w": "bank",
+     "start": 0.943,
+     "end": 1.179
+    },
+    {
+     "w": "of",
+     "start": 1.179,
+     "end": 1.415
+    },
+    {
+     "w": "the",
+     "start": 1.415,
+     "end": 1.651
+    },
+    {
+     "w": "river",
+     "start": 1.651,
+     "end": 1.887
+    },
+    {
+     "w": "and",
+     "start": 1.887,
+     "end": 2.123
+    },
+    {
+     "w": "fasted,",
+     "start": 2.123,
+     "end": 2.358
+    },
+    {
+     "w": "and",
+     "start": 2.358,
+     "end": 2.594
+    },
+    {
+     "w": "the",
+     "start": 2.594,
+     "end": 2.83
+    },
+    {
+     "w": "water",
+     "start": 2.83,
+     "end": 3.066
+    },
+    {
+     "w": "rose",
+     "start": 3.066,
+     "end": 3.302
+    },
+    {
+     "w": "all",
+     "start": 3.302,
+     "end": 3.538
+    },
+    {
+     "w": "the",
+     "start": 3.538,
+     "end": 3.773
+    },
+    {
+     "w": "same.",
+     "start": 3.773,
+     "end": 4.009
+    }
+   ]
+  },
+  {
+   "source": "spread",
+   "words": [
+    {
+     "w": "The",
+     "start": 0.0,
+     "end": 0.234
+    },
+    {
+     "w": "families",
+     "start": 0.234,
+     "end": 0.469
+    },
+    {
+     "w": "who",
+     "start": 0.469,
+     "end": 0.703
+    },
+    {
+     "w": "lived",
+     "start": 0.703,
+     "end": 0.937
+    },
+    {
+     "w": "there",
+     "start": 0.937,
+     "end": 1.172
+    },
+    {
+     "w": "lost",
+     "start": 1.172,
+     "end": 1.406
+    },
+    {
+     "w": "their",
+     "start": 1.406,
+     "end": 1.641
+    },
+    {
+     "w": "homes",
+     "start": 1.641,
+     "end": 1.875
+    },
+    {
+     "w": "when",
+     "start": 1.875,
+     "end": 2.109
+    },
+    {
+     "w": "the",
+     "start": 2.109,
+     "end": 2.344
+    },
+    {
+     "w": "water",
+     "start": 2.344,
+     "end": 2.578
+    },
+    {
+     "w": "came.",
+     "start": 2.578,
+     "end": 2.812
+    }
+   ]
+  },
+  {
+   "source": "spread",
+   "words": [
+    {
+     "w": "The",
+     "start": 0.0,
+     "end": 0.487
+    },
+    {
+     "w": "bill",
+     "start": 0.487,
+     "end": 0.974
+    },
+    {
+     "w": "ended",
+     "start": 0.974,
+     "end": 1.461
+    },
+    {
+     "w": "at",
+     "start": 1.461,
+     "end": 1.948
+    },
+    {
+     "w": "8,392.45",
+     "start": 1.948,
+     "end": 2.435
+    },
+    {
+     "w": "crore",
+     "start": 2.435,
+     "end": 2.922
+    },
+    {
+     "w": "rupees,",
+     "start": 2.922,
+     "end": 3.409
+    },
+    {
+     "w": "nearly",
+     "start": 3.409,
+     "end": 3.896
+    },
+    {
+     "w": "three",
+     "start": 3.896,
+     "end": 4.383
+    },
+    {
+     "w": "times",
+     "start": 4.383,
+     "end": 4.87
+    },
+    {
+     "w": "the",
+     "start": 4.87,
+     "end": 5.357
+    },
+    {
+     "w": "first",
+     "start": 5.357,
+     "end": 5.845
+    },
+    {
+     "w": "estimate.",
+     "start": 5.845,
+     "end": 6.332
+    }
+   ]
+  },
+  {
+   "source": "spread",
+   "words": [
+    {
+     "w": "He",
+     "start": 0.0,
+     "end": 0.214
+    },
+    {
+     "w": "sat",
+     "start": 0.214,
+     "end": 0.429
+    },
+    {
+     "w": "by",
+     "start": 0.429,
+     "end": 0.643
+    },
+    {
+     "w": "the",
+     "start": 0.643,
+     "end": 0.857
+    },
+    {
+     "w": "river",
+     "start": 0.857,
+     "end": 1.072
+    },
+    {
+     "w": "and",
+     "start": 1.072,
+     "end": 1.286
+    },
+    {
+     "w": "fasted,",
+     "start": 1.286,
+     "end": 1.5
+    },
+    {
+     "w": "and",
+     "start": 1.5,
+     "end": 1.714
+    },
+    {
+     "w": "the",
+     "start": 1.714,
+     "end": 1.929
+    },
+    {
+     "w": "town",
+     "start": 1.929,
+     "end": 2.143
+    },
+    {
+     "w": "he",
+     "start": 2.143,
+     "end": 2.357
+    },
+    {
+     "w": "tried",
+     "start": 2.357,
+     "end": 2.572
+    },
+    {
+     "w": "to",
+     "start": 2.572,
+     "end": 2.786
+    },
+    {
+     "w": "save",
+     "start": 2.786,
+     "end": 3.0
+    },
+    {
+     "w": "is",
+     "start": 3.0,
+     "end": 3.215
+    },
+    {
+     "w": "under",
+     "start": 3.215,
+     "end": 3.429
+    },
+    {
+     "w": "the",
+     "start": 3.429,
+     "end": 3.643
+    },
+    {
+     "w": "water.",
+     "start": 3.643,
+     "end": 3.857
+    }
+   ]
+  }
+ ]
+}
