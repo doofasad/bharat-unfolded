@@ -214,7 +214,11 @@ jobs:
           (cd "$RUNNER_TEMP" && python3 -c "from kokoro import KPipeline; KPipeline(lang_code='a')") \
             || echo "kokoro installed but the model did not warm; a fallback would fetch it at voice time"
 
-      - run: pip install pillow numpy openpyxl
+      - run: pip install pillow numpy openpyxl faster-whisper "av>=12,<19"
+        # The aligner measures caption word times from the voice. It is installed here because the
+        # daily path is what actually posts: an aligner that only the standalone render workflow can
+        # reach leaves every posted episode on an even spread. The av pin is the range whose
+        # av.open still takes the metadata_errors argument faster-whisper passes.
 
       - name: Gate 0 - completed review still matches the script
         # Gate results, not a human approval, select the oldest reviewed script.
