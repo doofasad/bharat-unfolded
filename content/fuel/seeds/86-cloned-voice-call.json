@@ -87,5 +87,15 @@
  "gate_spec_version": "2026-12-31.1",
  "written_at": "2026-12-31T18:10:00+05:30",
  "written_by": "instinct-research",
- "shape": "steps-only"
+ "shape": "steps-only",
+ "counter": {
+  "action": "Hang up, then call the person back on the number already in your phone.",
+  "sources": [],
+  "sourced": false,
+  "note": "No document behind the code word or the call-back; marked unsourced rather than dressed up."
+ },
+ "scam_words": {
+  "phrase": "",
+  "source": ""
+ }
 }

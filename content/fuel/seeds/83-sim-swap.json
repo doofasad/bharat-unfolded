@@ -87,5 +87,16 @@
  "gate_spec_version": "2026-12-31.1",
  "written_at": "2026-12-31T18:10:00+05:30",
  "written_by": "instinct-research",
- "shape": "steps-only"
+ "shape": "steps-only",
+ "counter": {
+  "action": "When the signal dies, call your operator from another phone and block the SIM.",
+  "sources": [
+   "https://gujaratcybercrime.org/Without_OTP_Fraud_Awareness.pdf"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "KYC-updation, unblocking of account / SIM-card",
+  "source": "Reserve Bank of India consumer advisory, 28 Jan 2022"
+ }
 }

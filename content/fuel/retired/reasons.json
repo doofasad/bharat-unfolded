@@ -7,6 +7,13 @@
    "by": "the owner, 31 Dec 2026, relayed through the main agent: 'Archive 65-quebec-bridge. Do not find it a mechanism and do not give it an arc. It only ever passed on a false pair, and a seed that worked by accident has not earned a video.'",
    "reason": "No arc and no steps. The only pair the old code accepted for it was two unrelated dated facts, a 1903 line about an engineer and a 1907 line about the dead being buried. With the pair rule fixed it refuses, and it has no mechanism to fall back on.",
    "do_not": "Do not add a mechanism to it and do not give it an arc to make it pass. If the subject is wanted, it needs a real arc from a human or a real mechanism with sourced steps, and it re-enters as a new seed."
+  },
+  {
+   "slug": "80-golden-hour-after-fraud",
+   "retired_at": "2026-12-31",
+   "by": "the owner, 31 Dec 2026, relayed through the main agent: 'The golden hour is now the closing beat of the other thirteen and its whole content is a checklist, which cannot be drawn as one hand doing one thing. Keep its material as the closing card the other episodes use and take it out of the tank.'",
+   "reason": "Not a subject any more. Its content is a sequence of steps to take after a fraud, which is a checklist and cannot be drawn as one action, and every episode now ends on its own single countermeasure instead.",
+   "keep": "Its material stays as the closing card the other episodes use. Do not delete it."
   }
  ]
 }

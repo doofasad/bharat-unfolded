@@ -87,5 +87,16 @@
  "gate_spec_version": "2026-12-31.1",
  "written_at": "2026-12-31T18:10:00+05:30",
  "written_by": "instinct-research",
- "shape": "steps-only"
+ "shape": "steps-only",
+ "counter": {
+  "action": "Do not tap the link. Open the bank or board's own app and check there.",
+  "sources": [
+   "https://www.hdfcbank.com/content/bbp/repositories/723fb80a-2dde-42a3-9793-7ae1be57c87f/?path=%2FCommon%2FCampaign%2FPDFs%2F2024%2Ffeb%2F26%2FSecure-Banking-Booklet-English.pdf"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "your parcel contains illegal goods",
+  "source": "PIB / MHA digital arrest alert, 14 May 2024"
+ }
 }

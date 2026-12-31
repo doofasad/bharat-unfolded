@@ -87,5 +87,16 @@
  "gate_spec_version": "2026-12-31.1",
  "written_at": "2026-12-31T18:10:00+05:30",
  "written_by": "instinct-research",
- "shape": "steps-only"
+ "shape": "steps-only",
+ "counter": {
+  "action": "Hang up before you share the account number, and do not accept the transfer.",
+  "sources": [
+   "https://rbikehtahai.rbi.org.in/MoneyMule.html"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "",
+  "source": ""
+ }
 }

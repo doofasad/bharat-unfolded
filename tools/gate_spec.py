@@ -293,6 +293,12 @@ def arc_problem(seed, spec=None):
         b_anchor = before.get("subject_anchor") or anchor_of(seed, before)
         a_anchor = after.get("subject_anchor") or anchor_of(seed, after)
         src = "stated"
+    elif str(seed.get("shape") or "") == "steps-only":
+        # A seed that says it is a mechanism is not given an arc. Without this, a steps-only seed whose
+        # facts happen to carry two dates gets a pair derived for it, and on 87 that paired a 2022 RBI
+        # advisory line with a 2026 OLX line and called it a change. The same false pass took 65 and the
+        # retired 80. A stated arc still wins, because a seed that writes one has done the work.
+        return "the seed declares itself a mechanism, so there is no arc to derive", None
     else:
         for f in seed.get("facts") or []:
             pair = split_two_point_claim(f.get("claim", ""), spec)

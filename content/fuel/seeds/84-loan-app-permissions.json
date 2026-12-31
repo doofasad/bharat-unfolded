@@ -87,5 +87,16 @@
  "gate_spec_version": "2026-12-31.1",
  "written_at": "2026-12-31T18:10:00+05:30",
  "written_by": "instinct-research",
- "shape": "steps-only"
+ "shape": "steps-only",
+ "counter": {
+  "action": "Tap Deny on the permissions screen, then uninstall the app.",
+  "sources": [
+   "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12382"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "",
+  "source": ""
+ }
 }
