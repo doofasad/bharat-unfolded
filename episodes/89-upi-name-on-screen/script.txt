@@ -6,3 +6,5 @@ Now it has to be the name on the bank's record.
 And the app has to stop letting anyone edit it.
 So the name on your screen is the one part of the payment the other side cannot write.
 Read it before you type the PIN.
+A name off a QR code was never the bank's.
+And never scan a code to receive money.

@@ -9,7 +9,9 @@
   "Now it has to be the name on the bank's record.",
   "And the app has to stop letting anyone edit it.",
   "So the name on your screen is the one part of the payment the other side cannot write.",
-  "Read it before you type the PIN."
+  "Read it before you type the PIN.",
+  "A name off a QR code was never the bank's.",
+  "And never scan a code to receive money."
  ],
  "target_seconds": 42,
  "voice_factor": 0.92,
@@ -57,7 +59,7 @@
     "role": "explanation",
     "style": "glow_vector",
     "band": "full",
-    "dur": 5.0,
+    "dur": 5.5,
     "label": "He wrote the name",
     "credit": "NPCI OC-101A, 24 April 2025",
     "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
@@ -72,7 +74,7 @@
     "role": "explanation",
     "style": "glow_vector",
     "band": "full",
-    "dur": 4.5,
+    "dur": 5.0,
     "label": "A name before you pay",
     "credit": "NPCI OC-101A, 24 April 2025",
     "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
@@ -108,7 +110,7 @@
     "role": "explanation",
     "style": "glow_vector",
     "band": "full",
-    "dur": 4.5,
+    "dur": 5.0,
     "label": "Or read off a QR code",
     "credit": "NPCI OC-101A, 24 April 2025",
     "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
@@ -126,7 +128,7 @@
     "role": "explanation",
     "style": "glow_vector",
     "band": "full",
-    "dur": 5.0,
+    "dur": 5.5,
     "label": "The bank's record",
     "credit": "NPCI OC-101A, 24 April 2025",
     "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
@@ -144,7 +146,7 @@
     "role": "explanation",
     "style": "glow_vector",
     "band": "full",
-    "dur": 4.5,
+    "dur": 5.0,
     "label": "And nobody can edit it",
     "credit": "NPCI OC-101A, 24 April 2025",
     "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
@@ -186,6 +188,38 @@
     "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
     "name_shown": "SAI TRADERS PVT LTD"
    }
+  },
+  {
+   "card": "A name off a QR code was never the bank's.",
+   "spec": {
+    "mechanism": "name_reveal",
+    "role": "explanation",
+    "style": "glow_vector",
+    "band": "full",
+    "dur": 5.0,
+    "label": "A QR name was never the bank's",
+    "credit": "NPCI OC-101A, 24 April 2025",
+    "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+    "amount": "₹1,200",
+    "typed_name": "Sai Traders",
+    "bank_name": "SAI TRADERS PVT LTD",
+    "rule_date": "30 June 2025",
+    "only": "typed"
+   }
+  },
+  {
+   "card": "And never scan a code to receive money.",
+   "spec": {
+    "mechanism": "pin_pause",
+    "role": "explanation",
+    "style": "glow_vector",
+    "band": "full",
+    "dur": 5.0,
+    "label": "Never scan to receive",
+    "credit": "NPCI OC-101A, 24 April 2025",
+    "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+    "name_shown": "SAI TRADERS PVT LTD"
+   }
   }
  ],
  "accent_words": {
@@ -196,7 +230,9 @@
   "Now it has to be the name on the bank's record.": "RECORD",
   "And the app has to stop letting anyone edit it.": "EDIT",
   "So the name on your screen is the one part of the payment the other side cannot write.": "CANNOT",
-  "Read it before you type the PIN.": "READ"
+  "Read it before you type the PIN.": "READ",
+  "A name off a QR code was never the bank's.": "NEVER",
+  "And never scan a code to receive money.": "RECEIVE"
  },
  "facts_checked": true
 }
