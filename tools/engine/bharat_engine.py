@@ -363,6 +363,13 @@ def drawn_shot(spec, out, dur, cap=None, fps=12, words=None, wav=None, accent=""
     frames = os.path.join(os.path.dirname(out), "dr_" + os.path.basename(out).replace(".mp4", ""))
     os.makedirs(frames, exist_ok=True)
     for i in range(n):
+        if i == 0:
+            # a section break is a one-frame flash to a warm light colour, not a dissolve: it is a hard visual
+            # change, which is what the measured spec found at every section boundary of the channel he named
+            from PIL import Image as _Im
+            _Im.new("RGB", (diagram.W, diagram.H), (244, 236, 222)).save(
+                os.path.join(frames, "f%04d.png" % i))
+            continue
         img = diagram.render(spec, i / float(fps), dur)
         img.convert("RGB").save(os.path.join(frames, "f%04d.png" % i))
     tmp = out + ".tmp.mp4"

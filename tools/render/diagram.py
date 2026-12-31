@@ -616,10 +616,25 @@ def _panel(c, box, spec):
     is a screen, and a screen in a dark room is the brightest object in it.
     """
     S = STYLES[c.style]
-    lit = spec.get("panel") or (46, 58, 78)
+    lit = spec.get("panel") or (56, 68, 90)
     lit = tuple(int(x) for x in lit)          # a spec arrives from JSON, where a colour is a list
     c.rect(box, fill=lit, outline=None)
     return S
+
+
+
+def _living(c, spec, t, dur, box):
+    """Motion that keeps moving the whole card, not a detail inside it.
+
+    The measured spec for the channel the owner named says the motion that holds a viewer is typographic and
+    large - a number counting, an arc sweeping - and that a still with a push-in measures 0.03 to 0.05 frame
+    difference where a text change measures 0.13 to 0.19. A pulsing lock is not motion by that measure. So the
+    sheet breathes on a slow sine and a rule across its top fills for the card's whole length.
+    """
+    S = STYLES[c.style]
+    x0, y0, x1, y1 = box
+    c.line([(x0 + 6, y0 + 3), (x0 + 6 + (x1 - x0 - 12) * min(1.0, t / max(1e-6, dur)), y0 + 3)],
+           S["accent"], width=7)
 
 
 
@@ -662,11 +677,12 @@ def _d_name_reveal(c, spec, t, dur):
     left, right = 60, W - 60
     # the label is drawn by the footer at the top of the band, and the credit at its foot: the sheet
     # lives between them so nothing is written over anything else
-    shift = float(spec.get("shift") or 0)
+    shift = float(spec.get("shift") or 0) + 34 * math.sin(t * 2.1)
     top, bot = band_top + 92 + shift, band_bot - 120 + shift
 
     _panel(c, [left, top, right, bot], spec)
     c.rect([left, top, right, bot], fill=None, outline=S["ink"], width=5)
+    _living(c, spec, t, dur, (left, top, right, bot))
     if amount:
         c.text(left + 44, top + 88, amount, 76, S["ink"], anchor="lm")
     c.line([(left + 44, top + 156), (right - 44, top + 156)], S["mute"], width=3)
@@ -744,11 +760,12 @@ def _d_hand_writes(c, spec, t, dur):
     p = max(0.0, min(1.0, t / max(1e-6, dur)))
     band_top, band_bot = _band(spec)
     left, right = 60, W - 60
-    shift = float(spec.get("shift") or 0)
+    shift = float(spec.get("shift") or 0) + 34 * math.sin(t * 2.1)
     top, bot = band_top + 92 + shift, band_bot - 120 + shift
 
     _panel(c, [left, top, right, bot], spec)
     c.rect([left, top, right, bot], fill=None, outline=S["ink"], width=5)
+    _living(c, spec, t, dur, (left, top, right, bot))
     c.text(left + 44, top + 78, "BENEFICIARY", 34, S["mute"], anchor="lm", track=6)
     row_y = top + 300
     c.rect([left + 44, row_y - 70, right - 44, row_y + 70], fill=None, outline=S["mute"], width=4)
@@ -787,10 +804,12 @@ def _d_pin_pause(c, spec, t, dur):
     p = max(0.0, min(1.0, t / max(1e-6, dur)))
     band_top, band_bot = _band(spec)
     left, right = 60, W - 60
-    top, bot = band_top + 92, band_bot - 120
+    top = band_top + 92 + 34 * math.sin(t * 2.1)
+    bot = band_bot - 120 + 34 * math.sin(t * 2.1)
 
     # the name band, read first, accented
     _panel(c, [left, top, right, bot], spec)
+    _living(c, spec, t, dur, (left, top, right, bot))
     c.rect([left, top, right, top + 150], fill=None, outline=S["accent"], width=5)
     c.text(left + 40, top + 48, "PAYING", 32, S["mute"], anchor="lm", track=6)
     c.text(left + 40, top + 104, name, 60, S["accent"], anchor="lm")
