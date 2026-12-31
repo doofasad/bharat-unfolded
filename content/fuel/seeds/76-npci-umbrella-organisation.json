@@ -1,0 +1,149 @@
+{
+ "slug": "76-npci-umbrella-organisation",
+ "row": {
+  "slug": "76-npci-umbrella-organisation",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "finance",
+  "title": "NPCI: the company that runs UPI and nobody has heard of | Bharat Unfolded #Shorts",
+  "title_main": "NPCI",
+  "title_sub": "Payments umbrella",
+  "angle": "Every UPI payment passes through one not-for-profit company owned by banks, set up in 2008.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "Before 2008 India's retail payments ran on the RBI's own cheque and ECS clearing, with no single umbrella organisation for them.",
+  "change_after": "In December 2008 NPCI was founded as a not-for-profit umbrella organisation with ten promoter banks.",
+  "change_duration": "2008"
+ },
+ "arc": {
+  "before": {
+   "claim": "Before 2008 India's retail payments ran on the RBI's own cheque and ECS clearing, with no single umbrella organisation for them.",
+   "event_year": 2007,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "Reserve Bank of India",
+     "tier": "primary",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?ID=918"
+    },
+    {
+     "publisher": "NPCI",
+     "tier": "secondary",
+     "url": "https://www.npci.org.in/purpose-value"
+    }
+   ]
+  },
+  "after": {
+   "claim": "In December 2008 NPCI was founded as a not-for-profit umbrella organisation with ten promoter banks.",
+   "event_year": 2008,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "Reserve Bank of India",
+     "tier": "primary",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?ID=918"
+    },
+    {
+     "publisher": "NPCI",
+     "tier": "secondary",
+     "url": "https://www.npci.org.in/purpose-value"
+    }
+   ]
+  },
+  "y0": 2007,
+  "y1": 2008,
+  "duration": "2008"
+ },
+ "facts": [
+  {
+   "claim": "NPCI was set up in December 2008 as an umbrella organisation for retail payments",
+   "value": "2008",
+   "unit": "",
+   "short": "",
+   "event_year": 2008,
+   "src1_url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?ID=918",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "was set up in December 2008 as an umbrella organisation for retail payment systems in India",
+   "src1_tier": "primary",
+   "src2_url": "https://www.npci.org.in/purpose-value",
+   "src2_publisher": "NPCI",
+   "src2_quote": "an initiative of Reserve Bank of India (RBI) and Indian Banks",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Its ten promoter banks include SBI, PNB, Canara, Bank of Baroda, Union Bank, Bank of India, ICICI, HDFC, Citibank and HSBC",
+   "value": "10",
+   "unit": " banks",
+   "short": "",
+   "event_year": 2008,
+   "src1_url": "https://www.npci.org.in/purpose-value",
+   "src1_publisher": "NPCI",
+   "src1_quote": "The ten core promoter banks are State Bank of India, Punjab National Bank, Canara Bank",
+   "src1_tier": "secondary",
+   "src2_url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?ID=918",
+   "src2_publisher": "Reserve Bank of India",
+   "src2_quote": "With initial shareholding of ten promoter banks",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "NPCI runs UPI, which carried over 24,162 crore transactions in FY 2025-26",
+   "value": "24162",
+   "unit": " crore",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2257087",
+   "src1_publisher": "Press Information Bureau",
+   "src1_quote": "over 24,162 crore transactions in FY 2025-26",
+   "src1_tier": "primary",
+   "src2_url": "https://www.npci.org.in/product/upi/about-upi",
+   "src2_publisher": "NPCI",
+   "src2_quote": "Immediate money transfer through mobile device 24*7 and 365 days.",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "UPI is one app for accounts at any participating bank, with two-factor authentication",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2022,
+   "src1_url": "https://www.npci.org.in/product/upi/about-upi",
+   "src1_publisher": "NPCI",
+   "src1_quote": "Single mobile application for accessing different bank accounts",
+   "src1_tier": "secondary",
+   "src2_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc2026824968201.pdf",
+   "src2_publisher": "Press Information Bureau",
+   "src2_quote": "on a pilot basis in April 2016 with 21 member banks",
+   "src2_tier": "primary"
+  }
+ ],
+ "steps": [
+  "NPCI is a not-for-profit company owned by banks and promoted by RBI and the IBA.",
+  "It runs the switch every UPI payment crosses.",
+  "Banks connect to NPCI instead of to each other.",
+  "Its owners are banks, which is why it is neither a regulator nor a private app."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "NPCI",
+  "title": "NPCI",
+  "url": "",
+  "resolved_from": "research: primary documents"
+ },
+ "gate_spec_version": "2026-12-24.1",
+ "written_at": "2026-12-31T17:55:00+05:30",
+ "written_by": "instinct-research"
+}

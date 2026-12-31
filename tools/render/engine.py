@@ -116,7 +116,25 @@ _CAM={
     "breathing":      lambda t:(1.06+0.03*math.sin(2*math.pi*t),0.50,0.50),
     "handheld":       lambda t:(1.10,0.50+0.008*math.sin(11*t),0.50+0.008*math.cos(9*t)),
 }
+_TMAP = None
+def _treatment_motion():
+    """The motion map the episode's treatment asks for, read once."""
+    global _TMAP
+    if _TMAP is not None:
+        return _TMAP
+    _TMAP = {}
+    try:
+        import treatment as _TR
+        ep = os.environ.get("BU_EPISODE") or ""
+        if ep:
+            t = _TR.load(_TR.chosen(ep))
+            _TMAP = ((t.get("motion") or {}).get("map") or {})
+    except Exception:
+        _TMAP = {}
+    return _TMAP
+
 def kb_cam(im,t,preset,punch=0.0):
+    preset = _treatment_motion().get(preset, preset)
     z,fx,fy=_CAM.get(preset,_CAM["push_in"])(t)
     z+=punch
     iw,ih=im.size; base=min(iw/W,ih/H); cw,ch=W*base/z,H*base/z

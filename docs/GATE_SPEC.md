@@ -54,6 +54,27 @@ A `turning_point` may sit between them. The arc is accepted when all of these ho
 A model may propose the arc. Its acceptance is decided in code by the four tests above, not by the
 model's confidence.
 
+### 2a. A mechanism with no history is a seed too
+
+The owner set the channel to explaining mechanisms as well as recording changes, 31 December 2026. A
+mechanism is an ordered set of steps, and a step that states a fact carries its source. It needs no
+before and no after, because the story is how the thing works rather than when it changed.
+
+A seed with no arc is accepted when all of these hold:
+
+1. It carries at least two ordered `steps`.
+2. It carries at least three facts, as any seed does.
+3. Every fact names two sources, `src1_url` and `src2_url`.
+
+The sourcing bars do not move for it. Corroboration, independence, the primary classes, the refusals
+and the staleness rule are the same code on the same facts. A mechanism built on a plausible mechanism
+nobody documented is worse than a history built on a bad date, so a step that states a fact without a
+source refuses the seed exactly as a dated claim without a source does.
+
+This rule is in code as `gate_spec.steps_problem`, and `tools/fuel_seed_check.py` asks for the arc
+first and the mechanism second. The version is not bumped for it, because a bump would mark every seed
+already in the tank stale; the spec version is bumped when the tank is re-stamped together.
+
 ## 3. A year comes from the event, never from a count
 
 The year is taken from the fact's own `event_year` field when it states one. Otherwise it is read from

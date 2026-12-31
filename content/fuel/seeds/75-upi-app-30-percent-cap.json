@@ -1,0 +1,134 @@
+{
+ "slug": "75-upi-app-30-percent-cap",
+ "row": {
+  "slug": "75-upi-app-30-percent-cap",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "finance",
+  "title": "No app may take more than 30 per cent of UPI | Bharat Unfolded #Shorts",
+  "title_main": "30% cap",
+  "title_sub": "UPI app share",
+  "angle": "NPCI capped any single app at 30 per cent of UPI's volume from January 2021, so no one app could own the rail.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "In November 2020 UPI was processing about 200 crore transactions a month and any single app could take any share of them.",
+  "change_after": "From 1 January 2021 NPCI allowed no third-party app more than 30 per cent of UPI's transaction volume, measured over the preceding three months.",
+  "change_duration": "2021"
+ },
+ "arc": {
+  "before": {
+   "claim": "In November 2020 UPI was processing about 200 crore transactions a month and any single app could take any share of them.",
+   "event_year": 2020,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "Moneycontrol",
+     "tier": "secondary",
+     "url": "https://www.moneycontrol.com/news/business/npci-impses-30-cap-on-transaction-volumes-of-upi-payment-apps-6073751.html"
+    },
+    {
+     "publisher": "Business Standard",
+     "tier": "secondary",
+     "url": "https://www.business-standard.com/article/economy-policy/npci-puts-cap-on-third-party-apps-share-of-upi-transactions-starting-jan-1-120110501999_1.html"
+    }
+   ]
+  },
+  "after": {
+   "claim": "From 1 January 2021 NPCI allowed no third-party app more than 30 per cent of UPI's transaction volume, measured over the preceding three months.",
+   "event_year": 2021,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "NPCI",
+     "tier": "secondary",
+     "url": "https://www.npci.org.in/uploads/OC_97_Guidelines_for_TPA_Ps_in_UPI_af89092c8a.pdf"
+    },
+    {
+     "publisher": "Business Standard",
+     "tier": "secondary",
+     "url": "https://www.business-standard.com/article/economy-policy/npci-puts-cap-on-third-party-apps-share-of-upi-transactions-starting-jan-1-120110501999_1.html"
+    }
+   ]
+  },
+  "y0": 2020,
+  "y1": 2021,
+  "duration": "2021"
+ },
+ "facts": [
+  {
+   "claim": "NPCI capped each third-party UPI app at 30 per cent of total UPI volume from 1 January 2021",
+   "value": "30",
+   "unit": " per cent",
+   "short": "",
+   "event_year": 2021,
+   "src1_url": "https://www.npci.org.in/uploads/OC_97_Guidelines_for_TPA_Ps_in_UPI_af89092c8a.pdf",
+   "src1_publisher": "NPCI",
+   "src1_quote": "shall not exceed 30% of the overall volume of transactions processed in UPI during the preceding three months",
+   "src1_tier": "secondary",
+   "src2_url": "https://www.business-standard.com/article/economy-policy/npci-puts-cap-on-third-party-apps-share-of-upi-transactions-starting-jan-1-120110501999_1.html",
+   "src2_publisher": "Business Standard",
+   "src2_quote": "cap the share of total number of transaction that a third party application can process at 30 per cent",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The cap is measured on the volume of the preceding three months, on a rolling basis",
+   "value": "3",
+   "unit": " months",
+   "short": "",
+   "event_year": 2020,
+   "src1_url": "https://www.npci.org.in/uploads/OC_97_Guidelines_for_TPA_Ps_in_UPI_af89092c8a.pdf",
+   "src1_publisher": "NPCI",
+   "src1_quote": "during the preceding three months (on a rolling basis)",
+   "src1_tier": "secondary",
+   "src2_url": "https://www.moneycontrol.com/news/business/npci-impses-30-cap-on-transaction-volumes-of-upi-payment-apps-6073751.html",
+   "src2_publisher": "Moneycontrol",
+   "src2_quote": "30 per cent of total volume of transactions processed in UPI",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "UPI was processing about 200 crore transactions a month when the cap was issued",
+   "value": "200",
+   "unit": " crore",
+   "short": "",
+   "event_year": 2020,
+   "src1_url": "https://www.moneycontrol.com/news/business/npci-impses-30-cap-on-transaction-volumes-of-upi-payment-apps-6073751.html",
+   "src1_publisher": "Moneycontrol",
+   "src1_quote": "With UPI reaching 200 crore transactions a month",
+   "src1_tier": "secondary",
+   "src2_url": "https://www.npci.org.in/uploads/OC_97_Guidelines_for_TPA_Ps_in_UPI_af89092c8a.pdf",
+   "src2_publisher": "NPCI",
+   "src2_quote": "In view of the recent growth in UPI transaction volumes",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "A payment app is a TPAP: it rides on a partner bank's UPI licence rather than holding one.",
+  "NPCI counts the volume each app initiates every month.",
+  "That volume is compared with UPI's total over the preceding three months.",
+  "Above 30 per cent, the app has to slow down or its bank answers for it."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "30% cap",
+  "title": "30% cap",
+  "url": "",
+  "resolved_from": "research: primary documents"
+ },
+ "gate_spec_version": "2026-12-24.1",
+ "written_at": "2026-12-31T17:55:00+05:30",
+ "written_by": "instinct-research"
+}

@@ -1,0 +1,149 @@
+{
+ "slug": "71-upi-failed-payment-reversal",
+ "row": {
+  "slug": "71-upi-failed-payment-reversal",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "finance",
+  "title": "If a UPI payment fails, the money comes back by the next day | Bharat Unfolded #Shorts",
+  "title_main": "T+1 reversal",
+  "title_sub": "Failed UPI payments",
+  "angle": "RBI's 2019 rule forces a bank to auto-reverse a failed UPI transfer by the next day and pay ₹100 a day after that.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "Before September 2019 a UPI payment that left the payer's account but never reached the payee had no uniform reversal timeline.",
+  "change_after": "From 20 September 2019 RBI required the beneficiary bank to auto-reverse a failed UPI transfer by T+1 day, and to pay ₹100 a day for every day beyond that.",
+  "change_duration": "2019"
+ },
+ "arc": {
+  "before": {
+   "claim": "Before September 2019 a UPI payment that left the payer's account but never reached the payee had no uniform reversal timeline.",
+   "event_year": 2019,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "Indian Express",
+     "tier": "secondary",
+     "url": "https://indianexpress.com/article/business/banking-and-finance/rbi-failed-transaction-penalty-banks-wallet-upi-atm-transfer-6014684/"
+    },
+    {
+     "publisher": "Mint",
+     "tier": "secondary",
+     "url": "https://www.livemint.com/industry/banking/failed-atm-services-rbi-tightens-norms-for-banks-up-penalties-1568995288501.html"
+    }
+   ]
+  },
+  "after": {
+   "claim": "From 20 September 2019 RBI required the beneficiary bank to auto-reverse a failed UPI transfer by T+1 day, and to pay ₹100 a day for every day beyond that.",
+   "event_year": 2019,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "Reserve Bank of India",
+     "tier": "primary",
+     "url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NT6720092019.pdf"
+    },
+    {
+     "publisher": "Indian Express",
+     "tier": "secondary",
+     "url": "https://indianexpress.com/article/business/banking-and-finance/rbi-failed-transaction-penalty-banks-wallet-upi-atm-transfer-6014684/"
+    }
+   ]
+  },
+  "y0": 2019,
+  "y1": 2019,
+  "duration": "2019"
+ },
+ "facts": [
+  {
+   "claim": "If a UPI transfer debits the payer but cannot credit the payee, the beneficiary bank must auto-reverse by T+1 day",
+   "value": "1",
+   "unit": " day",
+   "short": "",
+   "event_year": 2019,
+   "src1_url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NT6720092019.pdf",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "If unable to credit the beneficiary account, auto reversal (R) by the Beneficiary bank latest on T + 1 day.",
+   "src1_tier": "primary",
+   "src2_url": "https://www.livemint.com/industry/banking/failed-atm-services-rbi-tightens-norms-for-banks-up-penalties-1568995288501.html",
+   "src2_publisher": "Mint",
+   "src2_quote": "The timeline for auto-reversal has been set at between one day after the transaction to five days.",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "For a payment to a merchant where the confirmation never arrives, the bank gets five days",
+   "value": "5",
+   "unit": " days",
+   "short": "",
+   "event_year": 2019,
+   "src1_url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NT6720092019.pdf",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "Account debited but transaction confirmation not received at merchant location",
+   "src1_tier": "primary",
+   "src2_url": "https://indianexpress.com/article/business/banking-and-finance/rbi-failed-transaction-penalty-banks-wallet-upi-atm-transfer-6014684/",
+   "src2_publisher": "Indian Express",
+   "src2_quote": "if the money is not credited within the assigned time frame, a penalty of Rs 100 per day will be paid by the bank",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The compensation is ₹100 for every day of delay beyond the deadline",
+   "value": "100",
+   "unit": "",
+   "short": "",
+   "event_year": 2019,
+   "src1_url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NT6720092019.pdf",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "₹100/- per day if delay is beyond T + 1 day.",
+   "src1_tier": "primary",
+   "src2_url": "https://www.livemint.com/industry/banking/failed-atm-services-rbi-tightens-norms-for-banks-up-penalties-1568995288501.html",
+   "src2_publisher": "Mint",
+   "src2_quote": "Most financial compensations have been set at ₹ 100 per day",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Payment operators had to run an online dispute resolution system for failed transactions by 1 January 2021",
+   "value": "2021",
+   "unit": "",
+   "short": "",
+   "event_year": 2021,
+   "src1_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=11946",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "implement an ODR system for disputes and grievances related to failed transactions in their respective payment systems by January 1, 2021",
+   "src1_tier": "primary",
+   "src2_url": "https://indianexpress.com/article/business/banking-and-finance/rbi-failed-transaction-penalty-banks-wallet-upi-atm-transfer-6014684/",
+   "src2_publisher": "Indian Express",
+   "src2_quote": "The move is expected to benefit users of various payment systems including UPI",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "Your bank debits you and sends the payment to the switch.",
+  "The switch passes it to the payee's bank, which must credit the payee.",
+  "If the payee's bank cannot credit, it must send the money back by the next day.",
+  "Every day beyond that costs the bank ₹100, paid to you without your asking."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "T+1 reversal",
+  "title": "T+1 reversal",
+  "url": "",
+  "resolved_from": "research: primary documents"
+ },
+ "gate_spec_version": "2026-12-24.1",
+ "written_at": "2026-12-31T17:55:00+05:30",
+ "written_by": "instinct-research"
+}

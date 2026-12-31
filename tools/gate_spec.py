@@ -318,14 +318,24 @@ def arc_problem(seed, spec=None):
         # and not a change over time. A pair has to be about the same thing and show a state change
         # between its ends; when no pair does, the seed has no arc and says so rather than inventing one.
         subject_words = _content_words("%s %s" % (seed.get("title_main") or "", seed.get("slug") or ""))
+        # With exactly two dated facts there is no pair to choose between, so the shared-subject test has
+        # nothing to decide and would only refuse a real arc whose ends do not repeat the subject's own
+        # words: 09-broad-street-pump runs "the outbreak began in August 1854" to "the handle was removed
+        # on 8 September 1854 and cases fell". The state change still has to be there.
+        only_pair = len(dated) == 2
         best = None
         for i in range(len(dated)):
             for j in range(i + 1, len(dated)):
                 by, bf, bh = dated[i]
                 ay, af, ah = dated[j]
-                if ay <= by:
+                # Same-year pairs are real arcs when the ends carry month and day: 31 August to
+                # 8 September 1854 is the seed that proves it. Compare the best date, not the year.
+                b_d = date_of(bf.get("claim", ""), bf.get("event_year"), bf.get("unit", "")) or (by, 0, 0)
+                a_d = date_of(af.get("claim", ""), af.get("event_year"), af.get("unit", "")) or (ay, 0, 0)
+                if a_d <= b_d:
                     continue
-                if not shares_subject(bf.get("claim", ""), af.get("claim", ""), subject_words):
+                if not only_pair and not shares_subject(bf.get("claim", ""), af.get("claim", ""),
+                                                        subject_words):
                     continue
                 ok, why = state_change(bf.get("claim", ""), af.get("claim", ""), spec)
                 if not ok:
@@ -359,6 +369,30 @@ def arc_problem(seed, spec=None):
     return "", {"before": before.get("claim", ""), "after": after.get("claim", ""),
                 "before_year": b_year, "after_year": a_year, "how": "%s/%s" % (b_how, a_how),
                 "source": src, "why": why}
+
+
+def steps_problem(seed, spec=None):
+    """('', shape) when the seed is a mechanism explainer, else (reason, None).
+
+    Owner, 31 December 2026: the channel explains a mechanism as well as a dated change. A mechanism is
+    an ordered set of steps, and a step that states a fact carries its source. It needs no before and no
+    after, because the story is how the thing works rather than when it changed. Nothing about sourcing
+    moves: the same facts, the same two sources per fact, the same refusals. This only says that a seed
+    with no dated change is still a seed when it carries a mechanism.
+    """
+    steps = seed.get("steps") or []
+    if isinstance(steps, str):
+        steps = [steps]
+    steps = [str(x).strip() for x in steps if str(x).strip()]
+    if len(steps) < 2:
+        return "no mechanism either: %d ordered step(s)" % len(steps), None
+    facts = seed.get("facts") or []
+    if len(facts) < 3:
+        return "needs at least three facts, has %d" % len(facts), None
+    for i, f in enumerate(facts):
+        if not (str(f.get("src1_url") or "").strip() and str(f.get("src2_url") or "").strip()):
+            return "fact %d carries fewer than two sources" % (i + 1), None
+    return "", {"kind": "mechanism", "steps": steps, "facts": len(facts)}
 
 
 def stale(seed, spec=None):

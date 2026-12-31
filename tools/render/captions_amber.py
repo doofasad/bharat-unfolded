@@ -139,7 +139,8 @@ def lines_from_words(words, max_words=5, max_chars=24):
     return [l for l in out if l]
 
 
-def build_ass(lines, path, w=1080, h=1920, fontsize=72, margin_v=755):
+def build_ass(lines, path, w=1080, h=1920, fontsize=72, margin_v=755,
+              spacing=0, primary="&H00FFFFFF", outline=6, caps=False, accent=None):
     # 755 puts a 72px caption line inside the channel's caption band (y 1000 to 1165), which is
     # clear of the Shorts buttons and title in the bottom 220 pixels of the frame.
     head = f"""[Script Info]
@@ -151,7 +152,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,DejaVu Sans,{fontsize},{WHITE},&H000000FF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,2,60,60,{margin_v},1
+Style: Cap,DejaVu Sans,{fontsize},{primary},&H000000FF,&H00000000,&H64000000,1,0,0,0,100,100,{spacing},0,1,{outline},0,2,60,60,{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -165,7 +166,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             parts = []
             for j, other in enumerate(line):
                 txt = other["text"].replace("{", "(").replace("}", ")")
-                parts.append(f"{{\\c{AMBER}}}{txt}{{\\c{WHITE}}}" if j == i else txt)
+                if caps:
+                    txt = txt.upper()
+                accent = AMBER if accent is None else accent
+                parts.append(f"{{\\c{accent}}}{txt}{{\\c{primary}}}" if j == i else txt)
             ev.append(f"Dialogue: 0,{ts(wd['start'])},{ts(wd['end'])},Cap,,0,0,0,,{' '.join(parts)}")
     open(path, "w", encoding="utf-8").write(head + "\n".join(ev) + "\n")
 
@@ -249,6 +253,21 @@ if __name__ == "__main__":
     json.dump(words, open(a.out + ".words.json", "w"), indent=1)
     lines = lines_from_words(words, a.max_words, 24)
     ass = a.out + ".ass"
-    build_ass(lines, ass)
+    # The treatment the episode records decides the type: size, tracking, case, colour and outline.
+    # Owner, 31 Dec 2026. Without a record the channel's own look is used, so nothing changes for an
+    # episode that has not chosen one.
+    cap = {}
+    try:
+        import treatment as _TR
+        cap = (_TR.load(_TR.chosen(os.path.dirname(os.path.abspath(a.picture)))) or {}).get("caption") or {}
+    except Exception as exc:                       # a missing library must never cost a caption
+        print("captions: no treatment (%s); the channel's own look" % type(exc).__name__)
+    build_ass(lines, ass,
+              fontsize=int(cap.get("fontsize") or 72),
+              spacing=float(cap.get("spacing") or 0),
+              caps=bool(cap.get("caps")),
+              primary=cap.get("primary") or "&H00FFFFFF",
+              accent=cap.get("accent") or None,
+              outline=int(cap.get("outline") or 6))
     render(a.picture, ass, a.out, a.scrim)
     print(f"{len(words)} words, {len(lines)} caption lines -> {a.out}")

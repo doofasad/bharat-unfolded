@@ -1,0 +1,65 @@
+{
+ "_note": "Named treatments, 31 Dec 2026. Each is a parameter set the renderer already controls, derived from the conventions the owner's reference sites actually use: one display face, letter-spaced caps for labels, the subject withheld then named, type landing on a beat rather than fading, motion that settles, a display face against a plain one. Style is not copyrightable and assets are; nothing here is fetched or traced from those sites. An episode picks one and records which.",
+ "treatments": [
+  {
+   "id": "amber",
+   "name": "Amber band",
+   "why": "what the channel renders today: 72px sentence case, the word carrying the number in amber, white type with a black outline, motion as cut",
+   "caption": {
+    "fontsize": 72,
+    "spacing": 0,
+    "caps": false,
+    "primary": "&H00FFFFFF",
+    "outline": 6,
+    "accent": "&H0000BFFF"
+   },
+   "motion": {}
+  },
+  {
+   "id": "restrained",
+   "name": "Restrained set",
+   "why": "one display face, letter-spaced caps, no amber at all, type that lands on the beat and holds, motion that settles instead of sliding",
+   "caption": {
+    "fontsize": 58,
+    "spacing": 3.5,
+    "caps": true,
+    "primary": "&H00F2EFE9",
+    "outline": 4,
+    "accent": "&H00F2EFE9"
+   },
+   "motion": {
+    "map": {
+     "whip_pan_left": "snap_and_settle",
+     "whip_pan_right": "snap_and_settle",
+     "tilt_up": "push_in",
+     "tilt_down": "push_in",
+     "crash_zoom": "push_in",
+     "drift_out": "pull_back",
+     "step_zoom": "snap_and_settle"
+    }
+   }
+  },
+  {
+   "id": "label",
+   "name": "Label and hold",
+   "why": "the label convention: small letter-spaced caps set like a caption strip, the subject named once and left alone, almost no movement",
+   "caption": {
+    "fontsize": 46,
+    "spacing": 6.0,
+    "caps": true,
+    "primary": "&H00FFFFFF",
+    "outline": 3,
+    "accent": "&H00FFFFFF"
+   },
+   "motion": {
+    "map": {
+     "whip_pan_left": "slow_creep",
+     "whip_pan_right": "slow_creep",
+     "tilt_up": "slow_push",
+     "tilt_down": "slow_push",
+     "crash_zoom": "slow_push"
+    }
+   }
+  }
+ ]
+}
