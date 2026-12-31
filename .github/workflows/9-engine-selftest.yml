@@ -43,6 +43,11 @@ jobs:
         # 30 Dec 2026: the path that posts every day was missing the caption burn, the caption check,
         # the language gate and the names gate, and nothing compared the two. This is that comparison.
         run: python3 tools/path_parity.py
+
+      # The spec's own tests were not run by any workflow, so a change that refused a real eight-day arc
+      # sat green for a week. They run here now.
+      - name: Gate spec selftest
+        run: python3 tools/gate_spec_selftest.py
       - name: Prove the phrase well refuses songs, drops spent phrases and prefers questions
         run: python3 tools/phrase_well.py --selftest
       - name: Prove the channel's shape is a question with a surprising answer

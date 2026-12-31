@@ -318,14 +318,24 @@ def arc_problem(seed, spec=None):
         # and not a change over time. A pair has to be about the same thing and show a state change
         # between its ends; when no pair does, the seed has no arc and says so rather than inventing one.
         subject_words = _content_words("%s %s" % (seed.get("title_main") or "", seed.get("slug") or ""))
+        # With exactly two dated facts there is no pair to choose between, so the shared-subject test has
+        # nothing to decide and would only refuse a real arc whose ends do not repeat the subject's own
+        # words: 09-broad-street-pump runs "the outbreak began in August 1854" to "the handle was removed
+        # on 8 September 1854 and cases fell". The state change still has to be there.
+        only_pair = len(dated) == 2
         best = None
         for i in range(len(dated)):
             for j in range(i + 1, len(dated)):
                 by, bf, bh = dated[i]
                 ay, af, ah = dated[j]
-                if ay <= by:
+                # Same-year pairs are real arcs when the ends carry month and day: 31 August to
+                # 8 September 1854 is the seed that proves it. Compare the best date, not the year.
+                b_d = date_of(bf.get("claim", ""), bf.get("event_year"), bf.get("unit", "")) or (by, 0, 0)
+                a_d = date_of(af.get("claim", ""), af.get("event_year"), af.get("unit", "")) or (ay, 0, 0)
+                if a_d <= b_d:
                     continue
-                if not shares_subject(bf.get("claim", ""), af.get("claim", ""), subject_words):
+                if not only_pair and not shares_subject(bf.get("claim", ""), af.get("claim", ""),
+                                                        subject_words):
                     continue
                 ok, why = state_change(bf.get("claim", ""), af.get("claim", ""), spec)
                 if not ok:
