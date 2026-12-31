@@ -682,6 +682,12 @@ def _d_name_reveal(c, spec, t, dur):
         # the opening card arrives: the sheet rises into frame over the first second, so the first second of the
         # episode is a large movement rather than a still with a caret in it
         shift += 420 * (1.0 - _out(min(1.0, t / 1.2)))
+    if spec.get("outro"):
+        # and the last card leaves the same way, so the final frame is the first frame and the Short loops
+        shift += 420 * _out(min(1.0, max(0.0, (t - (dur - 0.9)) / 0.9)))
+    # one large change in the middle of every card, so no card is a single visual held for three seconds
+    if p >= 0.5:
+        shift -= 130 * _out(min(1.0, (p - 0.5) / 0.12))
     top, bot = band_top + 92 + shift, band_bot - 120 + shift
 
     _panel(c, [left, top, right, bot], spec)
