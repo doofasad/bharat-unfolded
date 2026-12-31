@@ -393,4 +393,45 @@
     "primary_source": "UK Department of Transport, Report of Court No. 8074, Formal Investigation: MV Herald of Free Enterprise (September 1987), https://assets.publishing.service.gov.uk/media/54c1704ce5274a15b6000025/FormalInvestigation_HeraldofFreeEnterprise-MSA1894.pdf",
     "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
   }
+,
+  {
+    "slug": "american-airlines-flight-191-pylon-forklift-1979",
+    "subject": "American Airlines Flight 191 crash, Chicago O'Hare, 25 May 1979",
+    "cause": "American Airlines' maintenance procedure removed the DC-10's No. 1 engine and pylon assembly as a single unit supported by a forklift; during the 29-30 March 1979 maintenance at Tulsa, improper forklift handling damaged the pylon's aft bulkhead flange, weakening the structure that later failed on takeoff.",
+    "consequence": "On takeoff on 25 May 1979 the No. 1 engine and pylon separated, the left outboard leading-edge slats retracted asymmetrically, and the aircraft rolled and crashed at Chicago O'Hare; 271 people aboard and 2 on the ground were killed, and 2 on the ground were injured.",
+    "cause_year": 1979,
+    "consequence_year": 1979,
+    "primary_source": "National Transportation Safety Board, Aircraft Accident Report NTSB-AAR-79-17, American Airlines Flight 191 (21 December 1979), https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR7917.pdf",
+    "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
+  },
+  {
+    "slug": "swissair-flight-111-insulation-arc-fire-1998",
+    "subject": "Swissair Flight 111 crash off Peggy's Cove, Nova Scotia, 2 September 1998",
+    "cause": "An electrical arcing event above the cockpit ceiling ignited the flammable metallized polyethylene terephthalate (MPET) cover material on nearby thermal-acoustic insulation blankets; the Board determined the fire most likely started from such an arcing event, and aircraft certification standards had allowed materials that could be ignited and sustain or propagate fire.",
+    "consequence": "The fire spread and intensified rapidly, degrading aircraft systems and the cockpit environment until the MD-11 lost control and crashed into the water off Peggy's Cove; all 229 people aboard (215 passengers and 14 crew) were killed.",
+    "cause_year": 1998,
+    "consequence_year": 1998,
+    "primary_source": "Transportation Safety Board of Canada, Aviation Investigation Report A98H0003, In-Flight Fire Leading to Collision with Water, Swissair Flight 111 (27 March 2003), https://www.tsb.gc.ca/eng/rapports-reports/aviation/1998/a98h0003/a98h0003.html",
+    "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
+  },
+  {
+    "slug": "valujet-flight-592-oxygen-generators-1996",
+    "subject": "ValuJet Flight 592 crash, Everglades near Miami, 11 May 1996",
+    "cause": "SabreTech improperly prepared, packaged and identified unexpended chemical oxygen generators and presented them to ValuJet for carriage as cargo; safety caps were not installed over the percussion caps and retaining-pin lanyards were not secured, so one or more generators actuated in the Class D cargo compartment.",
+    "consequence": "The resulting cargo-compartment fire forced the DC-9 down about ten minutes after takeoff from Miami; it crashed into the Everglades, killing all 110 people aboard (2 pilots, 3 flight attendants and 105 passengers).",
+    "cause_year": 1996,
+    "consequence_year": 1996,
+    "primary_source": "National Transportation Safety Board, Aircraft Accident Report NTSB/AAR-97/06, ValuJet Flight 592 (19 August 1997), https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR9706.pdf",
+    "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
+  },
+  {
+    "slug": "helios-flight-522-pressurization-manual-mode-2005",
+    "subject": "Helios Airways Flight 522 crash at Grammatiko, Greece, 14 August 2005",
+    "cause": "The Boeing 737's cabin pressurization mode selector was left in the MAN (manual) position after a cabin-pressure leak test and was not returned to AUTO; the flight crew did not recognize the incorrect selector position during preflight or the before-start and after-takeoff checklists.",
+    "consequence": "Unrecognized cabin-altitude warnings were followed by crew incapacitation from hypoxia; the aircraft flew on under autopilot until fuel exhaustion and crashed near Grammatiko, fatally injuring all 121 people aboard (115 passengers and 6 crew).",
+    "cause_year": 2005,
+    "consequence_year": 2005,
+    "primary_source": "Hellenic Air Accident Investigation and Aviation Safety Board, Aircraft Accident Report 11/2006, Helios Airways Flight HCY522 (4 October 2006), https://aaiasb.eu/reports/522/aaiasb-11-2006-final-report-english-language.pdf",
+    "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
+  }
 ]
