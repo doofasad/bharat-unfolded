@@ -54,6 +54,8 @@ def attempt(ep, motion, self_test_fail=False):
     """One full pass: plan, render every story scene, overlays, gates, build. Returns failing gate."""
     env = dict(os.environ)
     env["BU_MOTION_INSERTS"] = "1" if motion else "0"
+    env["BU_EPISODE"] = ep
+    env["BU_TREATMENT"] = os.environ.get("BU_TREATMENT", "")
     py = sys.executable or "python3"
 
     if _run([py, "tools/visual_director.py", ep], env, "plan", capture=True) != 0:

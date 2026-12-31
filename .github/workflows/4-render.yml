@@ -3,9 +3,13 @@ on:
   workflow_dispatch:
     inputs:
       episode: {description: "Episode folder", default: "01-chenab-bridge"}
+      treatment: {description: "Treatment id from content/treatments.json, blank = the episode's recorded one", default: ""}
 jobs:
   render:
     runs-on: ubuntu-latest
+    env:
+      BU_TREATMENT: ${{ inputs.treatment }}
+      BU_EPISODE: episodes/${{ inputs.episode }}
     permissions: {contents: write}
     steps:
       - uses: actions/checkout@v4
