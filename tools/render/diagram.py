@@ -678,6 +678,10 @@ def _d_name_reveal(c, spec, t, dur):
     # the label is drawn by the footer at the top of the band, and the credit at its foot: the sheet
     # lives between them so nothing is written over anything else
     shift = float(spec.get("shift") or 0) + 34 * math.sin(t * 2.1)
+    if spec.get("intro"):
+        # the opening card arrives: the sheet rises into frame over the first second, so the first second of the
+        # episode is a large movement rather than a still with a caret in it
+        shift += 420 * (1.0 - _out(min(1.0, t / 1.2)))
     top, bot = band_top + 92 + shift, band_bot - 120 + shift
 
     _panel(c, [left, top, right, bot], spec)
@@ -761,6 +765,8 @@ def _d_hand_writes(c, spec, t, dur):
     band_top, band_bot = _band(spec)
     left, right = 60, W - 60
     shift = float(spec.get("shift") or 0) + 34 * math.sin(t * 2.1)
+    if spec.get("intro"):
+        shift += 420 * (1.0 - _out(min(1.0, t / 1.2)))
     top, bot = band_top + 92 + shift, band_bot - 120 + shift
 
     _panel(c, [left, top, right, bot], spec)
@@ -804,8 +810,9 @@ def _d_pin_pause(c, spec, t, dur):
     p = max(0.0, min(1.0, t / max(1e-6, dur)))
     band_top, band_bot = _band(spec)
     left, right = 60, W - 60
-    top = band_top + 92 + 34 * math.sin(t * 2.1)
-    bot = band_bot - 120 + 34 * math.sin(t * 2.1)
+    intro = 420 * (1.0 - _out(min(1.0, t / 1.2))) if spec.get("intro") else 0.0
+    top = band_top + 92 + 34 * math.sin(t * 2.1) + intro
+    bot = band_bot - 120 + 34 * math.sin(t * 2.1) + intro
 
     # the name band, read first, accented
     _panel(c, [left, top, right, bot], spec)
