@@ -630,8 +630,9 @@ def squeeze_name(s):
 def _d_name_reveal(c, spec, t, dur):
     """A payment sheet: the payee's own name for the account, struck out, and the bank's record in.
 
-    The point of the card is the difference between the two lines, so the two names are the only
-    heavy type on it. Nothing else is allowed to compete with them.
+    The difference between the two names is the beat, so they are the only heavy type on the card and
+    they sit above the caption band, where a phone actually looks. The sheet fills the frame: a card
+    that occupies a third of it reads as a slide, not as a screen the viewer is holding.
     """
     S = STYLES[c.style]
     typed = str(spec.get("typed_name") or "")
@@ -639,52 +640,48 @@ def _d_name_reveal(c, spec, t, dur):
     rule = str(spec.get("rule_date") or "")
     amount = str(spec.get("amount") or "")
     p = max(0.0, min(1.0, t / max(1e-6, dur)))
-    top, bot = CARD_TOP + 8, CARD_BOT - 8
-    left, right = 90, W - 90
+    band_top, band_bot = _band(spec)
+    left, right = 60, W - 60
+    # the label is drawn by the footer at the top of the band, and the credit at its foot: the sheet
+    # lives between them so nothing is written over anything else
+    top, bot = band_top + 92, band_bot - 120
 
-    # the sheet
-    c.rect([left, top, right, bot], fill=None, outline=S["ink"], width=4)
+    c.rect([left, top, right, bot], fill=None, outline=S["ink"], width=5)
     if amount:
-        c.text(left + 34, top + 52, amount, 52, S["ink"], anchor="lm")
-    c.line([(left + 34, top + 104), (right - 34, top + 104)], S["mute"], width=2)
-    c.text(left + 34, top + 148, "BENEFICIARY", 30, S["mute"], anchor="lm", track=5)
+        c.text(left + 44, top + 88, amount, 76, S["ink"], anchor="lm")
+    c.line([(left + 44, top + 156), (right - 44, top + 156)], S["mute"], width=3)
+    c.text(left + 44, top + 214, "BENEFICIARY", 34, S["mute"], anchor="lm", track=6)
 
-    # the payee's own words, typed on as the card opens
-    row_y = top + 232
-    c.rect([left + 34, row_y - 46, right - 34, row_y + 46], fill=None, outline=S["mute"], width=3)
+    row_y = top + 330
+    c.rect([left + 44, row_y - 64, right - 44, row_y + 64], fill=None, outline=S["mute"], width=4)
     show = typed[:max(1, int(len(typed) * min(1.0, p / 0.42)))] if p < 0.42 else typed
-    c.text(left + 56, row_y, show, 50, S["ink"], anchor="lm")
+    c.text(left + 76, row_y, show, 72, S["ink"], anchor="lm")
     if p < 0.42:
-        wdt = c.measure(show, 50)
-        cx = left + 56 + wdt + 6
-        c.line([(cx, row_y - 30), (cx, row_y + 30)], S["accent"], width=5)
-    c.text(left + 56, row_y + 76, "typed by the payee, or read off a QR code", 32, S["mute"], anchor="lm")
+        cx = left + 76 + c.measure(show, 72) + 8
+        c.line([(cx, row_y - 46), (cx, row_y + 46)], S["accent"], width=6)
+    c.text(left + 76, row_y + 106, "typed by the payee, or read off a QR code", 38, S["mute"], anchor="lm")
 
-    # it goes: struck through, and the strike is the only accent on the upper half
     if p >= 0.42:
-        w = c.measure(typed, 50)
+        w = c.measure(typed, 72)
         grow = min(1.0, (p - 0.42) / 0.14)
-        c.line([(left + 50, row_y), (left + 50 + (w + 12) * grow, row_y)], S["accent"], width=7)
+        c.line([(left + 68, row_y), (left + 68 + (w + 16) * grow, row_y)], S["accent"], width=10)
 
-    # the bank's record, in from the left, once the strike has landed
     if p >= 0.60:
         k = min(1.0, (p - 0.60) / 0.20)
-        off = int(70 * (1.0 - _out(k)))
-        by = row_y + 200
-        c.text(left + 56, by - 46, "BANK RECORD", 30, S["accent"], anchor="lm", track=5)
-        c.text(left + 56 + off, by, bank, 54, S["ink"], anchor="lm")
+        off = int(80 * (1.0 - _out(k)))
+        by = row_y + 330
+        c.text(left + 76, by - 68, "BANK RECORD", 34, S["accent"], anchor="lm", track=6)
+        c.text(left + 76 + off, by, bank, 78, S["ink"], anchor="lm")
         if k > 0.6:
-            # a lock: the name is not editable, and that is the rule
-            lx, ly = right - 96, by
-            c.rect([lx - 24, ly - 26, lx + 24, ly + 22], fill=None, outline=S["ink"], width=4)
-            c.line([(lx - 14, ly - 26), (lx - 14, ly - 40), (lx + 14, ly - 40), (lx + 14, ly - 26)],
-                   S["ink"], width=4)
+            lx, ly = right - 60, by - 68
+            c.rect([lx - 30, ly - 34, lx + 30, ly + 28], fill=None, outline=S["ink"], width=5)
+            c.line([(lx - 18, ly - 34), (lx - 18, ly - 52), (lx + 18, ly - 52), (lx + 18, ly - 34)],
+                   S["ink"], width=5)
 
-    # the rule, and the date it took effect
     if p >= 0.74:
-        c.line([(left + 34, bot - 96), (right - 34, bot - 96)], S["mute"], width=2)
-        c.text(left + 34, bot - 52, "From %s" % rule, 34, S["accent"], anchor="lm")
-        c.text(right - 34, bot - 52, "not editable", 32, S["mute"], anchor="rm")
+        c.line([(left + 44, bot - 150), (right - 44, bot - 150)], S["mute"], width=3)
+        c.text(left + 44, bot - 92, "From %s" % rule, 44, S["accent"], anchor="lm")
+        c.text(right - 44, bot - 92, "not editable", 40, S["mute"], anchor="rm")
 
 
 MECHANISMS = {
@@ -755,10 +752,29 @@ def _padded(c, x, y, s, size, colour):
     c.text(x, y, s, size, colour)
 
 
+FULL_BAND = (170, 1500)
+
+
+def _band(spec):
+    """Where a card may draw. 'full' fills the vertical frame.
+
+    The owner, 31 Dec 2026, looking at the first fraud card on a phone: the card sat in the top third of
+    1080x1920 with two thirds of black under it, and the two names that are the whole point needed
+    squinting at. A card that says 'band': 'full' draws from 170 to 1500, which fills the frame and stays
+    clear of the label above and the credit line at the foot. The older cards keep the band they were
+    composed for until they are re-composed one at a time.
+    """
+    if str(spec.get("band") or "") == "full":
+        return FULL_BAND
+    return (CONTENT_TOP, CONTENT_BOT)
+
+
+
 def _footer(c, spec):
     """The label above and the credit below, drawn once for every card rather than per mechanism."""
     S = STYLES[c.style]
     u = getattr(c, "u", 1)
+    band_top, band_bot = _band(spec)
     label = str(spec.get("label") or "")
     # The label wraps before it shrinks: three of the seven mechanisms were drawing a sentence that
     # ran off the right edge at the smallest size, and half a label is worse than two short lines.
@@ -770,12 +786,12 @@ def _footer(c, spec):
     if len(lines) > 1:
         size = min(size, 46)
         lines = _wrap(c, label, size, (W - 200) * u)[:2]
-        c.rect([60, CONTENT_TOP - 34, W - 60, CONTENT_TOP + 74], fill=S["ground"], outline=None)
+        c.rect([60, band_top - 34, W - 60, band_top + 74], fill=S["ground"], outline=None)
         for k, ln in enumerate(lines):
-            c.text(100, CONTENT_TOP + 4 + k * 46, ln, size, S["ink"], anchor="lm")
+            c.text(100, band_top + 4 + k * 46, ln, size, S["ink"], anchor="lm")
     else:
-        c.rect([60, CONTENT_TOP + 2, W - 60, CONTENT_TOP + 66], fill=S["ground"], outline=None)
-        c.text(100, CONTENT_TOP + 30, lines[0], size, S["ink"], anchor="lm")
+        c.rect([60, band_top + 2, W - 60, band_top + 66], fill=S["ground"], outline=None)
+        c.text(100, band_top + 30, lines[0], size, S["ink"], anchor="lm")
     credit = "Illustration, not a photograph \u00b7 " + str(spec.get("credit") or "")
     maxw = (W - 200) * u
     words, line, lines = credit.split(), "", []
@@ -789,8 +805,8 @@ def _footer(c, spec):
         lines.append(line)
     # the credit sits on its own strip: the mechanisms were drawn to fill the frame before the footer
     # existed, and their own bottom labels ran straight through the licence line
-    strip_top = CONTENT_BOT - 96
-    c.rect([60, strip_top, W - 60, CONTENT_BOT - 6], fill=S["ground"], outline=None)
+    strip_top = band_bot - 96
+    c.rect([60, strip_top, W - 60, band_bot - 6], fill=S["ground"], outline=None)
     for k, ln in enumerate(lines[:2]):
         c.text(100, strip_top + 18 + k * 34, ln, 28, S["mute"], anchor="lm")
 
