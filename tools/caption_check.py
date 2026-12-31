@@ -23,6 +23,11 @@ def cards_for(d, name="script.json"):
     if not os.path.exists(path):
         return None
     lines = json.load(open(path, encoding="utf-8"))
+    if isinstance(lines, dict):
+        # An episode.json is a dict, not a list of lines. Measuring it as a list raised KeyError: 0 on
+        # 89's first build, which stopped the render before it started. Measure the cards the renderer
+        # will actually draw, drawn beats included.
+        return E.cards_for_episode(lines)
     if lines and isinstance(lines[0], dict):
         lines = [x.get("text", "") for x in lines]
     return E.cards_from_script(lines)
