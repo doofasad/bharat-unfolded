@@ -353,6 +353,11 @@ def cards_for_episode(episode):
 
 def drawn_shot(spec, out, dur, cap=None, fps=12, words=None, wav=None, accent=""):
     """Render one drawn card as a shot: every frame comes from diagram.render, not from a photograph."""
+    # tools/render is not on the path when the engine runs as a script, and the drawn-beat library lives
+    # there. A bare `import diagram` was a ModuleNotFoundError on the runner, after every gate had passed.
+    render_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "render")
+    if render_dir not in sys.path:
+        sys.path.insert(0, render_dir)
     import diagram
     n = max(2, int(round(dur * fps)))
     frames = os.path.join(os.path.dirname(out), "dr_" + os.path.basename(out).replace(".mp4", ""))
