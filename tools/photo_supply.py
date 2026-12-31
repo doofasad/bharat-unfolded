@@ -42,11 +42,17 @@ def sheet(slug=None):
     return out
 
 
-def assess(rows):
-    """(clears, problems, flags) for one story's photograph set."""
+def assess(rows, need=None):
+    """(clears, problems, flags) for one story's photograph set.
+
+    need=0 is for the explainer shape: its beats are drawn, real photography is optional support, and
+    the owner's rule is that its absence is not a blocker. The licence check still runs on whatever
+    photographs are there, because optional is not unlicensed.
+    """
     problems, flags = [], []
-    if len(rows) < MIN_PHOTOS:
-        problems.append("needs at least %d photographs, has %d" % (MIN_PHOTOS, len(rows)))
+    need = MIN_PHOTOS if need is None else need
+    if len(rows) < need:
+        problems.append("needs at least %d photographs, has %d" % (need, len(rows)))
     share = []
     for r in rows:
         why = licence_policy.record_reason(r)

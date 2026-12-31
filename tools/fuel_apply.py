@@ -196,9 +196,20 @@ def apply_seed(root, seed, do_preflight=True):
         dropped = [f for f in seed["facts"] if not fact_sources_ok(f)]
         for f in kept:
             _append_csv(os.path.join(SEEDS, "facts.csv"), dict(f, slug=seed["slug"]))
-        for p in seed["photos"]:
+        # An explainer ships with no photographs on purpose: its beats are drawn, and the owner's rule is
+        # that real photography is optional support for that shape, not a gate. A seed that carries no
+        # photos row therefore appends nothing here rather than failing the whole apply.
+        for p in (seed.get("photos") or []):
             _append_csv(os.path.join(SEEDS, "photos.csv"), dict(p, slug=seed["slug"]))
-        _append_csv(REGISTER, seed["register"])
+        if seed.get("register"):
+            _append_csv(REGISTER, seed["register"])
+        # The shape travels with the slug, so the compile gate can ask what kind of seed this is
+        # without guessing from its fields.
+        if seed.get("shape"):
+            path = os.path.join(SEEDS, "shape.csv")
+            if not os.path.exists(path):
+                open(path, "w", encoding="utf-8").write("slug,shape\n")
+            _append_csv(path, {"slug": seed["slug"], "shape": seed["shape"]})
         q["episodes"].append({"dir": "episodes/" + seed["slug"], "title": seed["row"]["title"],
                               "status": "proposed", "stages": {"proposed": seed["written_at"][:10]}})
         episode_state.save(q)

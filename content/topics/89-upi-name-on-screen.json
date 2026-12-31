@@ -1,0 +1,76 @@
+{
+ "slug": "89-upi-name-on-screen",
+ "title": "The name on the screen is the bank's record now | Bharat Unfolded #Shorts",
+ "title_main": "Beneficiary name",
+ "title_sub": "Fraud fix",
+ "angle": "Since 30 June 2025 a UPI app must show the name the bank holds for the account, not the name the payee chose.",
+ "change_over_time": {
+  "before": "",
+  "after": "",
+  "duration": ""
+ },
+ "stamp": "",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "From 30 June 2025 UPI apps must show only the beneficiary's bank-recorded name before a payment",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+     "publisher": "NPCI",
+     "quote": "UPI applications shall ensure that only the ultimate beneficiary"
+    },
+    {
+     "url": "https://m.economictimes.com/wealth/spend/less-upi-frauds-now-thanks-to-this-new-feature-you-will-know-exactly-whom-you-are-making-upi-payment-to/amp_articleshow/120698374.cms",
+     "publisher": "The Economic Times",
+     "quote": "all UPI applications should only show the name of the ultimate beneficiary"
+    }
+   ]
+  },
+  {
+   "claim": "Names pulled from QR codes or typed by the payee may no longer be displayed",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+     "publisher": "NPCI",
+     "quote": "Names extracted from QR codes, user-defined names of the payee"
+    },
+    {
+     "url": "https://m.economictimes.com/wealth/spend/less-upi-frauds-now-thanks-to-this-new-feature-you-will-know-exactly-whom-you-are-making-upi-payment-to/amp_articleshow/120698374.cms",
+     "publisher": "The Economic Times",
+     "quote": "eliminating misleading display names, which are currently being exploited by scammers"
+    }
+   ]
+  },
+  {
+   "claim": "Apps must disable any feature that lets a user edit the beneficiary name",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+     "publisher": "NPCI",
+     "quote": "disable any features allowing users to modify"
+    },
+    {
+     "url": "https://m.economictimes.com/wealth/spend/less-upi-frauds-now-thanks-to-this-new-feature-you-will-know-exactly-whom-you-are-making-upi-payment-to/amp_articleshow/120698374.cms",
+     "publisher": "The Economic Times",
+     "quote": "Starting June 30, all UPI"
+    }
+   ]
+  }
+ ],
+ "photos": [],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}

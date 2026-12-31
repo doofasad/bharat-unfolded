@@ -4,10 +4,10 @@
   "slug": "93-contactless-card-switch",
   "status_deprecated_use_queue_json": "",
   "pillar": "fraud",
-  "title": "The tap symbol on your card is a switch, and it is off | Bharat Unfolded #Shorts",
-  "title_main": "Contactless card",
-  "title_sub": "Card controls",
-  "angle": "A card ships with contactless switched off, and a tap under 5,000 rupees needs no PIN once it is on.",
+  "title": "The card was gone and it kept paying, because a tap needs no PIN | Bharat Unfolded #Shorts",
+  "title_main": "Lost contactless card",
+  "title_sub": "Card fraud",
+  "angle": "A stolen card keeps tapping under 5,000 rupees with no PIN, and what you get back depends on how many days you took to report it.",
   "stamp": "",
   "added_by": "instinct",
   "added_on": "2026-12-31",
@@ -18,22 +18,7 @@
  "arc": {},
  "facts": [
   {
-   "claim": "At issue a card may be enabled only for contact-based use at ATMs and PoS in India; contactless, online and international are switched on by the customer",
-   "value": "",
-   "unit": "",
-   "short": "",
-   "event_year": 2026,
-   "src1_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/477MD27112026EF6EF971FB54489288F4B731B409D9CE.PDF",
-   "src1_publisher": "Reserve Bank of India",
-   "src1_quote": "shall be enabled for use only at contact-based points of usage",
-   "src1_tier": "primary",
-   "src2_url": "https://sbi.bank.in/documents/16012/78809/071122-ENHANCED+SECURITY+FEATURES+IN+DEBIT+CARD.pdf",
-   "src2_publisher": "State Bank of India",
-   "src2_quote": "a Debit Card is ENABLED only for Domestic ATM Cash and PoS",
-   "src2_tier": "secondary"
-  },
-  {
-   "claim": "A contactless tap works without a PIN up to 5,000 rupees per transaction",
+   "claim": "A contactless tap needs no PIN up to 5,000 rupees",
    "value": "5000",
    "unit": "",
    "short": "",
@@ -48,33 +33,94 @@
    "src2_tier": "secondary"
   },
   {
-   "claim": "The customer can switch contactless on or off and set the limit",
+   "claim": "The bank must let you block a lost card yourself, on channels open at any hour, and must block it on being told",
    "value": "",
    "unit": "",
    "short": "",
    "event_year": 2026,
-   "src1_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/477MD27112026EF6EF971FB54489288F4B731B409D9CE.PDF",
+   "src1_url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155",
    "src1_publisher": "Reserve Bank of India",
-   "src1_quote": "facility to switch on / off and set / modify transaction limits",
+   "src1_quote": "allow the customer to initiate the blocking of the card",
    "src1_tier": "primary",
    "src2_url": "https://www.hdfc.bank.in/debit-cards/terms-and-conditions",
    "src2_publisher": "HDFC Bank",
-   "src2_quote": "You can enable/disable your usage preference",
+   "src2_quote": "Bank will block the card immediately on being informed by the cardholder",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "For a card lost in 2026 the rule is zero liability if you report within three working days of the bank's message",
+   "value": "3",
+   "unit": " working days",
+   "short": "",
+   "event_year": 2017,
+   "src1_url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NOTI1506072017.PDF",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "within three working days of receiving the communication from the bank regarding the unauthorised transaction",
+   "src1_tier": "primary",
+   "src2_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/our-corporate-commitment/customer-protection-policy.pdf",
+   "src2_publisher": "HDFC Bank",
+   "src2_quote": "within three working days of receiving the communication from the bank regarding the unauthorised transactions",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "From 1 January 2027 zero liability runs on five calendar days from the occurrence, not three working days from a message",
+   "value": "5",
+   "unit": " calendar days",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13543",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "within five calendar days from the date of its occurrence",
+   "src1_tier": "primary",
+   "src2_url": "https://www.medianama.com/2026/06/223-rbi-final-amendment-directions-limiting-customer-liability-digital-transactions-effect-2027/",
+   "src2_publisher": "MediaNama",
+   "src2_quote": "zero liability in specified cases",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "From 2027 a loss of up to 50,000 rupees can be compensated at 85 per cent of the net loss or 25,000 rupees, once in a lifetime",
+   "value": "50000",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13543",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "gross loss of an amount up to ₹50,000",
+   "src1_tier": "primary",
+   "src2_url": "https://www.medianama.com/2026/06/223-rbi-final-amendment-directions-limiting-customer-liability-digital-transactions-effect-2027/",
+   "src2_publisher": "MediaNama",
+   "src2_quote": "compensate eligible customers in certain small-value fraud cases",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The bank's own card terms put misuse before the card is reported on the cardholder, while RBI's rule puts a third-party breach on the bank if it is reported in time",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.hdfc.bank.in/debit-cards/terms-and-conditions",
+   "src1_publisher": "HDFC Bank",
+   "src1_quote": "Bank shall not be responsible for any misuse of the Card",
+   "src1_tier": "primary",
+   "src2_url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NOTI1506072017.PDF",
+   "src2_publisher": "Reserve Bank of India",
+   "src2_quote": "third party breach where the deficiency lies neither",
    "src2_tier": "secondary"
   }
  ],
  "steps": [
-  "The tap symbol on a debit card is not a feature that is simply there; it is a channel with a switch.",
-  "Under RBI's card rules a new card arrives enabled only for inserting at an ATM or a machine in India.",
-  "Tap-to-pay, online payments and international use stay off until the cardholder switches them on.",
-  "Once tap is on, a payment up to 5,000 rupees goes through with no PIN.",
-  "The switch is in the bank's app under card controls, and it can be turned back off."
+  "The card is gone, and for a few hours nothing looks wrong.",
+  "A tap under 5,000 rupees needs no PIN, so each payment goes through without a code reaching your phone.",
+  "The clock starts when you find out, and it is counted in days, not hours.",
+  "For a card lost in 2026 the 2017 rule applies: report within three working days of the bank's message and the liability is zero.",
+  "For a card lost from 1 January 2027 the rule changes: five calendar days from the occurrence for zero liability, and a small-loss compensation of 85 per cent or 25,000 rupees, once in a lifetime.",
+  "The bank must block on being told, at any hour, and confirm the block."
  ],
  "counter": {
-  "action": "Open the bank app's card controls and switch contactless off if you never tap.",
+  "action": "Block the card in the app first, then report the unauthorised taps in writing the same day.",
   "sources": [
-   "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/477MD27112026EF6EF971FB54489288F4B731B409D9CE.PDF",
-   "https://www.hdfc.bank.in/debit-cards/terms-and-conditions"
+   "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155",
+   "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NOTI1506072017.PDF"
   ],
   "sourced": true
  },
@@ -92,13 +138,14 @@
   "trail": []
  },
  "article": {
-  "subject": "Contactless card",
-  "title": "Contactless card",
+  "subject": "Lost contactless card",
+  "title": "Lost contactless card",
   "url": "",
-  "resolved_from": "research: RBI Directions 2026, bank terms"
+  "resolved_from": "research: RBI liability rules and card Directions"
  },
  "gate_spec_version": "2026-12-31.1",
- "written_at": "2026-12-31T18:40:00+05:30",
+ "written_at": "2026-12-31T18:50:00+05:30",
  "written_by": "instinct-research",
- "shape": "steps-only"
+ "shape": "steps-only",
+ "rule_note": "Must name the rule it is quoting. A card lost in 2026: the 2017 circular, three working days from the bank's message. From 1 January 2027: five calendar days from the event, plus a one-time compensation up to 50,000 at 85 per cent. Two different rules two days apart."
 }

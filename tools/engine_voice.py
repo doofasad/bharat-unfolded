@@ -75,7 +75,7 @@ def main():
     # made. Card 4 of this episode is seven words and became two cards on the first attempt.
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "engine"))
     import bharat_engine
-    cards = bharat_engine.cards_from_script(script)
+    cards = bharat_engine.cards_for_episode(episode)
     if not cards:
         print("FAIL: the episode has no cards to voice", file=sys.stderr)
         return 1

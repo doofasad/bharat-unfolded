@@ -35,6 +35,7 @@ SLUG = re.compile(r"^\d{2}-[a-z0-9]+(-[a-z0-9]+)*$")
 CHANGE = ("change_before", "change_after", "change_duration")
 TABLES = {"episodes": "episodes.csv", "facts": "facts.csv", "photos": "photos.csv"}
 GATE_REPORT = os.path.join(SEEDS, "gate_report.json")
+SHAPES = {}
 MIN_PHOTOS = 1   # supply rule off, 15 Dec 2026; the licence is what still gates a photograph
 # A fact carries a stake when it names people, an obstacle or a consequence for them.
 # Administrative facts (a listing, an inauguration, a rank) and bare measurements do not.
@@ -184,7 +185,21 @@ def eligible_slugs():
     return out
 
 
-def check_episode(row, facts, photos):
+SHAPE_CSV = os.path.join(SEEDS, "shape.csv")
+
+
+def shapes():
+    """slug -> shape, for the seeds that declare one. Empty for the sheet as it was before this."""
+    out = {}
+    if os.path.exists(SHAPE_CSV):
+        with open(SHAPE_CSV, encoding="utf-8-sig", newline="") as f:
+            for r in csv.DictReader(f):
+                if (r.get("slug") or "").strip():
+                    out[r["slug"].strip()] = (r.get("shape") or "").strip()
+    return out
+
+
+def check_episode(row, facts, photos, shape=""):
     bad = []
     slug = row["slug"]
     if not SLUG.match(slug):
@@ -192,9 +207,11 @@ def check_episode(row, facts, photos):
     for key in ("title", "title_main", "pillar", "angle"):
         if not row.get(key):
             bad.append("%s: missing %s" % (slug, key))
-    for key in CHANGE:
-        if not row.get(key):
-            bad.append("%s: missing required %s" % (slug, key))
+    explainer = str(shape or "").strip() == "steps-only"
+    if not explainer:
+        for key in CHANGE:
+            if not row.get(key):
+                bad.append("%s: missing required %s" % (slug, key))
     # Owner's rule, 27 Dec 2026: the after states what happened, consequence first clause, as a
     # sentence. A label here makes the title builder improvise, and the improvised title is the fault.
     if row.get("change_after"):
@@ -206,7 +223,7 @@ def check_episode(row, facts, photos):
         bad.append("%s: needs at least 3 facts, has %d" % (slug, len(facts)))
     # The photograph set is judged in one place, photo_supply.py, so the compile gate and the
     # propose gate cannot disagree about whether a story can ever be built.
-    _ok, _problems, _flags = photo_supply.assess(photos)
+    _ok, _problems, _flags = photo_supply.assess(photos, need=0 if explainer else None)
     for _why in _problems:
         bad.append("%s: %s" % (slug, _why))
     # The reviewer refuses spec sheets, and it is right to. A seed that arrives as a list of numbers
@@ -218,6 +235,11 @@ def check_episode(row, facts, photos):
         return bool(STAKE.search(claim)) and not ADMIN.search(claim)
     with_people = [f for f in facts if people_fact(f)]
     bare = [f for f in facts if not people_fact(f)]
+    if explainer:
+        # A mechanism's facts are the steps of the thing working, not what happened to somebody: the
+        # stake test belongs to a history and would refuse every explainer for the wrong reason. The
+        # sourcing bar is untouched, and it is checked below on every fact either way.
+        with_people, bare = list(facts), []
     if facts and len(with_people) < 2:
         bad.append("%s: needs at least two facts about people, labour, cost or consequence, has %d"
                    % (slug, len(with_people)))
@@ -256,6 +278,7 @@ def main():
     if "--xlsx" in sys.argv:
         write_xlsx()
         return 0
+    SHAPES.update(shapes())
     strict = "--strict" in sys.argv
     if os.path.exists(XLSX) and "--from-xlsx" in sys.argv:
         tables = read_xlsx()
@@ -288,7 +311,7 @@ def main():
             if os.path.isfile(existing):
                 os.remove(existing)
             continue
-        bad = check_episode(row, item["facts"], item["photos"])
+        bad = check_episode(row, item["facts"], item["photos"], shape=SHAPES.get(row.get("slug"), ""))
         if bad:
             problems.extend(bad)
             if os.path.isfile(existing):
