@@ -1,0 +1,103 @@
+{
+ "slug": "88-job-registration-fee",
+ "row": {
+  "slug": "88-job-registration-fee",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "\"Your CV has been selected\" is the start of the fee | Bharat Unfolded #Shorts",
+  "title_main": "Job fee fraud",
+  "title_sub": "Fraud explained",
+  "angle": "A job that asks for a registration fee is selling you the job, not hiring you for it.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "The job scam starts with a fee: registration, training or software charges, before any work exists",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/Advisory%20on.pdf",
+   "src1_publisher": "Indian Cyber Crime Coordination Centre (I4C), MHA",
+   "src1_quote": "asked to register by paying registration fee, training fee, or software/application charges",
+   "src1_tier": "primary",
+   "src2_url": "https://cyber.delhipolice.gov.in/Jobfraudcallcentre.html",
+   "src2_publisher": "Delhi Police Cyber Cell",
+   "src2_quote": "they start demanding fees in the nature of registration charges",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "The message says your CV was selected and moves the conversation to WhatsApp",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://cybercrime.gov.in/Webform/theme/resources/advisories/FraudsterssendingFakeJobOfferSMSstoperpetrateCybercrime.pdf",
+   "src1_publisher": "Indian Cyber Crime Coordination Centre (I4C), MHA",
+   "src1_quote": "Your CV has been selected for a job",
+   "src1_tier": "primary",
+   "src2_url": "https://cyber.delhipolice.gov.in/Jobfraudcallcentre.html",
+   "src2_publisher": "Delhi Police Cyber Cell",
+   "src2_quote": "device personalized fraud emails promising job opportunities",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "No genuine recruiter charges for registration or document verification",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://cyber.delhipolice.gov.in/Jobfraudcallcentre.html",
+   "src1_publisher": "Delhi Police Cyber Cell",
+   "src1_quote": "No genuine recruiter will demand large sums for registration, document verification",
+   "src1_tier": "primary",
+   "src2_url": "https://cybercrime.gov.in/Webform/theme/resources/advisories/FraudsterssendingFakeJobOfferSMSstoperpetrateCybercrime.pdf",
+   "src2_publisher": "Indian Cyber Crime Coordination Centre (I4C), MHA",
+   "src2_quote": "require job seekers to pay some money in advance",
+   "src2_tier": "primary"
+  }
+ ],
+ "steps": [
+  "A message says your CV was selected and asks you to continue on WhatsApp.",
+  "There is a registration fee, then a training fee, then software or document charges.",
+  "The work, if it exists at all, is a captcha panel that never pays out.",
+  "The fee is the business. No genuine recruiter charges you to be hired."
+ ],
+ "counter": {
+  "action": "No genuine recruiter charges a registration, training or document fee; the moment one is asked for, it is a job scam.",
+  "sources": [
+   "https://cyber.delhipolice.gov.in/Jobfraudcallcentre.html",
+   "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/Advisory%20on.pdf"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "Your CV has been selected for a job",
+  "source": "I4C advisory, 29 Aug 2022"
+ },
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "Job fee fraud",
+  "title": "Job fee fraud",
+  "url": "",
+  "resolved_from": "research: primary advisories"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2026-12-31T18:05:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}

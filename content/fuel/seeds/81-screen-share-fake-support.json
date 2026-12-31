@@ -88,5 +88,16 @@
  "gate_spec_version": "2026-12-31.1",
  "written_at": "2026-12-31T18:10:00+05:30",
  "written_by": "instinct-research",
- "shape": "steps-only"
+ "shape": "steps-only",
+ "counter": {
+  "action": "Your bank never asks you to install an app or share your screen; hang up and call the number on your card.",
+  "sources": [
+   "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=53185"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "a fake customer care number at the top of the search",
+  "source": "I4C advisory, 21 Mar 2022"
+ }
 }

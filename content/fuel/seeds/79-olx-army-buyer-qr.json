@@ -87,5 +87,16 @@
  "gate_spec_version": "2026-12-31.1",
  "written_at": "2026-12-31T18:00:00+05:30",
  "written_by": "instinct-research",
- "shape": "steps-only"
+ "shape": "steps-only",
+ "counter": {
+  "action": "OLX does not require a QR code for any deal; a buyer who asks you to scan one to receive money is taking money.",
+  "sources": [
+   "https://help.olx.in/hc/en-us/articles/10918757322397-What-are-the-different-types-of-identified-frauds-QR-code-Payment-link-Fake-Paytm-Pay-First-and-Get-Double-defense-personnel-scams"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "\"Pay First and Get Double\"",
+  "source": "OLX India help centre, identified fraud types"
+ }
 }

@@ -87,5 +87,16 @@
  "gate_spec_version": "2026-12-31.1",
  "written_at": "2026-12-31T18:10:00+05:30",
  "written_by": "instinct-research",
- "shape": "steps-only"
+ "shape": "steps-only",
+ "counter": {
+  "action": "Read the beneficiary name on the screen before you enter the PIN, and never scan a code to receive.",
+  "sources": [
+   "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "scan a QR code to receive payment",
+  "source": "OLX India help centre, identified fraud types"
+ }
 }
