@@ -11,7 +11,7 @@
     "caps": false,
     "primary": "&H00FFFFFF",
     "outline": 6,
-    "accent": "&H0000A5FF"
+    "accent": "&H0000BFFF"
    },
    "motion": {}
   },
