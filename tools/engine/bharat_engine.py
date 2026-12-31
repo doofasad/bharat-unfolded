@@ -506,7 +506,9 @@ def render(episode, workdir):
     photos = [p["path"] for p in (episode.get("photos") or [])]
     if drawn:
         # one shot per card, in order, each as long as its own voice window
-        shots = [{"card": c, "dur": windows[i] if i < len(windows) else 3.0,
+        # a window is (start, end), not a duration: the drawn shot needs the length of it
+        shots = [{"card": c,
+                  "dur": ((windows[i][1] - windows[i][0]) if i < len(windows) else 3.0),
                   "photo": None, "crop": (0.5, 0.5, 1.0), "motion": "in"} for i, c in enumerate(cards)]
     else:
         shots = plan_shots(cards, photos, windows)
