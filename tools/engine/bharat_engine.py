@@ -508,7 +508,18 @@ def render(episode, workdir):
     caps = {}
     for i, c in enumerate(cards):
         p = os.path.join(workdir, "cap%02d.png" % i)
-        make_caption(c, p)
+        if not drawn:
+            make_caption(c, p)
+        else:
+            # A drawn episode captions one word at a time, so the thing that has to fit the frame is the
+            # longest word, not the whole line. Measuring the line here refused an eight-line script whose
+            # every word fits comfortably, which is a leftover from the photographed format.
+            for w in c.split():
+                got = fit_caption(w.upper())
+                if got is None:
+                    raise SystemExit(
+                        "caption word does not fit above %d px: %r. Shorten it; never draw past the edge."
+                        % (CAP_MIN, w))
         caps[c] = p
     jobs = [(s, os.path.join(workdir, "s%02d.mp4" % i), workdir, caps[s["card"]])
             for i, s in enumerate(shots)]
