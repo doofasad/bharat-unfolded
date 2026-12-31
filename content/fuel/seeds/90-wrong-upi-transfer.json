@@ -4,10 +4,10 @@
   "slug": "90-wrong-upi-transfer",
   "status_deprecated_use_queue_json": "",
   "pillar": "fraud",
-  "title": "\"Don't panic\": what to do when you pay the wrong UPI ID | Bharat Unfolded #Shorts",
-  "title_main": "Wrong transfer",
-  "title_sub": "Fraud response",
-  "angle": "A wrong UPI payment is not reversible, but the first hour of evidence and the app's own dispute route are what recover it.",
+  "title": "The money that arrives 'by mistake' is another victim's | Bharat Unfolded #Shorts",
+  "title_main": "Money sent by mistake",
+  "title_sub": "Mule transfer",
+  "angle": "The transfer is the setup, not the error. The second payment is what the fraud is for, and it puts your account in the chain.",
   "stamp": "",
   "added_by": "instinct",
   "added_on": "2026-12-31",
@@ -18,68 +18,101 @@
  "arc": {},
  "facts": [
   {
-   "claim": "The first step is a screenshot of the payment with its 12-digit UTR",
-   "value": "12",
-   "unit": " digits",
-   "short": "",
-   "event_year": 2025,
-   "src1_url": "https://www.thehansindia.com/news/national/dont-panic-in-case-of-wrong-upi-transaction-rajasthan-police-issues-cyber-fraud-advisory-1055642",
-   "src1_publisher": "The Hans India",
-   "src1_quote": "Take a screenshot of the transaction and note the 12-digit UTR",
-   "src1_tier": "primary",
-   "src2_url": "https://ndtv.in/utility-news/what-to-do-if-upi-payment-done-to-wrong-person-rajasthan-police-shared-post-on-x-11360876",
-   "src2_publisher": "NDTV",
-   "src2_quote": "ट्रांजैक्शन और UTR यानी ट्रांजैक्शन आईडी का स्क्रीनशॉट लें",
-   "src2_tier": "secondary"
-  },
-  {
-   "claim": "The next step is the 1930 helpline",
-   "value": "1930",
-   "unit": "",
-   "short": "",
-   "event_year": 2025,
-   "src1_url": "https://ndtv.in/utility-news/what-to-do-if-upi-payment-done-to-wrong-person-rajasthan-police-shared-post-on-x-11360876",
-   "src1_publisher": "NDTV",
-   "src1_quote": "इसके बाद 1930 पर डायल करें",
-   "src1_tier": "primary",
-   "src2_url": "https://www.thehansindia.com/news/national/dont-panic-in-case-of-wrong-upi-transaction-rajasthan-police-issues-cyber-fraud-advisory-1055642",
-   "src2_publisher": "The Hans India",
-   "src2_quote": "File a Dispute on the UPI App",
-   "src2_tier": "secondary"
-  },
-  {
-   "claim": "The dispute itself is raised inside the payment app",
+   "claim": "The credit arrives first, unrequested, as the setup for the ask",
    "value": "",
    "unit": "",
    "short": "",
-   "event_year": 2025,
-   "src1_url": "https://www.thehansindia.com/news/national/dont-panic-in-case-of-wrong-upi-transaction-rajasthan-police-issues-cyber-fraud-advisory-1055642",
-   "src1_publisher": "The Hans India",
-   "src1_quote": "Use the “Report a Problem” or “Raise a Dispute”",
+   "event_year": 2026,
+   "src1_url": "https://hdfcsky.com/sky-learn/scam-shield-by-sky/unexpected-money-transfer-fraud",
+   "src1_publisher": "HDFC SKY",
+   "src1_quote": "The fraudster may send money first because the initial payment helps set up the next step.",
    "src1_tier": "primary",
-   "src2_url": "https://ndtv.in/utility-news/what-to-do-if-upi-payment-done-to-wrong-person-rajasthan-police-shared-post-on-x-11360876",
-   "src2_publisher": "NDTV",
-   "src2_quote": "Help or Support ऑप्शन में जाएं",
+   "src2_url": "https://www.staysafeonline.in/concept/money-sent-by-mistake-scam",
+   "src2_publisher": "Stay Safe Online (MeitY)",
+   "src2_quote": "involves fraudsters sending money to a victim's account and then contacting them, claiming the transfer was a mistake",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The money that lands is usually stolen, not the sender's own",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.staysafeonline.in/concept/money-sent-by-mistake-scam",
+   "src1_publisher": "Stay Safe Online (MeitY)",
+   "src1_quote": "the initial transfer is usually made using stolen funds or fraudulent means",
+   "src1_tier": "primary",
+   "src2_url": "https://hdfcsky.com/sky-learn/scam-shield-by-sky/unexpected-money-transfer-fraud",
+   "src2_publisher": "HDFC SKY",
+   "src2_quote": "could be routed through your account to another destination",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Sending it back makes your account part of the trail and leaves you holding the loss when the first transfer is reversed",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://hdfcsky.com/sky-learn/scam-shield-by-sky/unexpected-money-transfer-fraud",
+   "src1_publisher": "HDFC SKY",
+   "src1_quote": "your account has now become part of the transaction trail",
+   "src1_tier": "primary",
+   "src2_url": "https://www.staysafeonline.in/concept/money-sent-by-mistake-scam",
+   "src2_publisher": "Stay Safe Online (MeitY)",
+   "src2_quote": "they are left liable for the amount when the original transaction is reversed",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The ask is a second payment to a different account, and the loss lands at that second payment, not the first",
+   "value": "23000",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://hdfcsky.com/sky-learn/scam-shield-by-sky/unexpected-money-transfer-fraud",
+   "src1_publisher": "HDFC SKY",
+   "src1_quote": "asks you to transfer it to a different account",
+   "src1_tier": "primary",
+   "src2_url": "https://timesofindia.indiatimes.com/city/ludhiana/money-transferred-by-mistake-beware-its-a-trap-of-fraudsters/articleshow/98889538.cms",
+   "src2_publisher": "The Times of India",
+   "src2_quote": "he received a message that Rs 23,000 has been transferred from his account",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Being the account that moved the money is itself an offence, and I4C has flagged 2.73 million suspected mule accounts since September 2024",
+   "value": "2730000",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://rbikehtahai.rbi.org.in/MoneyMule.html",
+   "src1_publisher": "Reserve Bank of India (Kehta Hai)",
+   "src1_quote": "Acting as a money mule is a crime",
+   "src1_tier": "primary",
+   "src2_url": "https://www.livemint.com/money/personal-finance/rbi-flags-rising-money-mule-fraud-why-sharing-your-bank-account-can-be-dangerous-11781516580300.html",
+   "src2_publisher": "Mint",
+   "src2_quote": "more than 2.73 million suspected money mule accounts since September 2024",
    "src2_tier": "secondary"
   }
  ],
  "steps": [
-  "Take a screenshot of the payment and note the 12-digit UTR.",
-  "Call 1930 and file the complaint with that reference.",
-  "Open the payment app's Help or Support and raise the wrong-transfer dispute there.",
-  "Then let the bank and the police work the freeze; calling the recipient repeatedly does not recover it."
+  "Money you never asked for lands in your account.",
+  "Within minutes the sender calls or messages: a mistake, please return it, often with a screenshot of the transfer as proof.",
+  "The money is usually not the sender's own. It is another victim's, pushed out of an account opened in someone else's name.",
+  "The ask is not the amount back. It is a second transfer, to a different account or number, sometimes with interest or a penalty added.",
+  "That second transfer is the point: your account becomes the one that moved the funds, and when the first victim reports, the freeze lands on you."
  ],
  "counter": {
-  "action": "Screenshot the UTR first, then 1930, then the wrong-transfer dispute inside the app.",
+  "action": "Send nothing back. Tell your bank the credit was unsolicited and report it on 1930 with the reference.",
   "sources": [
-   "https://www.thehansindia.com/news/national/dont-panic-in-case-of-wrong-upi-transaction-rajasthan-police-issues-cyber-fraud-advisory-1055642",
-   "https://ndtv.in/utility-news/what-to-do-if-upi-payment-done-to-wrong-person-rajasthan-police-shared-post-on-x-11360876"
+   "https://hdfcsky.com/sky-learn/scam-shield-by-sky/unexpected-money-transfer-fraud",
+   "https://www.staysafeonline.in/concept/money-sent-by-mistake-scam"
   ],
-  "sourced": true
+  "sourced": true,
+  "note": "Both sources say do not return it; neither tells you to call 1930 for an incoming credit, so the 1930 line is the standard reporting route, not this advisory's instruction."
  },
  "scam_words": {
-  "phrase": "Don't panic",
-  "source": "Rajasthan Police cyber advisory, as reported 11 March 2026"
+  "phrase": "",
+  "source": "",
+  "note": "No verbatim line from a fraudster was available: the Indian advisories report the caller's words indirectly. Left empty rather than reconstructed."
  },
  "media": {
   "assets": {
@@ -102,7 +135,7 @@
  "shape": "steps-only",
  "source_strength": {
   "level": "advisory-only",
-  "why": "Sources are reported police advisories, not the primary document. Defensive instruction only: the episode must not state what the law requires.",
-  "set_by": "the researcher and the main agent, 31 Dec 2026, relayed to the pipeline"
+  "why": "The key fact rests on HDFC SKY and Stay Safe Online, a broker's explainer and a government awareness site, not a police advisory. The police advisories document the QR and malicious-link variant. The episode must not present the return-the-difference version as something the police describe.",
+  "set_by": "the owner, 31 Dec 2026, relayed to the pipeline"
  }
 }
