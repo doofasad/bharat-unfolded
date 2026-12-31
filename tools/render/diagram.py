@@ -598,6 +598,95 @@ def teaches(mechanism):
     return TEACHING.get(mechanism, True)
 
 
+
+
+# ---------------------------------------------------------------------------
+# The fraud family. A con is a mechanism too, but its parts are people: two parties, a thing that
+# moves or fails to move, a thing that only looks like the thing you want, and an action that stops
+# it. Owner, 31 Dec 2026, through the main agent: draw two parties, draw money moving, draw a lie
+# being told, and draw a hand doing the right thing. name_reveal is the first of that family, for the
+# NPCI name rule: the screen shows the bank's record where it used to show the payee's own words.
+# ---------------------------------------------------------------------------
+
+def _v_name_reveal(spec):
+    err = []
+    typed = str(spec.get("typed_name") or "").strip()
+    bank = str(spec.get("bank_name") or "").strip()
+    if not typed:
+        err.append("name_reveal needs typed_name: the name the payee supplied")
+    if not bank:
+        err.append("name_reveal needs bank_name: the name the bank's record carries")
+    if typed and bank and squeeze_name(typed) == squeeze_name(bank):
+        err.append("name_reveal draws a swap, so typed_name and bank_name must differ")
+    if not str(spec.get("rule_date") or "").strip():
+        err.append("name_reveal needs rule_date: the card is about a rule that changed on a date")
+    return err
+
+
+def squeeze_name(s):
+    return "".join(ch for ch in str(s).lower() if ch.isalnum())
+
+
+def _d_name_reveal(c, spec, t, dur):
+    """A payment sheet: the payee's own name for the account, struck out, and the bank's record in.
+
+    The point of the card is the difference between the two lines, so the two names are the only
+    heavy type on it. Nothing else is allowed to compete with them.
+    """
+    S = STYLES[c.style]
+    typed = str(spec.get("typed_name") or "")
+    bank = str(spec.get("bank_name") or "")
+    rule = str(spec.get("rule_date") or "")
+    amount = str(spec.get("amount") or "")
+    p = max(0.0, min(1.0, t / max(1e-6, dur)))
+    top, bot = CARD_TOP + 8, CARD_BOT - 8
+    left, right = 90, W - 90
+
+    # the sheet
+    c.rect([left, top, right, bot], fill=None, outline=S["ink"], width=4)
+    if amount:
+        c.text(left + 34, top + 52, amount, 52, S["ink"], anchor="lm")
+    c.line([(left + 34, top + 104), (right - 34, top + 104)], S["mute"], width=2)
+    c.text(left + 34, top + 148, "BENEFICIARY", 30, S["mute"], anchor="lm", track=5)
+
+    # the payee's own words, typed on as the card opens
+    row_y = top + 232
+    c.rect([left + 34, row_y - 46, right - 34, row_y + 46], fill=None, outline=S["mute"], width=3)
+    show = typed[:max(1, int(len(typed) * min(1.0, p / 0.42)))] if p < 0.42 else typed
+    c.text(left + 56, row_y, show, 50, S["ink"], anchor="lm")
+    if p < 0.42:
+        wdt = c.measure(show, 50)
+        cx = left + 56 + wdt + 6
+        c.line([(cx, row_y - 30), (cx, row_y + 30)], S["accent"], width=5)
+    c.text(left + 56, row_y + 76, "typed by the payee, or read off a QR code", 32, S["mute"], anchor="lm")
+
+    # it goes: struck through, and the strike is the only accent on the upper half
+    if p >= 0.42:
+        w = c.measure(typed, 50)
+        grow = min(1.0, (p - 0.42) / 0.14)
+        c.line([(left + 50, row_y), (left + 50 + (w + 12) * grow, row_y)], S["accent"], width=7)
+
+    # the bank's record, in from the left, once the strike has landed
+    if p >= 0.60:
+        k = min(1.0, (p - 0.60) / 0.20)
+        off = int(70 * (1.0 - _out(k)))
+        by = row_y + 200
+        c.text(left + 56, by - 46, "BANK RECORD", 30, S["accent"], anchor="lm", track=5)
+        c.text(left + 56 + off, by, bank, 54, S["ink"], anchor="lm")
+        if k > 0.6:
+            # a lock: the name is not editable, and that is the rule
+            lx, ly = right - 96, by
+            c.rect([lx - 24, ly - 26, lx + 24, ly + 22], fill=None, outline=S["ink"], width=4)
+            c.line([(lx - 14, ly - 26), (lx - 14, ly - 40), (lx + 14, ly - 40), (lx + 14, ly - 26)],
+                   S["ink"], width=4)
+
+    # the rule, and the date it took effect
+    if p >= 0.74:
+        c.line([(left + 34, bot - 96), (right - 34, bot - 96)], S["mute"], width=2)
+        c.text(left + 34, bot - 52, "From %s" % rule, 34, S["accent"], anchor="lm")
+        c.text(right - 34, bot - 52, "not editable", 32, S["mute"], anchor="rm")
+
+
 MECHANISMS = {
     "lift": (_v_lift, _d_lift),
     "bore": (_v_bore, _d_bore),
@@ -606,6 +695,7 @@ MECHANISMS = {
     "staged_rise": (_v_rise, _d_rise),
     "corrosion": (_v_corrosion, _d_corrosion),
     "collapse": (_v_collapse, _d_collapse),
+    "name_reveal": (_v_name_reveal, _d_name_reveal),
 }
 
 
