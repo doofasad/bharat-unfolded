@@ -351,7 +351,7 @@ def cards_for_episode(episode):
     return cards_from_script(episode.get("script") or [])
 
 
-def drawn_shot(spec, out, dur, cap=None, fps=12, words=None, wav=None, accent=""):
+def drawn_shot(spec, out, dur, cap=None, fps=12, words=None, wav=None, accent="", tag_wanted=True):
     """Render one drawn card as a shot: every frame comes from diagram.render, not from a photograph."""
     # tools/render is not on the path when the engine runs as a script, and the drawn-beat library lives
     # there. A bare `import diagram` was a ModuleNotFoundError on the runner, after every gate had passed.
@@ -363,7 +363,7 @@ def drawn_shot(spec, out, dur, cap=None, fps=12, words=None, wav=None, accent=""
     frames = os.path.join(os.path.dirname(out), "dr_" + os.path.basename(out).replace(".mp4", ""))
     os.makedirs(frames, exist_ok=True)
     for i in range(n):
-        if i == 0:
+        if i == 0 and tag_wanted:
             # a section break is a one-frame flash to a warm light colour, not a dissolve: it is a hard visual
             # change, which is what the measured spec found at every section boundary of the channel he named
             from PIL import Image as _Im
@@ -547,7 +547,8 @@ def render(episode, workdir):
         if spec is not None:
             drawn_shot(spec, j[1], j[0]["dur"], cap=None, words=j[0]["card"],
                        wav=paths[i] if i < len(paths) else None,
-                       accent=(episode.get("accent_words") or {}).get(j[0]["card"], ""))
+                       accent=(episode.get("accent_words") or {}).get(j[0]["card"], ""),
+                       tag_wanted=(i != 0))
             continue
         render_shot(*j)
     lst = os.path.join(workdir, "shots.txt")

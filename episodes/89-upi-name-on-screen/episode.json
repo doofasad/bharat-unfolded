@@ -264,20 +264,21 @@
   {
    "card": "And never scan a code to receive money.",
    "spec": {
-    "mechanism": "pin_pause",
+    "mechanism": "hand_writes",
     "role": "explanation",
     "style": "glow_vector",
     "band": "full",
-    "dur": 5.0,
+    "dur": 5.5,
     "label": "Never scan to receive",
     "credit": "NPCI OC-101A, 24 April 2025",
     "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
-    "name_shown": "SAI TRADERS PVT LTD",
-    "shift": 50,
+    "written_name": "Sai Traders",
+    "by_whom": "not the bank's record",
+    "shift": 0,
     "panel": [
-     78,
-     88,
-     112
+     68,
+     80,
+     100
     ]
    }
   }
