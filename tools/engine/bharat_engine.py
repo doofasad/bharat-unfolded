@@ -540,7 +540,7 @@ def render(episode, workdir):
         caps[c] = p
     jobs = [(s, os.path.join(workdir, "s%02d.mp4" % i), workdir, caps[s["card"]])
             for i, s in enumerate(shots)]
-    for j in jobs:
+    for idx, j in enumerate(jobs):
         if os.path.exists(j[1]) and os.path.getsize(j[1]) > 10000:
             continue
         spec = drawn.get(j[0]["card"])
@@ -548,7 +548,7 @@ def render(episode, workdir):
             drawn_shot(spec, j[1], j[0]["dur"], cap=None, words=j[0]["card"],
                        wav=paths[i] if i < len(paths) else None,
                        accent=(episode.get("accent_words") or {}).get(j[0]["card"], ""),
-                       tag_wanted=(i != 0))
+                       tag_wanted=(idx != 0))
             continue
         render_shot(*j)
     lst = os.path.join(workdir, "shots.txt")
