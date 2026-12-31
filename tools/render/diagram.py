@@ -608,6 +608,20 @@ def teaches(mechanism):
 # NPCI name rule: the screen shows the bank's record where it used to show the payee's own words.
 # ---------------------------------------------------------------------------
 
+def _panel(c, box, spec):
+    """The lit screen behind a sheet.
+
+    The owner's note, 31 Dec 2026: the black is right and a fraud watched at night on a phone needs it, so the
+    luma floor is not fixed by a lighter palette. It is fixed by something bright being in the frame. The sheet
+    is a screen, and a screen in a dark room is the brightest object in it.
+    """
+    S = STYLES[c.style]
+    lit = spec.get("panel") or (46, 58, 78)
+    c.rect(box, fill=lit, outline=None)
+    return S
+
+
+
 def _v_name_reveal(spec):
     err = []
     typed = str(spec.get("typed_name") or "").strip()
@@ -647,8 +661,10 @@ def _d_name_reveal(c, spec, t, dur):
     left, right = 60, W - 60
     # the label is drawn by the footer at the top of the band, and the credit at its foot: the sheet
     # lives between them so nothing is written over anything else
-    top, bot = band_top + 92, band_bot - 120
+    shift = float(spec.get("shift") or 0)
+    top, bot = band_top + 92 + shift, band_bot - 120 + shift
 
+    _panel(c, [left, top, right, bot], spec)
     c.rect([left, top, right, bot], fill=None, outline=S["ink"], width=5)
     if amount:
         c.text(left + 44, top + 88, amount, 76, S["ink"], anchor="lm")
@@ -668,13 +684,18 @@ def _d_name_reveal(c, spec, t, dur):
         return
     if p >= 0.42 or only == "bank":
         w = c.measure(typed, 72)
-        grow = 1.0 if only == "bank" else min(1.0, (p - 0.42) / 0.14)
-        c.line([(left + 68, row_y), (left + 68 + (w + 16) * grow, row_y)], S["accent"], width=10)
+        # the strike does not stop when it reaches the end of the name: it keeps running a little past it and
+        # back, so the card is never a finished composition
+        sweep = (p - 0.42) / 0.14 if only != "bank" else 1.0
+        grow = min(1.0, sweep)
+        tail = 0.0 if grow < 1.0 else 18 * (1 + math.sin((p - 0.56) * 18.0))
+        c.line([(left + 68, row_y), (left + 68 + (w + 16) * grow + tail, row_y)], S["accent"], width=10)
 
     if p >= 0.60 or only == "bank":
         k = min(1.0, (p - 0.60) / 0.20)
         off = int(80 * (1.0 - _out(k)))
-        by = row_y + 330
+        # the record slides in from off-frame and keeps a slow drift after it lands
+        by = row_y + 330 + (6 * math.sin(p * 9.0) if p > 0.8 else 0)
         c.text(left + 76, by - 104, "BANK RECORD", 34, S["accent"], anchor="lm", track=6)
         # The bank's record is the punchline of the card, so it is the biggest thing on it and it is given
         # two lines rather than being shrunk to one. Owner's note through the main agent, 31 Dec 2026: the
@@ -690,7 +711,7 @@ def _d_name_reveal(c, spec, t, dur):
         for k, ln in enumerate(lines[:2]):
             c.text(left + 76 + off, by + 6 + k * lh, ln, size, S["ink"], anchor="lm")
         if k > 0.6:
-            lx, ly = right - 60, by - 68
+            lx, ly = right - 60 + 4 * math.sin(p * 22.0), by - 68
             c.rect([lx - 30, ly - 34, lx + 30, ly + 28], fill=None, outline=S["ink"], width=5)
             c.line([(lx - 18, ly - 34), (lx - 18, ly - 52), (lx + 18, ly - 52), (lx + 18, ly - 34)],
                    S["ink"], width=5)
@@ -722,8 +743,10 @@ def _d_hand_writes(c, spec, t, dur):
     p = max(0.0, min(1.0, t / max(1e-6, dur)))
     band_top, band_bot = _band(spec)
     left, right = 60, W - 60
-    top, bot = band_top + 92, band_bot - 120
+    shift = float(spec.get("shift") or 0)
+    top, bot = band_top + 92 + shift, band_bot - 120 + shift
 
+    _panel(c, [left, top, right, bot], spec)
     c.rect([left, top, right, bot], fill=None, outline=S["ink"], width=5)
     c.text(left + 44, top + 78, "BENEFICIARY", 34, S["mute"], anchor="lm", track=6)
     row_y = top + 300
@@ -733,7 +756,8 @@ def _d_hand_writes(c, spec, t, dur):
     show = name[:max(1, int(len(name) * min(1.0, p / 0.72)))] if p < 0.72 else name
     c.text(left + 76, row_y, show, 74, S["ink"], anchor="lm")
     cx = left + 76 + c.measure(show, 74) + 6
-    if p < 0.96:
+    # the caret keeps blinking after the last letter, so the card is still doing something at the cut
+    if p < 0.96 or (math.sin(p * 26.0) > -0.2):
         c.line([(cx, row_y - 48), (cx, row_y + 48)], S["accent"], width=6)
     # the pen: a body angled up and to the right from the caret, with a nib at the tip
     c.line([(cx, row_y - 6), (cx + 86, row_y - 128)], S["ink"], width=12)
@@ -765,6 +789,7 @@ def _d_pin_pause(c, spec, t, dur):
     top, bot = band_top + 92, band_bot - 120
 
     # the name band, read first, accented
+    _panel(c, [left, top, right, bot], spec)
     c.rect([left, top, right, top + 150], fill=None, outline=S["accent"], width=5)
     c.text(left + 40, top + 48, "PAYING", 32, S["mute"], anchor="lm", track=6)
     c.text(left + 40, top + 104, name, 60, S["accent"], anchor="lm")
@@ -787,6 +812,8 @@ def _d_pin_pause(c, spec, t, dur):
     k = min(1.0, p / stop) if p < stop else 1.0
     retreat = max(0.0, (p - 0.86) / 0.14) if p > 0.86 else 0.0
     y = target_y - 240 * (1.0 - _out(k)) + 90 * retreat
+    # the finger never settles: it hovers over the key for the rest of the card
+    y += 10 * math.sin(p * 16.0)
     c.ellipse(target_x, y, 46, fill=None, outline=S["ink"], width=6)
     c.ellipse(target_x, y, 18, fill=S["ink"], outline=None)
     if p > stop:

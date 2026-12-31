@@ -64,7 +64,13 @@
     "credit": "NPCI OC-101A, 24 April 2025",
     "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
     "written_name": "Sai Traders",
-    "by_whom": "not the bank's record"
+    "by_whom": "not the bank's record",
+    "shift": 0,
+    "panel": [
+     46,
+     58,
+     78
+    ]
    }
   },
   {
@@ -82,7 +88,13 @@
     "typed_name": "Sai Traders",
     "bank_name": "SAI TRADERS PVT LTD",
     "rule_date": "30 June 2025",
-    "only": "typed"
+    "only": "typed",
+    "shift": -70,
+    "panel": [
+     38,
+     50,
+     70
+    ]
    }
   },
   {
@@ -100,7 +112,13 @@
     "typed_name": "Sai Traders",
     "bank_name": "SAI TRADERS PVT LTD",
     "rule_date": "30 June 2025",
-    "only": "typed"
+    "only": "typed",
+    "shift": 60,
+    "panel": [
+     54,
+     64,
+     86
+    ]
    }
   },
   {
@@ -118,7 +136,13 @@
     "typed_name": "Sai Traders",
     "bank_name": "SAI TRADERS PVT LTD",
     "rule_date": "30 June 2025",
-    "only": "typed"
+    "only": "typed",
+    "shift": -40,
+    "panel": [
+     42,
+     54,
+     74
+    ]
    }
   },
   {
@@ -136,7 +160,13 @@
     "typed_name": "Sai Traders",
     "bank_name": "SAI TRADERS PVT LTD",
     "rule_date": "30 June 2025",
-    "only": "bank"
+    "only": "bank",
+    "shift": 80,
+    "panel": [
+     50,
+     62,
+     84
+    ]
    }
   },
   {
@@ -154,7 +184,13 @@
     "typed_name": "Sai Traders",
     "bank_name": "SAI TRADERS PVT LTD",
     "rule_date": "30 June 2025",
-    "only": "bank"
+    "only": "bank",
+    "shift": -90,
+    "panel": [
+     36,
+     48,
+     66
+    ]
    }
   },
   {
@@ -172,7 +208,13 @@
     "typed_name": "Sai Traders",
     "bank_name": "SAI TRADERS PVT LTD",
     "rule_date": "30 June 2025",
-    "only": "bank"
+    "only": "bank",
+    "shift": 40,
+    "panel": [
+     52,
+     62,
+     88
+    ]
    }
   },
   {
@@ -186,7 +228,13 @@
     "label": "Read it before the PIN",
     "credit": "NPCI OC-101A, 24 April 2025",
     "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
-    "name_shown": "SAI TRADERS PVT LTD"
+    "name_shown": "SAI TRADERS PVT LTD",
+    "shift": 0,
+    "panel": [
+     46,
+     58,
+     78
+    ]
    }
   },
   {
@@ -204,7 +252,13 @@
     "typed_name": "Sai Traders",
     "bank_name": "SAI TRADERS PVT LTD",
     "rule_date": "30 June 2025",
-    "only": "typed"
+    "only": "typed",
+    "shift": -60,
+    "panel": [
+     40,
+     52,
+     72
+    ]
    }
   },
   {
@@ -218,7 +272,13 @@
     "label": "Never scan to receive",
     "credit": "NPCI OC-101A, 24 April 2025",
     "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
-    "name_shown": "SAI TRADERS PVT LTD"
+    "name_shown": "SAI TRADERS PVT LTD",
+    "shift": 50,
+    "panel": [
+     56,
+     66,
+     90
+    ]
    }
   }
  ],
