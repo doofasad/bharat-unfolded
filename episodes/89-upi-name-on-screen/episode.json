@@ -187,5 +187,15 @@
     "name_shown": "SAI TRADERS PVT LTD"
    }
   }
- ]
+ ],
+ "accent_words": {
+  "He wrote the name. The bank didn't.": "BANK",
+  "Before you pay, your app shows a name for the account.": "NAME",
+  "Until 2025, that name could be one the other side typed.": "OTHER",
+  "Or one pulled off a QR code.": "QR",
+  "From 30 June 2025 it has to be the name on the bank's record.": "RECORD",
+  "And the app has to stop letting anyone edit it.": "EDIT",
+  "So the name on your screen is the one part of the payment the other side cannot write.": "CANNOT",
+  "Read it before you type the PIN.": "READ"
+ }
 }

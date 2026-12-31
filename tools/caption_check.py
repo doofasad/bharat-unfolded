@@ -27,7 +27,14 @@ def cards_for(d, name="script.json"):
         # An episode.json is a dict, not a list of lines. Measuring it as a list raised KeyError: 0 on
         # 89's first build, which stopped the render before it started. Measure the cards the renderer
         # will actually draw, drawn beats included.
-        return E.cards_for_episode(lines)
+        cards = E.cards_for_episode(lines)
+        if lines.get("drawn_cards"):
+            # a drawn episode captions one word at a time, so the unit measured is the word
+            words = []
+            for c in cards:
+                words.extend([w.upper() for w in c.split()])
+            return words
+        return cards
     if lines and isinstance(lines[0], dict):
         lines = [x.get("text", "") for x in lines]
     return E.cards_from_script(lines)
