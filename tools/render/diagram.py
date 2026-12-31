@@ -640,6 +640,9 @@ def _d_name_reveal(c, spec, t, dur):
     rule = str(spec.get("rule_date") or "")
     amount = str(spec.get("amount") or "")
     p = max(0.0, min(1.0, t / max(1e-6, dur)))
+    # one mechanism, three cards: a beat that only needs the payee's name stops before the strike, and a
+    # beat that only needs the bank's record starts after it. The animation is the same drawing either way.
+    only = str(spec.get("only") or "")
     band_top, band_bot = _band(spec)
     left, right = 60, W - 60
     # the label is drawn by the footer at the top of the band, and the credit at its foot: the sheet
@@ -661,12 +664,14 @@ def _d_name_reveal(c, spec, t, dur):
         c.line([(cx, row_y - 46), (cx, row_y + 46)], S["accent"], width=6)
     c.text(left + 76, row_y + 106, "typed by the payee, or read off a QR code", 38, S["mute"], anchor="lm")
 
-    if p >= 0.42:
+    if only == "typed":
+        return
+    if p >= 0.42 or only == "bank":
         w = c.measure(typed, 72)
-        grow = min(1.0, (p - 0.42) / 0.14)
+        grow = 1.0 if only == "bank" else min(1.0, (p - 0.42) / 0.14)
         c.line([(left + 68, row_y), (left + 68 + (w + 16) * grow, row_y)], S["accent"], width=10)
 
-    if p >= 0.60:
+    if p >= 0.60 or only == "bank":
         k = min(1.0, (p - 0.60) / 0.20)
         off = int(80 * (1.0 - _out(k)))
         by = row_y + 330
@@ -678,7 +683,7 @@ def _d_name_reveal(c, spec, t, dur):
             c.line([(lx - 18, ly - 34), (lx - 18, ly - 52), (lx + 18, ly - 52), (lx + 18, ly - 34)],
                    S["ink"], width=5)
 
-    if p >= 0.74:
+    if p >= 0.74 or only == "bank":
         c.line([(left + 44, bot - 150), (right - 44, bot - 150)], S["mute"], width=3)
         c.text(left + 44, bot - 92, "From %s" % rule, 44, S["accent"], anchor="lm")
         c.text(right - 44, bot - 92, "not editable", 40, S["mute"], anchor="rm")

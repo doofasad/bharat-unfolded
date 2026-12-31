@@ -338,8 +338,43 @@ def render_shot(shot, out, workdir, cap=None):
     os.replace(out + ".tmp.mp4", out)
 
 
+def cards_for_episode(episode):
+    """The cards this episode shows. One per script line when the beats are drawn.
+
+    A photographed episode splits a line into two or three word cards because the caption is the only
+    thing on screen. A drawn episode puts a mechanism on screen for the whole line, so splitting the line
+    would restart the drawing mid-thought. The voicing step and the render step both call this, so the wav
+    files and the shots cannot disagree about how many cards there are.
+    """
+    if episode.get("drawn_cards"):
+        return [l.strip() for l in (episode.get("script") or []) if l.strip()]
+    return cards_from_script(episode.get("script") or [])
+
+
+def drawn_shot(spec, out, dur, cap=None, fps=12):
+    """Render one drawn card as a shot: every frame comes from diagram.render, not from a photograph."""
+    import diagram
+    n = max(2, int(round(dur * fps)))
+    frames = os.path.join(os.path.dirname(out), "dr_" + os.path.basename(out).replace(".mp4", ""))
+    os.makedirs(frames, exist_ok=True)
+    for i in range(n):
+        img = diagram.render(spec, i / float(fps), dur)
+        img.convert("RGB").save(os.path.join(frames, "f%04d.png" % i))
+    tmp = out + ".tmp.mp4"
+    sh(FFMPEG + ' -y -v error -framerate %d -i "%s/f%%04d.png" -vf "format=yuv420p" -r %d '
+       '-c:v libx264 -preset ultrafast -crf 18 "%s"' % (fps, frames, FPS, tmp))
+    if cap:
+        # the caption rides the same overlay path a photographed shot uses
+        sh(FFMPEG + ' -y -v error -i "%s" -loop 1 -i "%s" -filter_complex "[0:v][1:v]overlay=0:0,format=yuv420p[v]" '
+           '-map "[v]" -t %.3f -r %d -c:v libx264 -preset ultrafast -crf 18 "%s"' % (tmp, cap, dur, FPS, out + ".cap.mp4"))
+        os.replace(out + ".cap.mp4", out)
+    else:
+        os.replace(tmp, out)
+
+
 def render(episode, workdir):
-    cards = cards_from_script(episode["script"])
+    cards = cards_for_episode(episode)
+    drawn = {d["card"]: d["spec"] for d in (episode.get("drawn_cards") or []) if d.get("card")}
     out_path = episode["out"]
     vdir = episode.get("audio_dir") or os.path.join(os.path.dirname(os.path.abspath(out_path)), ".voice")
     os.makedirs(vdir, exist_ok=True)
@@ -352,8 +387,13 @@ def render(episode, workdir):
     else:
         paths, durs = synth_cards(cards, vdir)
     voice, windows, total = join_audio(paths, durs, workdir)
-    photos = [p["path"] for p in episode["photos"]]
-    shots = plan_shots(cards, photos, windows)
+    photos = [p["path"] for p in (episode.get("photos") or [])]
+    if drawn:
+        # one shot per card, in order, each as long as its own voice window
+        shots = [{"card": c, "dur": windows[i] if i < len(windows) else 3.0,
+                  "photo": None, "crop": (0.5, 0.5, 1.0), "motion": "in"} for i, c in enumerate(cards)]
+    else:
+        shots = plan_shots(cards, photos, windows)
     caps = {}
     for i, c in enumerate(cards):
         p = os.path.join(workdir, "cap%02d.png" % i)
@@ -363,6 +403,10 @@ def render(episode, workdir):
             for i, s in enumerate(shots)]
     for j in jobs:
         if os.path.exists(j[1]) and os.path.getsize(j[1]) > 10000:
+            continue
+        spec = drawn.get(j[0]["card"])
+        if spec is not None:
+            drawn_shot(spec, j[1], j[0]["dur"], cap=j[3])
             continue
         render_shot(*j)
     lst = os.path.join(workdir, "shots.txt")

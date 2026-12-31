@@ -48,5 +48,144 @@
   ],
   "sourced": true
  },
- "source_strength": null
+ "source_strength": null,
+ "drawn_cards": [
+  {
+   "card": "He wrote the name. The bank didn't.",
+   "spec": {
+    "mechanism": "hand_writes",
+    "role": "explanation",
+    "style": "glow_vector",
+    "band": "full",
+    "dur": 5.0,
+    "label": "He wrote the name",
+    "credit": "NPCI OC-101A, 24 April 2025",
+    "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+    "written_name": "Sai Traders",
+    "by_whom": "not the bank's record"
+   }
+  },
+  {
+   "card": "Before you pay, your app shows a name for the account.",
+   "spec": {
+    "mechanism": "name_reveal",
+    "role": "explanation",
+    "style": "glow_vector",
+    "band": "full",
+    "dur": 4.5,
+    "label": "A name before you pay",
+    "credit": "NPCI OC-101A, 24 April 2025",
+    "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+    "only": "typed",
+    "amount": "₹1,200",
+    "typed_name": "Sai Traders",
+    "bank_name": "SAI TRADERS PVT LTD",
+    "rule_date": "30 June 2025"
+   }
+  },
+  {
+   "card": "Until 2025, that name could be one the other side typed.",
+   "spec": {
+    "mechanism": "name_reveal",
+    "role": "explanation",
+    "style": "glow_vector",
+    "band": "full",
+    "dur": 5.0,
+    "label": "The other side typed it",
+    "credit": "NPCI OC-101A, 24 April 2025",
+    "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+    "only": "typed",
+    "amount": "₹1,200",
+    "typed_name": "Sai Traders",
+    "bank_name": "SAI TRADERS PVT LTD",
+    "rule_date": "30 June 2025"
+   }
+  },
+  {
+   "card": "Or one pulled off a QR code.",
+   "spec": {
+    "mechanism": "name_reveal",
+    "role": "explanation",
+    "style": "glow_vector",
+    "band": "full",
+    "dur": 4.5,
+    "label": "Or read off a QR code",
+    "credit": "NPCI OC-101A, 24 April 2025",
+    "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+    "only": "typed",
+    "amount": "₹1,200",
+    "typed_name": "Sai Traders",
+    "bank_name": "SAI TRADERS PVT LTD",
+    "rule_date": "30 June 2025"
+   }
+  },
+  {
+   "card": "From 30 June 2025 it has to be the name on the bank's record.",
+   "spec": {
+    "mechanism": "name_reveal",
+    "role": "explanation",
+    "style": "glow_vector",
+    "band": "full",
+    "dur": 5.0,
+    "label": "The bank's record, from 30 June 2025",
+    "credit": "NPCI OC-101A, 24 April 2025",
+    "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+    "only": "bank",
+    "amount": "₹1,200",
+    "typed_name": "Sai Traders",
+    "bank_name": "SAI TRADERS PVT LTD",
+    "rule_date": "30 June 2025"
+   }
+  },
+  {
+   "card": "And the app has to stop letting anyone edit it.",
+   "spec": {
+    "mechanism": "name_reveal",
+    "role": "explanation",
+    "style": "glow_vector",
+    "band": "full",
+    "dur": 4.5,
+    "label": "And nobody can edit it",
+    "credit": "NPCI OC-101A, 24 April 2025",
+    "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+    "only": "bank",
+    "amount": "₹1,200",
+    "typed_name": "Sai Traders",
+    "bank_name": "SAI TRADERS PVT LTD",
+    "rule_date": "30 June 2025"
+   }
+  },
+  {
+   "card": "So the name on your screen is the one part of the payment the other side cannot write.",
+   "spec": {
+    "mechanism": "name_reveal",
+    "role": "explanation",
+    "style": "glow_vector",
+    "band": "full",
+    "dur": 5.0,
+    "label": "The one part they cannot write",
+    "credit": "NPCI OC-101A, 24 April 2025",
+    "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+    "only": "bank",
+    "amount": "₹1,200",
+    "typed_name": "Sai Traders",
+    "bank_name": "SAI TRADERS PVT LTD",
+    "rule_date": "30 June 2025"
+   }
+  },
+  {
+   "card": "Read it before you type the PIN.",
+   "spec": {
+    "mechanism": "pin_pause",
+    "role": "explanation",
+    "style": "glow_vector",
+    "band": "full",
+    "dur": 5.0,
+    "label": "Read it before the PIN",
+    "credit": "NPCI OC-101A, 24 April 2025",
+    "source": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+    "name_shown": "SAI TRADERS PVT LTD"
+   }
+  }
+ ]
 }
