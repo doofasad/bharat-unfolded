@@ -1,0 +1,52 @@
+{
+ "slug": "89-upi-name-on-screen",
+ "title": "He wrote the name. The bank didn't.",
+ "script": [
+  "He wrote the name. The bank didn't.",
+  "Before you pay, your app shows a name for the account.",
+  "Until 2025, that name could be one the other side typed.",
+  "Or one pulled off a QR code.",
+  "From 30 June 2025 it has to be the name on the bank's record.",
+  "And the app has to stop letting anyone edit it.",
+  "So the name on your screen is the one part of the payment the other side cannot write.",
+  "Read it before you type the PIN."
+ ],
+ "target_seconds": 42,
+ "voice_factor": 0.92,
+ "audio_dir": "episodes/89-upi-name-on-screen/voice",
+ "out": "episodes/89-upi-name-on-screen/final.mp4",
+ "photos": [],
+ "facts": [
+  {
+   "claim": "From 30 June 2025 UPI apps must show only the beneficiary's bank-recorded name before a payment",
+   "src1_url": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+   "src1_publisher": "NPCI",
+   "src2_url": "https://m.economictimes.com/wealth/spend/less-upi-frauds-now-thanks-to-this-new-feature-you-will-know-exactly-whom-you-are-making-upi-payment-to/amp_articleshow/120698374.cms",
+   "src2_publisher": "The Economic Times"
+  },
+  {
+   "claim": "Names pulled from QR codes or typed by the payee may no longer be displayed",
+   "src1_url": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+   "src1_publisher": "NPCI",
+   "src2_url": "https://m.economictimes.com/wealth/spend/less-upi-frauds-now-thanks-to-this-new-feature-you-will-know-exactly-whom-you-are-making-upi-payment-to/amp_articleshow/120698374.cms",
+   "src2_publisher": "The Economic Times"
+  },
+  {
+   "claim": "Apps must disable any feature that lets a user edit the beneficiary name",
+   "src1_url": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+   "src1_publisher": "NPCI",
+   "src2_url": "https://m.economictimes.com/wealth/spend/less-upi-frauds-now-thanks-to-this-new-feature-you-will-know-exactly-whom-you-are-making-upi-payment-to/amp_articleshow/120698374.cms",
+   "src2_publisher": "The Economic Times"
+  }
+ ],
+ "why_watch": "The name you check before paying was the other side's word until 30 June 2025, and now it is the bank's.",
+ "_note": "Explainer shape: no photographs, every beat is a drawn card. Cards are planned in beats.md and drawn by tools/render/diagram.py (name_reveal, hand_writes, pin_pause).",
+ "counter": {
+  "action": "Read the beneficiary name on the screen before you enter the PIN; it is the bank's record, not the payee's label.",
+  "sources": [
+   "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf"
+  ],
+  "sourced": true
+ },
+ "source_strength": null
+}
