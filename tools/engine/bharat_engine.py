@@ -487,7 +487,16 @@ def render(episode, workdir):
         durs = [float(sh(FFPROBE + ' -v error -show_entries format=duration -of csv=p=0 "%s"' % p).strip())
                 for p in paths]
     else:
-        paths, durs = synth_cards(cards, vdir)
+        # Say what is missing before trying the stand-in voice: a bare gTTS traceback hid the real cause
+        # for two builds, which was audio_dir pointing at a path that does not exist once it is joined to
+        # the episode folder. tools/queue.py also shadows the stdlib queue module that gTTS imports, so the
+        # stand-in cannot even be imported while tools/ is on the path.
+        print("engine: no voice files in %s for %d card(s); trying the stand-in voice" % (vdir, len(cards)))
+        try:
+            paths, durs = synth_cards(cards, vdir)
+        except Exception as exc:
+            raise SystemExit("REFUSED: no voice. %d card(s) expected in %s and the stand-in voice is "
+                             "unavailable (%s: %s)" % (len(cards), vdir, type(exc).__name__, exc))
     voice, windows, total = join_audio(paths, durs, workdir)
     photos = [p["path"] for p in (episode.get("photos") or [])]
     if drawn:
