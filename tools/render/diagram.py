@@ -892,8 +892,12 @@ def validate(spec):
     if not str(spec.get("source") or "").strip():
         err.append("no source: a card that cannot point at where its facts come from keeps the photo")
     dur = float(spec.get("dur", 0) or 0)
-    if not 4.0 <= dur <= 8.0:
-        err.append("duration %s s is outside the 4-8 s a card is allowed" % dur)
+    # 4-8 s was the rule for a card that stands alone as a beat. An explainer cuts every two to three seconds -
+    # the measured spec for the channel the owner named has a graphic event every two to six - so a beat card is
+    # shorter than a standalone one. The floor drops to 1.5 s and the ceiling stays where it was; the cut rate is
+    # measured by the engine's own gate, not here.
+    if not 1.5 <= dur <= 8.0:
+        err.append("duration %s s is outside the 1.5-8 s a beat card is allowed" % dur)
     if mech in MECHANISMS:
         err += MECHANISMS[mech][0](spec)
     return err
