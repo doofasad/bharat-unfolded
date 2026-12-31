@@ -1,0 +1,104 @@
+{
+ "slug": "93-contactless-card-switch",
+ "row": {
+  "slug": "93-contactless-card-switch",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "The tap symbol on your card is a switch, and it is off | Bharat Unfolded #Shorts",
+  "title_main": "Contactless card",
+  "title_sub": "Card controls",
+  "angle": "A card ships with contactless switched off, and a tap under 5,000 rupees needs no PIN once it is on.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "At issue a card may be enabled only for contact-based use at ATMs and PoS in India; contactless, online and international are switched on by the customer",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/477MD27112026EF6EF971FB54489288F4B731B409D9CE.PDF",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "shall be enabled for use only at contact-based points of usage",
+   "src1_tier": "primary",
+   "src2_url": "https://sbi.bank.in/documents/16012/78809/071122-ENHANCED+SECURITY+FEATURES+IN+DEBIT+CARD.pdf",
+   "src2_publisher": "State Bank of India",
+   "src2_quote": "a Debit Card is ENABLED only for Domestic ATM Cash and PoS",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "A contactless tap works without a PIN up to 5,000 rupees per transaction",
+   "value": "5000",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/477MD27112026EF6EF971FB54489288F4B731B409D9CE.PDF",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "transactions up to ₹5,000/- per transaction",
+   "src1_tier": "primary",
+   "src2_url": "https://www.hdfc.bank.in/debit-cards/terms-and-conditions",
+   "src2_publisher": "HDFC Bank",
+   "src2_quote": "For transaction of ₹5,000 or less just tap to pay",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The customer can switch contactless on or off and set the limit",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/477MD27112026EF6EF971FB54489288F4B731B409D9CE.PDF",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "facility to switch on / off and set / modify transaction limits",
+   "src1_tier": "primary",
+   "src2_url": "https://www.hdfc.bank.in/debit-cards/terms-and-conditions",
+   "src2_publisher": "HDFC Bank",
+   "src2_quote": "You can enable/disable your usage preference",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "The tap symbol on a debit card is not a feature that is simply there; it is a channel with a switch.",
+  "Under RBI's card rules a new card arrives enabled only for inserting at an ATM or a machine in India.",
+  "Tap-to-pay, online payments and international use stay off until the cardholder switches them on.",
+  "Once tap is on, a payment up to 5,000 rupees goes through with no PIN.",
+  "The switch is in the bank's app under card controls, and it can be turned back off."
+ ],
+ "counter": {
+  "action": "Open the bank app's card controls and switch contactless off if you never tap.",
+  "sources": [
+   "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/477MD27112026EF6EF971FB54489288F4B731B409D9CE.PDF",
+   "https://www.hdfc.bank.in/debit-cards/terms-and-conditions"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "",
+  "source": ""
+ },
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "Contactless card",
+  "title": "Contactless card",
+  "url": "",
+  "resolved_from": "research: RBI Directions 2026, bank terms"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2026-12-31T18:40:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}
