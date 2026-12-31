@@ -675,12 +675,20 @@ def _d_name_reveal(c, spec, t, dur):
         k = min(1.0, (p - 0.60) / 0.20)
         off = int(80 * (1.0 - _out(k)))
         by = row_y + 330
-        c.text(left + 76, by - 68, "BANK RECORD", 34, S["accent"], anchor="lm", track=6)
-        # the name shrinks rather than running off the sheet: it is the line the card is about
-        size = 78
-        while size > 40 and c.measure(bank, size) > (right - 76 - (left + 76)):
-            size -= 4
-        c.text(left + 76 + off, by, bank, size, S["ink"], anchor="lm")
+        c.text(left + 76, by - 104, "BANK RECORD", 34, S["accent"], anchor="lm", track=6)
+        # The bank's record is the punchline of the card, so it is the biggest thing on it and it is given
+        # two lines rather than being shrunk to one. Owner's note through the main agent, 31 Dec 2026: the
+        # clipping is not a type-size problem, it is that the punchline was set at the same size as
+        # everything else.
+        maxw = (right - 96) - (left + 76)
+        size = 104
+        lines = _wrap(c, bank, size, maxw)
+        while size > 64 and len(lines) > 2:
+            size -= 6
+            lines = _wrap(c, bank, size, maxw)
+        lh = int(size * 1.16)
+        for k, ln in enumerate(lines[:2]):
+            c.text(left + 76 + off, by + 6 + k * lh, ln, size, S["ink"], anchor="lm")
         if k > 0.6:
             lx, ly = right - 60, by - 68
             c.rect([lx - 30, ly - 34, lx + 30, ly + 28], fill=None, outline=S["ink"], width=5)
