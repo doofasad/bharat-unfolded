@@ -49,8 +49,14 @@ jobs:
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
             echo "falling back to the static build from the BtbN release"
             mkdir -p "$RUNNER_TEMP/ff"
-            curl -fsSL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/ff.tar.xz" \
-              https://github.com/BtbN/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-linux64-gpl.tar.xz
+            # The asset name is not fixed: the rolling "latest" release stopped publishing
+            # ffmpeg-master-latest-linux64-gpl.tar.xz and now carries build-numbered names, so the URL is
+            # resolved from the release at run time instead of being hard-coded. A 404 here cost a build
+            # on 31 Dec 2026 after apt had already timed out.
+            FF_URL=$(curl -fsSL --retry 3 --retry-delay 3 https://api.github.com/repos/BtbN/FFmpeg-Builds/releases/latest \
+              | python3 -c "import sys,json; a=json.load(sys.stdin)['assets']; print([x['browser_download_url'] for x in a if x['name'].endswith('-linux64-gpl.tar.xz') and 'shared' not in x['name']][0])")
+            echo "static build: $FF_URL"
+            curl -fsSL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/ff.tar.xz" "$FF_URL"
             tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$RUNNER_TEMP/ff" --strip-components=1
             sudo install -m 0755 "$RUNNER_TEMP/ff/bin/ffmpeg" "$RUNNER_TEMP/ff/bin/ffprobe" /usr/local/bin/
           fi
