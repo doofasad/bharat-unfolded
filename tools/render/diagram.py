@@ -684,6 +684,101 @@ def _d_name_reveal(c, spec, t, dur):
         c.text(right - 44, bot - 92, "not editable", 40, S["mute"], anchor="rm")
 
 
+def _v_hand_writes(spec):
+    err = []
+    if not str(spec.get("written_name") or "").strip():
+        err.append("hand_writes needs written_name: the name going into the field")
+    if not str(spec.get("by_whom") or "").strip():
+        err.append("hand_writes needs by_whom: whose name it is not, said in the card's own words")
+    return err
+
+
+def _d_hand_writes(c, spec, t, dur):
+    """A name being written into a payment sheet, by the side that is not the bank.
+
+    The pen is drawn, not a hand: a hand made of primitives reads as a mitten. A pen at the caret says
+    the same thing and stays honest about what the card is.
+    """
+    S = STYLES[c.style]
+    name = str(spec.get("written_name") or "")
+    by = str(spec.get("by_whom") or "")
+    p = max(0.0, min(1.0, t / max(1e-6, dur)))
+    band_top, band_bot = _band(spec)
+    left, right = 60, W - 60
+    top, bot = band_top + 92, band_bot - 120
+
+    c.rect([left, top, right, bot], fill=None, outline=S["ink"], width=5)
+    c.text(left + 44, top + 78, "BENEFICIARY", 34, S["mute"], anchor="lm", track=6)
+    row_y = top + 300
+    c.rect([left + 44, row_y - 70, right - 44, row_y + 70], fill=None, outline=S["mute"], width=4)
+
+    # the name arrives one letter at a time, and the pen rides the caret
+    show = name[:max(1, int(len(name) * min(1.0, p / 0.72)))] if p < 0.72 else name
+    c.text(left + 76, row_y, show, 74, S["ink"], anchor="lm")
+    cx = left + 76 + c.measure(show, 74) + 6
+    if p < 0.96:
+        c.line([(cx, row_y - 48), (cx, row_y + 48)], S["accent"], width=6)
+    # the pen: a body angled up and to the right from the caret, with a nib at the tip
+    c.line([(cx, row_y - 6), (cx + 86, row_y - 128)], S["ink"], width=12)
+    c.poly([(cx - 12, row_y + 10), (cx + 14, row_y - 6), (cx + 2, row_y - 26)],
+           fill=S["accent"], outline=None)
+
+    if p > 0.72:
+        c.text(left + 76, row_y + 116, by, 40, S["mute"], anchor="lm")
+
+
+def _v_pin_pause(spec):
+    err = []
+    if not str(spec.get("name_shown") or "").strip():
+        err.append("pin_pause needs name_shown: the name the viewer is being asked to read")
+    return err
+
+
+def _d_pin_pause(c, spec, t, dur):
+    """A finger coming down to a keypad and stopping, because the name above it is worth reading.
+
+    The countermeasure drawn as one action rather than a list: the hand does the right thing and the
+    accent is on the name, not on the pad.
+    """
+    S = STYLES[c.style]
+    name = str(spec.get("name_shown") or "")
+    p = max(0.0, min(1.0, t / max(1e-6, dur)))
+    band_top, band_bot = _band(spec)
+    left, right = 60, W - 60
+    top, bot = band_top + 92, band_bot - 120
+
+    # the name band, read first, accented
+    c.rect([left, top, right, top + 150], fill=None, outline=S["accent"], width=5)
+    c.text(left + 40, top + 48, "PAYING", 32, S["mute"], anchor="lm", track=6)
+    c.text(left + 40, top + 104, name, 60, S["accent"], anchor="lm")
+
+    # the pad
+    pad_top = top + 220
+    cols, rows = 3, 3
+    bw, bh = (right - left - 80) / cols, 120
+    keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+    for i, k in enumerate(keys):
+        r, col = divmod(i, cols)
+        x0 = left + 40 + col * bw
+        y0 = pad_top + r * (bh + 26)
+        c.rect([x0 + 12, y0, x0 + bw - 12, y0 + bh], fill=None, outline=S["mute"], width=3)
+        c.text(x0 + bw / 2, y0 + bh / 2, k, 52, S["ink"], anchor="mm")
+
+    # the finger: down towards the first key, then stopping short of it and holding
+    target_x, target_y = left + 40 + bw / 2, pad_top + bh / 2
+    stop = 0.55
+    k = min(1.0, p / stop) if p < stop else 1.0
+    retreat = max(0.0, (p - 0.86) / 0.14) if p > 0.86 else 0.0
+    y = target_y - 240 * (1.0 - _out(k)) + 90 * retreat
+    c.ellipse(target_x, y, 46, fill=None, outline=S["ink"], width=6)
+    c.ellipse(target_x, y, 18, fill=S["ink"], outline=None)
+    if p > stop:
+        # it stops, and the ring on the name says why
+        # the ring sits at the right of the band rather than after the name: a long bank name would
+        # push it off the frame, and a marker that can leave the frame is not a marker
+        c.ellipse(right - 60, top + 104, 22, fill=None, outline=S["accent"], width=5)
+
+
 MECHANISMS = {
     "lift": (_v_lift, _d_lift),
     "bore": (_v_bore, _d_bore),
@@ -693,6 +788,8 @@ MECHANISMS = {
     "corrosion": (_v_corrosion, _d_corrosion),
     "collapse": (_v_collapse, _d_collapse),
     "name_reveal": (_v_name_reveal, _d_name_reveal),
+    "hand_writes": (_v_hand_writes, _d_hand_writes),
+    "pin_pause": (_v_pin_pause, _d_pin_pause),
 }
 
 
