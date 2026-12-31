@@ -1,0 +1,70 @@
+name: 9-failure-watch
+
+# A red run on the publish path is the thing that silently eats a post: the schedule fires, something
+# breaks, and nobody notices until the evening has no video in it. This opens an issue the first time a
+# watched workflow fails and adds a comment to the same issue while it keeps failing, so one broken thing
+# is one issue rather than a hundred red crosses.
+
+on:
+  workflow_run:
+    workflows:
+      - "9-engine-publish"
+      - "0-daily"
+      - "0a-draft"
+      - "2-photos"
+      - "3-voice"
+      - "4-render"
+      - "5-post"
+      - "5b-post-artifact"
+    types: [completed]
+
+permissions:
+  issues: write
+  actions: read
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open the issue, or comment on the one already open
+        if: github.event.workflow_run.conclusion == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WF: ${{ github.event.workflow_run.name }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          EVENT: ${{ github.event.workflow_run.event }}
+        run: |
+          set -euo pipefail
+          TITLE="Pipeline failure: ${WF}"
+          BODY="**${WF}** failed on \`${BRANCH}\` (${EVENT}).
+
+          Run: ${RUN_URL}
+
+          Opened automatically by 9-failure-watch. Comment here while it keeps failing; close it when a
+          run passes, and the next failure opens a fresh one."
+          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"${TITLE}\"" \
+                  --json number --jq '.[0].number // empty')
+          if [ -n "${NUM}" ]; then
+            gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" \
+              --body "Failed again: ${RUN_URL}"
+            echo "commented on #${NUM}"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+          fi
+
+      - name: Close the issue when the same workflow passes
+        if: github.event.workflow_run.conclusion == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WF: ${{ github.event.workflow_run.name }}
+        run: |
+          set -euo pipefail
+          TITLE="Pipeline failure: ${WF}"
+          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"${TITLE}\"" \
+                  --json number --jq '.[0].number // empty')
+          if [ -n "${NUM}" ]; then
+            gh issue close "$NUM" --repo "$GITHUB_REPOSITORY" --comment "A later run passed."
+          fi
