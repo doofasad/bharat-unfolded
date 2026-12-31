@@ -477,8 +477,8 @@ def caption_filters(windows, workdir, tag="", accent=""):
         # The word sits in the caption band at the foot of the drawing, not in the middle of it, and it
         # carries its own dark box so it reads as a caption laid over the picture rather than as text
         # that belongs to the sheet.
-        out.append("drawtext=fontfile='%s':textfile='%s':fontsize=76:fontcolor=%s:"
-                   "box=1:boxcolor=black@0.55:boxborderw=26:x=(w-text_w)/2:y=1256:"
+        out.append("drawtext=fontfile='%s':textfile='%s':fontsize=46:fontcolor=%s:"
+                   "x=(w-text_w)/2:y=1594:"
                    "enable='between(t,%.3f,%.3f)'" % (font_path(), path, colour, a, b))
     return ",".join(out)
 

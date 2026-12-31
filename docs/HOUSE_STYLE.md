@@ -38,6 +38,49 @@ A title card is the most expensive mistake available here: it spends the only th
 whether the video is watched on something that is not the fraud. If a title appears at all it appears
 over a moving frame, never on its own.
 
+## What the measured spec adds
+
+The measured spec for @mindblowinganimatedfacts (checked 28 December 2026, from files rather than memory) was
+the one source missing from the first version of this page, and it is the one he named. Read against the rules
+above, it covers four of them and adds five, and it contradicts this page in two places. Everything below is
+measured: 91 storyboard frames at 2 s on one film, 93 at 1 s on the other, and 899 frame-difference samples.
+
+**Already covered:** hard cuts and no dissolves; the loop back to the first frame; one accent word against
+plain type; no presenter, subject centred, type upper third and caption at the foot.
+
+**Added, and now rules:**
+
+- **A graphic event every two to six seconds inside a card, while the plate under it barely moves.** Measured:
+  the frame-difference over two seconds of a still-with-push-in is 0.03 to 0.05, against 0.13 to 0.19 wherever
+  text changes. The text is the edit. A card that shows a drawing and then holds it is not the format.
+- **One device may carry a long stretch.** A single 24-hour clock dial with a sweeping arc and a running
+  counter runs 56 seconds of a 180-second film. A card does not need a new idea every beat; it needs one idea
+  that keeps developing.
+- **A full-frame flash to a warm light colour at section breaks, one or two frames, not a dissolve.** This is
+  the section marker, and it is also a hard visual change the frame-difference measures can see.
+- **Kinetic type as the motion vocabulary:** numbers counting up, words popping in, a glow on the key word,
+  and vector sweeps (an arc, an expanding ring, a stair rising). Not camera moves on a static drawing.
+- **Metaphor first, number second.** The physical image arrives after the arithmetic, as the thing that makes
+  it land, not before it as decoration.
+
+**Contradicted, and what I chose:**
+
+- **Captions.** The spec measures one line, sentence case, white at about 85%, 40 to 46 px on a 1080-high frame,
+  at about 83% height, with no box and no scrim, and one word in amber. This page had capitals at 76 px with a
+  dark box behind them, sitting at 65% height, because I was solving a caption landing inside a drawing.
+  **Chosen: the spec's placement and size, with the owner's one-word-at-a-time rule kept.** One word at a time
+  at 83% height, sentence case, no box, one word in the accent. It is lower than the drawing, so it cannot
+  collide with it, and the box was a workaround for a placement problem rather than a style.
+- **Sound.** That channel is a silent film with captions: three windows analysed, no speech, a continuous music
+  bed at -16.7 and -20.9 dB mean, and the words live on screen. This channel has a voice. **Chosen: keep the
+  voice.** It is the owner's channel and his episodes have spoken since the first one; the silent format is a
+  real option and it removes a whole step, and it is his decision, not a style call I should make in a page.
+  What the spec does give us either way is that the words have to work with the sound off, which is a test the
+  drawings now have to pass.
+- **Headline type.** Its headlines are 3D-extruded with a bevel and a soft shadow, which needs Blender or a paid
+  template. **Chosen: flat heavy type.** It is free, it renders on the runner tonight, and the extrusion is the
+  one thing in that spec money would buy.
+
 ## Where the sources disagreed, and what I chose
 
 **Paper against black.** `docs/STYLE.md` rule 2 sets a paper ground (`#F2ECE1`) with ink and one
