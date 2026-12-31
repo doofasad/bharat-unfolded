@@ -1,0 +1,134 @@
+{
+ "slug": "74-upi-free-shop-card-mdr",
+ "row": {
+  "slug": "74-upi-free-shop-card-mdr",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "finance",
+  "title": "Why a UPI sale costs the shop nothing and a card sale does not | Bharat Unfolded #Shorts",
+  "title_main": "Zero MDR",
+  "title_sub": "UPI and cards",
+  "angle": "A UPI sale is free for the shop because a 2019 law banned the fee; a card sale still carries one.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "Until December 2019 a shop accepting cards paid an MDR, which RBI capped at 0.40 per cent for small merchants and 0.90 per cent for the others on debit cards.",
+  "change_after": "From 1 January 2020 the PSS Act barred any bank or system provider from imposing a charge on a person paying or receiving through the prescribed modes, and CBDT prescribed UPI and RuPay debit.",
+  "change_duration": "2020"
+ },
+ "arc": {
+  "before": {
+   "claim": "Until December 2019 a shop accepting cards paid an MDR, which RBI capped at 0.40 per cent for small merchants and 0.90 per cent for the others on debit cards.",
+   "event_year": 2019,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "Reserve Bank of India",
+     "tier": "primary",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=21082"
+    },
+    {
+     "publisher": "Moneycontrol",
+     "tier": "secondary",
+     "url": "https://www.moneycontrol.com/news/business/rbi-discussion-paper-on-payments-seeks-feedback-on-upi-credit-card-charges-9046261.html"
+    }
+   ]
+  },
+  "after": {
+   "claim": "From 1 January 2020 the PSS Act barred any bank or system provider from imposing a charge on a person paying or receiving through the prescribed modes, and CBDT prescribed UPI and RuPay debit.",
+   "event_year": 2020,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "Central Board of Direct Taxes",
+     "tier": "primary",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2020-02/circular_32_2019.pdf"
+    },
+    {
+     "publisher": "Reserve Bank of India",
+     "tier": "primary",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=21082"
+    }
+   ]
+  },
+  "y0": 2019,
+  "y1": 2020,
+  "duration": "2020"
+ },
+ "facts": [
+  {
+   "claim": "From 1 January 2020 no bank or system provider may impose any charge, directly or indirectly, on a person paying or receiving through the prescribed modes",
+   "value": "2020",
+   "unit": "",
+   "short": "",
+   "event_year": 2020,
+   "src1_url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2020-02/circular_32_2019.pdf",
+   "src1_publisher": "Central Board of Direct Taxes",
+   "src1_quote": "any charge including the MDR (Merchant Discount Rate) shall not be applicable on or after",
+   "src1_tier": "primary",
+   "src2_url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=21082",
+   "src2_publisher": "Reserve Bank of India",
+   "src2_quote": "no bank or system provider shall impose, whether directly or indirectly, any charge upon a person making or receiving a payment",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "CBDT prescribed RuPay debit cards and UPI as the modes, so the zero-charge rule covers them and not the international card networks",
+   "value": "2",
+   "unit": " modes",
+   "short": "",
+   "event_year": 2020,
+   "src1_url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=21082",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "The Central Board of Direct Taxes notified RuPay debit cards and UPI as prescribed payment modes",
+   "src1_tier": "primary",
+   "src2_url": "https://www.moneycontrol.com/news/business/rbi-discussion-paper-on-payments-seeks-feedback-on-upi-credit-card-charges-9046261.html",
+   "src2_publisher": "Moneycontrol",
+   "src2_quote": "for debit cards, RuPay cards and UPI attract no charges",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "RBI caps debit card MDR at 0.90 per cent for ordinary merchants and 0.40 per cent for small ones, and has set no cap at all on credit cards",
+   "value": "0.90",
+   "unit": " per cent",
+   "short": "",
+   "event_year": 2022,
+   "src1_url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=21082",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "RBI has not issued any regulatory mandate or intervened on MDR for credit card transactions.",
+   "src1_tier": "primary",
+   "src2_url": "https://www.moneycontrol.com/news/business/rbi-discussion-paper-on-payments-seeks-feedback-on-upi-credit-card-charges-9046261.html",
+   "src2_publisher": "Moneycontrol",
+   "src2_quote": "Visa and Mastercard debit cards however attract MDR in the range of 0.4 to 0.9 percent",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "The shop's QR or card machine sends the amount to the shop's bank through an acquirer.",
+  "On a card sale the acquirer takes a merchant discount rate out of the shop's money.",
+  "On a UPI or RuPay debit sale no charge may be imposed, so the shop keeps the whole amount.",
+  "The cost of the free rail sits with the banks and the government, which is why RBI keeps asking who should pay for it."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "Zero MDR",
+  "title": "Zero MDR",
+  "url": "",
+  "resolved_from": "research: primary documents"
+ },
+ "gate_spec_version": "2026-12-24.1",
+ "written_at": "2026-12-31T17:55:00+05:30",
+ "written_by": "instinct-research"
+}

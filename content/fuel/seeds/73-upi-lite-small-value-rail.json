@@ -1,0 +1,149 @@
+{
+ "slug": "73-upi-lite-small-value-rail",
+ "row": {
+  "slug": "73-upi-lite-small-value-rail",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "finance",
+  "title": "UPI Lite: why small payments needed their own rail | Bharat Unfolded #Shorts",
+  "title_main": "UPI Lite",
+  "title_sub": "Small payments",
+  "angle": "Half of all UPI payments were ₹200 or less, so NPCI built a wallet that settles without touching the bank's core system.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "Before UPI Lite every UPI payment went to the bank's core system, and half of all UPI payments were ₹200 or less.",
+  "change_after": "On 20 September 2022 NPCI launched UPI Lite, an on-device wallet that pays up to ₹200 without a PIN and holds ₹2,000.",
+  "change_duration": "2022"
+ },
+ "arc": {
+  "before": {
+   "claim": "Before UPI Lite every UPI payment went to the bank's core system, and half of all UPI payments were ₹200 or less.",
+   "event_year": 2022,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "NPCI",
+     "tier": "secondary",
+     "url": "https://www.npci.org.in/uploads/UPI_OC_138_Introduction_of_On_Device_wallet_UPI_Lite_for_Small_Value_Transactions_a0930bbc3d.pdf"
+    },
+    {
+     "publisher": "Times of India",
+     "tier": "secondary",
+     "url": "https://timesofindia.indiatimes.com/business/india-business/upi-qr-rupay-cards-linked-upi-lite-starts/articleshow/94336295.cms"
+    }
+   ]
+  },
+  "after": {
+   "claim": "On 20 September 2022 NPCI launched UPI Lite, an on-device wallet that pays up to ₹200 without a PIN and holds ₹2,000.",
+   "event_year": 2022,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "Times of India",
+     "tier": "secondary",
+     "url": "https://timesofindia.indiatimes.com/business/india-business/upi-qr-rupay-cards-linked-upi-lite-starts/articleshow/94336295.cms"
+    },
+    {
+     "publisher": "NPCI",
+     "tier": "secondary",
+     "url": "https://www.npci.org.in/uploads/UPI_OC_138_Introduction_of_On_Device_wallet_UPI_Lite_for_Small_Value_Transactions_a0930bbc3d.pdf"
+    }
+   ]
+  },
+  "y0": 2022,
+  "y1": 2022,
+  "duration": "2022"
+ },
+ "facts": [
+  {
+   "claim": "About half of all UPI transactions were ₹200 or less when UPI Lite was designed",
+   "value": "50",
+   "unit": " per cent",
+   "short": "",
+   "event_year": 2022,
+   "src1_url": "https://www.npci.org.in/uploads/UPI_OC_138_Introduction_of_On_Device_wallet_UPI_Lite_for_Small_Value_Transactions_a0930bbc3d.pdf",
+   "src1_publisher": "NPCI",
+   "src1_quote": "50% of the total UPI transactions are having a transaction value of up to ₹200/-",
+   "src1_tier": "secondary",
+   "src2_url": "https://timesofindia.indiatimes.com/business/india-business/upi-qr-rupay-cards-linked-upi-lite-starts/articleshow/94336295.cms",
+   "src2_publisher": "Times of India",
+   "src2_quote": "Around 50% of transactions through UPI are of below Rs 200 value.",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "UPI Lite went live on 20 September 2022 with a ₹200 per-payment limit and a ₹2,000 wallet cap",
+   "value": "200",
+   "unit": "",
+   "short": "",
+   "event_year": 2022,
+   "src1_url": "https://timesofindia.indiatimes.com/business/india-business/upi-qr-rupay-cards-linked-upi-lite-starts/articleshow/94336295.cms",
+   "src1_publisher": "Times of India",
+   "src1_quote": "The upper limit of a UPI Lite payment transaction will be Rs 200, while the total limit of UPI Lite balance for an on-device wallet will be Rs 2,000 at any point in time.",
+   "src1_tier": "secondary",
+   "src2_url": "https://www.npci.org.in/uploads/UPI_OC_138_Introduction_of_On_Device_wallet_UPI_Lite_for_Small_Value_Transactions_a0930bbc3d.pdf",
+   "src2_publisher": "NPCI",
+   "src2_quote": "On-Device wallet",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "From December 2024 the limits rose to ₹1,000 a payment and ₹5,000 in the wallet",
+   "value": "1000",
+   "unit": "",
+   "short": "",
+   "event_year": 2024,
+   "src1_url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12752",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "the enhanced limits for UPI Lite shall be ₹1,000 per transaction, with ₹5,000 being the total limit at any point in time.",
+   "src1_tier": "primary",
+   "src2_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc2026824968201.pdf",
+   "src2_publisher": "Press Information Bureau",
+   "src2_quote": "wallet limit was increased to",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "UPI Lite debits the wallet on the phone and settles later, so the core banking system is not hit for each small payment",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2022,
+   "src1_url": "https://www.npci.org.in/uploads/UPI_OC_138_Introduction_of_On_Device_wallet_UPI_Lite_for_Small_Value_Transactions_a0930bbc3d.pdf",
+   "src1_publisher": "NPCI",
+   "src1_quote": "In phase 1, UPI Lite will process transactions in near offline mode",
+   "src1_tier": "secondary",
+   "src2_url": "https://timesofindia.indiatimes.com/business/india-business/upi-qr-rupay-cards-linked-upi-lite-starts/articleshow/94336295.cms",
+   "src2_publisher": "Times of India",
+   "src2_quote": "UPI Lite will reduce the debit load on the core banking system",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "You load money from your bank account into a wallet kept on the phone.",
+  "A small payment is debited from that wallet, with no PIN and no core-banking call.",
+  "The payee's bank is credited in a batched settlement later.",
+  "The wallet cap keeps the amount at risk small."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "UPI Lite",
+  "title": "UPI Lite",
+  "url": "",
+  "resolved_from": "research: primary documents"
+ },
+ "gate_spec_version": "2026-12-24.1",
+ "written_at": "2026-12-31T17:55:00+05:30",
+ "written_by": "instinct-research"
+}

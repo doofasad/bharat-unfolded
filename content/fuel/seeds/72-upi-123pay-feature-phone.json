@@ -1,0 +1,149 @@
+{
+ "slug": "72-upi-123pay-feature-phone",
+ "row": {
+  "slug": "72-upi-123pay-feature-phone",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "finance",
+  "title": "UPI on a cheap phone: how 123Pay works without internet | Bharat Unfolded #Shorts",
+  "title_main": "UPI123Pay",
+  "title_sub": "Feature phones",
+  "angle": "UPI needed a smartphone until 2022, when RBI built four routes for the 40 crore feature-phone users.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "Before 2022 UPI needed a smartphone and data; the only feature-phone route was the *99# USSD code, which RBI called cumbersome and not popular.",
+  "change_after": "On 8 March 2022 RBI launched UPI123Pay, giving feature-phone users four ways to pay without internet.",
+  "change_duration": "2022"
+ },
+ "arc": {
+  "before": {
+   "claim": "Before 2022 UPI needed a smartphone and data; the only feature-phone route was the *99# USSD code, which RBI called cumbersome and not popular.",
+   "event_year": 2022,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "Reserve Bank of India",
+     "tier": "primary",
+     "url": "https://www.rbi.org.in/SCRIPTs/BS_PressReleaseDisplay.aspx?prid=53385"
+    },
+    {
+     "publisher": "Indian Express",
+     "tier": "secondary",
+     "url": "https://indianexpress.com/article/business/banking-and-finance/rbi-launches-upi123pay-upi-service-on-feature-phones-7806489/"
+    }
+   ]
+  },
+  "after": {
+   "claim": "On 8 March 2022 RBI launched UPI123Pay, giving feature-phone users four ways to pay without internet.",
+   "event_year": 2022,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "Reserve Bank of India",
+     "tier": "primary",
+     "url": "https://www.rbi.org.in/SCRIPTs/BS_PressReleaseDisplay.aspx?prid=53385"
+    },
+    {
+     "publisher": "Press Information Bureau",
+     "tier": "primary",
+     "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc2026824968201.pdf"
+    }
+   ]
+  },
+  "y0": 2022,
+  "y1": 2022,
+  "duration": "2022"
+ },
+ "facts": [
+  {
+   "claim": "RBI launched UPI123Pay for feature phones on 8 March 2022",
+   "value": "2022",
+   "unit": "",
+   "short": "",
+   "event_year": 2022,
+   "src1_url": "https://www.rbi.org.in/SCRIPTs/BS_PressReleaseDisplay.aspx?prid=53385",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "UPI123Pay – Option to make Unified Payments Interface (UPI) payments for feature phone users",
+   "src1_tier": "primary",
+   "src2_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc2026824968201.pdf",
+   "src2_publisher": "Press Information Bureau",
+   "src2_quote": "were brought into the digital payments",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "India had more than 40 crore feature phone subscribers when it launched",
+   "value": "40",
+   "unit": " crore",
+   "short": "",
+   "event_year": 2022,
+   "src1_url": "https://www.rbi.org.in/SCRIPTs/BS_PressReleaseDisplay.aspx?prid=53385",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "there are more than 40 crore feature phone mobile subscribers in the country",
+   "src1_tier": "primary",
+   "src2_url": "https://indianexpress.com/article/business/banking-and-finance/rbi-launches-upi123pay-upi-service-on-feature-phones-7806489/",
+   "src2_publisher": "Indian Express",
+   "src2_quote": "the service will allow 40 crore feature phone users across India to access the payment service",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The four routes are an app, a missed call, an IVR number and sound-based proximity payment",
+   "value": "4",
+   "unit": "",
+   "short": "",
+   "event_year": 2022,
+   "src1_url": "https://www.rbi.org.in/SCRIPTs/BS_PressReleaseDisplay.aspx?prid=53385",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "Proximity Sound-based Payments",
+   "src1_tier": "primary",
+   "src2_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc2026824968201.pdf",
+   "src2_publisher": "Press Information Bureau",
+   "src2_quote": "interactive voice response (IVR) number, app-based functionality, missed calls-based approach and proximity sound-based payments",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "The older route was the *99# USSD code, which RBI itself called cumbersome",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2022,
+   "src1_url": "https://www.rbi.org.in/SCRIPTs/BS_PressReleaseDisplay.aspx?prid=53385",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "UPI can be accessed through NUUP (National Unified USSD Platform) using the short code of *99#",
+   "src1_tier": "primary",
+   "src2_url": "https://indianexpress.com/article/business/banking-and-finance/rbi-launches-upi123pay-upi-service-on-feature-phones-7806489/",
+   "src2_publisher": "Indian Express",
+   "src2_quote": "So far UPI was available only across all smartphones in India",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "A feature-phone user has no app store and no data pack.",
+  "123Pay takes a missed call or an IVR call to a fixed number instead.",
+  "The bank calls back or asks for the UPI PIN to authorise.",
+  "The payment still runs on the same UPI switch as a smartphone payment."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "UPI123Pay",
+  "title": "UPI123Pay",
+  "url": "",
+  "resolved_from": "research: primary documents"
+ },
+ "gate_spec_version": "2026-12-24.1",
+ "written_at": "2026-12-31T17:55:00+05:30",
+ "written_by": "instinct-research"
+}

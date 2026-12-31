@@ -1,0 +1,149 @@
+{
+ "slug": "77-upi-paynow-singapore-link",
+ "row": {
+  "slug": "77-upi-paynow-singapore-link",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "finance",
+  "title": "Your UPI ID now works in Singapore. What the link does | Bharat Unfolded #Shorts",
+  "title_main": "UPI-PayNow",
+  "title_sub": "Cross-border payments",
+  "angle": "RBI and Singapore's MAS linked UPI to PayNow in 2023, so a UPI ID can pay a Singapore mobile number.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "Before February 2023 a UPI user could not send money to a Singapore account; the rail stopped at India's border.",
+  "change_after": "On 21 February 2023 RBI and MAS launched the UPI-PayNow linkage, letting a user send with just a UPI ID or a Singapore mobile number.",
+  "change_duration": "2023"
+ },
+ "arc": {
+  "before": {
+   "claim": "Before February 2023 a UPI user could not send money to a Singapore account; the rail stopped at India's border.",
+   "event_year": 2022,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "Reserve Bank of India",
+     "tier": "primary",
+     "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=55260"
+    },
+    {
+     "publisher": "Monetary Authority of Singapore",
+     "tier": "secondary",
+     "url": "https://www.mas.gov.sg/news/media-releases/2023/launch-of-real-time-payments-between-singapore-and-india"
+    }
+   ]
+  },
+  "after": {
+   "claim": "On 21 February 2023 RBI and MAS launched the UPI-PayNow linkage, letting a user send with just a UPI ID or a Singapore mobile number.",
+   "event_year": 2023,
+   "class": null,
+   "extent": "",
+   "magnitude": "",
+   "toll": 0,
+   "sources": [
+    {
+     "publisher": "Reserve Bank of India",
+     "tier": "primary",
+     "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=55260"
+    },
+    {
+     "publisher": "Monetary Authority of Singapore",
+     "tier": "secondary",
+     "url": "https://www.mas.gov.sg/news/media-releases/2023/launch-of-real-time-payments-between-singapore-and-india"
+    }
+   ]
+  },
+  "y0": 2022,
+  "y1": 2023,
+  "duration": "2023"
+ },
+ "facts": [
+  {
+   "claim": "RBI and MAS launched the UPI-PayNow link on 21 February 2023",
+   "value": "2023",
+   "unit": "",
+   "short": "",
+   "event_year": 2023,
+   "src1_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=55260",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "today witnessed the launch of cross-border linkage between India and Singapore",
+   "src1_tier": "primary",
+   "src2_url": "https://www.mas.gov.sg/news/media-releases/2023/launch-of-real-time-payments-between-singapore-and-india",
+   "src2_publisher": "Monetary Authority of Singapore",
+   "src2_quote": "today launched the linkage between Singapore",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Six Indian banks took part at launch, four of them in both directions",
+   "value": "6",
+   "unit": " banks",
+   "short": "",
+   "event_year": 2023,
+   "src1_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=55260",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "State Bank of India, Indian Overseas Bank, Indian Bank and ICICI Bank will facilitate both inward and outward remittances",
+   "src1_tier": "primary",
+   "src2_url": "https://www.mas.gov.sg/news/media-releases/2023/launch-of-real-time-payments-between-singapore-and-india",
+   "src2_publisher": "Monetary Authority of Singapore",
+   "src2_quote": "India participants are Axis Bank, DBS India, ICICI Bank, Indian Bank, Indian Overseas Bank and State Bank of India.",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "A sender needs only a UPI ID, a mobile number or a virtual address, not bank details",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2023,
+   "src1_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=55260",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "using just the UPI-id, mobile number, or Virtual Payment Address (VPA)",
+   "src1_tier": "primary",
+   "src2_url": "https://www.mas.gov.sg/news/media-releases/2023/launch-of-real-time-payments-between-singapore-and-india",
+   "src2_publisher": "Monetary Authority of Singapore",
+   "src2_quote": "They can do this using just the mobile phone number, UPI identity, or Virtual Payment Address",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "An Indian user could remit up to ₹60,000 a day over the link at launch",
+   "value": "60000",
+   "unit": "",
+   "short": "",
+   "event_year": 2023,
+   "src1_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=55260",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "an Indian user can remit up to ₹60,000 in a day (equivalent to around SGD 1,000)",
+   "src1_tier": "primary",
+   "src2_url": "https://www.mas.gov.sg/news/media-releases/2023/launch-of-real-time-payments-between-singapore-and-india",
+   "src2_publisher": "Monetary Authority of Singapore",
+   "src2_quote": "At launch, selected DBS customers will be able to transfer funds of up to SGD200 per transaction, capped at SGD500 per day.",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "Your UPI app asks for the recipient's PayNow number or VPA.",
+  "The Indian switch hands the message to Singapore's PayNow system.",
+  "PayNow credits the Singapore account in Singapore dollars.",
+  "Both countries' limits and capital rules apply at each end."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "UPI-PayNow",
+  "title": "UPI-PayNow",
+  "url": "",
+  "resolved_from": "research: primary documents"
+ },
+ "gate_spec_version": "2026-12-24.1",
+ "written_at": "2026-12-31T17:55:00+05:30",
+ "written_by": "instinct-research"
+}
