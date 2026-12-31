@@ -361,6 +361,30 @@ def arc_problem(seed, spec=None):
                 "source": src, "why": why}
 
 
+def steps_problem(seed, spec=None):
+    """('', shape) when the seed is a mechanism explainer, else (reason, None).
+
+    Owner, 31 December 2026: the channel explains a mechanism as well as a dated change. A mechanism is
+    an ordered set of steps, and a step that states a fact carries its source. It needs no before and no
+    after, because the story is how the thing works rather than when it changed. Nothing about sourcing
+    moves: the same facts, the same two sources per fact, the same refusals. This only says that a seed
+    with no dated change is still a seed when it carries a mechanism.
+    """
+    steps = seed.get("steps") or []
+    if isinstance(steps, str):
+        steps = [steps]
+    steps = [str(x).strip() for x in steps if str(x).strip()]
+    if len(steps) < 2:
+        return "no mechanism either: %d ordered step(s)" % len(steps), None
+    facts = seed.get("facts") or []
+    if len(facts) < 3:
+        return "needs at least three facts, has %d" % len(facts), None
+    for i, f in enumerate(facts):
+        if not (str(f.get("src1_url") or "").strip() and str(f.get("src2_url") or "").strip()):
+            return "fact %d carries fewer than two sources" % (i + 1), None
+    return "", {"kind": "mechanism", "steps": steps, "facts": len(facts)}
+
+
 def stale(seed, spec=None):
     """('' when current) the staleness sentence for a seed built against another spec."""
     current = version() if spec is None else spec.get("version", "")

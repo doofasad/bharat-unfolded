@@ -32,8 +32,17 @@ def main():
         return 1
     problem, arc = gate_spec.arc_problem(seed)
     if not arc:
-        print("REFUSED: no documented change: %s" % problem)
-        return 1
+        # Owner, 31 Dec 2026: a mechanism with no history is a valid explainer. The arc rule keeps its
+        # place for a history; a seed that states ordered steps and sources every fact clears on shape.
+        mproblem, mech = gate_spec.steps_problem(seed)
+        if not mech:
+            print("REFUSED: no documented change (%s) and no mechanism (%s)" % (problem, mproblem))
+            return 1
+        print("shape: mechanism, %d ordered steps, %d facts, every fact sourced twice"
+              % (len(mech["steps"]), mech["facts"]))
+        print("OK: spec %s, %d facts, mechanism accepted"
+              % (seed.get("gate_spec_version") or "derived", mech["facts"]))
+        return 0
     print("arc: %s (%s) then %s (%s) - %s" % (arc["before"][:70], arc["before_year"],
                                               arc["after"][:70], arc["after_year"], arc["why"]))
     facts = seed.get("facts") or []
