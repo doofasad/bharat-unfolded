@@ -81,16 +81,25 @@ def expand(field, low, high):
 
 
 def parse_crons(text):
-    """Every `- cron: '...'` in a workflow, as UTC (hour, minute) pairs. Daily patterns only."""
+    """Every `- cron: '...'` in a workflow, as UTC (hour, minute) pairs.
+
+    Daily patterns and day-of-week patterns are both read: on 30 Dec 2026 the owner moved the channel to
+    three fires a week (Monday, Wednesday, Friday), and a health check that refused the expression would
+    have failed the build for a change he asked for. A day-of-month or month restriction is still
+    refused, because the posting calendar is expressed as weekdays.
+    """
     pairs = set()
     for expr in re.findall(r"-\s*cron:\s*['\"]([^'\"]+)['\"]", text):
         parts = expr.split()
-        if len(parts) != 5 or parts[2:] != ["*", "*", "*"]:
-            raise SystemExit("slot_health: cron %r is not a daily pattern" % expr)
+        if len(parts) != 5 or parts[3] != "*" or parts[2] != "*":
+            raise SystemExit("slot_health: cron %r is not a daily or weekday pattern" % expr)
+        dows = None if parts[4] == "*" else set(expand(parts[4], 0, 7))
+        if dows and 7 in dows:
+            dows.add(0)                       # both 0 and 7 mean Sunday
         for h in expand(parts[1], 0, 23):
             for m in expand(parts[0], 0, 59):
-                pairs.add((h, m))
-    return sorted(pairs)
+                pairs.add((h, m, tuple(sorted(dows)) if dows else None))
+    return sorted(pairs, key=lambda p: (p[0], p[1], p[2] or ()))
 
 
 def expected_fires(day):
@@ -98,8 +107,11 @@ def expected_fires(day):
     with open(WORKFLOW, encoding="utf-8") as f:
         crons = parse_crons(f.read())
     fires = []
-    for h, m in crons:
-        fires.append(datetime(day.year, day.month, day.day, h, m, tzinfo=UTC).astimezone(IST))
+    for h, m, dows in crons:
+        at = datetime(day.year, day.month, day.day, h, m, tzinfo=UTC).astimezone(IST)
+        if dows and at.isoweekday() % 7 not in dows:   # cron Sunday is 0, isoweekday Sunday is 7
+            continue
+        fires.append(at)
     return sorted(fires)
 
 
