@@ -617,6 +617,7 @@ def _panel(c, box, spec):
     """
     S = STYLES[c.style]
     lit = spec.get("panel") or (46, 58, 78)
+    lit = tuple(int(x) for x in lit)          # a spec arrives from JSON, where a colour is a list
     c.rect(box, fill=lit, outline=None)
     return S
 
