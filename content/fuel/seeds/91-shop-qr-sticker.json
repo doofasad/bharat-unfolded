@@ -1,0 +1,108 @@
+{
+ "slug": "91-shop-qr-sticker",
+ "row": {
+  "slug": "91-shop-qr-sticker",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "The QR code on the counter is not the shop's code | Bharat Unfolded #Shorts",
+  "title_main": "QR sticker",
+  "title_sub": "Fraud explained",
+  "angle": "A sticker pasted over a shop's own QR code pays the fraudster, and the shop only finds out when no notification arrives.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "Fraudsters paste counterfeit QR codes over genuine ones at shops, and the payment goes to their account",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://timesofindia.indiatimes.com/city/jaipur/cops-warn-against-fake-qr-code-fraud/articleshow/121631302.cms",
+   "src1_publisher": "Times of India",
+   "src1_quote": "Fraudsters are sticking counterfeit QR codes over genuine ones at shops",
+   "src1_tier": "primary",
+   "src2_url": "https://hindi.asianetnews.com/state/rajasthan/rajasthan-police-issued-advisory-for-new-fraud-with-qr-codes-at-shops/articleshow-h6k6ki8",
+   "src2_publisher": "Asianet News Hindi",
+   "src2_quote": "असली QR कोड की जगह खुद का फर्जी कोड चिपका",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The shopkeeper usually notices only when no payment notification arrives",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://timesofindia.indiatimes.com/city/jaipur/cops-warn-against-fake-qr-code-fraud/articleshow/121631302.cms",
+   "src1_publisher": "Times of India",
+   "src1_quote": "shopkeepers realised something was wrong only when no payment notification was received",
+   "src1_tier": "primary",
+   "src2_url": "https://hindi.asianetnews.com/state/rajasthan/rajasthan-police-issued-advisory-for-new-fraud-with-qr-codes-at-shops/articleshow-h6k6ki8",
+   "src2_publisher": "Asianet News Hindi",
+   "src2_quote": "व्यापारियों को QR कोड नियमित जांचने और सुरक्षित रखने की सलाह",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The police advice is to keep the code tamper-proof and in the shopkeeper's line of sight",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://timesofindia.indiatimes.com/city/jaipur/cops-warn-against-fake-qr-code-fraud/articleshow/121631302.cms",
+   "src1_publisher": "Times of India",
+   "src1_quote": "place QR codes in secure, tamper-proof spots, preferably within their line of sight",
+   "src1_tier": "primary",
+   "src2_url": "https://hindi.asianetnews.com/state/rajasthan/rajasthan-police-issued-advisory-for-new-fraud-with-qr-codes-at-shops/articleshow-h6k6ki8",
+   "src2_publisher": "Asianet News Hindi",
+   "src2_quote": "अपराधी अब दुकानों पर लगे असली QR कोड",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "A shop's QR code is a payment address printed on a sticker or a standee.",
+  "A fraudster pastes his own code over it, or over part of it.",
+  "You scan and pay; the money goes to him, and the shop's phone stays silent.",
+  "The shop notices only after you have left, which is when recovery becomes hardest."
+ ],
+ "counter": {
+  "action": "Check the code is the shop's own and that the name on your screen matches the shop before you pay.",
+  "sources": [
+   "https://timesofindia.indiatimes.com/city/jaipur/cops-warn-against-fake-qr-code-fraud/articleshow/121631302.cms",
+   "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "",
+  "source": ""
+ },
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "QR sticker",
+  "title": "QR sticker",
+  "url": "",
+  "resolved_from": "research: primary advisories"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2026-12-31T18:20:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only",
+ "source_strength": {
+  "level": "advisory-only",
+  "why": "Sources are reported police advisories, not the primary document. Defensive instruction only: the episode must not state what the law requires.",
+  "set_by": "the researcher and the main agent, 31 Dec 2026, relayed to the pipeline"
+ }
+}

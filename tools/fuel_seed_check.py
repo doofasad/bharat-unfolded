@@ -71,6 +71,9 @@ def note_ending(seed):
             print("scam words: %s" % str((seed.get("scam_words") or {}).get("phrase") or "")[:90])
         return
     print("NOTE: no sourced countermeasure, so this seed cannot end its episode yet")
+    strength = seed.get("source_strength") or {}
+    if strength.get("level"):
+        print("source strength: %s - %s" % (strength["level"], str(strength.get("why") or "")[:80]))
 
 
 if __name__ == "__main__":

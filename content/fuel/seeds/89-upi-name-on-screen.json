@@ -1,0 +1,102 @@
+{
+ "slug": "89-upi-name-on-screen",
+ "row": {
+  "slug": "89-upi-name-on-screen",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "The name on the screen is the bank's record now | Bharat Unfolded #Shorts",
+  "title_main": "Beneficiary name",
+  "title_sub": "Fraud fix",
+  "angle": "Since 30 June 2025 a UPI app must show the name the bank holds for the account, not the name the payee chose.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "From 30 June 2025 UPI apps must show only the beneficiary's bank-recorded name before a payment",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+   "src1_publisher": "NPCI",
+   "src1_quote": "UPI applications shall ensure that only the ultimate beneficiary",
+   "src1_tier": "primary",
+   "src2_url": "https://m.economictimes.com/wealth/spend/less-upi-frauds-now-thanks-to-this-new-feature-you-will-know-exactly-whom-you-are-making-upi-payment-to/amp_articleshow/120698374.cms",
+   "src2_publisher": "The Economic Times",
+   "src2_quote": "all UPI applications should only show the name of the ultimate beneficiary",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Names pulled from QR codes or typed by the payee may no longer be displayed",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+   "src1_publisher": "NPCI",
+   "src1_quote": "Names extracted from QR codes, user-defined names of the payee",
+   "src1_tier": "primary",
+   "src2_url": "https://m.economictimes.com/wealth/spend/less-upi-frauds-now-thanks-to-this-new-feature-you-will-know-exactly-whom-you-are-making-upi-payment-to/amp_articleshow/120698374.cms",
+   "src2_publisher": "The Economic Times",
+   "src2_quote": "eliminating misleading display names, which are currently being exploited by scammers",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Apps must disable any feature that lets a user edit the beneficiary name",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf",
+   "src1_publisher": "NPCI",
+   "src1_quote": "disable any features allowing users to modify",
+   "src1_tier": "primary",
+   "src2_url": "https://m.economictimes.com/wealth/spend/less-upi-frauds-now-thanks-to-this-new-feature-you-will-know-exactly-whom-you-are-making-upi-payment-to/amp_articleshow/120698374.cms",
+   "src2_publisher": "The Economic Times",
+   "src2_quote": "Starting June 30, all UPI",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "Before you pay, the app shows a name for the account you are paying.",
+  "Until 2025 that name could be one the payee typed, or one pulled from a QR code.",
+  "Since 30 June 2025 apps must show the bank-recorded name and must stop letting anyone edit it.",
+  "That makes the name on the screen worth reading: it is the only part of the payment the other side cannot write."
+ ],
+ "counter": {
+  "action": "Read the beneficiary name on the screen before you enter the PIN; it is the bank's record, not the payee's label.",
+  "sources": [
+   "https://www.npci.org.in/uploads/UPI_OC_No_101_A_FY_2025_26_Strengthening_beneficiary_name_verification_and_display_during_UPI_transactions_eb7bd7ed72.pdf"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "",
+  "source": ""
+ },
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "Beneficiary name",
+  "title": "Beneficiary name",
+  "url": "",
+  "resolved_from": "research: primary advisories"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2026-12-31T18:20:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}
