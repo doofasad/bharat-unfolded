@@ -35,6 +35,8 @@ jobs:
         run: python3 -m pip install --quiet pillow
       - name: Prove the caption layer draws one word at a time in a black box
         run: python3 tools/render/captions.py --selftest
+      - name: Prove the five moves are reported, and a skipped one says so
+        run: python3 -c "import sys; sys.path.insert(0,'tools'); import draft_episode as D; sys.exit(D.move_report_selftest())"
       - name: Prove a script that asserts what its sources do not carry is refused
         run: python3 tools/script_to_seed.py --selftest
       - name: The daily path and the test path run the same steps

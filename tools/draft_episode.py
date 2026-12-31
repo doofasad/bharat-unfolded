@@ -260,24 +260,27 @@ Before returning the script, read it aloud in your head: if a line sounds like a
 translation, or a press release, rewrite it as something a person would say to a friend."""
 
 STORY_MOVES = """
-FOUR MOVES (owner's, 29 Dec 2026, from the reel he sent on 28 Dec)
-Every script carries all four. Each one works inside the hard rules above and none of them may add a
+FIVE MOVES (owner's, 29 Dec 2026 from the reel he sent on 28 Dec, corrected 31 Dec 2026)
+Every script carries all five. Each one works inside the hard rules above and none of them may add a
 fact: where a move would need something the numbered facts do not give, leave that move out rather
-than invent it.
-1. Withhold the subject. Line 1 is a detail that only makes sense once the reveal lands: the viewer
-cannot say what the video is about after line 1, and can after line 3. This is the hook rule stated
-as a test. If line 1 could be the title, it is wrong.
-2. Set a contrast. Show the change as two things side by side - the figure before and the figure
-after, the thing as it was and the thing as it is - so the size of the change is visible. Never one
-number alone. Both sides must come from identified facts, and the two-figure limit above still holds.
-3. Say why now. One line gives the present stake: what is still true, still counting, or still being
+than invent it, and the log says which one was left out.
+1. New reveal. Line 1 is a detail that only makes sense once the reveal lands: the viewer cannot say
+what the video is about after line 1, and can after line 3. This is the hook rule stated as a test.
+If line 1 could be the title, it is wrong.
+2. Contrast. Show the change as two things side by side - the figure before and the figure after, the
+thing as it was and the thing as it is - so the size of the change is visible. Never one number alone.
+Both sides must come from identified facts, and the two-figure limit above still holds.
+3. Urgency. One line gives the present stake: what is still true, still counting, or still being
 decided. If no fact gives a present stake, leave the line out; invented urgency is a false claim.
-4. Name the record. The line before the return names what the story rests on - the survey, the
-audit, the ministry's own report, the court record - in plain words, without a year and without a
-personal name, because those are banned after line 1. The exact citation stays in the sources and
-the description, not in the narration.
+4. Bullseye proof. The single strongest sourced fact in the pack - the toll, the record, the figure
+the whole story turns on - placed where it lands hardest rather than wherever it falls, and it must be
+that fact and not merely the only number in the script. The strongest fact is the one the sources give
+the largest consequence to; the log names it.
+5. Name the record. The line before the return names what the story rests on - the survey, the audit,
+the ministry's own report, the court record - in plain words, without a year and without a personal
+name, because those are banned after line 1. The exact citation stays in the sources and the
+description, not in the narration.
 """
-
 if CL.EN:
     SYSTEM = SYSTEM + "\n" + ENGLISH_BLOCK + "\n" + STORY_MOVES
 
@@ -999,7 +1002,99 @@ def ask_model(seed, feedback=None, hook=None):
             raise SystemExit(75)
         print("Subject held: supplied facts do not document a change over time.", file=sys.stderr)
         raise SystemExit(76)
+    print("MOVES: %s" % move_report(lines, seed))
     return lines
+
+
+MOVE_WORDS = {
+    "urgency": re.compile(r"\b(still|today|tonight|now|remains?|remained|is being|are being|"
+                          r"has not|have not|yet to)\b", re.I),
+    "record": re.compile(r"\b(report|survey|surveyed|audit|record|inquiry|commission|ministry|"
+                         r"study|committee|bill|court|tribunal|white paper)\b", re.I),
+}
+RATIO = re.compile(r"\b(times? (?:the|its|that)|compared (?:with|to)|from \d[\d,.]* to \d[\d,.]*|"
+                   r"more than double|nearly double|half the|twice)\b", re.I)
+
+
+def _figures(line):
+    out = []
+    for n in re.findall(r"\d[\d,.]*", line or ""):
+        n = n.strip(".,")
+        if re.fullmatch(r"(1[0-9]{3}|20[0-2][0-9])", n):
+            continue                              # a year is a date, not a figure
+        out.append(n)
+    return out
+
+
+def move_report(lines, seed):
+    """Which of the five moves the script carries, and which it does not. A report, never a gate.
+
+    The owner asked on 31 Dec 2026 for each move to be named in the log, so a script that skips one
+    says so instead of the skip being invisible. Nothing here refuses a script: the gates do that.
+    """
+    lines = [l for l in (lines or []) if str(l).strip()]
+    subject = str((seed or {}).get("title_main") or (seed or {}).get("subject") or "")
+    subject_words = {w for w in re.findall(r"[a-z]{3,}", subject.casefold())}
+    body = " ".join(str(l) for l in lines)
+    out = {}
+
+    def has_subject(line):
+        return bool({w for w in re.findall(r"[a-z]{3,}", str(line).casefold())} & subject_words)
+
+    out["new reveal"] = "yes" if (lines and not has_subject(lines[0])
+                                  and any(has_subject(l) for l in lines[1:3])) else "no"
+    figs = []
+    for l in lines:
+        figs += _figures(l)
+    out["contrast"] = "yes" if (len(set(figs)) >= 2 or RATIO.search(body)) else "no"
+
+    facts = (seed or {}).get("facts") or []
+    strongest = None
+    best = -1
+    for f in facts:
+        claim = str(f.get("claim") or "")
+        toll = 0
+        m = re.search(r"\b(\d[\d,]*)\b", claim)
+        if m and re.search(r"\b(killed|died|dead|deaths?|casualties)\b", claim, re.I):
+            try:
+                toll = int(m.group(1).replace(",", ""))
+            except ValueError:
+                toll = 0
+        if toll > best:
+            best, strongest = toll, f
+    if strongest is None:
+        out["bullseye"] = "skipped (no consequence fact in the pack)"
+    else:
+        figures = _figures(strongest.get("claim", ""))
+        hit = any(fig in _figures(l) for fig in figures for l in lines) if figures else False
+        out["bullseye"] = "yes" if hit else "no (strongest fact not used)"
+    out["urgency"] = "yes" if MOVE_WORDS["urgency"].search(body) else "skipped (no present stake in the facts)"
+    out["record"] = "yes" if any(MOVE_WORDS["record"].search(l) for l in lines[-3:]) else "no"
+    return ", ".join("%s: %s" % (k, v) for k, v in out.items())
+
+
+def move_report_selftest():
+    fails = []
+
+    def check(name, ok, detail=""):
+        print("%-58s %s%s" % (name, "ok" if ok else "FAIL", ("  " + detail) if detail and not ok else ""))
+        if not ok:
+            fails.append(name)
+
+    seed = {"title_main": "Tehri Dam",
+            "facts": [{"claim": "Of the 86 workers, 75 were killed in the collapse."},
+                      {"claim": "The bill ended at 8,392.45 crore rupees."}]}
+    lines = ["He sat by the river and fasted.",
+             "A dam was going up the valley.",
+             "The bill ended at 8,392.45 crore rupees, nearly three times the first estimate.",
+             "The ministry report still counts 75 dead."]
+    rep = move_report(lines, seed)
+    check("a script with all five moves reports them", rep.count("yes") == 5, rep)
+    rep = move_report(["Tehri Dam is a dam.", "It is big.", "It cost money."], seed)
+    check("a script with none reports none", "new reveal: no" in rep and "contrast: no" in rep, rep)
+    check("a skipped move says so rather than reading as a fail", "skipped" in rep, rep)
+    print("\nmove report: %s" % ("ok" if not fails else "%d FAIL" % len(fails)))
+    return 0 if not fails else 1
 
 
 def parse_lines(text):
