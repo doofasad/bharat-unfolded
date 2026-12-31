@@ -351,7 +351,8 @@ def cards_for_episode(episode):
     return cards_from_script(episode.get("script") or [])
 
 
-def drawn_shot(spec, out, dur, cap=None, fps=12, words=None, wav=None, accent="", tag_wanted=True):
+def drawn_shot(spec, out, dur, cap=None, fps=12, words=None, wav=None, accent="", tag_wanted=True,
+               wash=False):
     """Render one drawn card as a shot: every frame comes from diagram.render, not from a photograph."""
     # tools/render is not on the path when the engine runs as a script, and the drawn-beat library lives
     # there. A bare `import diagram` was a ModuleNotFoundError on the runner, after every gate had passed.
@@ -363,15 +364,15 @@ def drawn_shot(spec, out, dur, cap=None, fps=12, words=None, wav=None, accent=""
     frames = os.path.join(os.path.dirname(out), "dr_" + os.path.basename(out).replace(".mp4", ""))
     os.makedirs(frames, exist_ok=True)
     for i in range(n):
-        if i == 0 and tag_wanted:
-            # a section break is a one-frame flash to a warm light colour, not a dissolve: it is a hard visual
-            # change, which is what the measured spec found at every section boundary of the channel he named
+        img = diagram.render(spec, i / float(fps), dur).convert("RGB")
+        if wash and i < 2:
+            # A section break is a warm wash over a drawing that is still visible, at two or three boundaries in
+            # an episode. It is not a full frame of cream: the owner complained about "flashing white" on the
+            # explainer series before any of this existed, and a cream frame at every cut is that complaint.
             from PIL import Image as _Im
-            _Im.new("RGB", (diagram.W, diagram.H), (244, 236, 222)).save(
-                os.path.join(frames, "f%04d.png" % i))
-            continue
-        img = diagram.render(spec, i / float(fps), dur)
-        img.convert("RGB").save(os.path.join(frames, "f%04d.png" % i))
+            tint = _Im.new("RGB", img.size, (247, 232, 206))
+            img = _Im.blend(img, tint, 0.22)
+        img.save(os.path.join(frames, "f%04d.png" % i))
     tmp = out + ".tmp.mp4"
     vf = "format=yuv420p"
     if words:
@@ -548,7 +549,7 @@ def render(episode, workdir):
             drawn_shot(spec, j[1], j[0]["dur"], cap=None, words=j[0]["card"],
                        wav=paths[i] if i < len(paths) else None,
                        accent=(episode.get("accent_words") or {}).get(j[0]["card"], ""),
-                       tag_wanted=(idx != 0))
+                       tag_wanted=(idx != 0), wash=(idx in (3, 7)))
             continue
         render_shot(*j)
     lst = os.path.join(workdir, "shots.txt")
