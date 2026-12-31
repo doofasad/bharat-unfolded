@@ -54,7 +54,7 @@ crons = sh.parse_crons(open(sh.WORKFLOW, encoding="utf-8").read())
 # window itself is read from tools/post_window.py, the same file the post run and the watchdog use.
 import post_window as _pw
 check("0-daily declares five fires", len(crons), 5)
-mins = sorted((h * 60 + m + 330) % 1440 for h, m in crons)          # UTC cron to IST minutes
+mins = sorted((h * 60 + m + 330) % 1440 for h, m, _dows in crons)          # UTC cron to IST minutes
 check("every fire lands inside the posting window",
       [x for x in mins if not (_pw.OPEN.hour * 60 + _pw.OPEN.minute) <= x < (_pw.CLOSE.hour * 60 + _pw.CLOSE.minute)],
       [])
