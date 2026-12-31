@@ -267,6 +267,7 @@ if __name__ == "__main__":
               spacing=float(cap.get("spacing") or 0),
               caps=bool(cap.get("caps")),
               primary=cap.get("primary") or "&H00FFFFFF",
+              accent=cap.get("accent") or None,
               outline=int(cap.get("outline") or 6))
     render(a.picture, ass, a.out, a.scrim)
     print(f"{len(words)} words, {len(lines)} caption lines -> {a.out}")
