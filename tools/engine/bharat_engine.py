@@ -574,7 +574,10 @@ def gate(video, workdir, voice_factor=1.0):
 # ---------------------------------------------------------------- topic screen
 def screen(episode):
     """The one thing the old pipeline never asked: why would a stranger want the answer?"""
-    missing = [k for k in ("why_watch", "script", "photos") if not episode.get(k)]
+    # An episode whose beats are drawn carries no photographs on purpose: the drawing is the picture and
+    # the explainer shape does not ask for one. A photographed episode still has to carry them.
+    need = ("why_watch", "script") if episode.get("drawn_cards") else ("why_watch", "script", "photos")
+    missing = [k for k in need if not episode.get(k)]
     if missing:
         raise SystemExit("REFUSED: episode has no %s" % ", ".join(missing))
     if not episode.get("facts_checked"):

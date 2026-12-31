@@ -30,6 +30,12 @@ ALLOW = {
     "Latin", "English", "Hindi", "Sanskrit", "Greek",
     "India", "England", "Britain", "Scotland", "Wales", "Ireland", "America", "China", "Japan",
     "Somalia", "Africa", "Asia", "Europe", "Australia", "Brazil", "Russia", "France", "Germany",
+    # Months are not names, and a script about a rule that changed on a date has to be able to say the
+    # month. Acronyms are the ordinary nouns of a mechanism (a PIN, a QR code, a UTR), not people and not
+    # institutions: an institution's name still fails, which is the rule the owner set.
+    "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+    "November", "December",
+    "PIN", "UPI", "UTR", "QR", "OTP", "SIM", "SMS", "ATM", "KYC", "UPI's",
 }
 
 

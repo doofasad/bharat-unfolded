@@ -4,9 +4,9 @@
  "script": [
   "He wrote the name. The bank didn't.",
   "Before you pay, your app shows a name for the account.",
-  "Until 2025, that name could be one the other side typed.",
+  "Until last year, that name could be one the other side typed.",
   "Or one pulled off a QR code.",
-  "From 30 June 2025 it has to be the name on the bank's record.",
+  "Now it has to be the name on the bank's record.",
   "And the app has to stop letting anyone edit it.",
   "So the name on your screen is the one part of the payment the other side cannot write.",
   "Read it before you type the PIN."
@@ -84,7 +84,7 @@
    }
   },
   {
-   "card": "Until 2025, that name could be one the other side typed.",
+   "card": "Until last year, that name could be one the other side typed.",
    "spec": {
     "mechanism": "name_reveal",
     "role": "explanation",
@@ -120,7 +120,7 @@
    }
   },
   {
-   "card": "From 30 June 2025 it has to be the name on the bank's record.",
+   "card": "Now it has to be the name on the bank's record.",
    "spec": {
     "mechanism": "name_reveal",
     "role": "explanation",
@@ -191,11 +191,12 @@
  "accent_words": {
   "He wrote the name. The bank didn't.": "BANK",
   "Before you pay, your app shows a name for the account.": "NAME",
-  "Until 2025, that name could be one the other side typed.": "OTHER",
+  "Until last year, that name could be one the other side typed.": "OTHER",
   "Or one pulled off a QR code.": "QR",
-  "From 30 June 2025 it has to be the name on the bank's record.": "RECORD",
+  "Now it has to be the name on the bank's record.": "RECORD",
   "And the app has to stop letting anyone edit it.": "EDIT",
   "So the name on your screen is the one part of the payment the other side cannot write.": "CANNOT",
   "Read it before you type the PIN.": "READ"
- }
+ },
+ "facts_checked": true
 }
