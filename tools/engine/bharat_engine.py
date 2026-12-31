@@ -351,7 +351,7 @@ def cards_for_episode(episode):
     return cards_from_script(episode.get("script") or [])
 
 
-def drawn_shot(spec, out, dur, cap=None, fps=12):
+def drawn_shot(spec, out, dur, cap=None, fps=12, words=None, wav=None, accent=""):
     """Render one drawn card as a shot: every frame comes from diagram.render, not from a photograph."""
     import diagram
     n = max(2, int(round(dur * fps)))
@@ -361,8 +361,16 @@ def drawn_shot(spec, out, dur, cap=None, fps=12):
         img = diagram.render(spec, i / float(fps), dur)
         img.convert("RGB").save(os.path.join(frames, "f%04d.png" % i))
     tmp = out + ".tmp.mp4"
-    sh(FFMPEG + ' -y -v error -framerate %d -i "%s/f%%04d.png" -vf "format=yuv420p" -r %d '
-       '-c:v libx264 -preset ultrafast -crf 18 "%s"' % (fps, frames, FPS, tmp))
+    vf = "format=yuv420p"
+    if words:
+        wins = word_windows(wav, words, dur) if (wav and os.path.exists(wav)) else []
+        if not wins:                       # no voice to follow: fall back to the length-weighted split
+            n = max(1, len(words.split()))
+            wins = [(w, dur * i / n, dur * (i + 1) / n) for i, w in enumerate(words.split())]
+        vf = vf + "," + caption_filters(wins, os.path.dirname(out),
+                                        tag=os.path.basename(out).replace(".mp4", ""), accent=accent)
+    sh(FFMPEG + ' -y -v error -framerate %d -i "%s/f%%04d.png" -vf "%s" -r %d '
+       '-c:v libx264 -preset ultrafast -crf 18 "%s"' % (fps, frames, vf, FPS, tmp))
     if cap:
         # the caption rides the same overlay path a photographed shot uses
         sh(FFMPEG + ' -y -v error -i "%s" -loop 1 -i "%s" -filter_complex "[0:v][1:v]overlay=0:0,format=yuv420p[v]" '
@@ -371,6 +379,100 @@ def drawn_shot(spec, out, dur, cap=None, fps=12):
     else:
         os.replace(tmp, out)
 
+
+def speech_segments(wav, dur):
+    """Where the voice is actually speaking, from the audio itself.
+
+    An even division of a line's duration drifts out of sync by the third word, and the owner's rule is that
+    the words follow the voice. So the windows come from the voice: silencedetect gives the speech intervals,
+    and the words are laid inside them.
+    """
+    try:
+        import subprocess
+        p = subprocess.run([FFMPEG, "-v", "error", "-i", wav, "-af",
+                            "silencedetect=noise=-32dB:d=0.08", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        starts, ends = [], []
+        for line in (p.stderr or "").splitlines():
+            if "silence_start:" in line:
+                try:
+                    starts.append(float(line.split("silence_start:")[1].split()[0]))
+                except (IndexError, ValueError):
+                    pass
+            elif "silence_end:" in line:
+                try:
+                    ends.append(float(line.split("silence_end:")[1].split()[0]))
+                except (IndexError, ValueError):
+                    pass
+    except Exception:
+        return []
+    # speech runs between a silence end (or 0) and the next silence start (or the end of the file)
+    marks = sorted(set([0.0] + starts + ends + [dur]))
+    speech = []
+    speaking = True
+    for i in range(len(marks) - 1):
+        a, b = marks[i], marks[i + 1]
+        if b - a < 0.05:
+            continue
+        mid = (a + b) / 2.0
+        silent = any(abs(mid - st) < (b - a) for st in starts)
+        if not silent:
+            speech.append((a, b))
+    return speech
+
+
+def word_windows(wav, text, dur):
+    """(word, start, end) for each word, inside the line's own voice."""
+    words = [w for w in str(text or "").split() if w]
+    if not words:
+        return []
+    segs = speech_segments(wav, dur) or [(0.0, dur)]
+    # drop segments that carry no speech worth a word (a click, a breath)
+    segs = [s for s in segs if s[1] - s[0] > 0.06] or [(0.0, dur)]
+    # spread the words across the segments in order, weighted by length inside each segment
+    per = [max(1, round(len(words) * (s[1] - s[0]) / max(1e-6, dur))) for s in segs]
+    while sum(per) > len(words):
+        per[per.index(max(per))] -= 1
+    while sum(per) < len(words):
+        per[per.index(min(per))] += 1
+    out, i = [], 0
+    for (a, b), n in zip(segs, per):
+        if n <= 0:
+            continue
+        chunk = words[i:i + n]
+        i += n
+        wts = [len(w) + 1 for w in chunk]
+        tot = float(sum(wts)) or 1.0
+        t = a
+        for w, wt in zip(chunk, wts):
+            d = max(0.10, (b - a) * wt / tot)
+            out.append((w, t, min(b, t + d)))
+            t += d
+    while len(out) < len(words):          # anything left over gets the tail
+        out.append((words[len(out)], out[-1][2] if out else 0.0, dur))
+    return out[:len(words)]
+
+
+def caption_filters(windows, workdir, tag="", accent=""):
+    """One word at a time, each in its own window, the accent word in the accent colour.
+
+    windows is a list of (word, start, end) taken from the voice, so a pause in the voice is a pause in the
+    words. The accent is set per word rather than baked into the card: it has to land when the word is
+    spoken, not before, or the frame tells the viewer the answer before the sentence does.
+    """
+    if not windows:
+        return ""
+    accent = str(accent or "").strip().upper()
+    out = []
+    for i, (w, a, b) in enumerate(windows):
+        path = os.path.join(workdir, "w%s_%02d.txt" % (tag, i))
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(w.upper().replace("'", "\u2019"))
+        colour = "0xFFB214" if accent and w.upper().strip(".,:;!?") == accent.strip(".,:;!?") else "white"
+        out.append("drawtext=fontfile='%s':textfile='%s':fontsize=72:fontcolor=%s:"
+                   "borderw=6:bordercolor=black@0.85:x=(w-text_w)/2:y=1080:"
+                   "enable='between(t,%.3f,%.3f)'" % (font_path(), path, colour, a, b))
+    return ",".join(out)
 
 def render(episode, workdir):
     cards = cards_for_episode(episode)
@@ -406,7 +508,9 @@ def render(episode, workdir):
             continue
         spec = drawn.get(j[0]["card"])
         if spec is not None:
-            drawn_shot(spec, j[1], j[0]["dur"], cap=j[3])
+            drawn_shot(spec, j[1], j[0]["dur"], cap=None, words=j[0]["card"],
+                       wav=paths[i] if i < len(paths) else None,
+                       accent=(episode.get("accent_words") or {}).get(j[0]["card"], ""))
             continue
         render_shot(*j)
     lst = os.path.join(workdir, "shots.txt")
