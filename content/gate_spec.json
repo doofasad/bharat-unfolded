@@ -1,5 +1,5 @@
 {
- "version": "2026-12-24.1",
+ "version": "2026-12-31.1",
  "status": "approved",
  "approved_by": "the owner, 24 December 2026: 'Yes to all three', relayed through the Instinct main agent",
  "canonical": "content/gate_spec.json is the machine copy and the only source of thresholds; docs/GATE_SPEC.md is the same rule in prose. tools/gate_spec_selftest.py fails the build if the two versions differ or if the gate code stops matching a value here.",
@@ -259,5 +259,6 @@
   "upload_ledger",
   "posting_window"
  ],
- "principle": "a gate is not loosened to make a subject pass. Every change here was approved by the owner on 24 December 2026 and is written down so the gate can be checked against it."
+ "principle": "a gate is not loosened to make a subject pass. Every change here was approved by the owner on 24 December 2026 and is written down so the gate can be checked against it.",
+ "version_note": "2026-12-31.1 adds the mechanism shape (docs/GATE_SPEC.md section 2a): a seed with two or more ordered steps, three or more facts and two sources on every fact is accepted with no dated arc. The owner asked for the bump to land with a re-stamp of the whole tank, 31 Dec 2026, because a stale-stamp window protects nothing at this size. Corroboration, independence and the refusals are unchanged."
 }

@@ -1,0 +1,91 @@
+{
+ "slug": "82-urgency-message-parcel-kyc-bill",
+ "row": {
+  "slug": "82-urgency-message-parcel-kyc-bill",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "Three messages, one theft: parcel, KYC, electricity | Bharat Unfolded #Shorts",
+  "title_main": "Urgency message fraud",
+  "title_sub": "Fraud explained",
+  "angle": "A parcel with contraband, an expiring KYC, a power cut tonight: the message is only there to make you click.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "The parcel version claims contraband was sent in your name through FedEx or DHL",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/Advisory%20on%20digital.pdf",
+   "src1_publisher": "Ministry of Home Affairs (I4C)",
+   "src1_quote": "sending or receiving contraband items like drugs or fake passports or SIM cards through FedEx or DHL",
+   "src1_tier": "primary",
+   "src2_url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=53185",
+   "src2_publisher": "Reserve Bank of India",
+   "src2_quote": "in the pretext of KYC-updation, unblocking of account / SIM-card",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "The KYC message ends in a link or an app, never in a branch visit",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2022,
+   "src1_url": "https://www.rbi.org.in/FinancialEducation/FLW2026/English/69656_RBI%20FLW%20KYC%20Fraud%20POSM_Leaflet%20A5.pdf",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "Don't enter KYC details through unknown links.",
+   "src1_tier": "primary",
+   "src2_url": "https://gujaratcybercrime.org/Without_OTP_Fraud_Awareness.pdf",
+   "src2_publisher": "Cyber Centre of Excellence, Gujarat Police",
+   "src2_quote": "an APK file labelled",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "The electricity version arrives as an app that has to be installed",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://gujaratcybercrime.org/Without_OTP_Fraud_Awareness.pdf",
+   "src1_publisher": "Cyber Centre of Excellence, Gujarat Police",
+   "src1_quote": "Electricity Bill",
+   "src1_tier": "primary",
+   "src2_url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=53185",
+   "src2_publisher": "Reserve Bank of India",
+   "src2_quote": "luring customer to download an application",
+   "src2_tier": "primary"
+  }
+ ],
+ "steps": [
+  "The message invents a deadline: a parcel held, an account about to be frozen, a connection cut tonight.",
+  "The link opens a page that looks like the bank, the courier or the electricity board.",
+  "It asks for your details, or it drops an app that reads your SMS.",
+  "The urgency is the mechanism. The institution named is the costume."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "Urgency message fraud",
+  "title": "Urgency message fraud",
+  "url": "",
+  "resolved_from": "research: primary advisories"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2026-12-31T18:10:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}

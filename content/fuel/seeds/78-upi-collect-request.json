@@ -1,0 +1,91 @@
+{
+ "slug": "78-upi-collect-request",
+ "row": {
+  "slug": "78-upi-collect-request",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "A request to pay arrives looking like money coming in | Bharat Unfolded #Shorts",
+  "title_main": "UPI collect request",
+  "title_sub": "Fraud explained",
+  "angle": "A UPI collect request asks you to approve a payment, and the money leaves the account that approves it.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "Approving a UPI collect request moves money out of your account, and fraudsters send them disguised as refunds",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://gujaratcybercrime.org/Without_OTP_Fraud_Awareness.pdf",
+   "src1_publisher": "Cyber Centre of Excellence, Gujarat Police",
+   "src1_quote": "a UPI \"collect request\" disguised as a refund",
+   "src1_tier": "primary",
+   "src2_url": "https://www.npci.org.in/fraud-awareness",
+   "src2_publisher": "NPCI",
+   "src2_quote": "only meant for making payments, not receiving them",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "A UPI PIN is meant for paying, never for receiving money",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.npci.org.in/fraud-awareness",
+   "src1_publisher": "NPCI",
+   "src1_quote": "only meant for making payments, not receiving them",
+   "src1_tier": "secondary",
+   "src2_url": "https://gujaratcybercrime.org/Without_OTP_Fraud_Awareness.pdf",
+   "src2_publisher": "Cyber Centre of Excellence, Gujarat Police",
+   "src2_quote": "never approve a UPI request you didn",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "An OTP is only one layer of defence: a collect request needs no code, only your PIN",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://gujaratcybercrime.org/Without_OTP_Fraud_Awareness.pdf",
+   "src1_publisher": "Cyber Centre of Excellence, Gujarat Police",
+   "src1_quote": "An OTP is just one layer of defence.",
+   "src1_tier": "primary",
+   "src2_url": "https://www.npci.org.in/fraud-awareness",
+   "src2_publisher": "NPCI",
+   "src2_quote": "users may receive links or QR codes from unknown individuals",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "A UPI collect request is a pull: it asks you to approve a payment from your account.",
+  "It can arrive dressed as a refund, a test credit or a cashback.",
+  "Approving it with your PIN sends money out, not in.",
+  "A request you did not start is not a payment you owe."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "UPI collect request",
+  "title": "UPI collect request",
+  "url": "",
+  "resolved_from": "research: primary advisories"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2026-12-31T18:00:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}

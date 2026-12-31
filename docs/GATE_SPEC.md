@@ -1,4 +1,4 @@
-# The source and change rule, version 2026-12-24.1
+# The source and change rule, version 2026-12-31.1
 
 Approved by the owner on 24 December 2026 ("Yes to all three", relayed through the Instinct main
 agent). `content/gate_spec.json` holds the same rule for machines and is the only place a threshold
@@ -72,8 +72,8 @@ nobody documented is worse than a history built on a bad date, so a step that st
 source refuses the seed exactly as a dated claim without a source does.
 
 This rule is in code as `gate_spec.steps_problem`, and `tools/fuel_seed_check.py` asks for the arc
-first and the mechanism second. The version is not bumped for it, because a bump would mark every seed
-already in the tank stale; the spec version is bumped when the tank is re-stamped together.
+first and the mechanism second. It arrived with version 2026-12-31.1, which re-stamps the whole tank in the same
+commit: the owner's call, 31 December 2026, because a stale-stamp window protects nothing at this size.
 
 ## 3. A year comes from the event, never from a count
 

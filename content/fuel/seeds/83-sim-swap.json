@@ -1,0 +1,91 @@
+{
+ "slug": "83-sim-swap",
+ "row": {
+  "slug": "83-sim-swap",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "When your phone goes dark, the OTPs are going somewhere else | Bharat Unfolded #Shorts",
+  "title_main": "SIM swap fraud",
+  "title_sub": "Fraud explained",
+  "angle": "A duplicate SIM in someone else's hand turns every OTP meant for you into a code delivered to them.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "A duplicate SIM is the door: once it is active, every OTP lands on the fraudster's phone",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://gujaratcybercrime.org/Without_OTP_Fraud_Awareness.pdf",
+   "src1_publisher": "Cyber Centre of Excellence, Gujarat Police",
+   "src1_quote": "requests a duplicate SIM",
+   "src1_tier": "primary",
+   "src2_url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=53185",
+   "src2_publisher": "Reserve Bank of India",
+   "src2_quote": "in the pretext of KYC-updation, unblocking of account / SIM-card",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "The government's own audit found 40.87 lakh suspected connections and disconnected 36.61 lakh of them",
+   "value": "40.87",
+   "unit": " lakh",
+   "short": "",
+   "event_year": 2023,
+   "src1_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1924541",
+   "src1_publisher": "Press Information Bureau",
+   "src1_quote": "A total of 40.87 Lakh suspected mobile connections were detected",
+   "src1_tier": "primary",
+   "src2_url": "https://gujaratcybercrime.org/Without_OTP_Fraud_Awareness.pdf",
+   "src2_publisher": "Cyber Centre of Excellence, Gujarat Police",
+   "src2_quote": "Once activated, your number goes dark",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "A photograph reused to obtain hundreds of connections was one of the patterns found",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2023,
+   "src1_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1924541",
+   "src1_publisher": "Press Information Bureau",
+   "src1_quote": "one photograph was used to obtain hundreds of connections",
+   "src1_tier": "primary",
+   "src2_url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=53185",
+   "src2_publisher": "Reserve Bank of India",
+   "src2_quote": "Fake numbers of banks / e-wallet providers",
+   "src2_tier": "primary"
+  }
+ ],
+ "steps": [
+  "Your number is the second key to almost everything, because OTPs land there.",
+  "A duplicate SIM is obtained at a store with your details, real or forged.",
+  "Your phone loses signal; the codes start arriving on the other handset.",
+  "The defence is to notice the dead signal and lock the number, not to wait for the next message."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "SIM swap fraud",
+  "title": "SIM swap fraud",
+  "url": "",
+  "resolved_from": "research: primary advisories"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2026-12-31T18:10:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}

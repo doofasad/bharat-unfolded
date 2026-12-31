@@ -1,0 +1,91 @@
+{
+ "slug": "85-mule-account-frozen",
+ "row": {
+  "slug": "85-mule-account-frozen",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "Your account is frozen because someone else's money passed through it | Bharat Unfolded #Shorts",
+  "title_main": "Money mule freeze",
+  "title_sub": "Fraud explained",
+  "angle": "An account that receives stolen money is frozen, whether or not the person who owns it knew.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "Accounts are frozen when they are used to route the proceeds of fraud",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.thehindu.com/news/cities/Hyderabad/cyber-police-caution-people-against-money-mule-traps/article70453756.ece",
+   "src1_publisher": "The Hindu",
+   "src1_quote": "bank accounts are often frozen when cyber fraudsters gain control of them",
+   "src1_tier": "secondary",
+   "src2_url": "https://rbikehtahai.rbi.org.in/MoneyMule.html",
+   "src2_publisher": "Reserve Bank of India",
+   "src2_quote": "Acting as a money mule is a crime",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "A money mule is someone who moves illegally acquired money for someone else",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://rbikehtahai.rbi.org.in/MoneyMule.html",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "A money mule is a person who transfers or moves illegally acquired money on behalf of someone else",
+   "src1_tier": "primary",
+   "src2_url": "https://www.thehindu.com/news/cities/Hyderabad/cyber-police-caution-people-against-money-mule-traps/article70453756.ece",
+   "src2_publisher": "The Hindu",
+   "src2_quote": "cautioning citizens against allowing fraudsters to misuse their accounts",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Traders can be caught too, when they take payments without checking where the money came from",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.thehindu.com/news/cities/Hyderabad/cyber-police-caution-people-against-money-mule-traps/article70453756.ece",
+   "src1_publisher": "The Hindu",
+   "src1_quote": "fail to verify the identity of buyers or the source of funds",
+   "src1_tier": "secondary",
+   "src2_url": "https://rbikehtahai.rbi.org.in/MoneyMule.html",
+   "src2_publisher": "Reserve Bank of India",
+   "src2_quote": "Don't become a Money Mule",
+   "src2_tier": "primary"
+  }
+ ],
+ "steps": [
+  "Fraud money cannot be withdrawn by the fraudster directly, so it moves through ordinary accounts.",
+  "The offer is usually a commission, a business loan, or a 'transaction' for a friend.",
+  "When a complaint is filed, the trail is frozen account by account, including yours.",
+  "Acting as a mule is a crime in itself, and the freeze does not care that you were not the caller."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "Money mule freeze",
+  "title": "Money mule freeze",
+  "url": "",
+  "resolved_from": "research: primary advisories"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2026-12-31T18:10:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}

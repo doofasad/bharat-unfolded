@@ -1,0 +1,91 @@
+{
+ "slug": "84-loan-app-permissions",
+ "row": {
+  "slug": "84-loan-app-permissions",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "The loan app that reads your contacts | Bharat Unfolded #Shorts",
+  "title_main": "Loan app permissions",
+  "title_sub": "Fraud explained",
+  "angle": "The app is not the loan; the app is the leverage, because it keeps your contacts and your gallery.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "RBI's digital lending rules allow only one-time access to camera, microphone or location, with consent, and only for onboarding or KYC",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12382",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "A one-time access can be taken for camera, microphone, location or any other facility necessary for the purpose of on-boarding/ KYC requirements only, with the explicit consent of the borrower.",
+   "src1_tier": "primary",
+   "src2_url": "https://gujaratcybercrime.org/Without_OTP_Fraud_Awareness.pdf",
+   "src2_publisher": "Cyber Centre of Excellence, Gujarat Police",
+   "src2_quote": "Installing it grants SMS and accessibility permissions",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "Malicious loan apps work by taking SMS and accessibility permissions at install",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://gujaratcybercrime.org/Without_OTP_Fraud_Awareness.pdf",
+   "src1_publisher": "Cyber Centre of Excellence, Gujarat Police",
+   "src1_quote": "Installing it grants SMS and accessibility permissions",
+   "src1_tier": "primary",
+   "src2_url": "https://crpf.mha.gov.in/Upload/MediaGallery/1322122024.pdf",
+   "src2_publisher": "CRPF, Ministry of Home Affairs",
+   "src2_quote": "obtain accessibility services permissions for remote access",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "The app can be a dropper: the permissions are the payload",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2024,
+   "src1_url": "https://crpf.mha.gov.in/Upload/MediaGallery/1322122024.pdf",
+   "src1_publisher": "CRPF, Ministry of Home Affairs",
+   "src1_quote": "obtain accessibility services permissions for remote access",
+   "src1_tier": "primary",
+   "src2_url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12382",
+   "src2_publisher": "Reserve Bank of India",
+   "src2_quote": "restrict disclosure to",
+   "src2_tier": "primary"
+  }
+ ],
+ "steps": [
+  "An instant loan app asks for permissions it has no need for: contacts, photos, SMS.",
+  "The money is small and the repayment window is short.",
+  "When you are late, the contacts are the collection agency.",
+  "RBI's digital lending rules limit what may be taken and when: one-time access, with consent, for KYC only."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "Loan app permissions",
+  "title": "Loan app permissions",
+  "url": "",
+  "resolved_from": "research: primary advisories"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2026-12-31T18:10:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}

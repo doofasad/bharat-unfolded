@@ -1,0 +1,91 @@
+{
+ "slug": "79-olx-army-buyer-qr",
+ "row": {
+  "slug": "79-olx-army-buyer-qr",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "The buyer who sends a screenshot instead of money | Bharat Unfolded #Shorts",
+  "title_main": "OLX army buyer scam",
+  "title_sub": "Fraud explained",
+  "angle": "A buyer posing as army personnel pays by screenshot, then by QR code, and each step takes money from the seller.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "The buyer poses as army or paramilitary personnel so he never has to meet or pay cash",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://cyber.delhipolice.gov.in/OLX.html",
+   "src1_publisher": "Delhi Police Cyber Cell",
+   "src1_quote": "posing as an Army/Paramilitary personnel",
+   "src1_tier": "primary",
+   "src2_url": "https://www.npci.org.in/fraud-awareness",
+   "src2_publisher": "NPCI",
+   "src2_quote": "only meant for making payments, not receiving them",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The payment proof is a fake screenshot made with a spoof app",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://cyber.delhipolice.gov.in/OLX.html",
+   "src1_publisher": "Delhi Police Cyber Cell",
+   "src1_quote": "sends a fake screenshot",
+   "src1_tier": "primary",
+   "src2_url": "https://www.npci.org.in/fraud-awareness",
+   "src2_publisher": "NPCI",
+   "src2_quote": "users may receive links or QR codes from unknown individuals",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Uploading the screenshot and entering the UPI PIN debits the seller instead of crediting him",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://cyber.delhipolice.gov.in/OLX.html",
+   "src1_publisher": "Delhi Police Cyber Cell",
+   "src1_quote": "money, instead of being credited, gets debited",
+   "src1_tier": "primary",
+   "src2_url": "https://www.npci.org.in/fraud-awareness",
+   "src2_publisher": "NPCI",
+   "src2_quote": "only meant for making payments, not receiving them",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "A buyer for your listing says he is posted where he cannot come or pay cash.",
+  "He sends a screenshot showing the money has been transferred. It was made with a spoof app.",
+  "When you say the money has not arrived, he sends a QR code to 'receive' it.",
+  "Entering your PIN on that code debits you. He then offers double, and repeats."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "OLX army buyer scam",
+  "title": "OLX army buyer scam",
+  "url": "",
+  "resolved_from": "research: primary advisories"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2026-12-31T18:00:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}

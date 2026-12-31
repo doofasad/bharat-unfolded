@@ -1,0 +1,138 @@
+{
+ "slug": "80-golden-hour-after-fraud",
+ "row": {
+  "slug": "80-golden-hour-after-fraud",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "The first ten minutes after a UPI fraud | Bharat Unfolded #Shorts",
+  "title_main": "Golden hour",
+  "title_sub": "After a fraud",
+  "angle": "The freeze in the first minutes is the only real recovery; the liability rules are what applies when the money moved without you.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "A report on 1930 or the cybercrime portal opens a ticket that goes to the banks, which hold the money if it is still there",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://cyberpolice.nic.in/Download/CFCFRMS_FAQ.pdf",
+   "src1_publisher": "Indian Cyber Crime Coordination Centre (I4C), MHA",
+   "src1_quote": "The concerned Bank checks the ticket on its dashboard",
+   "src1_tier": "primary",
+   "src2_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2176146",
+   "src2_publisher": "Press Information Bureau",
+   "src2_quote": "freezing of fraudulent transactions",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "If the money has already moved, the ticket escalates to the next bank in the chain",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://cyberpolice.nic.in/Download/CFCFRMS_FAQ.pdf",
+   "src1_publisher": "Indian Cyber Crime Coordination Centre (I4C), MHA",
+   "src1_quote": "the Ticket gets escalated to the next Bank to which the money has moved out",
+   "src1_tier": "primary",
+   "src2_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2176146",
+   "src2_publisher": "Press Information Bureau",
+   "src2_quote": "financial institutions have been able to save more than",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "If the loss is due to the customer's own negligence, such as sharing payment credentials, the customer bears the entire loss",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2017,
+   "src1_url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NOTI1506072017.PDF",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "such as where he has shared the payment credentials, the customer will bear the entire loss",
+   "src1_tier": "primary",
+   "src2_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/our-corporate-commitment/customer-protection-policy.pdf",
+   "src2_publisher": "HDFC Bank",
+   "src2_quote": "Customer shall bear the entire loss in cases where the loss is due to negligence by the customer",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "For a third-party breach, reporting within 3 working days gives zero liability, and 4 to 7 working days caps it",
+   "value": "7",
+   "unit": " working days",
+   "short": "",
+   "event_year": 2017,
+   "src1_url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/1KYL1VERSION04052018.pdf",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "Within 3 working days",
+   "src1_tier": "primary",
+   "src2_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/our-corporate-commitment/customer-protection-policy.pdf",
+   "src2_publisher": "HDFC Bank",
+   "src2_quote": "beyond 3 working days and less than or equal to 7 working days",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The bank must credit a shadow reversal within 10 working days of the customer's notification",
+   "value": "10",
+   "unit": " working days",
+   "short": "",
+   "event_year": 2017,
+   "src1_url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NOTI1506072017.PDF",
+   "src1_publisher": "Reserve Bank of India",
+   "src1_quote": "within 10 working days",
+   "src1_tier": "primary",
+   "src2_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/our-corporate-commitment/customer-protection-policy.pdf",
+   "src2_publisher": "HDFC Bank",
+   "src2_quote": "10 working days",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The published order is to block with the bank first, then report to 1930 or the portal, then use the bank's grievance route",
+   "value": "1930",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://sbi.bank.in/web/yono/blog/tackling-unauthorised-transactions-together",
+   "src1_publisher": "State Bank of India",
+   "src1_quote": "cybercrime helpline number 1930",
+   "src1_tier": "secondary",
+   "src2_url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/1KYL1VERSION04052018.pdf",
+   "src2_publisher": "Reserve Bank of India",
+   "src2_quote": "Notify the bank at the earliest",
+   "src2_tier": "primary"
+  }
+ ],
+ "steps": [
+  "Report on 1930 or cybercrime.gov.in at once: the operator opens a ticket that goes to the banks.",
+  "The bank holding the money puts it on hold if it is still there; if it has moved, the ticket escalates to the next bank, and on down the chain.",
+  "That freeze is the recovery. A payment you approved with your PIN is your own loss, and the bank owes you nothing for it.",
+  "If the money moved without you, the RBI ladder applies: zero liability if you report within 3 working days, a capped amount at 4 to 7, the bank's policy beyond 7.",
+  "The bank must then credit a shadow reversal within 10 working days of your notification.",
+  "If it is still unresolved, the bank's grievance route, then the RBI Ombudsman."
+ ],
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "Golden hour",
+  "title": "Golden hour",
+  "url": "",
+  "resolved_from": "research: primary advisories"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2026-12-31T18:00:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}
