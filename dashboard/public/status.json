@@ -1,6 +1,19 @@
 {
   "episodes": [
     {
+      "slug": "89-upi-name-on-screen",
+      "title": "The name on the screen is the bank's record now",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2026-12-31",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
       "slug": "12-tehri-dam",
       "title": "Tehri Dam: the town that is still under the water",
       "status": "posted",
