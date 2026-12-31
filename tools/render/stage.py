@@ -58,6 +58,9 @@ def attempt(ep, motion, self_test_fail=False):
 
     if _run([py, "tools/visual_director.py", ep], env, "plan", capture=True) != 0:
         return "plan"
+    # The reference shelf is a citation, not a step: it records which shelf entry a treatment or a
+    # motion was taken from, and a missing citation must never cost a post, so its result is ignored.
+    _run([py, "tools/reference_note.py", ep], env, "reference")
     # The aligner was only ever run by the standalone render workflow, so an episode posted by the
     # daily path carried captions on an even spread even when real word times were available. It
     # never fails the build: without an aligner the captions fall back exactly as they did before.

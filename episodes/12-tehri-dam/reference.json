@@ -1,0 +1,60 @@
+{
+ "episode": "12-tehri-dam",
+ "named_at": "2026-12-31T12:12:16+00:00",
+ "named": true,
+ "type": [
+  {
+   "treatment": "clean_archival",
+   "reference": "https://fontsinuse.com",
+   "why": "real type in use rather than specimen sheets: the face as it is set on a thing, not as it is sold"
+  },
+  {
+   "treatment": "paper_cutout",
+   "reference": "https://fontsinuse.com",
+   "why": "real type in use rather than specimen sheets: the face as it is set on a thing, not as it is sold"
+  },
+  {
+   "treatment": "paper_quote",
+   "reference": "https://fontsinuse.com",
+   "why": "real type in use rather than specimen sheets: the face as it is set on a thing, not as it is sold"
+  }
+ ],
+ "motion": [
+  {
+   "style": "crash_zoom",
+   "reference": "https://motionographer.com",
+   "why": "motion work worth citing when a scene moves"
+  },
+  {
+   "style": "whip_pan_left",
+   "reference": "https://motionographer.com",
+   "why": "motion work worth citing when a scene moves"
+  },
+  {
+   "style": "whip_pan_right",
+   "reference": "https://motionographer.com",
+   "why": "motion work worth citing when a scene moves"
+  },
+  {
+   "style": "push_in",
+   "reference": "https://motionographer.com",
+   "why": "motion work worth citing when a scene moves"
+  },
+  {
+   "style": "slow_creep",
+   "reference": "https://motionographer.com",
+   "why": "motion work worth citing when a scene moves"
+  },
+  {
+   "style": "pendulum",
+   "reference": "https://motionographer.com",
+   "why": "motion work worth citing when a scene moves"
+  },
+  {
+   "style": "drift_out",
+   "reference": "https://motionographer.com",
+   "why": "motion work worth citing when a scene moves"
+  }
+ ],
+ "note": "citation only: nothing was fetched from these sites and no asset comes from them"
+}

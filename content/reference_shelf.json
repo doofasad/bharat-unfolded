@@ -1,0 +1,18 @@
+{
+ "_note": "The owner's reference shelf, 31 Dec 2026. Four sites, and they stay four: past this it is a mood board, not a shelf. A reference is a citation, never a download. Nothing is fetched from these sites into an episode, and no asset, image or clip comes from them. The record says which reference a treatment or a motion was taken from, so it can be checked later.",
+ "sites": [
+  {"id": "fontsinuse", "url": "https://fontsinuse.com", "for": "type",
+   "why": "real type in use rather than specimen sheets: the face as it is set on a thing, not as it is sold"},
+  {"id": "artofthetitle", "url": "https://www.artofthetitle.com", "for": "type",
+   "why": "how an opening is set and paced, which is the part the first three lines have to do"},
+  {"id": "watchthetitles", "url": "https://www.watchthetitles.com", "for": "type",
+   "why": "the same, from the other catalogue, for openings that carry a number"},
+  {"id": "motionographer", "url": "https://motionographer.com", "for": "motion",
+   "why": "motion work worth citing when a scene moves"}
+ ],
+ "default_by_style": {
+  "type": "fontsinuse",
+  "opening": "artofthetitle",
+  "motion": "motionographer"
+ }
+}
