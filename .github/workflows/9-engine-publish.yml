@@ -84,7 +84,23 @@ jobs:
           python3 tools/caption_check.py "$EP"
           python3 tools/language_gate.py "$EP"
           python3 tools/names_gate.py "$EP"
-          python3 tools/engine/bharat_engine.py build "$EP/episode.json" | tee "$RUNNER_TEMP/engine.json"
+          # The build failed once with exit 1 and no output on either stream while every gate before it
+          # passed, which is what a killed or self-exiting process looks like from outside. -u keeps stdout
+          # unbuffered so nothing is lost if it dies, stderr goes to its own file and is always printed, and
+          # the exit status is reported rather than swallowed by the pipe.
+          set +e
+          python3 -u tools/engine/bharat_engine.py build "$EP/episode.json" \
+            > "$RUNNER_TEMP/engine.json" 2> "$RUNNER_TEMP/engine.err"
+          ENGINE_RC=$?
+          set -e
+          echo "engine exit: ${ENGINE_RC}"
+          echo "--- engine stderr ---"
+          cat "$RUNNER_TEMP/engine.err" || true
+          echo "--- engine stdout tail ---"
+          tail -20 "$RUNNER_TEMP/engine.json" || true
+          echo "--- memory ---"
+          free -m || true
+          if [ "${ENGINE_RC}" -ne 0 ]; then exit "${ENGINE_RC}"; fi
           # exit 1 from the engine means a gate failed and nothing may be posted
           python3 - "$RUNNER_TEMP/engine.json" <<'PY'
           import json, sys
