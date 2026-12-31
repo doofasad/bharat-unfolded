@@ -1,84 +1,14 @@
 {
- "date": "2026-12-29",
- "generated_at": "2026-12-29T22:33:12+05:30",
+ "date": "2026-12-31",
+ "generated_at": "2026-12-31T19:32:07+05:30",
  "workflow": "0-daily.yml",
- "expected": [
-  {
-   "at": "17:04",
-   "state": "dropped",
-   "run": null,
-   "run_at": null
-  },
-  {
-   "at": "17:34",
-   "state": "ran",
-   "run": 52518593032,
-   "run_at": "2026-12-29T17:46:15+05:30"
-  },
-  {
-   "at": "18:04",
-   "state": "ran",
-   "run": 52524836434,
-   "run_at": "2026-12-29T18:23:41+05:30"
-  },
-  {
-   "at": "18:34",
-   "state": "late",
-   "run": 52534925426,
-   "run_at": "2026-12-29T19:22:17+05:30"
-  },
-  {
-   "at": "18:54",
-   "state": "ran",
-   "run": 52532581157,
-   "run_at": "2026-12-29T19:08:47+05:30"
-  }
- ],
- "missed": [
-  "17:04"
- ],
+ "expected": [],
+ "missed": [],
  "missed_before_post": [],
- "runs": [
-  {
-   "id": 52518593032,
-   "at": "2026-12-29T17:46:15+05:30",
-   "event": "schedule",
-   "conclusion": "failure"
-  },
-  {
-   "id": 52524836434,
-   "at": "2026-12-29T18:23:41+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 52532581157,
-   "at": "2026-12-29T19:08:47+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 52534925426,
-   "at": "2026-12-29T19:22:17+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 52538723514,
-   "at": "2026-12-29T19:43:30+05:30",
-   "event": "schedule",
-   "conclusion": "success"
-  },
-  {
-   "id": 52570320920,
-   "at": "2026-12-29T22:33:11+05:30",
-   "event": "workflow_dispatch",
-   "conclusion": null
-  }
- ],
+ "runs": [],
  "posted": null,
  "posted_by_run": null,
  "recovered": false,
- "day_lost": true,
+ "day_lost": false,
  "notified_for": "2026-12-29"
 }
