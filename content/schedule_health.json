@@ -1,6 +1,6 @@
 {
  "date": "2027-01-01",
- "generated_at": "2027-01-01T19:28:47+05:30",
+ "generated_at": "2027-01-01T22:29:38+05:30",
  "workflow": "0-daily.yml",
  "expected": [
   {
@@ -62,6 +62,12 @@
   {
    "id": 53147626485,
    "at": "2027-01-01T19:21:06+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  },
+  {
+   "id": 53150316073,
+   "at": "2027-01-01T19:45:04+05:30",
    "event": "schedule",
    "conclusion": "success"
   }
