@@ -1,0 +1,105 @@
+{
+ "slug": "97-whatsapp-web-renting",
+ "row": {
+  "slug": "97-whatsapp-web-renting",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "Rent your WhatsApp and the fraud runs on your number | Bharat Unfolded #Shorts",
+  "title_main": "WhatsApp account renting",
+  "title_sub": "Mule WhatsApp",
+  "angle": "The advertisement pays for a QR scan. What it buys is your account, your contacts and your name on the messages.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2027-01-01",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "The advertisement offers money for linking your WhatsApp to their platform",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/WhatsApp%20Web%20Account.pdf",
+   "src1_publisher": "Ministry of Home Affairs (I4C)",
+   "src1_quote": "earn cash automatically",
+   "src1_tier": "primary",
+   "src2_url": "https://www.theweek.in/news/sci-tech/2025/11/26/dont-scan-that-code-how-scammers-take-over-your-whatsapp-for-fraud.html",
+   "src2_publisher": "The Week",
+   "src2_quote": "promise easy income",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "What the scan gives them is a linked device, and the account is rented out as a mule",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/WhatsApp%20Web%20Account.pdf",
+   "src1_publisher": "Ministry of Home Affairs (I4C)",
+   "src1_quote": "effectively being rented out as “mule WhatsApp accounts”",
+   "src1_tier": "primary",
+   "src2_url": "https://rbikehtahai.rbi.org.in/MoneyMule.html",
+   "src2_publisher": "Reserve Bank of India (Kehta Hai)",
+   "src2_quote": "Acting as a money mule is a crime",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The check is the Linked Devices list, where a stranger's session is visible",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/WhatsApp%20Web%20Account.pdf",
+   "src1_publisher": "Ministry of Home Affairs (I4C)",
+   "src1_quote": "Periodically check for suspicious devices linked to your WhatsApp",
+   "src1_tier": "primary",
+   "src2_url": "https://www.theweek.in/news/sci-tech/2025/11/26/dont-scan-that-code-how-scammers-take-over-your-whatsapp-for-fraud.html",
+   "src2_publisher": "The Week",
+   "src2_quote": "check the “Linked Devices” section inside WhatsApp regularly",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "An advertisement on Instagram or Facebook offers money for doing nothing: link your WhatsApp and earn.",
+  "It looks like a job. A small payment arrives, or a commission structure is explained.",
+  "You are shown a QR code and told to scan it to connect your account to their platform.",
+  "Scanning it links their device to your WhatsApp. They now read your messages and write as you.",
+  "Your account is rented out to run fraud on your own contacts, and the first complaint lands on your number."
+ ],
+ "counter": {
+  "action": "Open WhatsApp, go to Linked Devices, and log out every device you do not recognise.",
+  "sources": [
+   "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/WhatsApp%20Web%20Account.pdf",
+   "https://www.theweek.in/news/sci-tech/2025/11/26/dont-scan-that-code-how-scammers-take-over-your-whatsapp-for-fraud.html"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "",
+  "source": "",
+  "note": "The advisory quotes the advertisement only in fragments; no full fraudster line was available."
+ },
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "WhatsApp account renting",
+  "title": "WhatsApp account renting",
+  "url": "",
+  "resolved_from": "research: Mule WhatsApp"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2027-01-01T10:20:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}

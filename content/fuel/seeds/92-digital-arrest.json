@@ -1,0 +1,119 @@
+{
+ "slug": "92-digital-arrest",
+ "row": {
+  "slug": "92-digital-arrest",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "\"There is no concept of digital arrest\" | Bharat Unfolded #Shorts",
+  "title_main": "Digital arrest",
+  "title_sub": "Fraud explained",
+  "angle": "A fake uniform, a fake police station on a video call, and a demand for money to prove your innocence.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2026-12-31",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "The callers claim to be police, CBI, narcotics, RBI or the Enforcement Directorate",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2020570",
+   "src1_publisher": "Press Information Bureau",
+   "src1_quote": "cyber criminals posing as Police Authorities, Central Bureau of Investigation (CBI), Narcotics Department, Reserve Bank of India (RBI), Enforcement Directorate",
+   "src1_tier": "primary",
+   "src2_url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/Advisory%20on%20digital.pdf",
+   "src2_publisher": "Ministry of Home Affairs (I4C)",
+   "src2_quote": "Scammers posing as law enforcement personnel often use threats of",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "The room behind the video call is built to look like a police station",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2020570",
+   "src1_publisher": "Press Information Bureau",
+   "src1_quote": "studios modeled on Police Stations and Government offices and wear uniforms",
+   "src1_tier": "primary",
+   "src2_url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/Advisory%20on%20digital.pdf",
+   "src2_publisher": "Ministry of Home Affairs (I4C)",
+   "src2_quote": "create a fake setup of police station",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "The pretext is a parcel in your name carrying drugs, fake passports or SIM cards",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2020570",
+   "src1_publisher": "Press Information Bureau",
+   "src1_quote": "contains illegal goods, drugs, fake passports",
+   "src1_tier": "primary",
+   "src2_url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/Advisory%20on%20digital.pdf",
+   "src2_publisher": "Ministry of Home Affairs (I4C)",
+   "src2_quote": "sending or receiving contraband items like drugs or fake passports or SIM cards through FedEx or DHL",
+   "src2_tier": "primary"
+  },
+  {
+   "claim": "The money leaves through mule accounts, so the first account is not the last",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "src1_url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2020570",
+   "src1_publisher": "Press Information Bureau",
+   "src1_quote": "facilitating blocking of SIM cards, Mobile devices and Mule accounts",
+   "src1_tier": "primary",
+   "src2_url": "https://rbikehtahai.rbi.org.in/MoneyMule.html",
+   "src2_publisher": "Reserve Bank of India",
+   "src2_quote": "money mule is a person who transfers or moves illegally acquired money",
+   "src2_tier": "primary"
+  }
+ ],
+ "steps": [
+  "A call comes from someone claiming to be police, CBI, narcotics, RBI or the ED, about a parcel in your name.",
+  "You are moved to a video call, sometimes with a studio built to look like a police station behind the officer.",
+  "You are told not to disconnect, and that a case is being built unless you cooperate.",
+  "The cooperation asked for is money, to a 'verification' account, to prove your innocence.",
+  "The money is moved on through mule accounts at once, so the account you paid is never the one that ends up holding it."
+ ],
+ "counter": {
+  "action": "Hang up the video call and walk into the nearest police station to check the claim.",
+  "sources": [
+   "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/Advisory%20on%20digital.pdf"
+  ],
+  "sourced": true,
+  "note": "MHA's own words: Real law enforcement won't arrest you digitally; there is no concept of Digital Arrest under any Indian law."
+ },
+ "scam_words": {
+  "phrase": "There is no concept of Digital Arrest under any Indian Laws",
+  "source": "MHA/I4C advisory TAU/ADV/003, 6 March 2025"
+ },
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "Digital arrest",
+  "title": "Digital arrest",
+  "url": "",
+  "resolved_from": "research: PIB and I4C advisories"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2026-12-31T18:30:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}

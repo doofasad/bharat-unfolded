@@ -1,0 +1,104 @@
+{
+ "slug": "94-ussd-call-forwarding",
+ "row": {
+  "slug": "94-ussd-call-forwarding",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "A delivery call and a short code: how your OTPs end up on his phone | Bharat Unfolded #Shorts",
+  "title_main": "USSD call forwarding",
+  "title_sub": "Call forwarding",
+  "angle": "One dialled code moves every call on your phone, including the bank's OTP call, to the man who said he was delivering a parcel.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2027-01-01",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "A code beginning with 21 forwards every incoming call to a number the caller chooses",
+   "value": "21",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/Advisory-USSD%20based%20account%20takeover-TAU_ADV_007%20%281%29.pdf",
+   "src1_publisher": "Ministry of Home Affairs (I4C)",
+   "src1_quote": "instructed to dial codes sent via SMS that begin with *21*, followed by a mobile number",
+   "src1_tier": "primary",
+   "src2_url": "https://www.moneycontrol.com/technology/national-cybercrime-unit-warns-users-about-ussd-call-forwarding-scam-targeting-bank-accounts-article-13747763.html",
+   "src2_publisher": "Moneycontrol",
+   "src2_quote": "tricking victims into dialing USSD codes",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "What gets forwarded is the bank's OTP call and the WhatsApp or Telegram login code",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/Advisory-USSD%20based%20account%20takeover-TAU_ADV_007%20%281%29.pdf",
+   "src1_publisher": "Ministry of Home Affairs (I4C)",
+   "src1_quote": "calls from banks, payment OTP verifications, or authentication codes of WhatsApp / Telegram etc automatically redirecting",
+   "src1_tier": "primary",
+   "src2_url": "https://www.moneycontrol.com/technology/national-cybercrime-unit-warns-users-about-ussd-call-forwarding-scam-targeting-bank-accounts-article-13747763.html",
+   "src2_publisher": "Moneycontrol",
+   "src2_quote": "incoming calls from banks, OTP verification systems, and authentication calls from apps such as WhatsApp or Telegram are redirected directly to the scammer",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Dialling ##002# cancels every forwarding rule at once",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/Advisory-USSD%20based%20account%20takeover-TAU_ADV_007%20%281%29.pdf",
+   "src1_publisher": "Ministry of Home Affairs (I4C)",
+   "src1_quote": "dial ##002#, will instantly cancel all call forwarding services",
+   "src1_tier": "primary",
+   "src2_url": "https://www.myvi.in/blog/how-to-activate-and-deactivate-call-forwarding-code-on-vi",
+   "src2_publisher": "Vi (Vodafone Idea)",
+   "src2_quote": "dial “##002#”, and all types of call forwarding will be deactivated immediately",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "A message says a parcel is waiting and the delivery slot has to be confirmed.",
+  "The delivery agent calls and asks you to dial a short code so the slot is confirmed.",
+  "The code begins with 21 and ends with his number. Dialling it sends every call that comes to your phone to him.",
+  "Your bank's OTP call and your WhatsApp login code now ring on his phone, not yours.",
+  "He approves the payment, or takes the account, and your phone never rings once."
+ ],
+ "counter": {
+  "action": "Hang up, dial ##002# to kill every forwarding rule, then check your bank SMS for a debit you did not make.",
+  "sources": [
+   "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/Advisory-USSD%20based%20account%20takeover-TAU_ADV_007%20%281%29.pdf",
+   "https://www.myvi.in/blog/how-to-activate-and-deactivate-call-forwarding-code-on-vi"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "Dial the full number call me",
+  "source": "I4C advisory TAU/ADV/007, 4 December 2025, SMS screenshot"
+ },
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "USSD call forwarding",
+  "title": "USSD call forwarding",
+  "url": "",
+  "resolved_from": "research: Call forwarding"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2027-01-01T10:20:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}

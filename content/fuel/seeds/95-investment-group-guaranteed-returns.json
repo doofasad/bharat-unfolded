@@ -1,0 +1,120 @@
+{
+ "slug": "95-investment-group-guaranteed-returns",
+ "row": {
+  "slug": "95-investment-group-guaranteed-returns",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "The group that guarantees returns is a shop, and the app is the counter | Bharat Unfolded #Shorts",
+  "title_main": "Investment group",
+  "title_sub": "Guaranteed returns",
+  "angle": "The trading calls are the shopfront. The app that is not on the App Store is where the money goes.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2027-01-01",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "Investment fraud has moved onto social platforms and private chat groups",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2025/1746621138080.pdf",
+   "src1_publisher": "SEBI",
+   "src1_quote": "SEBI has noticed an increase in frauds related to securities market on various Social Media Platforms",
+   "src1_tier": "primary",
+   "src2_url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/iOS-Apple-Malicious-Side-Loading-Advisory.pdf",
+   "src2_publisher": "Ministry of Home Affairs (I4C)",
+   "src2_quote": "identified rise in investment scams linked to sideloading iOS apps",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The pitch is a guarantee of assured or risk-free returns, sold as education",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2025/1746621138080.pdf",
+   "src1_publisher": "SEBI",
+   "src1_quote": "guarantee of assured or risk free return",
+   "src1_tier": "primary",
+   "src2_url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2025/1746621138080.pdf",
+   "src2_publisher": "SEBI",
+   "src2_quote": "scamsters are enticing victims by giving trading calls in the name of providing education",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "WhatsApp groups impersonate SEBI-registered intermediaries to look legitimate",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795578311073.pdf",
+   "src1_publisher": "SEBI",
+   "src1_quote": "many WhatsApp groups are impersonating SEBI registered intermediaries on closed user groups of social media platforms",
+   "src1_tier": "primary",
+   "src2_url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2025/1746621138080.pdf",
+   "src2_publisher": "SEBI",
+   "src2_quote": "Impersonation of SEBI registered entities by fraudulent trading platforms",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "The app is installed from outside the App Store, which means trusting a profile to open it",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/iOS-Apple-Malicious-Side-Loading-Advisory.pdf",
+   "src1_publisher": "Ministry of Home Affairs (I4C)",
+   "src1_quote": "installing an app on an iPhone/iPad from somewhere other than the official Apple App Store",
+   "src1_tier": "primary",
+   "src2_url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/iOS-Apple-Malicious-Side-Loading-Advisory.pdf",
+   "src2_publisher": "Ministry of Home Affairs (I4C)",
+   "src2_quote": "Trust “iPhone Distribution: Fake Profile Name” Apps on This iPhone",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "You are added to a WhatsApp or Telegram group named after a brokerage or a wealth desk.",
+  "The group posts calls that work, and free sessions it calls education.",
+  "The admin guarantees returns, and the members who post profits are the ones who were added with you.",
+  "To join the real thing you install an app that is not on the App Store, and trust a profile to open it.",
+  "The app shows your money growing. The withdrawal button is the one thing that never works."
+ ],
+ "counter": {
+  "action": "Leave the group, and before any transfer look the firm up on SEBI's own list of registered intermediaries.",
+  "sources": [
+   "https://www.sebi.gov.in/sebi_data/attachdocs/may-2025/1746621138080.pdf",
+   "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795578311073.pdf"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "",
+  "source": "",
+  "note": "No verbatim fraudster line was available in the SEBI or I4C documents; the quotations are the regulator's description, not the seller's words."
+ },
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "Investment group",
+  "title": "Investment group",
+  "url": "",
+  "resolved_from": "research: Guaranteed returns"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2027-01-01T10:20:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}

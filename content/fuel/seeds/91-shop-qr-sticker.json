@@ -23,9 +23,9 @@
    "unit": "",
    "short": "",
    "event_year": 2025,
-   "src1_url": "https://timesofindia.indiatimes.com/city/jaipur/cops-warn-against-fake-qr-code-fraud/articleshow/121631302.cms",
-   "src1_publisher": "Times of India",
-   "src1_quote": "Fraudsters are sticking counterfeit QR codes over genuine ones at shops",
+   "src1_url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/Cybercriminals%20Tampering%20with.pdf",
+   "src1_publisher": "Ministry of Home Affairs (I4C)",
+   "src1_quote": "Cybercriminals tamper with both digital and physical QR codes to replace legitimate codes with malicious codes",
    "src1_tier": "primary",
    "src2_url": "https://hindi.asianetnews.com/state/rajasthan/rajasthan-police-issued-advisory-for-new-fraud-with-qr-codes-at-shops/articleshow-h6k6ki8",
    "src2_publisher": "Asianet News Hindi",
@@ -99,10 +99,5 @@
  "gate_spec_version": "2026-12-31.1",
  "written_at": "2026-12-31T18:20:00+05:30",
  "written_by": "instinct-research",
- "shape": "steps-only",
- "source_strength": {
-  "level": "advisory-only",
-  "why": "Sources are reported police advisories, not the primary document. Defensive instruction only: the episode must not state what the law requires.",
-  "set_by": "the researcher and the main agent, 31 Dec 2026, relayed to the pipeline"
- }
+ "shape": "steps-only"
 }
