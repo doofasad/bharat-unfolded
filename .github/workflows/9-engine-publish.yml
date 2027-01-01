@@ -116,10 +116,20 @@ jobs:
           SRC=$(python3 -c "import json;print(json.load(open('$EP/episode.json'))['out'])")
           SRC="$EP/$SRC"
           test -f "$SRC" || { echo "no render at $SRC" >&2; exit 1; }
+          # Two faults, both only visible on a build that got past the gates, which none had until
+          # 1 Jan 2027. First: this step wrote its output to the same path it was reading, and ffmpeg
+          # refuses to read and write one file, so the first passing build died here with "Error opening
+          # output file ... Invalid argument" after every gate had said pass. Mux to a sibling, then swap.
+          # Second: the bed faded out at 15 s, which is where it faded when an episode was 15 s long; on a
+          # 46 s episode the music stopped two thirds of the way in. Fade at the end of this file.
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$SRC")
+          FADE=$(python3 -c "print(max(0.5, float('$DUR') - 2.0))")
+          OUT="$EP/final.muxed.mp4"
           ffmpeg -y -v error -i "$SRC" -i assets/music.mp3 \
-            -filter_complex "[1:a]volume=0.10,afade=t=out:st=15:d=2[m];[0:a][m]amix=inputs=2:duration=first[a]" \
-            -map 0:v -map "[a]" -c:v copy "$EP/final.mp4"
-          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of default=noprint_wrappers=1 "$EP/final.mp4"
+            -filter_complex "[1:a]volume=0.10,afade=t=out:st=${FADE}:d=2[m];[0:a][m]amix=inputs=2:duration=first[a]" \
+            -map 0:v -map "[a]" -c:v copy "$OUT"
+          mv "$OUT" "$SRC"
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of default=noprint_wrappers=1 "$SRC"
 
       - name: Keep the rendered file and three frames so a person can look at the pixels
         # The 16 Dec 2026 upload went out with every Devanagari caption drawn as a box. Nothing in
