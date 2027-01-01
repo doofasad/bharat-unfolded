@@ -1,14 +1,82 @@
 {
- "date": "2026-12-31",
- "generated_at": "2026-12-31T22:33:54+05:30",
+ "date": "2027-01-01",
+ "generated_at": "2027-01-01T19:28:47+05:30",
  "workflow": "0-daily.yml",
- "expected": [],
- "missed": [],
- "missed_before_post": [],
- "runs": [],
- "posted": null,
- "posted_by_run": null,
- "recovered": false,
+ "expected": [
+  {
+   "at": "17:04",
+   "state": "dropped",
+   "run": null,
+   "run_at": null
+  },
+  {
+   "at": "17:34",
+   "state": "ran",
+   "run": 53136836679,
+   "run_at": "2027-01-01T17:43:30+05:30"
+  },
+  {
+   "at": "18:04",
+   "state": "ran",
+   "run": 53141109259,
+   "run_at": "2027-01-01T18:22:20+05:30"
+  },
+  {
+   "at": "18:34",
+   "state": "late",
+   "run": 53147626485,
+   "run_at": "2027-01-01T19:21:06+05:30"
+  },
+  {
+   "at": "18:54",
+   "state": "ran",
+   "run": 53145067406,
+   "run_at": "2027-01-01T18:58:08+05:30"
+  }
+ ],
+ "missed": [
+  "17:04"
+ ],
+ "missed_before_post": [
+  "17:04"
+ ],
+ "runs": [
+  {
+   "id": 53136836679,
+   "at": "2027-01-01T17:43:30+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  },
+  {
+   "id": 53141109259,
+   "at": "2027-01-01T18:22:20+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  },
+  {
+   "id": 53145067406,
+   "at": "2027-01-01T18:58:08+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  },
+  {
+   "id": 53147626485,
+   "at": "2027-01-01T19:21:06+05:30",
+   "event": "schedule",
+   "conclusion": "success"
+  }
+ ],
+ "posted": {
+  "dir": "episodes/89-upi-name-on-screen",
+  "at": "2027-01-01T17:56:04+05:30",
+  "video": "https://youtu.be/wMom8qvpGYk"
+ },
+ "posted_by_run": {
+  "id": 53136836679,
+  "at": "2027-01-01T17:43:30+05:30",
+  "event": "schedule"
+ },
+ "recovered": true,
  "day_lost": false,
  "notified_for": "2026-12-29"
 }
