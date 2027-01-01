@@ -4,6 +4,20 @@ One workflow, `.github/workflows/0-daily.yml`, runs every day at 11:30 UTC (17:0
 publishes one Short with no approval step. The manual stages (`1-validate` ... `5-post`) are
 still there for hands-on episodes; they keep their own approval gates.
 
+## Posting by hand, and the hour after the daily
+
+A manual post dispatch (`9-engine-publish` with `post=yes`) does not run the one-video-a-day guard: that
+guard lives in `0-daily.yml`, and the engine's own post step never sees it. So a hand dispatch can put a
+second video on a day the daily has already posted one.
+
+Two rules, from the owner through main on 1 Jan 2027:
+
+* Never dispatch a manual post inside the hour after the daily's 17:04 fire. The daily's build takes
+  minutes, so a guard that reads `content/queue.json` at 17:05 sees nothing posted yet and concludes the
+  day is clear. 18:00 is the earliest a hand dispatch may read the day and decide.
+* Before any hand dispatch, read `content/queue.json` for a `posted_at` of today, and check the newest
+  `0-daily` run. If it is still in progress, wait for it to settle and read the queue again. Do not race it.
+
 ## What one run does
 
 0. Compiles `content/seeds/*.csv` into `content/topics/*.json` (`tools/seed_from_sheet.py`).
