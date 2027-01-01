@@ -608,22 +608,312 @@ def teaches(mechanism):
 # NPCI name rule: the screen shows the bank's record where it used to show the payee's own words.
 # ---------------------------------------------------------------------------
 
-def _panel(c, box, spec):
-    """The lit screen behind a sheet.
+# The two tones a card can be painted in, and why each one exists.
+#
+# Slate is a screen: what the app showed you, or what the payee typed into it. Tan is paper: the bank's
+# own record. A card turns from one to the other at its pivot, so the turn is the card's meaning and its
+# second visual at the same time. Owner's note through main, 1 Jan 2027: give the grey a reason to be
+# that colour, so it reads as an object in the frame instead of a rectangle behind text.
+TONES = {"slate": (48, 60, 82), "tan": (178, 160, 132), "deep": (34, 44, 62)}
+
+
+def _tone(v, default="slate"):
+    if isinstance(v, str):
+        return TONES.get(v, TONES[default])
+    if isinstance(v, (list, tuple)) and len(v) == 3:
+        return tuple(int(x) for x in v)
+    return TONES[default]
+
+
+def _panel(c, box, spec, colour=None):
+    """The lit sheet behind a card.
 
     The owner's note, 31 Dec 2026: the black is right and a fraud watched at night on a phone needs it, so the
     luma floor is not fixed by a lighter palette. It is fixed by something bright being in the frame. The sheet
     is a screen, and a screen in a dark room is the brightest object in it.
     """
     S = STYLES[c.style]
-    lit = spec.get("panel") or (56, 68, 90)
-    lit = tuple(int(x) for x in lit)          # a spec arrives from JSON, where a colour is a list
+    lit = _tone(colour if colour is not None else spec.get("panel"))
     c.rect(box, fill=lit, outline=None)
     return S
 
 
+def _card_geometry(spec, band_top, band_bot, t, turned=False):
+    """Where this card's sheet sits, and how big the card's own measurements are on it.
 
-def _living(c, spec, t, dur, box):
+    Composition variety is the point, not decoration. Two cards that share one large field in one place
+    differ only in their type, and a cut detector - and an eye - reads them as one shot. On 31 Dec 2026
+    thirteen cards of the same grey form measured 6.85 seconds per cut against a 2.65 ceiling, and ten of
+    the twelve boundaries changed the frame by 10 to 24 where the threshold is 25; the only two that
+    registered were the two where a large lit field appeared or vanished.
+
+    So a card is drawn 'bleed' (the sheet fills the band), 'inset' (a smaller sheet inside it) or 'split'
+    (the sheet in the top half and a second slip in the bottom half), and consecutive cards never share a
+    layout. The slow drift stays: it keeps the sheet alive without moving anything the viewer is reading.
+    """
+    # A card may also change its sheet at the turn: the composition it lands in is a second composition,
+    # not the same one in another colour. Two cards that only change their type measure as one shot.
+    lay = str((spec.get("layout_after") if turned else None) or spec.get("layout") or "bleed")
+    # The drift is the card's own breathing: the sheet slides a little for the whole card so nothing on it
+    # is ever completely still. At 34 px it measured under the gate's 1.5 frame-difference floor and a card
+    # sat still for 0.58 s against a 0.5 ceiling; at 60 px over the same span the sheet keeps moving without
+    # anything being added to the frame for the sake of the number.
+    drift = 60 * math.sin(t * 2.6)
+    top0, bot0 = band_top + 92 + drift, band_bot - 120 + drift
+    if lay == "inset":
+        rect = (190, top0 + 150, W - 190, bot0 - 210)
+        return lay, rect, None, (rect[3] - rect[1]) / 1118.0
+    if lay == "split":
+        mid = top0 + int(0.60 * (bot0 - top0))
+        return lay, (60, top0, W - 60, mid - 50), (60, mid + 50, W - 60, bot0), 1.0
+    return lay, (60, top0, W - 60, bot0), None, 1.0
+
+
+def _ink_on(tone, S):
+    """Ink that can be read on the sheet it is drawn on.
+
+    A warm sheet is not a dark screen: the same pale blue ink that reads on slate disappears on tan, and
+    a name you cannot read is not a card. So a sheet above mid-luma gets dark ink, a dark mute and a
+    deeper accent, and a slate sheet keeps the channel's pale ink.
+    """
+    lum = 0.299 * tone[0] + 0.587 * tone[1] + 0.114 * tone[2]
+    if lum > 120:
+        return (26, 22, 16), (104, 88, 66), (150, 92, 0)
+    return S["ink"], S["mute"], S["accent"]
+
+
+def _before_block(c, spec, rect, k, typed, amount, grow, tag, pal, strike=False, p=0.0):
+    """What the app showed you: the amount, the field, and the name in it."""
+    ink, mute, accent = pal
+    left, top, right, bot = rect
+    if amount:
+        c.text(left + 44, top + 88 * k, amount, 76 * k, ink, anchor="lm")
+        c.line([(left + 44, top + 156 * k), (right - 44, top + 156 * k)], mute, width=3)
+    c.text(left + 44, top + 214 * k, "BENEFICIARY", 34 * k, mute, anchor="lm", track=6)
+    row_y = top + 330 * k
+    c.rect([left + 44, row_y - 64 * k, right - 44, row_y + 64 * k], fill=None, outline=mute, width=4)
+    show = typed[:max(1, int(len(typed) * grow))] if grow < 1.0 else typed
+    c.text(left + 76, row_y, show, 72 * k, ink, anchor="lm")
+    if not strike and grow < 1.0:
+        cx = left + 76 + c.measure(show, 72 * k) + 8
+        c.line([(cx, row_y - 46 * k), (cx, row_y + 46 * k)], accent, width=6)
+    if strike:
+        w = c.measure(typed, 72 * k)
+        tail = 18 * (1 + math.sin(p * 18.0))
+        c.line([(left + 66, row_y), (left + 84 + w + tail, row_y)], accent, width=10)
+    if tag:
+        c.text(left + 76, row_y + 106 * k, tag, 38 * k, mute, anchor="lm")
+
+
+def _record_block(c, spec, rect, k, bank, rule, pal, lock=True):
+    """What the bank holds: the name, set as the biggest thing on the card, and the date it came from."""
+    ink, mute, accent = pal
+    left, top, right, bot = rect
+    h = bot - top
+    c.text(left + 44, top + 0.20 * h, "BANK RECORD", 34 * k, accent, anchor="lm", track=6)
+    maxw = (right - 96) - (left + 76)
+    size = 104 * k
+    lines = _wrap(c, bank, size, maxw)
+    while size > 64 * k and len(lines) > 2:
+        size -= 6 * k
+        lines = _wrap(c, bank, size, maxw)
+    lh = int(size * 1.16)
+    for i, ln in enumerate(lines[:2]):
+        c.text(left + 76, top + 0.44 * h + i * lh, ln, size, ink, anchor="lm")
+    if lock:
+        lx, ly = right - 60, top + 0.44 * h - 20
+        c.rect([lx - 30, ly - 34, lx + 30, ly + 28], fill=None, outline=ink, width=5)
+        c.line([(lx - 18, ly - 34), (lx - 18, ly - 52), (lx + 18, ly - 52), (lx + 18, ly - 34)],
+               ink, width=5)
+    if rule:
+        c.line([(left + 44, bot - 0.14 * h), (right - 44, bot - 0.14 * h)], mute, width=3)
+        c.text(left + 44, bot - 0.08 * h, "From %s" % rule, 44 * k, accent, anchor="lm")
+        c.text(right - 44, bot - 0.08 * h, "not editable", 40 * k, mute, anchor="rm")
+
+
+def _d_name_reveal(c, spec, t, dur):
+    """A payment sheet: the payee's own name for the account, and the bank's record in its place.
+
+    The card turns at its pivot. Before the turn it is a slate screen carrying what you were shown; after
+    it, a warm sheet carrying what the bank holds. The turn is a hard cut and not a fade, because the card
+    has two things to say and the cut is what separates them: it is also the second visual the card needs
+    to stay under the cut ceiling, which a single held composition cannot do at three seconds a card.
+    """
+    S = STYLES[c.style]
+    typed = str(spec.get("typed_name") or "")
+    bank = str(spec.get("bank_name") or "")
+    rule = str(spec.get("rule_date") or "")
+    amount = str(spec.get("amount") or "")
+    only = str(spec.get("only") or "")
+    p = max(0.0, min(1.0, t / max(1e-6, dur)))
+    pivot = float(spec.get("pivot") or 0.45)
+    turned = bool(spec.get("panel_after")) and p >= pivot
+    band_top, band_bot = _band(spec)
+    lay, rect, lower, k = _card_geometry(spec, band_top, band_bot, t, turned)
+    left, top, right, bot = rect
+    tone = _tone(spec.get("panel_after")) if turned else _tone(spec.get("panel"))
+    pal = _ink_on(tone, S)
+    ink, mute, accent = pal
+
+    _panel(c, rect, spec, tone)
+    c.rect(rect, fill=None, outline=ink, width=5)
+    _living(c, spec, t, dur, rect, accent)
+    tag = str(spec.get("before_tag") or "typed by the payee, or read off a QR code")
+
+    if not turned:
+        grow = min(1.0, p / max(1e-6, pivot * 0.9))
+        _before_block(c, spec, rect, k, typed, amount, grow, tag, pal)
+        return
+
+    if only == "typed":
+        # The payee's own words, struck out, on the sheet that says whose words they were. The strike
+        # does not stop at the end of the name: it runs a little past it and back, so the card is never
+        # a finished composition with nothing left to happen.
+        _before_block(c, spec, rect, k, typed, amount, 1.0, "not the bank's record", pal, strike=True, p=p)
+        return
+
+    if lower is not None:
+        # A split card shows both names at once: the payee's, struck, on the slip above, and the bank's
+        # on the slip below. This is the episode's whole idea in one frame.
+        _before_block(c, spec, rect, k, typed, amount, 1.0, "what you were shown", pal, strike=True, p=p)
+        _panel(c, lower, spec, tone)
+        c.rect(lower, fill=None, outline=ink, width=5)
+        _record_block(c, spec, lower, 1.0, bank, rule, pal)
+        return
+
+    # A single sheet: the record takes the place of the field, and the amount and the header stay so the
+    # viewer can see it is the same payment that changed.
+    if amount:
+        c.text(left + 44, top + 88 * k, amount, 76 * k, ink, anchor="lm")
+        c.line([(left + 44, top + 156 * k), (right - 44, top + 156 * k)], mute, width=3)
+    c.text(left + 44, top + 214 * k, "BENEFICIARY", 34 * k, mute, anchor="lm", track=6)
+    inner = (left, top + 200 * k, right, bot)
+    _record_block(c, spec, inner, k, bank, rule, pal)
+
+
+def _d_hand_writes(c, spec, t, dur):
+    """A name being written into a payment sheet, by the side that is not the bank.
+
+    The pen is drawn, not a hand: a hand made of primitives reads as a mitten. A pen at the caret says
+    the same thing and stays honest about what the card is. When the card has a lower slip, the turn is
+    that slip arriving underneath the name: on the opening card it arrives empty, which is the whole
+    line - he wrote the name, and the bank never wrote it.
+    """
+    S = STYLES[c.style]
+    name = str(spec.get("written_name") or "")
+    by = str(spec.get("by_whom") or "")
+    p = max(0.0, min(1.0, t / max(1e-6, dur)))
+    pivot = float(spec.get("pivot") or 0.45)
+    turned = bool(spec.get("panel_after")) and p >= pivot
+    band_top, band_bot = _band(spec)
+    lay, rect, lower, k = _card_geometry(spec, band_top, band_bot, t, turned)
+    left, top, right, bot = rect
+    tone = _tone(spec.get("panel_after")) if turned else _tone(spec.get("panel"))
+    ink, mute, accent = _ink_on(tone, S)
+
+    _panel(c, rect, spec, tone)
+    c.rect(rect, fill=None, outline=ink, width=5)
+    _living(c, spec, t, dur, rect, accent)
+    c.text(left + 44, top + 78 * k, "BENEFICIARY", 34 * k, mute, anchor="lm", track=6)
+    row_y = top + 300 * k
+    c.rect([left + 44, row_y - 70 * k, right - 44, row_y + 70 * k], fill=None, outline=mute, width=4)
+
+    # the name arrives one letter at a time, and the pen rides the caret
+    grow = min(1.0, p / max(1e-6, pivot * 1.35))
+    show = name[:max(1, int(len(name) * grow))] if grow < 1.0 else name
+    c.text(left + 76, row_y, show, 74 * k, ink, anchor="lm")
+    cx = left + 76 + c.measure(show, 74 * k) + 6
+    # the caret keeps blinking after the last letter, so the card is still doing something at the cut
+    if p < 0.96 or (math.sin(p * 26.0) > -0.2):
+        c.line([(cx, row_y - 48 * k), (cx, row_y + 48 * k)], accent, width=6)
+    # the pen: a body angled up and to the right from the caret, with a nib at the tip
+    c.line([(cx, row_y - 6), (cx + 86 * k, row_y - 128 * k)], ink, width=12)
+    c.poly([(cx - 12 * k, row_y + 10 * k), (cx + 14 * k, row_y - 6 * k), (cx + 2 * k, row_y - 26 * k)],
+           fill=accent, outline=None)
+    if p > pivot:
+        c.text(left + 76, row_y + 116 * k, by, 40 * k, mute, anchor="lm")
+
+    if lower is not None and turned:
+        _panel(c, lower, spec, tone)
+        c.rect(lower, fill=None, outline=ink, width=5)
+        lh = lower[3] - lower[1]
+        c.text(lower[0] + 44, lower[1] + 0.22 * lh, "BANK RECORD", 34, accent, anchor="lm", track=6)
+        c.text(lower[0] + 76, lower[1] + 0.54 * lh, str(spec.get("lower_text") or "\u2014"), 96,
+               ink, anchor="lm")
+        if spec.get("lower_note"):
+            c.text(lower[0] + 76, lower[1] + 0.80 * lh, str(spec["lower_note"]), 40, mute, anchor="lm")
+
+
+def _d_pin_pause(c, spec, t, dur):
+    """A finger coming down to a keypad and stopping, because the name above it is worth reading.
+
+    The countermeasure drawn as one action rather than a list: the hand does the right thing and the
+    accent is on the name, not on the pad. The card turns at its pivot: the slate pad is what you are
+    about to type into, and the warm sheet after it is the name you were supposed to read first.
+    """
+    S = STYLES[c.style]
+    name = str(spec.get("name_shown") or "")
+    p = max(0.0, min(1.0, t / max(1e-6, dur)))
+    pivot = float(spec.get("pivot") or 0.45)
+    turned = bool(spec.get("panel_after")) and p >= pivot
+    band_top, band_bot = _band(spec)
+    lay, rect, lower, k = _card_geometry(spec, band_top, band_bot, t, turned)
+    left, top, right, bot = rect
+    tone = _tone(spec.get("panel_after")) if turned else _tone(spec.get("panel"))
+    ink, mute, accent = _ink_on(tone, S)
+
+    _panel(c, rect, spec, tone)
+    _living(c, spec, t, dur, rect, accent)
+
+    if turned:
+        # the pad is gone and the name has the sheet to itself: this is the frame the card exists for
+        c.rect(rect, fill=None, outline=ink, width=5)
+        h = bot - top
+        c.text(left + 44, top + 0.22 * h, "PAYING", 34, mute, anchor="lm", track=6)
+        size = 96 * k
+        lines = _wrap(c, name, size, (right - 96) - (left + 76))
+        while size > 56 * k and len(lines) > 2:
+            size -= 6 * k
+            lines = _wrap(c, name, size, (right - 96) - (left + 76))
+        for i, ln in enumerate(lines[:2]):
+            c.text(left + 76, top + 0.46 * h + i * int(size * 1.16), ln, size, ink, anchor="lm")
+        c.ellipse(right - 70, top + 0.46 * h, 24, fill=None, outline=accent, width=5)
+        if spec.get("after_note"):
+            c.text(left + 44, bot - 0.10 * h, str(spec["after_note"]), 44, accent, anchor="lm")
+        return
+
+    # before the turn: the name band, read first and accented, and the pad under it
+    c.rect(rect, fill=None, outline=ink, width=5)
+    c.rect([left, top, right, top + 150], fill=None, outline=accent, width=5)
+    c.text(left + 40, top + 48, "PAYING", 32, mute, anchor="lm", track=6)
+    c.text(left + 40, top + 104, name, 60, accent, anchor="lm")
+
+    pad_top = top + 220
+    cols = 3
+    bw, bh = (right - left - 80) / cols, 120
+    keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+    for i, kk in enumerate(keys):
+        r, col = divmod(i, cols)
+        x0 = left + 40 + col * bw
+        y0 = pad_top + r * (bh + 26)
+        c.rect([x0 + 12, y0, x0 + bw - 12, y0 + bh], fill=None, outline=mute, width=3)
+        c.text(x0 + bw / 2, y0 + bh / 2, kk, 52, ink, anchor="mm")
+
+    # the finger: down towards the first key, then stopping short of it and holding
+    target_x, target_y = left + 40 + bw / 2, pad_top + bh / 2
+    stop = 0.80
+    kk = min(1.0, p / stop) if p < stop else 1.0
+    y = target_y - 240 * (1.0 - _out(kk))
+    y += 10 * math.sin(p * 16.0)
+    c.ellipse(target_x, y, 46, fill=None, outline=ink, width=6)
+    c.ellipse(target_x, y, 18, fill=ink, outline=None)
+    if p > stop:
+        # it stops, and the ring on the name says why. The ring sits at the right of the band rather
+        # than after the name: a long bank name would push it off the frame.
+        c.ellipse(right - 60, top + 104, 22, fill=None, outline=accent, width=5)
+
+
+def _living(c, spec, t, dur, box, accent=None):
     """Motion that keeps moving the whole card, not a detail inside it.
 
     The measured spec for the channel the owner named says the motion that holds a viewer is typographic and
@@ -634,7 +924,9 @@ def _living(c, spec, t, dur, box):
     S = STYLES[c.style]
     x0, y0, x1, y1 = box
     c.line([(x0 + 6, y0 + 3), (x0 + 6 + (x1 - x0 - 12) * min(1.0, t / max(1e-6, dur)), y0 + 3)],
-           S["accent"], width=7)
+           accent or S["accent"], width=7)
+
+
 
 
 
@@ -653,100 +945,12 @@ def _v_name_reveal(spec):
     return err
 
 
+
+
 def squeeze_name(s):
     return "".join(ch for ch in str(s).lower() if ch.isalnum())
 
 
-def _d_name_reveal(c, spec, t, dur):
-    """A payment sheet: the payee's own name for the account, struck out, and the bank's record in.
-
-    The difference between the two names is the beat, so they are the only heavy type on the card and
-    they sit above the caption band, where a phone actually looks. The sheet fills the frame: a card
-    that occupies a third of it reads as a slide, not as a screen the viewer is holding.
-    """
-    S = STYLES[c.style]
-    typed = str(spec.get("typed_name") or "")
-    bank = str(spec.get("bank_name") or "")
-    rule = str(spec.get("rule_date") or "")
-    amount = str(spec.get("amount") or "")
-    p = max(0.0, min(1.0, t / max(1e-6, dur)))
-    # one mechanism, three cards: a beat that only needs the payee's name stops before the strike, and a
-    # beat that only needs the bank's record starts after it. The animation is the same drawing either way.
-    only = str(spec.get("only") or "")
-    band_top, band_bot = _band(spec)
-    left, right = 60, W - 60
-    # the label is drawn by the footer at the top of the band, and the credit at its foot: the sheet
-    # lives between them so nothing is written over anything else
-    shift = float(spec.get("shift") or 0) + 34 * math.sin(t * 2.1)
-    if spec.get("intro"):
-        # the opening card arrives: the sheet rises into frame over the first second, so the first second of the
-        # episode is a large movement rather than a still with a caret in it
-        shift += 420 * (1.0 - _out(min(1.0, t / 1.2)))
-    if spec.get("outro"):
-        # and the last card leaves the same way, so the final frame is the first frame and the Short loops
-        shift += 420 * _out(min(1.0, max(0.0, (t - (dur - 0.9)) / 0.9)))
-    # one large change in the middle of every card, so no card is a single visual held for three seconds
-    if p >= 0.5:
-        shift -= 130 * _out(min(1.0, (p - 0.5) / 0.12))
-    top, bot = band_top + 92 + shift, band_bot - 120 + shift
-
-    _panel(c, [left, top, right, bot], spec)
-    c.rect([left, top, right, bot], fill=None, outline=S["ink"], width=5)
-    _living(c, spec, t, dur, (left, top, right, bot))
-    if amount:
-        c.text(left + 44, top + 88, amount, 76, S["ink"], anchor="lm")
-    c.line([(left + 44, top + 156), (right - 44, top + 156)], S["mute"], width=3)
-    c.text(left + 44, top + 214, "BENEFICIARY", 34, S["mute"], anchor="lm", track=6)
-
-    row_y = top + 330
-    c.rect([left + 44, row_y - 64, right - 44, row_y + 64], fill=None, outline=S["mute"], width=4)
-    show = typed[:max(1, int(len(typed) * min(1.0, p / 0.42)))] if p < 0.42 else typed
-    c.text(left + 76, row_y, show, 72, S["ink"], anchor="lm")
-    if p < 0.42:
-        cx = left + 76 + c.measure(show, 72) + 8
-        c.line([(cx, row_y - 46), (cx, row_y + 46)], S["accent"], width=6)
-    c.text(left + 76, row_y + 106, "typed by the payee, or read off a QR code", 38, S["mute"], anchor="lm")
-
-    if only == "typed":
-        return
-    if p >= 0.42 or only == "bank":
-        w = c.measure(typed, 72)
-        # the strike does not stop when it reaches the end of the name: it keeps running a little past it and
-        # back, so the card is never a finished composition
-        sweep = (p - 0.42) / 0.14 if only != "bank" else 1.0
-        grow = min(1.0, sweep)
-        tail = 0.0 if grow < 1.0 else 18 * (1 + math.sin((p - 0.56) * 18.0))
-        c.line([(left + 68, row_y), (left + 68 + (w + 16) * grow + tail, row_y)], S["accent"], width=10)
-
-    if p >= 0.60 or only == "bank":
-        k = min(1.0, (p - 0.60) / 0.20)
-        off = int(80 * (1.0 - _out(k)))
-        # the record slides in from off-frame and keeps a slow drift after it lands
-        by = row_y + 330 + (6 * math.sin(p * 9.0) if p > 0.8 else 0)
-        c.text(left + 76, by - 104, "BANK RECORD", 34, S["accent"], anchor="lm", track=6)
-        # The bank's record is the punchline of the card, so it is the biggest thing on it and it is given
-        # two lines rather than being shrunk to one. Owner's note through the main agent, 31 Dec 2026: the
-        # clipping is not a type-size problem, it is that the punchline was set at the same size as
-        # everything else.
-        maxw = (right - 96) - (left + 76)
-        size = 104
-        lines = _wrap(c, bank, size, maxw)
-        while size > 64 and len(lines) > 2:
-            size -= 6
-            lines = _wrap(c, bank, size, maxw)
-        lh = int(size * 1.16)
-        for k, ln in enumerate(lines[:2]):
-            c.text(left + 76 + off, by + 6 + k * lh, ln, size, S["ink"], anchor="lm")
-        if k > 0.6:
-            lx, ly = right - 60 + 4 * math.sin(p * 22.0), by - 68
-            c.rect([lx - 30, ly - 34, lx + 30, ly + 28], fill=None, outline=S["ink"], width=5)
-            c.line([(lx - 18, ly - 34), (lx - 18, ly - 52), (lx + 18, ly - 52), (lx + 18, ly - 34)],
-                   S["ink"], width=5)
-
-    if p >= 0.74 or only == "bank":
-        c.line([(left + 44, bot - 150), (right - 44, bot - 150)], S["mute"], width=3)
-        c.text(left + 44, bot - 92, "From %s" % rule, 44, S["accent"], anchor="lm")
-        c.text(right - 44, bot - 92, "not editable", 40, S["mute"], anchor="rm")
 
 
 def _v_hand_writes(spec):
@@ -758,44 +962,6 @@ def _v_hand_writes(spec):
     return err
 
 
-def _d_hand_writes(c, spec, t, dur):
-    """A name being written into a payment sheet, by the side that is not the bank.
-
-    The pen is drawn, not a hand: a hand made of primitives reads as a mitten. A pen at the caret says
-    the same thing and stays honest about what the card is.
-    """
-    S = STYLES[c.style]
-    name = str(spec.get("written_name") or "")
-    by = str(spec.get("by_whom") or "")
-    p = max(0.0, min(1.0, t / max(1e-6, dur)))
-    band_top, band_bot = _band(spec)
-    left, right = 60, W - 60
-    shift = float(spec.get("shift") or 0) + 34 * math.sin(t * 2.1)
-    if spec.get("intro"):
-        shift += 420 * (1.0 - _out(min(1.0, t / 1.2)))
-    top, bot = band_top + 92 + shift, band_bot - 120 + shift
-
-    _panel(c, [left, top, right, bot], spec)
-    c.rect([left, top, right, bot], fill=None, outline=S["ink"], width=5)
-    _living(c, spec, t, dur, (left, top, right, bot))
-    c.text(left + 44, top + 78, "BENEFICIARY", 34, S["mute"], anchor="lm", track=6)
-    row_y = top + 300
-    c.rect([left + 44, row_y - 70, right - 44, row_y + 70], fill=None, outline=S["mute"], width=4)
-
-    # the name arrives one letter at a time, and the pen rides the caret
-    show = name[:max(1, int(len(name) * min(1.0, p / 0.72)))] if p < 0.72 else name
-    c.text(left + 76, row_y, show, 74, S["ink"], anchor="lm")
-    cx = left + 76 + c.measure(show, 74) + 6
-    # the caret keeps blinking after the last letter, so the card is still doing something at the cut
-    if p < 0.96 or (math.sin(p * 26.0) > -0.2):
-        c.line([(cx, row_y - 48), (cx, row_y + 48)], S["accent"], width=6)
-    # the pen: a body angled up and to the right from the caret, with a nib at the tip
-    c.line([(cx, row_y - 6), (cx + 86, row_y - 128)], S["ink"], width=12)
-    c.poly([(cx - 12, row_y + 10), (cx + 14, row_y - 6), (cx + 2, row_y - 26)],
-           fill=S["accent"], outline=None)
-
-    if p > 0.72:
-        c.text(left + 76, row_y + 116, by, 40, S["mute"], anchor="lm")
 
 
 def _v_pin_pause(spec):
@@ -805,55 +971,6 @@ def _v_pin_pause(spec):
     return err
 
 
-def _d_pin_pause(c, spec, t, dur):
-    """A finger coming down to a keypad and stopping, because the name above it is worth reading.
-
-    The countermeasure drawn as one action rather than a list: the hand does the right thing and the
-    accent is on the name, not on the pad.
-    """
-    S = STYLES[c.style]
-    name = str(spec.get("name_shown") or "")
-    p = max(0.0, min(1.0, t / max(1e-6, dur)))
-    band_top, band_bot = _band(spec)
-    left, right = 60, W - 60
-    intro = 420 * (1.0 - _out(min(1.0, t / 1.2))) if spec.get("intro") else 0.0
-    top = band_top + 92 + 34 * math.sin(t * 2.1) + intro
-    bot = band_bot - 120 + 34 * math.sin(t * 2.1) + intro
-
-    # the name band, read first, accented
-    _panel(c, [left, top, right, bot], spec)
-    _living(c, spec, t, dur, (left, top, right, bot))
-    c.rect([left, top, right, top + 150], fill=None, outline=S["accent"], width=5)
-    c.text(left + 40, top + 48, "PAYING", 32, S["mute"], anchor="lm", track=6)
-    c.text(left + 40, top + 104, name, 60, S["accent"], anchor="lm")
-
-    # the pad
-    pad_top = top + 220
-    cols, rows = 3, 3
-    bw, bh = (right - left - 80) / cols, 120
-    keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
-    for i, k in enumerate(keys):
-        r, col = divmod(i, cols)
-        x0 = left + 40 + col * bw
-        y0 = pad_top + r * (bh + 26)
-        c.rect([x0 + 12, y0, x0 + bw - 12, y0 + bh], fill=None, outline=S["mute"], width=3)
-        c.text(x0 + bw / 2, y0 + bh / 2, k, 52, S["ink"], anchor="mm")
-
-    # the finger: down towards the first key, then stopping short of it and holding
-    target_x, target_y = left + 40 + bw / 2, pad_top + bh / 2
-    stop = 0.55
-    k = min(1.0, p / stop) if p < stop else 1.0
-    retreat = max(0.0, (p - 0.86) / 0.14) if p > 0.86 else 0.0
-    y = target_y - 240 * (1.0 - _out(k)) + 90 * retreat
-    # the finger never settles: it hovers over the key for the rest of the card
-    y += 10 * math.sin(p * 16.0)
-    c.ellipse(target_x, y, 46, fill=None, outline=S["ink"], width=6)
-    c.ellipse(target_x, y, 18, fill=S["ink"], outline=None)
-    if p > stop:
-        # it stops, and the ring on the name says why
-        # the ring sits at the right of the band rather than after the name: a long bank name would
-        # push it off the frame, and a marker that can leave the frame is not a marker
-        c.ellipse(right - 60, top + 104, 22, fill=None, outline=S["accent"], width=5)
 
 
 MECHANISMS = {
