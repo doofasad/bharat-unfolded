@@ -434,4 +434,45 @@
     "primary_source": "Hellenic Air Accident Investigation and Aviation Safety Board, Aircraft Accident Report 11/2006, Helios Airways Flight HCY522 (4 October 2006), https://aaiasb.eu/reports/522/aaiasb-11-2006-final-report-english-language.pdf",
     "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
   }
+,
+  {
+    "slug": "air-france-flight-447-pitot-ice-crystals-2009",
+    "subject": "Air France Flight 447 crash into the Atlantic, 1 June 2009",
+    "cause": "Ice crystals temporarily obstructed the Pitot probes, causing temporary inconsistencies between measured airspeeds; the autopilot disconnected, flight control reverted to alternate law, and the crew made inappropriate inputs that sustained a stall they did not diagnose.",
+    "consequence": "The Airbus A330 crashed into the Atlantic on the Rio de Janeiro to Paris flight, killing all 228 people aboard (12 crew and 216 passengers).",
+    "cause_year": 2009,
+    "consequence_year": 2009,
+    "primary_source": "Bureau d'Enquêtes et d'Analyses, Final Report on the accident on 1 June 2009 to the Airbus A330-203, flight AF 447 (July 2012), https://bea.aero/fileadmin/documents/docspa/2009/f-cp090601.en/pdf/f-cp090601.en.pdf",
+    "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
+  },
+  {
+    "slug": "germanwings-flight-9525-copilot-descent-2015",
+    "subject": "Germanwings Flight 9525 crash in the French Alps, 24 March 2015",
+    "cause": "The first officer waited until the captain had left the cockpit, locked the cockpit door, intentionally modified the autopilot settings to order a descent, and did not respond to calls.",
+    "consequence": "The Airbus crashed into the French Alps, killing all 150 people aboard (6 crew and 144 passengers).",
+    "cause_year": 2015,
+    "consequence_year": 2015,
+    "primary_source": "Bureau d'Enquêtes et d'Analyses, Final Report BEA2015-0125 on the accident on 24 March 2015 to Germanwings Flight 9525 (March 2016), https://bea.aero/uploads/tx_elydbrapports/BEA2015-0125.en-LR.pdf",
+    "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
+  },
+  {
+    "slug": "pan-am-flight-103-toshiba-radio-bomb-1988",
+    "subject": "Pan Am Flight 103 bombing over Lockerbie, Scotland, 21 December 1988",
+    "cause": "An improvised explosive device contained within a Toshiba RT-SF 16 radio cassette player, inside a brown Samsonite suitcase in luggage container AVE 4041 and triggered by an MST-13 timer, exploded in the forward cargo hold.",
+    "consequence": "The Boeing 747 disintegrated over Lockerbie, killing the 259 passengers and crew aboard and 11 residents on the ground, 270 people in total.",
+    "cause_year": 1988,
+    "consequence_year": 1988,
+    "primary_source": "High Court of Justiciary at Camp Zeist, Opinion of the Court delivered by Lord Sutherland in HM Advocate v Megrahi and Fhimah (31 January 2001), https://www.scotcourts.gov.uk/media/dqfll2g3/lockerbiejudgement.pdf",
+    "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
+  },
+  {
+    "slug": "northwest-airlines-flight-255-flaps-slats-checklist-1987",
+    "subject": "Northwest Airlines Flight 255 crash at Detroit Metropolitan Airport, 16 August 1987",
+    "cause": "The flightcrew took off with the trailing-edge flaps and leading-edge slats retracted after failing to use the taxi checklist to ensure they were extended for takeoff, and the loss of electrical power to the takeoff warning system meant the crew received no warning that the aircraft was not configured properly.",
+    "consequence": "The DC-9 crashed shortly after takeoff, killing 154 people aboard (148 passengers and 6 crew members) and 2 people on the ground, 156 people in total.",
+    "cause_year": 1987,
+    "consequence_year": 1987,
+    "primary_source": "National Transportation Safety Board, Aircraft Accident Report NTSB/AAR-88/05, Northwest Airlines Flight 255, https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR8805.pdf",
+    "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
+  }
 ]
