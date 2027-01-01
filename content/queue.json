@@ -1015,10 +1015,13 @@
   {
    "dir": "episodes/89-upi-name-on-screen",
    "title": "The name on the screen is the bank's record now | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "posted",
    "stages": {
-    "proposed": "2026-12-31"
-   }
+    "proposed": "2026-12-31",
+    "posted": "2027-01-01T17:56:04+05:30"
+   },
+   "posted_at": "2027-01-01T17:56:04+05:30",
+   "video_url": "https://youtu.be/wMom8qvpGYk"
   }
  ],
  "post_order": {
