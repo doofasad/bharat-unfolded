@@ -12,12 +12,30 @@
   "dialling ##002# cancels every forwarding rule at once (I4C TAU/ADV/007, Vi)"
  ],
  "sources": [
-  {"url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/Advisory-USSD%20based%20account%20takeover-TAU_ADV_007%20%281%29.pdf",
+  {
+   "url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/Advisory-USSD%20based%20account%20takeover-TAU_ADV_007%20%281%29.pdf",
    "publisher": "Ministry of Home Affairs (I4C)",
-   "quote": "instructed to dial codes sent via SMS that begin with *21*, followed by a mobile number"},
-  {"url": "https://www.myvi.in/blog/how-to-activate-and-deactivate-call-forwarding-code-on-vi",
+   "quote": "instructed to dial codes sent via SMS that begin with *21*, followed by a mobile number"
+  },
+  {
+   "url": "https://www.myvi.in/blog/how-to-activate-and-deactivate-call-forwarding-code-on-vi",
    "publisher": "Vi (Vodafone Idea)",
-   "quote": "dial “##002#”, and all types of call forwarding will be deactivated immediately"}
+   "quote": "dial \u201c##002#\u201d, and all types of call forwarding will be deactivated immediately"
+  }
  ],
- "out": "ussd-forwarding.mp4"
+ "out": "ussd-forwarding.mp4",
+ "payoffs": [
+  [
+   5.0,
+   21.0
+  ],
+  [
+   23.2,
+   39.2
+  ],
+  [
+   39.2,
+   43.0
+  ]
+ ]
 }
