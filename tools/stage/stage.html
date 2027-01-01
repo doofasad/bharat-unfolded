@@ -17,7 +17,9 @@
 @font-face{font-family:App;src:url("../../assets/fonts/Roboto-Regular.woff2") format("woff2");font-weight:400}
 @font-face{font-family:App;src:url("../../assets/fonts/Roboto-Medium.woff2") format("woff2");font-weight:500}
 @font-face{font-family:App;src:url("../../assets/fonts/Roboto-Bold.woff2") format("woff2");font-weight:700}
-@font-face{font-family:Line;src:url("../../assets/fonts/NotoSans-Bold.ttf") format("truetype");font-weight:700}
+/* Anton: a condensed heavy face, SIL Open Font License, committed here because a normal-width
+   sans holds about nine characters at this cap height and that forced the copy into telegram. */
+@font-face{font-family:Line;src:url("../../assets/fonts/Anton-Regular.woff2") format("woff2");font-weight:400}
 
 *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
@@ -160,7 +162,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   align-items:flex-end;justify-content:center;padding:0 7.5% 300px 7.5%}
 .cap .scrim{position:absolute;left:0;right:0;bottom:0;height:1050px;
   background:linear-gradient(0deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.42) 45%,rgba(0,0,0,0) 100%)}
-.cap .t{position:relative;font-family:Line;font-weight:700;font-size:161px;line-height:1;
+.cap .t{position:relative;font-family:Line;font-weight:400;font-size:161px;line-height:1;
   letter-spacing:-3px;color:#fff;text-align:center;white-space:nowrap;
   text-shadow:-6px -6px 0 #000,6px -6px 0 #000,-6px 6px 0 #000,6px 6px 0 #000,
     -6px 0 0 #000,6px 0 0 #000,0 -6px 0 #000,0 6px 0 #000,0 10px 22px rgba(0,0,0,.75)}
@@ -426,7 +428,7 @@ function cBalance(o, lt) {
   var shown = landed ? o.balanceAfter : o.balanceBefore;
   var rows = (o.rows || []).filter(function (r) { return r.at == null || now >= r.at; }).map(function (r) {
     var debit = r.amount && r.amount.indexOf("-") === 0;
-    return '<div class="srow" style="min-height:176px"><div><div class="nm" style="font-size:40px">' + esc(r.name) + '</div>' +
+    return '<div class="srow" style="min-height:186px"><div><div class="nm" style="font-size:42px">' + esc(r.name) + '</div>' +
       '<div class="sb">' + esc(r.sub || "") + '</div></div>' +
       '<span style="font-size:38px;font-weight:' + (debit ? 500 : 400) + ';color:' + (debit ? '#101418' : '#2fa84f') + '">' +
       esc(r.amount) + '</span></div>';
@@ -436,7 +438,7 @@ function cBalance(o, lt) {
     '<div style="position:absolute;top:250px;left:0;right:0;background:#fff;padding:44px 52px 40px 52px;border-bottom:1px solid #eceff3">' +
     '<div class="amtlabel">Available balance</div>' +
     '<div style="font-size:150px;font-weight:700;letter-spacing:-3px;margin-top:12px">&#8377; ' + esc(shown) + '</div></div>' +
-    '<div style="position:absolute;top:640px;left:0;right:0;bottom:0"><div class="sect">Today</div>' + rows + '</div></div>';
+    '<div style="position:absolute;top:600px;left:0;right:0;bottom:0;background:#f4f6f8"><div class="sect">Today</div>' + rows + '</div></div>';
 }
 
 var VIEWS = {
