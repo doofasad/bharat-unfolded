@@ -86,7 +86,15 @@ def main(argv):
         meta = json.load(f)
     sources = sorted({(s["publisher"] + ": " + s["url"]) if isinstance(s, dict) else s
                       for f in meta["facts"] for s in f["sources"]})
-    out = ["Sources:"] + sources + ["", "Photo credits:"] + credits(directory, meta)
+    # A drawn episode has no photographs, and a "Photo credits:" heading over nothing reads as a
+    # missing licence line. On 1 Jan 2027 that heading was the only thing in 89's description between
+    # its sources and its music. A card episode says instead that every card is drawn.
+    photo_lines = credits(directory, meta)
+    out = ["Sources:"] + sources
+    if photo_lines:
+        out += ["", "Photo credits:"] + photo_lines
+    elif meta.get("illustration_credit"):
+        out += ["", str(meta["illustration_credit"])]
     out += ['Music: "%s" by %s (%s)' % (meta["music"]["title"], meta["music"]["author"],
                                        meta["music"]["licence"]), "", "#BharatUnfolded #Shorts"]
     print("\n".join(out))
