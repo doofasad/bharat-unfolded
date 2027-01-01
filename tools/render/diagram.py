@@ -973,6 +973,134 @@ def _v_pin_pause(spec):
 
 
 
+def _v_mule_trail(spec):
+    err = []
+    if not str(spec.get("amount") or "").strip():
+        err.append("mule_trail needs amount: the credit that arrives, as the viewer would see it")
+    if str(spec.get("phase") or "") not in ("in", "ask", "out", "freeze", "stop"):
+        err.append("mule_trail needs phase: in, ask, out, freeze or stop")
+    if not str(spec.get("from_label") or "").strip():
+        err.append("mule_trail needs from_label: whose account the money actually left")
+    return err
+
+
+def _mule_row(c, rect, label, amount, pal, note=None, accent_row=False, lock=False, strike=False):
+    """One account on the trail: what it is, what it carries, and what it looks like now."""
+    ink, mute, accent = pal
+    left, top, right, bot = rect
+    h = bot - top
+    c.rect(rect, fill=None, outline=accent if accent_row else mute, width=6 if accent_row else 4)
+    c.text(left + 28, top + 0.26 * h, label, 30, mute, anchor="lm", track=4)
+    size = 62
+    lines = _wrap(c, amount, size, (right - 56) - (left + 28))
+    while size > 40 and len(lines) > 1:
+        size -= 6
+        lines = _wrap(c, amount, size, (right - 56) - (left + 28))
+    c.text(left + 28, top + 0.58 * h, lines[0], size, ink, anchor="lm")
+    if strike:
+        w = c.measure(lines[0], size)
+        c.line([(left + 20, top + 0.58 * h), (left + 36 + w, top + 0.58 * h)], accent, width=9)
+    if note:
+        c.text(left + 28, bot - 0.13 * h, note, 26, mute, anchor="lm")
+    if lock:
+        lx, ly = right - 52, top + 0.62 * h - 8
+        c.rect([lx - 24, ly - 26, lx + 24, ly + 22], fill=None, outline=accent, width=5)
+        c.line([(lx - 14, ly - 26), (lx - 14, ly - 40), (lx + 14, ly - 40), (lx + 14, ly - 26)],
+               accent, width=5)
+
+
+def _mule_arrow(c, x, y0, y1, pal, label=None, dashed=False):
+    """Money moving between two accounts, drawn as the move and not as an arrow on a diagram."""
+    ink, mute, accent = pal
+    if dashed:
+        steps = 9
+        for i in range(steps):
+            a = y0 + (y1 - y0) * i / steps
+            b = y0 + (y1 - y0) * (i + 0.55) / steps
+            c.line([(x, a), (x, b)], accent, width=6)
+    else:
+        c.line([(x, y0), (x, y1)], accent, width=7)
+    c.line([(x - 18, y1 - 24), (x, y1)], accent, width=7)
+    c.line([(x + 18, y1 - 24), (x, y1)], accent, width=7)
+    if label:
+        c.text(x + 34, (y0 + y1) / 2.0, label, 30, mute, anchor="lm")
+
+
+def _d_mule_trail(c, spec, t, dur):
+    """Money that arrives unasked, and the payment that is the actual fraud.
+
+    Two parties and one account in the middle: the money comes in from an account that is not the
+    sender's, and the ask is a second transfer out to a different account. The card turns at its pivot
+    from the credit arriving to the payment leaving, which is the moment the story is about. The freeze
+    is drawn on the middle account and not described, because the freeze is what the viewer is being
+    warned about.
+    """
+    S = STYLES[c.style]
+    amount = str(spec.get("amount") or "")
+    phase = str(spec.get("phase") or "in")
+    from_label = str(spec.get("from_label") or "")
+    to_label = str(spec.get("to_label") or "a different account")
+    note = str(spec.get("note") or "")
+    p = max(0.0, min(1.0, t / max(1e-6, dur)))
+    pivot = float(spec.get("pivot") or 0.45)
+    turned = bool(spec.get("panel_after")) and p >= pivot
+    band_top, band_bot = _band(spec)
+    lay, rect, lower, k = _card_geometry(spec, band_top, band_bot, t, turned)
+    left, top, right, bot = rect
+    tone = _tone(spec.get("panel_after")) if turned else _tone(spec.get("panel"))
+    pal = _ink_on(tone, S)
+    ink, mute, accent = pal
+
+    _panel(c, rect, spec, tone)
+    c.rect(rect, fill=None, outline=ink, width=5)
+    _living(c, spec, t, dur, rect, accent)
+
+    h = bot - top
+    # three rows have to fit inside the sheet with room for the arrows between them: at 0.26 and 0.11
+    # the third row ran off the bottom edge and was clipped by the sheet's own border
+    rh = 0.24 * h
+    gap = 0.08 * h
+    x0, x1 = left + 40, right - 40
+    row1 = (x0, top + 0.06 * h, x1, top + 0.06 * h + rh)
+    row2 = (x0, top + 0.06 * h + rh + gap, x1, top + 0.06 * h + 2 * rh + gap)
+    row3 = (x0, top + 0.06 * h + 2 * rh + 2 * gap, x1, top + 0.06 * h + 3 * rh + 2 * gap)
+    mid_x = (x0 + x1) / 2.0
+
+    # the account the money really came from, and the account in the middle: always both, because the
+    # whole card is that the two are not the same party
+    _mule_row(c, row1, from_label, spec.get("from_amount") or amount, pal,
+              note=spec.get("from_note"), strike=(phase == "stop"))
+    _mule_row(c, row2, spec.get("your_label") or "your account",
+              spec.get("your_amount") or ("+ " + amount if not turned else "\u2014 " + amount),
+              pal, note=((spec.get("freeze_line") or "frozen when the first victim reports")
+                         if (turned and phase in ("freeze", "mule")) else (note if turned else spec.get("before_note"))),
+              accent_row=True, lock=(phase in ("freeze", "stop") and turned))
+
+    if not turned:
+        # the credit arriving: the arrow draws itself into the middle account
+        y0, y1 = row1[3] + 10, row2[1] - 12
+        grow = min(1.0, p / max(1e-6, pivot * 0.85))
+        if phase == "ask":
+            # The request comes from the account that sent the money, drawn as a line out of that
+            # account and not as a phone screen with a caption. The arrow stops short of it: an arrow
+            # drawn through the words prints over them.
+            _mule_arrow(c, mid_x, y0, y0 + (y1 - y0) * 0.52 * grow, pal, label=None)
+            c.text(mid_x, y0 + (y1 - y0) * 0.78, spec.get("ask_line") or "a mistake, send it back",
+                   32, ink, anchor="mm")
+        else:
+            _mule_arrow(c, mid_x, y0, y0 + (y1 - y0) * grow, pal,
+                        label=(spec.get("in_label") or "the credit") if grow > 0.5 else None)
+        return
+
+    # after the turn: the second payment, out of the middle account and into a third one
+    _mule_row(c, row3, to_label, spec.get("out_amount") or amount, pal, note=spec.get("to_note"))
+    y0, y1 = row2[3] + 10, row3[1] - 12
+    grow = min(1.0, (p - pivot) / max(1e-6, (1.0 - pivot) * 0.7))
+    _mule_arrow(c, mid_x, y0, y0 + (y1 - y0) * grow, pal,
+                label=(spec.get("out_label") or "your money") if grow > 0.4 else None,
+                dashed=(phase == "stop"))
+
+
 MECHANISMS = {
     "lift": (_v_lift, _d_lift),
     "bore": (_v_bore, _d_bore),
@@ -984,6 +1112,7 @@ MECHANISMS = {
     "name_reveal": (_v_name_reveal, _d_name_reveal),
     "hand_writes": (_v_hand_writes, _d_hand_writes),
     "pin_pause": (_v_pin_pause, _d_pin_pause),
+    "mule_trail": (_v_mule_trail, _d_mule_trail),
 }
 
 
