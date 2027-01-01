@@ -1,0 +1,296 @@
+{
+ "total": 39.0,
+ "cards": [
+  {
+   "t0": 0.0,
+   "t1": 3.0,
+   "view": "lock",
+   "label": "Status bar and lock screen",
+   "note": "notification landing",
+   "props": {
+    "clock": "9:41",
+    "notif": {
+     "from": "Messages",
+     "title": "Delivery",
+     "body": "Your parcel is at the depot. Confirm the slot on this number.",
+     "time": "now"
+    }
+   }
+  },
+  {
+   "t0": 3.0,
+   "t1": 6.0,
+   "view": "settings",
+   "label": "App bar and list rows",
+   "note": "toggle, value and chevron rows",
+   "props": {
+    "title": "Call settings",
+    "on": true,
+    "sect": "Forwarding",
+    "rows": [
+     [
+      "Always forward",
+      "+91 90000 00000",
+      "toggle"
+     ],
+     [
+      "When busy",
+      "Not set",
+      "value",
+      "Off"
+     ],
+     [
+      "When unanswered",
+      "Not set",
+      "value",
+      "Off"
+     ],
+     [
+      "When unreachable",
+      "Not set",
+      "value",
+      "Off"
+     ],
+     [
+      "Call barring",
+      "",
+      "chev"
+     ],
+     [
+      "Fixed dialling",
+      "",
+      "chev"
+     ],
+     [
+      "Call waiting",
+      "",
+      "chev"
+     ],
+     [
+      "Video call forwarding",
+      "",
+      "chev"
+     ]
+    ]
+   }
+  },
+  {
+   "t0": 6.0,
+   "t1": 9.0,
+   "view": "field",
+   "label": "Text field with caret",
+   "note": "typing, caret on the frame clock",
+   "props": {
+    "title": "Confirm slot",
+    "label": "Delivery reference",
+    "type": "SLOT-4821",
+    "typeSpeed": 5,
+    "second": [
+     "Delivery slot",
+     "Today, 18:00 to 20:00"
+    ],
+    "third": [
+     "Notes",
+     "Leave at the gate"
+    ]
+   }
+  },
+  {
+   "t0": 9.0,
+   "t1": 12.0,
+   "view": "amount",
+   "label": "Amount",
+   "note": "the number is illustrative, never a real balance",
+   "props": {
+    "title": "Pay",
+    "label": "Amount",
+    "amount": "12,000",
+    "to": "S. Rao \u00b7\u00b7\u00b74412",
+    "from": "Savings \u00b7\u00b7\u00b78891",
+    "cta": "Continue"
+   }
+  },
+  {
+   "t0": 12.0,
+   "t1": 15.0,
+   "view": "pin",
+   "label": "PIN pad with ripple",
+   "note": "six dots, full pad, backspace",
+   "props": {
+    "label": "Amount",
+    "amount": "12,000",
+    "to": "S. Rao \u00b7\u00b7\u00b74412",
+    "digits": "1234",
+    "typeSpeed": 2.2,
+    "pressKey": "4",
+    "pressAt": 1.6,
+    "from": "Savings \u00b7\u00b7\u00b78891"
+   }
+  },
+  {
+   "t0": 15.0,
+   "t1": 18.0,
+   "view": "toast",
+   "label": "Toast",
+   "note": "the system speaking, not the app",
+   "props": {
+    "clock": "9:43",
+    "text": "Call forwarding registered for all incoming calls."
+   }
+  },
+  {
+   "t0": 18.0,
+   "t1": 21.0,
+   "view": "shade",
+   "label": "Notification shade",
+   "note": "empty state and full state",
+   "props": {
+    "clock": "9:44",
+    "notifs": [
+     {
+      "from": "Bank",
+      "title": "Debit alert",
+      "body": "Rs \u2026 debited from A/c \u20268891.",
+      "time": "9:52"
+     }
+    ]
+   }
+  },
+  {
+   "t0": 21.0,
+   "t1": 24.0,
+   "view": "call",
+   "label": "Incoming call",
+   "note": "number, unknown contact, pulsing accept",
+   "props": {
+    "number": "+91 80000 00000",
+    "sub": "Not in your contacts"
+   }
+  },
+  {
+   "t0": 24.0,
+   "t1": 27.0,
+   "view": "dialer",
+   "label": "Dialer",
+   "note": "number rises as it fills, full pad, recent call",
+   "props": {
+    "type": "*21*9000000000#",
+    "typeSpeed": 8,
+    "pressKey": "2",
+    "pressAt": 1.4,
+    "recent": "+91 80000 00000 \u00b7 2 min ago"
+   }
+  },
+  {
+   "t0": 27.0,
+   "t1": 30.0,
+   "view": "calllog",
+   "label": "Call log",
+   "note": "missed, forwarded and outgoing",
+   "props": {
+    "title": "Recents",
+    "calls": [
+     {
+      "name": "+91 80000 00000",
+      "sub": "Missed",
+      "dir": "missed",
+      "time": "9:41"
+     },
+     {
+      "name": "Bank verification",
+      "sub": "Forwarded to +91 90000 00000",
+      "dir": "fwd",
+      "time": "9:52"
+     },
+     {
+      "name": "+91 90000 00000",
+      "sub": "Outgoing",
+      "dir": "out",
+      "time": "9:53"
+     },
+     {
+      "name": "Mother",
+      "sub": "Missed",
+      "dir": "missed",
+      "time": "10:04"
+     },
+     {
+      "name": "+91 80000 00000",
+      "sub": "Incoming",
+      "dir": "in",
+      "time": "10:11"
+     },
+     {
+      "name": "Bank verification",
+      "sub": "Forwarded to +91 90000 00000",
+      "dir": "fwd",
+      "time": "10:19"
+     }
+    ]
+   }
+  },
+  {
+   "t0": 30.0,
+   "t1": 33.0,
+   "view": "thread",
+   "label": "Message thread",
+   "note": "incoming and outgoing, arriving on the clock",
+   "props": {
+    "title": "Delivery",
+    "msgs": [
+     {
+      "dir": "in",
+      "who": "Delivery",
+      "text": "Your parcel is at the depot.",
+      "at": 0.2
+     },
+     {
+      "dir": "out",
+      "text": "Which slot?",
+      "at": 0.7
+     },
+     {
+      "dir": "in",
+      "who": "Delivery",
+      "text": "Dial the number we call you on to confirm.",
+      "at": 1.3
+     },
+     {
+      "dir": "out",
+      "text": "Is this the usual process?",
+      "at": 1.9
+     },
+     {
+      "dir": "in",
+      "who": "Delivery",
+      "text": "Yes. Please dial it now.",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "t0": 33.0,
+   "t1": 36.0,
+   "view": "nosignal",
+   "label": "Dead-signal state",
+   "note": "no service, calls not arriving",
+   "props": {
+    "clock": "9:52",
+    "title": "No service",
+    "body": "Calls and messages are not reaching this phone."
+   }
+  },
+  {
+   "t0": 36.0,
+   "t1": 39.0,
+   "view": "lock",
+   "label": "All parts, one frame",
+   "note": "band and app together, two voices",
+   "line": "Every part of this phone is drawn by us, at its own size.",
+   "props": {
+    "clock": "9:41"
+   }
+  }
+ ]
+}

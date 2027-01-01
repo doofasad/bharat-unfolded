@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <title>Bharat Unfolded stage</title>
 <style>
-/* The phone stage: one HTML page at device resolution, driven by setT(seconds).
-   Everything on it is a function of the time, so a frame cannot land late.
+/* The phone stage: one page at 1080x2400, driven by setT(seconds).
+   Every frame is a function of the time, so nothing can land late and a build is reproducible.
 
    Two voices, and they must never look like one:
-     - the app speaks in Roboto, inside the app's own grid, in the app's own colours;
-     - our line speaks in Noto Sans Bold, in a band of its own at the top, on a scrim.
-   The app never draws in our band and our line never draws inside the app's grid. */
+     the app speaks in Roboto, inside the app's own grid, in the app's own colours;
+     our line speaks in Noto Sans Bold, in a band of its own at the top, on a scrim.
+   The app never draws in our band and our line never draws inside the app's grid.
+
+   The band is optional. A card with no line is the phone on its own, which is what the component
+   reel uses so each part can be looked at without an overlay on top of it. */
 @font-face{font-family:App;src:url("../../assets/fonts/Roboto-Regular.woff2") format("woff2");font-weight:400}
 @font-face{font-family:App;src:url("../../assets/fonts/Roboto-Medium.woff2") format("woff2");font-weight:500}
 @font-face{font-family:App;src:url("../../assets/fonts/Roboto-Bold.woff2") format("woff2");font-weight:700}
@@ -20,103 +23,153 @@
 html,body{width:1080px;height:2400px;overflow:hidden;background:#000}
 #screen{position:absolute;inset:0;overflow:hidden}
 
-/* ---------- the app's world ---------- */
-.app{position:absolute;inset:0;font-family:App;color:#101418}
+.app{position:absolute;inset:0;font-family:App;color:#101418;overflow:hidden}
 .app.light{background:#f4f6f8}
 .app.dark{background:linear-gradient(170deg,#0d1b2a 0%,#13293d 55%,#0a1622 100%)}
-.statusbar{position:absolute;top:0;left:0;right:0;height:104px;display:none;display:flex;align-items:center;
-  justify-content:space-between;padding:0 56px;font-size:34px;font-weight:500;z-index:3}
-.light .statusbar{color:#101418}
-.dark .statusbar{color:#fff}
-.clockbig{position:absolute;top:470px;left:0;right:0;text-align:center;color:#fff}
-.clockbig .t{font-size:210px;font-weight:400;letter-spacing:-6px;line-height:1}
-.clockbig .d{font-size:38px;font-weight:400;opacity:.82;margin-top:14px}
-.notif{position:absolute;left:48px;right:48px;top:1240px;background:rgba(255,255,255,.16);
-  border:1px solid rgba(255,255,255,.18);border-radius:34px;padding:34px 38px;color:#fff;
-  backdrop-filter:blur(20px)}
-.notif .hd{font-size:28px;letter-spacing:1.4px;text-transform:uppercase;opacity:.75;font-weight:500}
-.notif .ti{font-size:42px;font-weight:500;margin-top:12px}
-.notif .bd{font-size:36px;opacity:.9;margin-top:8px;line-height:1.3}
-.notif .tm{font-size:28px;opacity:.6;margin-top:16px}
 .wall{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0%,#1b2b3a 0%,#0b1118 60%,#05080b 100%)}
 
-/* incoming call */
-.callwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center}
-.calltop{margin-top:540px;text-align:center;color:#dfe7ef}
-.calltop .st{font-size:34px;letter-spacing:2px;text-transform:uppercase;opacity:.7;font-weight:500}
-.calltop .num{font-size:76px;font-weight:500;margin-top:26px;letter-spacing:1px;color:#fff}
-.calltop .sub{font-size:32px;opacity:.6;margin-top:16px}
-.callbtns{position:absolute;bottom:150px;left:0;right:0;display:flex;justify-content:space-around;padding:0 150px}
-.cbtn{width:210px;height:210px;border-radius:105px;display:flex;align-items:center;justify-content:center}
-.cbtn.no{background:#e5484d}
-.cbtn.yes{background:#2fa84f}
-.cbtn svg{width:96px;height:96px;fill:#fff}
-.pulse{position:absolute;width:210px;height:210px;border-radius:105px;border:3px solid rgba(47,168,79,.55)}
+/* ---------- status bar ---------- */
+.statusbar{position:absolute;top:0;left:0;right:0;height:104px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 56px;font-size:34px;font-weight:500;z-index:4}
+.light .statusbar{color:#101418}
+.dark .statusbar{color:#fff}
+.statusbar .r{display:flex;align-items:center;gap:22px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:30px}
+.bars i{display:block;width:7px;background:currentColor;border-radius:2px}
+.bars i:nth-child(1){height:10px}.bars i:nth-child(2){height:16px}
+.bars i:nth-child(3){height:22px}.bars i:nth-child(4){height:28px;opacity:.35}
+.batt{width:46px;height:24px;border:3px solid currentColor;border-radius:6px;position:relative;opacity:.9}
+.batt:after{content:"";position:absolute;right:-8px;top:6px;width:5px;height:10px;background:currentColor;border-radius:2px}
+.batt i{position:absolute;inset:3px;width:70%;background:currentColor;border-radius:2px}
+.nosig{color:#e5484d !important}
 
-/* dialer */
-.dialpad{position:absolute;left:0;right:0;bottom:0;padding:0 64px 120px}
-.numdisplay{position:absolute;left:0;right:0;text-align:center;color:#101418;transition:none}
-.keyrow{display:flex;justify-content:space-between;margin-bottom:26px}
-.key{width:236px;height:150px;border-radius:26px;background:#fff;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.07)}
-.key .n{font-size:52px;font-weight:500;color:#101418;line-height:1}
-.key .l{font-size:20px;letter-spacing:2.5px;color:#8b949e;margin-top:8px}
-.key.press{background:#dbe6f2}
-.callbtn{width:190px;height:190px;border-radius:95px;background:#2fa84f;display:flex;align-items:center;
-  justify-content:center;margin:44px auto 0}
-.callbtn svg{width:88px;height:88px;fill:#fff}
-.backspace{position:absolute;right:64px;bottom:640px;font-size:40px;color:#5b6472}
+/* ---------- app bar ---------- */
+.appbar{position:absolute;left:0;right:0;height:152px;display:flex;align-items:center;gap:28px;
+  padding:0 48px;background:#fff;border-bottom:1px solid #e6e8ec;font-size:48px;font-weight:500;z-index:3}
+.appbar .back{font-size:56px;color:#3b4450;line-height:1}
+.appbar .act{margin-left:auto;font-size:36px;color:#1a73e8;font-weight:500}
 
-/* system dialog (USSD) */
-.dim{position:absolute;inset:0;background:rgba(6,10,14,.55);z-index:5}
-.dlg{position:absolute;left:70px;right:70px;top:900px;background:#fff;border-radius:30px;padding:52px 48px;
-  z-index:6;font-family:App;color:#101418;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.dlg .ti{font-size:44px;font-weight:500}
-.dlg .rw{display:flex;justify-content:space-between;font-size:36px;padding:22px 0;border-bottom:1px solid #eceff3}
-.dlg .rw:last-of-type{border-bottom:0}
-.dlg .rw .k{color:#6b7280}
-.dlg .ok{margin-top:34px;text-align:right;font-size:38px;font-weight:500;color:#1a73e8}
-
-/* settings */
-.appbar{position:absolute;top:380px;left:0;right:0;height:150px;display:flex;align-items:center;
-  padding:0 48px;background:#fff;border-bottom:1px solid #e6e8ec;font-size:48px;font-weight:500}
-.slist{position:absolute;top:530px;left:0;right:0;bottom:0;background:#f4f6f8;padding:40px 0}
-.sect{font-size:28px;letter-spacing:1.6px;text-transform:uppercase;color:#6b7280;padding:18px 56px 10px}
-.srow{background:#fff;padding:34px 56px;display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid #eceff3}
-.srow .nm{font-size:40px;font-weight:500}
-.srow .sb{font-size:32px;color:#6b7280;margin-top:8px}
-.tog{width:112px;height:64px;border-radius:32px;background:#c9ced6;position:relative}
+/* ---------- list ---------- */
+.slist{position:absolute;left:0;right:0;bottom:0;background:#f4f6f8;padding:36px 0}
+.sect{font-size:28px;letter-spacing:1.6px;text-transform:uppercase;color:#6b7280;padding:20px 56px 12px}
+.srow{background:#fff;padding:44px 56px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid #eceff3;min-height:186px}
+.srow .nm{font-size:44px;font-weight:500}
+.srow .sb{font-size:34px;color:#6b7280;margin-top:12px}
+.srow .val{font-size:34px;color:#6b7280}
+.srow .chev{font-size:44px;color:#b6bdc6;margin-left:24px}
+.tog{width:112px;height:64px;border-radius:32px;background:#c9ced6;position:relative;flex:none}
 .tog.on{background:#2fa84f}
 .knob{position:absolute;top:6px;left:6px;width:52px;height:52px;border-radius:26px;background:#fff;
   box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .tog.on .knob{left:54px}
 
-/* notifications shade */
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,#111820 0%,#0a0f14 100%);color:#fff}
-.shade .empty{position:absolute;left:0;right:0;top:1200px;text-align:center;font-size:40px;opacity:.5}
-.shade .rule{position:absolute;left:50%;transform:translateX(-50%);top:470px;width:150px;height:8px;
-  border-radius:4px;background:rgba(255,255,255,.35)}
+/* ---------- text field ---------- */
+.field{background:#fff;border-radius:18px;padding:30px 36px;border:2px solid #d6dbe2}
+.field.focus{border-color:#1a73e8}
+.field .lb{font-size:28px;color:#6b7280;letter-spacing:.6px}
+.field .vl{font-size:44px;margin-top:12px;color:#101418;min-height:56px;display:flex;align-items:center}
+.caret{display:inline-block;width:3px;height:46px;background:#1a73e8;margin-left:3px;vertical-align:-8px}
 
-/* messages */
-.thread{background:#fff;padding:38px 48px;border-bottom:1px solid #eceff3;display:flex;gap:30px}
-.av{width:110px;height:110px;border-radius:55px;background:#dfe3ea;display:flex;align-items:center;
-  justify-content:center;font-size:44px;font-weight:500;color:#5b6472;flex:none}
-.thread .nm{font-size:38px;font-weight:500}
-.thread .pv{font-size:34px;color:#6b7280;margin-top:10px;line-height:1.3}
-.thread .tm{font-size:28px;color:#9aa3ad;margin-top:10px}
+/* ---------- amount ---------- */
+.amtlabel{font-size:30px;letter-spacing:1.6px;text-transform:uppercase;color:#6b7280}
+.amount{font-size:150px;font-weight:700;letter-spacing:-3px;color:#101418;line-height:1}
+.amount .cur{font-size:100px;font-weight:500;margin-right:8px;vertical-align:6px}
 
-/* ---------- our line: its own band, its own face ---------- */
+/* ---------- keypad and PIN pad ---------- */
+.pad{display:flex;flex-direction:column;gap:24px}
+.keyrow{display:flex;justify-content:space-between}
+.key{width:236px;height:182px;border-radius:26px;background:#fff;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.07);position:relative;overflow:hidden}
+.key .n{font-size:52px;font-weight:500;color:#101418;line-height:1}
+.key .l{font-size:20px;letter-spacing:2.5px;color:#8b949e;margin-top:8px}
+.ripple{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;
+  background:rgba(26,115,232,.30);transform:scale(1);opacity:.9}
+.key.press{background:#dbe6f2}
+.key.del{background:transparent;box-shadow:none}
+.key.del .n{font-size:44px;color:#5b6472}
+.callbtn{width:190px;height:190px;border-radius:95px;background:#2fa84f;display:flex;align-items:center;
+  justify-content:center;margin:40px auto 0;box-shadow:0 6px 18px rgba(47,168,79,.35)}
+.callbtn.press{background:#257f3c}
+.callbtn svg{width:88px;height:88px;fill:#fff}
+.dots{display:flex;gap:26px;justify-content:center}
+.dot{width:26px;height:26px;border-radius:13px;border:3px solid #9aa3ad}
+.dot.on{background:#101418;border-color:#101418}
+
+/* ---------- toast ---------- */
+.toast{position:absolute;left:60px;right:60px;bottom:260px;background:#20262e;color:#fff;border-radius:20px;
+  padding:34px 40px;font-size:34px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+/* ---------- notification ---------- */
+.notif{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.18);border-radius:34px;
+  padding:34px 38px;color:#fff}
+.notif .hd{font-size:28px;letter-spacing:1.4px;text-transform:uppercase;opacity:.78;font-weight:500}
+.notif .ti{font-size:42px;font-weight:500;margin-top:12px}
+.notif .bd{font-size:36px;opacity:.9;margin-top:8px;line-height:1.3}
+.notif .tm{font-size:28px;opacity:.6;margin-top:16px}
+.clockbig{text-align:center;color:#fff}
+.clockbig .t{font-size:210px;font-weight:400;letter-spacing:-6px;line-height:1}
+.clockbig .d{font-size:38px;opacity:.82;margin-top:14px}
+
+/* ---------- incoming call ---------- */
+.calltop{text-align:center;color:#dfe7ef}
+.calltop .st{font-size:34px;letter-spacing:2px;text-transform:uppercase;opacity:.7;font-weight:500}
+.calltop .num{font-size:76px;font-weight:500;margin-top:26px;letter-spacing:1px;color:#fff}
+.calltop .sub{font-size:32px;opacity:.6;margin-top:16px}
+.callbtns{display:flex;justify-content:space-around;padding:0 150px}
+.cbtn{width:210px;height:210px;border-radius:105px;display:flex;align-items:center;justify-content:center}
+.cbtn.no{background:#e5484d}
+.cbtn.yes{background:#2fa84f}
+.cbtn svg{width:96px;height:96px;fill:#fff}
+.pulse{position:absolute;width:210px;height:210px;border-radius:105px;border:3px solid rgba(47,168,79,.55)}
+.cbtnwrap{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px}
+.cbtnwrap .cap{font-size:28px;color:#cfd8e3}
+
+/* ---------- call log ---------- */
+.logrow{background:#fff;padding:44px 56px;border-bottom:1px solid #eceff3;display:flex;align-items:center;gap:30px;min-height:186px}
+.logrow .ic{font-size:40px;width:56px;text-align:center}
+.logrow .ic.miss{color:#e5484d}
+.logrow .ic.fwd{color:#1a73e8}
+.logrow .nm{font-size:42px;font-weight:500}
+.logrow .sb{font-size:30px;color:#6b7280;margin-top:6px}
+.logrow .tm{margin-left:auto;font-size:28px;color:#9aa3ad}
+
+/* ---------- message thread ---------- */
+.bubbles{padding:30px 40px;display:flex;flex-direction:column;gap:22px}
+.bub{max-width:760px;padding:34px 40px;border-radius:30px;font-size:38px;line-height:1.34}
+.bub.in{background:#fff;align-self:flex-start;border-bottom-left-radius:8px}
+.bub.out{background:#d7e9ff;align-self:flex-end;border-bottom-right-radius:8px}
+.bub .who{font-size:26px;color:#6b7280;margin-bottom:8px}
+.composer{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;border-top:1px solid #eceff3;
+  display:flex;align-items:center;padding:0 40px;gap:24px;font-size:34px;color:#9aa3ad}
+.composer .send{margin-left:auto;width:90px;height:90px;border-radius:45px;background:#1a73e8;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:40px}
+
+/* ---------- dead signal ---------- */
+.deadscreen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;color:#c8d2dd}
+.deadscreen .big{font-size:56px;font-weight:500;color:#fff}
+.deadscreen .sm{font-size:34px;opacity:.7;text-align:center;line-height:1.4;max-width:720px}
+.slash{width:120px;height:120px;border-radius:60px;border:5px solid #e5484d;display:flex;align-items:center;
+  justify-content:center;font-size:60px;color:#e5484d}
+
+/* ---------- our line ---------- */
 .line{position:absolute;top:0;left:0;right:0;height:400px;z-index:9;
   background:linear-gradient(180deg,rgba(3,6,10,.97) 0%,rgba(3,6,10,.94) 70%,rgba(3,6,10,0) 100%);
   padding:64px 60px 0 60px;font-family:Line;font-weight:700;color:#fff}
 .line .txt{font-size:66px;line-height:1.16;letter-spacing:-1px;max-width:940px}
+
+/* a label for the component reel only, in our face, at the foot of the frame */
+.foot{position:absolute;left:0;right:0;bottom:0;height:210px;z-index:9;
+  background:linear-gradient(0deg,rgba(3,6,10,.95) 0%,rgba(3,6,10,.0) 100%);
+  display:flex;align-items:flex-end;padding:0 60px 46px 60px;font-family:Line;color:#fff}
+.foot .t{font-size:44px;letter-spacing:1px}
+.foot .n{font-size:30px;opacity:.6;margin-left:20px;font-family:App;font-weight:400;letter-spacing:0}
 </style>
 </head>
 <body>
 <div id="screen"></div>
 <script>
-var W = 1080, H = 2400, STATE = {cards: [], total: 0};
+var W = 1080, H = 2400, STATE = {cards: [], total: 0, band: 0};
 
 window.setTimeline = function (tl) { STATE.cards = tl.cards || []; STATE.total = tl.total || 0; };
 
@@ -127,146 +180,238 @@ function cardAt(t) {
   }
   return STATE.cards[STATE.cards.length - 1] || {};
 }
-
 function esc(s) {
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-/* Digits appear at a typing pace, not all at once: the eye has to see a person typing a code they
-   were told to type. */
-function typed(card, lt) {
-  var full = card.type || "";
-  if (!card.typeSpeed) return full;
-  var n = Math.min(full.length, Math.max(0, Math.round((lt - 0.15) * card.typeSpeed)));
-  return full.slice(0, n);
 }
 
 var SVG_CALL = '<svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>';
 var SVG_END = '<svg viewBox="0 0 24 24" style="transform:rotate(135deg)"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>';
 
-function statusbar(dark) {
-  return '<div class="statusbar"><span>' + (STATE.clock || "9:41") + '</span><span>5G &nbsp;&nbsp; 78%</span></div>';
+/* A caret has to blink on the frame clock, not on the wall clock, or two captures of the same
+   time differ. */
+function caretOn(lt) { return (Math.floor(lt * 2) % 2) === 0; }
+
+function statusbar(o, dark) {
+  o = o || {};
+  var sig = o.signal === false ? ' nosig' : '';
+  var bars = '<div class="bars' + sig + '"><i></i><i></i><i></i><i></i></div>';
+  var net = o.signal === false ? "No service" : (o.net || "5G");
+  return '<div class="statusbar"><span>' + esc(o.clock || "9:41") + '</span>' +
+    '<span class="r"><span style="font-size:30px">' + net + '</span>' + bars +
+    '<span class="batt"><i></i></span></span></div>';
 }
 
-function viewLock(o) {
-  var html = '<div class="app dark"><div class="wall"></div>' + statusbar(true);
-  html += '<div class="clockbig"><div class="t">' + (o.clock || "9:41") + '</div><div class="d">Thursday, 1 January</div></div>';
-  if (o.notif) {
-    html += '<div class="notif"><div class="hd">' + esc(o.notif.from) + '</div>' +
-            '<div class="ti">' + esc(o.notif.title) + '</div>' +
-            '<div class="bd">' + esc(o.notif.body) + '</div>' +
-            '<div class="tm">now</div></div>';
-  }
-  return html + '</div>';
+/* ---------- components ---------- */
+
+function cLock(o, lt) {
+  return '<div class="app dark"><div class="wall"></div>' + statusbar(o, true) +
+    '<div style="position:absolute;top:300px;left:0;right:0"><div class="clockbig">' +
+    '<div class="t">' + esc(o.clock || "9:41") + '</div>' +
+    '<div class="d">' + esc(o.date || "Thursday, 1 January") + '</div></div></div>' +
+    (o.notif ? '<div style="position:absolute;left:48px;right:48px;top:1180px">' + notifCard(o.notif) + '</div>' : '') +
+    '</div>';
 }
 
-function viewCall(o, lt) {
+function notifCard(n) {
+  return '<div class="notif"><div class="hd">' + esc(n.from) + '</div>' +
+    '<div class="ti">' + esc(n.title) + '</div>' +
+    '<div class="bd">' + esc(n.body) + '</div>' +
+    '<div class="tm">' + esc(n.time || "now") + '</div></div>';
+}
+
+function cShade(o, lt) {
+  var cards = (o.notifs || []).map(function (n, i) {
+    return '<div style="margin:0 48px 26px 48px">' + notifCard(n) + '</div>';
+  }).join("");
+  return '<div class="app dark"><div class="wall" style="background:linear-gradient(180deg,#0e1620 0%,#070b10 100%)"></div>' +
+    statusbar(o, true) +
+    '<div style="position:absolute;top:170px;left:0;right:0">' +
+    '<div style="text-align:center;color:#fff;font-size:34px;opacity:.7;margin-bottom:34px">' +
+    (cards ? "" : esc(o.empty || "No notifications")) + '</div>' + cards + '</div></div>';
+}
+
+function cCall(o, lt) {
   var p = 0.5 + 0.5 * Math.sin(lt * 4.2);
-  var ring = 1 + 0.06 * p;
-  return '<div class="app dark">' + statusbar(true) +
-    '<div class="callwrap">' +
-      '<div class="calltop"><div class="st">Incoming call</div>' +
-      '<div class="num">' + esc(o.number) + '</div>' +
-      '<div class="sub">' + esc(o.sub || "Not in your contacts") + '</div></div>' +
-    '</div>' +
-    '<div class="callbtns">' +
-      '<div style="position:relative;display:flex;align-items:center;justify-content:center">' +
-        '<div class="cbtn no">' + SVG_END + '</div></div>' +
-      '<div style="position:relative;display:flex;align-items:center;justify-content:center">' +
-        '<div class="pulse" style="transform:scale(' + ring + ')"></div>' +
-        '<div class="cbtn yes">' + SVG_CALL + '</div></div>' +
-    '</div></div>';
+  return '<div class="app dark">' + statusbar(o, true) +
+    '<div style="position:absolute;top:520px;left:0;right:0"><div class="calltop">' +
+    '<div class="st">' + esc(o.state || "Incoming call") + '</div>' +
+    '<div class="num">' + esc(o.number) + '</div>' +
+    '<div class="sub">' + esc(o.sub || "Not in your contacts") + '</div>' +
+    '<div style="display:flex;gap:26px;justify-content:center;margin-top:56px">' +
+    '<div style="background:rgba(255,255,255,.12);border-radius:34px;padding:22px 36px;font-size:32px;color:#e8eef5">Message</div>' +
+    '<div style="background:rgba(255,255,255,.12);border-radius:34px;padding:22px 36px;font-size:32px;color:#e8eef5">Remind me</div>' +
+    '<div style="background:rgba(255,255,255,.12);border-radius:34px;padding:22px 36px;font-size:32px;color:#e8eef5">Block</div></div>' +
+    '</div></div>' +
+    '<div style="position:absolute;bottom:130px;left:0;right:0"><div class="callbtns">' +
+      '<div class="cbtnwrap"><div class="cbtn no">' + SVG_END + '</div><div class="cap">Decline</div></div>' +
+      '<div class="cbtnwrap"><div class="pulse" style="transform:scale(' + (1 + 0.07 * p) + ')"></div>' +
+        '<div class="cbtn yes">' + SVG_CALL + '</div><div class="cap">Accept</div></div>' +
+    '</div></div></div>';
 }
 
 var KEYS = [["1",""],["2","ABC"],["3","DEF"],["4","GHI"],["5","JKL"],["6","MNO"],
             ["7","PQRS"],["8","TUV"],["9","WXYZ"],["*",""],["0","+"],["#",""]];
 
-function viewDialer(o, lt) {
-  var num = typed(o, lt);
-  var filled = Math.min(1, num.length / 8);
-  var size = 104 - 34 * filled;
-  var top = 520 + 26 * filled;
-  var html = '<div class="app light">' + statusbar(false);
-  html += '<div class="numdisplay" style="top:' + top + 'px;font-size:' + size + 'px;font-weight:' +
-          (filled > 0.4 ? 500 : 400) + ';letter-spacing:' + (filled > 0.4 ? 1 : 2) + 'px">' +
-          (num ? esc(num) : '<span style="color:#9aa3ad;font-size:44px">Enter number</span>') + '</div>';
-  html += '<div class="dialpad">';
+function padHtml(o, lt) {
+  var html = '<div class="pad">';
   for (var r = 0; r < 4; r++) {
     html += '<div class="keyrow">';
     for (var c = 0; c < 3; c++) {
       var k = KEYS[r * 3 + c];
-      if (!k) { html += '<div class="key" style="background:transparent;box-shadow:none"></div>'; continue; }
-      var pressed = o.pressKey === k[0] && (lt > 0.9);
-      html += '<div class="key' + (pressed ? ' press' : '') + '"><div class="n">' + k[0] +
-              '</div><div class="l">' + k[1] + '</div></div>';
+      var pressed = o.pressKey === k[0] && o.pressAt != null && lt >= o.pressAt && lt < o.pressAt + 0.28;
+      html += '<div class="key' + (pressed ? ' press' : '') + '">' +
+              (pressed ? '<div class="ripple" style="transform:scale(' + (1 + 5 * (lt - o.pressAt) / 0.28) + ');opacity:' + (1 - (lt - o.pressAt) / 0.28) + '"></div>' : '') +
+              '<div class="n">' + k[0] + '</div><div class="l">' + k[1] + '</div></div>';
     }
     html += '</div>';
   }
-  html += '<div class="callbtn' + (o.callPressed ? '" style="background:#1e7d3a' : '') + '">' + SVG_CALL + '</div>';
-  html += '</div>';
-  if (num) html += '<div class="backspace">&#9003;</div>';
   return html + '</div>';
 }
 
-function viewUssd(o, lt) {
-  var rows = (o.rows || []).map(function (r) {
-    return '<div class="rw"><span class="k">' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>';
-  }).join("");
-  return '<div class="app light">' + statusbar(false) +
-    '<div class="dialpad" style="opacity:.35">' +
-      '<div class="keyrow"><div class="key"><div class="n">1</div></div><div class="key"><div class="n">2</div></div><div class="key"><div class="n">3</div></div></div>' +
-    '</div></div>' +
-    '<div class="dim"></div>' +
-    '<div class="dlg"><div class="ti">' + esc(o.title) + '</div>' + rows +
-    '<div class="ok">OK</div></div></div>';
+/* The dialer: a real one. The number sits large while it is empty and shrinks and rises as it fills,
+   a recent call sits under it, the pad fills the rest of the frame and the call button is at the foot. */
+function cDialer(o, lt) {
+  var full = o.type || "";
+  var num = o.typeSpeed ? full.slice(0, Math.min(full.length, Math.max(0, Math.round((lt - 0.12) * o.typeSpeed)))) : full;
+  var filled = Math.min(1, num.length / 8);
+  var size = 104 - 34 * filled;
+  var html = '<div class="app light">' + statusbar(o, false);
+  html += '<div style="position:absolute;top:400px;left:0;right:0;text-align:center;font-size:' + size +
+          'px;font-weight:500;letter-spacing:' + (1 + 1.4 * (1 - filled)) + 'px;color:#101418">' +
+          (num ? esc(num) : '<span style="color:#9aa3ad;font-size:44px">Enter number</span>') + '</div>';
+  if (o.recent) {
+    html += '<div style="position:absolute;top:560px;left:0;right:0;display:flex;justify-content:center">' +
+      '<div style="background:#fff;border-radius:22px;padding:24px 34px;display:flex;align-items:center;gap:22px;' +
+      'box-shadow:0 1px 3px rgba(0,0,0,.07)"><span style="font-size:34px;color:#1a73e8">&#8635;</span>' +
+      '<span style="font-size:32px;color:#3b4450">' + esc(o.recent) + '</span></div></div>';
+  }
+  html += '<div style="position:absolute;left:64px;right:64px;bottom:330px">' + padHtml(o, lt) + '</div>';
+  var press = o.callPressed;
+  html += '<div class="callbtn' + (press ? ' press' : '') + '" style="position:absolute;left:50%;bottom:110px;margin-left:-95px">' +
+          SVG_CALL + '</div>';
+  html += '</div>';
+  return html;
 }
 
-function viewSettings(o, lt) {
-  var on = !!o.on;
+/* PIN entry: the amount, then dots that fill, then the pad, with the ripple on the key that was pressed. */
+function cPin(o, lt) {
+  var digits = o.digits || "";
+  var n = o.typeSpeed ? Math.min(digits.length, Math.max(0, Math.round((lt - 0.12) * o.typeSpeed))) : digits.length;
+  var dots = "";
+  for (var i = 0; i < 6; i++) dots += '<div class="dot' + (i < n ? ' on' : '') + '"></div>';
+  var html = '<div class="app light">' + statusbar(o, false);
+  html += '<div style="position:absolute;top:380px;left:0;right:0;text-align:center">' +
+    '<div class="amtlabel">' + esc(o.label || "Amount") + '</div>' +
+    '<div class="amount" style="margin-top:22px"><span class="cur">&#8377;</span>' + esc(o.amount || "0") + '</div>' +
+    '<div style="font-size:34px;color:#6b7280;margin-top:22px">' + esc(o.to || "") + '</div></div>' +
+    '<div style="position:absolute;left:56px;right:56px;top:760px;background:#fff;border-radius:24px;padding:34px 40px">' +
+    '<div style="display:flex;justify-content:space-between;font-size:34px;padding:10px 0"><span style="color:#6b7280">From</span><span>' + esc(o.from || "Savings ···8891") + '</span></div>' +
+    '<div style="display:flex;justify-content:space-between;font-size:34px;padding:10px 0;border-top:1px solid #eceff3"><span style="color:#6b7280">Fee</span><span>&#8377; 0</span></div></div>' +
+    '<div class="dots" style="position:absolute;left:0;right:0;bottom:1020px">' + dots + '</div>';
+  html += '<div style="position:absolute;left:64px;right:64px;bottom:110px">' + padHtml(o, lt) + '</div>';
+  return html + '</div>';
+}
+
+function cField(o, lt) {
+  var txt = o.type ? (o.typeSpeed ? o.type.slice(0, Math.min(o.type.length, Math.max(0, Math.round((lt - 0.12) * o.typeSpeed)))) : o.type) : "";
+  var html = '<div class="app light">' + statusbar(o, false) +
+    '<div class="appbar" style="top:104px"><span class="back">&#8592;</span><span>' + esc(o.title || "Enter details") + '</span></div>';
+  html += '<div style="position:absolute;top:330px;left:56px;right:56px">' +
+    '<div class="field focus"><div class="lb">' + esc(o.label || "Name") + '</div>' +
+    '<div class="vl">' + esc(txt) + (caretOn(lt) ? '<span class="caret"></span>' : '<span class="caret" style="background:transparent"></span>') + '</div></div>' +
+    (o.second ? '<div class="field" style="margin-top:34px"><div class="lb">' + esc(o.second[0]) + '</div><div class="vl">' + esc(o.second[1]) + '</div></div>' : '') +
+    (o.third ? '<div class="field" style="margin-top:34px"><div class="lb">' + esc(o.third[0]) + '</div><div class="vl">' + esc(o.third[1]) + '</div></div>' : '') +
+    '<div style="font-size:30px;color:#6b7280;margin-top:28px;line-height:1.4">' + esc(o.hint || "This reference is on the message you were sent.") + '</div>' +
+    '</div>';
+  html += '<div style="position:absolute;left:56px;right:56px;bottom:110px">' +
+    '<div style="height:120px;border-radius:22px;background:#1a73e8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:500">Continue</div></div>';
+  return html + '</div>';
+}
+
+function cToast(o, lt) {
+  var base = o.behind === "call" ? cCall({ number: o.number || "", sub: o.sub }, lt) : cLock(o, lt);
+  return base.replace('</div>', '') +
+    '<div style="position:absolute;inset:0;background:rgba(6,10,14,.35)"></div>' +
+    '<div class="toast">' + esc(o.text) + '</div></div>';
+}
+
+function cSettings(o, lt) {
   var rows = (o.rows || []).map(function (r) {
+    var trail = r[2] === "toggle" ? '<div class="tog' + (o.on ? ' on' : '') + '"><div class="knob"></div></div>'
+      : r[2] === "value" ? '<span class="val">' + esc(r[3] || "") + '</span>'
+      : '<span class="chev">&#8250;</span>';
     return '<div class="srow"><div><div class="nm">' + esc(r[0]) + '</div>' +
-           (r[1] ? '<div class="sb">' + esc(r[1]) + '</div>' : '') + '</div>' +
-           (r[2] === "toggle" ? '<div class="tog' + (on ? ' on' : '') + '"><div class="knob"></div></div>' :
-            r[2] === "value" ? '<div class="sb" style="margin:0">' + esc(r[3] || "") + '</div>' : '') +
-           '</div>';
+      (r[1] ? '<div class="sb">' + esc(r[1]) + '</div>' : '') + '</div>' + trail + '</div>';
   }).join("");
-  return '<div class="app light">' + statusbar(false) +
-    '<div class="appbar">' + esc(o.title || "Call settings") + '</div>' +
-    '<div class="slist"><div class="sect">' + esc(o.sect || "Forwarding") + '</div>' + rows + '</div></div>';
+  return '<div class="app light">' + statusbar(o, false) +
+    '<div class="appbar" style="top:104px"><span class="back">&#8592;</span><span>' + esc(o.title || "Call settings") + '</span></div>' +
+    '<div class="slist" style="top:256px"><div class="sect">' + esc(o.sect || "Forwarding") + '</div>' + rows + '</div></div>';
 }
 
-function viewShade(o, lt) {
-  return '<div class="app dark"><div class="shade">' + statusbar(true) +
-    '<div class="rule"></div>' +
-    '<div class="empty">' + esc(o.empty || "No notifications") + '</div></div></div>';
+function cCallLog(o, lt) {
+  var rows = (o.calls || []).map(function (c) {
+    var ic = c.dir === "missed" ? '<span class="ic miss">&#8600;</span>'
+      : c.dir === "fwd" ? '<span class="ic fwd">&#8635;</span>' : '<span class="ic">&#8599;</span>';
+    return '<div class="logrow">' + ic + '<div><div class="nm">' + esc(c.name) + '</div>' +
+      '<div class="sb">' + esc(c.sub) + '</div></div><div class="tm">' + esc(c.time) + '</div></div>';
+  }).join("");
+  return '<div class="app light">' + statusbar(o, false) +
+    '<div class="appbar" style="top:104px"><span>' + esc(o.title || "Recents") + '</span>' +
+    '<span class="act">Filter</span></div>' +
+    '<div class="slist" style="top:256px;padding-top:0">' + rows + '</div></div>';
 }
 
-function viewMessages(o, lt) {
-  var rows = (o.threads || []).map(function (t) {
-    return '<div class="thread"><div class="av">' + esc(t.initial || t.name.slice(0, 1)) + '</div>' +
-      '<div style="flex:1"><div class="nm">' + esc(t.name) + '</div>' +
-      '<div class="pv">' + esc(t.preview) + '</div>' +
-      '<div class="tm">' + esc(t.time || "") + '</div></div></div>';
+function cThread(o, lt) {
+  var shown = (o.msgs || []).filter(function (m) { return !m.at || lt >= m.at; });
+  var bubs = shown.map(function (m) {
+    return '<div class="bub ' + (m.dir === "out" ? "out" : "in") + '">' +
+      (m.who ? '<div class="who">' + esc(m.who) + '</div>' : '') + esc(m.text) + '</div>';
   }).join("");
-  return '<div class="app light">' + statusbar(false) +
-    '<div class="appbar">Messages</div><div class="slist" style="padding-top:0">' + rows + '</div></div>';
+  return '<div class="app light">' + statusbar(o, false) +
+    '<div class="appbar" style="top:104px"><span class="back">&#8592;</span><span>' + esc(o.title || "Messages") + '</span></div>' +
+    '<div style="position:absolute;top:256px;left:0;right:0;bottom:150px;overflow:hidden">' +
+    '<div class="bubbles">' + bubs + '</div></div>' +
+    '<div class="composer"><span>Message</span><div class="send">&#8593;</div></div></div>';
 }
+
+function cNoSignal(o, lt) {
+  return '<div class="app dark"><div class="wall" style="background:linear-gradient(180deg,#101821 0%,#080c11 100%)"></div>' +
+    statusbar({ clock: o.clock || "9:52", signal: false }, true) +
+    '<div class="deadscreen"><div class="slash">&#9888;</div>' +
+    '<div class="big">' + esc(o.title || "No service") + '</div>' +
+    '<div class="sm">' + esc(o.body || "Calls and messages are not reaching this phone.") + '</div></div></div>';
+}
+
+function cAmount(o, lt) {
+  return '<div class="app light">' + statusbar(o, false) +
+    '<div class="appbar" style="top:104px"><span class="back">&#8592;</span><span>' + esc(o.title || "Pay") + '</span></div>' +
+    '<div style="position:absolute;top:380px;left:56px;right:56px">' +
+    '<div class="amtlabel">' + esc(o.label || "Amount") + '</div>' +
+    '<div class="amount" style="margin-top:26px"><span class="cur">&#8377;</span>' + esc(o.amount || "0") + '</div>' +
+    '<div style="margin-top:80px;background:#fff;border-radius:26px;padding:44px">' +
+    '<div style="display:flex;justify-content:space-between;font-size:36px;padding:18px 0"><span style="color:#6b7280">To</span><span>' + esc(o.to || "") + '</span></div>' +
+    '<div style="display:flex;justify-content:space-between;font-size:36px;padding:18px 0;border-top:1px solid #eceff3"><span style="color:#6b7280">From</span><span>' + esc(o.from || "") + '</span></div>' +
+    '<div style="display:flex;justify-content:space-between;font-size:36px;padding:18px 0;border-top:1px solid #eceff3"><span style="color:#6b7280">Fee</span><span>&#8377; 0</span></div>' +
+    '<div style="display:flex;justify-content:space-between;font-size:36px;padding:18px 0;border-top:1px solid #eceff3"><span style="color:#6b7280">Total</span><span>' + esc(o.amount || "") + '</span></div>' +
+    '</div>' +
+    '<div style="margin-top:36px;font-size:32px;color:#6b7280;line-height:1.4">Amounts on this screen are illustrative. No real account is shown.</div></div>' +
+    '<div style="position:absolute;left:56px;right:56px;bottom:110px">' +
+    '<div style="height:120px;border-radius:22px;background:#1a73e8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:500">' + esc(o.cta || "Continue") + '</div></div></div>';
+}
+
+var VIEWS = {
+  lock: cLock, shade: cShade, call: cCall, dialer: cDialer, pin: cPin, field: cField,
+  toast: cToast, settings: cSettings, calllog: cCallLog, thread: cThread, nosignal: cNoSignal,
+  amount: cAmount
+};
 
 function render(card, lt) {
-  var v = card.view, o = card.props || {};
-  var app;
-  switch (v) {
-    case "lock": app = viewLock(o); break;
-    case "call": app = viewCall(o, lt); break;
-    case "dialer": app = viewDialer(o, lt); break;
-    case "ussd": app = viewUssd(o, lt); break;
-    case "settings": app = viewSettings(o, lt); break;
-    case "shade": app = viewShade(o, lt); break;
-    case "messages": app = viewMessages(o, lt); break;
-    default: app = viewLock(o);
-  }
+  var fn = VIEWS[card.view] || cLock;
+  var app = fn(card.props || {}, lt);
   var line = card.line ? '<div class="line"><div class="txt">' + esc(card.line) + '</div></div>' : "";
-  document.getElementById("screen").innerHTML = app + line;
+  var foot = card.label ? '<div class="foot"><span class="t">' + esc(card.label) + '</span>' +
+    (card.note ? '<span class="n">' + esc(card.note) + '</span>' : '') + '</div>' : "";
+  document.getElementById("screen").innerHTML = app + line + foot;
 }
 
 window.setT = function (t) {
