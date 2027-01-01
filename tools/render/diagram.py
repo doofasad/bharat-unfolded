@@ -1085,8 +1085,8 @@ def _d_mule_trail(c, spec, t, dur):
             # account and not as a phone screen with a caption. The arrow stops short of it: an arrow
             # drawn through the words prints over them.
             _mule_arrow(c, mid_x, y0, y0 + (y1 - y0) * 0.52 * grow, pal, label=None)
-            c.text(mid_x, y0 + (y1 - y0) * 0.78, spec.get("ask_line") or "a mistake, send it back",
-                   32, ink, anchor="mm")
+            c.text(mid_x, y0 + (y1 - y0) * 0.78, spec.get("ask_line") or "send it back",
+                   46, ink, anchor="mm")
         else:
             _mule_arrow(c, mid_x, y0, y0 + (y1 - y0) * grow, pal,
                         label=(spec.get("in_label") or "the credit") if grow > 0.5 else None)
