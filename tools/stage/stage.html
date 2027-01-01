@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bharat Unfolded stage</title>
+<style>
+/* The phone stage: one HTML page at device resolution, driven by setT(seconds).
+   Everything on it is a function of the time, so a frame cannot land late.
+
+   Two voices, and they must never look like one:
+     - the app speaks in Roboto, inside the app's own grid, in the app's own colours;
+     - our line speaks in Noto Sans Bold, in a band of its own at the top, on a scrim.
+   The app never draws in our band and our line never draws inside the app's grid. */
+@font-face{font-family:App;src:url("../../assets/fonts/Roboto-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:App;src:url("../../assets/fonts/Roboto-Medium.woff2") format("woff2");font-weight:500}
+@font-face{font-family:App;src:url("../../assets/fonts/Roboto-Bold.woff2") format("woff2");font-weight:700}
+@font-face{font-family:Line;src:url("../../assets/fonts/NotoSans-Bold.ttf") format("truetype");font-weight:700}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:2400px;overflow:hidden;background:#000}
+#screen{position:absolute;inset:0;overflow:hidden}
+
+/* ---------- the app's world ---------- */
+.app{position:absolute;inset:0;font-family:App;color:#101418}
+.app.light{background:#f4f6f8}
+.app.dark{background:linear-gradient(170deg,#0d1b2a 0%,#13293d 55%,#0a1622 100%)}
+.statusbar{position:absolute;top:0;left:0;right:0;height:104px;display:none;display:flex;align-items:center;
+  justify-content:space-between;padding:0 56px;font-size:34px;font-weight:500;z-index:3}
+.light .statusbar{color:#101418}
+.dark .statusbar{color:#fff}
+.clockbig{position:absolute;top:470px;left:0;right:0;text-align:center;color:#fff}
+.clockbig .t{font-size:210px;font-weight:400;letter-spacing:-6px;line-height:1}
+.clockbig .d{font-size:38px;font-weight:400;opacity:.82;margin-top:14px}
+.notif{position:absolute;left:48px;right:48px;top:1240px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.18);border-radius:34px;padding:34px 38px;color:#fff;
+  backdrop-filter:blur(20px)}
+.notif .hd{font-size:28px;letter-spacing:1.4px;text-transform:uppercase;opacity:.75;font-weight:500}
+.notif .ti{font-size:42px;font-weight:500;margin-top:12px}
+.notif .bd{font-size:36px;opacity:.9;margin-top:8px;line-height:1.3}
+.notif .tm{font-size:28px;opacity:.6;margin-top:16px}
+.wall{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0%,#1b2b3a 0%,#0b1118 60%,#05080b 100%)}
+
+/* incoming call */
+.callwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center}
+.calltop{margin-top:540px;text-align:center;color:#dfe7ef}
+.calltop .st{font-size:34px;letter-spacing:2px;text-transform:uppercase;opacity:.7;font-weight:500}
+.calltop .num{font-size:76px;font-weight:500;margin-top:26px;letter-spacing:1px;color:#fff}
+.calltop .sub{font-size:32px;opacity:.6;margin-top:16px}
+.callbtns{position:absolute;bottom:150px;left:0;right:0;display:flex;justify-content:space-around;padding:0 150px}
+.cbtn{width:210px;height:210px;border-radius:105px;display:flex;align-items:center;justify-content:center}
+.cbtn.no{background:#e5484d}
+.cbtn.yes{background:#2fa84f}
+.cbtn svg{width:96px;height:96px;fill:#fff}
+.pulse{position:absolute;width:210px;height:210px;border-radius:105px;border:3px solid rgba(47,168,79,.55)}
+
+/* dialer */
+.dialpad{position:absolute;left:0;right:0;bottom:0;padding:0 64px 120px}
+.numdisplay{position:absolute;left:0;right:0;text-align:center;color:#101418;transition:none}
+.keyrow{display:flex;justify-content:space-between;margin-bottom:26px}
+.key{width:236px;height:150px;border-radius:26px;background:#fff;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.key .n{font-size:52px;font-weight:500;color:#101418;line-height:1}
+.key .l{font-size:20px;letter-spacing:2.5px;color:#8b949e;margin-top:8px}
+.key.press{background:#dbe6f2}
+.callbtn{width:190px;height:190px;border-radius:95px;background:#2fa84f;display:flex;align-items:center;
+  justify-content:center;margin:44px auto 0}
+.callbtn svg{width:88px;height:88px;fill:#fff}
+.backspace{position:absolute;right:64px;bottom:640px;font-size:40px;color:#5b6472}
+
+/* system dialog (USSD) */
+.dim{position:absolute;inset:0;background:rgba(6,10,14,.55);z-index:5}
+.dlg{position:absolute;left:70px;right:70px;top:900px;background:#fff;border-radius:30px;padding:52px 48px;
+  z-index:6;font-family:App;color:#101418;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg .ti{font-size:44px;font-weight:500}
+.dlg .rw{display:flex;justify-content:space-between;font-size:36px;padding:22px 0;border-bottom:1px solid #eceff3}
+.dlg .rw:last-of-type{border-bottom:0}
+.dlg .rw .k{color:#6b7280}
+.dlg .ok{margin-top:34px;text-align:right;font-size:38px;font-weight:500;color:#1a73e8}
+
+/* settings */
+.appbar{position:absolute;top:380px;left:0;right:0;height:150px;display:flex;align-items:center;
+  padding:0 48px;background:#fff;border-bottom:1px solid #e6e8ec;font-size:48px;font-weight:500}
+.slist{position:absolute;top:530px;left:0;right:0;bottom:0;background:#f4f6f8;padding:40px 0}
+.sect{font-size:28px;letter-spacing:1.6px;text-transform:uppercase;color:#6b7280;padding:18px 56px 10px}
+.srow{background:#fff;padding:34px 56px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid #eceff3}
+.srow .nm{font-size:40px;font-weight:500}
+.srow .sb{font-size:32px;color:#6b7280;margin-top:8px}
+.tog{width:112px;height:64px;border-radius:32px;background:#c9ced6;position:relative}
+.tog.on{background:#2fa84f}
+.knob{position:absolute;top:6px;left:6px;width:52px;height:52px;border-radius:26px;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tog.on .knob{left:54px}
+
+/* notifications shade */
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#111820 0%,#0a0f14 100%);color:#fff}
+.shade .empty{position:absolute;left:0;right:0;top:1200px;text-align:center;font-size:40px;opacity:.5}
+.shade .rule{position:absolute;left:50%;transform:translateX(-50%);top:470px;width:150px;height:8px;
+  border-radius:4px;background:rgba(255,255,255,.35)}
+
+/* messages */
+.thread{background:#fff;padding:38px 48px;border-bottom:1px solid #eceff3;display:flex;gap:30px}
+.av{width:110px;height:110px;border-radius:55px;background:#dfe3ea;display:flex;align-items:center;
+  justify-content:center;font-size:44px;font-weight:500;color:#5b6472;flex:none}
+.thread .nm{font-size:38px;font-weight:500}
+.thread .pv{font-size:34px;color:#6b7280;margin-top:10px;line-height:1.3}
+.thread .tm{font-size:28px;color:#9aa3ad;margin-top:10px}
+
+/* ---------- our line: its own band, its own face ---------- */
+.line{position:absolute;top:0;left:0;right:0;height:400px;z-index:9;
+  background:linear-gradient(180deg,rgba(3,6,10,.97) 0%,rgba(3,6,10,.94) 70%,rgba(3,6,10,0) 100%);
+  padding:64px 60px 0 60px;font-family:Line;font-weight:700;color:#fff}
+.line .txt{font-size:66px;line-height:1.16;letter-spacing:-1px;max-width:940px}
+</style>
+</head>
+<body>
+<div id="screen"></div>
+<script>
+var W = 1080, H = 2400, STATE = {cards: [], total: 0};
+
+window.setTimeline = function (tl) { STATE.cards = tl.cards || []; STATE.total = tl.total || 0; };
+
+function cardAt(t) {
+  for (var i = 0; i < STATE.cards.length; i++) {
+    var c = STATE.cards[i];
+    if (t >= c.t0 && t < c.t1) return c;
+  }
+  return STATE.cards[STATE.cards.length - 1] || {};
+}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/* Digits appear at a typing pace, not all at once: the eye has to see a person typing a code they
+   were told to type. */
+function typed(card, lt) {
+  var full = card.type || "";
+  if (!card.typeSpeed) return full;
+  var n = Math.min(full.length, Math.max(0, Math.round((lt - 0.15) * card.typeSpeed)));
+  return full.slice(0, n);
+}
+
+var SVG_CALL = '<svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>';
+var SVG_END = '<svg viewBox="0 0 24 24" style="transform:rotate(135deg)"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>';
+
+function statusbar(dark) {
+  return '<div class="statusbar"><span>' + (STATE.clock || "9:41") + '</span><span>5G &nbsp;&nbsp; 78%</span></div>';
+}
+
+function viewLock(o) {
+  var html = '<div class="app dark"><div class="wall"></div>' + statusbar(true);
+  html += '<div class="clockbig"><div class="t">' + (o.clock || "9:41") + '</div><div class="d">Thursday, 1 January</div></div>';
+  if (o.notif) {
+    html += '<div class="notif"><div class="hd">' + esc(o.notif.from) + '</div>' +
+            '<div class="ti">' + esc(o.notif.title) + '</div>' +
+            '<div class="bd">' + esc(o.notif.body) + '</div>' +
+            '<div class="tm">now</div></div>';
+  }
+  return html + '</div>';
+}
+
+function viewCall(o, lt) {
+  var p = 0.5 + 0.5 * Math.sin(lt * 4.2);
+  var ring = 1 + 0.06 * p;
+  return '<div class="app dark">' + statusbar(true) +
+    '<div class="callwrap">' +
+      '<div class="calltop"><div class="st">Incoming call</div>' +
+      '<div class="num">' + esc(o.number) + '</div>' +
+      '<div class="sub">' + esc(o.sub || "Not in your contacts") + '</div></div>' +
+    '</div>' +
+    '<div class="callbtns">' +
+      '<div style="position:relative;display:flex;align-items:center;justify-content:center">' +
+        '<div class="cbtn no">' + SVG_END + '</div></div>' +
+      '<div style="position:relative;display:flex;align-items:center;justify-content:center">' +
+        '<div class="pulse" style="transform:scale(' + ring + ')"></div>' +
+        '<div class="cbtn yes">' + SVG_CALL + '</div></div>' +
+    '</div></div>';
+}
+
+var KEYS = [["1",""],["2","ABC"],["3","DEF"],["4","GHI"],["5","JKL"],["6","MNO"],
+            ["7","PQRS"],["8","TUV"],["9","WXYZ"],["*",""],["0","+"],["#",""]];
+
+function viewDialer(o, lt) {
+  var num = typed(o, lt);
+  var filled = Math.min(1, num.length / 8);
+  var size = 104 - 34 * filled;
+  var top = 520 + 26 * filled;
+  var html = '<div class="app light">' + statusbar(false);
+  html += '<div class="numdisplay" style="top:' + top + 'px;font-size:' + size + 'px;font-weight:' +
+          (filled > 0.4 ? 500 : 400) + ';letter-spacing:' + (filled > 0.4 ? 1 : 2) + 'px">' +
+          (num ? esc(num) : '<span style="color:#9aa3ad;font-size:44px">Enter number</span>') + '</div>';
+  html += '<div class="dialpad">';
+  for (var r = 0; r < 4; r++) {
+    html += '<div class="keyrow">';
+    for (var c = 0; c < 3; c++) {
+      var k = KEYS[r * 3 + c];
+      if (!k) { html += '<div class="key" style="background:transparent;box-shadow:none"></div>'; continue; }
+      var pressed = o.pressKey === k[0] && (lt > 0.9);
+      html += '<div class="key' + (pressed ? ' press' : '') + '"><div class="n">' + k[0] +
+              '</div><div class="l">' + k[1] + '</div></div>';
+    }
+    html += '</div>';
+  }
+  html += '<div class="callbtn' + (o.callPressed ? '" style="background:#1e7d3a' : '') + '">' + SVG_CALL + '</div>';
+  html += '</div>';
+  if (num) html += '<div class="backspace">&#9003;</div>';
+  return html + '</div>';
+}
+
+function viewUssd(o, lt) {
+  var rows = (o.rows || []).map(function (r) {
+    return '<div class="rw"><span class="k">' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>';
+  }).join("");
+  return '<div class="app light">' + statusbar(false) +
+    '<div class="dialpad" style="opacity:.35">' +
+      '<div class="keyrow"><div class="key"><div class="n">1</div></div><div class="key"><div class="n">2</div></div><div class="key"><div class="n">3</div></div></div>' +
+    '</div></div>' +
+    '<div class="dim"></div>' +
+    '<div class="dlg"><div class="ti">' + esc(o.title) + '</div>' + rows +
+    '<div class="ok">OK</div></div></div>';
+}
+
+function viewSettings(o, lt) {
+  var on = !!o.on;
+  var rows = (o.rows || []).map(function (r) {
+    return '<div class="srow"><div><div class="nm">' + esc(r[0]) + '</div>' +
+           (r[1] ? '<div class="sb">' + esc(r[1]) + '</div>' : '') + '</div>' +
+           (r[2] === "toggle" ? '<div class="tog' + (on ? ' on' : '') + '"><div class="knob"></div></div>' :
+            r[2] === "value" ? '<div class="sb" style="margin:0">' + esc(r[3] || "") + '</div>' : '') +
+           '</div>';
+  }).join("");
+  return '<div class="app light">' + statusbar(false) +
+    '<div class="appbar">' + esc(o.title || "Call settings") + '</div>' +
+    '<div class="slist"><div class="sect">' + esc(o.sect || "Forwarding") + '</div>' + rows + '</div></div>';
+}
+
+function viewShade(o, lt) {
+  return '<div class="app dark"><div class="shade">' + statusbar(true) +
+    '<div class="rule"></div>' +
+    '<div class="empty">' + esc(o.empty || "No notifications") + '</div></div></div>';
+}
+
+function viewMessages(o, lt) {
+  var rows = (o.threads || []).map(function (t) {
+    return '<div class="thread"><div class="av">' + esc(t.initial || t.name.slice(0, 1)) + '</div>' +
+      '<div style="flex:1"><div class="nm">' + esc(t.name) + '</div>' +
+      '<div class="pv">' + esc(t.preview) + '</div>' +
+      '<div class="tm">' + esc(t.time || "") + '</div></div></div>';
+  }).join("");
+  return '<div class="app light">' + statusbar(false) +
+    '<div class="appbar">Messages</div><div class="slist" style="padding-top:0">' + rows + '</div></div>';
+}
+
+function render(card, lt) {
+  var v = card.view, o = card.props || {};
+  var app;
+  switch (v) {
+    case "lock": app = viewLock(o); break;
+    case "call": app = viewCall(o, lt); break;
+    case "dialer": app = viewDialer(o, lt); break;
+    case "ussd": app = viewUssd(o, lt); break;
+    case "settings": app = viewSettings(o, lt); break;
+    case "shade": app = viewShade(o, lt); break;
+    case "messages": app = viewMessages(o, lt); break;
+    default: app = viewLock(o);
+  }
+  var line = card.line ? '<div class="line"><div class="txt">' + esc(card.line) + '</div></div>' : "";
+  document.getElementById("screen").innerHTML = app + line;
+}
+
+window.setT = function (t) {
+  var c = cardAt(t);
+  render(c, t - (c.t0 || 0));
+};
+</script>
+</body>
+</html>

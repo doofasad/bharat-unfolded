@@ -1,0 +1,20 @@
+{"total": 43.2, "cards": [
+ {"t0":0.0,"t1":2.4,"view":"lock","line":"One message, and this phone stops ringing.","props":{"clock":"9:41","notif":{"from":"Messages","title":"Delivery","body":"Your parcel is at the depot. Confirm the slot on this number."}}},
+ {"t0":2.4,"t1":4.8,"view":"call","line":"A man says he is delivering a parcel.","props":{"number":"+91 80000 00000","sub":"Not in your contacts"}},
+ {"t0":4.8,"t1":7.2,"view":"call","line":"He asks you to dial a code to confirm the slot.","props":{"number":"+91 80000 00000","sub":"Not in your contacts"}},
+ {"t0":7.2,"t1":9.6,"view":"dialer","line":"It looks like a short code.","props":{"type":"*21*9000000000","typeSpeed":9,"pressKey":"2"}},
+ {"t0":9.6,"t1":12.0,"view":"dialer","line":"It is an order to forward every call.","props":{"type":"*21*9000000000#","typeSpeed":40,"callPressed":true}},
+ {"t0":12.0,"t1":14.4,"view":"ussd","line":"From this second, your calls ring on his phone.","props":{"title":"Call forwarding","rows":[["All calls","+91 90000 00000"],["Status","Registered"]]}},
+ {"t0":14.4,"t1":16.8,"view":"settings","line":"Including the call your bank is about to make.","props":{"on":true,"rows":[["Always forward","+91 90000 00000","toggle"],["When busy","Not set","value","Off"],["When unanswered","Not set","value","Off"]]}},
+ {"t0":16.8,"t1":19.2,"view":"lock","line":"Your phone will not ring.","props":{"clock":"9:44"}},
+ {"t0":19.2,"t1":21.6,"view":"shade","line":"The code they read out is read to him.","props":{"empty":"No notifications"}},
+ {"t0":21.6,"t1":24.0,"view":"lock","line":"Nothing on this screen says anything happened.","props":{"clock":"9:47"}},
+ {"t0":24.0,"t1":26.4,"view":"settings","line":"The setting sits there, switched on.","props":{"on":true,"rows":[["Always forward","+91 90000 00000","toggle"],["When busy","Not set","value","Off"]]}},
+ {"t0":26.4,"t1":28.8,"view":"lock","line":"He approves it from the other end.","props":{"clock":"9:52"}},
+ {"t0":28.8,"t1":31.2,"view":"dialer","line":"One code takes it back.","props":{"type":"##002#","typeSpeed":8,"pressKey":"#"}},
+ {"t0":31.2,"t1":33.6,"view":"ussd","line":"It cancels every forwarding rule at once.","props":{"title":"Call forwarding","rows":[["All calls","Cancelled"],["Status","Off"]]}},
+ {"t0":33.6,"t1":36.0,"view":"settings","line":"The row goes grey.","props":{"on":false,"rows":[["Always forward","Not set","toggle"],["When busy","Not set","value","Off"]]}},
+ {"t0":36.0,"t1":38.4,"view":"messages","line":"Then check your bank messages for a debit.","props":{"threads":[{"name":"Bank alert","preview":"Rs … debited from A/c …8891. If not you, call us.","time":"9:52"},{"name":"Delivery","preview":"Your parcel is at the depot.","time":"9:41"}]}},
+ {"t0":38.4,"t1":40.8,"view":"messages","line":"A debit you did not make.","props":{"threads":[{"name":"Bank alert","preview":"Rs … debited from A/c …8891. If not you, call us.","time":"9:52"}]}},
+ {"t0":40.8,"t1":43.2,"view":"lock","line":"The parcel was never coming.","props":{"clock":"9:41"}}
+]}

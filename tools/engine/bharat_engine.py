@@ -315,16 +315,16 @@ def render_shot(shot, out, workdir, cap=None):
         'crop=1350:2400:(iw-1350)*%.3f:(ih-2400)*%.3f" "%s"') % (src, cx, cy, pre))
     frames = max(2, int(round(dur * FPS)))
     if shot["motion"] == "in":
-        z = "1+0.12*on/%d" % (frames - 1)
+        z = "1+0.30*on/%d" % (frames - 1)
         x, y = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
     elif shot["motion"] == "out":
-        z = "1.12-0.12*on/%d" % (frames - 1)
+        z = "1.30-0.30*on/%d" % (frames - 1)
         x, y = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
     elif shot["motion"] == "left":
-        z = "1.10"
+        z = "1.22"
         x, y = "(iw-iw/zoom)*(1-on/%d)" % (frames - 1), "ih/2-(ih/zoom/2)"
     else:
-        z = "1.10"
+        z = "1.22"
         x, y = "(iw-iw/zoom)*on/%d" % (frames - 1), "ih/2-(ih/zoom/2)"
     zp = ("zoompan=z='%s':x='%s':y='%s':d=%d:s=%dx%d:fps=%d" % (z, x, y, frames, W, H, FPS))
     if cap:
@@ -338,6 +338,32 @@ def render_shot(shot, out, workdir, cap=None):
     os.replace(out + ".tmp.mp4", out)
 
 
+def read_time(card):
+    """How long one card stays on screen when nothing is spoken.
+
+    A voice sets the pace of a narrated episode; a silent one has only the reader. This is a reading
+    pace with a floor and a ceiling, so a two-word card does not blink past and a long one does not
+    sit there: 0.9 s to land plus 0.30 s a word, held between 1.8 s and 2.5 s, which is the engine's
+    own card ceiling and the owner's rule of a cut every two to three seconds.
+    """
+    words = max(1, len(card.split()))
+    return max(1.8, min(MAX_CARD, 0.9 + 0.30 * words))
+
+
+def music_track(total, workdir, path):
+    """The only audio a silent episode has: the licensed bed, looped to length, faded at both ends.
+
+    A narrated episode uses the bed at 0.10 under a voice. With no voice that level is inaudible, so
+    the bed is the soundtrack here and sits at a level you can hear on a phone speaker.
+    """
+    out = os.path.join(workdir, "music.m4a")
+    fade = max(0.5, total - 2.0)
+    sh(FFMPEG + ' -y -v error -stream_loop -1 -i "%s" -t %.3f -af '
+       '"volume=0.45,afade=t=in:st=0:d=0.8,afade=t=out:st=%.3f:d=2" '
+       '-c:a aac -b:a 128k "%s"' % (path, total, fade, out))
+    return out
+
+
 def cards_for_episode(episode):
     """The cards this episode shows. One per script line when the beats are drawn.
 
@@ -346,6 +372,11 @@ def cards_for_episode(episode):
     would restart the drawing mid-thought. The voicing step and the render step both call this, so the wav
     files and the shots cannot disagree about how many cards there are.
     """
+    if episode.get("silent"):
+        # One line per shot: with no voice the line IS the shot, and splitting it into two- and
+        # three-word cards is what made the old format look like a caption track with pictures
+        # behind it. The line has to fit two lines at the caption floor or it is a line too long.
+        return [l.strip() for l in (episode.get("script") or []) if l.strip()]
     if episode.get("drawn_cards"):
         return [l.strip() for l in (episode.get("script") or []) if l.strip()]
     return cards_from_script(episode.get("script") or [])
@@ -496,9 +527,22 @@ def render(episode, workdir):
     out_path = episode["out"]
     vdir = episode.get("audio_dir") or os.path.join(os.path.dirname(os.path.abspath(out_path)), ".voice")
     os.makedirs(vdir, exist_ok=True)
+    silent = bool(episode.get("silent"))
     have = all(os.path.exists(os.path.join(vdir, "c%02d.wav" % i)) for i in range(len(cards)))
     real_voice = bool(episode.get("audio_dir"))
-    if have:
+    if silent:
+        # No narrator, so no voice to time the cuts and no voice gate to pass. Each card gets its own
+        # reading time and the bed is the whole soundtrack.
+        durs = [read_time(c) for c in cards]
+        windows, t = [], 0.0
+        for d in durs:
+            windows.append((t, t + d))
+            t += d
+        total = t
+        paths = []
+        voice = music_track(total, workdir,
+                            episode.get("music") or os.path.join(ROOT, "assets", "music.mp3"))
+    elif have:
         paths = [os.path.join(vdir, "c%02d.wav" % i) for i in range(len(cards))]
         durs = [float(sh(FFPROBE + ' -v error -show_entries format=duration -of csv=p=0 "%s"' % p).strip())
                 for p in paths]
@@ -513,7 +557,8 @@ def render(episode, workdir):
         except Exception as exc:
             raise SystemExit("REFUSED: no voice. %d card(s) expected in %s and the stand-in voice is "
                              "unavailable (%s: %s)" % (len(cards), vdir, type(exc).__name__, exc))
-    voice, windows, total = join_audio(paths, durs, workdir)
+    if not silent:
+        voice, windows, total = join_audio(paths, durs, workdir)
     photos = [p["path"] for p in (episode.get("photos") or [])]
     if drawn:
         # one shot per card, in order, each as long as its own voice window
@@ -523,6 +568,8 @@ def render(episode, workdir):
                   "photo": None, "crop": (0.5, 0.5, 1.0), "motion": "in"} for i, c in enumerate(cards)]
     else:
         shots = plan_shots(cards, photos, windows)
+        if silent:
+            shots[-1]["card"] = shots[0]["card"]
     caps = {}
     for i, c in enumerate(cards):
         p = os.path.join(workdir, "cap%02d.png" % i)
@@ -561,7 +608,7 @@ def render(episode, workdir):
     sh(FFMPEG + ' -y -v error -i "%s" -i "%s" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 128k '
        '-shortest -movflags +faststart "%s"' % (base, voice, out_path))
     return {"cards": cards, "shots": shots, "windows": windows, "total": total, "out": out_path,
-            "voice_source": "audio_dir" if real_voice else "test_voice"}
+            "voice_source": "music" if silent else ("audio_dir" if real_voice else "test_voice")}
 
 
 # ---------------------------------------------------------------- gates
