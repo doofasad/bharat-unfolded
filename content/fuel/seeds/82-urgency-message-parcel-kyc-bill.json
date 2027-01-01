@@ -48,14 +48,14 @@
    "src2_tier": "primary"
   },
   {
-   "claim": "The electricity version arrives as an app that has to be installed",
+   "claim": "The electricity version arrives as a disconnection threat, and the officer asks you to install a remote-access app",
    "value": "",
    "unit": "",
    "short": "",
    "event_year": 2026,
-   "src1_url": "https://gujaratcybercrime.org/Without_OTP_Fraud_Awareness.pdf",
-   "src1_publisher": "Cyber Centre of Excellence, Gujarat Police",
-   "src1_quote": "Electricity Bill",
+   "src1_url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/Fake%20SMSs%20related%20to%20unpaid.pdf",
+   "src1_publisher": "Ministry of Home Affairs (I4C)",
+   "src1_quote": "The fraudster also asks victim to install remote access application like Anydesk, Team viewer, etc.",
    "src1_tier": "primary",
    "src2_url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=53185",
    "src2_publisher": "Reserve Bank of India",

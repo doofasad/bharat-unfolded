@@ -1,0 +1,104 @@
+{
+ "slug": "98-fake-echallan",
+ "row": {
+  "slug": "98-fake-echallan",
+  "status_deprecated_use_queue_json": "",
+  "pillar": "fraud",
+  "title": "The challan SMS is not from the transport department | Bharat Unfolded #Shorts",
+  "title_main": "Fake e-challan",
+  "title_sub": "Traffic challan SMS",
+  "angle": "A fine that has to be paid today, on a page that looks like the government's, and is not.",
+  "stamp": "",
+  "added_by": "instinct",
+  "added_on": "2027-01-01",
+  "change_before": "",
+  "change_after": "",
+  "change_duration": ""
+ },
+ "arc": {},
+ "facts": [
+  {
+   "claim": "The message threatens a challan and carries a shortened link",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3",
+   "src1_publisher": "Press Information Bureau",
+   "src1_quote": "demanding payment of traffic challans through fake or shortened URLs",
+   "src1_tier": "primary",
+   "src2_url": "https://timesofindia.indiatimes.com/city/chandigarh/beware-of-fake-e-challan-messages-pkl-police-issue-cyber-safety-advisory/articleshow/126512239.cms",
+   "src2_publisher": "The Times of India",
+   "src2_quote": "these messages often contain fraudulent links that mimic official govt websites",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "A genuine transport message comes only from an authorised sender ID such as VAHAN",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3",
+   "src1_publisher": "Press Information Bureau",
+   "src1_quote": "Genuine SMS communications from the Transport ecosystem are sent only through authorised Sender ID such as VAAHAN",
+   "src1_tier": "primary",
+   "src2_url": "https://timesofindia.indiatimes.com/city/chandigarh/beware-of-fake-e-challan-messages-pkl-police-issue-cyber-safety-advisory/articleshow/126512239.cms",
+   "src2_publisher": "The Times of India",
+   "src2_quote": "Legitimate messages are issued only through authorised govt SMS gateways or official servers such as VAHAN",
+   "src2_tier": "secondary"
+  },
+  {
+   "claim": "Traffic police never send a payment link by SMS, and the only place to pay is the e-Challan portal",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "src1_url": "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FakeTrafficChallan.pdf",
+   "src1_publisher": "Department of Telecommunications",
+   "src1_quote": "Traffic Police NEVER send direct payment links via SMS",
+   "src1_tier": "primary",
+   "src2_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3",
+   "src2_publisher": "Press Information Bureau",
+   "src2_quote": "https://echallan.parivahan.gov.in/",
+   "src2_tier": "secondary"
+  }
+ ],
+ "steps": [
+  "An SMS says a challan is pending against your vehicle and the fine rises today.",
+  "The link looks like a government site and asks for the vehicle number, then the card or UPI details.",
+  "The payment page is a copy. It takes the money and keeps the details.",
+  "You pay a small fine, and a larger debit follows, or the details are used weeks later.",
+  "The real challan, if there was one, was never on that page."
+ ],
+ "counter": {
+  "action": "Do not tap the link. Open echallan.parivahan.gov.in yourself and search your vehicle number there.",
+  "sources": [
+   "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3",
+   "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FakeTrafficChallan.pdf"
+  ],
+  "sourced": true
+ },
+ "scam_words": {
+  "phrase": "Unpaid Challan? Pay immediately",
+  "source": "DoT Sanchar Saathi advisory on the fake traffic challan scam"
+ },
+ "media": {
+  "assets": {
+   "photos": [],
+   "illustrations": [],
+   "videos": []
+  },
+  "count": 0,
+  "trail": []
+ },
+ "article": {
+  "subject": "Fake e-challan",
+  "title": "Fake e-challan",
+  "url": "",
+  "resolved_from": "research: Traffic challan SMS"
+ },
+ "gate_spec_version": "2026-12-31.1",
+ "written_at": "2027-01-01T10:20:00+05:30",
+ "written_by": "instinct-research",
+ "shape": "steps-only"
+}
