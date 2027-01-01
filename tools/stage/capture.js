@@ -22,7 +22,7 @@ const total = tl.total;
     headless: "new",
     args: ["--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
            "--disable-dev-shm-usage"],
-    defaultViewport: { width: 1080, height: 2400, deviceScaleFactor: scale },
+    defaultViewport: { width: 1080, height: 1920, deviceScaleFactor: scale },
   });
   const page = await browser.newPage();
   await page.goto("file://" + path.resolve(htmlPath), { waitUntil: "load" });

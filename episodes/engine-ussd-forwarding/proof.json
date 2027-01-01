@@ -5,7 +5,7 @@
    "t0": 0.0,
    "t1": 0.9,
    "view": "dialer",
-   "line": "DIALS A CODE",
+   "line": "HE DIALS",
    "props": {
     "type": "*21*9000000000#",
     "typeSpeed": 18,
@@ -17,7 +17,7 @@
    "t0": 0.9,
    "t1": 1.35,
    "view": "ussd",
-   "line": "STARTS WITH 21",
+   "line": "STARTS 21",
    "props": {
     "title": "Call forwarding",
     "rows": [
@@ -36,7 +36,7 @@
    "t0": 1.35,
    "t1": 1.8,
    "view": "ussd",
-   "line": "STARTS WITH 21",
+   "line": "REGISTERED",
    "props": {
     "title": "Call forwarding",
     "rows": [
@@ -54,11 +54,11 @@
   },
   {
    "t0": 1.8,
-   "t1": 2.7,
+   "t1": 2.3,
    "view": "settings",
-   "line": "EVERY CALL LEAVES",
+   "line": "CALLS GO",
    "props": {
-    "on": true,
+    "toggleAt": 1.95,
     "rows": [
      [
       "Always forward",
@@ -87,10 +87,14 @@
    }
   },
   {
-   "t0": 2.7,
-   "t1": 3.6,
+   "t0": 2.3,
+   "t1": 3.2,
    "view": "calllog",
-   "line": "ALL OF THEM",
+   "line": "TO HIM",
+   "zoom": [
+    1.0,
+    1.45
+   ],
    "props": {
     "title": "Recents",
     "calls": [
@@ -101,34 +105,28 @@
       "time": "9:41"
      },
      {
-      "name": "Bank verification",
-      "sub": "Forwarded to +91 90000 00000",
-      "dir": "fwd",
-      "time": "9:52"
-     },
-     {
       "name": "+91 90000 00000",
       "sub": "Outgoing",
       "dir": "out",
-      "time": "9:53"
+      "time": "9:47"
      }
     ]
    }
   },
   {
-   "t0": 3.6,
-   "t1": 4.15,
+   "t0": 3.2,
+   "t1": 3.9,
    "view": "lock",
-   "line": "PHONE GOES QUIET",
+   "line": "GOES QUIET",
    "props": {
     "clock": "9:47"
    }
   },
   {
-   "t0": 4.15,
+   "t0": 3.9,
    "t1": 5.0,
    "view": "lock",
-   "line": "PHONE GOES QUIET",
+   "line": "NO RING",
    "props": {
     "clock": "9:48"
    }
@@ -137,73 +135,103 @@
    "t0": 5.0,
    "t1": 7.6,
    "view": "call",
-   "line": "THE BANK CALLS",
+   "line": "THE BANK",
    "props": {
     "number": "+91 90000 00000",
     "sub": "Bank verification",
-    "state": "Incoming call"
+    "state": "Incoming call",
+    "chips": [
+     "Message",
+     "Remind me",
+     "Block"
+    ]
    }
   },
   {
    "t0": 7.6,
    "t1": 10.2,
    "view": "call",
-   "line": "RINGS ELSEWHERE",
+   "line": "CALLS HIM",
    "props": {
     "number": "+91 90000 00000",
     "sub": "Bank verification",
-    "state": "Incoming call"
+    "state": "Incoming call",
+    "chips": [
+     "Message",
+     "Remind me",
+     "Block"
+    ]
    }
   },
   {
    "t0": 10.2,
    "t1": 12.8,
    "view": "call",
-   "line": "CODE READ OUT",
+   "line": "NOT HIM",
    "props": {
     "number": "+91 90000 00000",
     "sub": "Bank verification",
-    "state": "Incoming call"
+    "state": "Incoming call",
+    "chips": [
+     "Message",
+     "Remind me",
+     "Block"
+    ]
    }
   },
   {
    "t0": 12.8,
    "t1": 15.4,
    "view": "call",
-   "line": "TO A STRANGER",
+   "line": "CODE READ",
    "props": {
     "number": "+91 90000 00000",
     "sub": "Bank verification",
-    "state": "Incoming call"
+    "state": "Incoming call",
+    "chips": [
+     "Message",
+     "Remind me",
+     "Block"
+    ]
    }
   },
   {
    "t0": 15.4,
    "t1": 18.2,
    "view": "call",
-   "line": "HE APPROVES IT",
+   "line": "TO THIEF",
    "props": {
     "number": "+91 90000 00000",
     "sub": "Bank verification",
-    "state": "Incoming call"
+    "state": "Incoming call",
+    "chips": [
+     "Message",
+     "Remind me",
+     "Block"
+    ]
    }
   },
   {
    "t0": 18.2,
    "t1": 21.0,
    "view": "call",
-   "line": "HIS PHONE SILENT",
+   "line": "APPROVED",
    "props": {
     "number": "+91 90000 00000",
     "sub": "Bank verification",
-    "state": "Incoming call"
+    "state": "Incoming call",
+    "chips": [
+     "Message",
+     "Remind me",
+     "Block"
+    ]
    }
   },
   {
    "t0": 21.0,
    "t1": 21.9,
    "view": "calllog",
-   "line": "NEVER RINGS",
+   "line": "UNASKED",
    "props": {
     "title": "Recents",
     "calls": [
@@ -230,7 +258,7 @@
    "t0": 21.9,
    "t1": 23.2,
    "view": "calllog",
-   "line": "IT WENT TO HIM",
+   "line": "IT WENT",
    "props": {
     "title": "Recents",
     "calls": [
@@ -256,14 +284,14 @@
    },
    "zoom": [
     1.0,
-    1.5
+    1.45
    ]
   },
   {
    "t0": 23.2,
    "t1": 26.2,
    "view": "balance",
-   "line": "MONEY LEAVES",
+   "line": "MONEY OUT",
    "props": {
     "title": "Savings \u00b7\u00b7\u00b78891",
     "balanceBefore": "48,120",
@@ -289,7 +317,7 @@
    "t0": 26.2,
    "t1": 29.4,
    "view": "balance",
-   "line": "BALANCE DROPS",
+   "line": "IT FALLS",
    "props": {
     "title": "Savings \u00b7\u00b7\u00b78891",
     "balanceBefore": "48,120",
@@ -315,7 +343,7 @@
    "t0": 29.4,
    "t1": 32.6,
    "view": "balance",
-   "line": "PHONE STAYS QUIET",
+   "line": "ALL QUIET",
    "props": {
     "title": "Savings \u00b7\u00b7\u00b78891",
     "balanceBefore": "48,120",
@@ -341,7 +369,7 @@
    "t0": 32.6,
    "t1": 35.8,
    "view": "balance",
-   "line": "MESSAGE LANDS",
+   "line": "A MESSAGE",
    "props": {
     "title": "Savings \u00b7\u00b7\u00b78891",
     "balanceBefore": "48,120",
@@ -367,7 +395,7 @@
    "t0": 35.8,
    "t1": 39.2,
    "view": "balance",
-   "line": "AFTER IT'S DONE",
+   "line": "TOO LATE",
    "props": {
     "title": "Savings \u00b7\u00b7\u00b78891",
     "balanceBefore": "48,120",
@@ -393,23 +421,19 @@
    "t0": 39.2,
    "t1": 41.4,
    "view": "dialer",
-   "line": "ONE CODE BACK",
+   "line": "ONE CODE",
    "props": {
     "type": "##002#",
     "typeSpeed": 9,
     "pressKey": "#",
     "pressAt": 0.7
-   },
-   "zoom": [
-    1.0,
-    1.18
-   ]
+   }
   },
   {
    "t0": 41.4,
    "t1": 43.0,
    "view": "ussd",
-   "line": "DIAL IT NOW",
+   "line": "DIAL IT",
    "props": {
     "title": "Call forwarding",
     "rows": [
