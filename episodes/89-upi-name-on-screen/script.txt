@@ -1,13 +1,13 @@
 He wrote the name. The bank didn't.
-Before you pay, the app shows a name.
-A name for the account you are paying.
-Until last year that name could be his.
-Typed by the payee, not the bank.
-Or read straight off a QR code.
-Now it has to be the bank's record.
-And nobody can edit it.
-So the name is the one part he cannot write.
-Read it before you type the PIN.
-A QR name was never the bank's.
-Never scan a code to receive money.
-So read the name. Every time.
+Before you pay, the app shows you the name on that account.
+Until last June, that name could be the one the payee typed.
+Typed by the payee, and the bank never checked the letters.
+Or read off a QR code, kept exactly as the code spelled it.
+Now the app has to show you the bank's own record instead.
+The name on your screen now comes from the bank, not him.
+And no one, not even the payee, can edit that name.
+The name is the one field the other side cannot write.
+Read that name before you type the PIN, not after.
+A name from a QR code was never the bank's record.
+Never scan a code to receive money; that is the trap.
+So read the name. Every time. It is the bank's word.
