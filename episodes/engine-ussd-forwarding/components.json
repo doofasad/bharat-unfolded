@@ -53,23 +53,27 @@
      ],
      [
       "Call barring",
-      "",
-      "chev"
+      "All outgoing barred",
+      "value",
+      "On"
      ],
      [
       "Fixed dialling",
-      "",
-      "chev"
+      "Not set",
+      "value",
+      "Off"
      ],
      [
       "Call waiting",
-      "",
-      "chev"
+      "On",
+      "value",
+      "On"
      ],
      [
       "Video call forwarding",
-      "",
-      "chev"
+      "Not set",
+      "value",
+      "Off"
      ]
     ]
    }
@@ -227,7 +231,11 @@
       "time": "10:19"
      }
     ]
-   }
+   },
+   "zoom": [
+    1.0,
+    1.14
+   ]
   },
   {
    "t0": 30.0,
