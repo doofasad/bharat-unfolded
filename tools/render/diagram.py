@@ -1068,13 +1068,19 @@ def _d_mule_trail(c, spec, t, dur):
 
     # the account the money really came from, and the account in the middle: always both, because the
     # whole card is that the two are not the same party
-    _mule_row(c, row1, from_label, spec.get("from_amount") or amount, pal,
-              note=spec.get("from_note"), strike=(phase == "stop"))
+    # The counter card must not draw the loss it is warning about. Main, 1 Jan 10:47: a closing card
+    # that says "send nothing back" and then shows a debit in your account is the opposite instruction.
+    # So on the stop phase nothing is struck, the credit stays in your account, and no outgoing line is
+    # drawn at all.
+    stopping = phase == "stop"
+    _mule_row(c, row1, from_label, spec.get("from_amount") or amount, pal, note=spec.get("from_note"))
     _mule_row(c, row2, spec.get("your_label") or "your account",
-              spec.get("your_amount") or ("+ " + amount if not turned else "\u2014 " + amount),
+              spec.get("your_amount") or ("+ " + amount if (not turned or stopping) else "\u2014 " + amount),
               pal, note=((spec.get("freeze_line") or "frozen when the first victim reports")
-                         if (turned and phase in ("freeze", "mule")) else (note if turned else spec.get("before_note"))),
-              accent_row=True, lock=(phase in ("freeze", "stop") and turned))
+                         if (turned and phase in ("freeze", "mule"))
+                         else (spec.get("stop_note") or "the credit stays, and you tell the bank")
+                         if stopping else (note if turned else spec.get("before_note"))),
+              accent_row=True, lock=(phase == "freeze" and turned))
 
     if not turned:
         # the credit arriving: the arrow draws itself into the middle account
@@ -1090,6 +1096,11 @@ def _d_mule_trail(c, spec, t, dur):
         else:
             _mule_arrow(c, mid_x, y0, y0 + (y1 - y0) * grow, pal,
                         label=(spec.get("in_label") or "the credit") if grow > 0.5 else None)
+        return
+
+    if stopping:
+        # nothing leaves: the third account is not drawn, because a card that shows it being paid is
+        # the card that teaches the wrong thing
         return
 
     # after the turn: the second payment, out of the middle account and into a third one

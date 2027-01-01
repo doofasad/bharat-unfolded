@@ -441,7 +441,8 @@
     "ask_line": "send it back",
     "freeze_line": "frozen when the first victim reports",
     "note": "tell the bank, and report it",
-    "your_amount": "— your money"
+    "your_amount": "+ a credit",
+    "stop_note": "the credit stays, and you tell the bank"
    }
   }
  ],
