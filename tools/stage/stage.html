@@ -152,11 +152,16 @@ html,body{width:1080px;height:2400px;overflow:hidden;background:#000}
 .slash{width:120px;height:120px;border-radius:60px;border:5px solid #e5484d;display:flex;align-items:center;
   justify-content:center;font-size:60px;color:#e5484d}
 
-/* ---------- our line ---------- */
-.line{position:absolute;top:0;left:0;right:0;height:400px;z-index:9;
-  background:linear-gradient(180deg,rgba(3,6,10,.97) 0%,rgba(3,6,10,.94) 70%,rgba(3,6,10,0) 100%);
-  padding:64px 60px 0 60px;font-family:Line;font-weight:700;color:#fff}
-.line .txt{font-size:66px;line-height:1.16;letter-spacing:-1px;max-width:940px}
+/* ---------- the caption layer ----------
+   Measured off the reference set: one clause on screen at a time, two to five words, cap height
+   six to seven per cent of the frame (about 210 px here), eighty-five per cent of the width at
+   most, white on a black box, replaced whole on the next clause. Never faded, never held past its
+   own clause. */
+.cap{position:absolute;left:0;right:0;top:0;bottom:0;z-index:9;display:flex;
+  align-items:center;justify-content:center;padding:0 7.5%}
+.cap .box{background:#000;color:#fff;font-family:Line;font-weight:700;font-size:140px;
+  line-height:1.06;letter-spacing:-2px;text-align:center;padding:20px 34px;max-width:100%;
+  position:relative;top:11%}
 
 /* a label for the component reel only, in our face, at the foot of the frame */
 .foot{position:absolute;left:0;right:0;bottom:0;height:210px;z-index:9;
@@ -231,7 +236,8 @@ function cShade(o, lt) {
 }
 
 function cCall(o, lt) {
-  var p = 0.5 + 0.5 * Math.sin(lt * 4.2);
+  var now = (window.__abs != null ? window.__abs : lt);
+  var p = 0.5 + 0.5 * Math.sin(now * 4.2);
   return '<div class="app dark">' + statusbar(o, true) +
     '<div style="position:absolute;top:520px;left:0;right:0"><div class="calltop">' +
     '<div class="st">' + esc(o.state || "Incoming call") + '</div>' +
@@ -399,16 +405,58 @@ function cAmount(o, lt) {
     '<div style="height:120px;border-radius:22px;background:#1a73e8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:500">' + esc(o.cta || "Continue") + '</div></div></div>';
 }
 
+/* The system's own dialog: what the network answers when a USSD code is sent. It sits over a dimmed
+   dialer, which is how a phone shows it, and it is the moment the code completes. */
+function cUssd(o, lt) {
+  var rows = (o.rows || []).map(function (r) {
+    return '<div style="display:flex;justify-content:space-between;font-size:38px;padding:24px 0;' +
+      'border-bottom:1px solid #eceff3"><span style="color:#6b7280">' + esc(r[0]) + '</span>' +
+      '<span>' + esc(r[1]) + '</span></div>';
+  }).join("");
+  return '<div class="app light">' + statusbar(o, false) +
+    '<div style="position:absolute;left:64px;right:64px;bottom:110px;opacity:.30">' + padHtml({}, lt) + '</div>' +
+    '<div style="position:absolute;inset:0;background:rgba(6,10,14,.55)"></div>' +
+    '<div style="position:absolute;left:70px;right:70px;top:500px;background:#fff;border-radius:30px;' +
+    'padding:52px 48px;box-shadow:0 20px 60px rgba(0,0,0,.35)">' +
+    '<div style="font-size:46px;font-weight:500">' + esc(o.title || "Call forwarding") + '</div>' +
+    rows + '<div style="margin-top:34px;text-align:right;font-size:40px;font-weight:500;color:#1a73e8">OK</div>' +
+    '</div></div>';
+}
+
+/* The payoff screen: a balance and a transaction list. The debit row lands on the frame clock and
+   the balance above it drops at the same moment, which is the one kind of payoff this format can
+   hold for sixteen seconds without a cut. */
+function cBalance(o, lt) {
+  var now = (window.__abs != null ? window.__abs : lt);
+  var drop = o.dropAt == null ? 1e9 : o.dropAt;
+  var landed = now >= drop;
+  var before = o.balanceBefore, after = o.balanceAfter;
+  var shown = landed ? after : before;
+  var rows = (o.rows || []).filter(function (r) { return r.at == null || now >= r.at; }).map(function (r) {
+    var debit = r.amount && r.amount.indexOf("-") === 0;
+    return '<div class="srow" style="min-height:170px"><div><div class="nm" style="font-size:38px">' + esc(r.name) + '</div>' +
+      '<div class="sb">' + esc(r.sub || "") + '</div></div>' +
+      '<span style="font-size:36px;font-weight:' + (debit ? 500 : 400) + ';color:' + (debit ? '#101418' : '#2fa84f') + '">' +
+      esc(r.amount) + '</span></div>';
+  }).join("");
+  return '<div class="app light">' + statusbar(o, false) +
+    '<div class="appbar" style="top:104px"><span class="back">&#8592;</span><span>' + esc(o.title || "Savings ···8891") + '</span></div>' +
+    '<div style="position:absolute;top:300px;left:0;right:0;background:#fff;padding:46px 56px 40px 56px;border-bottom:1px solid #eceff3">' +
+    '<div class="amtlabel">Available balance</div>' +
+    '<div style="font-size:104px;font-weight:700;letter-spacing:-2px;margin-top:14px">&#8377; ' + esc(shown) + '</div></div>' +
+    '<div style="position:absolute;top:640px;left:0;right:0;bottom:0"><div class="sect">Today</div>' + rows + '</div></div>';
+}
+
 var VIEWS = {
   lock: cLock, shade: cShade, call: cCall, dialer: cDialer, pin: cPin, field: cField,
   toast: cToast, settings: cSettings, calllog: cCallLog, thread: cThread, nosignal: cNoSignal,
-  amount: cAmount
+  amount: cAmount, balance: cBalance, ussd: cUssd
 };
 
 function render(card, lt) {
   var fn = VIEWS[card.view] || cLock;
   var app = fn(card.props || {}, lt);
-  var line = card.line ? '<div class="line"><div class="txt">' + esc(card.line) + '</div></div>' : "";
+  var line = card.line ? '<div class="cap"><div class="box">' + esc(card.line) + '</div></div>' : "";
   var foot = card.label ? '<div class="foot"><span class="t">' + esc(card.label) + '</span>' +
     (card.note ? '<span class="n">' + esc(card.note) + '</span>' : '') + '</div>' : "";
   document.getElementById("screen").innerHTML = app + line + foot;
@@ -421,6 +469,7 @@ function render(card, lt) {
 window.setT = function (t) {
   var c = cardAt(t);
   var lt = t - (c.t0 || 0);
+  window.__abs = t;
   render(c, lt);
   if (c.zoom) {
     var span = Math.max(0.001, (c.t1 - c.t0));

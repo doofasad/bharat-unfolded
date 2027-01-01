@@ -1,0 +1,23 @@
+{
+ "slug": "engine-ussd-forwarding",
+ "title": "The bank calls, and a stranger answers | Bharat Unfolded #Shorts",
+ "why_watch": "The payoff lands on the glass twice: the bank's verification call rings on a handset that is not his, held for sixteen seconds, and then the balance drops on a banking screen while his own phone stays silent.",
+ "facts_checked": true,
+ "silent": true,
+ "stage": "tools/stage/stage.html",
+ "timeline": "proof.json",
+ "facts": [
+  "a code beginning with 21 forwards every incoming call to a number the caller chooses (I4C TAU/ADV/007)",
+  "what gets forwarded is the bank's OTP call and the WhatsApp or Telegram login code (I4C TAU/ADV/007)",
+  "dialling ##002# cancels every forwarding rule at once (I4C TAU/ADV/007, Vi)"
+ ],
+ "sources": [
+  {"url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/Advisory-USSD%20based%20account%20takeover-TAU_ADV_007%20%281%29.pdf",
+   "publisher": "Ministry of Home Affairs (I4C)",
+   "quote": "instructed to dial codes sent via SMS that begin with *21*, followed by a mobile number"},
+  {"url": "https://www.myvi.in/blog/how-to-activate-and-deactivate-call-forwarding-code-on-vi",
+   "publisher": "Vi (Vodafone Idea)",
+   "quote": "dial “##002#”, and all types of call forwarding will be deactivated immediately"}
+ ],
+ "out": "ussd-forwarding.mp4"
+}

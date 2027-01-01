@@ -1,0 +1,323 @@
+{
+ "total": 43.0,
+ "cards": [
+  {
+   "t0": 0.0,
+   "t1": 0.7,
+   "view": "dialer",
+   "line": "HE ANSWERS A CALL",
+   "props": {
+    "type": "*21",
+    "typeSpeed": 7,
+    "pressKey": "2",
+    "pressAt": 0.25,
+    "recent": "+91 80000 00000 \u00b7 2 min ago"
+   }
+  },
+  {
+   "t0": 0.7,
+   "t1": 1.4,
+   "view": "dialer",
+   "line": "AND DIALS A CODE",
+   "props": {
+    "type": "*21*9000000000",
+    "typeSpeed": 22,
+    "pressKey": "9",
+    "pressAt": 0.2
+   }
+  },
+  {
+   "t0": 1.4,
+   "t1": 2.2,
+   "view": "dialer",
+   "line": "IT STARTS WITH 21",
+   "props": {
+    "type": "*21*9000000000#",
+    "callPressed": true
+   }
+  },
+  {
+   "t0": 2.2,
+   "t1": 3.4,
+   "view": "ussd",
+   "line": "EVERY CALL NOW LEAVES",
+   "props": {
+    "title": "Call forwarding",
+    "rows": [
+     [
+      "All calls",
+      "+91 90000 00000"
+     ],
+     [
+      "Status",
+      "Registered"
+     ]
+    ]
+   }
+  },
+  {
+   "t0": 3.4,
+   "t1": 5.0,
+   "view": "settings",
+   "line": "HIS PHONE GOES QUIET",
+   "props": {
+    "on": true,
+    "rows": [
+     [
+      "Always forward",
+      "+91 90000 00000",
+      "toggle"
+     ],
+     [
+      "When busy",
+      "Not set",
+      "value",
+      "Off"
+     ],
+     [
+      "When unanswered",
+      "Not set",
+      "value",
+      "Off"
+     ],
+     [
+      "When unreachable",
+      "Not set",
+      "value",
+      "Off"
+     ]
+    ]
+   }
+  },
+  {
+   "t0": 5.0,
+   "t1": 7.6,
+   "view": "call",
+   "line": "THE BANK CALLS NOW",
+   "props": {
+    "number": "+91 90000 00000",
+    "sub": "Bank verification",
+    "state": "Incoming call"
+   }
+  },
+  {
+   "t0": 7.6,
+   "t1": 10.2,
+   "view": "call",
+   "line": "IT RINGS ELSEWHERE",
+   "props": {
+    "number": "+91 90000 00000",
+    "sub": "Bank verification",
+    "state": "Incoming call"
+   }
+  },
+  {
+   "t0": 10.2,
+   "t1": 12.8,
+   "view": "call",
+   "line": "THE CODE IS READ OUT",
+   "props": {
+    "number": "+91 90000 00000",
+    "sub": "Bank verification",
+    "state": "Incoming call"
+   }
+  },
+  {
+   "t0": 12.8,
+   "t1": 15.4,
+   "view": "call",
+   "line": "TO THE WRONG MAN",
+   "props": {
+    "number": "+91 90000 00000",
+    "sub": "Bank verification",
+    "state": "Incoming call"
+   }
+  },
+  {
+   "t0": 15.4,
+   "t1": 18.2,
+   "view": "call",
+   "line": "AND HE APPROVES IT",
+   "props": {
+    "number": "+91 90000 00000",
+    "sub": "Bank verification",
+    "state": "Incoming call"
+   }
+  },
+  {
+   "t0": 18.2,
+   "t1": 21.0,
+   "view": "call",
+   "line": "NOBODY ASKS HIS PHONE",
+   "props": {
+    "number": "+91 90000 00000",
+    "sub": "Bank verification",
+    "state": "Incoming call"
+   }
+  },
+  {
+   "t0": 21.0,
+   "t1": 23.2,
+   "view": "lock",
+   "line": "HIS PHONE NEVER RINGS",
+   "props": {
+    "clock": "9:52"
+   }
+  },
+  {
+   "t0": 23.2,
+   "t1": 26.2,
+   "view": "balance",
+   "line": "THE MONEY LEAVES",
+   "props": {
+    "title": "Savings \u00b7\u00b7\u00b78891",
+    "balanceBefore": "48,120",
+    "balanceAfter": "36,120",
+    "dropAt": 26.2,
+    "rows": [
+     {
+      "name": "Salary credit",
+      "sub": "Yesterday",
+      "amount": "+ 48,120",
+      "at": 0
+     }
+    ]
+   }
+  },
+  {
+   "t0": 26.2,
+   "t1": 29.4,
+   "view": "balance",
+   "line": "THE BALANCE MOVES",
+   "props": {
+    "title": "Savings \u00b7\u00b7\u00b78891",
+    "balanceBefore": "48,120",
+    "balanceAfter": "36,120",
+    "dropAt": 26.2,
+    "rows": [
+     {
+      "name": "Salary credit",
+      "sub": "Yesterday",
+      "amount": "+ 48,120",
+      "at": 0
+     },
+     {
+      "name": "Transfer to \u00b7\u00b7\u00b74412",
+      "sub": "Today, 9:52",
+      "amount": "- 12,000",
+      "at": 26.2
+     }
+    ]
+   }
+  },
+  {
+   "t0": 29.4,
+   "t1": 32.6,
+   "view": "balance",
+   "line": "THE PHONE STAYS QUIET",
+   "props": {
+    "title": "Savings \u00b7\u00b7\u00b78891",
+    "balanceBefore": "48,120",
+    "balanceAfter": "36,120",
+    "dropAt": 26.2,
+    "rows": [
+     {
+      "name": "Salary credit",
+      "sub": "Yesterday",
+      "amount": "+ 48,120",
+      "at": 0
+     },
+     {
+      "name": "Transfer to \u00b7\u00b7\u00b74412",
+      "sub": "Today, 9:52",
+      "amount": "- 12,000",
+      "at": 26.2
+     }
+    ]
+   }
+  },
+  {
+   "t0": 32.6,
+   "t1": 35.8,
+   "view": "balance",
+   "line": "THEN THE MESSAGE LANDS",
+   "props": {
+    "title": "Savings \u00b7\u00b7\u00b78891",
+    "balanceBefore": "48,120",
+    "balanceAfter": "36,120",
+    "dropAt": 26.2,
+    "rows": [
+     {
+      "name": "Salary credit",
+      "sub": "Yesterday",
+      "amount": "+ 48,120",
+      "at": 0
+     },
+     {
+      "name": "Transfer to \u00b7\u00b7\u00b74412",
+      "sub": "Today, 9:52",
+      "amount": "- 12,000",
+      "at": 26.2
+     }
+    ]
+   }
+  },
+  {
+   "t0": 35.8,
+   "t1": 39.2,
+   "view": "balance",
+   "line": "AFTER IT IS DONE",
+   "props": {
+    "title": "Savings \u00b7\u00b7\u00b78891",
+    "balanceBefore": "48,120",
+    "balanceAfter": "36,120",
+    "dropAt": 26.2,
+    "rows": [
+     {
+      "name": "Salary credit",
+      "sub": "Yesterday",
+      "amount": "+ 48,120",
+      "at": 0
+     },
+     {
+      "name": "Transfer to \u00b7\u00b7\u00b74412",
+      "sub": "Today, 9:52",
+      "amount": "- 12,000",
+      "at": 26.2
+     }
+    ]
+   }
+  },
+  {
+   "t0": 39.2,
+   "t1": 41.4,
+   "view": "dialer",
+   "line": "ONE CODE TAKES IT BACK",
+   "props": {
+    "type": "##002#",
+    "typeSpeed": 9,
+    "pressKey": "#",
+    "pressAt": 0.7
+   }
+  },
+  {
+   "t0": 41.4,
+   "t1": 43.0,
+   "view": "ussd",
+   "line": "DIAL IT NOW",
+   "props": {
+    "title": "Call forwarding",
+    "rows": [
+     [
+      "All calls",
+      "Cancelled"
+     ],
+     [
+      "Status",
+      "Off"
+     ]
+    ]
+   }
+  }
+ ]
+}
