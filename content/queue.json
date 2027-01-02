@@ -1056,11 +1056,14 @@
   {
    "dir": "episodes/96-matrimonial-investment",
    "title": "The profile that wants to marry you and then wants your money invested | Bharat Unfolded #Shorts",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2027-01-01"
    },
-   "unblocked": "re-sourced: the crypto-investment fact now rests on The Hindu and The Indian Express, both read"
+   "unblocked": "re-sourced: the crypto-investment fact now rests on The Hindu and The Indian Express, both read",
+   "reason": "Seed does not document a change over time",
+   "blocked_at": "2027-01-02T11:28:49+05:30",
+   "blocked_stage": "written"
   },
   {
    "dir": "episodes/97-whatsapp-web-renting",
