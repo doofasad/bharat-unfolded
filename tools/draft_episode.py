@@ -1000,6 +1000,25 @@ def ask_model(seed, feedback=None, hook=None):
                         else:
                             os.environ["WRITER_PROVIDER"] = prior
             raise SystemExit(75)
+        # A mechanism seed has no before and no after by the owner's 31 Dec 2026 rule: the story is how
+        # the thing works, and steps_problem() is what judges it. The writer is asked for a change
+        # anyway, so its NO_CHANGE is an answer to a question this seed was never meant to answer.
+        # Held here it parked the first explainer the pipeline tried after that rule, on 2 Jan 2027:
+        # 96, a scam explainer with five ordered steps and three two-sourced facts. A mechanism is asked
+        # once more, as the mechanism it is, and a second refusal is the writer's and not the subject's.
+        import gate_spec as _GS
+        _ok, _mech = _GS.steps_problem(seed)
+        if _ok and not feedback:
+            print("writer said NO_CHANGE; the seed is a mechanism (%d steps) - asking once more"
+                  % len(_mech["steps"]), file=sys.stderr)
+            return ask_model(seed, feedback=(
+                "This subject is a mechanism, not a dated change: %d ordered steps. Build the %d or %d "
+                "lines as those steps in order and do not reply %s."
+                % (len(_mech["steps"]), CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1], NO_CHANGE)))
+        if _ok:
+            print("writer refused a mechanism twice; retrying the subject on the next fire",
+                  file=sys.stderr)
+            raise SystemExit(75)
         print("Subject held: supplied facts do not document a change over time.", file=sys.stderr)
         raise SystemExit(76)
     print("MOVES: %s" % move_report(lines, seed))
