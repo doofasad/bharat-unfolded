@@ -47,7 +47,14 @@ STAKE = re.compile(
     r"closed for|detour|delay|delays|shortage|risk|risks|threat|threatened|lost|killed|injured|"
     r"died|evacuated|rescued|relief|buried|hours instead|days instead|instead of|so that|allowed them|"
     r"could not|no longer|struggle|struggled|cost|costs|budget|budgeted|cheap|cheaper|afford|"
-    r"expensive|crore|first attempt|maiden attempt|failed|failure|despite|no other|only country)\b", re.I)
+    r"expensive|crore|first attempt|maiden attempt|failed|failure|despite|no other|only country|"
+    # The money and fraud words. On 2 January 2027 a six-act fraud seed was refused as carrying fewer
+    # than two facts about cost or consequence because none of these was here: a man who sent 30,000
+    # USDT to a wallet a stranger named, and could not withdraw it, is the whole stake of that story.
+    r"money|rupee|rupees|lakh|lakhs|wallet|wallets|tax|taxes|scam|scams|fraud|frauds|duped|"
+    r"cheat|cheated|cheating|paid|pay|pays|payment|payments|transfer|transferred|deposit|deposited|"
+    r"bank|account|accounts|invest|invested|investing|investment|bitcoin|crypto|usdt|withdraw|"
+    r"withdrew|refund|refunded)\b", re.I)
 ADMIN = re.compile(r"\b(unesco|world heritage|inaugurat|rank|ranked|tallest|largest|longest|"
                    r"40th|listed|listing|award)\b", re.I)
 

@@ -473,6 +473,24 @@ def precheck(seed):
     change = seed.get("change_over_time") or {}
     if not change.get("before") or not change.get("after"):
         problems.append("no documented change over time")
+    # Which incident is this? Two readable publishers are not corroboration when they are reporting
+    # two different incidents. On 2 January 2027 a seed cited a Hyderabad man's 11,04,000 rupee loss
+    # and a Bengaluru man's timeline as one story, and every gate passed it, because no gate had ever
+    # been told the seed was supposed to be about one case. The seed now states the case in one line
+    # and lists the publishers reporting it; a fact citing anything else is refused here, for free.
+    case = seed.get("case") or {}
+    publishers = {u for u in (case.get("publishers") or []) if u}
+    if not case.get("id") or not case.get("identifiers"):
+        problems.append("no case statement: the seed must say which incident it is about in one line, "
+                        "naming the place, the window and the loss")
+    elif len(publishers) < 2:
+        problems.append("the case lists fewer than two publishers")
+    else:
+        for i, f in enumerate(facts, 1):
+            for src in (f.get("sources") or []):
+                url = (src or {}).get("url") if isinstance(src, dict) else src
+                if url and url not in publishers:
+                    problems.append("fact F%d cites a source outside the case: %s" % (i, url))
     return problems
 
 

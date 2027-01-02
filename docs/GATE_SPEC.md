@@ -92,6 +92,26 @@ This rule is in code as `gate_spec.steps_problem`, and `tools/fuel_seed_check.py
 first and the mechanism second. It arrived with version 2026-12-31.1, which re-stamps the whole tank in the same
 commit: the owner's call, 31 December 2026, because a stale-stamp window protects nothing at this size.
 
+### 2c. Two publishers are not corroboration when they report two incidents
+
+A seed states the case it is about, in one line, naming the place, the window and the loss, and it
+lists the publishers reporting that case. Every fact must trace to a source on that list. A fact that
+cites an article about a different incident is refused before any model call, whatever the two
+articles have in common.
+
+The clause exists because on 2 January 2027 a seed about a matrimony crypto fraud cited The Hindu's
+report of a Hyderabad man who lost 11,04,000 rupees and the Indian Express's report of a Bengaluru man
+who sent 30,000 USDT. Different city, different platform, different websites, different year, different
+police station - two separate frauds. Every fact carried both URLs, the loss figure belonged to only
+one of them, and nothing in the spec or the code asked which case the seed was about. A script built on
+it would have shipped one victim who does not exist, with a real figure attached to the wrong man.
+
+This is the general form of the rule the whole spec rests on: a number that traces is not a sentence
+that is true. Two publishers agreeing that a fraud happened is not two publishers agreeing that *this*
+fraud happened. The case statement is the cheapest possible test, and it is in code as the `case`
+block that `draft_episode.precheck` requires: an id, an `identifiers` line, and at least two
+publishers, with every fact's sources drawn from that list.
+
 ## 3. A year comes from the event, never from a count
 
 The year is taken from the fact's own `event_year` field when it states one. Otherwise it is read from

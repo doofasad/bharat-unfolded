@@ -1,83 +1,174 @@
 {
-  "slug": "96-matrimonial-investment",
-  "title": "The profile that wants to marry you, then your money invested | Bharat Unfolded #Shorts",
-  "title_main": "Matrimonial investment",
-  "title_sub": "Romance to investment",
-  "angle": "He messaged a matrimony profile and nine months later 11,04,000 rupees was gone, paid into two Bitcoin websites that profile recommended.",
-  "change_over_time": {
-    "before": "He messaged a matrimony profile",
-    "after": "He lost 11,04,000 rupees when it closed",
-    "duration": "nine months"
-  },
-  "stamp": "",
-  "format": "E",
-  "facts": [
+ "slug": "96-matrimonial-investment",
+ "title": "The matrimony match who sent him to a fake crypto site",
+ "title_main": "Matrimonial investment",
+ "title_sub": "Romance to investment",
+ "angle": "He messaged a matrimony profile and nine months later 30,000 USDT sat in wallets he could not withdraw from.",
+ "change_over_time": {
+  "before": "He messaged a matrimony profile",
+  "after": "He could not withdraw the 30,000 USDT he had sent",
+  "duration": "nine months"
+ },
+ "stamp": "",
+ "format": "E",
+ "gate_spec_version": "2026-12-31.1",
+ "title_authoritative": false,
+ "angle_authoritative": false,
+ "arc": {},
+ "facts": [
+  {
+   "claim": "He messaged a matrimony profile",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "sources": [
     {
-      "claim": "He messaged a matrimony profile",
-      "value": "",
-      "unit": "",
-      "short": "",
-      "sources": [
-        {
-          "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
-          "publisher": "The Indian Express",
-          "quote": "the alleged fraud began on October 27, 2025, when the victim contacted a woman who identified herself as Niharika Chowdary Mandava through a popular matrimonial platform"
-        },
-        {
-          "url": "https://www.thehindu.com/news/national/telangana/matrimony-match-turns-costly-man-loses-11-lakh-in-crypto-scam/article69988751.ece",
-          "publisher": "The Hindu",
-          "quote": "the victim was contacted on Reddy Matrimony by a woman claiming to be from Scotland"
-        }
-      ]
+     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+     "publisher": "The Indian Express",
+     "quote": "the alleged fraud began on October 27, 2025, when the victim contacted a woman",
+     "tier": "secondary"
     },
     {
-      "claim": "She moved him to a crypto site instead of a wedding",
-      "value": "",
-      "unit": "",
-      "short": "",
-      "sources": [
-        {
-          "url": "https://www.thehindu.com/news/national/telangana/matrimony-match-turns-costly-man-loses-11-lakh-in-crypto-scam/article69988751.ece",
-          "publisher": "The Hindu",
-          "quote": "She then convinced him to invest in Bitcoin through two fraudulent websites"
-        },
-        {
-          "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
-          "publisher": "The Indian Express",
-          "quote": "lured him into investing through fraudulent cryptocurrency trading platforms"
-        }
-      ]
-    },
-    {
-      "claim": "He lost 11,04,000 rupees when it closed",
-      "value": "1104000",
-      "unit": "",
-      "short": "",
-      "sources": [
-        {
-          "url": "https://www.thehindu.com/news/national/telangana/matrimony-match-turns-costly-man-loses-11-lakh-in-crypto-scam/article69988751.ece",
-          "publisher": "The Hindu",
-          "quote": "cost him around ₹11,04,000"
-        },
-        {
-          "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
-          "publisher": "The Indian Express",
-          "quote": "lost cryptocurrency worth lakhs of rupees"
-        }
-      ]
+     "url": "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
+     "publisher": "The Bit Gazette",
+     "quote": "began building the relationship on Oct. 27, 2025, before directing him to two suspected fraudulent trading platforms",
+     "tier": "secondary"
     }
-  ],
-  "photos": [],
-  "music": {
-    "title": "Documentary",
-    "author": "AtlasAudio",
-    "licence": "Pixabay Content License"
+   ]
   },
-  "shape": "steps-only",
-  "steps": [
-    "He messages a matrimony profile",
-    "She moves him to a crypto site she names",
-    "He sends the money",
-    "The site closes and the money is gone"
-  ]
+  {
+   "claim": "She moved him to two sites the police suspect of fraud",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "sources": [
+    {
+     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+     "publisher": "The Indian Express",
+     "quote": "encouraging him to invest in cryptocurrency through the websites mivonexchg.com and binzoex.com, which the police suspect are fraudulent",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
+     "publisher": "The Bit Gazette",
+     "quote": "She allegedly persuaded him to invest through two websites mivonexchg.com and binzoex.com which investigators now suspect are fraudulent trading platforms.",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "He bought USDT on three exchanges",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "sources": [
+    {
+     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+     "publisher": "The Indian Express",
+     "quote": "the victim allegedly purchased USDT (Tether, a digital token also called a stablecoin linked to the US dollar) through cryptocurrency exchanges including Binance, ZebPay and Mudrex",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
+     "publisher": "The Bit Gazette",
+     "quote": "the victim reportedly purchased USDT (Tether) through legitimate cryptocurrency exchanges, including Binance, ZebPay and Mudrex",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "He sent 30,000 USDT to her wallets",
+   "value": "30000",
+   "unit": "USDT",
+   "short": "",
+   "event_year": 2025,
+   "sources": [
+    {
+     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+     "publisher": "The Indian Express",
+     "quote": "later moved approximately 30,000 USDT to multiple cryptocurrency wallet addresses provided during the transactions",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
+     "publisher": "The Bit Gazette",
+     "quote": "before sending approximately 30,000 USDT to several cryptocurrency wallet addresses provided during the transactions",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "He could not withdraw until he paid more tax",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "sources": [
+    {
+     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+     "publisher": "The Indian Express",
+     "quote": "when he attempted to withdraw his investment from the trading platform, he was asked to pay additional taxes and other charges",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
+     "publisher": "The Bit Gazette",
+     "quote": "he was instructed to pay additional taxes and other charges before his funds could be released",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "He filed a police complaint about the fraud",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2025,
+   "sources": [
+    {
+     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+     "publisher": "The Indian Express",
+     "quote": "A case has been registered at the Whitefield cyber crime police station on charges of identity theft and cheating by personation",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
+     "publisher": "The Bit Gazette",
+     "quote": "Authorities have registered a case at the Whitefield Cyber Crime Police Station",
+     "tier": "secondary"
+    }
+   ]
+  }
+ ],
+ "mechanism": {},
+ "photos": [],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "steps": [
+  "He messages a matrimony profile",
+  "She moves him to two trading sites she names",
+  "He buys USDT on three exchanges",
+  "He sends 30,000 USDT to the wallets she gives him",
+  "The site asks for tax before it will let him withdraw",
+  "He complains to the police"
+ ],
+ "shape": "steps-only",
+ "case": {
+  "id": "bengaluru-whitefield-matrimony-crypto",
+  "city": "Bengaluru",
+  "window": "27 October 2025 to 3 August 2026",
+  "identifiers": "Whitefield cyber crime police station, the sites mivonexchg.com and binzoex.com, about 30,000 USDT",
+  "publishers": [
+   "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+   "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
+   "https://www.moneycontrol.com/city/woman-befriends-bengaluru-man-on-matrimonial-site-dupes-him-of-lakhs-in-crypto-scam-article-13995579.html"
+  ],
+  "note": "The Hindu's 11,04,000 rupee case is a different victim in Punjagutta, Hyderabad, and is not cited here."
+ }
 }
