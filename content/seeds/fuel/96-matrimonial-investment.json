@@ -18,22 +18,22 @@
  "arc": {},
  "facts": [
   {
-   "claim": "People are courted by a fake profile with stolen photographs that claims to be abroad or in the armed forces",
+   "claim": "In October 2025 a man messaged a profile he found on a matrimonial site",
    "value": "",
    "unit": "",
    "short": "",
-   "event_year": 2026,
-   "src1_url": "https://cybercrime.gov.in/Webform/theme/resources/advisories/ADVISORY-Matriminy%20Scam.pdf",
-   "src1_publisher": "Ministry of Home Affairs (I4C)",
-   "src1_quote": "fraudsters are creating fake profiles on matrimonial platforms like Jeevansaathi.com, Shaadi.com, Matrimony.com",
-   "src1_tier": "primary",
-   "src2_url": "https://www.newindianexpress.com/cities/bengaluru/2026/Jan/20/matrimonial-fraud-man-who-cheated-bengaluru-techie-of-rs-153-crore-nabbed",
-   "src2_publisher": "The New Indian Express",
-   "src2_quote": "claiming to be a businessman and introducing his wife as his sister",
+   "event_year": 2025,
+   "src1_url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+   "src1_publisher": "The Indian Express",
+   "src1_quote": "the alleged fraud began on October 27, 2025, when the victim contacted a woman who identified herself as Niharika Chowdary Mandava through a popular matrimonial platform",
+   "src1_tier": "secondary",
+   "src2_url": "https://www.thehindu.com/news/national/telangana/matrimony-match-turns-costly-man-loses-11-lakh-in-crypto-scam/article69988751.ece",
+   "src2_publisher": "The Hindu",
+   "src2_quote": "the victim was contacted on Reddy Matrimony by a woman claiming to be from Scotland",
    "src2_tier": "secondary"
   },
   {
-   "claim": "The trust built on the matrimonial site is turned into a crypto investment on a fraudulent platform, instead of the marriage the profile promised",
+   "claim": "She moved him to a crypto site she named, and he lost the money he sent there",
    "value": "",
    "unit": "",
    "short": "",
@@ -48,18 +48,18 @@
    "src2_tier": "secondary"
   },
   {
-   "claim": "The losses run to crores: one Bengaluru case at 1.53 crore, one Mumbai racket past 200 crore",
-   "value": "15300000",
+   "claim": "The money lost came to about 11 lakh",
+   "value": "",
    "unit": "",
    "short": "",
    "event_year": 2026,
-   "src1_url": "https://www.newindianexpress.com/cities/bengaluru/2026/Jan/20/matrimonial-fraud-man-who-cheated-bengaluru-techie-of-rs-153-crore-nabbed",
-   "src1_publisher": "The New Indian Express",
-   "src1_quote": "cheating her of Rs 1.53 crore",
-   "src1_tier": "primary",
-   "src2_url": "https://ndtv.in/mumbai-news/fraud-with-matrimonial-site-mumbai-police-busted-the-racket-arrested-7-accused-10404277",
-   "src2_publisher": "NDTV India",
-   "src2_quote": "200 करोड़ रुपये से अधिक की ठगी का रैकेट",
+   "src1_url": "https://www.thehindu.com/news/national/telangana/matrimony-match-turns-costly-man-loses-11-lakh-in-crypto-scam/article69988751.ece",
+   "src1_publisher": "The Hindu",
+   "src1_quote": "cost him around ₹11,04,000",
+   "src1_tier": "secondary",
+   "src2_url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+   "src2_publisher": "The Indian Express",
+   "src2_quote": "lost cryptocurrency worth lakhs of rupees",
    "src2_tier": "secondary"
   }
  ],
@@ -103,8 +103,8 @@
  "written_by": "instinct-research",
  "shape": "steps-only",
  "change_over_time": {
-  "before": "A profile on a matrimonial site starts a marriage conversation",
-  "after": "The conversation moves to a crypto platform and the money is gone",
-  "duration": "a few weeks"
+  "before": "In October 2025 a man messaged a profile he found on a matrimonial site",
+  "after": "The money lost came to about 11 lakh",
+  "duration": "nine months"
  }
 }

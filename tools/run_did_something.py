@@ -37,6 +37,12 @@ def _load(path, default):
 def verdict(slug, today):
     if not slug:
         return True, "no episode was picked, so there was nothing to do"
+    # The owner's addition, 2 Jan 2027: a file the run is expected to write and does not write is a
+    # failure, not a skipped step. The refusal ledger and the status file are both written by steps
+    # that died silently three times that morning, and each death looked like a clean run.
+    for path in ("content/refusals.json", "dashboard/public/status.json"):
+        if not os.path.isfile(os.path.join(ROOT, path)):
+            return False, "%s is missing; the run was expected to write it" % path
     script = os.path.isfile(os.path.join(ROOT, "episodes", slug, "script.json"))
     history = (_load("content/refusals.json", {}) or {}).get(slug, {}).get("history") or []
     refused = any(str(h.get("at") or "").startswith(today) for h in history if isinstance(h, dict))
