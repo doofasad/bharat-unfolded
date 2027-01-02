@@ -176,7 +176,18 @@ HOOK_ACT = re.compile(
     # here. What stays out is a state of mind: think, believe, decide and hope are still not acts.
     r"sat|sit(s|ting)?|stood|stand(s|ing)?|knelt|kneel(s|ing)?|fast(ed|s|ing)?|"
     r"wait(ed|s|ing)?|refus(ed|es|ing)|hug(ged|s|ing)?|watch(ed|es|ing)?|guard(ed|s|ing)?|"
-    r"sleep|slept|sleep(s|ing)?|pray(ed|s|ing)?|sang|sing(s|ing)?)\b", re.I)
+    r"sleep|slept|sleep(s|ing)?|pray(ed|s|ing)?|sang|sing(s|ing)?|"
+    # The screen acts. On 2 Jan 2027 a five-word hook, "He messaged a matrimony profile.", was refused
+    # as having no physical act, three times in one fire, because this list was written for the
+    # infrastructure subjects. Typing, scanning a code, paying into a website and sending a message
+    # are as visible as digging, and this channel is mostly about things done on a phone. A state of
+    # mind stays out: think, hope, believe, decide, trust and want are still not acts.
+    r"messag(ed|es|ing)|text(ed|s|ing)?|typ(ed|es|ing)|tap(ped|s|ping)?|click(ed|s|ing)?|"
+    r"scroll(ed|s|ing)?|scan(ned|s|ning)?|install(ed|s|ing)?|download(ed|s|ing)?|upload(ed|s|ing)?|"
+    r"sent|send(s|ing)?|paid|pay(s|ing)?|transferr(ed|ing)?|transfer(s)?|call(ed|s|ing)?|"
+    r"rang|ring(s|ing)?|sign(ed|s|ing)?|swip(ed|es|ing)?|press(ed|es|ing)?|plugged|plug(s|ging)?|"
+    r"charg(ed|es|ing)|logg(ed|ing)?|register(ed|s|ing)?|join(ed|s|ing)?|appli(ed|es|ying)|"
+    r"submitted|submit(s|ting)?)\b", re.I)
 
 
 # The owner's 26 Dec shape: no setup before the claim. A hook that warms the viewer up is a caption.

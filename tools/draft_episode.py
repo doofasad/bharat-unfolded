@@ -111,7 +111,11 @@ seed instead. A date on its own is not a change over time.
    A seed that declares an ordered mechanism - the steps of how the thing works - needs no change
    over time: the owner ruled on 31 December 2026 that the channel explains a mechanism as well as a
    dated change. When the numbered facts are the steps of one, write the steps in order and do not
-   answer the flag.
+   answer the flag. Line 1 is then the first fact's act as it is written, with nothing added: if F1
+   says "He messaged a matrimony profile", line 1 is that sentence and no more. Do not add a
+   purpose, a place, a hope or a second clause to line 1 - on 2 January 2027 the writer padded a
+   five-word act into twelve, fourteen and fifteen words, and every one of those was refused for
+   the length the padding added.
    A fact that states two points in time and what was true at each - surveyed in one year and
    opened in another, planned for one date and finished at another, one figure and then a later
    figure - IS the documented change. Three subjects were refused on 17-20 Dec 2026 while carrying
