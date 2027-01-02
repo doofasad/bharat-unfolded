@@ -474,5 +474,15 @@
     "consequence_year": 1987,
     "primary_source": "National Transportation Safety Board, Aircraft Accident Report NTSB/AAR-88/05, Northwest Airlines Flight 255, https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR8805.pdf",
     "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
+  },
+  {
+    "slug": "world-trade-center-impact-dislodged-insulation-2001",
+    "subject": "World Trade Center towers collapse after aircraft impacts and fires, New York City, 11 September 2001",
+    "cause": "NIST found that the aircraft impacts severed exterior columns, damaged core columns and stripped fire insulation; the ensuing multi-floor fires weakened the structure until both towers began to collapse.",
+    "consequence": "Both towers collapsed on 11 September 2001; NIST counts 2,749 deaths in the World Trade Center disaster.",
+    "cause_year": 2001,
+    "consequence_year": 2001,
+    "primary_source": "National Institute of Standards and Technology, NIST NCSTAR 1, Final Report on the Collapse of the World Trade Center Towers (2005), Executive Summary, §§ 2.1 and 8.3.1, Table 4-1; https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/NCSTAR1.pdf; https://www.nist.gov/world-trade-center-investigation",
+    "commons_note": "Wikimedia Commons photo count, licences, and dimensions were not assessed for this fuel entry; defer that check to production."
   }
 ]
