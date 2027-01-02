@@ -100,3 +100,4 @@
 {"at": "2026-12-28T20:09:33+05:30", "episode": "12-tehri-dam", "attempt": 2, "score": 84, "verdict": "pass", "hard": [], "soft": {"model:spec": 8, "model:loop": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-28T20:11:42+05:30", "episode": "12-tehri-dam", "attempt": 3, "score": 84, "verdict": "pass", "hard": [], "soft": {"model:spec": 8, "model:loop": 8}, "model": "sarvam-105b"}
 {"at": "2026-12-28T20:24:06+05:30", "episode": "12-tehri-dam", "attempt": 4, "score": 76, "verdict": "pass", "hard": [], "soft": {"model:loop": 16, "model:spec": 8}, "model": "sarvam-105b"}
+{"at": "2027-01-02T15:03:30+05:30", "episode": "96-matrimonial-investment", "attempt": 1, "score": 76, "verdict": "pass", "hard": [], "soft": {"model:spec": 8, "model:flat": 8, "model:loop": 8}, "model": "sarvam-105b"}

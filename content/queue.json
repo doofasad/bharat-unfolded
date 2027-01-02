@@ -1059,9 +1059,11 @@
    "status": "proposed",
    "stages": {
     "proposed": "2027-01-01",
-    "written": "2027-01-02T15:03:24+05:30"
+    "written": "2027-01-02T15:03:24+05:30",
+    "reviewed": "2027-01-02T15:03:30+05:30"
    },
-   "unblocked": "the rewrite path reads the packet for a mechanism seed, so a written script is not held for having no arc"
+   "unblocked": "the rewrite path reads the packet for a mechanism seed, so a written script is not held for having no arc",
+   "approved_script_sha256": "ed2de82edeb5fe219889d4cfc483c21a955d21e31375403f1fb98485b7dc89db"
   },
   {
    "dir": "episodes/97-whatsapp-web-renting",
