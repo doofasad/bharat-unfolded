@@ -164,5 +164,9 @@
  "62-chennai-international-airport": [
   "needs at least two facts about people, labour, cost or consequence, has 1",
   "at most one fact may be a bare measurement or an administrative fact, has 4"
+ ],
+ "95-investment-group-guaranteed-returns": [
+  "needs at least 3 facts, has 1",
+  "needs at least two facts about people, labour, cost or consequence, has 1"
  ]
 }

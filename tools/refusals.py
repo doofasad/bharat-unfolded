@@ -50,7 +50,7 @@ MAX_ATTEMPTS = 3   # three tries, which is what this file's own docstring and th
 # set the gate to "title", and this file raised ValueError instead of counting the attempt, so the run
 # crashed and the real cause - no writer - was buried under a traceback.
 RETRYABLE = ("validate", "review", "writer", "title")
-SEED_GATES = ("sources", "photos", "subject_facts", "seed")
+SEED_GATES = ("sources", "photos", "subject_facts", "seed", "precheck")
 
 
 def now():

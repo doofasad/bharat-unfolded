@@ -18,7 +18,7 @@
  "arc": {},
  "facts": [
   {
-   "claim": "A code beginning with 21 forwards every incoming call to a number the caller chooses",
+   "claim": "A code beginning with 21 diverts every incoming call to a number the caller chose, so the phone no longer rings for its owner",
    "value": "21",
    "unit": "",
    "short": "",
@@ -33,7 +33,7 @@
    "src2_tier": "secondary"
   },
   {
-   "claim": "What gets forwarded is the bank's verification call, so the OTP reaches the fraudster instead",
+   "claim": "What gets forwarded is the bank's verification call, so the OTP reaches the fraudster instead of the account holder",
    "value": "",
    "unit": "",
    "short": "",
@@ -100,5 +100,10 @@
  "gate_spec_version": "2026-12-31.1",
  "written_at": "2027-01-01T10:20:00+05:30",
  "written_by": "instinct-research",
- "shape": "steps-only"
+ "shape": "steps-only",
+ "change_over_time": {
+  "before": "The phone rings and every call reaches its owner",
+  "after": "Every incoming call is diverted to a number the fraudster chose",
+  "duration": "one dialled code"
+ }
 }

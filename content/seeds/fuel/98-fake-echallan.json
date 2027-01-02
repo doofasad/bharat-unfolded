@@ -18,7 +18,7 @@
  "arc": {},
  "facts": [
   {
-   "claim": "The message threatens a challan and carries a shortened link",
+   "claim": "A message threatens people with a challan and carries a shortened link",
    "value": "",
    "unit": "",
    "short": "",
@@ -33,7 +33,7 @@
    "src2_tier": "secondary"
   },
   {
-   "claim": "A genuine transport message comes only from an authorised sender ID such as VAHAN",
+   "claim": "A genuine transport message comes only from an authorised sender ID, so anything from another sender is a risk",
    "value": "",
    "unit": "",
    "short": "",
@@ -100,5 +100,10 @@
  "gate_spec_version": "2026-12-31.1",
  "written_at": "2027-01-01T10:20:00+05:30",
  "written_by": "instinct-research",
- "shape": "steps-only"
+ "shape": "steps-only",
+ "change_over_time": {
+  "before": "A text says a challan is pending and the fine must be paid today",
+  "after": "The payment goes to a page that only looks like the transport department",
+  "duration": "minutes"
+ }
 }

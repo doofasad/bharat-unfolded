@@ -5,15 +5,15 @@
  "title_sub": "Romance to investment",
  "angle": "The marriage is the story. The investment is the transaction, and the profile is a stock photo.",
  "change_over_time": {
-  "before": "",
-  "after": "",
-  "duration": ""
+  "before": "A profile on a matrimonial site starts a marriage conversation",
+  "after": "The conversation moves to a crypto platform and the money is gone",
+  "duration": "a few weeks"
  },
  "stamp": "",
  "format": "E",
  "facts": [
   {
-   "claim": "The profiles are fake, with stolen photographs and a claim to be abroad or in the armed forces",
+   "claim": "People are courted by a fake profile with stolen photographs that claims to be abroad or in the armed forces",
    "value": "",
    "unit": "",
    "short": "",
@@ -31,7 +31,7 @@
    ]
   },
   {
-   "claim": "The trust built on the matrimonial site is turned into a crypto investment on a fraudulent trading platform",
+   "claim": "The trust built on the matrimonial site is turned into a crypto investment on a fraudulent platform, instead of the marriage the profile promised",
    "value": "",
    "unit": "",
    "short": "",

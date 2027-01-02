@@ -5,15 +5,15 @@
  "title_sub": "Call forwarding",
  "angle": "One dialled code moves every call on your phone, including the bank's OTP call, to the man who said he was delivering a parcel.",
  "change_over_time": {
-  "before": "",
-  "after": "",
-  "duration": ""
+  "before": "The phone rings and every call reaches its owner",
+  "after": "Every incoming call is diverted to a number the fraudster chose",
+  "duration": "one dialled code"
  },
  "stamp": "",
  "format": "E",
  "facts": [
   {
-   "claim": "A code beginning with 21 forwards every incoming call to a number the caller chooses",
+   "claim": "A code beginning with 21 diverts every incoming call to a number the caller chose, so the phone no longer rings for its owner",
    "value": "21",
    "unit": "",
    "short": "",
@@ -31,7 +31,7 @@
    ]
   },
   {
-   "claim": "What gets forwarded is the bank's verification call, so the OTP reaches the fraudster instead",
+   "claim": "What gets forwarded is the bank's verification call, so the OTP reaches the fraudster instead of the account holder",
    "value": "",
    "unit": "",
    "short": "",

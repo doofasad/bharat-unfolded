@@ -18,7 +18,7 @@
  "arc": {},
  "facts": [
   {
-   "claim": "The advertisement offers money for linking your WhatsApp to their platform",
+   "claim": "The advertisement offers people money for linking their WhatsApp to its platform",
    "value": "",
    "unit": "",
    "short": "",
@@ -33,7 +33,7 @@
    "src2_tier": "secondary"
   },
   {
-   "claim": "What the scan gives them is a linked device on the account, and the account is rented out as a mule",
+   "claim": "The scan gives the fraudster a linked device, and the account is rented out as a mule at the risk of arrest for its owner",
    "value": "",
    "unit": "",
    "short": "",
@@ -48,7 +48,7 @@
    "src2_tier": "secondary"
   },
   {
-   "claim": "The rented account is then used to run scams on the victim's own contacts",
+   "claim": "The rented account is then used to send scam links to people in the victim's contacts",
    "value": "",
    "unit": "",
    "short": "",
@@ -101,5 +101,10 @@
  "gate_spec_version": "2026-12-31.1",
  "written_at": "2027-01-01T10:20:00+05:30",
  "written_by": "instinct-research",
- "shape": "steps-only"
+ "shape": "steps-only",
+ "change_over_time": {
+  "before": "The advertisement offers money for letting someone link your WhatsApp",
+  "after": "The account is a mule and the fraud runs on the victim's number",
+  "duration": "hours to days"
+ }
 }
