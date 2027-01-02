@@ -222,6 +222,11 @@ jobs:
           # 79: the writer's own title or angle broke a rule. That is a script refusal, not a broken
           # pipeline, so it is retryable and the reason names the rule.
           79) echo title > "$RUNNER_TEMP/gate"; exit "$rc" ;;
+          # 1: every draft the writer produced was refused by the line rules. That is a refusal of
+          # this seed, not of the pipeline, so it must be named here - an unnamed exit reaches the
+          # record step's catch-all and leaves no record at all, which is how groq's four refused
+          # drafts on 2 Jan 2027 vanished.
+          1) echo validate > "$RUNNER_TEMP/gate"; exit "$rc" ;;
             0) ;;
             *) exit "$rc" ;;
           esac
@@ -332,7 +337,17 @@ jobs:
             stale_spec)
               printf '%s\n' "Seed built against another spec version; no attempt counted, nothing parked." >> "$GITHUB_STEP_SUMMARY"
               exit 0 ;;
-            *) printf '%s\n' "Draft infrastructure stopped at $GATE; eligible for retry" >> "$GITHUB_STEP_SUMMARY"; exit 1 ;;
+            *)
+              # An unmapped gate still counts. A refusal that leaves no record looks exactly like a
+              # run that tried nothing, and on 2 Jan 2027 that happened twice in one afternoon.
+              printf '%s\n' "Draft stopped at an unnamed gate ($GATE); counted as a writer refusal" >> "$GITHUB_STEP_SUMMARY"
+              git fetch -q origin main || true
+              git checkout origin/main -- content/refusals.json 2>/dev/null || true
+              RESULT=$(python3 tools/refusals.py record --slug "$(basename "$EP")" --gate writer --reason "Draft stopped at an unnamed gate ($GATE)") || true
+              printf '%s\n' "$RESULT" | tee -a "$GITHUB_STEP_SUMMARY"
+              if [ -f content/refusals.json ]; then git add content/refusals.json; fi
+              bash tools/persist_git.sh "refused: $EP at an unnamed gate" || true
+              exit 1 ;;
           esac
           STOP=reviewed
           if [ "$GATE" = subject_facts ]; then STOP=written; fi

@@ -40,6 +40,13 @@ slug,status_deprecated_use_queue_json,pillar,title,title_main,title_sub,angle,st
 slug,claim,value,unit,short,src1_url,src1_publisher,src1_quote,src2_url,src2_publisher,src2_quote
 ```
 Rules, all enforced by an automated gate:
+- **Write each fact as one person doing one thing, and write the facts in the order the things
+  happened.** "He messaged a matrimony profile", "She moved him to a crypto site", "He lost 11 lakh
+  when it closed". The first fact has to be short enough to be the script's opening line unchanged,
+  three to seven words. Reason: the writer may not invent an act and cannot compress a claim into
+  one - on 2 January 2027 seeds written as statements about a fraud were refused by both approved
+  writers, one for having no change, the other for a first line of twelve words with no physical act,
+  and the same facts written as acts were writable.
 - Each fact is one verifiable statement. Lead with the starting condition, what people did, and the outcome; add a figure only when it proves the change.
 - `value` is the figure exactly as it appears in the sources (`9.02`, `2020`, `2.08`). Leave it empty only for facts with no figure.
 - `unit` is the unit with a leading space (` km`, ` m`, ` kmph`, ` crore`), or empty.
