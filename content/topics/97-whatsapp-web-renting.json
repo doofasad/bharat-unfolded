@@ -5,8 +5,8 @@
  "title_sub": "Mule WhatsApp",
  "angle": "The advertisement pays for a QR scan. What it buys is your account, your contacts and your name on the messages.",
  "change_over_time": {
-  "before": "The advertisement offers money for letting someone link your WhatsApp",
-  "after": "The account is a mule and the fraud runs on the victim's number",
+  "before": "People scan a QR code for an advertisement that promises easy money",
+  "after": "The rented account is then used to send scam links to people in the victim's contacts",
   "duration": "hours to days"
  },
  "stamp": "",
@@ -72,5 +72,13 @@
   "title": "Documentary",
   "author": "AtlasAudio",
   "licence": "Pixabay Content License"
- }
+ },
+ "shape": "steps-only",
+ "steps": [
+  "An advertisement on Instagram or Facebook offers money for doing nothing: link your WhatsApp and earn.",
+  "It looks like a job. A small payment arrives, or a commission structure is explained.",
+  "You are shown a QR code and told to scan it to connect your account to their platform.",
+  "Scanning it links their device to your WhatsApp. They now read your messages and write as you.",
+  "Your account is rented out to run fraud on your own contacts, and the first complaint lands on your number."
+ ]
 }

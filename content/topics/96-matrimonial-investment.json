@@ -5,9 +5,9 @@
  "title_sub": "Romance to investment",
  "angle": "The marriage is the story. The investment is the transaction, and the profile is a stock photo.",
  "change_over_time": {
-  "before": "A profile on a matrimonial site starts a marriage conversation",
-  "after": "The conversation moves to a crypto platform and the money is gone",
-  "duration": "a few weeks"
+  "before": "In October 2025 a man messaged a profile he found on a matrimonial site",
+  "after": "The money lost came to about 11 lakh",
+  "duration": "nine months"
  },
  "stamp": "",
  "format": "E",
@@ -72,5 +72,13 @@
   "title": "Documentary",
   "author": "AtlasAudio",
   "licence": "Pixabay Content License"
- }
+ },
+ "shape": "steps-only",
+ "steps": [
+  "A profile on a matrimonial site, well dressed, working abroad or in the armed forces.",
+  "The conversation moves to WhatsApp, and the video calls have a background that never changes.",
+  "Weeks of trust, then a family emergency, or a wedding date that needs money spent.",
+  "The money is not asked for as a loan. It is an investment, or a crypto trade, that the family will share in.",
+  "The profile stops answering the day the transfers stop."
+ ]
 }

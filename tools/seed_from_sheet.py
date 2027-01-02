@@ -346,6 +346,23 @@ def main():
             ],
             "music": MUSIC,
         }
+        # The shape and the ordered steps travel with the packet, because the writer and the arc check
+        # read the packet and not the sheet. Without them a mechanism seed arrived at the writer as a
+        # plain set of facts, the arc check had nothing to recognise, and the writer refused it for
+        # having no change over time - which is what the owner's 31 Dec mechanism rule says it does not
+        # need. 2 Jan 2027: 96 was refused three times for exactly this.
+        shape = (SHAPES.get(slug) or "").strip()
+        if shape:
+            seed["shape"] = shape
+        try:
+            with open(os.path.join("content", "seeds", "fuel", slug + ".json"), encoding="utf-8") as fh:
+                record = json.load(fh)
+            if record.get("steps"):
+                seed["steps"] = record["steps"]
+            if record.get("arc"):
+                seed["arc"] = record["arc"]
+        except (OSError, ValueError):
+            pass
         os.makedirs(TOPICS, exist_ok=True)
         with open(os.path.join(TOPICS, slug + ".json"), "w", encoding="utf-8") as fh:
             json.dump(seed, fh, ensure_ascii=False, indent=1)

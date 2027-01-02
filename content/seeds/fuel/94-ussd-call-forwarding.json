@@ -103,7 +103,7 @@
  "shape": "steps-only",
  "change_over_time": {
   "before": "People are tricked into dialling a short code they were sent",
-  "after": "Dialling ##002# cancels every forwarding rule at once",
-  "duration": "hours to days"
+  "after": "The owner's phone stops ringing for the bank's call",
+  "duration": "one dialled code"
  }
 }

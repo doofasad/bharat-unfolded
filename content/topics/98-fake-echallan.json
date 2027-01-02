@@ -5,9 +5,9 @@
  "title_sub": "Traffic challan SMS",
  "angle": "A fine that has to be paid today, on a page that looks like the government's, and is not.",
  "change_over_time": {
-  "before": "A text says a challan is pending and the fine must be paid today",
-  "after": "The payment goes to a page that only looks like the transport department",
-  "duration": "minutes"
+  "before": "Fraudsters send people a text that threatens a challan and carries a shortened link",
+  "after": "Challan details are checked and paid only on the official e-Challan portal, never through a link in the message",
+  "duration": "hours to days"
  },
  "stamp": "",
  "format": "E",
@@ -72,5 +72,13 @@
   "title": "Documentary",
   "author": "AtlasAudio",
   "licence": "Pixabay Content License"
- }
+ },
+ "shape": "steps-only",
+ "steps": [
+  "An SMS says a challan is pending against your vehicle and the fine rises today.",
+  "The link looks like a government site and asks for the vehicle number, then the card or UPI details.",
+  "The payment page is a copy. It takes the money and keeps the details.",
+  "You pay a small fine, and a larger debit follows, or the details are used weeks later.",
+  "The real challan, if there was one, was never on that page."
+ ]
 }
