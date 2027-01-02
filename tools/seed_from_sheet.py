@@ -372,8 +372,17 @@ def main():
                     pass
             row = episode_state.find(episode_state.read(), 'episodes/' + slug)
             if row and row.get('status') == 'blocked':
-                episode_state.unblock('episodes/' + slug,
-                                      'it compiles again: the sheet entry behind the block is fixed')
+                # Only a block this compiler wrote is lifted here. On 2 Jan 2027 this call lifted
+                # every block on a seed that compiled, including an owner hold and a dead source, and
+                # the row came back into the intake without anyone deciding it should. A block for
+                # another reason is somebody's decision and stays until somebody lifts it.
+                if str(row.get('reason') or '').startswith('Seed cannot compile'):
+                    episode_state.unblock('episodes/' + slug,
+                                          'it compiles again: the sheet entry behind the block is fixed')
+                else:
+                    print('left %s blocked: it compiles, but its block is not about compiling (%s)'
+                          % (slug, str(row.get('reason') or '')[:60]))
+                    continue
             episode_state.stage('episodes/' + slug, 'proposed')
             refusals.clear(slug)
             print("re-proposed %s: it compiles now" % slug)
