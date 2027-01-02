@@ -13,6 +13,13 @@ filter that was kept says why removing it would cost something real.
 
 ## Changed
 
+**The reviewer's two halves, 2 January 2027.** Its hard flags were right every time it was asked: it
+caught an invented cause-and-effect line, and it caught a platform list standing in for a story. Its soft
+flags were not. It scored a script 76 with a soft flag for a missing loop on a script whose last line was
+character for character its first, and it called a middle flat on a script whose turn is a tax demand.
+Treat a hard flag as a finding and a soft flag as a smell, and check the soft flag against the script
+before acting on it. The score itself is not a measure of anything the viewer will feel.
+
 **2 January 2027, a day of refusals that were all real.** The tank had seeds and no episode came out
 of it, and the reason was never the content bar. In order: four seeds written as statements about a
 fraud - "People scan a QR code for an advertisement that promises easy money" - were refused by both
