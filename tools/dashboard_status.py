@@ -1,5 +1,6 @@
 """Export only fields the restricted dashboard needs. No credentials or source files."""
 import json
+import re
 from pathlib import Path
 from datetime import datetime
 from episode_state import STAGES, read
@@ -37,7 +38,12 @@ for _, out in records:
         if not reason:
             problems.append("%s: blocked with no reason" % out['slug'])
         elif reason.count('.') > 1 or len(reason) > 160:
-            problems.append("%s: blocked reason is not one clause (%r)" % (out['slug'], reason[:80]))
+            # A period between digits is part of a version or a figure, not the end of a clause:
+            # 2 Jan 2027, "2026-12-24.1 and the current spec is 2026-12-31.1" was read as three
+            # clauses and stopped status.json from being written at all.
+            ends = len(re.findall(r'\.(?:\s|$)', reason))
+            if ends > 1 or len(reason) > 160:
+                problems.append("%s: blocked reason is not one clause (%r)" % (out['slug'], reason[:80]))
 if problems:
     raise SystemExit("status.json not written, the queue does not satisfy the dashboard's contract:\n  "
                      + "\n  ".join(problems))

@@ -175,12 +175,30 @@ def photo_problem(directory):
     return None
 
 
+def one_clause(reason, limit=150):
+    """The one clause a blocked row keeps, safe for the dashboard's contract.
+
+    dashboard_status.py refuses a reason that holds more than one sentence end or runs past its
+    limit, and then status.json is not written at all: the row is blocked, the page is stale and the
+    run goes red. On 2 Jan 2027 two reasons carrying dotted spec versions did exactly that. Every
+    writer of a reason comes through here now, so a block cannot make the page unwritable again.
+    """
+    text = " ".join(str(reason or "").split()).strip(" .;:,")
+    if not text:
+        return "blocked"
+    parts = re.split(r"(?<=[.!?])\s+", text)
+    text = parts[0].strip(" .;:,")
+    if len(text) > limit:
+        text = text[:limit].rsplit(" ", 1)[0].strip(" .;:,")
+    return text or "blocked"
+
+
 def block(directory, reason, stage=None):
     q = read()
     e = find(q, directory)
     if not e or e['status'] == 'posted':
         raise ValueError('cannot block a missing or posted episode')
-    e.update(status='blocked', reason=' '.join(reason.split()), blocked_at=now())
+    e.update(status='blocked', reason=one_clause(reason), blocked_at=now())
     if stage in STAGES:
         e['blocked_stage'] = stage
     save(q)
