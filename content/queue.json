@@ -1002,7 +1002,7 @@
     "proposed": "2026-12-28T11:51:02+05:30"
    },
    "awaiting_title": true,
-   "reason": "seed is on gate spec 2026-12-24.1 and the current spec is 2026-12-31.1; it cannot be drafted until it is re-sourced",
+   "reason": "seed is on the previous gate spec and cannot be drafted until it is re-sourced",
    "blocked_at": "2027-01-02T10:33:56+05:30",
    "blocked_stage": "proposed"
   },
@@ -1014,7 +1014,7 @@
     "proposed": "2026-12-28T11:51:02+05:30"
    },
    "awaiting_title": true,
-   "reason": "seed is on gate spec 2026-12-24.1 and the current spec is 2026-12-31.1; it cannot be drafted until it is re-sourced",
+   "reason": "seed is on the previous gate spec and cannot be drafted until it is re-sourced",
    "blocked_at": "2027-01-02T10:34:15+05:30",
    "blocked_stage": "proposed"
   },
@@ -1036,9 +1036,10 @@
    "stages": {
     "proposed": "2027-01-01"
    },
-   "reason": "film built on branch format/screen-stage and with the owner for the format verdict; not drafting the subject twice while that is open",
+   "reason": "its film is built and with the owner for the format verdict",
    "blocked_at": "2027-01-02T10:33:56+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "shelved": "its film is built and with the owner for the format verdict"
   },
   {
    "dir": "episodes/95-investment-group-guaranteed-returns",
@@ -1066,9 +1067,10 @@
    "stages": {
     "proposed": "2027-01-01"
    },
-   "reason": "a cited RBI page (rbikehtahai.rbi.org.in/MoneyMule.html) returns 404; re-source before it can draft",
+   "reason": "a cited RBI page returns 404 and the subject needs re-sourcing",
    "blocked_at": "2027-01-02T10:33:56+05:30",
-   "blocked_stage": "proposed"
+   "blocked_stage": "proposed",
+   "shelved": "a cited RBI page returns 404 and the subject needs re-sourcing"
   },
   {
    "dir": "episodes/98-fake-echallan",
