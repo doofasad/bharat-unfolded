@@ -12,8 +12,7 @@
   "added_by": "instinct",
   "added_on": "2027-01-01",
   "change_before": "He messaged a matrimony profile",
-  "change_after": "He could not withdraw the 30,000 USDT he had sent",
-  "change_duration": "nine months"
+  "change_after": "He could not withdraw the 30,000 USDT he had sent"
  },
  "arc": {},
  "facts": [
@@ -150,8 +149,7 @@
  "shape": "steps-only",
  "change_over_time": {
   "before": "He messaged a matrimony profile",
-  "after": "He could not withdraw the 30,000 USDT he had sent",
-  "duration": "nine months"
+  "after": "He could not withdraw the 30,000 USDT he had sent"
  },
  "case": {
   "id": "bengaluru-whitefield-matrimony-crypto",

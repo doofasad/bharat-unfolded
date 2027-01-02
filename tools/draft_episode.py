@@ -226,8 +226,16 @@ beats jokes. A joke may never add a fact: everything you say must still come fro
 facts, and the whole script still has to run about 45 seconds, which is {CL.SHAPE["chars_ask"][0]} to {CL.SHAPE["chars_ask"][1]} characters: a script under that floor is refused, and every draft that came back short was refused for it.
 Keep every line between 40 and 120 characters: a caption that does not fit the frame cannot be shown,
 and a 140 character line is a paragraph, not a line of a story.
-Captions are drawn in one font that has no curly quotes, no em dash and no ellipsis character: write
-a quoted word with plain ASCII quotes or leave the quotes out.
+Captions are drawn in one font that has no curly quotes, no curly apostrophe, no em dash, no
+non-breaking hyphen and no ellipsis character: write a plain apostrophe, a plain hyphen, and a quoted
+word with plain ASCII quotes or no quotes at all. Write every number the way the source writes it,
+commas and all.
+If a fact's amount is in a unit a viewer in Chennai may not know, gloss its size in one clause the way
+a person would say it - USDT is a token meant to hold a dollar each - and never convert it into
+another currency yourself. A number nobody can feel is not a stake.
+State the stake once and the loss once: one figure may appear in two lines at most, never three.
+Do not put a question in the middle of the script that only restates what has already happened. The
+turn arrives without a speed bump in front of it.
 Every person, event and consequence in the script must be in a numbered fact. You may not add a
 friend who warned him, a market that dipped, a later that lingered or a detail that sounds right.
 Padding a script to reach the character floor with anything that is not in the facts is a refusal,
@@ -905,6 +913,14 @@ def documented_change(seed):
     """
     problem, arc = gate_spec.arc_problem(seed)
     if not arc:
+        # A seed that declares itself a mechanism has no before and after to derive, and the owner's
+        # 31 Dec rule says it does not need one. On 2 Jan 2027 a six-act mechanism seed passed every
+        # gate, wrote its script, and was then blocked at subject_facts because this function reported
+        # no arc - the same shape of fault as the mechanism branch that could never fire.
+        step_problem, mech = gate_spec.steps_problem(seed)
+        if not step_problem and mech and mech.get("steps"):
+            return "mechanism: %d ordered steps, from %r to %r" % (
+                len(mech["steps"]), mech["steps"][0], mech["steps"][-1])
         print("no arc in the seed: %s" % problem, file=sys.stderr)
         return ""
     return "%s (%s) then %s (%s): %s" % (arc["before"], arc["before_year"], arc["after"],
@@ -1689,6 +1705,13 @@ def main():
         print("angle: %s" % LAST_TITLE.get("angle", ""), file=sys.stderr)
         raise SystemExit(79)
     if LAST_TITLE.get("title"):
+        # The gate reads the title and the angle through _ascii, which normalises a curly quote, a curly
+        # apostrophe or an em dash instead of refusing it. What is written must be the text the gate
+        # actually read, or a curly apostrophe the gate forgave ends up in a caption font that cannot
+        # draw it. 2 Jan 2027: the angle shipped to title.json with "fraudster\u2019s".
+        _fixed_title, _ = title_gate._ascii(LAST_TITLE["title"])
+        _fixed_angle, _ = title_gate._ascii(LAST_TITLE["angle"])
+        LAST_TITLE.update({"title": _fixed_title, "angle": _fixed_angle})
         write_json(os.path.join(folder, "title.json"), {
             "title": LAST_TITLE["title"], "angle": LAST_TITLE["angle"],
             "suffix": TITLE_SUFFIX, "by": "writer", "spec_version": gate_spec.version(),
