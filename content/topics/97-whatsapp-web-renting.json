@@ -19,50 +19,50 @@
    "short": "",
    "sources": [
     {
-     "url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/WhatsApp%20Web%20Account.pdf",
-     "publisher": "Ministry of Home Affairs (I4C)",
-     "quote": "earn cash automatically"
+     "url": "https://the420.in/i4c-warning-whatsapp-mule-account-scam-meta-ads-qr-linking/",
+     "publisher": "The420",
+     "quote": "lured by promises of high commissions and passive income, and are instructed to connect their WhatsApp accounts through QR codes"
     },
     {
-     "url": "https://www.theweek.in/news/sci-tech/2025/11/26/dont-scan-that-code-how-scammers-take-over-your-whatsapp-for-fraud.html",
-     "publisher": "The Week",
-     "quote": "promise easy income"
+     "url": "https://www.news18.com/explainers/call-forwarding-qr-codes-whatsapp-rentals-how-cyber-fraudsters-are-using-new-tactics-shil-ws-l-9824846.html",
+     "publisher": "News18",
+     "quote": "victims are asked to scan a QR code or link a device, which allows the fraudster to access the WhatsApp account remotely"
     }
    ]
   },
   {
-   "claim": "What the scan gives them is a linked device, and the account is rented out as a mule",
+   "claim": "What the scan gives them is a linked device on the account, and the account is rented out as a mule",
    "value": "",
    "unit": "",
    "short": "",
    "sources": [
     {
-     "url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/WhatsApp%20Web%20Account.pdf",
-     "publisher": "Ministry of Home Affairs (I4C)",
-     "quote": "effectively being rented out as “mule WhatsApp accounts”"
+     "url": "https://www.theweek.in/news/sci-tech/2025/11/26/dont-scan-that-code-how-scammers-take-over-your-whatsapp-for-fraud.html",
+     "publisher": "The Week",
+     "quote": "such accounts are effectively being rented out as mule WhatsApp accounts which may subsequently be used for illegal activities such as fraud"
     },
     {
-     "url": "https://rbikehtahai.rbi.org.in/MoneyMule.html",
-     "publisher": "Reserve Bank of India (Kehta Hai)",
-     "quote": "Acting as a money mule is a crime"
+     "url": "https://the420.in/i4c-warning-whatsapp-mule-account-scam-meta-ads-qr-linking/",
+     "publisher": "The420",
+     "quote": "the scammer system gains linked-device access to the victim"
     }
    ]
   },
   {
-   "claim": "The check is the Linked Devices list, where a stranger's session is visible",
+   "claim": "The rented account is then used to run scams on the victim's own contacts",
    "value": "",
    "unit": "",
    "short": "",
    "sources": [
     {
-     "url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/WhatsApp%20Web%20Account.pdf",
-     "publisher": "Ministry of Home Affairs (I4C)",
-     "quote": "Periodically check for suspicious devices linked to your WhatsApp"
-    },
-    {
      "url": "https://www.theweek.in/news/sci-tech/2025/11/26/dont-scan-that-code-how-scammers-take-over-your-whatsapp-for-fraud.html",
      "publisher": "The Week",
-     "quote": "check the “Linked Devices” section inside WhatsApp regularly"
+     "quote": "the account is used to circulate fraudulent links, approach contacts for money and lure fresh victims into the same scam"
+    },
+    {
+     "url": "https://www.news18.com/explainers/call-forwarding-qr-codes-whatsapp-rentals-how-cyber-fraudsters-are-using-new-tactics-shil-ws-l-9824846.html",
+     "publisher": "News18",
+     "quote": "used to send phishing messages, scam links, or impersonation requests to contacts and beyond"
     }
    ]
   }
