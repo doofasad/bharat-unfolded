@@ -36,6 +36,22 @@ import licence_policy as LP         # noqa: E402  the one licence policy
 # An illustration never counts: it is a drawing of the subject, not the subject.
 MIN_VISUALS = 5
 
+# The audit the owner asked for on 31 Dec 2026 changed the bar for one shape only: an explainer is
+# drawn, not photographed, so its bar is zero photographs and the drawing carries the frame. A history
+# is still built from five. What this costs, stated plainly: on an explainer with no photograph the
+# licence gate has nothing to inspect, so the episode carries no licence risk and no photograph either.
+# That is acceptable only because the frame gate and the motion check hold the drawn beats instead.
+EXPLAINER_SHAPE = "mechanism"
+
+
+def visuals_needed(shape=None):
+    """How many real visuals the bar asks for, by the shape of the seed.
+
+    A mechanism explainer is drawn, so photography is optional support and its absence is not a
+    blocker. Anything else, including a history and an unknown shape, keeps the five-visual bar.
+    """
+    return 0 if str(shape or "").strip() == EXPLAINER_SHAPE else MIN_VISUALS
+
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 PHOTO_OK = re.compile(r"\.(jpe?g|png)$", re.I)
 VIDEO_OK = re.compile(r"\.(webm|ogv|mp4)$", re.I)
@@ -264,7 +280,9 @@ def real_visuals(assets):
     return len(assets.get("photos") or []) + len(assets.get("videos") or [])
 
 
-def bar_met(assets, need=MIN_VISUALS):
+def bar_met(assets, need=None, shape=None):
+    if need is None:
+        need = visuals_needed(shape)
     return real_visuals(assets) >= need
 
 
@@ -278,11 +296,18 @@ def selftest():
     drawn = {"photos": [1, 2, 3], "videos": [], "illustrations": [1, 2, 3]}
     assert not bar_met(drawn), "illustrations must never count toward the bar"
     assert real_visuals(mixed) == 5, "clips and photographs count together"
+    assert visuals_needed("mechanism") == 0, "an explainer is drawn, so its bar is zero"
+    assert visuals_needed(None) == MIN_VISUALS, "an unknown shape keeps the five bar"
+    assert visuals_needed("history") == MIN_VISUALS, "a history keeps the five bar"
+    assert bar_met({"photos": [], "videos": [], "illustrations": []}, shape="mechanism"), \
+        "an explainer with no photograph meets its own bar"
+    assert not bar_met({"photos": [], "videos": [], "illustrations": []}), \
+        "an empty history does not meet the five bar"
     print("media bar selftest: %d real visuals are the bar, clips count, illustrations never do"
           % MIN_VISUALS)
 
 
-def harvest(art, terms, slug_stem, need=MIN_VISUALS, config=None, log=print):
+def harvest(art, terms, slug_stem, need=None, config=None, log=print, shape=None):
     """({videos, photos, illustrations}, trail) in the owner's priority order, cheaply.
 
     One search for the subject, one for the event terms, and the files the article already carries,
@@ -292,6 +317,8 @@ def harvest(art, terms, slug_stem, need=MIN_VISUALS, config=None, log=print):
     the cost of a dead candidate is visible in the log.
     """
     floor = int((config or {}).get("min_short_side") or 0)
+    if need is None:
+        need = visuals_needed(shape)
     if floor:
         CA.MIN_SHORT_SIDE = floor
     calls = {"n": 0}

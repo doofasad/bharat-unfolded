@@ -76,7 +76,8 @@
    "loksabha.nic.in",
    "rajyasabha.nic.in"
   ],
-  "primary_hosts_note": "A host matches a primary class when it equals an entry or ends with '.' + entry. The list is extended by the pipeline side only, in the same commit as the spec version bump. An institutional record on a host outside this list is stated as a primary and refused, which is the safe way round."
+  "primary_hosts_note": "A host matches a primary class when it equals an entry or ends with '.' + entry. The list is extended by the pipeline side only, in the same commit as the spec version bump. An institutional record on a host outside this list is stated as a primary and refused, which is the safe way round.",
+  "path_a_asymmetry": "On Path A the primary must carry the claim and the secondary need only name the subject; Path B is the only path where both sources carry the claim. The asymmetry is deliberate, and tightening it was considered on 2 January 2027 and left alone because it would refuse more sourced seeds than it would catch unsourced ones."
  },
  "change": {
   "year_gap_minimum_years": 0,
