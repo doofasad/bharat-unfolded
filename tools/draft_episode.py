@@ -136,7 +136,10 @@ at arriving by line 3. Nothing warms the viewer up - no "imagine", no "did you k
 is". The act is small, concrete and visible (sits, fasts, walks, digs, lifts, signs, refuses to move);
 the line does not explain it and does not state the theme. It is not a greeting, not a question about
 what the viewer knows, and not the title said again. The viewer sees a person do one small thing and
-stays to find out what it cost. Forbidden in line 1: the longest, the biggest, the first, the cheapest, and the words
+stays to find out what it cost. Add nothing to the act: no hope, no wish, no purpose, no place and no
+second clause. "He messaged a matrimony profile" is line 1. "He messaged a matrimony profile, hoping
+for a match" is nine words, carries a motive no fact gives, and is refused - on 2 January 2027 the
+writer added a hope or a purpose to that same five-word act in eight drafts out of nine. Forbidden in line 1: the longest, the biggest, the first, the cheapest, and the words
 miracle, challenge and wonder; a date; a place name as the subject of the sentence. The last spoken
 line returns to the opening beat and stops there (E6): no closing question, no "follow for more", no
 summary.
@@ -1423,7 +1426,11 @@ def build_scenes(seed, lines, photo_dir=None):
     sizes = _photo_sizes(photos, photo_dir)
     q_pos = _question_position(lines, keep)  # the beat the ten second cut opens on
     for pos, i in enumerate(keep):
-        photo = photos[i % len(photos)]
+        # A seed may carry no photographs at all: the explainer shape is drawn, and the owner's rule
+        # is that photography is optional support for it. On 2 Jan 2027 a script that had passed every
+        # gate crashed here on `i % len(photos)` with no photograph in the seed, and the run reported
+        # the crash as a refusal at validate. A scene with no photograph is a card, not an error.
+        photo = photos[i % len(photos)] if photos else None
         # The photograph follows the line. A round-robin puts the powerhouse under "he sat by the
         # river", which is a true picture in the wrong place and reads as a false one. Where a
         # photograph's own description carries the line's key noun, that photograph is used.
@@ -1453,13 +1460,15 @@ def build_scenes(seed, lines, photo_dir=None):
         kb = KB[i % len(KB)]
         # a sub-1080 frame is not pushed in: the upscale shows, and the owner asked for a slower move
         # or a hold on those rather than a soft frame drifting across the screen
-        if 0 < sizes.get(photo["file"], 0) < HOOK_MIN_SHORT_SIDE:
+        if photo and 0 < sizes.get(photo["file"], 0) < HOOK_MIN_SHORT_SIDE:
             kb = {"z0": 1.0, "z1": 1.0 + (float(kb.get("z1", 1.12)) - 1.0) * 0.35,
                   "fx": kb.get("fx", 0.5), "fy": kb.get("fy", 0.5),
                   "tx": kb.get("tx", 0.5), "ty": kb.get("ty", 0.5)}
-        scene = {"photo": photo["file"], "kb": kb, "dim": seed.get("dim", 45), "credit": credit(photo)}
-        if photo.get("crop"):
-            scene["crop"] = photo["crop"]
+        scene = {"kb": kb, "dim": seed.get("dim", 45)}
+        if photo:
+            scene.update({"photo": photo["file"], "credit": credit(photo)})
+            if photo.get("crop"):
+                scene["crop"] = photo["crop"]
         overlay = overlays.get(str(i))
         if overlay is None and pos == 0:
             overlay = {"type": "title", "main": seed["title_main"], "sub": seed.get("title_sub", "")}
