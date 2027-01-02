@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "slug": "96-matrimonial-investment",
+      "title": "The profile that wants to marry you and then wants your money invested",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2027-01-01",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "A fact rests on fewer than two publishers",
+      "blocked_stage": "reviewed"
+    },
+    {
       "slug": "70-costa-concordia-disaster",
       "title": "Costa Concordia disaster",
       "status": "blocked",
@@ -61,19 +76,6 @@
     {
       "slug": "94-ussd-call-forwarding",
       "title": "A delivery call and a short code: how your OTPs end up on his phone",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2027-01-01",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "96-matrimonial-investment",
-      "title": "The profile that wants to marry you and then wants your money invested",
       "status": "proposed",
       "stages": {
         "proposed": "2027-01-01",
