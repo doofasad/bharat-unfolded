@@ -1,21 +1,6 @@
 {
   "episodes": [
     {
-      "slug": "96-matrimonial-investment",
-      "title": "The profile that wants to marry you and then wants your money invested",
-      "status": "blocked",
-      "stages": {
-        "proposed": "2027-01-01",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      },
-      "reason": "Seed cannot pass the gates: fewer than two facts about people, or more than one bare measurement",
-      "blocked_stage": "reviewed"
-    },
-    {
       "slug": "94-ussd-call-forwarding",
       "title": "A delivery call and a short code: how your OTPs end up on his phone",
       "status": "blocked",
@@ -86,6 +71,19 @@
         "voiced": null,
         "built": null,
         "posted": "2027-01-01T17:56:04+05:30"
+      }
+    },
+    {
+      "slug": "96-matrimonial-investment",
+      "title": "The matrimony match who sent him to a fake crypto site",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2027-01-01",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
       }
     },
     {
@@ -710,8 +708,8 @@
   ],
   "sarvam_credits": {
     "balance_left": 61.31,
-    "daily_burn": 2.78,
-    "days_left": 22.1,
+    "daily_burn": 1.73,
+    "days_left": 35.4,
     "as_of": "2026-12-10T16:27:00+05:30"
   }
 }
