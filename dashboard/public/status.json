@@ -1,8 +1,8 @@
 {
   "episodes": [
     {
-      "slug": "96-matrimonial-investment",
-      "title": "The profile that wants to marry you and then wants your money invested",
+      "slug": "94-ussd-call-forwarding",
+      "title": "A delivery call and a short code: how your OTPs end up on his phone",
       "status": "blocked",
       "stages": {
         "proposed": "2027-01-01",
@@ -12,8 +12,8 @@
         "built": null,
         "posted": null
       },
-      "reason": "A fact rests on fewer than two publishers",
-      "blocked_stage": "reviewed"
+      "reason": "its film is built and with the owner for the format verdict",
+      "blocked_stage": "proposed"
     },
     {
       "slug": "70-costa-concordia-disaster",
@@ -74,8 +74,8 @@
       }
     },
     {
-      "slug": "94-ussd-call-forwarding",
-      "title": "A delivery call and a short code: how your OTPs end up on his phone",
+      "slug": "96-matrimonial-investment",
+      "title": "The profile that wants to marry you and then wants your money invested",
       "status": "proposed",
       "stages": {
         "proposed": "2027-01-01",
