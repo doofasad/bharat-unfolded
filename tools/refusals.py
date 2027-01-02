@@ -95,7 +95,15 @@ def record(slug, gate, reason, root=None):
     """Count one refusal. Returns {attempts, parked, max, slug, seed_sha}."""
     slug = slug_of(slug)
     if gate not in RETRYABLE and gate not in SEED_GATES:
-        raise ValueError("%r is not a refusal this file counts" % gate)
+        # An unknown gate name used to raise, and the raise landed inside a `set -e` workflow step:
+        # the run went red, the refusal was never counted, and the reason was buried under a
+        # traceback. That happened twice on 2 Jan 2027, first with 'precheck' and then with
+        # 'gemini_quota'. A ledger that refuses to record what the pipeline tells it is worse than
+        # one that records an unfamiliar name, so an unknown gate is counted as retryable and named
+        # in the log for whoever adds the next gate.
+        print("refusals: %r is not a gate this file knows; counting it as retryable" % gate,
+              file=sys.stderr)
+        gate = str(gate or "unknown")
     sha = seed_sha(slug, root)
     state = _load(root)
     row = state.get(slug) or {}
