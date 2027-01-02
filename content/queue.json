@@ -1059,7 +1059,7 @@
    "status": "proposed",
    "stages": {
     "proposed": "2027-01-01",
-    "written": "2027-01-02T14:51:04+05:30"
+    "written": "2027-01-02T14:58:31+05:30"
    },
    "unblocked": "the change-over-time check now knows a mechanism seed needs no arc; the duration the writer read was my arithmetic and is gone"
   },
