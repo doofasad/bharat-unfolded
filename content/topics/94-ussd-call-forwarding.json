@@ -31,20 +31,20 @@
    ]
   },
   {
-   "claim": "What gets forwarded is the bank's OTP call and the WhatsApp or Telegram login code",
+   "claim": "What gets forwarded is the bank's verification call, so the OTP reaches the fraudster instead",
    "value": "",
    "unit": "",
    "short": "",
    "sources": [
     {
-     "url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/Advisory-USSD%20based%20account%20takeover-TAU_ADV_007%20%281%29.pdf",
-     "publisher": "Ministry of Home Affairs (I4C)",
-     "quote": "calls from banks, payment OTP verifications, or authentication codes of WhatsApp / Telegram etc automatically redirecting"
+     "url": "https://www.thehindu.com/news/cities/chennai/tn-police-warn-public-about-new-cyber-scam-involving-ussd-codes/article70418996.ece",
+     "publisher": "The Hindu",
+     "quote": "all incoming calls, including bank verification calls, OTP confirmations, and authentication calls from WhatsApp or Telegram, are automatically diverted to the fraudster"
     },
     {
-     "url": "https://www.moneycontrol.com/technology/national-cybercrime-unit-warns-users-about-ussd-call-forwarding-scam-targeting-bank-accounts-article-13747763.html",
-     "publisher": "Moneycontrol",
-     "quote": "incoming calls from banks, OTP verification systems, and authentication calls from apps such as WhatsApp or Telegram are redirected directly to the scammer"
+     "url": "https://indianexpress.com/article/cities/pune/otp-thefts-privacy-breaches-cyber-police-advisory-call-forwarding-scams-10332463/",
+     "publisher": "The Indian Express",
+     "quote": "OTPs, verification calls, and other confidential calls meant for the citizen"
     }
    ]
   },
