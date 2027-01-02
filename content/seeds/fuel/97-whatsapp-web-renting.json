@@ -7,7 +7,7 @@
   "title": "Rent your WhatsApp and the fraud runs on your number | Bharat Unfolded #Shorts",
   "title_main": "WhatsApp account renting",
   "title_sub": "Mule WhatsApp",
-  "angle": "The advertisement pays for a QR scan. What it buys is your account, your contacts and your name on the messages.",
+  "angle": "The advertisement pays for a QR scan, and what it buys is your account and your name on the messages.",
   "stamp": "",
   "added_by": "instinct",
   "added_on": "2027-01-01",
@@ -106,5 +106,16 @@
   "before": "People scan a QR code for an advertisement that promises easy money",
   "after": "The rented account is then used to send scam links to people in the victim's contacts",
   "duration": "hours to days"
+ },
+ "case": {
+  "id": "whatsapp-qr-account-rental",
+  "kind": "advisory",
+  "identifiers": "a QR code that links the fraudster's device to the victim's WhatsApp, the account then rented out as a mule; I4C and cyber police advisories, November 2025",
+  "publishers": [
+   "https://the420.in/i4c-warning-whatsapp-mule-account-scam-meta-ads-qr-linking/",
+   "https://www.news18.com/explainers/call-forwarding-qr-codes-whatsapp-rentals-how-cyber-fraudsters-are-using-new-tactics-shil-ws-l-9824846.html",
+   "https://www.theweek.in/news/sci-tech/2025/11/26/dont-scan-that-code-how-scammers-take-over-your-whatsapp-for-fraud.html"
+  ],
+  "note": "an advisory subject, not one incident: every publisher here reports the same QR device-linking mechanism and the same mule-account warning"
  }
 }

@@ -80,5 +80,15 @@
   "The payment page is a copy. It takes the money and keeps the details.",
   "You pay a small fine, and a larger debit follows, or the details are used weeks later.",
   "The real challan, if there was one, was never on that page."
- ]
+ ],
+ "case": {
+  "id": "fake-echallan-sms-morth",
+  "kind": "advisory",
+  "identifiers": "a text claiming a pending traffic challan with a shortened link, leading to a fake e-Challan portal; the transport ministry's warning to motorists, 2026",
+  "publishers": [
+   "https://www.cnbctv18.com/auto/fake-traffic-challan-sms-alert-govt-tells-motorists-not-to-click-suspicious-links-20063012.htm",
+   "https://www.zeebiz.com/india/news-fake-e-challan-sms-alert-morth-warns-motorists-against-fraudulent-payment-links-heres-how-to-stay-safe-407902"
+  ],
+  "note": "an advisory subject, not one incident: both publishers report the same ministry warning about the same fake portal"
+ }
 }

@@ -13,6 +13,18 @@ filter that was kept says why removing it would cost something real.
 
 ## Changed
 
+**2 January 2027, the day nothing shipped and the supply got better.** No episode went out. The owner
+had the nine-line script in the app and did not answer, so the slot passed. Read the tank instead of the
+day: four seeds sit in it passing every clause - 96 matrimonial investment, 97 WhatsApp account rental,
+98 fake e-challan, 99 the thumb copied off a land deed - and three ranked subjects sit behind them in
+content/analytics/next-three.json with their demand signal and their case. That is a better supply
+position than the channel has had all week, and it is the thing to check first tomorrow rather than
+today's silence.
+
+Two of the four were failing a clause they had never been read against until today: 97 and 98 carried no
+case statement, and 97's angle was two sentences. Both now state the advisory they are about, because an
+advisory subject's case is the advisory and every publisher on it must be reporting that advisory.
+
 **The reviewer's two halves, 2 January 2027.** Its hard flags were right every time it was asked: it
 caught an invented cause-and-effect line, and it caught a platform list standing in for a story. Its soft
 flags were not. It scored a script 76 with a soft flag for a missing loop on a script whose last line was
