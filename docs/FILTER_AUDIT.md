@@ -13,6 +13,14 @@ filter that was kept says why removing it would cost something real.
 
 ## Changed
 
+**The ending beat.** Was: a seed could enter the tank with no countermeasure, and `fuel_seed_check`
+said so in a note. Now, from 2 January 2027: a seed added on or after that date with no sourced
+countermeasure is refused (`ENDING_FROM` in `tools/fuel_seed_check.py`). The seventeen seeds already in
+the tank keep the note, because they were written under the older rule and refusing them now would empty
+it. Main's ruling, 2 January 2027: grandfathering the old ones is fair, letting new ones in without an
+ending is not. The reason behind it is the owner's of 31 December 2026, that every episode ends on one
+sourced action rather than a list of hotlines.
+
 **The arc rule.** Was: a seed must document a dated change, before and after, or it is not a seed.
 Now: `gate_spec.steps_problem` accepts a seed with two or more ordered steps, three or more facts and
 two sources on every fact, with no arc at all. Spec 2026-12-31.1. Reason: the channel explains how a
@@ -24,13 +32,17 @@ that states a fact without a source still refuses the seed.
 enforced by `fuel_media.MIN_VISUALS`, `bar_met()` and `fuel_media.harvest(need=...)`, with illustrations
 never counting. Now, for the explainer shape: every beat has to be drawable and every factual claim on
 screen has to have a source; real photography is optional support and its absence is not a blocker. The
-bar stays as it is for a history episode that is built from photographs. Reason: five licensed
+bar stays at five for a history episode that is built from photographs. Reason: five licensed
 photographs of the actual subject was the right bar for a documentary about a dam and is the wrong bar
-for how a payment moves. Consequence for the code: `need_assets` becomes shape-aware rather than a
-single number, and the seed's `steps` is what selects the shape. That code change is not in yet, and it
-is not blocking anything today: the fuel path is parked by the owner's word, and the researcher writes
-seeds straight into the tank, so nothing runs `fuel_media` against an explainer seed. It lands with the
-fuel path when that path resumes, rather than as half-plumbing now.
+for how a payment moves. **The code is in, 2 January 2027:** `fuel_media.visuals_needed(shape)` returns
+zero for the explainer shape and five for anything else, `bar_met()` and `harvest()` both take `shape`,
+and the selftest in `fuel_media` proves the three cases. The shape is read from the seed's `steps`.
+What it costs, stated plainly: on an explainer with no photograph the licence gate has nothing to
+inspect, so the episode carries no licence risk and no photograph either. That is acceptable only
+because the frame gate and the motion check hold the drawn beats instead, and those two are kept and
+unmoved below. This change rests on the owner's audit mandate of 31 December 2026 rather than a separate
+quote from him on the media bar; his own words of 29 December 2026 ("5 photos or instead animated clips
+or videos") still govern a history.
 
 **The shelf.** Was: `shelf_when_empty: true`, with encyclopaedia articles about places as the fallback,
 which returned zero seeds six times. Now: the dated-change shelf the researcher uses, PIB and ministry

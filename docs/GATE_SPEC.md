@@ -20,6 +20,10 @@ A fact passes when **either** path holds.
 - The secondary must be live, independent of the primary, and carry the fact's subject anchor. It does
   not have to repeat the figure. This is the whole point of the path: an archive or a paper often holds
   the detail while the summaries around it do not repeat it.
+- The asymmetry is deliberate, and a reader should not assume otherwise: on Path A the primary must
+  carry the claim and the secondary need only name the subject. Path B is the only path where both
+  sources must carry the claim. Tightening Path A was considered on 2 January 2027 and left alone,
+  because it would refuse more sourced seeds than it would catch unsourced ones.
 
 **Path B: two independent secondary publishers.**
 - Each must corroborate the fact on its live page, by quote or figure.

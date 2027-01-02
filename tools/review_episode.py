@@ -31,7 +31,7 @@ pipeline, imagery and rights.
 
 Score: 100 minus the style deductions below, floored at 0. Pass at 60 or more, and only with
 no hard flag: an unsupported claim or a changed meaning holds the episode whatever it scores. Since
-26 Dec 2026 the score is a record, not a gate: only a fact with no source, an image licence failure or
+15 Dec 2026 the score is a record, not a gate: only a fact with no source, an image licence failure or
 a banned image stops a script.
 A script that says a tunnel was "completed" on the date it was inaugurated, or that carries a
 premise the seed never gave, is held.
@@ -70,7 +70,10 @@ FUNCTION_WORDS = {
     "is", "was", "were", "are", "which", "that", "as", "into", "under", "above", "between",
 }
 MAGNITUDE = ("सौ", "हज़ार", "हजार", "लाख", "करोड़", "अरब")
-# Owner's decision, 26 Dec 2026: exactly three things stop a script - a fact with no source behind
+# Owner's decision, 15 Dec 2026: he asked for the video to complete and post, and the review gate's
+# style and nitpick checks were removed at his request - that is when the style bar stopped gating,
+# not a later pipeline choice. The earlier line of 10 Dec 2026, "not strict 100% but 80% is fine", is
+# superseded by it. Exactly three things stop a script now - a fact with no source behind
 # it, an image licence failure, a banned image. The first is all that these four flag kinds test: a
 # number with no fact behind it, a magnitude said in words with no figure, a claim the facts do not
 # carry, and a fact whose meaning the line changed. The other two are the media gates in the render
