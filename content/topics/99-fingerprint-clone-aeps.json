@@ -1,0 +1,196 @@
+{
+ "slug": "99-fingerprint-clone-aeps",
+ "title": "The thumb copied off a land deed that drained bank accounts",
+ "title_main": "Fingerprint cloning",
+ "title_sub": "A thumb off a public deed",
+ "angle": "One thumb taken off a public land deed was copied in polymer and used to drain 35 lakh rupees from bank accounts.",
+ "change_over_time": {
+  "before": "His thumb went onto a sale deed",
+  "after": "A copy of that thumb took 35 lakh rupees out of bank accounts",
+  "duration": ""
+ },
+ "stamp": "",
+ "format": "E",
+ "gate_spec_version": "2026-12-31.1",
+ "title_authoritative": false,
+ "angle_authoritative": false,
+ "arc": {},
+ "facts": [
+  {
+   "claim": "His thumb went onto a sale deed",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "sources": [
+    {
+     "url": "https://timesofindia.indiatimes.com/city/agra/when-thumbprints-arent-safe-scamsters-clone-fingerprints-from-tehsil-records-to-siphon-bank-funds/articleshow/128219392.cms",
+     "publisher": "The Times of India",
+     "quote": "extracted Aadhaar numbers and scanned thumb impressions",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.bhaskar.com/local/uttar-pradesh/aligarh/news/aligarh-cyber-crime-police-arrest-mastermind-fingerprint-clone-scam-137176143.html",
+     "publisher": "Dainik Bhaskar",
+     "quote": "पीड़ित ने भी उस समय बैनामा कराया था",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "The registry website had the deed, thumb and all",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "sources": [
+    {
+     "url": "https://timesofindia.indiatimes.com/city/agra/when-thumbprints-arent-safe-scamsters-clone-fingerprints-from-tehsil-records-to-siphon-bank-funds/articleshow/128219392.cms",
+     "publisher": "The Times of India",
+     "quote": "exploited documents available on the stamp and registration department website",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.bhaskar.com/local/uttar-pradesh/aligarh/news/aligarh-cyber-crime-police-arrest-mastermind-fingerprint-clone-scam-137176143.html",
+     "publisher": "Dainik Bhaskar",
+     "quote": "स्टांप एवं रजिस्ट्रेशन विभाग की वेबसाइट से अपराधी तहसीलों में दर्ज बैनामों के दस्तावेज डाउनलोड कर आधार नंबर और अंगूठे की निशानी निकालते थे",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "He bought a 14,000 rupee machine to mould thumbs",
+   "value": "14000",
+   "unit": "rupees",
+   "short": "",
+   "event_year": 2026,
+   "sources": [
+    {
+     "url": "https://www.bhaskar.com/local/uttar-pradesh/aligarh/news/aligarh-cyber-crime-police-arrest-mastermind-fingerprint-clone-scam-137176143.html",
+     "publisher": "Dainik Bhaskar",
+     "quote": "एक निजी कंपनी से करीब 14 हजार रुपए में ऑनलाइन रबर स्टांप/फिंगरप्रिंट बनाने वाली मशीन खरीदी",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.etvbharat.com/hi/state/cyber-crime-aeps-fingerprint-cloning-fraud-arrest-in-aligarh-uttar-pradesh-news-ups26021100466",
+     "publisher": "ETV Bharat",
+     "quote": "वह ऑनलाइन रबर स्टाम्प बनाने वाली मशीन खरीदकर पॉलिमर क्यूरिन केमिकल की मदद से नकली अंगूठे तैयार करता था",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "He pressed the copy onto a biometric machine",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "sources": [
+    {
+     "url": "https://timesofindia.indiatimes.com/city/agra/when-thumbprints-arent-safe-scamsters-clone-fingerprints-from-tehsil-records-to-siphon-bank-funds/articleshow/128219392.cms",
+     "publisher": "The Times of India",
+     "quote": "authenticated transactions on biometric devices",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.bhaskar.com/local/uttar-pradesh/aligarh/news/aligarh-cyber-crime-police-arrest-mastermind-fingerprint-clone-scam-137176143.html",
+     "publisher": "Dainik Bhaskar",
+     "quote": "बायोमेट्रिक मशीन में नकली अंगूठा लगाकर",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "The money moved into his own wallet",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "sources": [
+    {
+     "url": "https://timesofindia.indiatimes.com/city/agra/when-thumbprints-arent-safe-scamsters-clone-fingerprints-from-tehsil-records-to-siphon-bank-funds/articleshow/128219392.cms",
+     "publisher": "The Times of India",
+     "quote": "transferred funds from victims' bank accounts into his banking correspondent (BC) wallet using Aadhaar Enabled Payment System (AEPS) applications",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.bhaskar.com/local/uttar-pradesh/aligarh/news/aligarh-cyber-crime-police-arrest-mastermind-fingerprint-clone-scam-137176143.html",
+     "publisher": "Dainik Bhaskar",
+     "quote": "AEPS एप के जरिए पीड़ित के खाते से रकम अपने BC वॉलेट में ट्रांसफर कर जनसेवा केंद्रों से कैश करा लेता था",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "The cash came out at a service centre in another district",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "event_year": 2026,
+   "sources": [
+    {
+     "url": "https://timesofindia.indiatimes.com/city/agra/when-thumbprints-arent-safe-scamsters-clone-fingerprints-from-tehsil-records-to-siphon-bank-funds/articleshow/128219392.cms",
+     "publisher": "The Times of India",
+     "quote": "The money was later withdrawn in cash from public service centres",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.bhaskar.com/local/uttar-pradesh/aligarh/news/aligarh-cyber-crime-police-arrest-mastermind-fingerprint-clone-scam-137176143.html",
+     "publisher": "Dainik Bhaskar",
+     "quote": "पीड़ित का खाता अलीगढ़ के केनरा बैंक में था, जबकि निकासी फतेहपुर से की गई",
+     "tier": "secondary"
+    }
+   ]
+  },
+  {
+   "claim": "He took 35 lakh rupees from people he never met",
+   "value": "3500000",
+   "unit": "rupees",
+   "short": "",
+   "event_year": 2026,
+   "sources": [
+    {
+     "url": "https://timesofindia.indiatimes.com/city/agra/when-thumbprints-arent-safe-scamsters-clone-fingerprints-from-tehsil-records-to-siphon-bank-funds/articleshow/128219392.cms",
+     "publisher": "The Times of India",
+     "quote": "fraudulently withdrawn nearly Rs 35 lakh from multiple victims",
+     "tier": "secondary"
+    },
+    {
+     "url": "https://www.etvbharat.com/hi/state/cyber-crime-aeps-fingerprint-cloning-fraud-arrest-in-aligarh-uttar-pradesh-news-ups26021100466",
+     "publisher": "ETV Bharat",
+     "quote": "अभियुक्त अब-तक अलग-अलग पीड़ितों के खातों से करीब 35 लाख रुपये की ठगी कर चुका है",
+     "tier": "secondary"
+    }
+   ]
+  }
+ ],
+ "mechanism": {},
+ "photos": [],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ },
+ "steps": [
+  "His thumb goes onto a sale deed",
+  "The registry website puts the deed online, thumb and all",
+  "He downloads the deed and lifts the thumb",
+  "He moulds a copy in polymer on a 14,000 rupee machine",
+  "The copy passes a biometric machine",
+  "The money moves into his own wallet",
+  "The cash comes out at a service centre in another district"
+ ],
+ "shape": "steps-only",
+ "case": {
+  "id": "aligarh-fingerprint-clone-aeps",
+  "city": "Aligarh",
+  "window": "1 September 2022 to 11 February 2026",
+  "identifiers": "Aligarh cyber crime police, 689 cloned fingerprints, about 35 lakh rupees, the stamp and registration department website",
+  "publishers": [
+   "https://timesofindia.indiatimes.com/city/agra/when-thumbprints-arent-safe-scamsters-clone-fingerprints-from-tehsil-records-to-siphon-bank-funds/articleshow/128219392.cms",
+   "https://www.bhaskar.com/local/uttar-pradesh/aligarh/news/aligarh-cyber-crime-police-arrest-mastermind-fingerprint-clone-scam-137176143.html",
+   "https://www.etvbharat.com/hi/state/cyber-crime-aeps-fingerprint-cloning-fraud-arrest-in-aligarh-uttar-pradesh-news-ups26021100466"
+  ],
+  "note": "Three newsrooms on one case: the Times of India in English, Dainik Bhaskar and ETV Bharat in Hindi. The Bhadohi case of 2023, where two men were caught with 194 thumb impressions, is a different case and is not cited."
+ }
+}
