@@ -1,0 +1,146 @@
+{
+ "written_at": "2027-01-02T15:12:00+05:30",
+ "written_by": "instinct-agent",
+ "state": "proposal only: no seed written, nothing queued",
+ "ranking_basis": [
+  "demand: how many distinct search suggestions the phrase draws and whether any of them ask for the mechanism or the protection, read from YouTube search suggestions on 2 Jan 2027",
+  "authority: whether the mechanism is described by a bank, RBI, NPCI, I4C/MHA or a police advisory, because that is the seed's mechanism source",
+  "case: whether two independent newsrooms report the same incident, not the same scam type",
+  "victim: whether the person did anything wrong, because a channel that only says 'he should have known' loses goodwill"
+ ],
+ "subjects": [
+  {
+   "rank": 1,
+   "subject": "Digital arrest: a fake TRAI call, a fake Supreme Court hearing, twelve days on video",
+   "phrase": "digital arrest scam",
+   "demand": {
+    "suggestions": [
+     "digital arrest scam",
+     "digital arrest scammer",
+     "digital arrest scam call",
+     "digital arrest scams in india hindi",
+     "digital arrest scams in india tamil",
+     "digital arrest kya hai",
+     "digital arrest short film"
+    ],
+    "read": "YouTube search suggestions, suggestqueries.google.com, 2 Jan 2027",
+    "note": "the widest set of the eight phrases tested, and it includes people asking what it is (kya hai), which is the question a short can answer"
+   },
+   "two_second_reason": "An 81-year-old man and his 77-year-old wife, both retired professionals, sat on a video call for twelve days because a man on the screen said he was from TRAI.",
+   "fact": {
+    "claim": "A retired couple in Greater Kailash, Delhi were kept on a video call for twelve days and lost 14.85 crore rupees",
+    "sources": [
+     "https://indianexpress.com/article/cities/delhi/3-arrested-from-vadodara-prayagraj-in-rs-14-8-crore-delhi-elderly-couple-digital-arrest-case-10480327/",
+     "https://timesofindia.indiatimes.com/city/delhi/digital-arrest-scam-in-delhi-retired-doctor-couple-duped-by-scammers-posing-as-mumbai-cops-loses-rs-15-crore/articleshow/126498909.cms"
+    ]
+   },
+   "mechanism_source": {
+    "what": "there is no legal basis for a digital arrest anywhere in Indian law; I4C and MHA have issued repeated advisories against it",
+    "urls": [
+     "https://www.business-standard.com/personal-finance/no-legal-basis-for-digital-arrests-anywhere-deceptive-tactics-decoded"
+    ]
+   },
+   "publishers_on_this_case": [
+    "The Indian Express",
+    "The Times of India",
+    "ThePrint",
+    "Hindustan Times",
+    "India Today",
+    "The Tribune",
+    "News18 Hindi"
+   ],
+   "material": {
+    "photograph_of_the_thing": "none that can be used: the couple are private citizens and the crime happened on a screen",
+    "commons": "no photograph of the actual event exists; a TRAI or police building would be a stand-in, not the thing",
+    "face_or_animal": "a face, but not the victims'",
+    "verdict": "weakest material of the three: this one needs a re-created screen, and a re-created screen is what the owner called a phone screen with a caption"
+   },
+   "victim_did_nothing_wrong": true
+  },
+  {
+   "rank": 2,
+   "subject": "The thumb: fingerprints cloned from sale deeds to empty bank accounts",
+   "phrase": "aeps fraud",
+   "demand": {
+    "suggestions": [
+     "aeps fraud",
+     "aeps fraud complaint",
+     "aeps frauds in india",
+     "aeps suspected fraud",
+     "aeps money withdrawal fraud"
+    ],
+    "read": "YouTube search suggestions, suggestqueries.google.com, 2 Jan 2027",
+    "note": "narrower than digital arrest, but every variant is a person trying to understand a withdrawal they did not make, which is exactly the audience"
+   },
+   "two_second_reason": "A man's thumbprint was lifted off a sale deed filed at the registry office and used to take money out of his bank account while he was at home.",
+   "fact": {
+    "claim": "Fingerprints lifted from registry documents were cloned and used for withdrawals through Aadhaar Enabled Payment System",
+    "sources": [
+     "https://timesofindia.indiatimes.com/city/agra/when-thumbprints-arent-safe-scamsters-clone-fingerprints-from-tehsil-records-to-siphon-bank-funds/articleshow/125068134.cms",
+     "https://theprint.in/india/governance/cybercriminals-cloning-aadhaar-biometric-data-to-commit-fraud-mha-nodal-agency-to-states/1415112/"
+    ]
+   },
+   "mechanism_source": {
+    "what": "I4C, the MHA nodal agency, wrote to states and UTs on 21 February asking registry offices to mask fingerprints on documents uploaded online, because AePS withdrawals need only a fingerprint and an Aadhaar number",
+    "urls": [
+     "https://theprint.in/india/governance/cybercriminals-cloning-aadhaar-biometric-data-to-commit-fraud-mha-nodal-agency-to-states/1415112/",
+     "https://npci.org.in/what-we-do/aeps/aeps-circulars"
+    ]
+   },
+   "publishers_on_this_case": [
+    "The Times of India",
+    "ThePrint (PTI feed on the Haryana police advisory)"
+   ],
+   "material": {
+    "photograph_of_the_thing": "a thumb on a fingerprint scanner, a stamped sale deed, a registry office counter",
+    "commons": "fingerprint scanners and biometric devices are on Wikimedia Commons; sale deeds are not, and a stock thumb is a stand-in",
+    "face_or_animal": "a hand, which fills a frame better than a face at this size",
+    "verdict": "the strongest material of the three: a thumb filling the frame is one glance, and the whole mechanism is visible in it"
+   },
+   "victim_did_nothing_wrong": true,
+   "caveat": "two newsrooms on the same case is the weakest link here: the Times of India carries the Agra case, and the second publisher is on the Haryana police advisory rather than the Agra incident. This needs one more newsroom on the Agra case, or the seed is built on the Haryana advisory instead."
+  },
+  {
+   "rank": 3,
+   "subject": "The silent phone: a SIM swapped out from under you",
+   "phrase": "sim swap scam",
+   "demand": {
+    "suggestions": [
+     "sim swap scam",
+     "sim swap scam protection",
+     "sim swap scam 2026",
+     "sim swap scam news",
+     "sim swap scam tamil"
+    ],
+    "read": "YouTube search suggestions, suggestqueries.google.com, 2 Jan 2027",
+    "note": "strong and specific: two of the five variants are people looking for protection, which means they already believe it could happen to them"
+   },
+   "two_second_reason": "Your phone loses signal for two hours, and in those two hours somebody else is you at the bank.",
+   "fact": {
+    "claim": "Maharashtra Cyber flagged SIM swap frauds run through fake credit card offers and issued circulars to every police station",
+    "sources": [
+     "https://timesofindia.indiatimes.com/city/pune/maharashtra-cyber-flags-sim-swap-frauds-using-fake-credit-card-offers-circulars-issued-to-all-police-stations/articleshow/125068134.cms",
+     "https://www.freepressjournal.in/mumbai/mumbai-news-cyber-cops-warn-citizens-about-fake-traffic-e-challan-sim-hijack-frauds"
+    ]
+   },
+   "mechanism_source": {
+    "what": "a police circular from Maharashtra Cyber to all police stations describing the fake credit card offer used to obtain a duplicate SIM, after which OTPs go to the fraudster",
+    "urls": [
+     "https://timesofindia.indiatimes.com/city/pune/maharashtra-cyber-flags-sim-swap-frauds-using-fake-credit-card-offers-circulars-issued-to-all-police-stations/articleshow/125068134.cms"
+    ]
+   },
+   "publishers_on_this_case": [
+    "The Times of India",
+    "Free Press Journal",
+    "Lokmat (Marathi)"
+   ],
+   "material": {
+    "photograph_of_the_thing": "a SIM card, a phone showing no service, a shop counter",
+    "commons": "SIM cards and phones are plentiful on Wikimedia Commons; the actual shop is not",
+    "face_or_animal": "a hand holding a phone",
+    "verdict": "good material, and the dead phone is a one-glance image, but the story is thin on a turn compared with the other two"
+   },
+   "victim_did_nothing_wrong": true
+  }
+ ]
+}
