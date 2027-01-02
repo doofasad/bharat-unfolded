@@ -396,7 +396,15 @@ def steps_problem(seed, spec=None):
     if len(facts) < 3:
         return "needs at least three facts, has %d" % len(facts), None
     for i, f in enumerate(facts):
-        if not (str(f.get("src1_url") or "").strip() and str(f.get("src2_url") or "").strip()):
+        # A seed carries src1_url/src2_url; the compiled packet carries a sources list. This check
+        # read only the first shape, so every mechanism seed was refused as having one source when it
+        # had two - and the writer's arc path then treated it as no mechanism at all.
+        listed = [str((s or {}).get("url") or "").strip() for s in (f.get("sources") or [])]
+        if listed:
+            enough = len([u for u in listed if u]) >= 2
+        else:
+            enough = bool(str(f.get("src1_url") or "").strip() and str(f.get("src2_url") or "").strip())
+        if not enough:
             return "fact %d carries fewer than two sources" % (i + 1), None
     return "", {"kind": "mechanism", "steps": steps, "facts": len(facts)}
 

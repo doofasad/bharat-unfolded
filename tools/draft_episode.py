@@ -108,6 +108,10 @@ actual spending, an inauguration into completion, or a narrower fact into a broa
 planned versus built, or before versus after. If there is no documented change, even in the
 source quotes, do not draft. Reply with exactly ["{NO_CHANGE}"] so the workflow can flag the
 seed instead. A date on its own is not a change over time.
+   A seed that declares an ordered mechanism - the steps of how the thing works - needs no change
+   over time: the owner ruled on 31 December 2026 that the channel explains a mechanism as well as a
+   dated change. When the numbered facts are the steps of one, write the steps in order and do not
+   answer the flag.
    A fact that states two points in time and what was true at each - surveyed in one year and
    opened in another, planned for one date and finished at another, one figure and then a later
    figure - IS the documented change. Three subjects were refused on 17-20 Dec 2026 while carrying
