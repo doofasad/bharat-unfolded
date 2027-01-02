@@ -911,6 +911,18 @@ def documented_change(seed):
     two years inside a single claim; that threw away every arc whose two ends are separate facts, and
     the owner dropped it on 24 Dec 2026.
     """
+    # The rewrite path hands this function a reduced seed built from the episode's own meta.json, which
+    # carries the facts and nothing else. A seed that declares itself a mechanism then looks like a seed
+    # with no arc, and on 2 Jan 2027 that is how a script that had already been written and reviewed was
+    # held at subject_facts. Read the packet when the reduced seed cannot answer.
+    if not (seed.get("steps") or seed.get("shape")) and seed.get("slug"):
+        try:
+            with open(os.path.join(ROOT, "content", "topics", seed["slug"] + ".json"), encoding="utf-8") as fh:
+                packet = json.load(fh)
+            if packet.get("steps") or packet.get("shape"):
+                seed = dict(packet)
+        except (OSError, ValueError):
+            pass
     problem, arc = gate_spec.arc_problem(seed)
     if not arc:
         # A seed that declares itself a mechanism has no before and after to derive, and the owner's
