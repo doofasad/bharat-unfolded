@@ -356,3 +356,18 @@ jobs:
               || echo 'Refusal count not pushed this run; the next failure starts from the old count.' >> "$GITHUB_STEP_SUMMARY"
             python3 tools/notify_line.py --status retry --dir "$EP" --attempt "${ATT:-1}" --max 3 --reason "$REASON"
           fi
+
+      - name: A green run has to have done one of three things
+        # Owner's point, 2 Jan 2027: a green run that did nothing is worse than a red one, because it
+        # costs a day before anyone notices. On that morning five separate leftovers each produced a
+        # green run with neither a script nor a recorded reason - the dashboard contract, a block that
+        # lifted itself, a precheck with no change, two gate names the ledger did not know, and the arc
+        # rule outliving the mechanism rule. This is the one assertion that would have caught four of
+        # them. It reads the queue, the refusal ledger and the episode folder, and it fails the run
+        # when the episode it picked ended up with none of the three.
+        if: always()
+        env:
+          EP: ${{ steps.pick.outputs.episode }}
+        run: |
+          set -uo pipefail
+          python3 tools/run_did_something.py "${EP:-}" | tee -a "$GITHUB_STEP_SUMMARY"
