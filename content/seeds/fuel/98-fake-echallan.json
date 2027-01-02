@@ -48,18 +48,18 @@
    "src2_tier": "secondary"
   },
   {
-   "claim": "Traffic police never send a payment link by SMS, and the only place to pay is the e-Challan portal",
+   "claim": "Challan details are checked and paid only on the official e-Challan portal, never through a link in the message",
    "value": "",
    "unit": "",
    "short": "",
    "event_year": 2026,
-   "src1_url": "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FakeTrafficChallan.pdf",
-   "src1_publisher": "Department of Telecommunications",
-   "src1_quote": "Traffic Police NEVER send direct payment links via SMS",
-   "src1_tier": "primary",
-   "src2_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3",
-   "src2_publisher": "Press Information Bureau",
-   "src2_quote": "https://echallan.parivahan.gov.in/",
+   "src1_url": "https://www.cnbctv18.com/auto/fake-traffic-challan-sms-alert-govt-tells-motorists-not-to-click-suspicious-links-20063012.htm",
+   "src1_publisher": "CNBC TV18",
+   "src1_quote": "challan details should be verified and payments made only through the official e-Challan portals",
+   "src1_tier": "secondary",
+   "src2_url": "https://www.zeebiz.com/india/news-fake-e-challan-sms-alert-morth-warns-motorists-against-fraudulent-payment-links-heres-how-to-stay-safe-407902",
+   "src2_publisher": "Zee Business",
+   "src2_quote": "verify challan details and make payments only through the following official e-Challan portals",
    "src2_tier": "secondary"
   }
  ],
