@@ -636,6 +636,9 @@ def title_problem(title, angle, seed):
 
 TITLE_ASK = (
     "Name this Bharat Unfolded short and state its angle. English only, no Devanagari anywhere.\n\n"
+    "Both the title and the angle are plain ASCII. The facts below print the rupee sign; in your\n"
+    "answer write rupees as the word or as Rs, never the sign itself. No curly quotes, no em dash,\n"
+    "no ellipsis character. A title or angle that is not ASCII is refused and thrown away.\n\n"
     "Topic: %s\n\nNumbered verified facts (the only evidence):\n%s\n\n"
     "Reply with a JSON object and nothing else: {\"title\": ..., \"angle\": ...}\n"
     "- title: what a viewer sees in the feed. 90 characters or fewer once \"%s\" is appended, so 65 "
@@ -956,10 +959,16 @@ def ask_model(seed, feedback=None, hook=None):
             # The seed's own angle is written from the facts and carries the number the gate asks for.
             # Same gate, same bar: when the writer's angle cannot carry the toll, the curated one is
             # judged rather than the subject dying on a model's bad sentence or a 503.
-            if not title_gate.check(title or seed.get("title", ""), seed["angle"], seed)[0]:
+            seed_problem = title_gate.check(title or seed.get("title", ""), seed["angle"], seed)[0]
+            if not seed_problem:
                 print("title gate: the writer's angle was refused (%s); the seed's angle carries it" % problem,
                       file=sys.stderr)
                 angle, problem = seed["angle"], ""
+            else:
+                # Say so, or a run that fails on the writer's angle and a run where the curated angle
+                # also fails read the same in the log, and the next person fixes the wrong one.
+                print("title gate: the writer's angle was refused (%s) and the seed's angle was too (%s)"
+                      % (problem, seed_problem), file=sys.stderr)
         if problem:
             print("TITLE GATE: REFUSED - %s" % problem, file=sys.stderr)
             raise SystemExit(79)

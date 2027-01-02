@@ -1,83 +1,83 @@
 {
- "slug": "96-matrimonial-investment",
- "title": "The profile that wants to marry you and then wants your money invested | Bharat Unfolded #Shorts",
- "title_main": "Matrimonial investment",
- "title_sub": "Romance to investment",
- "angle": "The marriage is the story. The investment is the transaction, and the profile is a stock photo.",
- "change_over_time": {
-  "before": "He messaged a matrimony profile",
-  "after": "He lost 11,04,000 rupees when it closed",
-  "duration": "nine months"
- },
- "stamp": "",
- "format": "E",
- "facts": [
-  {
-   "claim": "He messaged a matrimony profile",
-   "value": "",
-   "unit": "",
-   "short": "",
-   "sources": [
-    {
-     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
-     "publisher": "The Indian Express",
-     "quote": "the alleged fraud began on October 27, 2025, when the victim contacted a woman who identified herself as Niharika Chowdary Mandava through a popular matrimonial platform"
-    },
-    {
-     "url": "https://www.thehindu.com/news/national/telangana/matrimony-match-turns-costly-man-loses-11-lakh-in-crypto-scam/article69988751.ece",
-     "publisher": "The Hindu",
-     "quote": "the victim was contacted on Reddy Matrimony by a woman claiming to be from Scotland"
-    }
-   ]
+  "slug": "96-matrimonial-investment",
+  "title": "The profile that wants to marry you, then your money invested | Bharat Unfolded #Shorts",
+  "title_main": "Matrimonial investment",
+  "title_sub": "Romance to investment",
+  "angle": "He messaged a matrimony profile and nine months later 11,04,000 rupees was gone, paid into two Bitcoin websites that profile recommended.",
+  "change_over_time": {
+    "before": "He messaged a matrimony profile",
+    "after": "He lost 11,04,000 rupees when it closed",
+    "duration": "nine months"
   },
-  {
-   "claim": "She moved him to a crypto site instead of a wedding",
-   "value": "",
-   "unit": "",
-   "short": "",
-   "sources": [
+  "stamp": "",
+  "format": "E",
+  "facts": [
     {
-     "url": "https://www.thehindu.com/news/national/telangana/matrimony-match-turns-costly-man-loses-11-lakh-in-crypto-scam/article69988751.ece",
-     "publisher": "The Hindu",
-     "quote": "She then convinced him to invest in Bitcoin through two fraudulent websites"
+      "claim": "He messaged a matrimony profile",
+      "value": "",
+      "unit": "",
+      "short": "",
+      "sources": [
+        {
+          "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+          "publisher": "The Indian Express",
+          "quote": "the alleged fraud began on October 27, 2025, when the victim contacted a woman who identified herself as Niharika Chowdary Mandava through a popular matrimonial platform"
+        },
+        {
+          "url": "https://www.thehindu.com/news/national/telangana/matrimony-match-turns-costly-man-loses-11-lakh-in-crypto-scam/article69988751.ece",
+          "publisher": "The Hindu",
+          "quote": "the victim was contacted on Reddy Matrimony by a woman claiming to be from Scotland"
+        }
+      ]
     },
     {
-     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
-     "publisher": "The Indian Express",
-     "quote": "lured him into investing through fraudulent cryptocurrency trading platforms"
+      "claim": "She moved him to a crypto site instead of a wedding",
+      "value": "",
+      "unit": "",
+      "short": "",
+      "sources": [
+        {
+          "url": "https://www.thehindu.com/news/national/telangana/matrimony-match-turns-costly-man-loses-11-lakh-in-crypto-scam/article69988751.ece",
+          "publisher": "The Hindu",
+          "quote": "She then convinced him to invest in Bitcoin through two fraudulent websites"
+        },
+        {
+          "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+          "publisher": "The Indian Express",
+          "quote": "lured him into investing through fraudulent cryptocurrency trading platforms"
+        }
+      ]
+    },
+    {
+      "claim": "He lost 11,04,000 rupees when it closed",
+      "value": "1104000",
+      "unit": "",
+      "short": "",
+      "sources": [
+        {
+          "url": "https://www.thehindu.com/news/national/telangana/matrimony-match-turns-costly-man-loses-11-lakh-in-crypto-scam/article69988751.ece",
+          "publisher": "The Hindu",
+          "quote": "cost him around ₹11,04,000"
+        },
+        {
+          "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+          "publisher": "The Indian Express",
+          "quote": "lost cryptocurrency worth lakhs of rupees"
+        }
+      ]
     }
-   ]
+  ],
+  "photos": [],
+  "music": {
+    "title": "Documentary",
+    "author": "AtlasAudio",
+    "licence": "Pixabay Content License"
   },
-  {
-   "claim": "He lost 11,04,000 rupees when it closed",
-   "value": "1104000",
-   "unit": "",
-   "short": "",
-   "sources": [
-    {
-     "url": "https://www.thehindu.com/news/national/telangana/matrimony-match-turns-costly-man-loses-11-lakh-in-crypto-scam/article69988751.ece",
-     "publisher": "The Hindu",
-     "quote": "cost him around ₹11,04,000"
-    },
-    {
-     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
-     "publisher": "The Indian Express",
-     "quote": "lost cryptocurrency worth lakhs of rupees"
-    }
-   ]
-  }
- ],
- "photos": [],
- "music": {
-  "title": "Documentary",
-  "author": "AtlasAudio",
-  "licence": "Pixabay Content License"
- },
- "shape": "steps-only",
- "steps": [
-  "He messages a matrimony profile",
-  "She moves him to a crypto site she names",
-  "He sends the money",
-  "The site closes and the money is gone"
- ]
+  "shape": "steps-only",
+  "steps": [
+    "He messages a matrimony profile",
+    "She moves him to a crypto site she names",
+    "He sends the money",
+    "The site closes and the money is gone"
+  ]
 }
