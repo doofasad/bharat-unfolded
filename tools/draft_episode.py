@@ -475,25 +475,17 @@ def precheck(seed):
     facts = seed.get("facts") or []
     if len(facts) < 3:
         problems.append("fewer than three facts")
+    # The stake test asks whether the story has something to lose, not whether every fact does. The
+    # old version counted facts: at least two about cost, at most one bare measurement. That is a test a
+    # mechanism seed cannot pass, because its facts are the steps of how the thing works, and the first
+    # fix was to switch the test off for that shape - which is the pattern that cost us 2 January 2027,
+    # a bar that turns itself off for a whole class of seed. The owner's call the same day: test the
+    # seed, not each fact. One fact that states a real cost or consequence, with a source behind it,
+    # and the story has a stake. A seed that is all mechanism and no toll still fails.
     people = [f for f in facts
               if S.STAKE.search(f.get("claim", "")) and not S.ADMIN.search(f.get("claim", ""))]
-    # The stake test is a test about the arc: at least two facts carry a cost or a consequence, and at
-    # most one is a bare measurement. A seed that declares itself an ordered mechanism has no arc to
-    # test - the owner exempted it on 31 Dec for the change over time - and its facts are the steps of
-    # how the thing works, so most of them name an act rather than a cost. On 2 Jan 2027 a six-act
-    # fingerprint-cloning seed was refused here for carrying bare measurements when every one of its
-    # facts is a sourced step. The exemption is the same one, applied to the same seed shape.
-    try:
-        import gate_spec as _GS
-        _p, _mech = _GS.steps_problem(seed)
-        is_mechanism = not _p and bool(_mech)
-    except Exception:
-        is_mechanism = False
-    if not is_mechanism:
-        if len(people) < 2:
-            problems.append("fewer than two facts about people, labour, cost or consequence")
-        if len(facts) - len(people) > 1:
-            problems.append("more than one bare measurement")
+    if not people:
+        problems.append("no fact states a cost or a consequence: the story has nothing to lose")
     change = seed.get("change_over_time") or {}
     if not change.get("before") or not change.get("after"):
         problems.append("no documented change over time")
