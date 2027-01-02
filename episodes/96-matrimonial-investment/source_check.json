@@ -1,0 +1,205 @@
+{
+ "checked_at": "2027-01-02T09:18:56Z",
+ "spec_version": "2026-12-31.1",
+ "facts": [
+  {
+   "claim": "He messaged a matrimony profile",
+   "value": "",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": true,
+     "publisher": "The Indian Express",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "the alleged fraud began on october 27, 2025, when the victim contacted a woman"
+     ]
+    },
+    {
+     "url": "https://tv9kannada.com/karnataka/bengaluru/matrimony-trap-bengaluru-man-duped-of-lakhs-in-fake-cryptocurrency-trading-scam-fir-registered-1221501.html",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "TV9 Kannada",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "ಆಗಸ್ಟ್ 3ರಂದು ದಾಖಲಾಗಿರುವ ಎಫ್‌ಐಆರ್ ಪ್ರಕಾರ ಈ ವಂಚನೆ 2025ರ ಅಕ್ಟೋಬರ್ 27ರಂದು ಆರಂಭವಾಗಿದ್ದು"
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "She moved him to two sites the police suspect of fraud",
+   "value": "",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": true,
+     "publisher": "The Indian Express",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "encouraging him to invest in cryptocurrency through the websites mivonexchg.com and binzoex.com, which the police suspec"
+     ]
+    },
+    {
+     "url": "https://tv9kannada.com/karnataka/bengaluru/matrimony-trap-bengaluru-man-duped-of-lakhs-in-fake-cryptocurrency-trading-scam-fir-registered-1221501.html",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "TV9 Kannada",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "mivonexchg.com ಹಾಗೂ binzoex.com ಎಂಬ ಕ್ರಿಪ್ಟೋಕರೆನ್ಸಿ ಟ್ರೇಡಿಂಗ್ ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿ ಹೂಡಿಕೆ ಮಾಡಲು ಪ್ರೇರೇಪಿಸಿದ್ದಳು"
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "He bought USDT on three exchanges",
+   "value": "",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": true,
+     "publisher": "The Indian Express",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "the victim allegedly purchased usdt (tether, a digital token also called a stablecoin linked to the us dollar) through c"
+     ]
+    },
+    {
+     "url": "https://tv9kannada.com/karnataka/bengaluru/matrimony-trap-bengaluru-man-duped-of-lakhs-in-fake-cryptocurrency-trading-scam-fir-registered-1221501.html",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "TV9 Kannada",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "ದೂರುದಾರರು ವಿವಿಧ ಕ್ರಿಪ್ಟೋ ವಿನಿಮಯ ವೇದಿಕೆಗಳ ಮೂಲಕ usdt (ಟೆಥರ್) ಖರೀದಿಸಿ"
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "He sent 30,000 USDT to her wallets",
+   "value": "30000",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": true,
+     "publisher": "The Indian Express",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "later moved approximately 30,000 usdt to multiple cryptocurrency wallet addresses provided during the transactions"
+     ]
+    },
+    {
+     "url": "https://tv9kannada.com/karnataka/bengaluru/matrimony-trap-bengaluru-man-duped-of-lakhs-in-fake-cryptocurrency-trading-scam-fir-registered-1221501.html",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "TV9 Kannada",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "ಸುಮಾರು 30,000 usdt ಅನ್ನು ಆಕೆ ನೀಡಿದ ವಿವಿಧ ಕ್ರಿಪ್ಟೋ ವಾಲೆಟ್ ವಿಳಾಸಗಳಿಗೆ ವರ್ಗಾಯಿಸಿದ್ದರು"
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "He could not withdraw until he paid more tax",
+   "value": "",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": true,
+     "publisher": "The Indian Express",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "when he attempted to withdraw his investment from the trading platform, he was asked to pay additional taxes and other c"
+     ]
+    },
+    {
+     "url": "https://tv9kannada.com/karnataka/bengaluru/matrimony-trap-bengaluru-man-duped-of-lakhs-in-fake-cryptocurrency-trading-scam-fir-registered-1221501.html",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "TV9 Kannada",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "ತೆರಿಗೆ ಹಾಗೂ ಇತರ ಶುಲ್ಕಗಳನ್ನು ಪಾವತಿಸಬೇಕೆಂದು ವೆಬ್‌ಸೈಟ್ ತಿಳಿಸಿತು"
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "He filed a police complaint about the fraud",
+   "value": "",
+   "status": "corroborated",
+   "path": "two_secondaries",
+   "why": "",
+   "checks": [
+    {
+     "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": true,
+     "publisher": "The Indian Express",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "a case has been registered at the whitefield cyber crime police station on charges of identity theft and cheating by per"
+     ]
+    },
+    {
+     "url": "https://tv9kannada.com/karnataka/bengaluru/matrimony-trap-bengaluru-man-duped-of-lakhs-in-fake-cryptocurrency-trading-scam-fir-registered-1221501.html",
+     "outcome": "corroborated",
+     "tier": "secondary",
+     "anchor": false,
+     "publisher": "TV9 Kannada",
+     "detail": "quote found",
+     "checked": "quote",
+     "found": [
+      "ಆ ಬಳಿಕ ತಾನು ಮೋಸ ಹೋಗಿರುವುದು ಗೊತ್ತಾಗಿ ದೂರು ದಾಖಲಿಸಿದ್ದಾರೆ"
+     ]
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}
