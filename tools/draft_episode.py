@@ -1011,15 +1011,19 @@ def ask_model(seed, feedback=None, hook=None):
         # 96, a scam explainer with five ordered steps and three two-sourced facts. A mechanism is asked
         # once more, as the mechanism it is, and a second refusal is the writer's and not the subject's.
         import gate_spec as _GS
-        _ok, _mech = _GS.steps_problem(seed)
-        if _ok and not feedback:
+        # steps_problem returns ('', mechanism) when the seed IS a mechanism: an empty problem, not a
+        # True. Read as a boolean, the empty string is falsy and this branch could never fire, which is
+        # how 96 was parked at subject_facts on the first run that reached it.
+        _problem, _mech = _GS.steps_problem(seed)
+        _is_mechanism = not _problem and bool(_mech)
+        if _is_mechanism and not feedback:
             print("writer said NO_CHANGE; the seed is a mechanism (%d steps) - asking once more"
                   % len(_mech["steps"]), file=sys.stderr)
             return ask_model(seed, feedback=(
                 "This subject is a mechanism, not a dated change: %d ordered steps. Build the %d or %d "
                 "lines as those steps in order and do not reply %s."
                 % (len(_mech["steps"]), CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1], NO_CHANGE)))
-        if _ok:
+        if _is_mechanism:
             print("writer refused a mechanism twice; retrying the subject on the next fire",
                   file=sys.stderr)
             raise SystemExit(75)

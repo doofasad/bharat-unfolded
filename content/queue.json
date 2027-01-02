@@ -1056,14 +1056,11 @@
   {
    "dir": "episodes/96-matrimonial-investment",
    "title": "The profile that wants to marry you and then wants your money invested | Bharat Unfolded #Shorts",
-   "status": "blocked",
+   "status": "proposed",
    "stages": {
     "proposed": "2027-01-01"
    },
-   "unblocked": "the writer refused a mechanism for having no dated change; the owner ruled a mechanism needs none, and the pipeline asks once more",
-   "reason": "Seed does not document a change over time",
-   "blocked_at": "2027-01-02T12:57:45+05:30",
-   "blocked_stage": "written"
+   "unblocked": "the mechanism branch could never fire: steps_problem returns an empty problem, read as a boolean it was always false"
   },
   {
    "dir": "episodes/97-whatsapp-web-renting",
