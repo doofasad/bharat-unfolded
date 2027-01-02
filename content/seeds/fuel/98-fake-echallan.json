@@ -18,33 +18,33 @@
  "arc": {},
  "facts": [
   {
-   "claim": "A message threatens people with a challan and carries a shortened link",
+   "claim": "Fraudsters send people a text that threatens a challan and carries a shortened link",
    "value": "",
    "unit": "",
    "short": "",
-   "event_year": 2026,
-   "src1_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3",
-   "src1_publisher": "Press Information Bureau",
-   "src1_quote": "demanding payment of traffic challans through fake or shortened URLs",
-   "src1_tier": "primary",
-   "src2_url": "https://timesofindia.indiatimes.com/city/chandigarh/beware-of-fake-e-challan-messages-pkl-police-issue-cyber-safety-advisory/articleshow/126512239.cms",
-   "src2_publisher": "The Times of India",
-   "src2_quote": "these messages often contain fraudulent links that mimic official govt websites",
+   "event_year": 2025,
+   "src1_url": "https://www.cnbctv18.com/auto/fake-traffic-challan-sms-alert-govt-tells-motorists-not-to-click-suspicious-links-20063012.htm",
+   "src1_publisher": "CNBC TV18",
+   "src1_quote": "cybercriminals are increasingly sending SMS and WhatsApp messages claiming that traffic challans are pending",
+   "src1_tier": "secondary",
+   "src2_url": "https://www.zeebiz.com/india/news-fake-e-challan-sms-alert-morth-warns-motorists-against-fraudulent-payment-links-heres-how-to-stay-safe-407902",
+   "src2_publisher": "Zee Business",
+   "src2_quote": "cybercriminals are sending fraudulent SMS and WhatsApp messages claiming that recipients have pending traffic challans",
    "src2_tier": "secondary"
   },
   {
-   "claim": "A genuine transport message comes only from an authorised sender ID, so anything from another sender is a risk",
+   "claim": "The link leads to a fake portal that steals banking details and OTPs, at the risk of the money in the account",
    "value": "",
    "unit": "",
    "short": "",
-   "event_year": 2026,
-   "src1_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3",
-   "src1_publisher": "Press Information Bureau",
-   "src1_quote": "Genuine SMS communications from the Transport ecosystem are sent only through authorised Sender ID such as VAAHAN",
-   "src1_tier": "primary",
-   "src2_url": "https://timesofindia.indiatimes.com/city/chandigarh/beware-of-fake-e-challan-messages-pkl-police-issue-cyber-safety-advisory/articleshow/126512239.cms",
-   "src2_publisher": "The Times of India",
-   "src2_quote": "Legitimate messages are issued only through authorised govt SMS gateways or official servers such as VAHAN",
+   "event_year": 2025,
+   "src1_url": "https://www.cnbctv18.com/auto/fake-traffic-challan-sms-alert-govt-tells-motorists-not-to-click-suspicious-links-20063012.htm",
+   "src1_publisher": "CNBC TV18",
+   "src1_quote": "These websites are intended to steal personal information, banking details and OTPs",
+   "src1_tier": "secondary",
+   "src2_url": "https://www.zeebiz.com/india/news-fake-e-challan-sms-alert-morth-warns-motorists-against-fraudulent-payment-links-heres-how-to-stay-safe-407902",
+   "src2_publisher": "Zee Business",
+   "src2_quote": "These websites can be used to steal personal information, banking details and One-Time Passwords",
    "src2_tier": "secondary"
   },
   {
@@ -52,7 +52,7 @@
    "value": "",
    "unit": "",
    "short": "",
-   "event_year": 2026,
+   "event_year": 2025,
    "src1_url": "https://www.cnbctv18.com/auto/fake-traffic-challan-sms-alert-govt-tells-motorists-not-to-click-suspicious-links-20063012.htm",
    "src1_publisher": "CNBC TV18",
    "src1_quote": "challan details should be verified and payments made only through the official e-Challan portals",
@@ -102,8 +102,8 @@
  "written_by": "instinct-research",
  "shape": "steps-only",
  "change_over_time": {
-  "before": "A text says a challan is pending and the fine must be paid today",
-  "after": "The payment goes to a page that only looks like the transport department",
-  "duration": "minutes"
+  "before": "Fraudsters send people a text that threatens a challan and carries a shortened link",
+  "after": "Challan details are checked and paid only on the official e-Challan portal, never through a link in the message",
+  "duration": "hours to days"
  }
 }

@@ -13,38 +13,38 @@
  "format": "E",
  "facts": [
   {
-   "claim": "A message threatens people with a challan and carries a shortened link",
+   "claim": "Fraudsters send people a text that threatens a challan and carries a shortened link",
    "value": "",
    "unit": "",
    "short": "",
    "sources": [
     {
-     "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3",
-     "publisher": "Press Information Bureau",
-     "quote": "demanding payment of traffic challans through fake or shortened URLs"
+     "url": "https://www.cnbctv18.com/auto/fake-traffic-challan-sms-alert-govt-tells-motorists-not-to-click-suspicious-links-20063012.htm",
+     "publisher": "CNBC TV18",
+     "quote": "cybercriminals are increasingly sending SMS and WhatsApp messages claiming that traffic challans are pending"
     },
     {
-     "url": "https://timesofindia.indiatimes.com/city/chandigarh/beware-of-fake-e-challan-messages-pkl-police-issue-cyber-safety-advisory/articleshow/126512239.cms",
-     "publisher": "The Times of India",
-     "quote": "these messages often contain fraudulent links that mimic official govt websites"
+     "url": "https://www.zeebiz.com/india/news-fake-e-challan-sms-alert-morth-warns-motorists-against-fraudulent-payment-links-heres-how-to-stay-safe-407902",
+     "publisher": "Zee Business",
+     "quote": "cybercriminals are sending fraudulent SMS and WhatsApp messages claiming that recipients have pending traffic challans"
     }
    ]
   },
   {
-   "claim": "A genuine transport message comes only from an authorised sender ID, so anything from another sender is a risk",
+   "claim": "The link leads to a fake portal that steals banking details and OTPs, at the risk of the money in the account",
    "value": "",
    "unit": "",
    "short": "",
    "sources": [
     {
-     "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3",
-     "publisher": "Press Information Bureau",
-     "quote": "Genuine SMS communications from the Transport ecosystem are sent only through authorised Sender ID such as VAAHAN"
+     "url": "https://www.cnbctv18.com/auto/fake-traffic-challan-sms-alert-govt-tells-motorists-not-to-click-suspicious-links-20063012.htm",
+     "publisher": "CNBC TV18",
+     "quote": "These websites are intended to steal personal information, banking details and OTPs"
     },
     {
-     "url": "https://timesofindia.indiatimes.com/city/chandigarh/beware-of-fake-e-challan-messages-pkl-police-issue-cyber-safety-advisory/articleshow/126512239.cms",
-     "publisher": "The Times of India",
-     "quote": "Legitimate messages are issued only through authorised govt SMS gateways or official servers such as VAHAN"
+     "url": "https://www.zeebiz.com/india/news-fake-e-challan-sms-alert-morth-warns-motorists-against-fraudulent-payment-links-heres-how-to-stay-safe-407902",
+     "publisher": "Zee Business",
+     "quote": "These websites can be used to steal personal information, banking details and One-Time Passwords"
     }
    ]
   },

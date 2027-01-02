@@ -18,18 +18,18 @@
  "arc": {},
  "facts": [
   {
-   "claim": "A code beginning with 21 diverts every incoming call to a number the caller chose, so the phone no longer rings for its owner",
-   "value": "21",
+   "claim": "People are tricked into dialling a short code they were sent",
+   "value": "",
    "unit": "",
    "short": "",
-   "event_year": 2026,
-   "src1_url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/Advisory-USSD%20based%20account%20takeover-TAU_ADV_007%20%281%29.pdf",
-   "src1_publisher": "Ministry of Home Affairs (I4C)",
-   "src1_quote": "instructed to dial codes sent via SMS that begin with *21*, followed by a mobile number",
-   "src1_tier": "primary",
-   "src2_url": "https://www.moneycontrol.com/technology/national-cybercrime-unit-warns-users-about-ussd-call-forwarding-scam-targeting-bank-accounts-article-13747763.html",
-   "src2_publisher": "Moneycontrol",
-   "src2_quote": "tricking victims into dialing USSD codes",
+   "event_year": 2025,
+   "src1_url": "https://www.moneycontrol.com/technology/national-cybercrime-unit-warns-users-about-ussd-call-forwarding-scam-targeting-bank-accounts-article-13747763.html",
+   "src1_publisher": "Moneycontrol",
+   "src1_quote": "tricking victims into dialing USSD codes",
+   "src1_tier": "secondary",
+   "src2_url": "https://www.thehindu.com/news/cities/chennai/tn-police-warn-public-about-new-cyber-scam-involving-ussd-codes/article70418996.ece",
+   "src2_publisher": "The Hindu",
+   "src2_quote": "victims are instructed to dial a USSD",
    "src2_tier": "secondary"
   },
   {
@@ -37,7 +37,7 @@
    "value": "",
    "unit": "",
    "short": "",
-   "event_year": 2026,
+   "event_year": 2025,
    "src1_url": "https://www.thehindu.com/news/cities/chennai/tn-police-warn-public-about-new-cyber-scam-involving-ussd-codes/article70418996.ece",
    "src1_publisher": "The Hindu",
    "src1_quote": "all incoming calls, including bank verification calls, OTP confirmations, and authentication calls from WhatsApp or Telegram, are automatically diverted to the fraudster",
@@ -52,14 +52,14 @@
    "value": "",
    "unit": "",
    "short": "",
-   "event_year": 2026,
+   "event_year": 2025,
    "src1_url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/Advisory-USSD%20based%20account%20takeover-TAU_ADV_007%20%281%29.pdf",
    "src1_publisher": "Ministry of Home Affairs (I4C)",
-   "src1_quote": "dial ##002#, will instantly cancel all call forwarding services",
-   "src1_tier": "primary",
+   "src1_quote": "##002#",
+   "src1_tier": "secondary",
    "src2_url": "https://www.myvi.in/blog/how-to-activate-and-deactivate-call-forwarding-code-on-vi",
-   "src2_publisher": "Vi (Vodafone Idea)",
-   "src2_quote": "dial “##002#”, and all types of call forwarding will be deactivated immediately",
+   "src2_publisher": "Vi",
+   "src2_quote": "##002#",
    "src2_tier": "secondary"
   }
  ],
@@ -102,8 +102,8 @@
  "written_by": "instinct-research",
  "shape": "steps-only",
  "change_over_time": {
-  "before": "The phone rings and every call reaches its owner",
-  "after": "Every incoming call is diverted to a number the fraudster chose",
-  "duration": "one dialled code"
+  "before": "People are tricked into dialling a short code they were sent",
+  "after": "Dialling ##002# cancels every forwarding rule at once",
+  "duration": "hours to days"
  }
 }

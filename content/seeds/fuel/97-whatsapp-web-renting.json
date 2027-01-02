@@ -18,7 +18,7 @@
  "arc": {},
  "facts": [
   {
-   "claim": "The advertisement offers people money for linking their WhatsApp to its platform",
+   "claim": "People scan a QR code for an advertisement that promises easy money",
    "value": "",
    "unit": "",
    "short": "",
@@ -103,8 +103,8 @@
  "written_by": "instinct-research",
  "shape": "steps-only",
  "change_over_time": {
-  "before": "The advertisement offers money for letting someone link your WhatsApp",
-  "after": "The account is a mule and the fraud runs on the victim's number",
+  "before": "People scan a QR code for an advertisement that promises easy money",
+  "after": "The rented account is then used to send scam links to people in the victim's contacts",
   "duration": "hours to days"
  }
 }
