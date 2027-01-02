@@ -223,6 +223,13 @@ beats jokes. A joke may never add a fact: everything you say must still come fro
 facts, and the whole script still has to run about 45 seconds, which is {CL.SHAPE["chars_ask"][0]} to {CL.SHAPE["chars_ask"][1]} characters: a script under that floor is refused, and every draft that came back short was refused for it.
 Keep every line between 40 and 120 characters: a caption that does not fit the frame cannot be shown,
 and a 140 character line is a paragraph, not a line of a story.
+Captions are drawn in one font that has no curly quotes, no em dash and no ellipsis character: write
+a quoted word with plain ASCII quotes or leave the quotes out.
+Every person, event and consequence in the script must be in a numbered fact. You may not add a
+friend who warned him, a market that dipped, a later that lingered or a detail that sounds right.
+Padding a script to reach the character floor with anything that is not in the facts is a refusal,
+not a draft: eight honest lines that fall short are better than eight lines with one invention in
+them, and the run will be told the seed is too thin instead of shipping the invention.
 
 THE OPENING (owner's call, 28 Dec 2026, which replaces the 22 Dec shape below)
 Line 1 is one person doing one small thing, in three to seven words: a name the facts carry or a
