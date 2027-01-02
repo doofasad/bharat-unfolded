@@ -18,7 +18,7 @@
  "arc": {},
  "facts": [
   {
-   "claim": "In October 2025 a man messaged a profile he found on a matrimonial site",
+   "claim": "He messaged a matrimony profile",
    "value": "",
    "unit": "",
    "short": "",
@@ -33,7 +33,7 @@
    "src2_tier": "secondary"
   },
   {
-   "claim": "She moved him to a crypto site she named, and he lost the money he sent there",
+   "claim": "She moved him to a crypto site instead of a wedding",
    "value": "",
    "unit": "",
    "short": "",
@@ -48,7 +48,7 @@
    "src2_tier": "secondary"
   },
   {
-   "claim": "The money lost came to about 11 lakh",
+   "claim": "He lost 11 lakh when it closed",
    "value": "",
    "unit": "",
    "short": "",
@@ -64,11 +64,10 @@
   }
  ],
  "steps": [
-  "A profile on a matrimonial site, well dressed, working abroad or in the armed forces.",
-  "The conversation moves to WhatsApp, and the video calls have a background that never changes.",
-  "Weeks of trust, then a family emergency, or a wedding date that needs money spent.",
-  "The money is not asked for as a loan. It is an investment, or a crypto trade, that the family will share in.",
-  "The profile stops answering the day the transfers stop."
+  "He messages a matrimony profile",
+  "She moves him to a crypto site she names",
+  "He sends the money",
+  "The site closes and the money is gone"
  ],
  "counter": {
   "action": "Reverse-image search the photographs before the first call, and never send money to a person you have not met.",
@@ -103,8 +102,8 @@
  "written_by": "instinct-research",
  "shape": "steps-only",
  "change_over_time": {
-  "before": "In October 2025 a man messaged a profile he found on a matrimonial site",
-  "after": "The money lost came to about 11 lakh",
+  "before": "He messaged a matrimony profile",
+  "after": "He lost 11 lakh when it closed",
   "duration": "nine months"
  }
 }

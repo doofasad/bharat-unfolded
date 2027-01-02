@@ -75,6 +75,19 @@ and the staleness rule are the same code on the same facts. A mechanism built on
 nobody documented is worse than a history built on a bad date, so a step that states a fact without a
 source refuses the seed exactly as a dated claim without a source does.
 
+### 2b. A fact is a person doing one thing
+
+A fact is written as one person doing one thing, and the facts are written in the order the things
+happened: "He messaged a matrimony profile", "She moved him to a crypto site", "He lost 11 lakh when
+it closed". The first fact must be short enough to be the script's opening line unchanged, three to
+seven words, because the writer may not invent an act and cannot compress a claim into one.
+
+The reason is measured, not stylistic. On 2 January 2027 four seeds written as statements about a
+fraud - "People scan a QR code for an advertisement that promises easy money" - were refused by both
+approved writers: one answered NO_CHANGE on every attempt, the other produced four drafts whose first
+line was twelve to fourteen words with no physical act in it. Rewriting the same facts as acts is what
+made them writable. Nothing in the sourcing bars moves: two publishers, a quote each, as before.
+
 This rule is in code as `gate_spec.steps_problem`, and `tools/fuel_seed_check.py` asks for the arc
 first and the mechanism second. It arrived with version 2026-12-31.1, which re-stamps the whole tank in the same
 commit: the owner's call, 31 December 2026, because a stale-stamp window protects nothing at this size.
