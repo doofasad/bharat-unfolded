@@ -13,6 +13,20 @@ filter that was kept says why removing it would cost something real.
 
 ## Changed
 
+**2 January 2027, a day of refusals that were all real.** The tank had seeds and no episode came out
+of it, and the reason was never the content bar. In order: four seeds written as statements about a
+fraud - "People scan a QR code for an advertisement that promises easy money" - were refused by both
+approved writers, gemini answering NO_CHANGE and groq producing first lines of twelve to fourteen
+words with no physical act. Rewritten as acts, one person doing one thing per fact in order, groq
+cleared the hook rule on its first try. It then wrote a figure into its angle that no fact carried,
+and the title gate refused it - the right refusal, because putting that figure into the seed to make
+the gate pass would have made the seed agree with the model instead of with the source. The Hindu
+states the figure, the fact now carries it with the quote, and the last refusal was the writer
+writing a rupee sign into an ASCII angle. Every one of those is a real refusal and none of them is
+the content bar. The lesson is in the tools, not here: a green run that did nothing is worse than a
+red one, and the end-of-chain guard in `0a-draft.yml` now fails a run that produced no script, no
+recorded refusal and no parked subject.
+
 **The ending beat.** Was: a seed could enter the tank with no countermeasure, and `fuel_seed_check`
 said so in a note. Now, from 2 January 2027: a seed added on or after that date with no sourced
 countermeasure is refused (`ENDING_FROM` in `tools/fuel_seed_check.py`). The seventeen seeds already in

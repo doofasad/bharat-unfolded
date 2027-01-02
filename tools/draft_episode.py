@@ -703,7 +703,10 @@ def writer_prompt(seed, feedback=None, hook=None):
         "Topic: %s\n"
         "The brief's angle, for context only - write your own, and it must carry the cost: %s\n\n"
         "Numbered verified facts (the only evidence you may use):\n%s\n\n"
-        "Return the %d or %d lines, or the exact subject flag if no fact gives a change."
+        "Return the %d or %d lines, or the exact subject flag if no fact gives a change.\n"
+        "The title and the angle are plain ASCII: write rupees, never the rupee sign, and no "
+        "Devanagari, no curly quotes, no em dash. An angle that is not ASCII is refused and the "
+        "draft is thrown away."
         % (english_topic(seed), seed.get("angle", ""), facts,
            CL.SHAPE["lines_ask"][0], CL.SHAPE["lines_ask"][1])
     )
