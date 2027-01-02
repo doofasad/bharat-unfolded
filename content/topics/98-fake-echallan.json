@@ -1,0 +1,76 @@
+{
+ "slug": "98-fake-echallan",
+ "title": "The challan SMS is not from the transport department | Bharat Unfolded #Shorts",
+ "title_main": "Fake e-challan",
+ "title_sub": "Traffic challan SMS",
+ "angle": "A fine that has to be paid today, on a page that looks like the government's, and is not.",
+ "change_over_time": {
+  "before": "",
+  "after": "",
+  "duration": ""
+ },
+ "stamp": "",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The message threatens a challan and carries a shortened link",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3",
+     "publisher": "Press Information Bureau",
+     "quote": "demanding payment of traffic challans through fake or shortened URLs"
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/city/chandigarh/beware-of-fake-e-challan-messages-pkl-police-issue-cyber-safety-advisory/articleshow/126512239.cms",
+     "publisher": "The Times of India",
+     "quote": "these messages often contain fraudulent links that mimic official govt websites"
+    }
+   ]
+  },
+  {
+   "claim": "A genuine transport message comes only from an authorised sender ID such as VAHAN",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3",
+     "publisher": "Press Information Bureau",
+     "quote": "Genuine SMS communications from the Transport ecosystem are sent only through authorised Sender ID such as VAAHAN"
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/city/chandigarh/beware-of-fake-e-challan-messages-pkl-police-issue-cyber-safety-advisory/articleshow/126512239.cms",
+     "publisher": "The Times of India",
+     "quote": "Legitimate messages are issued only through authorised govt SMS gateways or official servers such as VAHAN"
+    }
+   ]
+  },
+  {
+   "claim": "Traffic police never send a payment link by SMS, and the only place to pay is the e-Challan portal",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FakeTrafficChallan.pdf",
+     "publisher": "Department of Telecommunications",
+     "quote": "Traffic Police NEVER send direct payment links via SMS"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3",
+     "publisher": "Press Information Bureau",
+     "quote": "https://echallan.parivahan.gov.in/"
+    }
+   ]
+  }
+ ],
+ "photos": [],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}

@@ -27,7 +27,22 @@ import gate_spec
 
 TOPICS = os.path.join("content", "topics")
 SEEDS = os.path.join("content", "seeds", "fuel")
+# Two seed directories exist. content/seeds/fuel is the one the engine, the applier and this step
+# were written around. content/fuel/seeds is where the tank's writer put its seeds first, and 25 of
+# them are still there: a seed in that directory with no packet in content/topics is invisible to
+# the draft, which is how 94 to 98 sat unbuilt for a day. Both are read here, and any seed with no
+# packet is named in every run, so the next hand-written seed cannot disappear quietly.
+LEGACY_SEEDS = os.path.join("content", "fuel", "seeds")
+SEED_DIRS = (SEEDS, LEGACY_SEEDS)
 RECORD = os.path.join("content", "fuel", "ingest.json")
+
+
+def seed_path(root, slug):
+    for d in SEED_DIRS:
+        p = os.path.join(root, d, slug + ".json")
+        if os.path.isfile(p):
+            return p
+    return None
 
 
 def packets(root="."):
@@ -52,10 +67,20 @@ def ingest(root=".", dry=False):
         except Exception as e:
             refused.append({"slug": slug, "reason": "packet is not readable json (%s)" % type(e).__name__})
             continue
-        if not os.path.isfile(os.path.join(root, SEEDS, slug + ".json")):
-            refused.append({"slug": slug, "reason": "no seed at %s/%s.json" % (SEEDS, slug)})
+        seed = seed_path(root, slug)
+        if not seed:
+            refused.append({"slug": slug, "reason": "no seed in %s" % " or ".join(SEED_DIRS)})
             continue                                   # 2. no seed, no row
+        # The production compiler does not write the version into the packet; the seed it compiled
+        # does. Read the packet first and the seed behind it second, so a packet compiled by
+        # seed_from_sheet is judged on the version its seed was written against instead of being
+        # refused for a field the compiler never writes.
         version = str(packet.get("gate_spec_version") or "").strip()
+        if not version:
+            try:
+                version = str(json.load(open(seed, encoding="utf-8")).get("gate_spec_version") or "").strip()
+            except Exception:
+                version = ""
         if version != spec:
             refused.append({"slug": slug, "reason": "gate_spec_version %s is not the current %s"
                                                     % (version or "(none)", spec)})
@@ -86,6 +111,16 @@ def ingest(root=".", dry=False):
             q.setdefault("episodes", []).append(row)
     if added and not dry:
         ES.save(q)
+    # A seed with no packet is not a refusal, it is a seed nobody can draft. It is named every run
+    # so it lands in ingest.json instead of waiting for someone to notice the draft is dry.
+    unpacked = []
+    for d in SEED_DIRS:
+        full = os.path.join(root, d)
+        if not os.path.isdir(full):
+            continue
+        for n in sorted(os.listdir(full)):
+            if n.endswith(".json") and not os.path.isfile(os.path.join(root, TOPICS, n)):
+                unpacked.append({"slug": n[:-5], "seed": os.path.join(d, n)})
     if not dry:
         os.makedirs(os.path.dirname(RECORD), exist_ok=True)
         prior = []
@@ -95,20 +130,25 @@ def ingest(root=".", dry=False):
             except Exception:
                 prior = []
         prior.append({"at": ES.now(), "spec_version": spec,
-                      "added": [r["dir"] for r in added], "refused": refused})
+                      "added": [r["dir"] for r in added], "refused": refused,
+                      "unpacked": unpacked})
         json.dump({"runs": prior}, open(RECORD, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    return added, refused, spec
+    return added, refused, spec, unpacked
 
 
 def main(argv):
     dry = "--dry-run" in argv
-    added, refused, spec = ingest(dry=dry)
+    added, refused, spec, unpacked = ingest(dry=dry)
     for row in added:
         print("%s %s: %s" % ("WOULD ADD" if dry else "ADDED", row["dir"], row["title"]))
     for r in refused:
         print("REFUSED %s: %s" % (r["slug"], r["reason"]))
-    print("INGEST: %d added, %d refused, spec %s%s"
-          % (len(added), len(refused), spec, " (dry run)" if dry else ""))
+    if unpacked:
+        print("UNPACKED %d seed(s) have no packet and cannot be drafted: %s"
+              % (len(unpacked), ", ".join(u["slug"] for u in unpacked[:8])
+                 + (" ..." if len(unpacked) > 8 else "")))
+    print("INGEST: %d added, %d refused, %d unpacked, spec %s%s"
+          % (len(added), len(refused), len(unpacked), spec, " (dry run)" if dry else ""))
     return 0
 
 

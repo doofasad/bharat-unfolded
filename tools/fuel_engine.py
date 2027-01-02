@@ -897,8 +897,21 @@ def count_buffer(root, target):
                    if e.get("status") == "proposed"
                    and os.path.isfile(os.path.join(topics, e["dir"].split("/")[-1] + ".json")))
     if target == "pr":
-        seeds = os.path.join(root, FA.FUEL_SEEDS)
-        return len([n for n in os.listdir(seeds) if n.endswith(".json")]) if os.path.isdir(seeds) else 0
+        # A seed already carried by a queue row is not waiting for anything: it is either drafted, or
+        # blocked with a reason. Counting every file in the directory made the buffer read as full on
+        # 2 Jan 2027 with ten seeds in it, seven of which the pipeline had already worked, so a
+        # dispatched tank would have said "buffer full, nothing to do" and written nothing.
+        q = load(os.path.join(root, "content", "queue.json"), {"episodes": []})
+        have = {str(e.get("dir") or "").split("/")[-1] for e in q.get("episodes") or []}
+        waiting = set()
+        for d in (FA.FUEL_SEEDS,):
+            full = os.path.join(root, d)
+            if not os.path.isdir(full):
+                continue
+            for n in os.listdir(full):
+                if n.endswith(".json") and n[:-5] not in have:
+                    waiting.add(n[:-5])
+        return len(waiting)
     outbox = os.path.join(root, FA.OUTBOX)
     return len([n for n in os.listdir(outbox) if n.endswith(".json")]) if os.path.isdir(outbox) else 0
 
@@ -939,6 +952,25 @@ def main(argv):
     unprocessed = set()
     queue = []
     incoming = external(ROOT, log=print)
+    if not incoming and not named:
+        if buffer >= goal:
+            print("fuel: nothing new from the proposer and the buffer is at %d of %d, nothing to do"
+                  % (buffer, goal))
+            return 0
+        if not config.get("shelf_when_empty", True):
+            print("fuel: nothing new from the proposer, nothing to do")
+            return 0
+        print("fuel: nothing new from the proposer; working the shelf to fill the buffer")
+    # The channel's own country first, on the owner's 28 Dec 2026 word. candidates() was made
+    # India-first on 27 Dec and that ordering was then spent behind the proposer's list, which is
+    # where the foreign subjects come from: on 1 Jan the proposer queued ten entries, all aviation
+    # and maritime failures, ahead of every Indian subject on the shelf. The shelf is read first now
+    # and the proposer's entries follow it. Nothing is refused for its country; it is a queue order.
+    # A run used to look at five candidates, which is too few to learn anything when each one dies on a
+    # different bar: 30 Dec 2026 spent four runs and twenty candidates on zero seeds. The work per
+    # candidate is a fetch and a text pass, so the queue is widened and the time budget still stops it.
+    for title in (named or FS.candidates(state, max(tries, 20))):
+        queue.append((title, None))
     for entry in incoming:
         queue.append((entry["subject"], entry))
     # The phrase well's survivors, from the daily run at 05:50. A phrase is a question, not an
@@ -949,20 +981,6 @@ def main(argv):
         if any(entry["slug"] == (e or {}).get("slug") for _, e in queue if e):
             continue
         queue.append((entry["subject"], entry))
-    if not incoming and not named:
-        if buffer >= goal:
-            print("fuel: nothing new from the proposer and the buffer is at %d of %d, nothing to do"
-                  % (buffer, goal))
-            return 0
-        if not config.get("shelf_when_empty", True):
-            print("fuel: nothing new from the proposer, nothing to do")
-            return 0
-        print("fuel: nothing new from the proposer; working the shelf to fill the buffer")
-    # A run used to look at five candidates, which is too few to learn anything when each one dies on a
-    # different bar: 30 Dec 2026 spent four runs and twenty candidates on zero seeds. The work per
-    # candidate is a fetch and a text pass, so the queue is widened and the time budget still stops it.
-    for title in (named or FS.candidates(state, max(tries, 20))):
-        queue.append((title, None))
     def checkpoint(title, proposed, spent=True, note=None):
         """Write progress after every candidate: a killed run must not spend its whole batch."""
         if note:

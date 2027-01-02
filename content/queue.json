@@ -997,20 +997,26 @@
   {
    "dir": "episodes/69-grenfell-tower-fire",
    "title": "Grenfell Tower fire",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-28T11:51:02+05:30"
    },
-   "awaiting_title": true
+   "awaiting_title": true,
+   "reason": "seed is on gate spec 2026-12-24.1 and the current spec is 2026-12-31.1; it cannot be drafted until it is re-sourced",
+   "blocked_at": "2027-01-02T10:33:56+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/70-costa-concordia-disaster",
    "title": "Costa Concordia disaster",
-   "status": "proposed",
+   "status": "blocked",
    "stages": {
     "proposed": "2026-12-28T11:51:02+05:30"
    },
-   "awaiting_title": true
+   "awaiting_title": true,
+   "reason": "seed is on gate spec 2026-12-24.1 and the current spec is 2026-12-31.1; it cannot be drafted until it is re-sourced",
+   "blocked_at": "2027-01-02T10:34:15+05:30",
+   "blocked_stage": "proposed"
   },
   {
    "dir": "episodes/89-upi-name-on-screen",
@@ -1022,6 +1028,55 @@
    },
    "posted_at": "2027-01-01T17:56:04+05:30",
    "video_url": "https://youtu.be/wMom8qvpGYk"
+  },
+  {
+   "dir": "episodes/94-ussd-call-forwarding",
+   "title": "A delivery call and a short code: how your OTPs end up on his phone | Bharat Unfolded #Shorts",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2027-01-01"
+   },
+   "reason": "film built on branch format/screen-stage and with the owner for the format verdict; not drafting the subject twice while that is open",
+   "blocked_at": "2027-01-02T10:33:56+05:30",
+   "blocked_stage": "proposed"
+  },
+  {
+   "dir": "episodes/95-investment-group-guaranteed-returns",
+   "title": "The group that guarantees returns is a shop, and the app is the counter | Bharat Unfolded #Shorts",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2027-01-01"
+   },
+   "reason": "the two-publisher rule dropped three of its four facts and one fact is below the three a seed needs",
+   "blocked_at": "2027-01-02T10:33:56+05:30",
+   "blocked_stage": "proposed"
+  },
+  {
+   "dir": "episodes/96-matrimonial-investment",
+   "title": "The profile that wants to marry you and then wants your money invested | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2027-01-01"
+   }
+  },
+  {
+   "dir": "episodes/97-whatsapp-web-renting",
+   "title": "Rent your WhatsApp and the fraud runs on your number | Bharat Unfolded #Shorts",
+   "status": "blocked",
+   "stages": {
+    "proposed": "2027-01-01"
+   },
+   "reason": "a cited RBI page (rbikehtahai.rbi.org.in/MoneyMule.html) returns 404; re-source before it can draft",
+   "blocked_at": "2027-01-02T10:33:56+05:30",
+   "blocked_stage": "proposed"
+  },
+  {
+   "dir": "episodes/98-fake-echallan",
+   "title": "The challan SMS is not from the transport department | Bharat Unfolded #Shorts",
+   "status": "proposed",
+   "stages": {
+    "proposed": "2027-01-01"
+   }
   }
  ],
  "post_order": {

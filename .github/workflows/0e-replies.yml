@@ -1,6 +1,9 @@
 name: 0e-replies
 
-# Reads his Telegram replies, every fifteen minutes.
+# Reads his Telegram replies, every two minutes, on a chain: each read queues the next one after a
+# 90-second wait, and the crons below are the restart, not the cadence. Measured on 2 Jan 2027: 100
+# reads between 02:04 and 04:58 UTC, one every 1.7 minutes, which is the chain working as written.
+# This line used to say "every fifteen minutes" and that was wrong about the file's own behaviour.
 #
 # The approval clock is gone (11 Dec 2026: he does not want to be asked). Scripts join the queue from
 # the gates in 0a-draft, and the only thing a reply can still do is hold one before it posts: an

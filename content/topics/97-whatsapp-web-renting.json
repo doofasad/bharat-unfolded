@@ -1,0 +1,76 @@
+{
+ "slug": "97-whatsapp-web-renting",
+ "title": "Rent your WhatsApp and the fraud runs on your number | Bharat Unfolded #Shorts",
+ "title_main": "WhatsApp account renting",
+ "title_sub": "Mule WhatsApp",
+ "angle": "The advertisement pays for a QR scan. What it buys is your account, your contacts and your name on the messages.",
+ "change_over_time": {
+  "before": "",
+  "after": "",
+  "duration": ""
+ },
+ "stamp": "",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "The advertisement offers money for linking your WhatsApp to their platform",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/WhatsApp%20Web%20Account.pdf",
+     "publisher": "Ministry of Home Affairs (I4C)",
+     "quote": "earn cash automatically"
+    },
+    {
+     "url": "https://www.theweek.in/news/sci-tech/2025/11/26/dont-scan-that-code-how-scammers-take-over-your-whatsapp-for-fraud.html",
+     "publisher": "The Week",
+     "quote": "promise easy income"
+    }
+   ]
+  },
+  {
+   "claim": "What the scan gives them is a linked device, and the account is rented out as a mule",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/WhatsApp%20Web%20Account.pdf",
+     "publisher": "Ministry of Home Affairs (I4C)",
+     "quote": "effectively being rented out as “mule WhatsApp accounts”"
+    },
+    {
+     "url": "https://rbikehtahai.rbi.org.in/MoneyMule.html",
+     "publisher": "Reserve Bank of India (Kehta Hai)",
+     "quote": "Acting as a money mule is a crime"
+    }
+   ]
+  },
+  {
+   "claim": "The check is the Linked Devices list, where a stranger's session is visible",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://www.cybercrime.gov.in/assets/learning-corner/advisory/pdf/WhatsApp%20Web%20Account.pdf",
+     "publisher": "Ministry of Home Affairs (I4C)",
+     "quote": "Periodically check for suspicious devices linked to your WhatsApp"
+    },
+    {
+     "url": "https://www.theweek.in/news/sci-tech/2025/11/26/dont-scan-that-code-how-scammers-take-over-your-whatsapp-for-fraud.html",
+     "publisher": "The Week",
+     "quote": "check the “Linked Devices” section inside WhatsApp regularly"
+    }
+   ]
+  }
+ ],
+ "photos": [],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "slug": "94-ussd-call-forwarding",
+ "title": "A delivery call and a short code: how your OTPs end up on his phone | Bharat Unfolded #Shorts",
+ "title_main": "USSD call forwarding",
+ "title_sub": "Call forwarding",
+ "angle": "One dialled code moves every call on your phone, including the bank's OTP call, to the man who said he was delivering a parcel.",
+ "change_over_time": {
+  "before": "",
+  "after": "",
+  "duration": ""
+ },
+ "stamp": "",
+ "format": "E",
+ "facts": [
+  {
+   "claim": "A code beginning with 21 forwards every incoming call to a number the caller chooses",
+   "value": "21",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/Advisory-USSD%20based%20account%20takeover-TAU_ADV_007%20%281%29.pdf",
+     "publisher": "Ministry of Home Affairs (I4C)",
+     "quote": "instructed to dial codes sent via SMS that begin with *21*, followed by a mobile number"
+    },
+    {
+     "url": "https://www.moneycontrol.com/technology/national-cybercrime-unit-warns-users-about-ussd-call-forwarding-scam-targeting-bank-accounts-article-13747763.html",
+     "publisher": "Moneycontrol",
+     "quote": "tricking victims into dialing USSD codes"
+    }
+   ]
+  },
+  {
+   "claim": "What gets forwarded is the bank's OTP call and the WhatsApp or Telegram login code",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/Advisory-USSD%20based%20account%20takeover-TAU_ADV_007%20%281%29.pdf",
+     "publisher": "Ministry of Home Affairs (I4C)",
+     "quote": "calls from banks, payment OTP verifications, or authentication codes of WhatsApp / Telegram etc automatically redirecting"
+    },
+    {
+     "url": "https://www.moneycontrol.com/technology/national-cybercrime-unit-warns-users-about-ussd-call-forwarding-scam-targeting-bank-accounts-article-13747763.html",
+     "publisher": "Moneycontrol",
+     "quote": "incoming calls from banks, OTP verification systems, and authentication calls from apps such as WhatsApp or Telegram are redirected directly to the scammer"
+    }
+   ]
+  },
+  {
+   "claim": "Dialling ##002# cancels every forwarding rule at once",
+   "value": "",
+   "unit": "",
+   "short": "",
+   "sources": [
+    {
+     "url": "https://i4c.cte-i4c.live/sites/default/files/Advisories-Documents/Advisory-USSD%20based%20account%20takeover-TAU_ADV_007%20%281%29.pdf",
+     "publisher": "Ministry of Home Affairs (I4C)",
+     "quote": "dial ##002#, will instantly cancel all call forwarding services"
+    },
+    {
+     "url": "https://www.myvi.in/blog/how-to-activate-and-deactivate-call-forwarding-code-on-vi",
+     "publisher": "Vi (Vodafone Idea)",
+     "quote": "dial “##002#”, and all types of call forwarding will be deactivated immediately"
+    }
+   ]
+  }
+ ],
+ "photos": [],
+ "music": {
+  "title": "Documentary",
+  "author": "AtlasAudio",
+  "licence": "Pixabay Content License"
+ }
+}
