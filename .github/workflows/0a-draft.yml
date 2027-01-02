@@ -314,10 +314,19 @@ jobs:
               REASON='Seed cannot pass the gates: fewer than two facts about people, or more than one bare measurement'
               STOP=written ;;
             gemini_quota)
-              # No writer answered at all. That is an outage or a spent quota, not a judgement on the
-              # subject, so the run goes red and the subject is retried on the next fire.
+              # No writer produced a script: an outage, a spent quota, or a writer that refused twice.
+              # The run goes red and the subject is retried on the next fire - but the attempt is
+              # COUNTED first. On 2 Jan 2027 this branch exited before the ledger saw it, so a writer
+              # that refused twice left no record and the end-of-chain guard reported a run that did
+              # nothing.
               REASON='No writer produced a script: quota, a refusal, or a reply that was not a script. Not a script rejection; the subject is retried.'
               printf '%s\n' "$REASON" >> "$GITHUB_STEP_SUMMARY"
+              git fetch -q origin main || true
+              git checkout origin/main -- content/refusals.json 2>/dev/null || true
+              RESULT=$(python3 tools/refusals.py record --slug "$(basename "$EP")" --gate writer --reason "$REASON") || true
+              printf '%s\n' "$RESULT" | tee -a "$GITHUB_STEP_SUMMARY"
+              if [ -f content/refusals.json ]; then git add content/refusals.json; fi
+              bash tools/persist_git.sh "refused: $EP at writer (no script produced)" || true
               python3 tools/notify_line.py --status failed --dir "$EP" --reason "$REASON"
               exit 1 ;;
             stale_spec)
