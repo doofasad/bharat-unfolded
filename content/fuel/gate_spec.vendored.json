@@ -1,18 +1,265 @@
 {
- "_note": "Vendored copy of the gate spec this engine was built against. bharat-unfolded owns the canonical content/gate_spec.json; this file exists so the engine can run before that file is published, and tools/fuel_spec.py refuses to write if the published version differs from this one.",
- "version": "2026-12-24.1",
+ "_note": "Vendored copy of the gate spec this engine was built against. bharat-unfolded owns the canonical content/gate_spec.json; this file exists so the engine can run before that file is published, and tools/fuel_spec.py refuses to write if the published version differs from this one. Refreshed to 2026-12-31.1 on 2 Jan 2027: the canonical spec had moved on 31 Dec and the engine refused to run against a version it had not read.",
+ "version": "2026-12-31.1",
+ "status": "approved",
+ "approved_by": "the owner, 24 December 2026: 'Yes to all three', relayed through the Instinct main agent",
+ "canonical": "content/gate_spec.json is the machine copy and the only source of thresholds; docs/GATE_SPEC.md is the same rule in prose. tools/gate_spec_selftest.py fails the build if the two versions differ or if the gate code stops matching a value here.",
+ "who_edits": "the pipeline side only. A producer never writes this file; it reads it and pins the version into each seed.",
  "corroboration": {
-  "rule": "one authoritative primary plus one independent secondary, or two independent secondary publishers",
-  "primary": ["peer-reviewed paper or DOI", "official archive or government record",
-              "court or parliament record", "museum or institutional record"],
-  "independence": "different registrable domain, different publisher string, not both on the wire list (Reuters, AP, AFP, PTI, IANS)"
+  "paths": {
+   "primary_plus_secondary": {
+    "requires": {
+     "primary_min": 1,
+     "secondary_min": 1
+    },
+    "primary_must_corroborate": true,
+    "secondary_must": [
+     "be_live",
+     "be_independent",
+     "carry_subject_anchor"
+    ]
+   },
+   "two_secondaries": {
+    "requires": {
+     "secondary_min": 2
+    },
+    "each_must_corroborate": true
+   }
+  },
+  "primary_classes": [
+   "peer_reviewed_paper_or_doi",
+   "official_archive_or_government_record",
+   "court_or_parliament_record",
+   "museum_or_institutional_record"
+  ],
+  "independence": {
+   "different_registrable_domain": true,
+   "different_publisher_string": true,
+   "wire_list": [
+    "reuters",
+    "associated press",
+    "ap",
+    "afp",
+    "pti",
+    "ians"
+   ],
+   "note": "two secondaries on the wire list never count as independent of each other, and neither does the same story re-published under two mastheads."
+  },
+  "corroborate_means": "the live page carries the source's quoted sentence, or the fact's figure, after case-folding and whitespace normalisation. A page that refuses this machine is blocked, not missing; a recorded hand-check may stand in for one source but never for both.",
+  "primary_hosts": [
+   "gov",
+   "gov.in",
+   "nic.in",
+   "mil",
+   "gov.uk",
+   "europa.eu",
+   "un.org",
+   "who.int",
+   "doi.org",
+   "pubmed.ncbi.nlm.nih.gov",
+   "pmc.ncbi.nlm.nih.gov",
+   "ncbi.nlm.nih.gov",
+   "nature.com",
+   "science.org",
+   "sciencedirect.com",
+   "bmj.com",
+   "thelancet.com",
+   "jstor.org",
+   "cambridge.org",
+   "academic.oup.com",
+   "tandfonline.com",
+   "link.springer.com",
+   "onlinelibrary.wiley.com",
+   "indiankanoon.org",
+   "sci.gov.in",
+   "main.sci.gov.in",
+   "parliamentofindia.nic.in",
+   "loksabha.nic.in",
+   "rajyasabha.nic.in"
+  ],
+  "primary_hosts_note": "A host matches a primary class when it equals an entry or ends with '.' + entry. The list is extended by the pipeline side only, in the same commit as the spec version bump. An institutional record on a host outside this list is stated as a primary and refused, which is the safe way round."
  },
  "change": {
-  "rule": "before, turning point, after; both ends dated by an explicit event year; after strictly later than before; no minimum gap",
-  "state_change": "a change verb, a differing figure between the ends, or a negation flip"
+  "year_gap_minimum_years": 0,
+  "note_on_gap": "the former one-year gap is dropped. An eight-day arc is a change: 09-broad-street-pump runs 31 August to 8 September 1854.",
+  "arc_required": [
+   "before",
+   "after"
+  ],
+  "turning_point": "optional",
+  "ordering": "after is strictly later than before on the best date the two ends carry: year first, then month and day when both ends state them.",
+  "same_subject_anchor": true,
+  "state_change_predicate": {
+   "any_of": [
+    "change_verb",
+    "differing_figure",
+    "negation_flip"
+   ],
+   "change_verbs": [
+    "became",
+    "become",
+    "turned",
+    "turns",
+    "dropped",
+    "drops",
+    "fell",
+    "falls",
+    "rose",
+    "rises",
+    "ended",
+    "ends",
+    "began",
+    "begins",
+    "started",
+    "starts",
+    "stopped",
+    "stops",
+    "switched",
+    "switches",
+    "moved",
+    "moves",
+    "replaced",
+    "replaces",
+    "removed",
+    "removes",
+    "introduced",
+    "introduces",
+    "opened",
+    "opens",
+    "closed",
+    "closes",
+    "banned",
+    "bans",
+    "allowed",
+    "allows",
+    "required",
+    "requires",
+    "ruled",
+    "rules",
+    "settled",
+    "settles",
+    "paid",
+    "pays",
+    "compensated",
+    "compensates",
+    "doubled",
+    "doubles",
+    "halved",
+    "halves",
+    "cut",
+    "cuts",
+    "grew",
+    "grows",
+    "shrank",
+    "shrinks",
+    "collapsed",
+    "collapses",
+    "survived",
+    "survives",
+    "was replaced",
+    "were replaced",
+    "no longer",
+    "published",
+    "released",
+    "unveiled",
+    "declared",
+    "signed",
+    "enacted",
+    "adopted",
+    "approved",
+    "launched",
+    "completed",
+    "inaugurated",
+    "established",
+    "founded",
+    "discovered",
+    "invented",
+    "identified",
+    "isolated",
+    "proved",
+    "demonstrated",
+    "granted",
+    "won",
+    "lost",
+    "merged",
+    "split",
+    "converted",
+    "produced",
+    "made",
+    "built",
+    "grown",
+    "spread",
+    "reached",
+    "treated",
+    "cured",
+    "saved",
+    "tripled",
+    "cut off",
+    "carried",
+    "supplied",
+    "connected",
+    "linked",
+    "served",
+    "housed",
+    "employed"
+   ],
+   "differing_figure": "a number in the after end that does not appear in the before end, with its unit. A four-digit year is a date, not a figure: two ends dated 1990 and 2001 do not show a change by themselves.",
+   "negation_flip": "one end negates what the other asserts (not, never, no longer, none)"
+  },
+  "ordering_detail": "the two ends are compared on the best date each carries: year, then month and day where both state them. August 1854 to 8 September 1854 is later; two ends both dated 1854 with no month are not ordered."
  },
- "event_year": "year-in-context only; never the first number in a claim; kept separate from value and unit",
- "media": {"assets": 3, "min_short_side": 1080, "order": ["licensed video", "real photograph", "labelled illustration"]},
- "seed": {"gate_spec_version": "YYYY-MM-DD.N",
-          "fields": ["facts[].sources[].tier", "facts[].event_year", "arc"]}
+ "year_extraction": {
+  "order": [
+   "stated_event_year",
+   "year_in_context"
+  ],
+  "stated_event_year": "the fact's own event_year field. It is the year of the event the claim states, never a quantity and never a year mentioned as background.",
+  "year_in_context": {
+   "pattern": "(?:in|by|since|until|from|during|of|after|before)\\s+(1[0-9]{3}|20[0-2][0-9])",
+   "also": "a month name adjacent to a four-digit year, either order"
+  },
+  "never": [
+   "the first number printed in a claim",
+   "a number that is part of a quantity, a count, an amount or a measurement",
+   "a year with no date context around it"
+  ],
+  "worked_example": "'119 residents brought a class-action lawsuit' has no event year. The 119 is a count, and taking it as the year is the defect this rule removes.",
+  "bare_year": "a standalone four-digit number from 1000 to 2029 counts as a year when it is not adjacent to a unit, an amount or a currency (km, m, mw, gw, crore, lakh, million, billion, tonne, acre, %, rs, the rupee sign). A number of fewer than four digits is never a year, which is what removes '119 residents'."
+ },
+ "schema": {
+  "seed_fields_added": [
+   "gate_spec_version",
+   "arc"
+  ],
+  "fact_fields_added": [
+   "event_year"
+  ],
+  "source_fields_added": [
+   "tier"
+  ],
+  "tier_values": [
+   "primary",
+   "secondary"
+  ],
+  "derivation": "when a field is absent the gate derives it with the same rules here and records in source_check.json whether each value was stated or derived. A seed that states its fields is checked on what it states."
+ },
+ "staleness": {
+  "seed_field": "gate_spec_version",
+  "mismatch": "refused with 'built against spec X, the pipeline is on Y'",
+  "counts_as_attempt": false,
+  "parks_subject": false
+ },
+ "unchanged_by_this_spec": [
+  "licence_policy",
+  "photo_supply",
+  "stake_counts",
+  "reviewer",
+  "shape",
+  "duration_band",
+  "one_post_per_day",
+  "upload_ledger",
+  "posting_window"
+ ],
+ "principle": "a gate is not loosened to make a subject pass. Every change here was approved by the owner on 24 December 2026 and is written down so the gate can be checked against it.",
+ "version_note": "2026-12-31.1 adds the mechanism shape (docs/GATE_SPEC.md section 2a): a seed with two or more ordered steps, three or more facts and two sources on every fact is accepted with no dated arc. The owner asked for the bump to land with a re-stamp of the whole tank, 31 Dec 2026, because a stale-stamp window protects nothing at this size. Corroboration, independence and the refusals are unchanged."
 }
