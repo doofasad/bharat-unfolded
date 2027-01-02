@@ -368,6 +368,11 @@ def main():
                 seed["steps"] = record["steps"]
             if record.get("arc"):
                 seed["arc"] = record["arc"]
+            # The case statement travels with the packet for the same reason the steps do: the
+            # precheck reads the packet, and on 2 Jan 2027 it refused 96 for having no case block
+            # one run after the seed gained one, because only the fuel compiler carried it.
+            if record.get("case"):
+                seed["case"] = record["case"]
         except (OSError, ValueError):
             pass
         os.makedirs(TOPICS, exist_ok=True)

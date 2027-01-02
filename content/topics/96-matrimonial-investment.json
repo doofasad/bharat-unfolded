@@ -11,29 +11,22 @@
  },
  "stamp": "",
  "format": "E",
- "gate_spec_version": "2026-12-31.1",
- "title_authoritative": false,
- "angle_authoritative": false,
- "arc": {},
  "facts": [
   {
    "claim": "He messaged a matrimony profile",
    "value": "",
    "unit": "",
    "short": "",
-   "event_year": 2025,
    "sources": [
     {
      "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
      "publisher": "The Indian Express",
-     "quote": "the alleged fraud began on October 27, 2025, when the victim contacted a woman",
-     "tier": "secondary"
+     "quote": "the alleged fraud began on October 27, 2025, when the victim contacted a woman"
     },
     {
-     "url": "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
-     "publisher": "The Bit Gazette",
-     "quote": "began building the relationship on Oct. 27, 2025, before directing him to two suspected fraudulent trading platforms",
-     "tier": "secondary"
+     "url": "https://tv9kannada.com/karnataka/bengaluru/matrimony-trap-bengaluru-man-duped-of-lakhs-in-fake-cryptocurrency-trading-scam-fir-registered-1221501.html",
+     "publisher": "TV9 Kannada",
+     "quote": "ಆಗಸ್ಟ್ 3ರಂದು ದಾಖಲಾಗಿರುವ ಎಫ್‌ಐಆರ್ ಪ್ರಕಾರ ಈ ವಂಚನೆ 2025ರ ಅಕ್ಟೋಬರ್ 27ರಂದು ಆರಂಭವಾಗಿದ್ದು"
     }
    ]
   },
@@ -42,19 +35,16 @@
    "value": "",
    "unit": "",
    "short": "",
-   "event_year": 2025,
    "sources": [
     {
      "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
      "publisher": "The Indian Express",
-     "quote": "encouraging him to invest in cryptocurrency through the websites mivonexchg.com and binzoex.com, which the police suspect are fraudulent",
-     "tier": "secondary"
+     "quote": "encouraging him to invest in cryptocurrency through the websites mivonexchg.com and binzoex.com, which the police suspect are fraudulent"
     },
     {
-     "url": "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
-     "publisher": "The Bit Gazette",
-     "quote": "She allegedly persuaded him to invest through two websites mivonexchg.com and binzoex.com which investigators now suspect are fraudulent trading platforms.",
-     "tier": "secondary"
+     "url": "https://tv9kannada.com/karnataka/bengaluru/matrimony-trap-bengaluru-man-duped-of-lakhs-in-fake-cryptocurrency-trading-scam-fir-registered-1221501.html",
+     "publisher": "TV9 Kannada",
+     "quote": "mivonexchg.com ಹಾಗೂ binzoex.com ಎಂಬ ಕ್ರಿಪ್ಟೋಕರೆನ್ಸಿ ಟ್ರೇಡಿಂಗ್ ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿ ಹೂಡಿಕೆ ಮಾಡಲು ಪ್ರೇರೇಪಿಸಿದ್ದಳು"
     }
    ]
   },
@@ -63,19 +53,16 @@
    "value": "",
    "unit": "",
    "short": "",
-   "event_year": 2025,
    "sources": [
     {
      "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
      "publisher": "The Indian Express",
-     "quote": "the victim allegedly purchased USDT (Tether, a digital token also called a stablecoin linked to the US dollar) through cryptocurrency exchanges including Binance, ZebPay and Mudrex",
-     "tier": "secondary"
+     "quote": "the victim allegedly purchased USDT (Tether, a digital token also called a stablecoin linked to the US dollar) through cryptocurrency exchanges including Binance, ZebPay and Mudrex"
     },
     {
-     "url": "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
-     "publisher": "The Bit Gazette",
-     "quote": "the victim reportedly purchased USDT (Tether) through legitimate cryptocurrency exchanges, including Binance, ZebPay and Mudrex",
-     "tier": "secondary"
+     "url": "https://tv9kannada.com/karnataka/bengaluru/matrimony-trap-bengaluru-man-duped-of-lakhs-in-fake-cryptocurrency-trading-scam-fir-registered-1221501.html",
+     "publisher": "TV9 Kannada",
+     "quote": "ದೂರುದಾರರು ವಿವಿಧ ಕ್ರಿಪ್ಟೋ ವಿನಿಮಯ ವೇದಿಕೆಗಳ ಮೂಲಕ USDT (ಟೆಥರ್) ಖರೀದಿಸಿ"
     }
    ]
   },
@@ -84,19 +71,16 @@
    "value": "30000",
    "unit": "USDT",
    "short": "",
-   "event_year": 2025,
    "sources": [
     {
      "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
      "publisher": "The Indian Express",
-     "quote": "later moved approximately 30,000 USDT to multiple cryptocurrency wallet addresses provided during the transactions",
-     "tier": "secondary"
+     "quote": "later moved approximately 30,000 USDT to multiple cryptocurrency wallet addresses provided during the transactions"
     },
     {
-     "url": "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
-     "publisher": "The Bit Gazette",
-     "quote": "before sending approximately 30,000 USDT to several cryptocurrency wallet addresses provided during the transactions",
-     "tier": "secondary"
+     "url": "https://tv9kannada.com/karnataka/bengaluru/matrimony-trap-bengaluru-man-duped-of-lakhs-in-fake-cryptocurrency-trading-scam-fir-registered-1221501.html",
+     "publisher": "TV9 Kannada",
+     "quote": "ಸುಮಾರು 30,000 USDT ಅನ್ನು ಆಕೆ ನೀಡಿದ ವಿವಿಧ ಕ್ರಿಪ್ಟೋ ವಾಲೆಟ್ ವಿಳಾಸಗಳಿಗೆ ವರ್ಗಾಯಿಸಿದ್ದರು"
     }
    ]
   },
@@ -105,19 +89,16 @@
    "value": "",
    "unit": "",
    "short": "",
-   "event_year": 2025,
    "sources": [
     {
      "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
      "publisher": "The Indian Express",
-     "quote": "when he attempted to withdraw his investment from the trading platform, he was asked to pay additional taxes and other charges",
-     "tier": "secondary"
+     "quote": "when he attempted to withdraw his investment from the trading platform, he was asked to pay additional taxes and other charges"
     },
     {
-     "url": "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
-     "publisher": "The Bit Gazette",
-     "quote": "he was instructed to pay additional taxes and other charges before his funds could be released",
-     "tier": "secondary"
+     "url": "https://tv9kannada.com/karnataka/bengaluru/matrimony-trap-bengaluru-man-duped-of-lakhs-in-fake-cryptocurrency-trading-scam-fir-registered-1221501.html",
+     "publisher": "TV9 Kannada",
+     "quote": "ತೆರಿಗೆ ಹಾಗೂ ಇತರ ಶುಲ್ಕಗಳನ್ನು ಪಾವತಿಸಬೇಕೆಂದು ವೆಬ್‌ಸೈಟ್ ತಿಳಿಸಿತು"
     }
    ]
   },
@@ -126,30 +107,27 @@
    "value": "",
    "unit": "",
    "short": "",
-   "event_year": 2025,
    "sources": [
     {
      "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
      "publisher": "The Indian Express",
-     "quote": "A case has been registered at the Whitefield cyber crime police station on charges of identity theft and cheating by personation",
-     "tier": "secondary"
+     "quote": "A case has been registered at the Whitefield cyber crime police station on charges of identity theft and cheating by personation"
     },
     {
-     "url": "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
-     "publisher": "The Bit Gazette",
-     "quote": "Authorities have registered a case at the Whitefield Cyber Crime Police Station",
-     "tier": "secondary"
+     "url": "https://tv9kannada.com/karnataka/bengaluru/matrimony-trap-bengaluru-man-duped-of-lakhs-in-fake-cryptocurrency-trading-scam-fir-registered-1221501.html",
+     "publisher": "TV9 Kannada",
+     "quote": "ಆ ಬಳಿಕ ತಾನು ಮೋಸ ಹೋಗಿರುವುದು ಗೊತ್ತಾಗಿ ದೂರು ದಾಖಲಿಸಿದ್ದಾರೆ"
     }
    ]
   }
  ],
- "mechanism": {},
  "photos": [],
  "music": {
   "title": "Documentary",
   "author": "AtlasAudio",
   "licence": "Pixabay Content License"
  },
+ "shape": "steps-only",
  "steps": [
   "He messages a matrimony profile",
   "She moves him to two trading sites she names",
@@ -158,7 +136,6 @@
   "The site asks for tax before it will let him withdraw",
   "He complains to the police"
  ],
- "shape": "steps-only",
  "case": {
   "id": "bengaluru-whitefield-matrimony-crypto",
   "city": "Bengaluru",
@@ -166,9 +143,8 @@
   "identifiers": "Whitefield cyber crime police station, the sites mivonexchg.com and binzoex.com, about 30,000 USDT",
   "publishers": [
    "https://indianexpress.com/article/cities/bangalore/bengaluru-crypto-scam-matrimonial-website-fake-investment-fraud-10818458/",
-   "https://thebitgazette.com/bengaluru-man-sends-30000-usdt-to-matrimonial-site-scammer-posing-as-uk-investor/",
-   "https://www.moneycontrol.com/city/woman-befriends-bengaluru-man-on-matrimonial-site-dupes-him-of-lakhs-in-crypto-scam-article-13995579.html"
+   "https://tv9kannada.com/karnataka/bengaluru/matrimony-trap-bengaluru-man-duped-of-lakhs-in-fake-cryptocurrency-trading-scam-fir-registered-1221501.html"
   ],
-  "note": "The Hindu's 11,04,000 rupee case is a different victim in Punjagutta, Hyderabad, and is not cited here."
+  "note": "The Hindu's 11,04,000 rupee case is a different victim in Punjagutta, Hyderabad, and is not cited here. Moneycontrol carries the Express report and credits it in the body, so it is not a second publisher; The Bit Gazette is a crypto content site and is not used either."
  }
 }
