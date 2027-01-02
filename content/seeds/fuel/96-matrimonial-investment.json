@@ -48,8 +48,8 @@
    "src2_tier": "secondary"
   },
   {
-   "claim": "He lost 11 lakh when it closed",
-   "value": "",
+   "claim": "He lost 11,04,000 rupees when it closed",
+   "value": "1104000",
    "unit": "",
    "short": "",
    "event_year": 2026,
@@ -103,7 +103,7 @@
  "shape": "steps-only",
  "change_over_time": {
   "before": "He messaged a matrimony profile",
-  "after": "He lost 11 lakh when it closed",
+  "after": "He lost 11,04,000 rupees when it closed",
   "duration": "nine months"
  }
 }
