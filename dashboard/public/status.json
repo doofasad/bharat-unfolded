@@ -1,6 +1,51 @@
 {
   "episodes": [
     {
+      "slug": "70-costa-concordia-disaster",
+      "title": "Costa Concordia disaster",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-28T11:51:02+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "seed is on the previous gate spec and cannot be drafted until it is re-sourced",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "69-grenfell-tower-fire",
+      "title": "Grenfell Tower fire",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2026-12-28T11:51:02+05:30",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "seed is on the previous gate spec and cannot be drafted until it is re-sourced",
+      "blocked_stage": "proposed"
+    },
+    {
+      "slug": "95-investment-group-guaranteed-returns",
+      "title": "The group that guarantees returns is a shop, and the app is the counter",
+      "status": "blocked",
+      "stages": {
+        "proposed": "2027-01-01",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      },
+      "reason": "the two-publisher rule dropped three of its four facts and one fact is below the three a seed needs",
+      "blocked_stage": "proposed"
+    },
+    {
       "slug": "89-upi-name-on-screen",
       "title": "The name on the screen is the bank's record now",
       "status": "posted",
@@ -14,6 +59,58 @@
       }
     },
     {
+      "slug": "94-ussd-call-forwarding",
+      "title": "A delivery call and a short code: how your OTPs end up on his phone",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2027-01-01",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
+      "slug": "96-matrimonial-investment",
+      "title": "The profile that wants to marry you and then wants your money invested",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2027-01-01",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
+      "slug": "97-whatsapp-web-renting",
+      "title": "Rent your WhatsApp and the fraud runs on your number",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2027-01-01",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
+      "slug": "98-fake-echallan",
+      "title": "The challan SMS is not from the transport department",
+      "status": "proposed",
+      "stages": {
+        "proposed": "2027-01-01",
+        "written": null,
+        "reviewed": null,
+        "voiced": null,
+        "built": null,
+        "posted": null
+      }
+    },
+    {
       "slug": "12-tehri-dam",
       "title": "Tehri Dam: the town that is still under the water",
       "status": "posted",
@@ -24,32 +121,6 @@
         "voiced": "2026-12-28T20:16:14+05:30",
         "built": "2026-12-28T20:34:17+05:30",
         "posted": "2026-12-30T17:28:05+05:30"
-      }
-    },
-    {
-      "slug": "69-grenfell-tower-fire",
-      "title": "Grenfell Tower fire",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-28T11:51:02+05:30",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
-      }
-    },
-    {
-      "slug": "70-costa-concordia-disaster",
-      "title": "Costa Concordia disaster",
-      "status": "proposed",
-      "stages": {
-        "proposed": "2026-12-28T11:51:02+05:30",
-        "written": null,
-        "reviewed": null,
-        "voiced": null,
-        "built": null,
-        "posted": null
       }
     },
     {
